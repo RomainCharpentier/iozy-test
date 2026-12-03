@@ -121,3 +121,18 @@ export function getQuestionStartTime(question: Pick<Question, 'startTime' | 'med
   if (isValidStartTime(question.startTime)) return question.startTime
   return normalizeStartTime(extractYouTubeStartTime(question.mediaUrl ?? '') ?? 0)
 }
+
+/**
+ * Fin de la plage jouable d'une question, en secondes, à passer comme durée du média à
+ * pickPlayableStart : `endTime` s'il est valide (borné par la durée connue), sinon la
+ * durée relevée par l'éditeur, sinon undefined (le lecteur lira la durée du média).
+ */
+export function getQuestionPlayableEnd(
+  question: Pick<Question, 'startTime' | 'mediaUrl' | 'duration' | 'endTime'>
+): number | undefined {
+  const duration =
+    typeof question.duration === 'number' && question.duration > 0 ? question.duration : undefined
+  const end = question.endTime
+  if (!isValidStartTime(end) || end <= getQuestionStartTime(question)) return duration
+  return duration !== undefined ? Math.min(end, duration) : end
+}

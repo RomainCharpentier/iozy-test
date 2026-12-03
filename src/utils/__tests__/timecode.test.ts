@@ -7,6 +7,7 @@ import {
   randomStartFraction,
   START_TIME_MAX,
   formatTimecode,
+  getQuestionPlayableEnd,
   getQuestionStartTime,
   isValidStartTime,
   normalizeStartTime,
@@ -139,6 +140,17 @@ describe('questionSchema.startTime', () => {
     const result = questionSchema.safeParse({ ...base, startTime: '1:75' })
     expect(result.success).toBe(false)
   })
+  it('la fin, facultative, doit venir après le début', () => {
+    expect(questionSchema.safeParse({ ...base, startTime: '0:30', endTime: '' }).success).toBe(true)
+    expect(questionSchema.safeParse({ ...base, startTime: '0:30', endTime: '1:15' }).success).toBe(
+      true
+    )
+    expect(questionSchema.safeParse({ ...base, endTime: '45' }).success).toBe(true)
+    const before = questionSchema.safeParse({ ...base, startTime: '1:00', endTime: '0:45' })
+    expect(before.success).toBe(false)
+    expect(before.error?.issues[0].path).toEqual(['endTime'])
+    expect(questionSchema.safeParse({ ...base, endTime: 'fin' }).success).toBe(false)
+  })
 })
 
 describe('fitStartToDuration', () => {
@@ -190,5 +202,31 @@ describe('pickPlayableStart (départ aléatoire)', () => {
   it('randomStartFraction reste dans [0, 1)', () => {
     expect(randomStartFraction(() => 0)).toBe(0)
     expect(randomStartFraction(() => 0.99999999)).toBeLessThan(1)
+  })
+})
+
+describe('getQuestionPlayableEnd', () => {
+  const url = 'https://www.youtube.com/watch?v=abc'
+  it('la fin de l’extrait borne la plage jouable', () => {
+    expect(
+      getQuestionPlayableEnd({ mediaUrl: url, startTime: 10, endTime: 95, duration: 200 })
+    ).toBe(95)
+    expect(getQuestionPlayableEnd({ mediaUrl: url, endTime: 95 })).toBe(95)
+    // Fin au-delà de la durée connue : la durée l'emporte
+    expect(getQuestionPlayableEnd({ mediaUrl: url, endTime: 300, duration: 200 })).toBe(200)
+  })
+
+  it('fin absente ou avant le début : la durée du média', () => {
+    expect(getQuestionPlayableEnd({ mediaUrl: url, duration: 200 })).toBe(200)
+    expect(
+      getQuestionPlayableEnd({ mediaUrl: url, startTime: 60, endTime: 30, duration: 200 })
+    ).toBe(200)
+    expect(getQuestionPlayableEnd({ mediaUrl: url })).toBeUndefined()
+  })
+
+  it('les départs tirés restent avant « fin − chrono »', () => {
+    const end = getQuestionPlayableEnd({ mediaUrl: url, startTime: 10, endTime: 60, duration: 200 })
+    expect(pickPlayableStart(10, end, 20, 0.9999)).toBe(40)
+    expect(pickPlayableStart(10, end, 20, 0)).toBe(10)
   })
 })

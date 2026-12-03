@@ -21,6 +21,12 @@ export interface Question {
   startFraction?: number
   /** Durée du média en secondes, relevée par l'éditeur : départ calculable avant la lecture */
   duration?: number
+  /**
+   * Fin de l'extrait en secondes (entier > startTime), choisie dans l'éditeur : les départs
+   * sont tirés entre `startTime` et « endTime − chrono ». Absent : jusqu'à la fin du média.
+   * Voir getQuestionPlayableEnd (utils/timecode.ts).
+   */
+  endTime?: number
 }
 
 export type QuestionsData = Record<Category, Question[]>

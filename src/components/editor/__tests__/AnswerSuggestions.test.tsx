@@ -69,4 +69,52 @@ describe('AnswerSuggestions', () => {
     fireEvent.click(screen.getByRole('button', { name: /Suggérer la réponse/ }))
     expect(await screen.findByText(/ne répondent pas/)).toBeTruthy()
   })
+
+  it('en automatique, cherche dès qu’il y a une catégorie et remplit une réponse vide', async () => {
+    suggest.mockResolvedValue({
+      query: 'ブラッククローバー',
+      kind: 'anime',
+      ai: 'off',
+      suggestions: [
+        { answer: 'Black Clover', hint: 'Anime · 2017 · Studio Pierrot', source: 'AniList' },
+      ],
+    })
+    const onPick = vi.fn()
+    const { rerender } = render(
+      <AnswerSuggestions
+        title="TVアニメ「ブラッククローバー」"
+        categories={[]}
+        onPick={onPick}
+        auto
+        answerEmpty
+      />
+    )
+    expect(suggest).not.toHaveBeenCalled()
+
+    rerender(
+      <AnswerSuggestions
+        title="TVアニメ「ブラッククローバー」"
+        categories={['animes']}
+        onPick={onPick}
+        auto
+        answerEmpty
+      />
+    )
+    expect(await screen.findByRole('button', { name: /Black Clover/ })).toBeTruthy()
+    expect(suggest).toHaveBeenCalledTimes(1)
+    expect(onPick).toHaveBeenCalledWith('Black Clover', 'Anime · 2017 · Studio Pierrot')
+  })
+
+  it('en automatique, ne remplace pas une réponse déjà saisie', async () => {
+    suggest.mockResolvedValue({
+      query: 'x',
+      kind: 'anime',
+      ai: 'off',
+      suggestions: [{ answer: 'Black Clover', source: 'AniList' }],
+    })
+    const onPick = vi.fn()
+    render(<AnswerSuggestions title="x" categories={['animes']} onPick={onPick} auto />)
+    expect(await screen.findByRole('button', { name: /Black Clover/ })).toBeTruthy()
+    expect(onPick).not.toHaveBeenCalled()
+  })
 })

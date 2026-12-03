@@ -21,6 +21,7 @@ import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
 import CategorySelector from '@/components/editor/CategorySelector'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
+import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { questionSchema, type QuestionFormData } from '@/schemas/questionSchema'
 
@@ -92,6 +93,7 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
       answer: '',
       hint: '',
       startTime: '',
+      endTime: '',
       categories: [],
     },
   })
@@ -366,6 +368,7 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
         answer: data.answer,
         hint: data.hint || undefined,
         startTime: toStartTime(data.startTime),
+        endTime: toStartTime(data.endTime),
         duration: await resolveDuration(data.mediaUrl),
       }
 
@@ -422,6 +425,7 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
         answer: data.answer,
         hint: data.hint || undefined,
         startTime: toStartTime(data.startTime),
+        endTime: toStartTime(data.endTime),
         duration:
           data.mediaUrl === originalQuestion.mediaUrl && originalQuestion.duration
             ? originalQuestion.duration
@@ -520,6 +524,7 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
       answer: question.answer,
       hint: question.hint || '',
       startTime: isValidStartTime(question.startTime) ? formatTimecode(question.startTime) : '',
+      endTime: isValidStartTime(question.endTime) ? formatTimecode(question.endTime) : '',
       categories: questionCategories,
     })
 
@@ -785,11 +790,33 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
                         )}
                         {youtubeThumbnail && youtubeValid && (
                           <div className={styles.youtubeMetadataPreview}>
-                            <img
-                              src={youtubeThumbnail}
-                              alt="YouTube thumbnail"
-                              className={styles.youtubeThumbnailPreview}
-                            />
+                            {extractYouTubeId(watchedMediaUrl) ? (
+                              <div className={styles.extractPicker}>
+                                <ExtractRangePicker
+                                  videoId={extractYouTubeId(watchedMediaUrl) as string}
+                                  startText={watch('startTime') ?? ''}
+                                  endText={watch('endTime') ?? ''}
+                                  onStartChange={(text) =>
+                                    setValue('startTime', text, {
+                                      shouldValidate: true,
+                                      shouldDirty: true,
+                                    })
+                                  }
+                                  onEndChange={(text) =>
+                                    setValue('endTime', text, {
+                                      shouldValidate: true,
+                                      shouldDirty: true,
+                                    })
+                                  }
+                                />
+                              </div>
+                            ) : (
+                              <img
+                                src={youtubeThumbnail}
+                                alt="YouTube thumbnail"
+                                className={styles.youtubeThumbnailPreview}
+                              />
+                            )}
                             {youtubeTitle && (
                               <div className={styles.youtubeTitlePreview}>
                                 <strong>
@@ -866,10 +893,29 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
                         <span>{errors.startTime.message}</span>
                       </div>
                     )}
+                  </label>
+
+                  <label>
+                    Fin de l'extrait (optionnel)
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      {...register('endTime')}
+                      placeholder="Vide : jusqu'à la fin de la vidéo"
+                      className={errors.endTime ? styles.inputError : ''}
+                    />
+                    {errors.endTime && (
+                      <div className={styles.youtubeErrorMessage}>
+                        <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
+                          ⚠️
+                        </span>
+                        <span>{errors.endTime.message}</span>
+                      </div>
+                    )}
                     <span className={styles.youtubeHint} data-testid="editor-duration">
                       {youtubeDuration?.url === watchedMediaUrl
-                        ? `Durée de la vidéo : ${formatTimecode(youtubeDuration.seconds)}. En partie, l'extrait démarre au hasard entre ce début et la fin de la vidéo moins le chrono.`
-                        : "En partie, l'extrait démarre au hasard entre ce début et la fin de la vidéo moins le chrono."}
+                        ? `Durée de la vidéo : ${formatTimecode(youtubeDuration.seconds)}. En partie, l'extrait démarre au hasard entre le début et la fin choisis, moins le chrono.`
+                        : "En partie, l'extrait démarre au hasard entre le début et la fin choisis, moins le chrono."}
                     </span>
                   </label>
 
@@ -1007,6 +1053,11 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
                               {isValidStartTime(question.startTime) && question.startTime > 0 && (
                                 <div className={styles.questionHintCompact}>
                                   Début : {formatTimecode(question.startTime)}
+                                </div>
+                              )}
+                              {isValidStartTime(question.endTime) && (
+                                <div className={styles.questionHintCompact}>
+                                  Fin : {formatTimecode(question.endTime)}
                                 </div>
                               )}
                             </div>

@@ -2,8 +2,12 @@ import styles from '@/pages/EditorPage/VideoImportPage.module.scss'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
+import { ExternalLink, Loader2, Plus, Trash2, TriangleAlert } from 'lucide-react'
+import ds from '@/styles/shared/DesignSystem.module.scss'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
+import BackLink from '@/components/common/BackLink'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
+import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
 import {
   isYouTubePlaylistUrl,
   isYouTubeUrl,
@@ -25,7 +29,20 @@ interface VideoWithAnswer {
   answer: string
   hint?: string
   startTimeText: string // Début de l'extrait saisi en « mm:ss » ou en secondes
+  endTimeText: string // Fin de l'extrait, même format ; vide = jusqu'à la fin de la vidéo
+  duration?: number // Durée lue par le lecteur de l'éditeur (secondes)
   selected: boolean
+}
+
+/**
+ * Fin de l'extrait saisie : undefined si vide, null si invalide (format, ou pas après
+ * le début), sinon les secondes.
+ */
+function parseEndTime(video: Pick<VideoWithAnswer, 'startTimeText' | 'endTimeText'>) {
+  if (!video.endTimeText.trim()) return undefined
+  const end = parseTimecode(video.endTimeText)
+  const start = parseTimecode(video.startTimeText) ?? 0
+  return end !== null && end > start ? end : null
 }
 
 /**
@@ -44,7 +61,6 @@ export default function VideoImportPage() {
   const [videos, setVideos] = useState<VideoWithAnswer[]>([])
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([])
-  const [editingIndex, setEditingIndex] = useState<number | null>(null)
   const [isPlaylist, setIsPlaylist] = useState(false)
   const [isImporting, setIsImporting] = useState(false)
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0 })
@@ -126,6 +142,7 @@ export default function VideoImportPage() {
             selected: true,
             hint: undefined,
             startTimeText: defaultStartTimeText(video.videoUrl),
+            endTimeText: '',
           }))
 
           setVideos(videosWithAnswers)
@@ -133,7 +150,6 @@ export default function VideoImportPage() {
           // et les cases de la playlist disparaissaient avec lui
           setIsPlaylist(true)
           setVideoUrl('') // Réinitialiser l'URL après chargement
-          setEditingIndex(null) // Réinitialiser l'édition
           toast.success(`${playlistVideos.length} vidéo(s) chargée(s)`)
         } else {
           // Mode vidéo unique
@@ -168,16 +184,17 @@ export default function VideoImportPage() {
             videoUrl: url,
             title: metadata.title,
             thumbnailUrl: metadata.thumbnailUrl,
-            answer: metadata.title,
+            // Vide : la suggestion la remplit dès qu'une catégorie est choisie
+            answer: '',
             selected: true,
             hint: undefined,
             startTimeText: defaultStartTimeText(url),
+            endTimeText: '',
           }
 
           setVideos([singleVideo])
           setIsPlaylist(false)
           setVideoUrl('') // Réinitialiser l'URL après chargement
-          setEditingIndex(null) // Réinitialiser l'édition
           toast.success('Vidéo chargée')
         }
       } catch (error) {
@@ -232,13 +249,8 @@ export default function VideoImportPage() {
     toast.success('Toutes les vidéos désélectionnées')
   }
 
-  const handleEditAnswer = (index: number, answer: string, hint?: string) => {
-    if (videos[index] && parseTimecode(videos[index].startTimeText) === null) {
-      toast.error("Début de l'extrait invalide : utilisez mm:ss ou un nombre de secondes")
-      return
-    }
-    setVideos((prev) => prev.map((video, i) => (i === index ? { ...video, answer, hint } : video)))
-    setEditingIndex(null)
+  const updateVideo = (index: number, patch: Partial<VideoWithAnswer>) => {
+    setVideos((prev) => prev.map((video, i) => (i === index ? { ...video, ...patch } : video)))
   }
 
   const handleRemoveVideo = (index: number) => {
@@ -249,11 +261,6 @@ export default function VideoImportPage() {
       onConfirm: () => {
         setConfirmState({ type: null, message: '', onConfirm: () => {} })
         setVideos((prev) => prev.filter((_, i) => i !== index))
-        if (editingIndex === index) {
-          setEditingIndex(null)
-        } else if (editingIndex !== null && editingIndex > index) {
-          setEditingIndex(editingIndex - 1)
-        }
         toast.success('Vidéo retirée')
       },
     })
@@ -275,6 +282,11 @@ export default function VideoImportPage() {
     const invalidStartTime = videosToImport.find((v) => parseTimecode(v.startTimeText) === null)
     if (invalidStartTime) {
       toast.error(`Début de l'extrait invalide pour "${invalidStartTime.title}"`)
+      return
+    }
+    const invalidEndTime = videosToImport.find((v) => parseEndTime(v) === null)
+    if (invalidEndTime) {
+      toast.error(`Fin de l'extrait invalide pour "${invalidEndTime.title}"`)
       return
     }
 
@@ -316,6 +328,8 @@ export default function VideoImportPage() {
             answer: video.answer,
             hint: video.hint,
             startTime: parseTimecode(video.startTimeText) ?? 0,
+            ...(parseEndTime(video) ? { endTime: parseEndTime(video) as number } : {}),
+            ...(video.duration ? { duration: video.duration } : {}),
           }
           await QuestionService.addQuestion(newQuestion)
           newQuestions.push(newQuestion)
@@ -356,7 +370,6 @@ export default function VideoImportPage() {
           setVideos([])
           setIsPlaylist(false)
           setVideoUrl('')
-          setEditingIndex(null)
           setSelectedCategories([])
           toast.success('Liste effacée')
         },
@@ -390,34 +403,175 @@ export default function VideoImportPage() {
     [videos]
   )
 
+  const categoriesField = (
+    <div className={styles.field} role="group" aria-labelledby="video-import-categories-title">
+      <span id="video-import-categories-title" className={styles.fieldLabel}>
+        {isPlaylist ? 'Catégories (pour toutes les vidéos)' : 'Catégorie'}
+      </span>
+      <div className={styles.chips}>
+        {categories.map((cat) => {
+          const active = selectedCategories.includes(cat.id)
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              className={`${ds.chip} ${active ? ds.chipActive : ''} ${styles.chip}`}
+              aria-pressed={active}
+              onClick={() => toggleCategory(cat.id)}
+            >
+              {cat.emoji && <span aria-hidden="true">{cat.emoji}</span>}
+              {cat.name}
+            </button>
+          )
+        })}
+      </div>
+      {selectedCategories.length === 0 && (
+        <span className={styles.fieldHelp}>
+          {isPlaylist
+            ? 'Choisis au moins une catégorie pour pouvoir importer.'
+            : 'Choisis une catégorie : la réponse sera proposée automatiquement.'}
+        </span>
+      )}
+    </div>
+  )
+
+  const renderFields = (video: VideoWithAnswer, index: number) => {
+    const fieldId = `video-${video.videoId}`
+    const startTimeInvalid = parseTimecode(video.startTimeText) === null
+    const endTimeInvalid = !startTimeInvalid && parseEndTime(video) === null
+    return (
+      <div className={styles.fields}>
+        <div className={styles.field}>
+          <label htmlFor={`${fieldId}-answer`} className={styles.fieldLabel}>
+            Réponse
+          </label>
+          <input
+            id={`${fieldId}-answer`}
+            type="text"
+            className={ds.input}
+            value={video.answer}
+            onChange={(e) => updateVideo(index, { answer: e.target.value })}
+            placeholder="Ce que les joueurs doivent taper"
+          />
+          <AnswerSuggestions
+            title={video.title}
+            categories={selectedCategories}
+            auto={!isPlaylist}
+            answerEmpty={!video.answer.trim()}
+            onPick={(answer, hint) => updateVideo(index, { answer, hint })}
+          />
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor={`${fieldId}-hint`} className={styles.fieldLabel}>
+            Indice <span className={styles.optional}>(facultatif)</span>
+          </label>
+          <input
+            id={`${fieldId}-hint`}
+            type="text"
+            className={ds.input}
+            value={video.hint || ''}
+            onChange={(e) => updateVideo(index, { hint: e.target.value || undefined })}
+            placeholder="Ex. Anime · 2017 · Pierrot"
+          />
+        </div>
+
+        <div className={styles.fieldRow}>
+          <div className={styles.field}>
+            <label htmlFor={`${fieldId}-start`} className={styles.fieldLabel}>
+              Début de l'extrait
+            </label>
+            <input
+              id={`${fieldId}-start`}
+              type="text"
+              inputMode="numeric"
+              className={ds.input}
+              value={video.startTimeText}
+              onChange={(e) => updateVideo(index, { startTimeText: e.target.value })}
+              placeholder="0:00"
+              aria-invalid={startTimeInvalid}
+              aria-describedby={`${fieldId}-start-help`}
+            />
+            <span
+              id={`${fieldId}-start-help`}
+              className={startTimeInvalid ? styles.fieldError : styles.fieldHelp}
+            >
+              {startTimeInvalid ? 'Format attendu : mm:ss ou secondes.' : 'mm:ss'}
+            </span>
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor={`${fieldId}-end`} className={styles.fieldLabel}>
+              Fin de l'extrait <span className={styles.optional}>(facultatif)</span>
+            </label>
+            <input
+              id={`${fieldId}-end`}
+              type="text"
+              inputMode="numeric"
+              className={ds.input}
+              value={video.endTimeText}
+              onChange={(e) => updateVideo(index, { endTimeText: e.target.value })}
+              placeholder="Fin de la vidéo"
+              aria-invalid={endTimeInvalid}
+              aria-describedby={`${fieldId}-end-help`}
+            />
+            <span
+              id={`${fieldId}-end-help`}
+              className={endTimeInvalid ? styles.fieldError : styles.fieldHelp}
+            >
+              {endTimeInvalid ? 'Après le début, en mm:ss ou secondes.' : 'Vide : jusqu’au bout.'}
+            </span>
+          </div>
+        </div>
+        <p className={styles.fieldHelp}>
+          Chaque partie tire au hasard un départ entre le début et la fin de l’extrait.
+        </p>
+      </div>
+    )
+  }
+
+  const renderVideoSummary = (video: VideoWithAnswer) => (
+    <div className={styles.videoSummary}>
+      <img src={video.thumbnailUrl} alt="" className={styles.videoThumbnail} />
+      {renderVideoTitle(video)}
+    </div>
+  )
+
+  const renderVideoTitle = (video: VideoWithAnswer) => (
+    <div className={styles.videoTitleWrapper}>
+      <span className={styles.videoTitle} title={video.title}>
+        {video.title}
+      </span>
+      <a
+        href={video.videoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.videoExternalLink}
+        title="Ouvrir sur YouTube"
+        aria-label="Ouvrir la vidéo sur YouTube"
+      >
+        <ExternalLink size={16} aria-hidden="true" />
+      </a>
+    </div>
+  )
+
   return (
     <div className={styles.videoImportPage}>
       <header className={styles.videoImportHeader}>
-        <button className={styles.backButton} onClick={handleCancel} title="Retour à l'éditeur">
-          <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>◀️</span> Retour
-        </button>
-        <h1 className={styles.headerTitle}>Importer une vidéo YouTube</h1>
+        <BackLink to="/editor" label="Éditeur" />
+        <h1 className={styles.headerTitle}>Importer depuis YouTube</h1>
       </header>
 
       <div className={styles.videoImportContent}>
-        <div className={styles.playlistInputSection}>
-          <div className={styles.inputSectionHeader}>
-            <label htmlFor="youtube-url-input">URL YouTube :</label>
-            {videos.length > 0 && (
-              <button
-                className={styles.clearButton}
-                onClick={handleClearVideos}
-                title="Effacer toutes les vidéos chargées"
-                aria-label="Effacer toutes les vidéos"
-              >
-                <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>🗑️</span> Effacer
-              </button>
-            )}
-          </div>
+        <section className={styles.field}>
+          <label htmlFor="youtube-url-input" className={styles.fieldLabel}>
+            Lien d'une vidéo ou d'une playlist
+          </label>
           <div className={styles.inputRow}>
             <input
               id="youtube-url-input"
               type="text"
+              className={ds.input}
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               onKeyDown={(e) => {
@@ -426,313 +580,164 @@ export default function VideoImportPage() {
                   handleLoadVideo()
                 }
               }}
-              placeholder="https://www.youtube.com/watch?v=... ou https://www.youtube.com/playlist?list=..."
+              placeholder="https://www.youtube.com/watch?v=…"
               disabled={loading}
-              aria-label="URL YouTube"
             />
             <button
-              className={styles.loadButton}
-            onClick={handleLoadVideo}
-            disabled={loading || !videoUrl.trim()}
-            aria-label="Charger la vidéo ou playlist"
-          >
-            {loading ? (
-              <span className={styles.spinner} style={{ fontSize: '16px' }}>
-                ⏳
-              </span>
-            ) : (
-              <span style={{ fontSize: '16px' }}>➕</span>
-            )}
-            {loading ? 'Chargement...' : 'Charger'}
-          </button>
-          </div>
-        </div>
-
-        {videos.length > 0 && (
-          <>
-            <div
-              className={styles.categoriesSelection}
-              role="group"
-              aria-labelledby="video-import-categories-title"
+              type="button"
+              className={`${ds.btn} ${ds.btnSecondary} ${ds.btnIcon}`}
+              onClick={handleLoadVideo}
+              disabled={loading || !videoUrl.trim()}
             >
-              <span id="video-import-categories-title" className={styles.categoriesTitle}>
-                Catégories :
-              </span>
-              <div className={styles.categoriesCheckboxes}>
-                {categories.map((cat) => (
-                  <label key={cat.id} className={styles.categoryCheckbox}>
-                    <input
-                      type="checkbox"
-                      checked={selectedCategories.includes(cat.id)}
-                      onChange={() => toggleCategory(cat.id)}
-                    />
-                    <span>{cat.name}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
+              {loading ? (
+                <Loader2 size={18} className={styles.spinner} aria-hidden="true" />
+              ) : (
+                <Plus size={18} aria-hidden="true" />
+              )}
+              {loading ? 'Chargement…' : 'Charger'}
+            </button>
+            {videos.length > 0 && (
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnTertiary} ${ds.btnIcon}`}
+                onClick={handleClearVideos}
+                title="Effacer toutes les vidéos chargées"
+              >
+                <Trash2 size={18} aria-hidden="true" /> Effacer
+              </button>
+            )}
+          </div>
+          {videos.length === 0 && (
+            <span className={styles.fieldHelp}>
+              Colle le lien : la vidéo se charge toute seule.
+            </span>
+          )}
+        </section>
 
-            <div className={styles.videosList}>
+        {videos.length > 0 && !isPlaylist && (
+          <section className={styles.singleCard} aria-label="Vidéo à importer">
+            <div className={styles.videoSummary}>
+              <ExtractRangePicker
+                videoId={videos[0].videoId}
+                startText={videos[0].startTimeText}
+                endText={videos[0].endTimeText}
+                onStartChange={(startTimeText) => updateVideo(0, { startTimeText })}
+                onEndChange={(endTimeText) => updateVideo(0, { endTimeText })}
+                onDuration={(duration) => updateVideo(0, { duration })}
+              />
+              {renderVideoTitle(videos[0])}
+            </div>
+            <div className={styles.fields}>
+              {categoriesField}
+              {renderFields(videos[0], 0)}
+            </div>
+          </section>
+        )}
+
+        {videos.length > 0 && isPlaylist && (
+          <>
+            {categoriesField}
+            <section className={styles.videosList}>
               <div className={styles.videosListHeader}>
-                <h3>
-                  {isPlaylist
-                    ? `Vidéos (${selectedVideosCount}/${videos.length} sélectionnées${videosWithoutAnswer > 0 ? `, ${videosWithoutAnswer} sans réponse` : ''})`
-                    : 'Vidéo à importer'}
-                </h3>
-                {isPlaylist && videos.length > 0 && (
-                  <div className={styles.selectAllButtons}>
-                    {!allSelected && (
-                      <button
-                        className={styles.selectAllButton}
-                        onClick={handleSelectAll}
-                        title="Sélectionner toutes les vidéos"
-                        aria-label="Sélectionner toutes les vidéos"
-                      >
-                        Tout sélectionner
-                      </button>
-                    )}
-                    {!noneSelected && (
-                      <button
-                        className={styles.deselectAllButton}
-                        onClick={handleDeselectAll}
-                        title="Désélectionner toutes les vidéos"
-                        aria-label="Désélectionner toutes les vidéos"
-                      >
-                        Tout désélectionner
-                      </button>
-                    )}
-                  </div>
-                )}
+                <h2 className={styles.sectionTitle}>
+                  {`${selectedVideosCount}/${videos.length} vidéos sélectionnées`}
+                  {videosWithoutAnswer > 0 && (
+                    <span className={styles.sectionWarning}>
+                      {` · ${videosWithoutAnswer} sans réponse`}
+                    </span>
+                  )}
+                </h2>
+                <div className={styles.selectAllButtons}>
+                  {!allSelected && (
+                    <button
+                      type="button"
+                      className={`${ds.btn} ${ds.btnTertiary}`}
+                      onClick={handleSelectAll}
+                    >
+                      Tout sélectionner
+                    </button>
+                  )}
+                  {!noneSelected && (
+                    <button
+                      type="button"
+                      className={`${ds.btn} ${ds.btnTertiary}`}
+                      onClick={handleDeselectAll}
+                    >
+                      Tout désélectionner
+                    </button>
+                  )}
+                </div>
               </div>
-              <div className={`${styles.videosGrid} ${!isPlaylist ? styles.singleVideo : ''}`}>
+              <ul className={styles.videosGrid}>
                 {videos.map((video, index) => (
-                  <div
+                  <li
                     key={video.videoId}
                     className={`${styles.videoItem} ${!video.selected ? styles.unselected : ''}`}
                   >
-                    {isPlaylist && (
-                      <div className={styles.videoHeader}>
-                        <label className={styles.videoCheckbox}>
-                          <input
-                            type="checkbox"
-                            checked={video.selected}
-                            onChange={() => handleToggleVideo(index)}
-                            aria-label={`Importer « ${video.title} »`}
-                          />
-                        </label>
-                        <img
-                          src={video.thumbnailUrl}
-                          alt={video.title}
-                          className={styles.videoThumbnail}
+                    <div className={styles.videoItemHeader}>
+                      <label className={styles.videoCheckbox}>
+                        <input
+                          type="checkbox"
+                          checked={video.selected}
+                          onChange={() => handleToggleVideo(index)}
+                          aria-label={`Importer « ${video.title} »`}
                         />
-                      </div>
-                    )}
-
-                    {!isPlaylist && (
-                      <div className={styles.videoHeaderSingle}>
-                        <img
-                          src={video.thumbnailUrl}
-                          alt={video.title}
-                          className={styles.videoThumbnail}
-                        />
-                      </div>
-                    )}
-
-                    <div className={styles.videoInfo}>
-                      {isPlaylist && (
-                        <button
-                          className={styles.removeVideoButton}
-                          onClick={() => handleRemoveVideo(index)}
-                          title="Retirer cette vidéo"
-                        >
-                          <span style={{ fontSize: '16px' }}>🗑️</span>
-                        </button>
-                      )}
-
-                      <div className={styles.videoTitleWrapper}>
-                        <div className={styles.videoTitle} title={video.title}>
-                          {video.title}
-                        </div>
-                        <a
-                          href={video.videoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.videoExternalLink}
-                          title="Ouvrir sur YouTube"
-                          aria-label="Ouvrir la vidéo sur YouTube"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <span style={{ fontSize: '16px' }}>🔗</span>
-                        </a>
-                      </div>
-
-                      {!video.answer.trim() && video.selected && (
-                        <div
-                          className={styles.videoWarning}
-                          title="Cette vidéo n'a pas de réponse et ne sera pas importée"
-                        >
-                          <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>⚠️</span> Aucune
-                          réponse
-                        </div>
-                      )}
-
-                      {editingIndex === index ? (
-                        <div className={styles.videoEditForm}>
-                          <input
-                            type="text"
-                            value={video.answer}
-                            onChange={(e) => {
-                              const newVideos = [...videos]
-                              newVideos[index].answer = e.target.value
-                              setVideos(newVideos)
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault()
-                                handleEditAnswer(index, video.answer, video.hint)
-                              } else if (e.key === 'Escape') {
-                                e.preventDefault()
-                                setEditingIndex(null)
-                              }
-                            }}
-                            placeholder="Réponse"
-                            autoFocus
-                            aria-label="Réponse"
-                          />
-                          <input
-                            type="text"
-                            value={video.hint || ''}
-                            onChange={(e) => {
-                              const newVideos = [...videos]
-                              newVideos[index].hint = e.target.value || undefined
-                              setVideos(newVideos)
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault()
-                                handleEditAnswer(index, video.answer, video.hint)
-                              } else if (e.key === 'Escape') {
-                                e.preventDefault()
-                                setEditingIndex(null)
-                              }
-                            }}
-                            placeholder="Indice (optionnel)"
-                            aria-label="Indice (optionnel)"
-                          />
-                          <AnswerSuggestions
-                            title={video.title}
-                            categories={selectedCategories}
-                            onPick={(answer, hint) =>
-                              setVideos((prev) =>
-                                prev.map((v, i) => (i === index ? { ...v, answer, hint } : v))
-                              )
-                            }
-                          />
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            value={video.startTimeText}
-                            onChange={(e) => {
-                              const startTimeText = e.target.value
-                              setVideos((prev) =>
-                                prev.map((v, i) => (i === index ? { ...v, startTimeText } : v))
-                              )
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault()
-                                handleEditAnswer(index, video.answer, video.hint)
-                              } else if (e.key === 'Escape') {
-                                e.preventDefault()
-                                setEditingIndex(null)
-                              }
-                            }}
-                            placeholder="Début de l'extrait (mm:ss ou secondes)"
-                            aria-label="Début de l'extrait (mm:ss ou secondes)"
-                          />
-                          <div className={styles.editActions}>
-                            <button
-                              className={styles.saveEditButton}
-                              onClick={() => handleEditAnswer(index, video.answer, video.hint)}
-                              title="Valider (Entrée)"
-                              aria-label="Valider"
-                            >
-                              <span style={{ fontSize: '16px' }}>✅</span>
-                            </button>
-                            <button
-                              className={styles.cancelEditButton}
-                              onClick={() => setEditingIndex(null)}
-                              title="Annuler (Échap)"
-                              aria-label="Annuler"
-                            >
-                              <span style={{ fontSize: '16px' }}>✕</span>
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className={styles.videoAnswer}>
-                          <div className={styles.answerText}>
-                            <strong>Réponse :</strong> {video.answer || <em>Aucune réponse</em>}
-                          </div>
-                          {video.hint && (
-                            <div className={styles.hintText}>
-                              <strong>Indice :</strong> {video.hint}
-                            </div>
-                          )}
-                          <div className={styles.hintText}>
-                            <strong>Début :</strong> {video.startTimeText || '0:00'}
-                          </div>
-                          <button
-                            className={styles.editAnswerButton}
-                            onClick={() => setEditingIndex(index)}
-                            title="Modifier la réponse"
-                          >
-                            <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>✏️</span>{' '}
-                            Modifier
-                          </button>
-                        </div>
-                      )}
+                        Importer
+                      </label>
+                      <button
+                        type="button"
+                        className={`${ds.btn} ${ds.btnTertiary} ${styles.removeVideoButton}`}
+                        onClick={() => handleRemoveVideo(index)}
+                        aria-label={`Retirer « ${video.title} »`}
+                        title="Retirer cette vidéo"
+                      >
+                        <Trash2 size={16} aria-hidden="true" />
+                      </button>
                     </div>
-                  </div>
+                    {renderVideoSummary(video)}
+                    {!video.answer.trim() && video.selected && (
+                      <p className={styles.videoWarning}>
+                        <TriangleAlert size={16} aria-hidden="true" /> Sans réponse, elle ne sera
+                        pas importée.
+                      </p>
+                    )}
+                    {video.selected && renderFields(video, index)}
+                  </li>
                 ))}
-              </div>
-            </div>
-
-            <div className={styles.videoImportFooter}>
-              {isImporting && (
-                <div className={styles.importProgress}>
-                  <span className={styles.spinner} style={{ fontSize: '16px' }}>
-                    ⏳
-                  </span>
-                  <span>
-                    Importation en cours... {importProgress.current}/{importProgress.total}
-                  </span>
-                </div>
-              )}
-              <button className={styles.footerCancelButton} onClick={handleCancel} disabled={isImporting}>
-                Annuler
-              </button>
-              <button
-                className={styles.importButton}
-                onClick={handleImport}
-                disabled={
-                  isImporting || selectedCategories.length === 0 || selectedVideos.length === 0
-                }
-                aria-label={`Importer ${selectedVideos.length} vidéo(s)`}
-              >
-                {isImporting ? (
-                  <>
-                    <span className={styles.spinner} style={{ fontSize: '16px' }}>
-                      ⏳
-                    </span>
-                    Importation...
-                  </>
-                ) : (
-                  `Importer ${selectedVideos.length} vidéo(s)`
-                )}
-              </button>
-            </div>
+              </ul>
+            </section>
           </>
+        )}
+
+        {videos.length > 0 && (
+          <div className={styles.videoImportFooter}>
+            {isImporting && (
+              <p className={styles.importProgress} role="status">
+                <Loader2 size={18} className={styles.spinner} aria-hidden="true" />
+                Importation… {importProgress.current}/{importProgress.total}
+              </p>
+            )}
+            <button
+              type="button"
+              className={`${ds.btn} ${ds.btnSecondary}`}
+              onClick={handleCancel}
+              disabled={isImporting}
+            >
+              Annuler
+            </button>
+            <button
+              type="button"
+              className={`${ds.btn} ${ds.btnPrimary}`}
+              onClick={handleImport}
+              disabled={
+                isImporting || selectedCategories.length === 0 || selectedVideos.length === 0
+              }
+            >
+              {isPlaylist
+                ? `Importer ${selectedVideos.length} vidéo${selectedVideos.length > 1 ? 's' : ''}`
+                : 'Importer la vidéo'}
+            </button>
+          </div>
         )}
       </div>
 

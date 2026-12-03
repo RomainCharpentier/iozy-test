@@ -563,6 +563,16 @@
   align-items: flex-start;
 }
 
+/* Avec le lecteur de l'extrait : la vidéo en pleine largeur, le titre au-dessus */
+.youtubeMetadataPreview:has(> .extractPicker) {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+
+.extractPicker {
+  width: 100%;
+}
+
 .youtubeThumbnailPreview {
   width: 120px;
   border-radius: 0.5rem;

@@ -7,7 +7,8 @@ import {
   sanitizeQuestionsStartTime,
   withStartFractions,
   parseYouTubeLengthSeconds,
-  isValidDuration
+  isValidDuration,
+  isValidEndTime
 } from './questionMedia.js';
 
 describe('questionMedia - startTime', () => {
@@ -75,5 +76,27 @@ describe('questionMedia - durée', () => {
     ]);
     assert.strictEqual(valid.duration, 213);
     assert.ok(!('duration' in invalid));
+  });
+});
+
+describe('questionMedia - fin de l’extrait', () => {
+  test('la fin doit suivre le début', () => {
+    assert.ok(isValidEndTime(90, 30));
+    assert.ok(isValidEndTime(90));
+    assert.ok(!isValidEndTime(30, 30));
+    assert.ok(!isValidEndTime(20, 30));
+    assert.ok(!isValidEndTime(0));
+    assert.ok(!isValidEndTime(12.5));
+  });
+
+  test('fin invalide retirée, fin valide conservée', () => {
+    const [valid, before, wrong] = sanitizeQuestionsStartTime([
+      { id: 'a', startTime: 10, endTime: 95 },
+      { id: 'b', startTime: 60, endTime: 40 },
+      { id: 'c', endTime: 'fin' }
+    ]);
+    assert.strictEqual(valid.endTime, 95);
+    assert.ok(!('endTime' in before));
+    assert.ok(!('endTime' in wrong));
   });
 });

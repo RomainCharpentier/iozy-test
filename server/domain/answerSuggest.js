@@ -64,9 +64,12 @@ const WORK_END_RE =
 export function cleanVideoTitle(title, kind = 'other') {
   let text = String(title || '');
   // Chaînes japonaises officielles : « 「Œuvre」ノンクレジットOP映像｜Artiste「Chanson」 »,
-  // le nom de l'œuvre est entre les premiers crochets
-  const lead = kind !== 'song' && text.match(/^\s*[「『]([^」』]+)[」』]/);
-  if (lead && lead[1].trim()) return lead[1].trim();
+  // « TVアニメ「Œuvre」2nd Season… », « 劇場版『Œuvre』… » : le nom de l'œuvre est
+  // entre les premiers crochets, quand rien d'autre qu'un « TVアニメ » ne les précède
+  const lead = kind !== 'song' && text.match(/^\s*([^「『]*)[「『]([^」』]+)[」』]/);
+  if (lead && lead[2].trim() && !/[a-z0-9]/i.test(lead[1].replace(/ｔｖ|tv/gi, ''))) {
+    return lead[2].trim();
+  }
   // Contenu entre crochets ou parenthèses : presque toujours de l'habillage
   text = text.replace(/[[(【「『][^\])】」』]*[\])】」』]/g, ' ');
   // Invités d'une chanson : « ft. », « feat. »

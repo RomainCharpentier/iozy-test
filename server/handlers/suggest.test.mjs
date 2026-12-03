@@ -246,3 +246,19 @@ describe('IA : réglage et requête', () => {
     assert.strictEqual(await empty({ title: 't', categoryNames: [], candidates: [], examples: [] }), null);
   });
 });
+
+describe('rankAniListMedia', () => {
+  test('les séries et films passent avant les spéciaux, l’ordre d’AniList restant sinon', async () => {
+    const { rankAniListMedia } = await import('../infrastructure/referenceSources.js');
+    const media = [
+      { title: { english: 'Black Clover: Jump Festa 2016 Special' }, format: 'SPECIAL' },
+      { title: { english: 'Black Clover' }, format: 'TV' },
+      { title: { english: 'Black Clover: Sword of the Wizard King' }, format: 'MOVIE' },
+      { title: { english: 'Black Clover Mahou Tei' }, format: 'ONA' },
+    ];
+    assert.deepStrictEqual(
+      rankAniListMedia(media).map((m) => m.title.english),
+      ['Black Clover', 'Black Clover: Sword of the Wizard King', 'Black Clover Mahou Tei']
+    );
+  });
+});

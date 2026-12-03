@@ -10,7 +10,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { isValidDuration, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
+import { isValidDuration, isValidEndTime, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -87,6 +87,12 @@ function assertValidStartTime(question) {
   if (question.duration !== undefined && !isValidDuration(question.duration)) {
     throw new InvalidQuestionsDataError(
       `duration doit être un nombre de secondes entre 0 et ${START_TIME_MAX}`
+    );
+  }
+  // Fin de l'extrait (choisie dans l'éditeur) : après le début, dans les mêmes bornes
+  if (question.endTime !== undefined && !isValidEndTime(question.endTime, question.startTime)) {
+    throw new InvalidQuestionsDataError(
+      `endTime doit être un entier de secondes après startTime, jusqu'à ${START_TIME_MAX}`
     );
   }
 }

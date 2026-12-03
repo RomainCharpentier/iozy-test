@@ -73,16 +73,19 @@ describe("Libellés de l'éditeur", () => {
       </MemoryRouter>
     )
 
-    fireEvent.change(screen.getByLabelText('URL YouTube'), {
+    fireEvent.change(screen.getByLabelText("Lien d'une vidéo ou d'une playlist"), {
       target: { value: 'https://example.com/playlist' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Charger la vidéo ou playlist' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Charger' }))
 
     expect(await screen.findByRole('checkbox', { name: 'Importer « Générique A »' })).toBeTruthy()
     expect(await screen.findByRole('checkbox', { name: 'Importer « Générique B »' })).toBeTruthy()
 
-    const group = screen.getByRole('group', { name: 'Catégories :' })
-    expect(group.querySelector('input[type="checkbox"]')).toBeTruthy()
+    const group = screen.getByRole('group', { name: 'Catégories (pour toutes les vidéos)' })
+    expect(group.querySelector('button[aria-pressed="false"]')).toBeTruthy()
+    // Chaque vidéo a ses champs nommés, sans mode d'édition à ouvrir
+    expect(screen.getAllByLabelText('Réponse')).toHaveLength(2)
+    expect(screen.getAllByLabelText("Début de l'extrait")).toHaveLength(2)
   })
 
   it('relie le libellé « Catégorie » au sélecteur de catégories du formulaire', async () => {

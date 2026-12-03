@@ -33,6 +33,8 @@ describe('Aide au nommage : nettoyage du titre de la vidéo', () => {
     ['Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)', 'song', 'Rick Astley - Never Gonna Give You Up'],
     ['【MAD】Fullmetal Alchemist Brotherhood OP 1', 'anime', 'Fullmetal Alchemist Brotherhood'],
     ['「紫雲寺家の子供たち」ノンクレジットOP映像｜NACHERRY「ハニーレモン」', 'anime', '紫雲寺家の子供たち'],
+    ['TVアニメ「ブラッククローバー」2nd Seasonノンクレジットオープニング｜Vickeblanka「Black Rover」', 'anime', 'ブラッククローバー'],
+    ['劇場版『呪術廻戦 0』ノンクレジットOP', 'anime', '呪術廻戦 0'],
     ['Death Note - Opening Full 1『the WORLD』by NIGHTMARE - Lyrics', 'anime', 'Death Note'],
     ['Dragon Ball Z - 1989 Japanese Opening - Cha-La Head Cha-La - Remastered 1440p 60fps', 'anime', 'Dragon Ball Z'],
     ['Sailor Moon OP 1 ~ Classic - 1080p HD', 'anime', 'Sailor Moon'],

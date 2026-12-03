@@ -47,11 +47,33 @@ export function sanitizeQuestionDuration(question) {
 }
 
 /**
- * Applique sanitizeQuestionStartTime (et la validation de `duration`) à une liste de questions
+ * Fin de l'extrait (secondes) valide : un point de l'extrait comme `startTime`, après
+ * le début de l'extrait s'il y en a un. Les départs sont tirés entre le début et
+ * « fin − chrono » : la manche ne joue jamais au-delà.
+ */
+export function isValidEndTime(endTime, startTime) {
+  if (!isValidStartTime(endTime) || endTime <= 0) return false;
+  return !isValidStartTime(startTime) || endTime > startTime;
+}
+
+/** Copie de la question sans `endTime` invalide (l'extrait va alors jusqu'au bout du média) */
+export function sanitizeQuestionEndTime(question) {
+  if (question === null || typeof question !== 'object' || !('endTime' in question)) {
+    return question;
+  }
+  if (isValidEndTime(question.endTime, question.startTime)) return question;
+  const { endTime: _invalidEndTime, ...rest } = question;
+  return rest;
+}
+
+/**
+ * Applique sanitizeQuestionStartTime (et la validation de `duration` et `endTime`) à une
+ * liste de questions
  */
 export function sanitizeQuestionsStartTime(questions) {
   return Array.isArray(questions)
-    ? questions.map((question) => sanitizeQuestionDuration(sanitizeQuestionStartTime(question)))
+    ? questions.map((question) =>
+      sanitizeQuestionEndTime(sanitizeQuestionDuration(sanitizeQuestionStartTime(question))))
     : questions;
 }
 

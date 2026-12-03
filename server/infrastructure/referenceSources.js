@@ -44,7 +44,7 @@ async function getJson(fetchImpl, url, init = {}) {
 }
 
 const ANILIST_QUERY = `query ($search: String) {
-  Page(perPage: 3) {
+  Page(perPage: 6) {
     media(search: $search, type: ANIME, sort: SEARCH_MATCH) {
       title { romaji english }
       seasonYear
@@ -53,6 +53,18 @@ const ANILIST_QUERY = `query ($search: String) {
     }
   }
 }`;
+
+// Spéciaux, OAV, clips : rarement l'œuvre qu'un opening illustre. Ils passent
+// après les séries et films, l'ordre d'AniList restant sinon le même.
+const MINOR_FORMATS = new Set(['SPECIAL', 'OVA', 'MUSIC', 'TV_SHORT']);
+const ANILIST_LIMIT = 3;
+
+/** Les résultats AniList, séries et films d'abord, bornés à ANILIST_LIMIT. */
+export function rankAniListMedia(media) {
+  const major = media.filter((item) => !MINOR_FORMATS.has(item?.format));
+  const minor = media.filter((item) => MINOR_FORMATS.has(item?.format));
+  return [...major, ...minor].slice(0, ANILIST_LIMIT);
+}
 
 const ANIME_FORMATS = { MOVIE: "Film d'animation", TV: 'Anime', TV_SHORT: 'Anime', OVA: 'OAV', ONA: 'Anime', SPECIAL: 'Anime' };
 
@@ -65,7 +77,7 @@ export async function searchAniList(query, { fetchImpl = globalThis.fetch, frenc
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: ANILIST_QUERY, variables: { search: query } }),
     });
-    const media = data?.data?.Page?.media || [];
+    const media = rankAniListMedia(data?.data?.Page?.media || []);
     return await Promise.all(
       media.map(async (item, index) => {
         const english = item.title?.english;

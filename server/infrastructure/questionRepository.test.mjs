@@ -205,6 +205,20 @@ describe('questionRepository', () => {
     assert.strictEqual(await fs.readFile(testFile, 'utf-8'), content);
   });
 
+  test('endTime : conservé s\'il suit le début, refusé sinon sans modifier le fichier', async () => {
+    await addQuestion({ ...q('a', 'films'), startTime: 30, endTime: 95 });
+    assert.strictEqual((await readJson()).films[0].endTime, 95);
+
+    const content = await fs.readFile(testFile, 'utf-8');
+    for (const endTime of [30, 10, 0, 1.5, '95', 86401]) {
+      await assert.rejects(
+        addQuestion({ ...q('b', 'films'), startTime: 30, endTime }),
+        InvalidQuestionsDataError
+      );
+    }
+    assert.strictEqual(await fs.readFile(testFile, 'utf-8'), content);
+  });
+
   test('un startTime invalide déjà présent ne rend pas le fichier corrompu', async () => {
     await writeRaw(JSON.stringify({ films: [{ ...q('a', 'films'), startTime: 'abc' }] }));
     const loaded = await loadQuestions();
