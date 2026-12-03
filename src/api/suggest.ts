@@ -4,6 +4,8 @@ import { apiRequest } from '@/api/client'
 export interface AnswerSuggestion {
   answer: string
   hint?: string
+  /** Champs trouvés avec la réponse (artiste, studio, année…) */
+  fields?: Record<string, string>
   source: string
 }
 

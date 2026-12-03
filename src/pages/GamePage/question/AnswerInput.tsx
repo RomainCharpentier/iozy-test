@@ -20,6 +20,18 @@ export type AnswerSaveStatus = 'empty' | 'pending' | 'saved'
 
 type RevealResult = 'correct' | 'incorrect' | 'none'
 
+/** Une ligne du résultat quand la question a plusieurs champs (titre, artiste, année…) */
+export interface RevealRow {
+  key: string
+  label: string
+  /** La bonne valeur */
+  correct: string
+  /** Ce que le joueur avait répondu (vide : rien) */
+  mine?: string
+  /** Juste ou faux ; null : champ affiché seulement, sans point */
+  ok: boolean | null
+}
+
 const REVEAL_RESULT: Record<RevealResult, { icon: ReactNode; title: string }> = {
   correct: { icon: <Check size={16} strokeWidth={3} />, title: 'Bien joué !' },
   incorrect: { icon: <X size={16} strokeWidth={3} />, title: 'Raté !' },
@@ -39,6 +51,9 @@ interface AnswerInputProps {
   isReveal?: boolean // Indique si on est en phase reveal
   isCorrect?: boolean | undefined // Indique si la réponse est correcte (pour le feedback visuel, uniquement pendant le reveal)
   correctAnswer?: string // La réponse correcte à afficher dans l'overlay pendant le reveal
+  label?: string // Libellé du champ principal quand la barre en porte plusieurs (« Titre »)
+  extra?: ReactNode // Champs supplémentaires (artiste…), à la suite du champ principal
+  revealRows?: RevealRow[] // Résultat par champ au reveal, à la place de la seule bonne réponse
   onSkipVote?: () => void
   skipVotes?: Set<string>
   gameMode?: GameMode
@@ -49,6 +64,57 @@ interface AnswerInputProps {
   revealSecondsRemaining?: number // Temps restant pendant le reveal avant passage automatique
   revealDurationSeconds?: number // Durée totale du reveal, pour calculer la mini-barre de progression
 }
+
+/** Titre du résultat et une ligne par champ : « Deux points sur trois », juste / faux, points */
+function RevealRows({ rows }: { rows: RevealRow[] }) {
+  const scored = rows.filter((row) => row.ok !== null)
+  const won = scored.filter((row) => row.ok).length
+  const title =
+    won === scored.length
+      ? 'Bien joué !'
+      : won === 0
+        ? 'Raté !'
+        : `${POINT_WORDS[won] ?? won} point${won > 1 ? 's' : ''} sur ${POINT_WORDS[scored.length]?.toLowerCase() ?? scored.length}`
+  return (
+    <>
+      <div className={styles.overlayTitleRow}>
+        <div className={styles.overlayTitle}>{title}</div>
+        <span className={styles.overlayTotal} data-testid="reveal-total">
+          +{won} point{won > 1 ? 's' : ''}
+        </span>
+      </div>
+      <div className={styles.revealRows} data-testid="reveal-rows">
+        {rows.map((row) => {
+          const answered = (row.mine ?? '').trim() !== ''
+          return (
+            <div className={styles.revealRow} key={row.key}>
+              <span className={styles.revealRowLabel}>{row.label}</span>
+              <span className={styles.revealRowValue} title={row.correct}>
+                {row.ok === false && answered && (
+                  <s className={styles.revealRowWrong}>{row.mine}</s>
+                )}
+                {row.correct}
+              </span>
+              <span
+                className={`${styles.revealRowPoints} ${
+                  row.ok === null
+                    ? styles.revealRowNote
+                    : row.ok
+                      ? styles.revealRowOk
+                      : styles.revealRowKo
+                }`}
+              >
+                {row.ok === null ? 'pas noté' : row.ok ? '✓ +1' : '✗ 0'}
+              </span>
+            </div>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+const POINT_WORDS: Record<number, string> = { 1: 'Un', 2: 'Deux', 3: 'Trois', 4: 'Quatre', 5: 'Cinq' }
 
 export default function AnswerInput({
   value,
@@ -62,6 +128,9 @@ export default function AnswerInput({
   isReveal = false,
   isCorrect,
   correctAnswer,
+  label,
+  extra,
+  revealRows,
   onSkipVote,
   skipVotes = new Set(),
   gameMode = 'solo',
@@ -243,10 +312,16 @@ export default function AnswerInput({
       <div className={styles.answerInputWrapper}>
         <Popover.Anchor asChild>
           <motion.div
-            className={`${styles.answerActions} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''}`}
+            style={
+              isReveal && revealRows
+                ? { marginBottom: `${3.4 + revealRows.length * 1.75}rem` }
+                : undefined
+            }
+            className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''}`}
             {...revealAnimation}
           >
             <div className={styles.inputWrapper}>
+              {label && <span className={styles.fieldLabel}>{label}</span>}
               <input
                 ref={inputRef}
                 type="text"
@@ -265,8 +340,8 @@ export default function AnswerInput({
                 readOnly={disabled}
                 aria-disabled={disabled || undefined}
                 maxLength={200}
-                className={`${styles.input} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && saveStatus !== 'empty' ? styles.inputWithStatus : ''}`}
-                aria-label="Votre réponse"
+                className={`${styles.input} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && saveStatus !== 'empty' ? styles.inputWithStatus : ''}`}
+                aria-label={label ?? 'Votre réponse'}
                 aria-describedby={hintId}
                 aria-autocomplete="list"
                 aria-expanded={shouldOpen}
@@ -307,6 +382,7 @@ export default function AnswerInput({
                 </span>
               )}
             </div>
+            {extra}
             {showSkip && (
               <button
                 type="button"
@@ -377,15 +453,21 @@ export default function AnswerInput({
                   {REVEAL_RESULT[revealResult].icon}
                 </motion.div>
                 <div className={styles.overlayContent}>
-                  <div className={styles.overlayTitle}>{REVEAL_RESULT[revealResult].title}</div>
-                  <div className={styles.overlayAnswerLine}>
-                    <span className={styles.overlayLabel}>
-                      {revealResult === 'correct' ? 'La réponse :' : 'La bonne réponse :'}
-                    </span>{' '}
-                    <span className={styles.overlayAnswer} title={correctAnswer}>
-                      {correctAnswer}
-                    </span>
-                  </div>
+                  {revealRows ? (
+                    <RevealRows rows={revealRows} />
+                  ) : (
+                    <>
+                      <div className={styles.overlayTitle}>{REVEAL_RESULT[revealResult].title}</div>
+                      <div className={styles.overlayAnswerLine}>
+                        <span className={styles.overlayLabel}>
+                          {revealResult === 'correct' ? 'La réponse :' : 'La bonne réponse :'}
+                        </span>{' '}
+                        <span className={styles.overlayAnswer} title={correctAnswer}>
+                          {correctAnswer}
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </div>
                 {typeof revealSecondsRemaining === 'number' &&
                   typeof revealDurationSeconds === 'number' &&

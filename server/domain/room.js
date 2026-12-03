@@ -4,6 +4,7 @@
  */
 
 import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { cleanFields, PUBLIC_FIELD_KEYS } from './questionFields.js';
 
 // Avatar attribué quand le client n'en fournit pas (ou en fournit un invalide)
 export const DEFAULT_AVATAR = '🎮';
@@ -190,7 +191,14 @@ export function toPublicPlayers(players) {
  */
 export function toPublicQuestion(question) {
   if (!question) return question;
-  const { answer, ...publicQuestion } = question;
+  // `fields` (valeurs) reste secret jusqu'au reveal ; `guess` (les clés à deviner) est public
+  const { answer, fields, ...publicQuestion } = question;
+  // Type de morceau (« Opening 1 ») : montré dès la devinette, jamais à deviner
+  const shown = {};
+  for (const key of PUBLIC_FIELD_KEYS) {
+    if (typeof fields?.[key] === 'string' && fields[key]) shown[key] = fields[key];
+  }
+  if (Object.keys(shown).length > 0) publicQuestion.publicFields = shown;
   return publicQuestion;
 }
 
@@ -284,10 +292,12 @@ export function canDeleteRoom(room) {
  */
 function getPublicGame(room) {
   if (!room.game) return null;
-  const { answers, ...game } = room.game;
-  game.answeredPlayers = Object.keys(answers || {});
+  const { answers, fieldAnswers, ...game } = room.game;
+  game.answeredPlayers = [...new Set([...Object.keys(answers || {}), ...Object.keys(fieldAnswers || {})])];
   if (room.game.validatedAnswers?._validated === true) {
     game.correctAnswer = room.questions?.[room.game.questionIndex]?.answer;
+    game.correctFields = cleanFields(room.questions?.[room.game.questionIndex]?.fields);
+    game.playerFields = fieldAnswers || {};
   }
   return game;
 }

@@ -24,6 +24,9 @@ export interface GameModeStrategy {
   /** Soumettre une réponse (solo: stocker localement, online: emit socket) */
   submitAnswer(answer: string): void
 
+  /** Champs à deviner en plus du titre (artiste…) : en ligne seulement, absent en solo */
+  submitFields?(fields: Record<string, string>): void
+
   /** Valider les réponses à la fin de la phase guess (solo: validateSoloAnswers, online: no-op serveur) */
   validateAnswers(context: ValidateAnswersContext): void
 

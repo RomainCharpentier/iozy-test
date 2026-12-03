@@ -3,8 +3,9 @@
  */
 
 import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions } from '../domain/room.js';
-import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer } from '../domain/game.js';
+import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getCorrectFields } from '../domain/game.js';
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
+import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import {
   withPayload,
@@ -15,7 +16,8 @@ import {
   isValidCategories,
   normalizeTimeLimit,
   normalizeQuestionCount,
-  normalizeAnswerInput
+  normalizeAnswerInput,
+  LIMITS
 } from './validation.js';
 
 /**
@@ -129,6 +131,9 @@ function scheduleNextQuestionTimer(io, roomCode, room) {
         correctPlayers: validationResult.correctPlayers.map(p => p.id),
         players: toPublicPlayers(validationResult.players),
         playerAnswers: playerAnswers, // Envoyer les réponses des joueurs
+        validatedFields: validationResult.validatedFields, // Juste/faux par champ (artiste…)
+        playerFields: currentRoom.game.fieldAnswers || {},
+        correctFields: getCorrectFields(currentRoom),
         questionIndex: currentRoom.game.questionIndex,
         correctAnswer: getCorrectAnswer(currentRoom) // Révélée seulement maintenant
       });
@@ -143,7 +148,8 @@ function scheduleNextQuestionTimer(io, roomCode, room) {
     io.to(roomCode).emit('game:reveal', {
       questionIndex: currentRoom.game.questionIndex,
       durationMs: currentRoom.game.durationMs,
-      correctAnswer: getCorrectAnswer(currentRoom)
+      correctAnswer: getCorrectAnswer(currentRoom),
+      correctFields: getCorrectFields(currentRoom)
     });
     
     // Attendre la durée de la phase reveal (même durée que le guess) avant de passer à la question suivante
@@ -290,7 +296,7 @@ export function setupGameHandlers(socket, io) {
 
     // `questions` = pool des catégories choisies ; le serveur tire `questionCount` questions au hasard
     // startTime conservé tel quel s'il est valide (diffusé aux clients, comme mediaUrl)
-    startGame(room, sanitizeQuestionsStartTime(questions), normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit), normalizeQuestionCount(questionCount));
+    startGame(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(questions)), normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit), normalizeQuestionCount(questionCount));
     // Thèmes choisis dans le salon après sa création : ils remplacent ceux de room:create
     // (pré-remplissage de « Changer les thèmes » en fin de partie).
     if (Array.isArray(categories) && categories.length > 0) {
@@ -340,7 +346,7 @@ export function setupGameHandlers(socket, io) {
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);
     
-    restartGameWithCategories(room, sanitizeQuestionsStartTime(questions), categories, normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit), normalizeQuestionCount(questionCount));
+    restartGameWithCategories(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(questions)), categories, normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit), normalizeQuestionCount(questionCount));
     roomRepository.update(roomCode, room);
     
     // Programmer le timer
@@ -475,9 +481,16 @@ export function setupGameHandlers(socket, io) {
     }
   }));
 
-  socket.on('game:answer', withPayload(socket, 'game:answer', ({ roomCode, answer }) => {
-    const safeAnswer = normalizeAnswerInput(answer);
-    if (!isValidRoomCode(roomCode) || safeAnswer === null) {
+  socket.on('game:answer', withPayload(socket, 'game:answer', ({ roomCode, answer, fields }) => {
+    // Réponse principale et/ou champs à deviner (artiste…) : au moins l'un des deux
+    const safeAnswer = answer === undefined ? undefined : normalizeAnswerInput(answer);
+    const safeFields = fields === undefined ? undefined : normalizeFieldAnswers(fields, LIMITS.ANSWER_MAX);
+    if (
+      !isValidRoomCode(roomCode)
+      || safeAnswer === null
+      || safeFields === null
+      || (safeAnswer === undefined && safeFields === undefined)
+    ) {
       sendInvalidPayload(socket);
       return;
     }
@@ -489,7 +502,7 @@ export function setupGameHandlers(socket, io) {
     if (!player) return;
 
     // Stocker la réponse sans la valider (validation à la fin du guess)
-    const result = storeAnswer(room, socket.id, safeAnswer);
+    const result = storeAnswer(room, socket.id, safeAnswer, safeFields);
     
     if (!result.isValid) return;
 
@@ -571,6 +584,9 @@ export function setupGameHandlers(socket, io) {
             correctPlayers: validationResult.correctPlayers.map(p => p.id),
             players: toPublicPlayers(validationResult.players),
             playerAnswers: playerAnswers, // Envoyer les réponses des joueurs
+            validatedFields: validationResult.validatedFields, // Juste/faux par champ (artiste…)
+            playerFields: room.game.fieldAnswers || {},
+            correctFields: getCorrectFields(room),
             questionIndex: room.game.questionIndex,
             correctAnswer: getCorrectAnswer(room) // Révélée seulement maintenant
           });
@@ -584,7 +600,8 @@ export function setupGameHandlers(socket, io) {
         io.to(roomCode).emit('game:reveal', {
           questionIndex: room.game.questionIndex,
           durationMs: room.game.durationMs,
-          correctAnswer: getCorrectAnswer(room)
+          correctAnswer: getCorrectAnswer(room),
+          correctFields: getCorrectFields(room)
         });
         
         // Programmer directement le timer pour la phase reveal (sans passer par scheduleNextQuestionTimer)

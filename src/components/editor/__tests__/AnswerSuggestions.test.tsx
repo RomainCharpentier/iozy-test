@@ -45,7 +45,11 @@ describe('AnswerSuggestions', () => {
     expect(screen.getByRole('status').textContent).toContain('2 propositions')
 
     fireEvent.click(first)
-    expect(onPick).toHaveBeenCalledWith("L'Attaque des Titans", 'Anime · 2013 · WIT STUDIO')
+    expect(onPick).toHaveBeenCalledWith(
+      "L'Attaque des Titans",
+      'Anime · 2013 · WIT STUDIO',
+      undefined
+    )
     expect(first.getAttribute('aria-pressed')).toBe('true')
   })
 
@@ -102,7 +106,11 @@ describe('AnswerSuggestions', () => {
     )
     expect(await screen.findByRole('button', { name: /Black Clover/ })).toBeTruthy()
     expect(suggest).toHaveBeenCalledTimes(1)
-    expect(onPick).toHaveBeenCalledWith('Black Clover', 'Anime · 2017 · Studio Pierrot')
+    expect(onPick).toHaveBeenCalledWith(
+      'Black Clover',
+      'Anime · 2017 · Studio Pierrot',
+      undefined
+    )
   })
 
   it('en automatique, ne remplace pas une réponse déjà saisie', async () => {

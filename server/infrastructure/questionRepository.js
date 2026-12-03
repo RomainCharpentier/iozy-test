@@ -11,6 +11,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { isValidDuration, isValidEndTime, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
+import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,6 +89,24 @@ function assertValidStartTime(question) {
     throw new InvalidQuestionsDataError(
       `duration doit être un nombre de secondes entre 0 et ${START_TIME_MAX}`
     );
+  }
+  // Champs structurés (artiste, année…) : clés et valeurs bornées, `guess` ⊂ `fields`
+  if (question.fields !== undefined || question.guess !== undefined) {
+    const fields = question.fields;
+    const valid =
+      isPlainObject(fields)
+      && Object.keys(fields).length <= FIELDS_MAX
+      && Object.entries(fields).every(
+        ([key, value]) =>
+          FIELD_KEY_RE.test(key) && typeof value === 'string' && value.length <= FIELD_VALUE_MAX
+      )
+      && (question.guess === undefined
+        || (Array.isArray(question.guess) && question.guess.every(key => Object.hasOwn(fields ?? {}, key))));
+    if (!valid) {
+      throw new InvalidQuestionsDataError(
+        `fields doit être un objet de ${FIELDS_MAX} textes au plus (${FIELD_VALUE_MAX} caractères), et guess une liste de ses clés`
+      );
+    }
   }
   // Fin de l'extrait (choisie dans l'éditeur) : après le début, dans les mêmes bornes
   if (question.endTime !== undefined && !isValidEndTime(question.endTime, question.startTime)) {

@@ -118,6 +118,8 @@
 
 .gameInterfaceGameHeader {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
   justify-content: flex-start;
   align-items: center;
   flex-shrink: 0;

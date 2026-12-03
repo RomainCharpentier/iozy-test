@@ -39,6 +39,13 @@ export class OnlineGameStrategy implements GameModeStrategy {
     }
   }
 
+  submitFields(fields: Record<string, string>): void {
+    const { roomCode } = this.deps
+    if (!roomCode) return
+
+    getSocket()?.emit('game:answer', { roomCode, fields })
+  }
+
   validateAnswers(_context: ValidateAnswersContext): void {
     // En mode online, le serveur valide les réponses et envoie game:answers-validated
     // Rien à faire côté client

@@ -83,6 +83,7 @@ describe('POST /api/suggest', () => {
     assert.deepStrictEqual(body.suggestions[0], {
       answer: "L'Attaque des Titans",
       hint: 'Anime · 2013 · WIT STUDIO',
+      fields: { studio: 'WIT STUDIO', year: '2013' },
       source: 'AniList',
     });
   });
@@ -102,6 +103,7 @@ describe('POST /api/suggest', () => {
     assert.deepStrictEqual(body.suggestions[0], {
       answer: 'Despacito',
       hint: 'Luis Fonsi',
+      fields: { artist: 'Luis Fonsi' },
       source: 'Deezer',
     });
   });

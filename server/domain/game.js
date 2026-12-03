@@ -4,6 +4,7 @@
  */
 
 import { compareAnswers, normalizeAnswer } from './answerUtils.js';
+import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
 
@@ -52,6 +53,7 @@ export function startGame(room, questions, defaultTimeLimit, questionCount = nul
         goAt: null, // Timestamp du signal "go"
         durationMs: durationMs,
         answers: {}, // { playerId: answer } - réponses stockées, non validées
+        fieldAnswers: {}, // { playerId: { clé: réponse } } - champs à deviner (artiste…)
         readyPlayers: new Set(), // Set des playerIds prêts
         skipVotes: new Set(), // Set des playerIds qui ont voté skip
         validatedAnswers: {} // { playerId: isCorrect } - réponses validées à la fin du guess
@@ -89,6 +91,7 @@ export function restartGameWithCategories(room, questions, categories, defaultTi
         goAt: null,
         durationMs: durationMs,
         answers: {},
+        fieldAnswers: {}, // { playerId: { clé: réponse } } - champs à deviner (artiste…)
         readyPlayers: new Set(),
         skipVotes: new Set(),
         validatedAnswers: {}
@@ -131,6 +134,7 @@ export function restartGame(room) {
             goAt: null,
             durationMs: durationMs,
             answers: {},
+            fieldAnswers: {}, // { playerId: { clé: réponse } } - champs à deviner (artiste…)
             readyPlayers: new Set(),
             skipVotes: new Set(),
             validatedAnswers: {}
@@ -143,7 +147,7 @@ export function restartGame(room) {
 /**
  * Stocke une réponse d'un joueur (sans la valider)
  */
-export function storeAnswer(room, socketId, answer) {
+export function storeAnswer(room, socketId, answer, fieldAnswers = null) {
     if (!room || room.gameState !== 'playing') return { isValid: false };
 
     const player = room.players.find(p => p.socketId === socketId || p.id === socketId);
@@ -156,8 +160,19 @@ export function storeAnswer(room, socketId, answer) {
     if (!room.game?.startedAt || room.game.validatedAnswers?._validated) return { isValid: false };
 
     // Enregistrer la réponse sans la valider
+    // `answer` absent : seuls des champs (artiste…) sont envoyés, la réponse principale reste
     if (room.game) {
-        room.game.answers[player.id] = answer;
+        if (answer !== undefined) room.game.answers[player.id] = answer;
+        if (fieldAnswers) {
+            // Seules les clés à deviner sont retenues, chaque envoi complète les précédents
+            const allowed = new Set(guessKeys(currentQuestion));
+            const kept = {};
+            for (const [key, value] of Object.entries(fieldAnswers)) {
+                if (allowed.has(key)) kept[key] = value;
+            }
+            room.game.fieldAnswers = room.game.fieldAnswers || {};
+            room.game.fieldAnswers[player.id] = { ...room.game.fieldAnswers[player.id], ...kept };
+        }
     }
 
     room.updatedAt = Date.now();
@@ -180,15 +195,19 @@ export function validateAnswers(room) {
     if (!currentQuestion) return { validated: false };
 
     const validatedAnswers = {};
+    const validatedFields = {};
     const correctPlayers = [];
+    const fieldAnswers = room.game.fieldAnswers || {};
 
-    // Valider toutes les réponses stockées
-    for (const [playerId, answer] of Object.entries(room.game.answers)) {
+    // Joueurs ayant répondu, sur la réponse principale ou sur un champ
+    const playerIds = new Set([...Object.keys(room.game.answers), ...Object.keys(fieldAnswers)]);
+    for (const playerId of playerIds) {
+        const answer = room.game.answers[playerId];
         // Utiliser la fonction de normalisation pour gérer les accents et caractères spéciaux
-        const isCorrect = compareAnswers(answer, currentQuestion.answer);
+        const isCorrect = answer !== undefined && compareAnswers(answer, currentQuestion.answer);
 
         // Log pour déboguer
-        if (!isCorrect) {
+        if (answer !== undefined && !isCorrect) {
             const normalizedUser = normalizeAnswer(answer);
             const normalizedCorrect = normalizeAnswer(currentQuestion.answer);
             // Calculer la distance pour le debug
@@ -210,23 +229,28 @@ export function validateAnswers(room) {
 
         validatedAnswers[playerId] = isCorrect;
 
-        if (isCorrect) {
-            const player = room.players.find(p => p.id === playerId);
-            if (player) {
-                player.score += 1;
-                correctPlayers.push(player);
-            }
+        // +1 point par champ juste (réponse principale comprise)
+        const fieldResults = validateFieldAnswers(currentQuestion, fieldAnswers[playerId]);
+        if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
+        const gained = (isCorrect ? 1 : 0) + Object.values(fieldResults).filter(Boolean).length;
+
+        const player = room.players.find(p => p.id === playerId);
+        if (player) {
+            player.score += gained;
+            if (isCorrect) correctPlayers.push(player);
         }
     }
 
     // Marquer que les réponses ont été validées (même si validatedAnswers est vide)
     validatedAnswers._validated = true;
     room.game.validatedAnswers = validatedAnswers;
+    room.game.validatedFields = validatedFields;
     room.updatedAt = Date.now();
 
     return {
         validated: true,
         validatedAnswers,
+        validatedFields,
         correctPlayers,
         players: room.players
     };
@@ -348,6 +372,7 @@ export function nextQuestion(room) {
         transitionUntil: Date.now() + QUESTION_TRANSITION_MS,
         durationMs: durationMs,
         answers: {}, // Réinitialiser pour la nouvelle question
+        fieldAnswers: {}, // { playerId: { clé: réponse } } - champs à deviner (artiste…)
         readyPlayers: new Set(), // Réinitialiser pour la nouvelle question
         skipVotes: new Set(), // Réinitialiser pour la nouvelle question
         validatedAnswers: {} // Réinitialiser pour la nouvelle question
@@ -367,6 +392,17 @@ export function nextQuestion(room) {
 export function getCorrectAnswer(room) {
     if (!room || !room.game || !room.questions) return undefined;
     return room.questions[room.game.questionIndex]?.answer;
+}
+
+/**
+ * Champs de la question en cours (artiste, année…), à n'envoyer qu'au reveal.
+ * `guess` dit lesquels les joueurs devaient trouver.
+ */
+export function getCorrectFields(room) {
+    if (!room || !room.game || !room.questions) return undefined;
+    const question = room.questions[room.game.questionIndex];
+    const fields = cleanFields(question?.fields);
+    return Object.keys(fields).length > 0 ? fields : undefined;
 }
 
 /**

@@ -27,6 +27,16 @@ export interface Question {
    * Voir getQuestionPlayableEnd (utils/timecode.ts).
    */
   endTime?: number
+  /**
+   * Champs structurés (artiste, chanson, année, studio…) : { clé: valeur }, `answer` restant
+   * le titre. Catalogue et libellés : lib/questionFields.ts. Côté jeu, le serveur ne les envoie
+   * pas avant le reveal.
+   */
+  fields?: Record<string, string>
+  /** Clés de `fields` que les joueurs doivent aussi trouver en partie (+1 point chacune) */
+  guess?: string[]
+  /** Reçu en partie : les champs montrés dès la devinette (type et numéro d'un opening) */
+  publicFields?: Record<string, string>
 }
 
 export type QuestionsData = Record<Category, Question[]>

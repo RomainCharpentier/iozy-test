@@ -121,6 +121,8 @@ export default function Game({
   // Réponse du joueur pour la question en cours (contenu du champ transmis) et accusés
   // game:answer-stored : « en cours d'envoi » tant que tous les envois ne sont pas confirmés
   const lastAnswerRef = useRef<string | null>(null)
+  // Champs à deviner en plus du titre (artiste…) : dernières valeurs envoyées, renvoyées à la reconnexion
+  const lastFieldsRef = useRef<Record<string, string>>({})
   const answerSyncRef = useRef({ sent: 0, acked: 0 })
   const [answerAckPending, setAnswerAckPending] = useState(false)
   const [connectionLost, setConnectionLost] = useState(false)
@@ -147,6 +149,27 @@ export default function Game({
   const [answeredPlayers, setAnsweredPlayers] = useState<Set<string>>(new Set()) // Joueurs ayant soumis pendant la phase guess
   const [validatedAnswers, setValidatedAnswers] = useState<Record<string, boolean>>({}) // Réponses validées par le serveur (mode multijoueur)
   const [playerAnswers, setPlayerAnswers] = useState<Record<string, string>>({}) // Réponses des joueurs
+  // Champs de la question révélés au reveal (artiste, année…) et résultat de chaque joueur,
+  // associés à l'index de leur question comme `revealedAnswer`
+  const [revealFields, setRevealFields] = useState<{
+    questionIndex: number
+    correct?: Record<string, string>
+    validated?: Record<string, Record<string, boolean>>
+  } | null>(null)
+  const mergeRevealFields = (
+    questionIndex: number | undefined,
+    patch: {
+      correct?: Record<string, string>
+      validated?: Record<string, Record<string, boolean>>
+    }
+  ) => {
+    if (questionIndex === undefined) return
+    setRevealFields((prev) => ({
+      ...(prev?.questionIndex === questionIndex ? prev : {}),
+      ...patch,
+      questionIndex,
+    }))
+  }
   // Bonne réponse envoyée par le serveur au reveal, associée à l'index de sa question
   // (les handlers socket ne lisent pas currentQuestionIndex : pas de closure figée)
   const [revealedAnswer, setRevealedAnswer] = useState<{
@@ -176,6 +199,7 @@ export default function Game({
   // utilisable depuis les handlers socket)
   const resetAnswerTracking = () => {
     lastAnswerRef.current = null
+    lastFieldsRef.current = {}
     answerSyncRef.current = { sent: 0, acked: 0 }
     setAnswerAckPending(false)
   }
@@ -198,6 +222,7 @@ export default function Game({
     setValidatedAnswers({})
     setPlayerAnswers({})
     setRevealedAnswer(null)
+    setRevealFields(null)
 
     gameEndedRef.current = false
     successSoundPlayedRef.current = false
@@ -786,6 +811,14 @@ export default function Game({
           })
         }
 
+        // Champs révélés (reconnexion pendant le reveal)
+        if (state.game.correctFields && state.game.questionIndex !== undefined) {
+          mergeRevealFields(state.game.questionIndex, {
+            correct: state.game.correctFields,
+            validated: state.game.validatedFields,
+          })
+        }
+
         // Réponses déjà validées (reconnexion pendant le reveal) : rester figé en reveal
         if (state.game.validatedAnswers?._validated === true && questionIndex !== undefined) {
           const { _validated, ...validated } = state.game.validatedAnswers
@@ -1084,14 +1117,17 @@ export default function Game({
       durationMs,
       questionIndex,
       correctAnswer,
+      correctFields,
     }: {
       questionIndex?: number
       durationMs?: number
       correctAnswer?: string
+      correctFields?: Record<string, string>
     }) => {
       if (typeof correctAnswer === 'string' && questionIndex !== undefined) {
         setRevealedAnswer({ questionIndex, answer: correctAnswer })
       }
+      if (correctFields) mergeRevealFields(questionIndex, { correct: correctFields })
       markQuestionValidated(questionIndex ?? currentQuestionIndexRef.current)
 
       // Arrêter le timer existant pour le redémarrer avec la logique de reveal
@@ -1156,6 +1192,8 @@ export default function Game({
       correctPlayers: correctPlayerIds,
       players,
       playerAnswers: playerAnswersData,
+      validatedFields,
+      correctFields,
       questionIndex,
       correctAnswer,
     }: {
@@ -1163,11 +1201,20 @@ export default function Game({
       correctPlayers: string[]
       players: Player[]
       playerAnswers?: Record<string, string> // Réponses des joueurs
+      validatedFields?: Record<string, Record<string, boolean>> // Juste/faux par champ et par joueur
+      correctFields?: Record<string, string> // Champs de la question, révélés avec la réponse
       questionIndex?: number
       correctAnswer?: string // Bonne réponse, envoyée seulement à la fin du guess
     }) => {
       if (typeof correctAnswer === 'string' && questionIndex !== undefined) {
         setRevealedAnswer({ questionIndex, answer: correctAnswer })
+      }
+
+      if (correctFields || validatedFields) {
+        mergeRevealFields(questionIndex ?? currentQuestionIndexRef.current, {
+          ...(correctFields ? { correct: correctFields } : {}),
+          validated: validatedFields ?? {},
+        })
       }
 
       // Mettre à jour les scores des joueurs
@@ -1230,10 +1277,15 @@ export default function Game({
       resendReadyIfLoaded()
       if (phaseRef.current !== 'guess') return
       if (validatedQuestionIndexRef.current === currentQuestionIndexRef.current) return
-      if (lastAnswerRef.current === null) return
-      answerSyncRef.current = { sent: 1, acked: 0 }
+      const hasFields = Object.keys(lastFieldsRef.current).length > 0
+      if (lastAnswerRef.current === null && !hasFields) return
+      answerSyncRef.current = {
+        sent: (lastAnswerRef.current !== null ? 1 : 0) + (hasFields ? 1 : 0),
+        acked: 0,
+      }
       setAnswerAckPending(true)
-      strategy.submitAnswer(lastAnswerRef.current)
+      if (lastAnswerRef.current !== null) strategy.submitAnswer(lastAnswerRef.current)
+      if (hasFields) strategy.submitFields?.(lastFieldsRef.current)
     }
     socket.on('room:rejoined', handleRejoined)
 
@@ -1347,6 +1399,20 @@ export default function Game({
       setAnswerAckPending(true)
     }
     strategy.submitAnswer(trimmed)
+  }
+
+  // Champ à deviner en plus du titre (artiste…) : même envoi automatique et mêmes accusés
+  const handleFieldAnswer = (key: string, value: string) => {
+    if (showScore) return
+    if (isTransitioningRef.current) return
+
+    const trimmed = value.trim()
+    lastFieldsRef.current = { ...lastFieldsRef.current, [key]: trimmed }
+    if (isOnline(gameMode)) {
+      answerSyncRef.current.sent += 1
+      setAnswerAckPending(true)
+    }
+    strategy.submitFields?.({ [key]: trimmed })
   }
 
   const validateAnswers = useCallback(() => {
@@ -1703,6 +1769,15 @@ export default function Game({
                 }
                 selfId={isOnline(gameMode) ? getPlayerId() : undefined}
                 onAnswer={handleAnswer}
+                onFieldAnswer={isOnline(gameMode) ? handleFieldAnswer : undefined}
+                fieldsReveal={
+                  isOnline(gameMode) && revealFields?.questionIndex === currentQuestionIndex
+                    ? {
+                        correct: revealFields.correct,
+                        validated: revealFields.validated?.[myId],
+                      }
+                    : undefined
+                }
                 onSkipVote={handleSkipVote}
                 onMediaReady={isOnline(gameMode) ? handleMediaReady : undefined}
                 onMediaStart={handleMediaStart}

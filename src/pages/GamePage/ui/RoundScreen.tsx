@@ -1,5 +1,5 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
-import QuestionCard from '@/pages/GamePage/question/QuestionCard'
+import QuestionCard, { type FieldsReveal } from '@/pages/GamePage/question/QuestionCard'
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import type { Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
@@ -31,6 +31,8 @@ interface RoundScreenProps {
   readyPlayerIds?: string[]
   selfId?: string
   onAnswer: (answer: string, timeRemaining: number, playerId?: string) => void
+  onFieldAnswer?: (key: string, value: string) => void
+  fieldsReveal?: FieldsReveal
   onSkipVote: () => void
   onMediaReady?: () => void
   onMediaStart?: () => void
@@ -63,6 +65,8 @@ export default function RoundScreen({
   readyPlayerIds,
   selfId,
   onAnswer,
+  onFieldAnswer,
+  fieldsReveal,
   onSkipVote,
   onMediaReady,
   onMediaStart,
@@ -74,6 +78,8 @@ export default function RoundScreen({
         key={`game-${instanceKey}-q-${currentQuestionIndex}`}
         question={question}
         onAnswer={onAnswer}
+        onFieldAnswer={onFieldAnswer}
+        fieldsReveal={fieldsReveal}
         onSkipVote={onSkipVote}
         gameMode={gameMode}
         players={players}

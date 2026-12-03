@@ -26,7 +26,9 @@ Départ des extraits : à chaque tirage (`setQuestionPool`, `restartGame`), chaq
 
 Tirage : l'hôte envoie dans `game:start` tout le pool dédupliqué + `questionCount` (+ `categories`, les thèmes cochés dans le salon, qui remplacent `room.categories`) ; le serveur garde `room.questionPool` et tire la sélection (`domain/questionDraw.js`, Fisher-Yates). « Rejouer » refait un tirage en évitant la partie précédente. Timer : 10–60 s, 20 s par défaut (`TIME_LIMIT` dans `validation.js`, `TIMING` côté client).
 
-Score : +1 par bonne réponse, validation en lot à la fin du timer. `compareAnswers` normalise (accents, casse, ponctuation) puis tolère une distance de Levenshtein ≤1 (≤5 caractères) ou ≤10 %.
+Champs structurés (`domain/questionFields.js`) : `answer` reste le titre ; `fields` ({ clé: texte }, clés `/^[a-z][a-zA-Z0-9]{0,23}$/`, 8 max) porte artiste, année, studio… ; `guess` liste les clés que les joueurs doivent aussi trouver (+1 point chacune). `type` et `number` (opening/ending) sont publics : exposés en `publicFields`, jamais à deviner. Anti-triche : `toPublicQuestion` retire `answer` et `fields`, garde `guess`. `game:answer` accepte `{ roomCode, answer?, fields? }` (fusion par clé, chaque champ part seul) ; `game:answers-validated` et `game:reveal` ajoutent `validatedFields`, `playerFields`, `correctFields`. Nettoyage au `game:start` et à l'écriture (`sanitizeQuestionsFields`, `questionRepository`).
+
+Score : +1 par bonne réponse (titre) + 1 par champ à deviner juste, validation en lot à la fin du timer. `compareAnswers` normalise (accents, casse, ponctuation) puis tolère une distance de Levenshtein ≤1 (≤5 caractères) ou ≤10 %.
 
 ## Pièges
 

@@ -10,8 +10,8 @@ interface AnswerSuggestionsProps {
   title: string
   /** Les catégories de la question : elles choisissent le référentiel */
   categories: string[]
-  /** La personne choisit une proposition : réponse et indice à reporter dans le formulaire */
-  onPick: (answer: string, hint?: string) => void
+  /** La personne choisit une proposition : réponse, indice et champs (artiste, année…) à reporter dans le formulaire */
+  onPick: (answer: string, hint?: string, fields?: Record<string, string>) => void
   /** Espacement propre au formulaire hôte */
   className?: string
   /**
@@ -94,7 +94,7 @@ export default function AnswerSuggestions({
       const first = result.suggestions[0]
       if (fromAuto && first && answerEmptyRef.current) {
         setPicked(0)
-        onPick(first.answer, first.hint)
+        onPick(first.answer, first.hint, first.fields)
       }
     } catch (error) {
       const message =
@@ -146,7 +146,7 @@ export default function AnswerSuggestions({
                 aria-pressed={picked === index}
                 onClick={() => {
                   setPicked(index)
-                  onPick(suggestion.answer, suggestion.hint)
+                  onPick(suggestion.answer, suggestion.hint, suggestion.fields)
                 }}
               >
                 <span className={styles.itemText}>

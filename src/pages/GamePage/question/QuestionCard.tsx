@@ -6,7 +6,10 @@ import { isSolo, isOnline } from '@/lib/game/gameMode'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
-import AnswerInput from '@/pages/GamePage/question/AnswerInput'
+import { Headphones } from 'lucide-react'
+import AnswerInput, { type RevealRow } from '@/pages/GamePage/question/AnswerInput'
+import ExtraAnswerField from '@/pages/GamePage/question/ExtraAnswerField'
+import { PUBLIC_FIELD_KEYS, fieldLabel, formatSongType, guessFieldsOf } from '@/lib/questionFields'
 import MediaSyncOverlay from '@/pages/GamePage/question/MediaSyncOverlay'
 import { getReadyStatus } from '@/pages/GamePage/question/readyStatus'
 import { TIMING } from '@/services/gameService'
@@ -51,6 +54,14 @@ interface QuestionCardProps {
   totalQuestions?: number
   readyPlayerIds?: string[] // En ligne : joueurs prêts pour cette question (room:state)
   selfId?: string // Joueur local, compté prêt dès que son média l'est
+  onFieldAnswer?: (key: string, value: string) => void // En ligne : champ à deviner (artiste…) envoyé
+  fieldsReveal?: FieldsReveal // Au reveal : champs de la question et résultat du joueur
+}
+
+/** Ce que le serveur révèle des champs d'une question, et le résultat du joueur local */
+export interface FieldsReveal {
+  correct?: Record<string, string>
+  validated?: Record<string, boolean>
 }
 
 export default function QuestionCard({
@@ -67,6 +78,8 @@ export default function QuestionCard({
   gameStep = 'loading',
   externalTimeRemaining,
   externalIsRevealPhase,
+  onFieldAnswer,
+  fieldsReveal,
   skipVotes = new Set(),
   correctPlayers = new Set(),
   startTime,
@@ -245,6 +258,17 @@ export default function QuestionCard({
     send: (answer) => onAnswer(answer, timeRemaining),
   })
 
+  // Champs à deviner en plus du titre (artiste, chanson…) : en ligne seulement. Chacun a son
+  // propre envoi automatique ; la carte garde de quoi les vider avant un vote « Passer ».
+  const extraFields = isOnline(gameMode) && onFieldAnswer ? guessFieldsOf(question) : []
+  const fieldFlushersRef = useRef<Record<string, () => void>>({})
+  // Dernières valeurs envoyées par champ : rappelées dans le résultat
+  const fieldValuesRef = useRef<Record<string, string>>({})
+  const registerFieldFlush = useCallback((key: string, flush: (() => void) | null) => {
+    if (flush) fieldFlushersRef.current[key] = flush
+    else delete fieldFlushersRef.current[key]
+  }, [])
+
   // Entrée ou suggestion choisie : envoi immédiat, le champ reste modifiable
   const handleSubmit = (answerValue?: string) => {
     if (isRevealPhase) return
@@ -264,6 +288,7 @@ export default function QuestionCard({
   const handleSkipVote = onSkipVote
     ? () => {
         autoSend.flush()
+        Object.values(fieldFlushersRef.current).forEach((flush) => flush())
         onSkipVote()
       }
     : undefined
@@ -313,6 +338,39 @@ export default function QuestionCard({
 
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
+  const songType = formatSongType(question.publicFields)
+
+  // Résultat par champ : titre, champs à deviner, puis ceux qui ne sont qu'affichés (année…)
+  const correctFields = fieldsReveal?.correct
+  const guessKeys = extraFields.map((f) => f.key)
+  const shownKeys = Object.keys(correctFields ?? {}).filter(
+    (key) => !PUBLIC_FIELD_KEYS.includes(key) && !guessKeys.includes(key)
+  )
+  const revealRows: RevealRow[] | undefined =
+    isRevealPhase && isOnline(gameMode) && revealedAnswer && (extraFields.length > 0 || shownKeys.length > 0)
+      ? [
+          {
+            key: 'answer',
+            label: 'Titre',
+            correct: revealedAnswer,
+            mine: trimmedAnswer,
+            ok: isCurrentPlayerCorrect === true,
+          },
+          ...extraFields.map(({ key, label }) => ({
+            key,
+            label,
+            correct: correctFields?.[key] ?? '',
+            mine: fieldValuesRef.current[key],
+            ok: fieldsReveal?.validated?.[key] === true,
+          })),
+          ...shownKeys.map((key) => ({
+            key,
+            label: fieldLabel(key),
+            correct: correctFields?.[key] ?? '',
+            ok: null,
+          })),
+        ]
+      : undefined
 
   return (
     <div className={`${gameStyles.questionCard} ${gameStyles.questionCardGameInterfaceGame}`}>
@@ -326,6 +384,14 @@ export default function QuestionCard({
             {getCategoryLabel(question.category)}
           </span>
         </div>
+        {songType && (
+          <div className={gameStyles.gameInterfaceCategory} data-testid="song-type">
+            <span className={gameStyles.gameInterfaceCategoryIcon} aria-hidden="true">
+              <Headphones size={18} />
+            </span>
+            <span className={gameStyles.gameInterfaceCategoryText}>{songType}</span>
+          </div>
+        )}
       </div>
 
       <div
@@ -432,6 +498,30 @@ export default function QuestionCard({
               isReveal={isRevealPhase}
               isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
               correctAnswer={isRevealPhase ? revealedAnswer : undefined}
+              label={extraFields.length > 0 ? 'Titre' : undefined}
+              placeholder={extraFields.length > 0 ? 'Titre' : undefined}
+              revealRows={revealRows}
+              extra={
+                extraFields.length > 0
+                  ? extraFields.map(({ key, label }) => (
+                      <ExtraAnswerField
+                        key={key}
+                        fieldKey={key}
+                        label={label}
+                        active={isGuessActive}
+                        isReveal={isRevealPhase}
+                        delayMs={sendImmediately ? 0 : AUTO_SEND_DELAY_MS}
+                        send={(fieldKey, value) => {
+                          fieldValuesRef.current[fieldKey] = value
+                          onFieldAnswer?.(fieldKey, value)
+                        }}
+                        registerFlush={registerFieldFlush}
+                        isCorrect={fieldsReveal?.validated?.[key]}
+                        ackPending={answerAckPending}
+                      />
+                    ))
+                  : undefined
+              }
               onSkipVote={handleSkipVote}
               skipVotes={skipVotes}
               gameMode={gameMode}

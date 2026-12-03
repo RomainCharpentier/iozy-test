@@ -1,3 +1,5 @@
+import { cleanFields } from './questionFields.js';
+
 /**
  * Aide au nommage des réponses : logique pure (sans réseau).
  *
@@ -121,7 +123,13 @@ export function finalizeSuggestions(suggestions, limit = 5) {
     seen.add(key);
     let hint = String(suggestion.hint || '').trim().slice(0, 200);
     if (hint && hintRevealsAnswer(hint, answer)) hint = '';
-    out.push({ answer, hint: hint || undefined, source: suggestion.source });
+    const fields = cleanFields(suggestion.fields);
+    out.push({
+      answer,
+      hint: hint || undefined,
+      ...(Object.keys(fields).length > 0 ? { fields } : {}),
+      source: suggestion.source,
+    });
     if (out.length >= limit) break;
   }
   return out;

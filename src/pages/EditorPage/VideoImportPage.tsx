@@ -8,6 +8,16 @@ import ConfirmDialog from '@/components/common/ConfirmDialog'
 import BackLink from '@/components/common/BackLink'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
 import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
+import QuestionFieldsEditor, {
+  type KnownFieldValues,
+} from '@/components/editor/QuestionFieldsEditor'
+import {
+  FIELD_DEFS,
+  buildQuestionFields,
+  cleanFields,
+  composeHint,
+  fieldKindFor,
+} from '@/lib/questionFields'
 import {
   isYouTubePlaylistUrl,
   isYouTubeUrl,
@@ -35,6 +45,8 @@ interface VideoWithAnswer {
   thumbnailUrl: string
   answer: string
   hint?: string
+  fields: Record<string, string> // Artiste, chanson, année… (lib/questionFields)
+  guess: string[] // Clés de `fields` à deviner en partie
   startTimeText: string // Début de l'extrait saisi en « mm:ss » ou en secondes
   endTimeText: string // Fin de l'extrait, même format ; vide = jusqu'à la fin de la vidéo
   duration?: number // Durée lue par le lecteur de l'éditeur (secondes)
@@ -132,6 +144,8 @@ export default function VideoImportPage() {
             thumbnailUrl: metadata?.thumbnailUrl || '',
             answer: question.answer,
             hint: question.hint,
+            fields: { ...question.fields },
+            guess: [...(question.guess ?? [])],
             startTimeText: formatTimecode(getQuestionStartTime(question)),
             endTimeText: isValidStartTime(question.endTime) ? formatTimecode(question.endTime) : '',
             duration: question.duration,
@@ -205,6 +219,8 @@ export default function VideoImportPage() {
             answer: video.title,
             selected: true,
             hint: undefined,
+            fields: {},
+            guess: [],
             startTimeText: defaultStartTimeText(video.videoUrl),
             endTimeText: '',
           }))
@@ -252,6 +268,8 @@ export default function VideoImportPage() {
             answer: '',
             selected: true,
             hint: undefined,
+            fields: {},
+            guess: [],
             startTimeText: defaultStartTimeText(url),
             endTimeText: '',
           }
@@ -381,17 +399,98 @@ export default function VideoImportPage() {
     performImport(videosToImport)
   }
 
+  // Genre des champs d'après les catégories cochées (catégories créées par l'utilisateur comprises)
+  const fieldKind = useMemo(
+    () =>
+      fieldKindFor(
+        selectedCategories.map((id) => categories.find((c) => c.id === id) ?? id)
+      ),
+    [selectedCategories, categories]
+  )
+
+  // Champs et clés « à deviner » enregistrés (aucun en playlist : les titres seuls)
+  const fieldsToSave = (video: VideoWithAnswer) =>
+    isPlaylist ? {} : buildQuestionFields(fieldKind, video.fields, video.guess)
+
+  // Indice laissé vide : composé avec les champs qui ne sont pas à deviner
+  const finalHint = (video: VideoWithAnswer): string | undefined => {
+    if (video.hint?.trim()) return video.hint
+    if (isPlaylist) return undefined
+    const saved = fieldsToSave(video)
+    return (
+      composeHint(cleanFields(saved.fields), saved.guess ?? [], FIELD_DEFS[fieldKind]) || undefined
+    )
+  }
+
+  // Valeurs déjà présentes dans la banque, proposées dans les champs (avec leur nombre)
+  const [knownValues, setKnownValues] = useState<KnownFieldValues>({})
+  useEffect(() => {
+    let cancelled = false
+    const loadKnownValues = async () => {
+      try {
+        const all = await QuestionService.getAllQuestions()
+        if (cancelled || !Array.isArray(all)) return
+        const counts: Record<string, Map<string, number>> = {}
+        for (const q of all) {
+          for (const [key, value] of Object.entries(q.fields ?? {})) {
+            const map = (counts[key] ??= new Map())
+            map.set(value, (map.get(value) ?? 0) + 1)
+          }
+        }
+        setKnownValues(
+          Object.fromEntries(
+            Object.entries(counts).map(([key, map]) => [
+              key,
+              [...map].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count),
+            ])
+          )
+        )
+      } catch {
+        // Les suggestions de valeurs ne sont qu'une aide : le formulaire marche sans
+      }
+    }
+    void loadKnownValues()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Une proposition choisie : réponse, indice et champs trouvés (sans écraser ce qui est saisi)
+  const pickSuggestion = (
+    index: number,
+    answer: string,
+    hint?: string,
+    fields?: Record<string, string>
+  ) => {
+    setVideos((prev) =>
+      prev.map((video, i) => {
+        if (i !== index) return video
+        const merged = { ...video.fields }
+        const guess = [...video.guess]
+        for (const def of FIELD_DEFS[fieldKind]) {
+          const found = fields?.[def.key]
+          if (!found || merged[def.key]?.trim()) continue
+          merged[def.key] = found
+          if (def.guessByDefault && !guess.includes(def.key)) guess.push(def.key)
+        }
+        return { ...video, answer, hint, fields: merged, guess }
+      })
+    )
+  }
+
   // Enregistre la question modifiée : même identité, les champs du formulaire en plus
   const performSave = async (original: Question, video: VideoWithAnswer) => {
     setIsImporting(true)
     try {
       const endTime = parseEndTime(video)
-      const { endTime: _oldEnd, ...rest } = original
+      // Champs et fin de l'extrait : repartent du formulaire (retirés s'ils sont vidés)
+      const { endTime: _oldEnd, fields: _oldFields, guess: _oldGuess, ...rest } = original
       const updated: Question = {
         ...rest,
         category: selectedCategories.length === 1 ? selectedCategories[0] : selectedCategories,
         answer: video.answer,
-        hint: video.hint || undefined,
+        hint: finalHint(video),
+        ...fieldsToSave(video),
         startTime: parseTimecode(video.startTimeText) ?? 0,
         ...(endTime ? { endTime } : {}),
         ...((video.duration ?? original.duration)
@@ -433,7 +532,8 @@ export default function VideoImportPage() {
             type: 'video' as const,
             mediaUrl: video.videoUrl,
             answer: video.answer,
-            hint: video.hint,
+            hint: finalHint(video),
+            ...fieldsToSave(video),
             startTime: parseTimecode(video.startTimeText) ?? 0,
             ...(parseEndTime(video) ? { endTime: parseEndTime(video) as number } : {}),
             ...(video.duration ? { duration: video.duration } : {}),
@@ -550,7 +650,7 @@ export default function VideoImportPage() {
       <div className={styles.fields}>
         <div className={styles.field}>
           <label htmlFor={`${fieldId}-answer`} className={styles.fieldLabel}>
-            Réponse
+            {fieldKind === 'song' ? 'Titre' : fieldKind === 'other' ? 'Réponse' : 'Titre de l’œuvre'}
           </label>
           <input
             id={`${fieldId}-answer`}
@@ -565,9 +665,19 @@ export default function VideoImportPage() {
             categories={selectedCategories}
             auto={!isPlaylist && !isEditing}
             answerEmpty={!video.answer.trim()}
-            onPick={(answer, hint) => updateVideo(index, { answer, hint })}
+            onPick={(answer, hint, fields) => pickSuggestion(index, answer, hint, fields)}
           />
         </div>
+
+        {!isPlaylist && (
+          <QuestionFieldsEditor
+            kind={fieldKind}
+            fields={video.fields}
+            guess={video.guess}
+            known={knownValues}
+            onChange={(fields, guess) => updateVideo(index, { fields, guess })}
+          />
+        )}
 
         <div className={styles.field}>
           <label htmlFor={`${fieldId}-hint`} className={styles.fieldLabel}>
@@ -579,7 +689,11 @@ export default function VideoImportPage() {
             className={ds.input}
             value={video.hint || ''}
             onChange={(e) => updateVideo(index, { hint: e.target.value || undefined })}
-            placeholder="Ex. Anime · 2017 · Pierrot"
+            placeholder={
+              !isPlaylist && FIELD_DEFS[fieldKind].length > 0
+                ? 'Vide : composé avec les champs non devinés'
+                : 'Ex. Anime · 2017 · Pierrot'
+            }
           />
         </div>
 

@@ -50,3 +50,8 @@
 ## Tests
 
 Vitest + jsdom, setup `src/test/setup.ts`, fichiers `src/**/__tests__/*.test.ts`. Les tests sont exclus du `tsconfig` (non typecheckés).
+
+## Champs structurés des questions
+
+- Modèle et règles dans `lib/questionFields.ts` (`FIELD_DEFS` par type de thème : chanson, anime, série, film, jeu ; `composeHint`, `buildQuestionFields`, `guessFieldsOf`). Éditeur : `components/editor/QuestionFieldsEditor` (chips type/numéro pour les animes, une ligne par champ, bascule « À deviner »), branché dans `VideoImportPage` ; l'indice vide est composé des champs ni devinés ni publics.
+- En partie (online seulement) : `QuestionCard` ajoute un `ExtraAnswerField` par clé de `question.guess` (auto-envoi propre via `useAnswerAutoSend`, `onFieldAnswer` → `submitFields` → `game:answer { fields }`), vidés dans le registre de flush avant un vote « Passer ». Au reveal, `AnswerInput` affiche `RevealRows` (juste/faux par champ, « pas noté » pour les champs non devinés). `Game.tsx` garde `revealFields` (restauré via `room:state`, renvoyé au rejoin). Le chip « Opening 1 » vient de `question.publicFields`. Le mode solo n'affiche pas les champs supplémentaires.

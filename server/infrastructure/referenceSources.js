@@ -87,7 +87,11 @@ export async function searchAniList(query, { fetchImpl = globalThis.fetch, frenc
           frenchTitle && index === 0 ? await frenchTitle(english || romaji).catch(() => null) : null;
         const studio = item.studios?.nodes?.[0]?.name;
         const hint = [ANIME_FORMATS[item.format] || 'Anime', item.seasonYear, studio].filter(Boolean).join(' · ');
-        return { answer: french || english || romaji, hint, source: 'AniList' };
+        // Studio et année : champs de l'œuvre (affichés au résultat, pas à deviner)
+        const fields = {};
+        if (studio) fields.studio = studio;
+        if (item.seasonYear) fields.year = String(item.seasonYear);
+        return { answer: french || english || romaji, hint, fields, source: 'AniList' };
       })
     );
   } catch (error) {
@@ -149,6 +153,7 @@ export async function searchDeezer(query, { fetchImpl = globalThis.fetch } = {})
     return (data?.data || []).map((track) => ({
       answer: track.title_short || track.title,
       hint: track.artist?.name,
+      fields: track.artist?.name ? { artist: track.artist.name } : {},
       source: 'Deezer',
     }));
   } catch (error) {

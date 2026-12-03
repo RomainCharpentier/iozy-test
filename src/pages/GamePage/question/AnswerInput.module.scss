@@ -417,3 +417,124 @@
     transition: none;
   }
 }
+
+/* ---- Plusieurs champs (titre, artiste…) dans la même barre ---- */
+
+.fieldLabel {
+  position: absolute;
+  left: 1.1rem;
+  top: 0.4rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* Champ étiqueté : la saisie descend sous le libellé */
+.inputLabelled {
+  padding-top: 1.45rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.97rem;
+}
+
+.inputWrapperExtra {
+  border-left: 1px solid var(--iozy-line-strong);
+}
+
+@media (max-width: #{bp.$bp-sm - 1px}) {
+  /* Petit écran : les champs s'empilent, « Passer » prend toute la largeur dessous */
+  .answerActionsMulti {
+    flex-direction: column;
+  }
+
+  .answerActionsMulti .inputWrapperExtra {
+    border-left: 0;
+    border-top: 1px solid var(--iozy-line-strong);
+  }
+
+  .answerActionsMulti .skipBtn {
+    min-height: 2.75rem;
+    border-left: 0;
+    border-top: 1px solid var(--iozy-line);
+    border-radius: 0 0 calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px);
+  }
+}
+
+/* Résultat par champ : une ligne par champ, libellé · valeur · points */
+.revealRows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.2rem;
+}
+
+.revealRow {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.2rem 0;
+  font-size: 0.8125rem;
+  min-width: 0;
+}
+
+.revealRowLabel {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.revealRowValue {
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.revealRowWrong {
+  margin-right: 0.5rem;
+  font-weight: 600;
+  color: var(--error-text);
+  text-decoration: line-through;
+}
+
+.revealRowPoints {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.revealRowOk {
+  color: var(--success);
+}
+
+.revealRowKo {
+  color: var(--error-text);
+}
+
+.revealRowNote {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.overlayTotal {
+  margin-left: auto;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-alpha-2);
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.overlayTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
