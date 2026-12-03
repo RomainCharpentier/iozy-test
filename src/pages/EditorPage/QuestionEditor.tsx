@@ -1,38 +1,14 @@
 import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
-import ds from '@/styles/shared/DesignSystem.module.scss'
-import { useState, useEffect, useId, useMemo, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { Search, X } from 'lucide-react'
 import type { Category, Question, MediaType, CategoryInfo } from '@/types'
-import {
-  isYouTubeUrl,
-  isValidUrlFormat,
-  getYouTubeThumbnailFromUrl,
-  extractYouTubeId,
-  getYouTubeMetadata,
-  extractYouTubeStartTime,
-  getYouTubeDuration,
-} from '@/utils/youtube'
-import { formatTimecode, isValidStartTime, parseTimecode } from '@/utils/timecode'
+import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/utils/youtube'
+import { formatTimecode, isValidStartTime } from '@/utils/timecode'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
-import CategorySelector from '@/components/editor/CategorySelector'
-import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
-import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import { questionSchema, type QuestionFormData } from '@/schemas/questionSchema'
-
-/**
- * Convertit le champ « Début de l'extrait » du formulaire en secondes.
- * Champ vide → undefined (pas de startTime enregistré). Le schéma zod a déjà validé le format.
- */
-function toStartTime(value: string | undefined): number | undefined {
-  if (!value || value.trim() === '') return undefined
-  return parseTimecode(value) ?? undefined
-}
 
 interface QuestionEditorProps {
   questions: Question[]
@@ -43,11 +19,8 @@ interface QuestionEditorProps {
 export default function QuestionEditor({ questions, onSave, onClose }: QuestionEditorProps) {
   const navigate = useNavigate()
   const location = useLocation()
-  const categoryTitleId = useId()
 
   const [localQuestions, setLocalQuestions] = useState<Question[]>(questions)
-  const [editingIndex, setEditingIndex] = useState<number | null>(null)
-  const [showAddForm, setShowAddForm] = useState(false)
   const [filterCategory, setFilterCategory] = useState<Category | 'all'>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>('')
@@ -56,15 +29,7 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
   >({})
   const [currentPage, setCurrentPage] = useState<number>(1)
   const questionsPerPage = 20
-  const [youtubeThumbnail, setYoutubeThumbnail] = useState<string | null>(null)
-  const [youtubeTitle, setYoutubeTitle] = useState<string>('')
-  // Durée de la vidéo (secondes), relevée à l'ajout : bornes du départ aléatoire en partie
-  const [youtubeDuration, setYoutubeDuration] = useState<{ url: string; seconds: number } | null>(
-    null
-  )
-  const [youtubeValid, setYoutubeValid] = useState<boolean>(false)
   const [categories, setCategories] = useState<CategoryInfo[]>([])
-  const [selectedCategories, setSelectedCategories] = useState<Category[]>([])
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean
     message: string
@@ -74,40 +39,6 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
     message: '',
     onConfirm: () => {},
   })
-
-  // React Hook Form
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    watch,
-    getValues,
-    setValue,
-    reset,
-    setError,
-    clearErrors,
-  } = useForm<QuestionFormData>({
-    resolver: zodResolver(questionSchema),
-    defaultValues: {
-      mediaUrl: '',
-      answer: '',
-      hint: '',
-      startTime: '',
-      endTime: '',
-      categories: [],
-    },
-  })
-
-  const watchedMediaUrl = watch('mediaUrl')
-
-  // Point de départ par défaut : le `t=` / `start=` de l'URL YouTube, si le champ est vide
-  useEffect(() => {
-    if (!watchedMediaUrl) return
-    const urlStartTime = extractYouTubeStartTime(watchedMediaUrl)
-    if (urlStartTime === null || !isValidStartTime(urlStartTime)) return
-    if ((getValues('startTime') ?? '').trim() !== '') return
-    setValue('startTime', formatTimecode(urlStartTime), { shouldValidate: true })
-  }, [watchedMediaUrl, getValues, setValue])
 
   // Compteur de modifications réelles faites par l'utilisateur : la sauvegarde automatique
   // ne se déclenche que s'il reste des modifications non sauvegardées
@@ -123,9 +54,10 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
   }, [questions])
 
   useEffect(() => {
-    // Vérifier si on revient de l'import avec des questions importées
-    if (!location.state?.imported) return
-    toast.success(`${location.state.imported} question(s) importée(s)`)
+    // Retour de la page d'ajout / de modification : questions importées ou question modifiée
+    if (!location.state?.imported && !location.state?.updated) return
+    if (location.state.updated) toast.success('Question mise à jour')
+    else toast.success(`${location.state.imported} question(s) importée(s)`)
     // Recharger les questions (déjà enregistrées côté serveur : pas de sauvegarde ici)
     QuestionService.getAllQuestions()
       .then((allQuestions) => setLocalQuestions(allQuestions))
@@ -254,302 +186,14 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
     return () => clearTimeout(saveTimeout)
   }, [localQuestions, changeCount, onSave])
 
-  // Durée de la vidéo, dès que l'URL est reconnue comme une vidéo YouTube valide
-  useEffect(() => {
-    if (!youtubeValid || !watchedMediaUrl) return
-    const url = watchedMediaUrl
-    let cancelled = false
-    getYouTubeDuration(url).then((seconds) => {
-      if (!cancelled && seconds) setYoutubeDuration({ url, seconds })
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [youtubeValid, watchedMediaUrl])
-
-  // Durée de la vidéo du formulaire : relevée ci-dessus, sinon redemandée à l'enregistrement
-  const resolveDuration = async (url: string): Promise<number | undefined> => {
-    if (youtubeDuration?.url === url) return youtubeDuration.seconds
-    return (await getYouTubeDuration(url)) ?? undefined
-  }
-
-  // Validation YouTube en temps réel
-  useEffect(() => {
-    if (!watchedMediaUrl || (!showAddForm && editingIndex === null)) {
-      setYoutubeThumbnail(null)
-      setYoutubeTitle('')
-      setYoutubeValid(false)
-      return
-    }
-
-    const validateYouTube = async () => {
-      if (!watchedMediaUrl || watchedMediaUrl.trim() === '') {
-        setYoutubeThumbnail(null)
-        setYoutubeTitle('')
-        setYoutubeValid(false)
-        return
-      }
-
-      if (!isValidUrlFormat(watchedMediaUrl)) {
-        setYoutubeThumbnail(null)
-        setYoutubeTitle('')
-        setYoutubeValid(false)
-        setError('mediaUrl', { type: 'manual', message: "Format d'URL invalide" })
-        return
-      }
-
-      if (!isYouTubeUrl(watchedMediaUrl)) {
-        setYoutubeThumbnail(null)
-        setYoutubeTitle('')
-        setYoutubeValid(false)
-        setError('mediaUrl', { type: 'manual', message: 'Seules les URLs YouTube sont supportées' })
-        return
-      }
-
-      clearErrors('mediaUrl')
-      try {
-        const metadata = await getYouTubeMetadata(watchedMediaUrl)
-        if (metadata && metadata.videoId && metadata.title) {
-          setYoutubeThumbnail(metadata.thumbnailUrl)
-          setYoutubeTitle(metadata.title)
-          setYoutubeValid(true)
-          // Pré-remplir la réponse si elle est vide
-          const currentAnswer = watch('answer')
-          if (!currentAnswer || currentAnswer.trim() === '') {
-            setValue('answer', metadata.title)
-          }
-        } else {
-          setYoutubeThumbnail(null)
-          setYoutubeTitle('')
-          setYoutubeValid(false)
-          setError('mediaUrl', {
-            type: 'manual',
-            message: "Cette vidéo YouTube n'existe pas ou n'est pas accessible",
-          })
-        }
-      } catch (error) {
-        setYoutubeThumbnail(null)
-        setYoutubeTitle('')
-        setYoutubeValid(false)
-        setError('mediaUrl', {
-          type: 'manual',
-          message: "Erreur lors de la vérification de l'URL YouTube",
-        })
-      }
-    }
-
-    const timeoutId = setTimeout(validateYouTube, 500) // Debounce
-    return () => clearTimeout(timeoutId)
-  }, [watchedMediaUrl, showAddForm, editingIndex, setError, clearErrors, setValue, watch])
-
-  // Utiliser QuestionService pour générer l'ID
-  const generateId = async (mediaUrl: string, category: Category): Promise<string> => {
-    return await QuestionService.generateId(mediaUrl, category)
-  }
-
-  const onSubmit = async (data: QuestionFormData) => {
-    if (selectedCategories.length === 0) {
-      toast.error('Veuillez sélectionner au moins une catégorie')
-      return
-    }
-
-    if (!youtubeValid) {
-      toast.error('Veuillez entrer une URL YouTube valide')
-      return
-    }
-
-    try {
-      const questionId = await generateId(data.mediaUrl, selectedCategories[0])
-      const newQuestion: Question = {
-        id: questionId,
-        category: selectedCategories.length === 1 ? selectedCategories[0] : selectedCategories,
-        type: 'video' as MediaType,
-        mediaUrl: data.mediaUrl,
-        answer: data.answer,
-        hint: data.hint || undefined,
-        startTime: toStartTime(data.startTime),
-        endTime: toStartTime(data.endTime),
-        duration: await resolveDuration(data.mediaUrl),
-      }
-
-      await QuestionService.addQuestion(newQuestion)
-      setLocalQuestions([...localQuestions, newQuestion])
-      markAsModified()
-      reset()
-      setSelectedCategories([])
-      setYoutubeThumbnail(null)
-      setYoutubeTitle('')
-      setYoutubeValid(false)
-      setShowAddForm(false)
-      toast.success('Question ajoutée avec succès')
-    } catch (error) {
-      console.error("Erreur lors de l'ajout:", error)
-      const errorMessage =
-        error instanceof Error
-          ? error.message.includes('Failed to fetch')
-            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
-            : error.message
-          : "Erreur inconnue lors de l'ajout de la question"
-      toast.error(errorMessage)
-    }
-  }
-
-  const onUpdate = async (data: QuestionFormData) => {
-    if (editingIndex === null) {
-      toast.error("Erreur: index d'édition invalide")
-      return
-    }
-
-    if (selectedCategories.length === 0) {
-      toast.error('Veuillez sélectionner au moins une catégorie')
-      return
-    }
-
-    if (!youtubeValid) {
-      toast.error('Veuillez entrer une URL YouTube valide')
-      return
-    }
-
-    const originalQuestion = localQuestions[editingIndex]
-    try {
-      const questionId =
-        data.mediaUrl === originalQuestion.mediaUrl
-          ? originalQuestion.id || originalQuestion.mediaUrl
-          : await generateId(data.mediaUrl, selectedCategories[0])
-
-      const updatedQuestion: Question = {
-        id: questionId,
-        category: selectedCategories.length === 1 ? selectedCategories[0] : selectedCategories,
-        type: 'video' as MediaType,
-        mediaUrl: data.mediaUrl,
-        answer: data.answer,
-        hint: data.hint || undefined,
-        startTime: toStartTime(data.startTime),
-        endTime: toStartTime(data.endTime),
-        duration:
-          data.mediaUrl === originalQuestion.mediaUrl && originalQuestion.duration
-            ? originalQuestion.duration
-            : await resolveDuration(data.mediaUrl),
-      }
-
-      await QuestionService.updateQuestion(
-        originalQuestion.id || originalQuestion.mediaUrl,
-        updatedQuestion
-      )
-
-      const newQuestions = [...localQuestions]
-      newQuestions[editingIndex] = updatedQuestion
-      setLocalQuestions(newQuestions)
-      markAsModified()
-      reset()
-      setSelectedCategories([])
-      setYoutubeThumbnail(null)
-      setYoutubeTitle('')
-      setYoutubeValid(false)
-      setEditingIndex(null)
-      toast.success('Question mise à jour avec succès')
-    } catch (error) {
-      console.error('Erreur lors de la mise à jour:', error)
-      const errorMessage =
-        error instanceof Error
-          ? error.message.includes('Failed to fetch')
-            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
-            : error.message
-          : 'Erreur inconnue lors de la mise à jour de la question'
-      toast.error(errorMessage)
-    }
-  }
-
-  const handleImportPlaylist = async (
-    videos: Array<{ videoUrl: string; answer: string; hint?: string }>,
-    categories: Category[]
-  ) => {
-    try {
-      const newQuestions: Question[] = []
-
-      for (const video of videos) {
-        const questionId = await generateId(video.videoUrl, categories[0])
-        const newQuestion: Question = {
-          id: questionId,
-          category: categories.length === 1 ? categories[0] : categories,
-          type: 'video' as MediaType,
-          mediaUrl: video.videoUrl,
-          answer: video.answer,
-          hint: video.hint,
-          duration: (await getYouTubeDuration(video.videoUrl)) ?? undefined,
-        }
-        await QuestionService.addQuestion(newQuestion)
-        newQuestions.push(newQuestion)
-      }
-
-      setLocalQuestions([...localQuestions, ...newQuestions])
-      markAsModified()
-      toast.success(`${newQuestions.length} question(s) ajoutée(s)`)
-    } catch (error) {
-      console.error("Erreur lors de l'import:", error)
-      const errorMessage =
-        error instanceof Error
-          ? error.message.includes('Failed to fetch')
-            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
-            : error.message
-          : "Erreur inconnue lors de l'import"
-      toast.error(errorMessage)
-      throw error
-    }
-  }
-
-  const handleEdit = async (index: number) => {
+  // La modification se fait sur la même page que l'ajout (VideoImportPage, mode `edit`)
+  const handleEdit = (index: number) => {
     const question = filteredQuestions[index]
     if (!question) {
       toast.error('Question introuvable')
       return
     }
-    const globalIndex = localQuestions.findIndex(
-      (q) => (q.id && question.id && q.id === question.id) || q.mediaUrl === question.mediaUrl
-    )
-    if (globalIndex === -1) {
-      toast.error('Erreur: question introuvable dans la liste')
-      return
-    }
-    setEditingIndex(globalIndex)
-
-    const questionCategories = Array.isArray(question.category)
-      ? question.category
-      : [question.category]
-    setSelectedCategories(questionCategories)
-    setShowAddForm(false)
-
-    reset({
-      mediaUrl: question.mediaUrl,
-      answer: question.answer,
-      hint: question.hint || '',
-      startTime: isValidStartTime(question.startTime) ? formatTimecode(question.startTime) : '',
-      endTime: isValidStartTime(question.endTime) ? formatTimecode(question.endTime) : '',
-      categories: questionCategories,
-    })
-
-    if (isYouTubeUrl(question.mediaUrl)) {
-      try {
-        const metadata = await getYouTubeMetadata(question.mediaUrl)
-        if (metadata && metadata.videoId && metadata.title) {
-          setYoutubeThumbnail(metadata.thumbnailUrl)
-          setYoutubeTitle(metadata.title)
-          setYoutubeValid(true)
-        } else {
-          setYoutubeThumbnail(null)
-          setYoutubeTitle('')
-          setYoutubeValid(false)
-        }
-      } catch (error) {
-        setYoutubeThumbnail(null)
-        setYoutubeTitle('')
-        setYoutubeValid(false)
-      }
-    } else {
-      setYoutubeThumbnail(null)
-      setYoutubeTitle('')
-      setYoutubeValid(false)
-    }
+    navigate(`/editor/import-video?edit=${encodeURIComponent(question.id || question.mediaUrl)}`)
   }
 
   const handleDelete = async (index: number) => {
@@ -590,16 +234,6 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
       message: `Êtes-vous sûr de vouloir supprimer la question "${question.answer}" ?`,
       onConfirm: handleConfirm,
     })
-  }
-
-  const cancelEdit = () => {
-    reset()
-    setSelectedCategories([])
-    setYoutubeThumbnail(null)
-    setYoutubeTitle('')
-    setYoutubeValid(false)
-    setEditingIndex(null)
-    setShowAddForm(false)
   }
 
   const getCategoryLabel = (category: Category | Category[]) => {
@@ -715,265 +349,11 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
           </div>
         </div>
 
-        {(showAddForm || editingIndex !== null) && (
-          <div className={styles.modalOverlay} onClick={cancelEdit}>
-            <div
-              className={`${styles.modalContent} ${styles.editorFormModal}`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className={styles.modalHeader}>
-                <h2>{editingIndex !== null ? 'Modifier la question' : 'Ajouter une question'}</h2>
-                <button className={styles.closeButton} onClick={cancelEdit} title="Fermer">
-                  <span style={{ fontSize: '16px' }}>✕</span>
-                </button>
-              </div>
-              <div className={styles.modalBody}>
-                <form
-                  className={styles.questionForm}
-                  onSubmit={handleSubmit(editingIndex !== null ? onUpdate : onSubmit)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                      e.preventDefault()
-                      handleSubmit(editingIndex !== null ? onUpdate : onSubmit)()
-                    }
-                  }}
-                >
-                  <div className={styles.formGroup} role="group" aria-labelledby={categoryTitleId}>
-                    <span id={categoryTitleId} className={styles.groupTitle}>
-                      Catégorie *
-                    </span>
-                    <CategorySelector
-                      categories={categories}
-                      selectedCategories={selectedCategories}
-                      onSelectionChange={(cats) => {
-                        setSelectedCategories(cats)
-                        setValue('categories', cats, { shouldValidate: true })
-                      }}
-                      multiple={true}
-                      required={true}
-                    />
-                    {errors.categories && (
-                      <div className={styles.youtubeErrorMessage}>
-                        <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
-                          ⚠️
-                        </span>
-                        <span>{errors.categories.message}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <label>
-                    URL YouTube *
-                    <input
-                      type="text"
-                      {...register('mediaUrl')}
-                      placeholder="https://youtu.be/..."
-                      className={errors.mediaUrl ? styles.inputError : ''}
-                    />
-                    {errors.mediaUrl && (
-                      <div className={styles.youtubeErrorMessage}>
-                        <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
-                          ⚠️
-                        </span>
-                        <span>{errors.mediaUrl.message}</span>
-                      </div>
-                    )}
-                    {watchedMediaUrl && !errors.mediaUrl && (
-                      <div className={styles.youtubePreviewForm}>
-                        {!youtubeThumbnail && isYouTubeUrl(watchedMediaUrl) && (
-                          <span className={styles.youtubeHint}>
-                            <span className={ds.spinner} style={{ fontSize: '16px' }}>
-                              ⏳
-                            </span>{' '}
-                            Chargement des métadonnées...
-                          </span>
-                        )}
-                        {youtubeThumbnail && youtubeValid && (
-                          <div className={styles.youtubeMetadataPreview}>
-                            {extractYouTubeId(watchedMediaUrl) ? (
-                              <div className={styles.extractPicker}>
-                                <ExtractRangePicker
-                                  videoId={extractYouTubeId(watchedMediaUrl) as string}
-                                  startText={watch('startTime') ?? ''}
-                                  endText={watch('endTime') ?? ''}
-                                  onStartChange={(text) =>
-                                    setValue('startTime', text, {
-                                      shouldValidate: true,
-                                      shouldDirty: true,
-                                    })
-                                  }
-                                  onEndChange={(text) =>
-                                    setValue('endTime', text, {
-                                      shouldValidate: true,
-                                      shouldDirty: true,
-                                    })
-                                  }
-                                />
-                              </div>
-                            ) : (
-                              <img
-                                src={youtubeThumbnail}
-                                alt="YouTube thumbnail"
-                                className={styles.youtubeThumbnailPreview}
-                              />
-                            )}
-                            {youtubeTitle && (
-                              <div className={styles.youtubeTitlePreview}>
-                                <strong>
-                                  <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>
-                                    📺
-                                  </span>{' '}
-                                  {youtubeTitle}
-                                </strong>
-                              </div>
-                            )}
-                          </div>
-                        )}
-                        {youtubeValid && !youtubeThumbnail && (
-                          <span className={styles.youtubeHint}>
-                            <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>✅</span> URL
-                            YouTube détectée
-                          </span>
-                        )}
-                      </div>
-                    )}
-                  </label>
-
-                  <label>
-                    Réponse *
-                    <input
-                      type="text"
-                      {...register('answer')}
-                      placeholder="La réponse à deviner"
-                      className={errors.answer ? styles.inputError : ''}
-                    />
-                    {errors.answer && (
-                      <div className={styles.youtubeErrorMessage}>
-                        <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
-                          ⚠️
-                        </span>
-                        <span>{errors.answer.message}</span>
-                      </div>
-                    )}
-                  </label>
-
-                  <AnswerSuggestions
-                    className={styles.answerSuggestions}
-                    title={youtubeTitle}
-                    categories={watch('categories') ?? []}
-                    onPick={(answer, hint) => {
-                      setValue('answer', answer, { shouldValidate: true, shouldDirty: true })
-                      setValue('hint', hint ?? '', { shouldDirty: true })
-                    }}
-                  />
-
-                  <label>
-                    Indice (optionnel)
-                    <input
-                      type="text"
-                      {...register('hint')}
-                      placeholder="Un indice pour aider à deviner"
-                    />
-                  </label>
-
-                  <label>
-                    Début minimum de l'extrait (optionnel)
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      {...register('startTime')}
-                      placeholder="mm:ss ou secondes (ex : 1:30 ou 90)"
-                      className={errors.startTime ? styles.inputError : ''}
-                    />
-                    {errors.startTime && (
-                      <div className={styles.youtubeErrorMessage}>
-                        <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
-                          ⚠️
-                        </span>
-                        <span>{errors.startTime.message}</span>
-                      </div>
-                    )}
-                  </label>
-
-                  <label>
-                    Fin de l'extrait (optionnel)
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      {...register('endTime')}
-                      placeholder="Vide : jusqu'à la fin de la vidéo"
-                      className={errors.endTime ? styles.inputError : ''}
-                    />
-                    {errors.endTime && (
-                      <div className={styles.youtubeErrorMessage}>
-                        <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
-                          ⚠️
-                        </span>
-                        <span>{errors.endTime.message}</span>
-                      </div>
-                    )}
-                    <span className={styles.youtubeHint} data-testid="editor-duration">
-                      {youtubeDuration?.url === watchedMediaUrl
-                        ? `Durée de la vidéo : ${formatTimecode(youtubeDuration.seconds)}. En partie, l'extrait démarre au hasard entre le début et la fin choisis, moins le chrono.`
-                        : "En partie, l'extrait démarre au hasard entre le début et la fin choisis, moins le chrono."}
-                    </span>
-                  </label>
-
-                  <div className={styles.formActions}>
-                    <button
-                      type="submit"
-                      className={styles.submitButton}
-                      disabled={isSubmitting || !youtubeValid || selectedCategories.length === 0}
-                      title={
-                        errors.mediaUrl || errors.answer || errors.categories
-                          ? 'Veuillez corriger les erreurs dans le formulaire'
-                          : !youtubeValid
-                            ? 'Veuillez entrer une URL YouTube valide'
-                            : selectedCategories.length === 0
-                              ? 'Veuillez sélectionner au moins une catégorie'
-                              : ''
-                      }
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <span className={ds.spinner} style={{ fontSize: '16px' }}>
-                            ⏳
-                          </span>{' '}
-                          Chargement...
-                        </>
-                      ) : editingIndex !== null ? (
-                        <>
-                          <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>💾</span> Mettre
-                          à jour
-                        </>
-                      ) : (
-                        <>
-                          <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>➕</span>{' '}
-                          Ajouter
-                        </>
-                      )}
-                    </button>
-                    <button type="button" className={styles.cancelButton} onClick={cancelEdit}>
-                      Annuler
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        )}
-
         <div className={styles.panelContent}>
           <div className={styles.panelSection}>
             <div className={styles.sectionHeader}>
               <h3>Liste des questions</h3>
-              <button
-                className={styles.addButton}
-                onClick={() => {
-                  cancelEdit()
-                  navigate('/editor/import-video')
-                }}
-              >
+              <button className={styles.addButton} onClick={() => navigate('/editor/import-video')}>
                 <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>➕</span> Importer une
                 vidéo
               </button>

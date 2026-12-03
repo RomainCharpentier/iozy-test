@@ -1,6 +1,6 @@
 import styles from '@/pages/EditorPage/VideoImportPage.module.scss'
 import { useState, useEffect, useCallback, useMemo } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { ExternalLink, Loader2, Plus, Trash2, TriangleAlert } from 'lucide-react'
 import ds from '@/styles/shared/DesignSystem.module.scss'
@@ -13,10 +13,17 @@ import {
   isYouTubeUrl,
   getPlaylistVideos,
   getYouTubeMetadata,
+  extractYouTubeId,
   extractYouTubeStartTime,
   type PlaylistVideo,
 } from '@/utils/youtube'
-import { formatTimecode, normalizeStartTime, parseTimecode } from '@/utils/timecode'
+import {
+  formatTimecode,
+  getQuestionStartTime,
+  isValidStartTime,
+  normalizeStartTime,
+  parseTimecode,
+} from '@/utils/timecode'
 import type { Category, CategoryInfo, Question } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { QuestionService } from '@/services/questionService'
@@ -54,7 +61,11 @@ function defaultStartTimeText(url: string): string {
 
 export default function VideoImportPage() {
   const navigate = useNavigate()
-  const location = useLocation()
+  // `?edit=<id>` : la même page modifie une question existante au lieu d'en ajouter
+  const [searchParams] = useSearchParams()
+  const editId = searchParams.get('edit')
+  const [originalQuestion, setOriginalQuestion] = useState<Question | null>(null)
+  const isEditing = editId !== null
 
   const [videoUrl, setVideoUrl] = useState('')
   const [loading, setLoading] = useState(false)
@@ -85,6 +96,59 @@ export default function VideoImportPage() {
       toast.error('Erreur lors du chargement des catégories')
     }
   }
+
+  // Mode modification : charge la question et l'affiche dans le même formulaire que l'ajout
+  useEffect(() => {
+    if (editId === null) return
+    let cancelled = false
+    const load = async () => {
+      try {
+        const all = await QuestionService.getAllQuestions()
+        const question = all.find((q) => (q.id || q.mediaUrl) === editId || q.mediaUrl === editId)
+        if (!question) {
+          toast.error('Question introuvable')
+          navigate('/editor', { replace: true })
+          return
+        }
+        const videoId = extractYouTubeId(question.mediaUrl)
+        if (!isYouTubeUrl(question.mediaUrl) || !videoId) {
+          toast.error('Seules les questions YouTube se modifient ici')
+          navigate('/editor', { replace: true })
+          return
+        }
+        // Le titre et la vignette ne servent qu'à reconnaître la vidéo : sans eux, on se débrouille
+        const metadata = await getYouTubeMetadata(question.mediaUrl).catch(() => null)
+        if (cancelled) return
+        setOriginalQuestion(question)
+        setSelectedCategories(
+          Array.isArray(question.category) ? question.category : [question.category]
+        )
+        setIsPlaylist(false)
+        setVideos([
+          {
+            videoId,
+            videoUrl: question.mediaUrl,
+            title: metadata?.title || question.answer,
+            thumbnailUrl: metadata?.thumbnailUrl || '',
+            answer: question.answer,
+            hint: question.hint,
+            startTimeText: formatTimecode(getQuestionStartTime(question)),
+            endTimeText: isValidStartTime(question.endTime) ? formatTimecode(question.endTime) : '',
+            duration: question.duration,
+            selected: true,
+          },
+        ])
+      } catch (error) {
+        console.error('Erreur lors du chargement de la question:', error)
+        toast.error('Erreur lors du chargement de la question')
+        navigate('/editor', { replace: true })
+      }
+    }
+    load()
+    return () => {
+      cancelled = true
+    }
+  }, [editId, navigate])
 
   // Fonction pour charger une vidéo/playlist
   const loadVideo = useCallback(
@@ -274,6 +338,11 @@ export default function VideoImportPage() {
 
     const videosToImport = selectedVideos
 
+    if (isEditing && videosToImport.length === 0) {
+      toast.error('La réponse est obligatoire')
+      return
+    }
+
     if (videosToImport.length === 0) {
       toast.error('Veuillez sélectionner au moins une vidéo avec une réponse')
       return
@@ -287,6 +356,11 @@ export default function VideoImportPage() {
     const invalidEndTime = videosToImport.find((v) => parseEndTime(v) === null)
     if (invalidEndTime) {
       toast.error(`Fin de l'extrait invalide pour "${invalidEndTime.title}"`)
+      return
+    }
+
+    if (originalQuestion) {
+      performSave(originalQuestion, videosToImport[0])
       return
     }
 
@@ -305,6 +379,39 @@ export default function VideoImportPage() {
     }
 
     performImport(videosToImport)
+  }
+
+  // Enregistre la question modifiée : même identité, les champs du formulaire en plus
+  const performSave = async (original: Question, video: VideoWithAnswer) => {
+    setIsImporting(true)
+    try {
+      const endTime = parseEndTime(video)
+      const { endTime: _oldEnd, ...rest } = original
+      const updated: Question = {
+        ...rest,
+        category: selectedCategories.length === 1 ? selectedCategories[0] : selectedCategories,
+        answer: video.answer,
+        hint: video.hint || undefined,
+        startTime: parseTimecode(video.startTimeText) ?? 0,
+        ...(endTime ? { endTime } : {}),
+        ...((video.duration ?? original.duration)
+          ? { duration: (video.duration ?? original.duration) as number }
+          : {}),
+      }
+      await QuestionService.updateQuestion(original.id || original.mediaUrl, updated)
+      navigate('/editor', { state: { updated: true } })
+    } catch (error) {
+      console.error('Error updating question:', error)
+      toast.error(
+        error instanceof Error
+          ? error.message.includes('Failed to fetch')
+            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
+            : error.message
+          : 'Erreur inconnue lors de la mise à jour de la question'
+      )
+    } finally {
+      setIsImporting(false)
+    }
   }
 
   const performImport = async (videosToImport: VideoWithAnswer[]) => {
@@ -456,7 +563,7 @@ export default function VideoImportPage() {
           <AnswerSuggestions
             title={video.title}
             categories={selectedCategories}
-            auto={!isPlaylist}
+            auto={!isPlaylist && !isEditing}
             answerEmpty={!video.answer.trim()}
             onPick={(answer, hint) => updateVideo(index, { answer, hint })}
           />
@@ -559,60 +666,70 @@ export default function VideoImportPage() {
     <div className={styles.videoImportPage}>
       <header className={styles.videoImportHeader}>
         <BackLink to="/editor" label="Éditeur" />
-        <h1 className={styles.headerTitle}>Importer depuis YouTube</h1>
+        <h1 className={styles.headerTitle}>
+          {isEditing ? 'Modifier la question' : 'Importer depuis YouTube'}
+        </h1>
       </header>
 
       <div className={styles.videoImportContent}>
-        <section className={styles.field}>
-          <label htmlFor="youtube-url-input" className={styles.fieldLabel}>
-            Lien d'une vidéo ou d'une playlist
-          </label>
-          <div className={styles.inputRow}>
-            <input
-              id="youtube-url-input"
-              type="text"
-              className={ds.input}
-              value={videoUrl}
-              onChange={(e) => setVideoUrl(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !loading && videoUrl.trim()) {
-                  e.preventDefault()
-                  handleLoadVideo()
-                }
-              }}
-              placeholder="https://www.youtube.com/watch?v=…"
-              disabled={loading}
-            />
-            <button
-              type="button"
-              className={`${ds.btn} ${ds.btnSecondary} ${ds.btnIcon}`}
-              onClick={handleLoadVideo}
-              disabled={loading || !videoUrl.trim()}
-            >
-              {loading ? (
-                <Loader2 size={18} className={styles.spinner} aria-hidden="true" />
-              ) : (
-                <Plus size={18} aria-hidden="true" />
-              )}
-              {loading ? 'Chargement…' : 'Charger'}
-            </button>
-            {videos.length > 0 && (
+        {!isEditing && (
+          <section className={styles.field}>
+            <label htmlFor="youtube-url-input" className={styles.fieldLabel}>
+              Lien d'une vidéo ou d'une playlist
+            </label>
+            <div className={styles.inputRow}>
+              <input
+                id="youtube-url-input"
+                type="text"
+                className={ds.input}
+                value={videoUrl}
+                onChange={(e) => setVideoUrl(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !loading && videoUrl.trim()) {
+                    e.preventDefault()
+                    handleLoadVideo()
+                  }
+                }}
+                placeholder="https://www.youtube.com/watch?v=…"
+                disabled={loading}
+              />
               <button
                 type="button"
-                className={`${ds.btn} ${ds.btnTertiary} ${ds.btnIcon}`}
-                onClick={handleClearVideos}
-                title="Effacer toutes les vidéos chargées"
+                className={`${ds.btn} ${ds.btnSecondary} ${ds.btnIcon}`}
+                onClick={handleLoadVideo}
+                disabled={loading || !videoUrl.trim()}
               >
-                <Trash2 size={18} aria-hidden="true" /> Effacer
+                {loading ? (
+                  <Loader2 size={18} className={styles.spinner} aria-hidden="true" />
+                ) : (
+                  <Plus size={18} aria-hidden="true" />
+                )}
+                {loading ? 'Chargement…' : 'Charger'}
               </button>
+              {videos.length > 0 && (
+                <button
+                  type="button"
+                  className={`${ds.btn} ${ds.btnTertiary} ${ds.btnIcon}`}
+                  onClick={handleClearVideos}
+                  title="Effacer toutes les vidéos chargées"
+                >
+                  <Trash2 size={18} aria-hidden="true" /> Effacer
+                </button>
+              )}
+            </div>
+            {videos.length === 0 && (
+              <span className={styles.fieldHelp}>
+                Colle le lien : la vidéo se charge toute seule.
+              </span>
             )}
-          </div>
-          {videos.length === 0 && (
-            <span className={styles.fieldHelp}>
-              Colle le lien : la vidéo se charge toute seule.
-            </span>
-          )}
-        </section>
+          </section>
+        )}
+
+        {isEditing && videos.length === 0 && (
+          <p className={styles.fieldHelp} role="status">
+            Chargement de la question…
+          </p>
+        )}
 
         {videos.length > 0 && !isPlaylist && (
           <section className={styles.singleCard} aria-label="Vidéo à importer">
@@ -733,9 +850,11 @@ export default function VideoImportPage() {
                 isImporting || selectedCategories.length === 0 || selectedVideos.length === 0
               }
             >
-              {isPlaylist
-                ? `Importer ${selectedVideos.length} vidéo${selectedVideos.length > 1 ? 's' : ''}`
-                : 'Importer la vidéo'}
+              {isEditing
+                ? 'Enregistrer'
+                : isPlaylist
+                  ? `Importer ${selectedVideos.length} vidéo${selectedVideos.length > 1 ? 's' : ''}`
+                  : 'Importer la vidéo'}
             </button>
           </div>
         )}

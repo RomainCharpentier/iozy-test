@@ -4,7 +4,7 @@
  */
 import { vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import type { Question } from '@/types'
 
 const { getPlaylistVideos } = vi.hoisted(() => ({
@@ -25,7 +25,7 @@ vi.mock('@/utils/youtube', () => ({
   isValidUrlFormat: () => true,
   getPlaylistVideos,
   getYouTubeThumbnailFromUrl: () => null,
-  extractYouTubeId: () => null,
+  extractYouTubeId: vi.fn(() => null),
   getYouTubeMetadata: vi.fn().mockResolvedValue(null),
   getYouTubeDuration: vi.fn().mockResolvedValue(null),
   extractYouTubeStartTime: () => null,
@@ -88,16 +88,62 @@ describe("Libellés de l'éditeur", () => {
     expect(screen.getAllByLabelText("Début de l'extrait")).toHaveLength(2)
   })
 
-  it('relie le libellé « Catégorie » au sélecteur de catégories du formulaire', async () => {
+  it('« Modifier » ouvre la même page que l’ajout, avec les champs de la question', async () => {
+    const { QuestionService } = await import('@/services/questionService')
+    vi.mocked(QuestionService.getAllQuestions).mockResolvedValue([
+      { ...question, hint: 'Un indice', startTime: 30, endTime: 95 },
+    ])
+    ;(QuestionService as unknown as Record<string, unknown>).updateQuestion = vi
+      .fn()
+      .mockResolvedValue({})
+    const youtube = await import('@/utils/youtube')
+    vi.mocked(youtube.extractYouTubeId).mockReturnValue('abc')
+
     render(
-      <MemoryRouter>
-        <QuestionEditor questions={[question]} onSave={vi.fn()} onClose={vi.fn()} />
+      <MemoryRouter initialEntries={['/editor/import-video?edit=a']}>
+        <VideoImportPage />
       </MemoryRouter>
     )
 
-    fireEvent.click(await screen.findByTitle('Modifier'))
+    expect(await screen.findByRole('heading', { name: 'Modifier la question' })).toBeTruthy()
+    // Pas de champ de lien : la vidéo est celle de la question
+    expect(screen.queryByLabelText("Lien d'une vidéo ou d'une playlist")).toBeNull()
+    expect(((await screen.findByLabelText('Réponse')) as HTMLInputElement).value).toBe('Réponse A')
+    expect((screen.getByLabelText(/Indice/) as HTMLInputElement).value).toBe('Un indice')
+    expect((screen.getByLabelText("Début de l'extrait") as HTMLInputElement).value).toBe('0:30')
+    expect((screen.getByLabelText(/Fin de l'extrait/) as HTMLInputElement).value).toBe('1:35')
+    const group = screen.getByRole('group', { name: 'Catégorie' })
+    expect(group.querySelector('button[aria-pressed="true"]')).toBeTruthy()
 
-    const group = await screen.findByRole('group', { name: 'Catégorie *' })
-    expect(group.querySelector('input[placeholder*="Rechercher une catégorie"]')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    await vi.waitFor(() =>
+      expect(
+        (QuestionService as unknown as { updateQuestion: ReturnType<typeof vi.fn> }).updateQuestion
+      ).toHaveBeenCalledWith(
+        'a',
+        expect.objectContaining({ id: 'a', answer: 'Réponse A', startTime: 30, endTime: 95 })
+      )
+    )
+  })
+
+  it('dans la liste, « Modifier » mène à la page de modification de la question', async () => {
+    render(
+      <MemoryRouter>
+        <Routes>
+          <Route
+            path="/"
+            element={<QuestionEditor questions={[question]} onSave={vi.fn()} onClose={vi.fn()} />}
+          />
+          <Route path="/editor/import-video" element={<LocationProbe />} />
+        </Routes>
+      </MemoryRouter>
+    )
+    fireEvent.click(await screen.findByTitle('Modifier'))
+    expect((await screen.findByTestId('probe')).textContent).toBe('/editor/import-video?edit=a')
   })
 })
+
+function LocationProbe() {
+  const location = useLocation()
+  return <p data-testid="probe">{location.pathname + location.search}</p>
+}
