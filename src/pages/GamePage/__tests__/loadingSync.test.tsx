@@ -140,7 +140,7 @@ afterEach(() => {
 
 /** Partie en ligne : question 1 annoncée, en attente du « go » */
 function startLoading() {
-  render(
+  const view = render(
     <Game
       questions={[]}
       categories={['animes']}
@@ -152,6 +152,7 @@ function startLoading() {
   )
   server('room:rejoined')
   server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+  return view
 }
 
 /** Le lecteur signale le média prêt (QuestionCard 100 ms, puis Game 500 ms) */
@@ -248,5 +249,81 @@ describe('Chargement en ligne : reconnexion', () => {
     server('room:rejoined')
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
     expect(readyEmits()).toBe(before)
+  })
+})
+
+describe('Quitter la page en pleine partie', () => {
+  const leaveEmits = () => fakeSocket.emitted.filter((e) => e.event === 'room:leave').length
+
+  it('beforeunload demande confirmation sans quitter le salon (le joueur peut rester)', () => {
+    startLoading()
+    const event = new Event('beforeunload', { cancelable: true })
+    act(() => {
+      window.dispatchEvent(event)
+    })
+    expect(event.defaultPrevented).toBe(true)
+    expect(leaveEmits()).toBe(0)
+  })
+
+  it('le salon est quitté quand la page part vraiment (pagehide)', () => {
+    startLoading()
+    act(() => {
+      window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false }))
+    })
+    expect(fakeSocket.emitted.filter((e) => e.event === 'room:leave')).toEqual([
+      { event: 'room:leave', payload: { roomCode: ROOM } },
+    ])
+  })
+
+  it('page mise en cache (bfcache) : le salon n’est pas quitté', () => {
+    startLoading()
+    act(() => {
+      window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))
+    })
+    expect(leaveEmits()).toBe(0)
+  })
+})
+
+describe('Minuteurs annulés quand la partie s’arrête', () => {
+  beforeEach(() => {
+    Object.values(soundSpies).forEach((spy) => spy.mockClear())
+  })
+
+  it('game:ready n’est pas émis après le départ du joueur', () => {
+    const { unmount } = startLoading()
+    act(() => {
+      mediaProps.current.onMediaReady()
+    })
+    advance(200) // QuestionCard a transmis, le « prêt » de Game est encore en attente
+    unmount()
+    advance(1000)
+    expect(readyEmits()).toBe(0)
+  })
+
+  it('le repli du « go » ne lance pas de chrono après le départ du joueur', () => {
+    const { unmount } = startLoading()
+    mediaReady()
+    server('game:go', { durationMs: DURATION_MS })
+    // onMediaStart n'arrive jamais (lecture bloquée), le joueur part avant le repli de 3 s
+    unmount()
+    advance(5000)
+    expect(soundSpies.playStart).not.toHaveBeenCalled()
+  })
+
+  it('le repli du « go » ne lance pas de chrono après game:end', () => {
+    startLoading()
+    mediaReady()
+    server('game:go', { durationMs: DURATION_MS })
+    server('game:end', { players })
+    advance(5000)
+    expect(soundSpies.playStart).not.toHaveBeenCalled()
+  })
+
+  it('sans onMediaStart, le repli lance toujours le chrono de la question', () => {
+    startLoading()
+    mediaReady()
+    server('game:go', { durationMs: DURATION_MS })
+    advance(3100)
+    expect(soundSpies.playStart).toHaveBeenCalledTimes(1)
   })
 })

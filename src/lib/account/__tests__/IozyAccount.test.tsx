@@ -6,6 +6,7 @@ import {
   adoptAccountName,
   fetchIozyAccount,
   loginUrl,
+  lookupIozyAccount,
   saveAccountSound,
   useIozyAccount,
 } from '@/lib/account/IozyAccount'
@@ -28,9 +29,25 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+describe('lookupIozyAccount', () => {
+  it('distingue l’absence de session d’une panne d’IozyCore', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+    fetchMock.mockResolvedValueOnce(reponse(401, {}))
+    expect(await lookupIozyAccount()).toEqual({ status: 'none' })
+    fetchMock.mockResolvedValueOnce(reponse(200, { pseudo: 'visiteur', invite: true }))
+    expect(await lookupIozyAccount()).toEqual({ status: 'none' })
+    fetchMock.mockResolvedValueOnce(reponse(502, {}))
+    expect(await lookupIozyAccount()).toEqual({ status: 'unreachable' })
+    fetchMock.mockRejectedValueOnce(new Error('réseau'))
+    expect(await lookupIozyAccount()).toEqual({ status: 'unreachable' })
+  })
+})
+
 describe('fetchIozyAccount', () => {
   it("rend le compte connecté d'IozyCore", async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(reponse(200, { pseudo: 'Romain', invite: false }))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      reponse(200, { pseudo: 'Romain', invite: false })
+    )
     expect(await fetchIozyAccount()).toEqual({ pseudo: 'Romain', sound: null })
   })
 
@@ -42,7 +59,10 @@ describe('fetchIozyAccount', () => {
         preferences: { blindtestSound: { enabled: false, volume: 35 } },
       })
     )
-    expect(await fetchIozyAccount()).toEqual({ pseudo: 'Romain', sound: { enabled: false, volume: 35 } })
+    expect(await fetchIozyAccount()).toEqual({
+      pseudo: 'Romain',
+      sound: { enabled: false, volume: 35 },
+    })
   })
 
   it('ne compte ni une visite, ni une absence de session, ni une panne', async () => {
@@ -65,7 +85,9 @@ describe('fetchIozyAccount', () => {
 
 describe('IozyAccountProvider', () => {
   it('adopte le pseudo comme nom de joueur avant de monter l’app', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(reponse(200, { pseudo: 'Romain', invite: false }))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      reponse(200, { pseudo: 'Romain', invite: false })
+    )
     render(
       <IozyAccountProvider>
         <Nom />
@@ -98,6 +120,23 @@ describe('IozyAccountProvider', () => {
     await screen.findByText('personne')
     expect(settingsService.getSetting('username')).toBe('')
     expect(settingsService.getSetting('usernameFromAccount')).toBe(false)
+  })
+
+  it.each([
+    ['une erreur réseau', () => Promise.reject(new Error('réseau'))],
+    ['une erreur 503', () => Promise.resolve(reponse(503, {}))],
+    ['un délai dépassé', () => Promise.reject(new DOMException('délai', 'AbortError'))],
+  ])('garde le nom du compte quand IozyCore ne répond pas (%s)', async (_cas, panne) => {
+    adoptAccountName('Romain')
+    vi.spyOn(globalThis, 'fetch').mockImplementation(panne)
+    render(
+      <IozyAccountProvider>
+        <Nom />
+      </IozyAccountProvider>
+    )
+    await screen.findByText('personne')
+    expect(settingsService.getSetting('username')).toBe('Romain')
+    expect(settingsService.getSetting('usernameFromAccount')).toBe(true)
   })
 })
 
@@ -146,7 +185,9 @@ describe('le son du compte', () => {
     expect(url).toBe('/api/auth/me')
     expect(init?.method).toBe('PATCH')
     expect((init?.headers as Record<string, string>)['X-XSRF-TOKEN']).toBe('jeton-du-test')
-    expect(JSON.parse(String(init?.body))).toEqual({ preferences: { blindtestSound: { enabled: true, volume: 55 } } })
+    expect(JSON.parse(String(init?.body))).toEqual({
+      preferences: { blindtestSound: { enabled: true, volume: 55 } },
+    })
   })
 
   it('rend false quand le compte ne répond pas : le réglage reste sur l’appareil', async () => {
@@ -157,11 +198,15 @@ describe('le son du compte', () => {
 
 describe('adoptAccountName et loginUrl', () => {
   it('coupe un pseudo trop long à la taille d’un nom de joueur', () => {
-    expect(adoptAccountName('  Un pseudo vraiment beaucoup trop long  ')).toBe('Un pseudo vraiment b')
+    expect(adoptAccountName('  Un pseudo vraiment beaucoup trop long  ')).toBe(
+      'Un pseudo vraiment b'
+    )
     expect(settingsService.getSetting('username')).toBe('Un pseudo vraiment b')
   })
 
   it('ramène à la page de départ une fois connecté', () => {
-    expect(loginUrl('/test/room/join?room=AB12')).toBe('/core/?next=%2Ftest%2Froom%2Fjoin%3Froom%3DAB12')
+    expect(loginUrl('/test/room/join?room=AB12')).toBe(
+      '/core/?next=%2Ftest%2Froom%2Fjoin%3Froom%3DAB12'
+    )
   })
 })

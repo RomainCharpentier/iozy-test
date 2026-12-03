@@ -112,6 +112,8 @@ export default function Game({
   const mediaStartTimeRef = useRef<number | null>(null) // Timestamp quand le média commence vraiment à jouer
   const isTransitioningRef = useRef(false)
   const timerIntervalRef = useRef<number | null>(null)
+  const goFallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const readyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   // Dernier calcul du chrono : relancé au retour au premier plan (intervalles ralentis en fond)
   const timerTickRef = useRef<(() => void) | null>(null)
   // game:sync (reconnexion / arrivée en cours de question) : échéance locale du guess
@@ -216,6 +218,7 @@ export default function Game({
     clearTimerInterval()
     timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
     timeoutRefs.current = []
+    clearGoFallback()
 
     setGamePlayers(players.map((p) => ({ ...p, score: 0 })))
   }, [strategy, players])
@@ -329,7 +332,11 @@ export default function Game({
     // Vérifier que le joueur est bien dans la room avant d'envoyer game:ready
     // Si le joueur n'est pas dans la room, le serveur ne pourra pas le trouver
     // On attend un peu pour laisser le temps au socket de rejoindre la room
+    const readyIndex = currentQuestionIndexRef.current
     const checkAndSendReady = () => {
+      readyTimeoutRef.current = null
+      // Partie finie ou question passée entre-temps : ce « prêt » ne vaut plus rien
+      if (gameEndedRef.current || currentQuestionIndexRef.current !== readyIndex) return
       // Toujours marquer le média comme prêt et envoyer "ready" au serveur
       // même si on attend le signal "go" - c'est nécessaire pour la synchronisation
       mediaReadyRef.current = true
@@ -338,8 +345,9 @@ export default function Game({
     }
 
     // Attendre un peu pour s'assurer que le socket est dans la room
-    // (room:rejoin peut prendre un peu de temps)
-    setTimeout(checkAndSendReady, 500)
+    // (room:rejoin peut prendre un peu de temps). Annulé au démontage.
+    if (readyTimeoutRef.current !== null) clearTimeout(readyTimeoutRef.current)
+    readyTimeoutRef.current = setTimeout(checkAndSendReady, 500)
 
     // Si le signal "go" a déjà été reçu, programmer le démarrage du média au bon moment
     // (cela sera géré dans handleGameGo)
@@ -398,6 +406,16 @@ export default function Game({
     if (timerIntervalRef.current !== null) {
       clearInterval(timerIntervalRef.current)
       timerIntervalRef.current = null
+    }
+  }
+
+  // Repli du « go » (chrono lancé sans onMediaStart) : annulé à la question suivante, à la
+  // fin de partie et au démontage, sinon il lançait un chrono (son + intervalle sans fin)
+  // après le départ du joueur ou sur la question d'après
+  const clearGoFallback = () => {
+    if (goFallbackRef.current !== null) {
+      clearTimeout(goFallbackRef.current)
+      goFallbackRef.current = null
     }
   }
 
@@ -645,14 +663,22 @@ export default function Game({
     // Room active : room:rejoin sera émis automatiquement à chaque reconnexion (utils/socket.ts)
     setCurrentRoom(roomCode)
 
-    // Gérer beforeunload pour quitter proprement
+    // Fermer ou recharger l'onglet : beforeunload ne fait que demander confirmation
+    // (le joueur peut encore choisir « Rester ») ; le salon n'est quitté qu'au départ
+    // effectif de la page, sur pagehide. Quitter dès beforeunload retirait le joueur
+    // côté serveur même s'il restait, et son écran se figeait.
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      leaveRoom()
       // Note: Les navigateurs modernes ignorent le message personnalisé
       e.preventDefault()
       e.returnValue = ''
     }
+    const handlePageHide = (e: PageTransitionEvent) => {
+      // Page mise en cache (bfcache) : elle peut revenir, la déconnexion du socket
+      // laisse alors au serveur sa période de grâce
+      if (!e.persisted) leaveRoom()
+    }
     window.addEventListener('beforeunload', handleBeforeUnload)
+    window.addEventListener('pagehide', handlePageHide)
 
     // Les handlers sont branchés même si le socket n'est pas encore connecté :
     // les emits ci-dessous sont mis en tampon par socket.io jusqu'à la connexion
@@ -867,9 +893,14 @@ export default function Game({
       mediaStartTimeRef.current = null
       setTimeRemaining(0)
 
-      // Fallback : si handleMediaStart n'est pas appelé dans les 3 secondes, démarrer le timer quand même
-      const fallbackTimer = setTimeout(() => {
+      // Fallback : si handleMediaStart n'est pas appelé dans les 3 secondes, démarrer le timer quand même.
+      // Une fois le média lancé, le garde ci-dessous le rend inopérant ; il est aussi annulé
+      // à la question suivante, à la fin de partie et au démontage (clearGoFallback).
+      clearGoFallback()
+      goFallbackRef.current = setTimeout(() => {
+        goFallbackRef.current = null
         if (
+          !gameEndedRef.current &&
           mediaStartTimeRef.current === null &&
           gameDurationMsRef.current &&
           mediaReadyRef.current &&
@@ -889,25 +920,6 @@ export default function Game({
           setIsRevealPhase(false)
         }
       }, 3000)
-
-      // Nettoyer le fallback si handleMediaStart est appelé
-      const cleanupTimerRef = { current: null as NodeJS.Timeout | null }
-      cleanupTimerRef.current = setInterval(() => {
-        if (mediaStartTimeRef.current !== null || phaseStartTimeRef.current !== null) {
-          clearTimeout(fallbackTimer)
-          if (cleanupTimerRef.current) {
-            clearInterval(cleanupTimerRef.current)
-            cleanupTimerRef.current = null
-          }
-        }
-      }, 100)
-
-      setTimeout(() => {
-        if (cleanupTimerRef.current) {
-          clearInterval(cleanupTimerRef.current)
-          cleanupTimerRef.current = null
-        }
-      }, 4000)
     }
 
     const handleNextQuestion = ({
@@ -930,6 +942,7 @@ export default function Game({
         questionsRef.current = serverQuestions
       }
 
+      clearGoFallback()
       setQuestionIndex(questionIndex)
       // Le composant QuestionCard est remonté (clé = index) : saisie et envoi en attente
       // de la question précédente sont abandonnés
@@ -941,6 +954,7 @@ export default function Game({
       gameEndedRef.current = true
 
       // S'assurer que le timer est arrêté avant de changer l'état
+      clearGoFallback()
       clearTimerInterval()
 
       // Mettre à jour les joueurs
@@ -1286,6 +1300,8 @@ export default function Game({
       clearTimeout(joinTimeout)
       clearCurrentRoom(roomCode)
       window.removeEventListener('beforeunload', handleBeforeUnload)
+      window.removeEventListener('pagehide', handlePageHide)
+      clearGoFallback()
       clearTimerInterval()
       timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
       timeoutRefs.current = []
@@ -1308,6 +1324,8 @@ export default function Game({
   useEffect(() => {
     return () => {
       timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
+      if (readyTimeoutRef.current !== null) clearTimeout(readyTimeoutRef.current)
+      clearGoFallback()
     }
   }, [])
 

@@ -41,9 +41,18 @@ function standalone(): boolean {
   return import.meta.env.BASE_URL === '/'
 }
 
-/** Le compte connecté, ou null : sans compte, en visite, hors site, ou IozyCore muet. */
-export async function fetchIozyAccount(): Promise<IozyAccount | null> {
-  if (standalone()) return null
+/**
+ * Ce que dit IozyCore : un compte, personne (401/403, visite, pas de pseudo),
+ * ou rien du tout (réseau, délai dépassé, 5xx, réponse illisible). Les deux
+ * derniers cas ne se confondent pas : une panne ne déconnecte personne.
+ */
+export type IozyAccountLookup =
+  | { status: 'account'; account: IozyAccount }
+  | { status: 'none' }
+  | { status: 'unreachable' }
+
+export async function lookupIozyAccount(): Promise<IozyAccountLookup> {
+  if (standalone()) return { status: 'none' }
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), ACCOUNT_TIMEOUT_MS)
   try {
@@ -51,19 +60,31 @@ export async function fetchIozyAccount(): Promise<IozyAccount | null> {
       headers: { Accept: 'application/json' },
       signal: controller.signal,
     })
-    if (!response.ok) return null
+    if (response.status === 401 || response.status === 403) return { status: 'none' }
+    if (!response.ok) return { status: 'unreachable' }
     const compte = (await response.json()) as {
       pseudo?: unknown
       invite?: unknown
       preferences?: { blindtestSound?: unknown } | null
     }
-    if (compte.invite || typeof compte.pseudo !== 'string' || !compte.pseudo.trim()) return null
-    return { pseudo: compte.pseudo.trim(), sound: lireSon(compte.preferences?.blindtestSound) }
+    if (compte.invite || typeof compte.pseudo !== 'string' || !compte.pseudo.trim()) {
+      return { status: 'none' }
+    }
+    return {
+      status: 'account',
+      account: { pseudo: compte.pseudo.trim(), sound: lireSon(compte.preferences?.blindtestSound) },
+    }
   } catch {
-    return null
+    return { status: 'unreachable' }
   } finally {
     clearTimeout(timer)
   }
+}
+
+/** Le compte connecté, ou null : sans compte, en visite, hors site, ou IozyCore muet. */
+export async function fetchIozyAccount(): Promise<IozyAccount | null> {
+  const lookup = await lookupIozyAccount()
+  return lookup.status === 'account' ? lookup.account : null
 }
 
 /**
@@ -150,18 +171,25 @@ const IozyAccountContext = createContext<IozyAccount | null>(null)
  * un aller-retour au plus, et tout l'arbre lit le bon nom d'emblée.
  */
 export function IozyAccountProvider({ children }: { children: ReactNode }) {
-  const [account, setAccount] = useState<IozyAccount | null | undefined>(() => (standalone() ? null : undefined))
+  const [account, setAccount] = useState<IozyAccount | null | undefined>(() =>
+    standalone() ? null : undefined
+  )
 
   useEffect(() => {
     if (account !== undefined) return
     let alive = true
-    fetchIozyAccount().then((found) => {
+    lookupIozyAccount().then((lookup) => {
       if (!alive) return
-      if (found) {
-        adoptAccountName(found.pseudo)
-        adoptAccountSound(found.sound)
-      } else dropAccountName()
-      setAccount(found)
+      if (lookup.status === 'account') {
+        adoptAccountName(lookup.account.pseudo)
+        adoptAccountSound(lookup.account.sound)
+        setAccount(lookup.account)
+        return
+      }
+      // Seule une vraie absence de session retire le nom du compte. IozyCore en
+      // panne ou lent : le joueur garde le nom de sa dernière visite et joue.
+      if (lookup.status === 'none') dropAccountName()
+      setAccount(null)
     })
     return () => {
       alive = false
