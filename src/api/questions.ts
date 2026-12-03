@@ -13,6 +13,14 @@ export const questionsApi = {
     })
   },
 
+  /** Remplace une question existante, en une seule écriture côté serveur (404 si elle n'existe plus) */
+  update: async (questionId: string, question: Question): Promise<Question> => {
+    return apiRequest<Question>(`/api/questions/${encodeURIComponent(questionId)}`, {
+      method: 'PUT',
+      body: JSON.stringify(question),
+    })
+  },
+
   delete: async (questionId: string, category?: Category): Promise<void> => {
     const url = category
       ? `/api/questions/${encodeURIComponent(questionId)}?category=${encodeURIComponent(category)}`

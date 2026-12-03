@@ -6,7 +6,7 @@
 - `config/` : app Express (CORS, routes REST) et options Socket.IO (`connectionStateRecovery` 2 min).
 - `domain/` : logique pure (`room.js`, `game.js`, `answerUtils.js`). Les fonctions **mutent l'objet room** en place.
 - `handlers/` : adaptateurs socket (`roomHandlers`, `gameHandlers`) et REST (questions, categories, profiles, youtube).
-- `infrastructure/` : `roomRepository` (singleton en mémoire : rooms, timers de grâce de 20 s par joueur, un timer de jeu par room) + repositories JSON sur `data/*.json`. `questionRepository` : écritures atomiques sérialisées, JSON corrompu → erreur (jamais d'écrasement) ; chemin surchargeable via `QUESTIONS_FILE` (tests).
+- `infrastructure/` : `roomRepository` (singleton en mémoire : rooms, timers de grâce de 20 s par joueur, un timer de jeu par room) + repositories JSON sur `data/*.json`. `questionRepository` : écritures atomiques sérialisées, JSON corrompu → erreur (jamais d'écrasement) ; chemin surchargeable via `QUESTIONS_FILE` (tests). Modifier une question = `PUT /api/questions/:id` → `replaceQuestion` (retrait + rangement en une seule écriture, 404 si elle n'existe plus) : ne jamais revenir à « supprimer puis recréer » côté client.
 
 ## Événements Socket.IO
 

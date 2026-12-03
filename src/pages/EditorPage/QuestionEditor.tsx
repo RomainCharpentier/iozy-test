@@ -428,9 +428,6 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
 
       await QuestionService.updateQuestion(
         originalQuestion.id || originalQuestion.mediaUrl,
-        Array.isArray(originalQuestion.category)
-          ? originalQuestion.category
-          : [originalQuestion.category],
         updatedQuestion
       )
 

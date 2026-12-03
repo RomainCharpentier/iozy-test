@@ -618,3 +618,49 @@ describe('Réponse en solo', () => {
     expect(screen.getByTestId('game-announcer').textContent).toContain('Vous n’avez pas répondu.')
   })
 })
+
+describe('Fin de partie manquée pendant une coupure', () => {
+  /** Le serveur passe à la question `index` et lance l'extrait */
+  function playQuestion(index: number) {
+    server('game:next', { questions: publicQuestions, questionIndex: index })
+    server('game:go', { durationMs: DURATION_MS })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(150)
+  }
+
+  it('room:state « finished » vaut game:end : « Rejouer » repart d’une partie vierge', () => {
+    startOnlineGame()
+    playQuestion(1)
+    // Reconnexion en pleine question 2 : game:sync fixe une échéance locale
+    server('game:sync', { timeRemainingMs: 10000, serverTime: Date.now(), questionIndex: 1 })
+    // Dernière question validée, puis coupure : game:end n'arrive jamais,
+    // room:rejoin renvoie seulement l'état « finished »
+    server('game:answers-validated', {
+      validatedAnswers: { me: false, _validated: true },
+      correctPlayers: [],
+      players,
+      playerAnswers: {},
+      questionIndex: 1,
+      correctAnswer: 'Bleach',
+    })
+    server('room:rejoined')
+    server('room:state', { phase: 'finished', players, questions: publicQuestions })
+
+    // L'hôte relance : nouvelle partie, jusqu'à sa dernière question
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    server('game:go', { durationMs: DURATION_MS })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(150)
+    advance(DURATION_MS) // la question 1 de la nouvelle partie se joue jusqu'au bout
+    playQuestion(1)
+    // L'échéance de l'ancienne partie ne compte plus : le chrono part entier
+    advance(1000)
+    expect(input().readOnly).toBe(false)
+    type('Bleach')
+    expect(input().value).toBe('Bleach')
+  })
+})

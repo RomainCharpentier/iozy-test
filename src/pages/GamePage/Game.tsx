@@ -817,6 +817,11 @@ export default function Game({
         setGameStarted(false)
         clearTimerInterval()
       } else if (state.phase === 'finished') {
+        // Partie finie annoncée par room:state seul (game:end manqué pendant une coupure) :
+        // même effet que game:end, pour que le game:start de « Rejouer » soit bien traité
+        // comme une nouvelle partie (resetGameState) et non comme une suite de l'ancienne
+        gameEndedRef.current = true
+        clearGoFallback()
         setShowScore(true)
         clearTimerInterval()
       } else {

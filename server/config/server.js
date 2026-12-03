@@ -5,7 +5,7 @@
 import path from 'path';
 import express from 'express';
 import cors from 'cors';
-import { getAllQuestions, createQuestion, removeQuestion, updateAllQuestions } from '../handlers/questionHandlers.js';
+import { getAllQuestions, createQuestion, updateQuestion, removeQuestion, updateAllQuestions } from '../handlers/questionHandlers.js';
 import { getAllCategories, createCategory, updateCategoryHandler, removeCategory } from '../handlers/categoryHandlers.js';
 import { getPlaylistVideos, getVideoDuration } from '../handlers/youtubeHandlers.js';
 import { getProfileHandler, createOrUpdateProfileHandler, deleteProfileHandler } from '../handlers/profileHandlers.js';
@@ -48,6 +48,7 @@ export function createExpressApp({ basePath = '', staticDir = null, writeGuard =
   // Questions (écritures gardées, voir writeGuard.js)
   api.get('/questions', getAllQuestions);
   api.post('/questions', writeGuard, createQuestion);
+  api.put('/questions/:id', writeGuard, updateQuestion);
   api.delete('/questions/:id', writeGuard, removeQuestion);
   api.put('/questions', writeGuard, updateAllQuestions);
 

@@ -271,7 +271,7 @@ describe('Sécurité - écritures de la banque de questions', () => {
     const { url, close } = await listen(createExpressApp({ writeGuard: guard }))
     try {
       const writes = [
-        ['POST', '/api/questions'], ['PUT', '/api/questions'], ['DELETE', '/api/questions/q1'],
+        ['POST', '/api/questions'], ['PUT', '/api/questions'], ['PUT', '/api/questions/q1'], ['DELETE', '/api/questions/q1'],
         ['POST', '/api/categories'], ['PUT', '/api/categories/c1'], ['DELETE', '/api/categories/c1'],
       ]
       for (const [method, path] of writes) {

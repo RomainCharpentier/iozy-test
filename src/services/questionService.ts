@@ -186,21 +186,13 @@ export class QuestionService {
   }
 
   /**
-   * Met à jour une question sur le serveur
-   * Supprime l'ancienne question puis ajoute la nouvelle
+   * Met à jour une question sur le serveur, en une seule opération : le serveur retire
+   * l'ancienne version de toutes ses catégories et range la nouvelle dans le même
+   * enregistrement. Si la mise à jour échoue, l'ancienne version reste intacte.
    */
-  static async updateQuestion(
-    questionId: string,
-    oldCategories: Category[],
-    updatedQuestion: Question
-  ): Promise<void> {
+  static async updateQuestion(questionId: string, updatedQuestion: Question): Promise<Question> {
     try {
-      // Supprimer l'ancienne question de toutes ses catégories
-      for (const category of oldCategories) {
-        await this.deleteQuestion(questionId, category)
-      }
-      // Ajouter la nouvelle question
-      await this.addQuestion(updatedQuestion)
+      return await questionsApi.update(questionId, updatedQuestion)
     } catch (error) {
       console.error('Erreur lors de la mise à jour de la question:', error)
       throw error

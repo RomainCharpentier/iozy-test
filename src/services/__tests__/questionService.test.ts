@@ -4,10 +4,16 @@
 import { vi, beforeEach } from 'vitest'
 import type { Question } from '@/types'
 
-const { getAll, saveAll } = vi.hoisted(() => ({ getAll: vi.fn(), saveAll: vi.fn() }))
+const { getAll, saveAll, update, create, remove } = vi.hoisted(() => ({
+  getAll: vi.fn(),
+  saveAll: vi.fn(),
+  update: vi.fn(),
+  create: vi.fn(),
+  remove: vi.fn(),
+}))
 
 vi.mock('@/api', () => ({
-  questionsApi: { getAll, saveAll },
+  questionsApi: { getAll, saveAll, update, create, delete: remove },
   ApiError: class ApiError extends Error {},
 }))
 
@@ -25,6 +31,23 @@ describe('QuestionService', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+
+  describe('updateQuestion', () => {
+    it('envoie une seule mise à jour, sans supprimer puis recréer', async () => {
+      const updated = q('a', 'animes')
+      update.mockResolvedValue(updated)
+      await expect(QuestionService.updateQuestion('a', updated)).resolves.toEqual(updated)
+      expect(update).toHaveBeenCalledWith('a', updated)
+      expect(remove).not.toHaveBeenCalled()
+      expect(create).not.toHaveBeenCalled()
+    })
+
+    it('un échec est remonté à l’éditeur (la question reste telle quelle côté serveur)', async () => {
+      update.mockRejectedValue(new Error('réseau'))
+      await expect(QuestionService.updateQuestion('a', q('a', 'animes'))).rejects.toThrow('réseau')
+      expect(remove).not.toHaveBeenCalled()
+    })
   })
 
   describe('saveQuestions', () => {

@@ -5,10 +5,12 @@
 import {
   loadQuestions,
   addQuestion,
+  replaceQuestion,
   deleteQuestion,
   saveQuestions,
   CorruptedQuestionsFileError,
-  InvalidQuestionsDataError
+  InvalidQuestionsDataError,
+  QuestionNotFoundError
 } from '../infrastructure/questionRepository.js';
 
 /**
@@ -42,65 +44,103 @@ export async function getAllQuestions(req, res) {
 }
 
 /**
+ * Valide le corps d'une question (création ou modification).
+ * Retourne la liste des erreurs, vide si la question est valide.
+ */
+function validateQuestion(question) {
+  const errors = [];
+
+  if (!question || typeof question !== 'object' || Array.isArray(question)) {
+    return ['Le corps de la requête doit être une question'];
+  }
+
+  if (!question.mediaUrl || typeof question.mediaUrl !== 'string' || question.mediaUrl.trim() === '') {
+    errors.push('mediaUrl est requis et doit être une chaîne non vide');
+  }
+
+  if (!question.answer || typeof question.answer !== 'string' || question.answer.trim() === '') {
+    errors.push('answer est requis et doit être une chaîne non vide');
+  }
+
+  if (!question.category) {
+    errors.push('category est requis');
+  } else {
+    // Vérifier que category est soit une string soit un array de strings
+    const isValidCategory = typeof question.category === 'string' ||
+      (Array.isArray(question.category) && question.category.length > 0 &&
+       question.category.every(cat => typeof cat === 'string' && cat.trim() !== ''));
+    if (!isValidCategory) {
+      errors.push('category doit être une chaîne ou un tableau de chaînes non vides');
+    }
+  }
+
+  // Validation de l'URL YouTube
+  if (typeof question.mediaUrl === 'string' && question.mediaUrl) {
+    const isYouTube = question.mediaUrl.includes('youtube.com') || question.mediaUrl.includes('youtu.be');
+    if (!isYouTube) {
+      errors.push('Seules les URLs YouTube sont supportées pour l\'instant');
+    } else {
+      // Validation basique du format URL
+      try {
+        const urlWithProtocol = question.mediaUrl.startsWith('http://') || question.mediaUrl.startsWith('https://')
+          ? question.mediaUrl
+          : `https://${question.mediaUrl}`;
+        new URL(urlWithProtocol);
+      } catch {
+        errors.push('Format d\'URL invalide');
+      }
+    }
+  }
+
+  return errors;
+}
+
+/**
  * POST /api/questions - Ajoute une nouvelle question
  */
 export async function createQuestion(req, res) {
   try {
     const question = req.body;
-    
-    // Validation complète
-    const errors = [];
-    
-    if (!question.mediaUrl || typeof question.mediaUrl !== 'string' || question.mediaUrl.trim() === '') {
-      errors.push('mediaUrl est requis et doit être une chaîne non vide');
-    }
-    
-    if (!question.answer || typeof question.answer !== 'string' || question.answer.trim() === '') {
-      errors.push('answer est requis et doit être une chaîne non vide');
-    }
-    
-    if (!question.category) {
-      errors.push('category est requis');
-    } else {
-      // Vérifier que category est soit une string soit un array de strings
-      const isValidCategory = typeof question.category === 'string' || 
-        (Array.isArray(question.category) && question.category.length > 0 && 
-         question.category.every(cat => typeof cat === 'string' && cat.trim() !== ''));
-      if (!isValidCategory) {
-        errors.push('category doit être une chaîne ou un tableau de chaînes non vides');
-      }
-    }
-    
-    // Validation de l'URL YouTube
-    if (question.mediaUrl) {
-      const isYouTube = question.mediaUrl.includes('youtube.com') || question.mediaUrl.includes('youtu.be');
-      if (!isYouTube) {
-        errors.push('Seules les URLs YouTube sont supportées pour l\'instant');
-      } else {
-        // Validation basique du format URL
-        try {
-          const urlWithProtocol = question.mediaUrl.startsWith('http://') || question.mediaUrl.startsWith('https://') 
-            ? question.mediaUrl 
-            : `https://${question.mediaUrl}`;
-          new URL(urlWithProtocol);
-        } catch {
-          errors.push('Format d\'URL invalide');
-        }
-      }
-    }
-    
+    const errors = validateQuestion(question);
     if (errors.length > 0) {
-      return res.status(400).json({ 
+      return res.status(400).json({
         error: 'Erreurs de validation',
         details: errors
       });
     }
-    
+
     const savedQuestion = await addQuestion(question);
     res.status(201).json(savedQuestion);
   } catch (error) {
     console.error('Erreur lors de l\'ajout de la question:', error);
     sendRepositoryError(res, error, 'Erreur serveur lors de l\'ajout de la question');
+  }
+}
+
+/**
+ * PUT /api/questions/:id - Remplace une question existante par sa nouvelle version,
+ * en une seule écriture (jamais de suppression sans recréation)
+ */
+export async function updateQuestion(req, res) {
+  try {
+    const { id } = req.params;
+    const question = req.body;
+    const errors = validateQuestion(question);
+    if (errors.length > 0) {
+      return res.status(400).json({
+        error: 'Erreurs de validation',
+        details: errors
+      });
+    }
+
+    const savedQuestion = await replaceQuestion(id, question);
+    res.json(savedQuestion);
+  } catch (error) {
+    console.error('Erreur lors de la modification de la question:', error);
+    if (error instanceof QuestionNotFoundError) {
+      return res.status(404).json({ error: 'Question introuvable : elle a peut-être été supprimée entre-temps' });
+    }
+    sendRepositoryError(res, error, 'Erreur serveur lors de la modification de la question');
   }
 }
 

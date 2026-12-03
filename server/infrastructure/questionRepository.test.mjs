@@ -8,9 +8,11 @@ import {
   saveQuestions,
   addQuestion,
   deleteQuestion,
+  replaceQuestion,
   getQuestionsFile,
   CorruptedQuestionsFileError,
-  InvalidQuestionsDataError
+  InvalidQuestionsDataError,
+  QuestionNotFoundError
 } from './questionRepository.js';
 
 // Isoler les écritures dans un dossier temporaire (ne jamais toucher data/questions.json)
@@ -207,5 +209,46 @@ describe('questionRepository', () => {
     await writeRaw(JSON.stringify({ films: [{ ...q('a', 'films'), startTime: 'abc' }] }));
     const loaded = await loadQuestions();
     assert.strictEqual(loaded.films[0].startTime, 'abc');
+  });
+
+  describe('replaceQuestion', () => {
+    test('déplace une question vers ses nouvelles catégories en une seule écriture', async () => {
+      await writeRaw(JSON.stringify({ films: [q('a', ['films', 'perso'])], perso: [q('a', ['films', 'perso'])], animes: [q('b', 'animes')] }));
+      const updated = { ...q('a', 'animes'), answer: 'Nouvelle réponse' };
+      await replaceQuestion('a', updated);
+      const data = await readJson();
+      assert.deepStrictEqual(data.films, []);
+      assert.deepStrictEqual(data.perso, []);
+      assert.deepStrictEqual(data.animes.map(x => x.id), ['b', 'a']);
+      assert.strictEqual(data.animes[1].answer, 'Nouvelle réponse');
+    });
+
+    test('change le mediaUrl (donc l\'id) sans laisser l\'ancienne version', async () => {
+      await writeRaw(JSON.stringify({ films: [q('a', 'films')] }));
+      await replaceQuestion('https://youtu.be/a', q('c', 'films'));
+      const data = await readJson();
+      assert.deepStrictEqual(data.films.map(x => x.id), ['c']);
+    });
+
+    test('nouvelle version invalide : refusée, la question reste intacte', async () => {
+      const before = { films: [q('a', 'films')] };
+      await writeRaw(JSON.stringify(before));
+      await assert.rejects(replaceQuestion('a', { ...q('a', 'films'), startTime: -3 }), InvalidQuestionsDataError);
+      await assert.rejects(replaceQuestion('a', { ...q('a', []) }), InvalidQuestionsDataError);
+      assert.deepStrictEqual(await readJson(), before);
+    });
+
+    test('question absente : QuestionNotFoundError, rien n\'est écrit', async () => {
+      const before = { films: [q('a', 'films')] };
+      await writeRaw(JSON.stringify(before));
+      await assert.rejects(replaceQuestion('zzz', q('zzz', 'films')), QuestionNotFoundError);
+      assert.deepStrictEqual(await readJson(), before);
+    });
+
+    test('fichier corrompu : refusé sans écraser', async () => {
+      await writeRaw('{ "films": [ ');
+      await assert.rejects(replaceQuestion('a', q('a', 'films')), CorruptedQuestionsFileError);
+      assert.strictEqual(await fs.readFile(testFile, 'utf-8'), '{ "films": [ ');
+    });
   });
 });

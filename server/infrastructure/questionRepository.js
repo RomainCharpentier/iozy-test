@@ -44,6 +44,16 @@ export class InvalidQuestionsDataError extends Error {
   }
 }
 
+/**
+ * Erreur levée quand la question à modifier n'existe pas (ou plus) dans le fichier
+ */
+export class QuestionNotFoundError extends Error {
+  constructor(questionId) {
+    super(`Question introuvable : ${questionId}`);
+    this.name = 'QuestionNotFoundError';
+  }
+}
+
 function isPlainObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -172,6 +182,47 @@ export async function saveQuestions(questionsData) {
 }
 
 /**
+ * Range une question dans chacune de ses catégories (en mémoire) : remplace celle qui a le
+ * même mediaUrl (ou le même id s'il est défini), sinon l'ajoute. Crée les catégories absentes.
+ */
+function putQuestion(questionsData, question, categories) {
+  for (const category of categories) {
+    if (!Array.isArray(questionsData[category])) {
+      questionsData[category] = [];
+    }
+    const list = questionsData[category];
+    const existingIndex = list.findIndex(
+      q => q.mediaUrl === question.mediaUrl || (question.id != null && q.id === question.id)
+    );
+
+    if (existingIndex >= 0) {
+      list[existingIndex] = question;
+    } else {
+      list.push(question);
+    }
+  }
+}
+
+/**
+ * Retire une question (par id ou mediaUrl) des catégories données, en mémoire.
+ * Retourne true si au moins une occurrence a été retirée.
+ */
+function removeQuestion(questionsData, questionId, categories) {
+  const matches = q => q.id === questionId || q.mediaUrl === questionId;
+  let removed = false;
+  for (const cat of categories) {
+    const list = questionsData[cat];
+    if (!Array.isArray(list)) continue;
+    const filtered = list.filter(q => !matches(q));
+    if (filtered.length !== list.length) {
+      questionsData[cat] = filtered;
+      removed = true;
+    }
+  }
+  return removed;
+}
+
+/**
  * Ajoute (ou met à jour) une question dans chacune de ses catégories.
  * Crée les catégories absentes du fichier.
  */
@@ -181,24 +232,28 @@ export async function addQuestion(question) {
 
   return withWriteLock(async () => {
     const questionsData = await loadQuestions();
+    putQuestion(questionsData, question, categories);
+    await writeQuestionsFile(questionsData);
+    return question;
+  });
+}
 
-    for (const category of categories) {
-      if (!Array.isArray(questionsData[category])) {
-        questionsData[category] = [];
-      }
-      const list = questionsData[category];
-      // Vérifier si la question existe déjà (par mediaUrl, ou par id s'il est défini)
-      const existingIndex = list.findIndex(
-        q => q.mediaUrl === question.mediaUrl || (question.id != null && q.id === question.id)
-      );
+/**
+ * Remplace une question existante par sa nouvelle version, en une seule écriture :
+ * retirée de toutes ses catégories puis rangée dans les nouvelles. Rien n'est écrit si
+ * la question n'existe pas (QuestionNotFoundError) ou si la nouvelle version est invalide,
+ * donc une modification ne peut jamais perdre la question.
+ */
+export async function replaceQuestion(questionId, question) {
+  const categories = toCategoryList(question.category);
+  assertValidStartTime(question);
 
-      if (existingIndex >= 0) {
-        list[existingIndex] = question;
-      } else {
-        list.push(question);
-      }
+  return withWriteLock(async () => {
+    const questionsData = await loadQuestions();
+    if (!removeQuestion(questionsData, questionId, Object.keys(questionsData))) {
+      throw new QuestionNotFoundError(questionId);
     }
-
+    putQuestion(questionsData, question, categories);
     await writeQuestionsFile(questionsData);
     return question;
   });
@@ -216,18 +271,7 @@ export async function deleteQuestion(questionId, category) {
     const targetCategories = category
       ? (Array.isArray(category) ? category : [category])
       : Object.keys(questionsData);
-    const matches = q => q.id === questionId || q.mediaUrl === questionId;
-
-    let removed = false;
-    for (const cat of targetCategories) {
-      const list = questionsData[cat];
-      if (!Array.isArray(list)) continue;
-      const filtered = list.filter(q => !matches(q));
-      if (filtered.length !== list.length) {
-        questionsData[cat] = filtered;
-        removed = true;
-      }
-    }
+    const removed = removeQuestion(questionsData, questionId, targetCategories);
 
     if (removed) {
       await writeQuestionsFile(questionsData);
