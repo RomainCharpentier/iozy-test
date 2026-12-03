@@ -4,7 +4,7 @@
 
 .dark-theme body,
 .light-theme body {
-  background: linear-gradient(135deg, var(--bg-color) 0%, var(--gradient-end) 100%);
+  background: var(--bg-color);
   color: var(--text-color);
 }
 

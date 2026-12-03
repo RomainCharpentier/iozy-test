@@ -1,14 +1,13 @@
-/* Tokens d'IozyTest = alias sur la charte IozyKit (paquet `iozykit`, épinglé
-   sur un commit dans package.json ; css/tokens.css est chargé par main.tsx).
+/* Tokens d'IozyTest = alias sur les rôles `--iozy-*`, dont la charte de l'app
+   (src/styles/charte.css, chargée par main.tsx) donne les valeurs.
 
-   Ce fichier ne porte AUCUNE couleur de la charte : il fait correspondre les
-   noms historiques de l'app (~40 fichiers les référencent) aux rôles
-   `--iozy-*`, et définit ce qui est propre à l'app (échelles d'espacement et
-   de taille, z-index, quelques dérivés par thème). Pour changer une couleur :
-   IozyKit/tokens.json, `npm test` là-bas (contraste), push, puis avancer le
-   sha dans package.json et `npm install`.
+   Ce fichier ne porte AUCUNE couleur de base : il fait correspondre les noms
+   historiques de l'app (~40 fichiers les référencent) aux rôles `--iozy-*`, et
+   définit ce qui est propre à l'app (échelles d'espacement et de taille,
+   z-index, quelques dérivés par thème). Pour changer une couleur : charte.css,
+   en vérifiant le contraste (docs/CHARTE.md).
 
-   Thèmes : le kit pose le clair sur :root et le sombre sur `.dark-theme` ;
+   Thèmes : le clair est posé sur :root et le sombre sur `.dark-theme` ;
    settingsService pose `.dark-theme` / `.light-theme` sur <html>, et index.html
    part en `dark-theme` (le défaut de l'app) pour ne pas voir le clair avant le
    premier script. */
@@ -17,8 +16,8 @@
   /* ---- Alias de la charte ---- */
   --color-primary: var(--iozy-accent);
   --color-primary-light: var(--iozy-accent-text);
-  /* Second arrêt des dégradés historiques : un terracotta plus profond, pour
-     que les dégradés restent TONALS (une seule voix d'accent). */
+  /* Second arrêt des dégradés historiques : un rose plus profond, pour que
+     les dégradés restent TONALS (une seule voix d'accent). */
   --color-secondary: var(--color-primary-dark);
 
   --color-success: var(--iozy-ok);
@@ -157,34 +156,34 @@
 
 /* Dérivés par thème que la charte ne définit pas : accent foncé (dégradés,
    survols historiques), teintes d'accent plus denses, ombres extrêmes. Les
-   bases viennent de IozyKit/tokens.json ; si elles changent, ceci suit. */
+   bases viennent de charte.css ; si elles changent, ceci suit. */
 :root,
 .light-theme {
-  --color-primary-dark: #933d24;
-  --color-secondary-dark: #7e2819;
-  --color-success-dark: #2a5544;
-  --color-error-dark: #7e2819;
-  --accent-alpha-2: rgba(192, 90, 60, 0.18);
-  --accent-alpha-3: rgba(192, 90, 60, 0.3);
-  --accent-alpha-4: rgba(192, 90, 60, 0.4);
-  --shadow-xs: 0 1px 2px rgba(35, 30, 26, 0.06);
-  --shadow-xl: 0 18px 44px rgba(35, 30, 26, 0.22);
-  --shadow-2xl: 0 24px 56px rgba(35, 30, 26, 0.26);
-  --shadow-glow-lg: 0 12px 28px rgba(192, 90, 60, 0.35);
+  --color-primary-dark: #a0154d;
+  --color-secondary-dark: #7e1040;
+  --color-success-dark: #20602a;
+  --color-error-dark: #8c1d17;
+  --accent-alpha-2: rgba(194, 26, 94, 0.16);
+  --accent-alpha-3: rgba(194, 26, 94, 0.26);
+  --accent-alpha-4: rgba(194, 26, 94, 0.36);
+  --shadow-xs: 0 1px 2px rgba(22, 23, 46, 0.06);
+  --shadow-xl: 0 18px 44px rgba(22, 23, 46, 0.18);
+  --shadow-2xl: 0 24px 56px rgba(22, 23, 46, 0.22);
+  --shadow-glow-lg: 0 12px 28px rgba(194, 26, 94, 0.3);
 }
 
 .dark-theme {
-  --color-primary-dark: #bf5138;
-  --color-secondary-dark: #a2452c;
-  --color-success-dark: #356b56;
-  --color-error-dark: #9c3324;
-  --accent-alpha-2: rgba(217, 105, 74, 0.18);
-  --accent-alpha-3: rgba(217, 105, 74, 0.3);
-  --accent-alpha-4: rgba(217, 105, 74, 0.4);
+  --color-primary-dark: #e0337a;
+  --color-secondary-dark: #c21a5e;
+  --color-success-dark: #2b7a36;
+  --color-error-dark: #b3261e;
+  --accent-alpha-2: rgba(255, 92, 154, 0.18);
+  --accent-alpha-3: rgba(255, 92, 154, 0.3);
+  --accent-alpha-4: rgba(255, 92, 154, 0.4);
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 22px 52px rgba(0, 0, 0, 0.72);
-  --shadow-2xl: 0 28px 64px rgba(0, 0, 0, 0.78);
-  --shadow-glow-lg: 0 12px 28px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 22px 52px rgba(0, 0, 0, 0.6);
+  --shadow-2xl: 0 28px 64px rgba(0, 0, 0, 0.68);
+  --shadow-glow-lg: 0 12px 32px rgba(255, 92, 154, 0.32);
 }
 
 /* Alias historiques courts : les composants lisent ces noms. Ne pas leur

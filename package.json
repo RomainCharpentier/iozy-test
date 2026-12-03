@@ -20,8 +20,8 @@
     "typecheck": "tsc --noEmit --skipLibCheck"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-popover": "^1.1.15",
@@ -39,7 +39,6 @@
     "zod": "^4.2.1"
   },
   "devDependencies": {
-    "iozykit": "https://github.com/RomainCharpentier/IozyKit/archive/refs/tags/v0.1.0.tar.gz",
     "@eslint-react/eslint-plugin": "^2.12.0",
     "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.1",
@@ -53,6 +52,7 @@
     "eslint": "^10.0.2",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.3.0",
+    "iozykit": "https://github.com/RomainCharpentier/IozyKit/archive/refs/tags/v0.1.0.tar.gz",
     "jsdom": "^25.0.1",
     "prettier": "^3.8.1",
     "sass": "^1.97.3",

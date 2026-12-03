@@ -148,6 +148,15 @@ The application supports YouTube videos! You can use a YouTube URL and toggle be
 
 To use audio-only mode, click the "Video" toggle button to hide the video and keep only the sound.
 
+### Answer and hint suggestions
+
+In the editor (and the YouTube import), « Suggérer la réponse » proposes an answer and a hint from the video title. Nothing is filled in until you click a proposal.
+
+- **Public reference sources**, no key needed: AniList (anime), Wikidata (films, series, games, anything else, French labels) and Deezer (songs).
+- **AI (optional)**: Claude (`claude-opus-5-5`, low effort, server-side fallbacks enabled) picks the best name in French, in the style of your existing questions. It is on only when the server has `ANTHROPIC_API_KEY`; each suggestion is a small paid API call. `IOZYTEST_AI_SUGGEST=off` turns it off while keeping the key.
+- `IOZYTEST_USER_AGENT` sets the User-Agent sent to the reference sources (Wikimedia asks for one that names the tool and a contact).
+- `POST /api/suggest` is guarded like the other editor writes (admin token or Iozy account).
+
 ## Technologies Used
 
 - **React 18** - UI library
@@ -156,7 +165,7 @@ To use audio-only mode, click the "Video" toggle button to hide the video and ke
 - **Socket.io** - Real-time multiplayer communication
 - **Node.js** - Backend server
 - **CSS3** - Modern styles with CSS variables
-- **IozyKit** - Shared Iozy design charter, a git dependency pinned to a commit (`iozykit` in `package.json`)
+- **IozyKit** - Shared Iozy component classes (`iozykit` in `package.json`, pinned to a tag); IozyTest's own charter lives in `src/styles/charte.css` (see `docs/CHARTE.md`)
 
 ## Architecture
 

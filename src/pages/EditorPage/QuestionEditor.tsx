@@ -5,6 +5,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
+import { Search, X } from 'lucide-react'
 import type { Category, Question, MediaType, CategoryInfo } from '@/types'
 import {
   isYouTubeUrl,
@@ -19,6 +20,7 @@ import { formatTimecode, isValidStartTime, parseTimecode } from '@/utils/timecod
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
 import CategorySelector from '@/components/editor/CategorySelector'
+import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { questionSchema, type QuestionFormData } from '@/schemas/questionSchema'
 
@@ -640,48 +642,44 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
       <div className={styles.editorPanel}>
         <div className={styles.panelHeader}>
           <h2>Questions</h2>
-          <div className={styles.editorStats}>
-            <div className={`${styles.statItem} ${styles.statItemTotal}`}>
-              <span className={styles.statLabel}>Total:</span>
+          {/* Le filtre par catégorie : une pastille par catégorie non vide, avec son nombre de
+              questions ; cliquer la pastille active revient à « Toutes ». */}
+          <div className={styles.editorStats} role="group" aria-label="Filtrer par catégorie">
+            <button
+              type="button"
+              className={`${styles.statItem} ${filterCategory === 'all' ? styles.statItemActive : ''}`}
+              aria-pressed={filterCategory === 'all'}
+              onClick={() => setFilterCategory('all')}
+            >
+              <span className={styles.statCategoryName}>Toutes</span>
               <span className={styles.statValue}>{localQuestions.length}</span>
-            </div>
-            <div className={styles.statCategories}>
-              {categories.map((cat) => {
-                const count = categoryStats[cat.id] || 0
-                if (count === 0) return null
-                return (
-                  <div
-                    key={cat.id}
-                    className={`${styles.statItem} ${styles.statItemCategory}`}
-                    title={cat.name}
-                  >
-                    <span style={{ fontSize: '16px' }}>{cat.emoji}</span>
-                    <span className={styles.statCategoryName}>{cat.name}</span>
-                    <span className={styles.statValue}>{count}</span>
-                  </div>
-                )
-              })}
-            </div>
+            </button>
+            {categories.map((cat) => {
+              const count = categoryStats[cat.id] || 0
+              const active = filterCategory === cat.id
+              // Une catégorie vidée pendant qu'elle filtre reste affichée pour pouvoir en sortir
+              if (count === 0 && !active) return null
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`${styles.statItem} ${active ? styles.statItemActive : ''}`}
+                  aria-pressed={active}
+                  onClick={() => setFilterCategory(active ? 'all' : cat.id)}
+                >
+                  <span aria-hidden="true">{cat.emoji}</span>
+                  <span className={styles.statCategoryName}>{cat.name}</span>
+                  <span className={styles.statValue}>{count}</span>
+                </button>
+              )
+            })}
           </div>
         </div>
 
         <div className={styles.editorFilters}>
-          <label>
-            Filtrer par catégorie :
-            <select
-              value={filterCategory}
-              onChange={(e) => setFilterCategory(e.target.value as Category | 'all')}
-            >
-              <option value="all">Toutes</option>
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>🔍</span> Rechercher :
+          <label className={styles.searchLabel}>
+            <Search size={18} aria-hidden="true" className={styles.searchIcon} />
+            <span className="iozy-sr-only">Rechercher</span>
             <input
               type="text"
               value={searchQuery}
@@ -695,14 +693,15 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
                 className={styles.searchClear}
                 onClick={() => setSearchQuery('')}
                 title="Effacer la recherche"
+                aria-label="Effacer la recherche"
               >
-                <span style={{ fontSize: '16px' }}>✕</span>
+                <X size={16} aria-hidden="true" />
               </button>
             )}
           </label>
           <div className={styles.questionCount}>
             {filteredQuestions.length} question{filteredQuestions.length > 1 ? 's' : ''}
-            {debouncedSearchQuery && (
+            {(debouncedSearchQuery || filterCategory !== 'all') && (
               <span className={styles.searchResultsInfo}>
                 {' '}
                 sur {localQuestions.length} total{localQuestions.length > 1 ? 'es' : 'e'}
@@ -734,11 +733,7 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
                     }
                   }}
                 >
-                  <div
-                    className={styles.formGroup}
-                    role="group"
-                    aria-labelledby={categoryTitleId}
-                  >
+                  <div className={styles.formGroup} role="group" aria-labelledby={categoryTitleId}>
                     <span id={categoryTitleId} className={styles.groupTitle}>
                       Catégorie *
                     </span>
@@ -834,6 +829,16 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
                       </div>
                     )}
                   </label>
+
+                  <AnswerSuggestions
+                    className={styles.answerSuggestions}
+                    title={youtubeTitle}
+                    categories={watch('categories') ?? []}
+                    onPick={(answer, hint) => {
+                      setValue('answer', answer, { shouldValidate: true, shouldDirty: true })
+                      setValue('hint', hint ?? '', { shouldDirty: true })
+                    }}
+                  />
 
                   <label>
                     Indice (optionnel)

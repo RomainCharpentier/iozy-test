@@ -24,6 +24,8 @@ interface RoomCreatorProps {
   /** Nombre d'extraits proposé au départ (partie rapide) ; sinon QUESTION_COUNT.DEFAULT. */
   initialQuestionCount?: number
   onRoomCreated: (roomCode: string, questions?: Question[]) => void
+  /** Thèmes cochés dans le salon : l'hôte peut encore les changer avant de lancer. */
+  onCategoriesChange?: (categories: Category[]) => void
   onBack: () => void
 }
 
@@ -34,9 +36,19 @@ export default function RoomCreator({
   gameMode = 'online',
   initialQuestionCount,
   onRoomCreated,
+  onCategoriesChange,
   onBack,
 }: RoomCreatorProps) {
   const isSoloMode = isSolo(gameMode)
+  // Les thèmes de la partie : ceux de départ (partie rapide = toute la banque), puis ceux
+  // que l'hôte coche dans le salon. Ils partent au serveur avec game:start.
+  const [selectedCategories, setSelectedCategories] = useState<Category[]>(categories)
+  // Ceux de room:create restent figés : les passer au hook relancerait son effet à chaque clic.
+  const [initialCategories] = useState<Category[]>(categories)
+  const handleCategoriesChange = (next: Category[]) => {
+    setSelectedCategories(next)
+    onCategoriesChange?.(next)
+  }
   const [copied, setCopied] = useState(false)
   const [playerName, setPlayerName] = useState<string>(() => {
     // Utiliser le nom depuis les settings si disponible
@@ -62,7 +74,7 @@ export default function RoomCreator({
 
   // onRoomCreated peut rester inline : le hook le garde dans une ref (pas de re-run d'effet)
   const socketCreate = useRoomSocketCreate({
-    categories: categories as string[],
+    categories: initialCategories as string[],
     playerName: playerName || 'Hôte',
     timeLimit,
     enabled: !isSoloMode,
@@ -95,7 +107,7 @@ export default function RoomCreator({
   useEffect(() => {
     const loadAvailableCount = async () => {
       try {
-        const available = await QuestionService.getQuestionsForCategories(categories)
+        const available = await QuestionService.getQuestionsForCategories(selectedCategories)
         const availableCount = Array.isArray(available) ? available.length : 0
 
         if (isNaN(availableCount) || availableCount < 0) {
@@ -146,7 +158,7 @@ export default function RoomCreator({
     }
 
     loadAvailableCount()
-  }, [categories])
+  }, [selectedCategories])
 
   const handleSetName = () => {
     if (!playerName.trim() || !roomCode) return
@@ -198,7 +210,7 @@ export default function RoomCreator({
     try {
       // En mode solo, démarrer directement sans socket
       if (isSoloMode) {
-        const allQuestions = await QuestionService.getQuestionsForCategories(categories)
+        const allQuestions = await QuestionService.getQuestionsForCategories(selectedCategories)
         if (allQuestions.length === 0) {
           toast.error('Erreur : Aucune question disponible.', {
             icon: '❌',
@@ -246,7 +258,7 @@ export default function RoomCreator({
         return
       }
 
-      const allQuestions = await QuestionService.getQuestionsForCategories(categories)
+      const allQuestions = await QuestionService.getQuestionsForCategories(selectedCategories)
       if (allQuestions.length === 0) {
         toast.error('Erreur : Aucune question disponible.', {
           icon: '❌',
@@ -330,6 +342,7 @@ export default function RoomCreator({
         questions: questionsWithTimer,
         defaultTimeLimit: timeLimit,
         questionCount: questionCount,
+        categories: selectedCategories,
       })
     } catch (error) {
       console.error('Erreur au démarrage de la partie :', error)
@@ -343,6 +356,7 @@ export default function RoomCreator({
   }
 
   const getStartError = (): string | null => {
+    if (selectedCategories.length === 0) return 'Choisis au moins un thème'
     if (isSoloMode) {
       if (availableQuestionsCount === 0) return 'Aucune question disponible'
       if (questionCount === 0) return 'Sélectionnez au moins une question'
@@ -408,7 +422,8 @@ export default function RoomCreator({
         )}
 
         <RoomConfigPanel
-          categories={categories}
+          categories={selectedCategories}
+          onCategoriesChange={handleCategoriesChange}
           timeLimit={timeLimit}
           questionCount={(() => {
             const numValue = Number(questionCount)
@@ -431,11 +446,12 @@ export default function RoomCreator({
             onBack()
           }}
           canStart={
-            isSoloMode
+            selectedCategories.length > 0 &&
+            (isSoloMode
               ? availableQuestionsCount > 0 &&
                 questionCount > 0 &&
                 questionCount <= availableQuestionsCount
-              : !!currentPlayerName && players.length > 0 && availableQuestionsCount > 0
+              : !!currentPlayerName && players.length > 0 && availableQuestionsCount > 0)
           }
           startError={getStartError()}
           isStarting={isStartingGame}

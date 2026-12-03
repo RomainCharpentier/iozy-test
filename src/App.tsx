@@ -6,6 +6,7 @@ import { GameProvider } from '@/lib/game/GameContext'
 import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
+import { LogoMark } from '@/components/common/Logo'
 import { IozyAccountProvider } from '@/lib/account/IozyAccount'
 
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
@@ -27,7 +28,12 @@ function GameOverlay() {
   return (
     // Bandeau décoratif : la marque, pas « musique » (le jeu couvre aussi séries, films, jeux…)
     <div className={styles.appOverlay} aria-hidden="true">
-      <div className={styles.appOverlayContent}>IozyTest</div>
+      <div className={styles.appOverlayContent}>
+        <LogoMark size={22} />
+        <span>
+          iozy<span className={styles.appOverlayAccent}>test</span>
+        </span>
+      </div>
     </div>
   )
 }

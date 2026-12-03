@@ -9,8 +9,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Couleur de la barre système, posée AVANT le premier octet de CSS.
          Deux déclarations : l'app a deux thèmes, le navigateur prend la première qui correspond. -->
-    <meta name="theme-color" content="#16120f" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#faf6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0f1f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f5fc" media="(prefers-color-scheme: light)" />
     <meta name="description" content="IozyTest — le blindtest multijoueur. Devine les chansons, séries TV, animes, films et jeux vidéo !" />
     <meta name="keywords" content="iozytest, blindtest, quiz, musique, séries, animes, films, jeux vidéo, multijoueur" />
     <meta name="author" content="IozyTest" />
@@ -22,6 +22,8 @@
     <title>IozyTest</title>
   </head>
   <body>
+    <!-- Les lueurs du fond (src/styles/charte.css) : hors de #root, sous tout. -->
+    <div class="ambient-glow" aria-hidden="true"><span></span><span></span><span></span></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

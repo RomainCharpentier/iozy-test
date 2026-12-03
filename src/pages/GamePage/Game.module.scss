@@ -133,8 +133,8 @@
   align-items: center;
   gap: var(--spacing-xs);
   padding: 0.25rem 0.75rem;
-  background: color-mix(in srgb, var(--accent-primary) 14%, var(--bg-tertiary));
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, var(--border));
+  background: var(--iozy-surface);
+  border: 1px solid var(--iozy-line);
   border-radius: var(--radius-full);
   max-width: 100%;
   min-width: 0;
@@ -149,7 +149,7 @@
 }
 
 .gameInterfaceCategoryText {
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text-primary);
   font-size: 0.86rem;
   line-height: 1.3;
@@ -159,21 +159,13 @@
   white-space: nowrap;
 }
 
-/* Habillage visuel de la zone média */
+/* Habillage visuel de la zone média : une surface calme, une ligne, une ombre. */
 .mediaContainer {
   margin: 0;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--accent-primary) 10%, transparent),
-      transparent 60%
-    ),
-    var(--bg-tertiary);
-  border-radius: 20px;
-  border: 1px solid color-mix(in srgb, var(--border) 72%, var(--accent-primary));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 14px 36px rgba(0, 0, 0, 0.3);
+  background: color-mix(in srgb, var(--iozy-surface) 82%, transparent);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--iozy-line);
+  box-shadow: var(--iozy-shadow-md);
 }
 
 /*
@@ -195,7 +187,7 @@
   padding: var(--spacing-sm);
   box-sizing: border-box;
   /* Hauteur des soundwaves (Soundwave.module.scss) : bornée par la hauteur de la zone */
-  --soundwave-height: clamp(4rem, calc(100cqh - 1rem), 10rem);
+  --soundwave-height: clamp(4rem, calc(100cqh - 1rem), 15rem);
 }
 
 /* Scène du lecteur : toute la zone pendant la devinette */
@@ -258,10 +250,13 @@
   width: 100%;
 }
 
-/* Barre du haut : une seule ligne compacte (progression | timer | score | actions) */
+/* Barre du haut : une seule ligne compacte (progression | chrono | score |
+   actions), sur une surface calme ; une seule couleur d'action, le rose. */
 .gameInterfaceHeader {
-  padding: var(--spacing-xs) var(--spacing-md);
-  background: color-mix(in srgb, var(--bg-tertiary) 88%, black);
+  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-md);
+  background: var(--iozy-glass-surface-strong);
+  backdrop-filter: blur(var(--iozy-glass-blur)) saturate(var(--iozy-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--iozy-glass-blur)) saturate(var(--iozy-glass-saturate));
   border-radius: var(--radius-xl);
   display: flex;
   justify-content: space-between;
@@ -272,8 +267,8 @@
   min-width: 0;
   overflow: hidden;
   box-sizing: border-box;
-  border: 1px solid color-mix(in srgb, var(--border) 78%, var(--accent-primary));
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--iozy-line);
+  box-shadow: var(--iozy-shadow-md);
 }
 
 .gameInterfaceHeaderMain {
@@ -298,14 +293,14 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .gameInterfaceProgressHeader {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.95rem;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
   line-height: 1.3;
   min-width: 0;
   overflow: hidden;
@@ -313,8 +308,9 @@
 }
 
 .gameInterfaceQuestion {
-  font-weight: 700;
-  color: var(--accent-primary);
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .gameInterfaceSeparator {
@@ -323,6 +319,7 @@
 
 .gameInterfaceTotal {
   color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .gameInterfaceProgressContainer {
@@ -330,50 +327,61 @@
   min-width: 0;
 }
 
+/* Progression en segments, un par question : faites en rose, la question en
+   cours en cyan, les suivantes en surface. */
 .gameInterfaceProgressBar {
+  display: flex;
+  gap: 4px;
   width: 100%;
-  height: 8px;
-  background: color-mix(in srgb, var(--bg-secondary) 85%, black);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--border) 75%, var(--bg-secondary));
 }
 
-.gameInterfaceProgressFill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-  transition: width 0.4s ease;
+.gameInterfaceProgressSegment {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--iozy-surface2);
+  transition: background-color 0.4s ease;
+}
+
+.gameInterfaceProgressSegmentDone {
+  background: var(--iozy-accent);
+}
+
+.gameInterfaceProgressSegmentCurrent {
+  background: var(--tone-cyan);
 }
 
 .gameInterfaceTimerSection {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.7rem;
-  background: color-mix(in srgb, var(--bg-secondary) 80%, var(--accent-primary) 8%);
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--border-color) 80%, var(--accent-primary));
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.75rem;
+  background: var(--iozy-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--iozy-line);
+  color: var(--tone-cyan);
+  box-sizing: border-box;
 }
 
 .gameInterfaceTimerIcon {
-  font-size: 1rem;
+  display: inline-flex;
   line-height: 1;
 }
 
 .gameInterfaceTimerValue {
-  font-size: 1.2rem;
-  line-height: 1.3;
-  font-weight: 700;
-  font-family: var(--font-family-mono);
-  color: var(--accent-primary);
-  letter-spacing: 0.02em;
+  font-size: 1.0625rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
-/* Urgence du chrono : au-delà de la couleur, on ajoute une pulsation sur l'état
- * critique, désactivée pour les utilisateurs qui préfèrent moins d'animations. */
+/* Urgence du chrono : la couleur de l'icône et du contour change ; pulsation
+ * douce sur l'état critique, coupée pour qui préfère moins d'animations. */
 .gameInterfaceTimerSectionWarning {
-  border-color: color-mix(in srgb, var(--border-color) 60%, var(--warning));
-  background: color-mix(in srgb, var(--bg-secondary) 80%, var(--warning) 10%);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
 }
 
 .gameInterfaceTimerSectionWarning .gameInterfaceTimerValue {
@@ -381,12 +389,13 @@
 }
 
 .gameInterfaceTimerSectionDanger {
-  border-color: color-mix(in srgb, var(--border-color) 50%, var(--error));
-  background: color-mix(in srgb, var(--bg-secondary) 78%, var(--error) 14%);
+  color: var(--error-text);
+  border-color: color-mix(in srgb, var(--error) 55%, transparent);
+  background: var(--error-alpha);
 }
 
 .gameInterfaceTimerSectionDanger .gameInterfaceTimerValue {
-  color: var(--error);
+  color: var(--error-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -409,39 +418,44 @@
 .gameInterfaceScoreSection {
   display: flex;
   flex-direction: row;
-  align-items: baseline;
-  gap: 0.45rem;
-  padding: 0.3rem 0.7rem;
-  background: color-mix(in srgb, var(--accent-alpha-2) 65%, var(--bg-secondary));
-  border: 1px solid color-mix(in srgb, var(--accent-alpha-3) 70%, var(--border));
-  border-radius: var(--radius-lg);
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.75rem;
+  background: var(--iozy-surface);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-md);
   position: relative;
+  box-sizing: border-box;
 }
 
 .gameInterfaceScoreLabel {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
 .gameInterfaceScoreValue {
-  font-size: 1.2rem;
-  line-height: 1.3;
-  font-weight: 700;
-  color: var(--accent-primary);
+  font-size: 1.0625rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
 }
 
-/* Petit « +N » qui s'envole au-dessus du score à chaque bonne réponse (voir
+/* Petit « +N » qui monte au-dessus du score à chaque bonne réponse (voir
  * GameTopBar, qui pilote l'apparition/disparition via motion/react). */
 .gameInterfaceScorePop {
   position: absolute;
-  top: -0.35rem;
-  right: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--success);
+  top: -0.25rem;
+  right: -0.125rem;
+  padding: 0 0.375rem;
+  border-radius: var(--radius-full);
+  background: var(--success);
+  color: var(--success-ink);
+  font-size: 0.75rem;
+  font-weight: 800;
   pointer-events: none;
   white-space: nowrap;
 }
@@ -452,7 +466,8 @@
   flex-shrink: 0;
 }
 
-/* Actions de la barre du haut : icône + libellé court (libellé masqué < md) */
+/* Actions de la barre du haut : icône + libellé court (libellé masqué < md),
+   neutres : le rose reste à l'action principale de l'écran. */
 .gameInterfaceActionBtn {
   height: 38px;
   padding: 0 var(--space-3);
@@ -460,25 +475,24 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--bg-secondary) 85%, var(--accent-primary) 6%);
-  border: var(--border-width-thin) solid
-    color-mix(in srgb, var(--border-color) 80%, var(--accent-primary));
-  color: var(--accent-text);
+  border-radius: var(--radius-md);
+  background: var(--iozy-surface);
+  border: var(--border-width-thin) solid var(--iozy-line);
+  color: var(--text-primary);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   white-space: nowrap;
   cursor: pointer;
   transition:
     background var(--transition-base),
     border-color var(--transition-base),
-    transform var(--transition-base);
+    transform 0.18s ease;
 }
 
 .gameInterfaceActionBtn:hover {
-  background: color-mix(in srgb, var(--accent-alpha-2) 75%, var(--bg-secondary));
-  border-color: var(--accent-primary);
-  transform: translateY(-1px);
+  background: var(--iozy-surface2);
+  border-color: var(--iozy-line-strong);
+  transform: translateY(-2px);
 }
 
 .gameInterfaceActionBtn:focus-visible {
@@ -487,17 +501,16 @@
   border-color: var(--accent-primary);
 }
 
-/* Son coupé : état visible en permanence */
-/* Son coupé : état neutre (pointillés), distinct de l'orange réservé à « Passer / Suivant » */
+/* Son coupé : état neutre (pointillés), visible en permanence */
 .gameInterfaceActionBtn[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--text-secondary) 14%, var(--bg-secondary));
+  background: transparent;
   border-color: var(--text-secondary);
   border-style: dashed;
   color: var(--text-secondary);
 }
 
 .gameInterfaceActionIcon {
-  font-size: var(--font-size-base);
+  display: inline-flex;
   line-height: 1;
 }
 
@@ -540,18 +553,12 @@
   flex: 0 1 auto;
   min-height: 0;
   padding: var(--spacing-sm);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--accent-primary) 10%, transparent),
-      transparent 55%
-    ),
-    color-mix(in srgb, var(--bg-tertiary) 88%, black);
+  background: color-mix(in srgb, var(--iozy-surface) 82%, transparent);
   border-radius: var(--radius-xl);
-  border: 1px solid color-mix(in srgb, var(--border-color) 78%, var(--accent-primary));
+  border: 1px solid var(--iozy-line);
   overflow-y: auto;
   overflow-x: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.26);
+  box-shadow: var(--iozy-shadow-md);
 }
 
 .gameInterfaceSidebarHeader {
@@ -560,8 +567,7 @@
   justify-content: space-between;
   margin-bottom: 0.6rem;
   padding-bottom: 0.45rem;
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--border-color) 75%, var(--accent-primary));
+  border-bottom: 1px solid var(--iozy-line);
 }
 
 .gameInterfaceSidebarTitleWrapper {
@@ -571,10 +577,10 @@
 }
 
 .gameInterfaceSidebarTitle {
-  font-size: 0.88rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--text-color);
-  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -588,7 +594,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 55%, var(--border));
+  font-weight: 700;
 }
 
 .gameInterfacePlayers {
@@ -603,21 +609,45 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.6rem;
-  background: color-mix(in srgb, var(--bg-secondary) 80%, var(--accent-primary) 4%);
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--border-color) 85%, var(--accent-primary));
-  transition: all 0.2s ease;
+  background: transparent;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  animation: playerRise var(--duration-enter, 0.6s) var(--ease-out-soft, ease-out) both;
+}
+
+.gameInterfacePlayer:nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+.gameInterfacePlayer:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.gameInterfacePlayer:nth-child(n + 4) {
+  animation-delay: 0.21s;
 }
 
 .gameInterfacePlayer:hover {
-  background: var(--accent-alpha-1);
-  border-color: var(--accent-primary);
+  background: var(--iozy-hover-surface);
 }
 
+/* En tête du classement : la surface 2, sans halo. */
 .gameInterfacePlayerTop {
-  border-color: var(--accent-primary);
-  background: var(--accent-alpha-2);
-  box-shadow: var(--shadow-glow);
+  background: var(--iozy-surface2);
+}
+
+@keyframes playerRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .gameInterfacePlayerWinner {
@@ -625,12 +655,12 @@
 }
 
 .gameInterfacePlayerCorrect {
-  border-color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 45%, transparent);
   background: var(--success-alpha);
 }
 
 .gameInterfacePlayerIncorrect {
-  border-color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 40%, transparent);
   background: var(--error-alpha);
 }
 
@@ -640,9 +670,10 @@
 }
 
 .gameInterfacePlayerRank {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: color-mix(in srgb, var(--accent-primary) 85%, white);
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
   min-width: 20px;
 }
 
@@ -657,11 +688,11 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-ink);
+  color: var(--brand-ink);
   font-weight: 600;
   font-size: 0.92rem;
   flex-shrink: 0;
@@ -676,7 +707,7 @@
 }
 
 .gameInterfacePlayerName {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-color);
   display: flex;
   align-items: center;
@@ -689,7 +720,8 @@
 }
 
 .gameInterfacePlayerAnswer {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
   color: var(--text-secondary);
   font-style: normal;
   min-width: 0;
@@ -703,13 +735,14 @@
 }
 
 .gameInterfacePlayerAnswerIncorrect {
-  color: var(--error);
+  color: var(--error-text);
 }
 
 .gameInterfacePlayerScore {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--accent-primary);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
   min-width: 30px;
   text-align: right;
 }
@@ -1425,7 +1458,8 @@
   .gameInterfaceEndWaitingDot,
   .gameModalOverlay,
   .gameModalContent,
-  .gameInterfaceProgressFill {
+  .gameInterfacePlayer,
+  .gameInterfaceProgressSegment {
     animation: none;
     transition: none;
   }

@@ -72,20 +72,11 @@ export default function HomePage() {
   }
 
   const bankSize: BankSize =
-    bank === undefined
-      ? undefined
-      : bank === null
-        ? null
-        : playableQuestions(bank).length
+    bank === undefined ? undefined : bank === null ? null : playableQuestions(bank).length
 
   return (
     <UsernameGuard>
-      <HomeMenu
-        bankSize={bankSize}
-        isPreparing={isPreparing}
-        onQuickGame={startQuickGame}
-        onChooseThemes={() => navigate('/categories')}
-      />
+      <HomeMenu bankSize={bankSize} isPreparing={isPreparing} onQuickGame={startQuickGame} />
     </UsernameGuard>
   )
 }

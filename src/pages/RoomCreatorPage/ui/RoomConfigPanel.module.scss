@@ -22,6 +22,94 @@
   gap: 0.375rem;
 }
 
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.linkButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+/* Un thème à cocher : neutre, violet une fois choisi (le violet est le ton des thèmes). */
+.theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2.5rem;
+  padding: 0 0.875rem 0 0.625rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-full);
+  background: var(--iozy-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.theme:hover {
+  border-color: var(--iozy-line-strong);
+  color: var(--text-primary);
+}
+
+.theme:focus-visible,
+.linkButton:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.themeSelected {
+  border-color: var(--tone-violet);
+  background: color-mix(in srgb, var(--tone-violet) 16%, var(--iozy-surface));
+  color: var(--text-primary);
+}
+
+.themeSelected:hover {
+  border-color: var(--tone-violet);
+}
+
+.themeMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1rem;
+}
+
+.themeSelected .themeMark {
+  border-radius: 50%;
+  background: var(--tone-violet);
+  color: var(--iozy-surface);
+}
+
+.themeCount {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme {
+    transition: none;
+  }
+}
+
 .sliderRow {
   display: flex;
   align-items: center;
@@ -37,7 +125,7 @@
   opacity: var(--opacity-disabled);
 }
 
-/* La valeur : chiffres à largeur fixe, en Space Grotesk, pour ne pas sauter. */
+/* La valeur : chiffres à largeur fixe, pour ne pas sauter. */
 .sliderValue {
   min-width: 3.5rem;
   text-align: right;

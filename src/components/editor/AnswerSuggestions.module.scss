@@ -1,0 +1,111 @@
+/* « Suggérer la réponse » : un bouton neutre, puis des propositions à cliquer.
+   Le violet marque la proposition choisie (ton des thèmes), le cyan l'IA. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.suggestButton {
+  align-self: flex-start;
+}
+
+.query {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.message {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-md);
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.item:hover {
+  border-color: var(--iozy-line-strong);
+  background: var(--iozy-surface2);
+}
+
+.item:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.itemPicked,
+.itemPicked:hover {
+  border-color: var(--tone-violet);
+  background: color-mix(in srgb, var(--tone-violet) 16%, var(--iozy-surface));
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.itemAnswer {
+  font-weight: 700;
+}
+
+.itemHint {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.source {
+  flex-shrink: 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--iozy-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sourceAi {
+  border-color: var(--tone-cyan);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

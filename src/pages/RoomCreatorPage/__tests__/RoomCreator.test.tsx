@@ -5,24 +5,27 @@
 import { vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react'
 
-const { toastError, fakeSocket, handlers, getQuestionsForCategories } = vi.hoisted(() => {
-  const handlers: Record<string, (payload: unknown) => void> = {}
-  return {
-    toastError: vi.fn(),
-    handlers,
-    getQuestionsForCategories: vi.fn(),
-    fakeSocket: {
-      connected: true,
-      emit: vi.fn(),
-      on: vi.fn((event: string, cb: (payload: unknown) => void) => {
-        handlers[event] = cb
-      }),
-      off: vi.fn((event: string) => {
-        delete handlers[event]
-      }),
-    },
+const { toastError, fakeSocket, handlers, getQuestionsForCategories, getAllQuestions } = vi.hoisted(
+  () => {
+    const handlers: Record<string, (payload: unknown) => void> = {}
+    return {
+      toastError: vi.fn(),
+      handlers,
+      getQuestionsForCategories: vi.fn(),
+      getAllQuestions: vi.fn(),
+      fakeSocket: {
+        connected: true,
+        emit: vi.fn(),
+        on: vi.fn((event: string, cb: (payload: unknown) => void) => {
+          handlers[event] = cb
+        }),
+        off: vi.fn((event: string) => {
+          delete handlers[event]
+        }),
+      },
+    }
   }
-})
+)
 
 vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: toastError }),
@@ -50,6 +53,7 @@ vi.mock('@/services/categoryService', () => ({
 vi.mock('@/services/questionService', () => ({
   QuestionService: {
     getQuestionsForCategories,
+    getAllQuestions,
     buildQuestionPool: (q: unknown[]) => q,
     applyDefaultTimeLimit: (q: unknown[]) => q,
     shuffleQuestions: (q: unknown[]) => q,
@@ -92,6 +96,8 @@ beforeEach(() => {
   fakeSocket.emit.mockClear()
   fakeSocket.connected = true
   getQuestionsForCategories.mockResolvedValue(QUESTIONS)
+  // Banque injoignable par défaut : les thèmes s'affichent sans choix possible
+  getAllQuestions.mockRejectedValue(new Error('hors ligne'))
 })
 
 afterEach(() => {
@@ -205,5 +211,70 @@ describe('RoomCreator : nombre d’extraits proposé', () => {
 
   it('partie rapide : propose le nombre demandé', async () => {
     expect(await startAndReadCount(10)).toBe(10)
+  })
+})
+
+describe('RoomCreator : choix des thèmes dans le salon', () => {
+  const BANK = [
+    { id: 'a1', answer: 'A1', category: 'animes' },
+    { id: 'a2', answer: 'A2', category: 'animes' },
+    { id: 'f1', answer: 'F1', category: 'films' },
+  ]
+
+  beforeEach(() => {
+    getAllQuestions.mockResolvedValue(BANK)
+    getQuestionsForCategories.mockImplementation(async (cats: string[]) =>
+      BANK.filter((q) => cats.includes(q.category))
+    )
+  })
+
+  it('l’hôte décoche un thème : la partie part avec les thèmes restants', async () => {
+    const onCategoriesChange = vi.fn()
+    render(
+      <RoomCreator
+        categories={['animes', 'films']}
+        questions={[]}
+        playerName="Hôte"
+        onRoomCreated={vi.fn()}
+        onCategoriesChange={onCategoriesChange}
+        onBack={vi.fn()}
+      />
+    )
+    const films = await screen.findByRole('button', { name: /Films/ })
+    expect(films.getAttribute('aria-pressed')).toBe('true')
+    // Les thèmes sans question ne sont pas proposés
+    expect(screen.queryByRole('button', { name: /Chansons/ })).toBeNull()
+
+    fireEvent.click(films)
+    expect(onCategoriesChange).toHaveBeenLastCalledWith(['animes'])
+    expect(films.getAttribute('aria-pressed')).toBe('false')
+
+    const start = screen.getByRole('button', { name: /Démarrer la partie/ })
+    await waitFor(() => expect(screen.getByText(/2 questions disponibles/)).toBeTruthy())
+    await act(async () => {
+      fireEvent.click(start)
+    })
+    const call = fakeSocket.emit.mock.calls.find(([event]) => event === 'game:start')
+    const payload = call?.[1] as { categories: string[]; questions: { id: string }[] }
+    expect(payload.categories).toEqual(['animes'])
+    expect(payload.questions.map((q) => q.id)).toEqual(['a1', 'a2'])
+  })
+
+  it('sans thème coché, impossible de lancer', async () => {
+    render(
+      <RoomCreator
+        categories={['animes']}
+        questions={[]}
+        playerName="Hôte"
+        onRoomCreated={vi.fn()}
+        onBack={vi.fn()}
+        onCategoriesChange={vi.fn()}
+      />
+    )
+    fireEvent.click(await screen.findByRole('button', { name: /Animes/ }))
+    expect(
+      (screen.getByRole('button', { name: /Démarrer la partie/ }) as HTMLButtonElement).disabled
+    ).toBe(true)
+    expect(screen.getByText('Choisis au moins un thème')).toBeTruthy()
   })
 })

@@ -4,8 +4,10 @@
 
 .panelHeader {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: var(--spacing-md);
   margin-bottom: var(--spacing-lg);
   padding-bottom: var(--spacing-md);
   border-bottom: 1px solid var(--border-color);
@@ -22,77 +24,62 @@
   color: var(--text-primary);
 }
 
+/* Le filtre par catégorie : des pastilles à cocher, neutres, violettes une fois
+   choisies (le violet est le ton des thèmes, comme dans le salon). */
 .editorStats {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: var(--spacing-sm);
-  align-items: center;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  padding-bottom: var(--spacing-xs);
 }
 
 .statItem {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--bg-tertiary);
-  border-radius: 0.5rem;
-  border: 1px solid var(--border-color);
-  font-size: 0.9rem;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.statItemTotal {
-  background: linear-gradient(135deg, var(--accent-alpha-1), var(--accent-alpha-1));
-  border-color: var(--primary-color);
-}
-
-.statLabel {
+  gap: 0.4375rem;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-full);
+  background: var(--iozy-surface);
   color: var(--text-secondary);
-  font-weight: 500;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.statItem:hover {
+  border-color: var(--iozy-line-strong);
+  color: var(--text-primary);
+}
+
+.statItem:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.statItemActive,
+.statItemActive:hover {
+  border-color: var(--tone-violet);
+  background: color-mix(in srgb, var(--tone-violet) 16%, var(--iozy-surface));
+  color: var(--text-primary);
 }
 
 .statValue {
-  color: var(--primary-color);
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.statCategories {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: var(--spacing-sm);
-  align-items: center;
-}
-
-.statItemCategory {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  transition: all 0.2s ease;
-  cursor: default;
-  flex-shrink: 0;
-}
-
-.statItemCategory:hover {
-  border-color: var(--primary-color);
-  background: var(--bg-secondary);
-  transform: translateY(-1px);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 .statCategoryName {
-  color: var(--text-color);
-  font-weight: 500;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  max-width: 120px;
+  max-width: 10rem;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -105,36 +92,33 @@
   margin-bottom: 2rem;
   padding: 1rem;
   background: var(--card-bg);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
 }
 
-.editorFilters label {
+.searchLabel {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-weight: 500;
+  gap: 0.625rem;
+  flex: 1;
+  max-width: 32rem;
   position: relative;
 }
 
-.editorFilters select {
-  padding: 0.5rem 1rem;
-  background: var(--bg-color);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  cursor: pointer;
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
 }
 
 .searchInput {
+  flex: 1;
   padding: 0.5rem 2.5rem 0.5rem 1rem;
   background: var(--bg-color);
   color: var(--text-color);
   border: 1px solid var(--border-color);
   border-radius: 0.5rem;
   font-size: 1rem;
-  min-width: 300px;
+  min-width: 0;
   transition: all 0.2s ease;
 }
 
@@ -169,8 +153,8 @@
 }
 
 .questionCount {
-  font-weight: 600;
-  color: var(--primary-color);
+  font-weight: 700;
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
@@ -704,4 +688,15 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statItem {
+    transition: none;
+  }
+}
+
+/* Propositions de réponse : collées au champ « Réponse », le rythme des champs après */
+.answerSuggestions {
+  margin: -1rem 0 2rem;
 }

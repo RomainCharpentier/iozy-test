@@ -24,9 +24,9 @@ function moduleFiles(dir: string): string[] {
 describe('styles IozyTest - contrastes du kit', () => {
   const game = read('pages/GamePage/Game.module.scss')
 
-  it('écrit les libellés de la barre du haut avec accent-text, pas accent-ink', () => {
+  it('écrit les libellés de la barre du haut en encre du texte, pas accent-ink', () => {
     const css = rule(game, '.gameInterfaceActionBtn')
-    expect(css).toContain('color: var(--accent-text);')
+    expect(css).toContain('color: var(--text-primary);')
     expect(css).not.toContain('--accent-ink')
   })
 

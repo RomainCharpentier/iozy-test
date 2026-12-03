@@ -1,0 +1,248 @@
+import { test, describe } from 'node:test';
+import assert from 'node:assert';
+import { createSuggestHandlers } from './suggestHandlers.js';
+import { createAiNamer, isAiNamingAvailable } from '../infrastructure/aiNamer.js';
+
+// Faux référentiels : on répond selon l'hôte appelé, sans réseau.
+function fakeFetch(calls = []) {
+  return async (url, init = {}) => {
+    const href = String(url);
+    calls.push(href);
+    const json = (body) => ({ ok: true, status: 200, json: async () => body });
+    if (href.startsWith('https://graphql.anilist.co')) {
+      const { variables } = JSON.parse(init.body);
+      assert.strictEqual(variables.search, 'Shingeki no Kyojin');
+      return json({
+        data: {
+          Page: {
+            media: [
+              {
+                title: { romaji: 'Shingeki no Kyojin', english: 'Attack on Titan' },
+                seasonYear: 2013,
+                format: 'TV',
+                studios: { nodes: [{ name: 'WIT STUDIO' }] },
+              },
+            ],
+          },
+        },
+      });
+    }
+    if (href.startsWith('https://www.wikidata.org')) {
+      return json({
+        search: [
+          { label: "L'Attaque des Titans", description: 'série d’animation japonaise de 2013' },
+          { label: 'Autre chose', description: 'jeu vidéo de 2016' },
+        ],
+      });
+    }
+    if (href.startsWith('https://api.deezer.com')) {
+      return json({ data: [{ title: 'Despacito', artist: { name: 'Luis Fonsi' } }] });
+    }
+    return { ok: false, status: 404, json: async () => ({}) };
+  };
+}
+
+function call(handler, body) {
+  return new Promise((resolve) => {
+    const res = {
+      statusCode: 200,
+      status(code) {
+        this.statusCode = code;
+        return this;
+      },
+      json(payload) {
+        resolve({ status: this.statusCode, body: payload });
+      },
+    };
+    handler({ body }, res);
+  });
+}
+
+const categories = async () => [
+  { id: 'animes', name: 'Animes' },
+  { id: 'chansons', name: 'Chansons' },
+];
+const questions = async () => ({ animes: [{ answer: 'Naruto', hint: 'Ninja' }] });
+
+describe('POST /api/suggest', () => {
+  test('anime : AniList identifie l’œuvre, Wikidata donne le titre français', async () => {
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+    });
+    const { status, body } = await call(suggest, {
+      title: 'Shingeki no Kyojin Opening 1 Full',
+      categories: ['animes'],
+    });
+    assert.strictEqual(status, 200);
+    assert.strictEqual(body.kind, 'anime');
+    assert.strictEqual(body.query, 'Shingeki no Kyojin');
+    assert.strictEqual(body.ai, 'off');
+    assert.deepStrictEqual(body.suggestions[0], {
+      answer: "L'Attaque des Titans",
+      hint: 'Anime · 2013 · WIT STUDIO',
+      source: 'AniList',
+    });
+  });
+
+  test('chanson : Deezer donne le titre, l’artiste en indice', async () => {
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+    });
+    const { body } = await call(suggest, {
+      title: 'Luis Fonsi - Despacito ft. Daddy Yankee',
+      categories: ['chansons'],
+    });
+    assert.strictEqual(body.kind, 'song');
+    assert.deepStrictEqual(body.suggestions[0], {
+      answer: 'Despacito',
+      hint: 'Luis Fonsi',
+      source: 'Deezer',
+    });
+  });
+
+  test('l’IA passe en tête, reçoit les propositions et les exemples de la banque', async () => {
+    let received;
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+      aiNamer: async (input) => {
+        received = input;
+        return { answer: "L'Attaque des Titans", hint: 'Studio WIT · 2013' };
+      },
+    });
+    const { body } = await call(suggest, { title: 'Shingeki no Kyojin OP 1', categories: ['animes'] });
+    assert.strictEqual(body.ai, 'used');
+    assert.deepStrictEqual(body.suggestions[0], {
+      answer: "L'Attaque des Titans",
+      hint: 'Studio WIT · 2013',
+      source: 'IA',
+    });
+    // Le doublon venu d'AniList est fusionné
+    assert.strictEqual(body.suggestions.filter((s) => s.answer === "L'Attaque des Titans").length, 1);
+    assert.deepStrictEqual(received.categoryNames, ['Animes']);
+    assert.deepStrictEqual(received.examples, [{ answer: 'Naruto', hint: 'Ninja' }]);
+    assert.ok(received.candidates.length > 0);
+  });
+
+  test('une IA en panne laisse les référentiels', async () => {
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+      aiNamer: async () => {
+        throw new Error('529 overloaded');
+      },
+      log: () => {},
+    });
+    const { body } = await call(suggest, { title: 'Despacito', categories: ['chansons'] });
+    assert.strictEqual(body.ai, 'failed');
+    assert.strictEqual(body.suggestions[0].source, 'Deezer');
+  });
+
+  test('ai: false se passe de l’IA', async () => {
+    let called = false;
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+      aiNamer: async () => {
+        called = true;
+        return null;
+      },
+    });
+    const { body } = await call(suggest, { title: 'Despacito', categories: ['chansons'], ai: false });
+    assert.strictEqual(called, false);
+    assert.strictEqual(body.ai, 'off');
+  });
+
+  test('référentiels injoignables : liste vide, pas d’erreur', async () => {
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: async () => {
+        throw new Error('réseau coupé');
+      },
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+    });
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+      const { status, body } = await call(suggest, { title: 'Inception', categories: ['films'] });
+      assert.strictEqual(status, 200);
+      assert.deepStrictEqual(body.suggestions, []);
+    } finally {
+      console.warn = warn;
+    }
+  });
+
+  test('refuse un titre vide, trop long ou des catégories mal formées', async () => {
+    const { suggest } = createSuggestHandlers({ env: {}, fetchImpl: fakeFetch() });
+    for (const body of [
+      {},
+      { title: '  ' },
+      { title: 'x'.repeat(301) },
+      { title: 'ok', categories: 'animes' },
+      { title: 'ok', categories: [42] },
+    ]) {
+      const { status } = await call(suggest, body);
+      assert.strictEqual(status, 400, JSON.stringify(body));
+    }
+  });
+});
+
+describe('IA : réglage et requête', () => {
+  test('active seulement avec des identifiants, coupable par IOZYTEST_AI_SUGGEST=off', () => {
+    assert.strictEqual(isAiNamingAvailable({}), false);
+    assert.strictEqual(isAiNamingAvailable({ ANTHROPIC_API_KEY: 'k' }), true);
+    assert.strictEqual(isAiNamingAvailable({ ANTHROPIC_API_KEY: 'k', IOZYTEST_AI_SUGGEST: 'off' }), false);
+  });
+
+  test('demande une sortie structurée à Claude, avec repli, et lit la réponse', async () => {
+    let params;
+    const client = {
+      beta: {
+        messages: {
+          parse: async (p) => {
+            params = p;
+            return { stop_reason: 'end_turn', parsed_output: { answer: ' Naruto ', hint: 'Ninja' } };
+          },
+        },
+      },
+    };
+    const name = createAiNamer({ client });
+    const out = await name({ title: 'Naruto OP 1', categoryNames: ['Animes'], candidates: [], examples: [] });
+    assert.deepStrictEqual(out, { answer: 'Naruto', hint: 'Ninja' });
+    assert.strictEqual(params.model, 'claude-opus-5-5');
+    assert.strictEqual(params.fallbacks, 'default');
+    assert.deepStrictEqual(params.betas, ['server-side-fallback-2026-07-01']);
+    assert.strictEqual(params.output_config.effort, 'low');
+    assert.ok(params.output_config.format);
+    assert.match(params.messages[0].content, /Titre de la vidéo : Naruto OP 1/);
+  });
+
+  test('un refus ou une réponse vide donne null', async () => {
+    const refusing = createAiNamer({
+      client: { beta: { messages: { parse: async () => ({ stop_reason: 'refusal' }) } } },
+    });
+    assert.strictEqual(
+      await refusing({ title: 't', categoryNames: [], candidates: [], examples: [] }),
+      null
+    );
+    const empty = createAiNamer({
+      client: {
+        beta: { messages: { parse: async () => ({ stop_reason: 'end_turn', parsed_output: { answer: '' } }) } },
+      },
+    });
+    assert.strictEqual(await empty({ title: 't', categoryNames: [], candidates: [], examples: [] }), null);
+  });
+});

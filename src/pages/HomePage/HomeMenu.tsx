@@ -2,7 +2,9 @@ import styles from '@/pages/HomePage/HomeMenu.module.scss'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { LayoutGrid, Play } from 'lucide-react'
+import { Play } from 'lucide-react'
+import { LogoMark } from '@/components/common/Logo'
+import Equalizer from '@/components/common/Equalizer'
 import { soundManager } from '@/utils/sounds'
 import { QUICK_GAME_QUESTION_COUNT } from '@/services/quickGameService'
 
@@ -14,7 +16,6 @@ interface HomeMenuProps {
   bankSize: BankSize
   isPreparing: boolean
   onQuickGame: () => void
-  onChooseThemes: () => void
 }
 
 /** La phrase sous le titre : vraie et calculée, jamais un slogan. */
@@ -28,15 +29,12 @@ export function quickGameSubtitle(bankSize: BankSize): string {
 
 /**
  * « On joue ? » : l'accueil d'IozyTest. Une seule grande action, la partie
- * rapide (le salon s'ouvre prêt à partager et à lancer) ; choisir ses thèmes
- * et rejoindre un salon restent à côté, en verre.
+ * rapide (le salon s'ouvre prêt à partager et à lancer) ; rejoindre un salon
+ * reste à côté, sur une surface calme. Les thèmes se choisissent à la création
+ * d'une partie, pas ici. À droite (en haut sur mobile), la marque qui respire :
+ * la tuile « Onde » dans ses anneaux.
  */
-export default function HomeMenu({
-  bankSize,
-  isPreparing,
-  onQuickGame,
-  onChooseThemes,
-}: HomeMenuProps) {
+export default function HomeMenu({ bankSize, isPreparing, onQuickGame }: HomeMenuProps) {
   const navigate = useNavigate()
   const [roomCode, setRoomCode] = useState<string>('')
 
@@ -53,11 +51,19 @@ export default function HomeMenu({
 
   return (
     <div className={styles.home}>
-      {/* Le fond : un halo de la couleur vive, flouté, sans bord net. */}
-      <div className={styles.backdrop} aria-hidden="true" />
+      <div className={styles.stage} aria-hidden="true">
+        <span className={styles.ringOuter} />
+        <span className={styles.ringInner} />
+        <span className={styles.tile}>
+          <LogoMark size={88} />
+        </span>
+      </div>
 
       <section className={styles.hero} aria-labelledby="home-title">
-        <span className={styles.kicker}>IozyTest · le blindtest</span>
+        <span className={styles.kicker}>
+          <Equalizer bars={3} className={styles.kickerEq} />
+          Le blindtest entre amis
+        </span>
         <h1 id="home-title" className={styles.title}>
           On joue ?
         </h1>
@@ -82,44 +88,48 @@ export default function HomeMenu({
             disabled={isPreparing || bankEmpty}
             aria-busy={isPreparing}
           >
-            <Play size={22} aria-hidden="true" />
-            {isPreparing ? 'Préparation…' : 'Partie rapide'}
-          </button>
-          <button
-            type="button"
-            className={`iozy-verre ${styles.secondary}`}
-            onClick={() => {
-              soundManager.playClick()
-              onChooseThemes()
-            }}
-          >
-            <LayoutGrid size={18} aria-hidden="true" />
-            Choisir les thèmes
+            <span className={styles.quickIcon} aria-hidden="true">
+              <Play size={22} fill="currentColor" />
+            </span>
+            <span className={styles.quickText}>
+              <span className={styles.quickLabel}>
+                {isPreparing ? 'Préparation…' : 'Partie rapide'}
+              </span>
+              <span className={styles.quickHint} aria-hidden="true">
+                On lance tout de suite
+              </span>
+            </span>
+            <Equalizer bars={5} className={styles.quickEq} />
           </button>
         </div>
 
         <form
-          className={`iozy-verre ${styles.join}`}
-          aria-label="Rejoindre un salon"
+          className={styles.join}
+          aria-labelledby="home-join-title"
           onSubmit={(e) => {
             e.preventDefault()
             handleJoinRoom()
           }}
         >
-          <input
-            type="text"
-            value={roomCode}
-            onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-            placeholder="ABC123"
-            maxLength={6}
-            autoCapitalize="characters"
-            autoComplete="off"
-            className={styles.joinInput}
-            aria-label="Code du salon"
-          />
-          <button type="submit" className={styles.joinButton} disabled={!roomCode.trim()}>
-            Rejoindre
-          </button>
+          <span id="home-join-title" className={styles.joinTitle}>
+            Rejoindre un salon
+          </span>
+          <div className={styles.joinRow}>
+            <input
+              type="text"
+              value={roomCode}
+              onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+              placeholder="ABC123"
+              maxLength={6}
+              autoCapitalize="characters"
+              autoComplete="off"
+              className={styles.joinInput}
+              aria-label="Code du salon"
+            />
+            <button type="submit" className={styles.joinButton} disabled={!roomCode.trim()}>
+              Rejoindre
+            </button>
+          </div>
         </form>
       </section>
     </div>

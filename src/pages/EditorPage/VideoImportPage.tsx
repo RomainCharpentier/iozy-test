@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
+import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
 import {
   isYouTubePlaylistUrl,
   isYouTubeUrl,
@@ -617,6 +618,15 @@ export default function VideoImportPage() {
                             }}
                             placeholder="Indice (optionnel)"
                             aria-label="Indice (optionnel)"
+                          />
+                          <AnswerSuggestions
+                            title={video.title}
+                            categories={selectedCategories}
+                            onPick={(answer, hint) =>
+                              setVideos((prev) =>
+                                prev.map((v, i) => (i === index ? { ...v, answer, hint } : v))
+                              )
+                            }
                           />
                           <input
                             type="text"

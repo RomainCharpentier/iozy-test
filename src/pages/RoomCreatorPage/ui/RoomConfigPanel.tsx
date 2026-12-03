@@ -1,15 +1,19 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
-import { ArrowLeft, Play } from 'lucide-react'
+import { ArrowLeft, Check, Play } from 'lucide-react'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
+import { QuestionService } from '@/services/questionService'
 import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
 import { useState, useEffect } from 'react'
 
 interface RoomConfigPanelProps {
+  /** Thèmes cochés. */
   categories: Category[]
+  /** Sans ce rappel, les thèmes s'affichent sans pouvoir être changés. */
+  onCategoriesChange?: (categories: Category[]) => void
   timeLimit: number
   questionCount: number
   availableQuestionsCount: number
@@ -24,6 +28,7 @@ interface RoomConfigPanelProps {
 
 export default function RoomConfigPanel({
   categories: selectedCategories,
+  onCategoriesChange,
   timeLimit,
   questionCount: rawQuestionCount,
   availableQuestionsCount: rawAvailableCount,
@@ -36,6 +41,9 @@ export default function RoomConfigPanel({
   isStarting = false,
 }: RoomConfigPanelProps) {
   const [categoryInfos, setCategoryInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
+  // Nombre de questions par thème ; null tant qu'il n'est pas connu (ou si la banque ne
+  // répond pas) : on ne montre alors que les thèmes cochés.
+  const [countsByCategory, setCountsByCategory] = useState<Map<string, number> | null>(null)
 
   // Constantes
   const MIN_COUNT = 1
@@ -86,16 +94,56 @@ export default function RoomConfigPanel({
   })()
 
   useEffect(() => {
-    loadCategoriesList()
+    let cancelled = false
+    const loadThemes = async () => {
+      const cats = await loadCategories()
+      if (cancelled) return
+      setCategoryInfos(cats.length > 0 ? cats : DEFAULT_CATEGORIES)
+      try {
+        const counts = new Map<string, number>()
+        for (const question of await QuestionService.getAllQuestions()) {
+          const ids = Array.isArray(question.category) ? question.category : [question.category]
+          for (const id of new Set(ids)) counts.set(id, (counts.get(id) ?? 0) + 1)
+        }
+        if (!cancelled) setCountsByCategory(counts)
+      } catch {
+        // Banque injoignable : les thèmes cochés restent affichés, sans choix possible
+      }
+    }
+    loadThemes()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
-  const loadCategoriesList = async () => {
-    const cats = await loadCategories()
-    setCategoryInfos(cats.length > 0 ? cats : DEFAULT_CATEGORIES)
+  const getCategoryInfo = (categoryId: string) => {
+    return categoryInfos.find((c) => c.id === categoryId) || { emoji: '', name: categoryId }
   }
 
-  const getCategoryInfo = (categoryId: string) => {
-    return categoryInfos.find((c) => c.id === categoryId) || { emoji: 'FaMusic', name: categoryId }
+  // Les thèmes proposés : ceux qui ont des questions, dans l'ordre de la banque, plus un
+  // thème coché qui n'en aurait plus (pour pouvoir le décocher).
+  const playableIds = countsByCategory
+    ? categoryInfos.map((c) => c.id).filter((id) => (countsByCategory.get(id) ?? 0) > 0)
+    : []
+  const themeIds = [...playableIds, ...selectedCategories.filter((id) => !playableIds.includes(id))]
+  const canEditThemes = !!onCategoriesChange && countsByCategory !== null
+  const allSelected = playableIds.every((id) => selectedCategories.includes(id))
+
+  const toggleTheme = (id: Category) => {
+    if (!onCategoriesChange) return
+    soundManager.playClick()
+    onCategoriesChange(
+      selectedCategories.includes(id)
+        ? selectedCategories.filter((c) => c !== id)
+        : // Garde l'ordre de la banque, quel que soit l'ordre des clics
+          themeIds.filter((c) => c === id || selectedCategories.includes(c))
+    )
+  }
+
+  const toggleAll = () => {
+    if (!onCategoriesChange) return
+    soundManager.playClick()
+    onCategoriesChange(allSelected ? [] : playableIds)
   }
 
   const handleQuestionCountChange = (newValue: number) => {
@@ -117,23 +165,63 @@ export default function RoomConfigPanel({
         subtitle={
           availableCount > 0
             ? `${availableCount} question${availableCount > 1 ? 's' : ''} disponible${availableCount > 1 ? 's' : ''} dans ces thèmes.`
-            : 'Aucune question disponible dans ces thèmes.'
+            : selectedCategories.length === 0
+              ? 'Coche les thèmes de la partie.'
+              : 'Aucune question disponible dans ces thèmes.'
         }
       />
 
       <div className={styles.section}>
-        <span className={styles.label}>Thèmes</span>
-        <div className={styles.chips}>
-          {selectedCategories.map((category) => {
-            const catInfo = getCategoryInfo(category)
-            return (
-              <span key={category} className={ds.chip}>
-                <span aria-hidden="true">{catInfo.emoji}</span>
-                {catInfo.name}
-              </span>
-            )
-          })}
+        <div className={styles.labelRow}>
+          <span className={styles.label} id="room-themes-label">
+            Thèmes
+          </span>
+          {canEditThemes && playableIds.length > 1 && (
+            <button type="button" className={styles.linkButton} onClick={toggleAll}>
+              {allSelected ? 'Tout décocher' : 'Tout cocher'}
+            </button>
+          )}
         </div>
+        {canEditThemes ? (
+          <div className={styles.chips} role="group" aria-labelledby="room-themes-label">
+            {themeIds.map((id) => {
+              const info = getCategoryInfo(id)
+              const selected = selectedCategories.includes(id)
+              const count = countsByCategory?.get(id) ?? 0
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
+                  aria-pressed={selected}
+                  onClick={() => toggleTheme(id)}
+                >
+                  <span className={styles.themeMark} aria-hidden="true">
+                    {selected ? <Check size={14} strokeWidth={3} /> : info.emoji}
+                  </span>
+                  {info.name}
+                  <span className={styles.themeCount}>
+                    <span className="iozy-sr-only">, </span>
+                    {count}
+                    <span className="iozy-sr-only"> question{count > 1 ? 's' : ''}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        ) : (
+          <div className={styles.chips}>
+            {selectedCategories.map((category) => {
+              const catInfo = getCategoryInfo(category)
+              return (
+                <span key={category} className={ds.chip}>
+                  <span aria-hidden="true">{catInfo.emoji}</span>
+                  {catInfo.name}
+                </span>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       <div className={styles.section}>

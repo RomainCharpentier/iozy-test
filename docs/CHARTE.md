@@ -1,31 +1,86 @@
-# Charte graphique — ce qui est propre à IozyTest
+# Charte graphique d'IozyTest — « Néon maîtrisé »
 
-La charte Iozy (palette, polices, formes, interactions, structure des écrans, logo) vit dans **IozyKit** (son propre dépôt, public ; installé ici dans `node_modules/iozykit/`) : lire `IozyKit/CHARTE.md` d'abord. Cette page ne dit que ce qui est spécifique à IozyTest et où la charte se branche dans le code.
+IozyTest a sa propre charte, plus colorée et plus vivante que celle des autres apps Iozy, mais posée : une seule couleur d'action, des lueurs qui dérivent lentement au lieu de clignoter, deux modes (sombre par défaut, clair) avec les mêmes rôles. Les maquettes validées sont sur le canevas « IozyTest — charte colorée » (piste A v2).
 
 ## Le nom
 
-**IozyTest** (un seul mot, I et P majuscules, comme IozyCore). « Iozy » rattache l'app aux autres ; « Play » dit le jeu et le bouton lecture de l'extrait. « Blindtest » reste le nom du *genre* dans les textes (« le blindtest multijoueur »), jamais celui de l'app.
+**IozyTest** dans les textes, les titres de page et les `aria-label`. Dans la marque (logo, en-tête, bandeau de jeu), le mot s'écrit en minuscules, **iozy** en encre et **test** en accent : dans Plus Jakarta Sans, le « I » capitale se lit « l ». « Blindtest » reste le nom du *genre* dans les textes (« le blindtest entre amis »), jamais celui de l'app.
 
 Ce qui ne change pas de nom : les clés `localStorage` (`blindtest-settings`, `blindtest-player-id`, `blindtest-session-token:*`) — les renommer réinitialiserait profils et réglages de tous les joueurs — et les identifiants d'hébergement (`render.yaml`, URL Railway).
 
+## Le logo « Onde »
+
+Une tuile carrée arrondie au dégradé rose → violet, quatre barres d'égaliseur dedans (l'écoute). Lisible à 16 px. Trois exemplaires du même dessin, à retoucher ensemble :
+
+- `LogoMark` dans `src/components/common/Logo.tsx` : SVG en ligne, suit le thème choisi dans l'app (`--brand-from`, `--brand-to`, `--brand-ink`) ;
+- `public/favicon.svg` : suit le thème du système ;
+- `public/logo.svg` : icône d'installation et image de partage, couleurs du mode sombre figées.
+
+## Couleurs
+
+Valeurs dans `src/styles/charte.css`. Texte vérifié en WCAG AA (≥ 4,5:1) sur le fond, la surface et la surface 2 de chaque mode.
+
+| Rôle | Sombre | Clair | Usage |
+| --- | --- | --- | --- |
+| Fond | `#0E0F1F` | `#F6F5FC` | le fond de page, sous les lueurs |
+| Surface | `#171930` | `#FFFFFF` | cartes, barre de jeu, champs |
+| Surface 2 | `#20233F` | `#ECEBF7` | survol, élément choisi, pistes vides |
+| Texte | `#EEF0FF` | `#16172E` | |
+| Texte discret | `#A9ADCF` | `#55587A` | sous-titres, libellés |
+| **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#C21A5E` (encre blanche) | la seule couleur d'action : « Partie rapide », score, focus |
+| Cyan | `#4FD8E8` | `#0A7C8A` | minuteur, question en cours |
+| Violet | `#A993FF` | `#6A4FE0` | thèmes, avatars |
+| Ambre | `#FFCF5C` | `#8A5F00` | avertissement |
+| Vert (juste) | `#8FE388` | `#2B7A36` | bonne réponse |
+| Rouge (faux) | `#FF8A8A` | `#B3261E` | mauvaise réponse, erreur |
+
+Règles :
+
+- **Une seule couleur d'action.** Les boutons secondaires, la barre du haut de la partie et « Passer » restent neutres (surface + ligne).
+- Les tons (`--tone-cyan`, `--tone-violet`…) servent aux thèmes et aux états, jamais à un deuxième bouton principal.
+- **Pas de couleur en dur** dans les composants : toujours un jeton (voir `src/CLAUDE.md`, « Charte »).
+
+## Fond
+
+Trois lueurs floues (rose en haut à droite, cyan à gauche, violet en bas) qui dérivent lentement (22 s), posées par `.ambient-glow` dans `index.html`, sous tout le contenu. Pas d'autre dégradé de fond.
+
+## Typographie
+
+Une seule famille, **Plus Jakarta Sans** (`@fontsource/plus-jakarta-sans`, auto-hébergée) : 800 pour les titres et les chiffres forts, 700 pour les boutons et libellés, 400 à 600 pour le texte. Chiffres à chasse fixe (`font-variant-numeric: tabular-nums`) pour le score, le minuteur et les compteurs.
+
+## Formes
+
+Rayons : 14 px pour les contrôles, 18 px pour les cartes, 22 px pour les grandes cartes, 26 px pour les panneaux, pastilles en `999px`. Bordures d'une ligne (`--iozy-line`), ombres douces ; l'ombre rose ne va qu'à l'action principale.
+
+## Mouvement
+
+Doux, jamais agressif. Tout s'arrête sous `prefers-reduced-motion`.
+
+- **Lueurs du fond** : dérive lente, 22 s, en boucle.
+- **Égaliseur** (`components/common/Equalizer`) : 1,6 s, barres décalées ; il bat tant que l'extrait joue.
+- **Cadran d'écoute** (`components/media/Soundwave`) : l'anneau du minuteur se vide en continu (transition linéaire d'1 s par seconde), le halo respire (3,2 s), l'anneau passe au rose sous 5 s.
+- **Entrées** : fondu et 10 px de montée, 0,6 s, décalées de 40 à 80 ms.
+- **Apparition** (réponse, vidéo, cadran) : léger zoom de 96 % à 100 %, 0,45 s.
+- **Survol** : levée de 2 px, 180 ms.
+
+Les `@keyframes` se définissent dans le module CSS qui les cite : un module renomme les noms d'animation qu'il référence.
+
 ## Où la charte se branche
 
-- Le kit est le paquet `iozykit`, épinglé sur un tag dans `package.json` (l'archive HTTPS `IozyKit/archive/refs/tags/vX.Y.Z.tar.gz`, sans git ni clé SSH ; `package-lock.json` en garde l'empreinte). Pour suivre une nouvelle charte : un tag dans IozyKit, puis la nouvelle adresse ici et `npm install`. Rien n'est copié dans ce dépôt : `node_modules/iozykit/` apporte `css/tokens.css` (généré), `base.css`, `components.css` et `tokens.json`.
-- `src/main.tsx` charge les polices (`@fontsource`, graisses listées dans `tokens.json`) puis les trois CSS du kit, avant les styles de l'app.
-- `src/styles/design-tokens.scss` : les noms historiques de l'app (`--accent-primary`, `--bg-secondary`, `--text-secondary`, `--radius-md`…) sont des **alias** des `--iozy-*`. Ne jamais y écrire une couleur de la charte ; seuls quelques dérivés par thème (accent foncé, teintes denses, ombres extrêmes) y restent.
-- `src/styles/shared/DesignSystem.module.scss` (importé sous `ds`) : `ds.btn`, `ds.btnPrimary`, `ds.input`, `ds.card`, `ds.chip`… **composent** les classes du kit (`composes: iozy-btn from global`). L'API des composants ne change pas, la forme vient du kit.
-- Thèmes : le kit pose le clair sur `:root` et le sombre sur `.dark-theme` ; `settingsService` pose `.dark-theme` / `.light-theme` sur `<html>`, `index.html` part en `dark-theme` (le défaut de l'app).
-- Pour changer une couleur : `IozyKit/tokens.json` → `npm test` dans le kit (contraste AA) → commit et push → avancer le sha dans `package.json` ici, puis `npm install`.
+- `src/main.tsx` charge la police, puis `iozykit/css/tokens.css`, **`src/styles/charte.css`** (qui redonne leur valeur aux rôles `--iozy-*`, avec les mêmes sélecteurs : il gagne), `iozykit/css/base.css` et `iozykit/css/components.css`.
+- Le paquet `iozykit` (épinglé sur un tag dans `package.json`) ne fournit plus que des classes de composants (`iozy-btn`, `iozy-verre`, barres de navigation) et des règles globales (focus, survol, mouvement réduit). Ses couleurs et ses polices ne sont plus utilisées.
+- `src/styles/design-tokens.scss` : les noms historiques de l'app (`--accent-primary`, `--bg-secondary`, `--text-secondary`, `--radius-md`…) sont des **alias** des `--iozy-*`, plus quelques dérivés par thème (accent foncé, teintes denses).
+- Thèmes : clair sur `:root`, sombre sur `.dark-theme` ; `settingsService` pose `.dark-theme` / `.light-theme` sur `<html>`, `index.html` part en `dark-theme` (le défaut de l'app).
+- Pour changer une couleur : `charte.css` (et ses dérivés dans `design-tokens.scss`), en revérifiant le contraste ; reporter la couleur dans `public/offline.html`, `public/manifest.json` et les `theme-color` d'`index.html` si c'est le fond.
 
 ## Les pièces propres à l'app
 
 - **La coquille** (`components/layout/AppShell.tsx`, `navItems.ts`) : deux destinations (Jouer, Éditeur), raccourcis thème et réglages, largeurs `wide` (éditeur) / `medium` (jeu) / `narrow` (réglages). Hors coquille : `/game` (plein écran, son propre bandeau) et `/username` (la porte d'entrée).
-- **Les primitives** (`components/common/`) : `SectionHeader`, `BackLink`, `IconPill`, `EmptyState`, `PlayerList`. Icônes `lucide-react` ; les emojis des thèmes sont du contenu et restent.
-- **Le logo** : triangle « lecture » sur l'étagère commune. Trois exemplaires du même dessin, à retoucher ensemble : `components/common/Logo.tsx` (SVG en ligne, suit le thème de l'app), `public/favicon.svg` (suit le système), `public/logo.svg` (installation et partage). Copie de référence dans `IozyKit/brand/iozytest.svg`.
-- **Le bandeau de jeu** (`App.tsx`, `--game-banner-height`) : le nom de l'app en accent-texte, Space Grotesk.
+- **Les primitives** (`components/common/`) : `SectionHeader`, `BackLink`, `IconPill`, `EmptyState`, `PlayerList`, `Equalizer`. Icônes `lucide-react` ; les emojis des thèmes sont du contenu et restent.
+- **L'écran de jeu** : barre du haut neutre (progression en segments, chrono, score, actions en icônes), cadran d'écoute au centre pendant le guess, vidéo réponse en 16:9 puis la carte de résultat (verdict, bonne réponse, compte à rebours de la question suivante).
 
 ## Ce qui reste à faire
 
-- L'intérieur de l'éditeur (liste, formulaire, gestionnaire de catégories) et l'écran de jeu gardent leurs emojis et leur mise en page : à passer sur les primitives dans un lot dédié.
-- Une icône iOS en PNG (`apple-touch-icon`) : Safari ignore les SVG pour l'écran d'accueil. IozyCore la génère par `web/scripts/make-icons.mjs` ; reprendre le procédé quand l'installation sur iPhone sera un besoin réel.
+- L'intérieur de l'éditeur (liste, formulaire, gestionnaire de catégories), le salon et le podium suivent les nouvelles couleurs par les jetons mais gardent leur mise en page : à repasser sur la charte dans un lot dédié.
+- Une icône iOS en PNG (`apple-touch-icon`) : Safari ignore les SVG pour l'écran d'accueil.
 - `styles/index.scss` (3 800 lignes, aucune classe référencée par un composant) : à supprimer dans un lot de nettoyage.

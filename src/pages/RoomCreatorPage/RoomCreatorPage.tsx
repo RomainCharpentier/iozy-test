@@ -47,6 +47,7 @@ export default function RoomCreatorPage() {
       gameMode={gameState.gameMode}
       initialQuestionCount={gameState.questionCount}
       onRoomCreated={handleRoomCreated}
+      onCategoriesChange={(next) => updateGameState({ categories: next })}
       onBack={handleBack}
     />
   )

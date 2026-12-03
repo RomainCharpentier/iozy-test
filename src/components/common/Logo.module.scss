@@ -21,14 +21,19 @@
   transition: transform var(--transition-base);
 }
 
-/* Le nom en Space Grotesk, en aplat : la charte n'écrit pas en dégradé. */
+/* Le nom en minuscules (le « I » capitale se lirait « l »), « test » en accent. */
 .logoText {
   font-family: var(--font-family-display);
   font-size: var(--font-size-2xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0;
   letter-spacing: -0.02em;
+}
+
+.logoTextAccent {
+  font-weight: 800;
+  color: var(--accent-text);
 }
 
 .logoSmall .logoText {

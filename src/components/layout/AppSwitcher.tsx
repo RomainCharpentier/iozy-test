@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { ChevronDown } from 'lucide-react'
 import iozycoreMark from 'iozykit/brand/iozycore.svg'
-import iozytestMark from 'iozykit/brand/iozytest.svg'
-import Wordmark from '@/components/layout/Wordmark'
+import Wordmark, { WordmarkContent } from '@/components/layout/Wordmark'
+
+// La marque d'IozyTest est la sienne (public/logo.svg), pas celle du kit.
+const iozytestMark = `${import.meta.env.BASE_URL}logo.svg`
 import styles from '@/components/layout/AppShell.module.scss'
 
 /**
@@ -24,7 +26,11 @@ export default function AppSwitcher() {
     function close(event: MouseEvent | KeyboardEvent) {
       const element = details.current
       if (!element?.open) return
-      if (event instanceof KeyboardEvent ? event.key === 'Escape' : !element.contains(event.target as Node)) {
+      if (
+        event instanceof KeyboardEvent
+          ? event.key === 'Escape'
+          : !element.contains(event.target as Node)
+      ) {
         element.open = false
       }
     }
@@ -40,8 +46,8 @@ export default function AppSwitcher() {
 
   return (
     <details ref={details} className="iozy-apps">
-      <summary className={styles.wordmark}>
-        Iozy<span className={styles.wordmarkAccent}>Test</span>
+      <summary className={styles.wordmark} aria-label="IozyTest, les autres apps">
+        <WordmarkContent />
         <ChevronDown className="iozy-apps__chevron" aria-hidden />
       </summary>
       <nav className="iozy-apps__menu" aria-label="Les apps Iozy">

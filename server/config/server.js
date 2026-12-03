@@ -10,6 +10,7 @@ import { getAllCategories, createCategory, updateCategoryHandler, removeCategory
 import { getPlaylistVideos, getVideoDuration } from '../handlers/youtubeHandlers.js';
 import { getProfileHandler, createOrUpdateProfileHandler, deleteProfileHandler } from '../handlers/profileHandlers.js';
 import { createWriteGuard } from './writeGuard.js';
+import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 
 /**
  * @param basePath  le préfixe sous lequel tout est servi : '' à la racine,
@@ -18,8 +19,14 @@ import { createWriteGuard } from './writeGuard.js';
  *                  null en dev, où Vite sert le front
  * @param writeGuard le middleware qui garde les écritures de la banque de
  *                  questions (injectable en test)
+ * @param suggestHandlers l'aide au nommage des réponses (injectable en test)
  */
-export function createExpressApp({ basePath = '', staticDir = null, writeGuard = createWriteGuard() } = {}) {
+export function createExpressApp({
+  basePath = '',
+  staticDir = null,
+  writeGuard = createWriteGuard(),
+  suggestHandlers = createSuggestHandlers(),
+} = {}) {
   const app = express();
 
   // Configuration CORS pour production et développement
@@ -61,6 +68,10 @@ export function createExpressApp({ basePath = '', staticDir = null, writeGuard =
   // YouTube
   api.get('/youtube/playlist/:playlistId', getPlaylistVideos);
   api.get('/youtube/duration/:videoId', getVideoDuration);
+
+  // Aide au nommage (éditeur) : gardée comme une écriture, l'IA peut coûter
+  api.get('/suggest/status', suggestHandlers.status);
+  api.post('/suggest', writeGuard, suggestHandlers.suggest);
 
   // Profils
   api.get('/profile/:playerId', getProfileHandler);

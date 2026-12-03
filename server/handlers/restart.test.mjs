@@ -86,6 +86,16 @@ describe('Tirage des questions : game:start et game:restart', () => {
     assert.strictEqual(hasKey(start.data, 'answer'), false)
   })
 
+  test('game:start retient les thèmes choisis dans le salon', async () => {
+    await host._trigger('game:start', { roomCode: ROOM, questions: POOL.slice(0, 7).map(x => ({ ...x })), questionCount: 3, categories: ['animes'] })
+    assert.deepStrictEqual(roomRepository.get(ROOM).categories, ['animes'])
+  })
+
+  test('game:start sans thèmes garde ceux du salon', async () => {
+    await host._trigger('game:start', { roomCode: ROOM, questions: POOL.map(x => ({ ...x })), questionCount: 3 })
+    assert.deepStrictEqual(roomRepository.get(ROOM).categories, ['animes', 'jeux'])
+  })
+
   test('game:start sans questionCount garde la liste reçue (compatibilité)', async () => {
     const questions = POOL.slice(0, 4).map(x => ({ ...x }))
     await host._trigger('game:start', { roomCode: ROOM, questions, defaultTimeLimit: 20 })

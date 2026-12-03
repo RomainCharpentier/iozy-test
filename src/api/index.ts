@@ -1,3 +1,5 @@
 export { API_BASE_URL, ApiError } from '@/api/client'
 export { questionsApi } from '@/api/questions'
 export { categoriesApi } from '@/api/categories'
+export { suggestApi } from '@/api/suggest'
+export type { AnswerSuggestion, SuggestResponse } from '@/api/suggest'

@@ -262,8 +262,8 @@ export function maybeStartQuestion(io, roomCode, room) {
 }
 
 export function setupGameHandlers(socket, io) {
-  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount }) => {
-    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions))) {
+  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories }) => {
+    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories)) {
       sendInvalidPayload(socket);
       return;
     }
@@ -291,6 +291,11 @@ export function setupGameHandlers(socket, io) {
     // `questions` = pool des catégories choisies ; le serveur tire `questionCount` questions au hasard
     // startTime conservé tel quel s'il est valide (diffusé aux clients, comme mediaUrl)
     startGame(room, sanitizeQuestionsStartTime(questions), normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit), normalizeQuestionCount(questionCount));
+    // Thèmes choisis dans le salon après sa création : ils remplacent ceux de room:create
+    // (pré-remplissage de « Changer les thèmes » en fin de partie).
+    if (Array.isArray(categories) && categories.length > 0) {
+      room.categories = categories;
+    }
     roomRepository.update(roomCode, room);
     
     // Envoyer l'état de démarrage (sans startedAt, sera défini au "go")

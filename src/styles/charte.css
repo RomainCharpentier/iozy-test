@@ -1,0 +1,218 @@
+/* La charte d'IozyTest, « Néon maîtrisé » (docs/CHARTE.md).
+
+   IozyTest a sa propre charte : ce fichier donne leurs VALEURS aux rôles
+   `--iozy-*` que lisent les styles de l'app et les classes du paquet `iozykit`
+   (boutons, champs, barres de verre). Chargé par main.tsx juste après
+   iozykit/css/tokens.css, avec les mêmes sélecteurs : ses valeurs gagnent.
+
+   Une seule couleur d'action, le rose. Cyan, violet, ambre et vert servent aux
+   thèmes de questions et aux états (minuteur, juste, faux). Contrastes vérifiés
+   en WCAG AA (texte ≥ 4,5:1) sur le fond, la surface et la surface 2 de chaque
+   mode. */
+
+:root {
+  --iozy-font-display:
+    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --iozy-font-body:
+    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --iozy-radius-control: 14px;
+  --iozy-radius-card: 18px;
+  --iozy-radius-card-lg: 22px;
+  --iozy-radius-sheet: 26px;
+
+  /* Mouvement : doux, jamais agressif. Tout s'arrête sous prefers-reduced-motion
+     (règle globale d'iozykit/css/base.css). */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-enter: 0.6s;
+  --duration-pop: 0.45s;
+  --duration-glow-drift: 22s;
+  --duration-eq: 1.6s;
+}
+
+/* ---- Mode clair ---- */
+:root,
+.light-theme,
+[data-theme='light'] {
+  --iozy-bg: #f6f5fc;
+  --iozy-surface: #ffffff;
+  --iozy-surface2: #ecebf7;
+  --iozy-text: #16172e;
+  --iozy-text-dim: #55587a;
+  --iozy-text-muted: #5e6185;
+  --iozy-text-faint: #5e6185;
+  --iozy-accent: #c21a5e;
+  --iozy-accent-text: #c21a5e;
+  --iozy-accent-press: #a0154d;
+  --iozy-accent-ink: #ffffff;
+  --iozy-accent-tint: rgba(194, 26, 94, 0.1);
+  --iozy-ok: #2b7a36;
+  --iozy-ok-ink: #ffffff;
+  --iozy-ok-tint: rgba(43, 122, 54, 0.12);
+  --iozy-warn: #8a5f00;
+  --iozy-warn-ink: #ffffff;
+  --iozy-warn-tint: rgba(138, 95, 0, 0.12);
+  --iozy-danger: #b3261e;
+  --iozy-danger-text: #b3261e;
+  --iozy-danger-ink: #ffffff;
+  --iozy-danger-tint: rgba(179, 38, 30, 0.1);
+  --iozy-info: #0a6f7b;
+  --iozy-line: rgba(22, 23, 46, 0.1);
+  --iozy-line-strong: rgba(22, 23, 46, 0.17);
+  --iozy-field-border: rgba(22, 23, 46, 0.45);
+  --iozy-hover-surface: rgba(22, 23, 46, 0.08);
+  --iozy-scrim: rgba(22, 23, 46, 0.38);
+  --iozy-shadow-sm: 0 1px 2px rgba(22, 23, 46, 0.08);
+  --iozy-shadow-md: 0 6px 18px rgba(22, 23, 46, 0.1);
+  --iozy-shadow-lg: 0 18px 44px rgba(22, 23, 46, 0.18);
+  --iozy-shadow-accent: 0 10px 24px rgba(194, 26, 94, 0.22);
+  --iozy-hover-brightness: 0.94;
+  --iozy-glass-surface: rgba(255, 255, 255, 0.6);
+  --iozy-glass-surface-strong: rgba(255, 255, 255, 0.78);
+  --iozy-glass-line: rgba(22, 23, 46, 0.1);
+  --iozy-glass-highlight: rgba(255, 255, 255, 0.8);
+  --iozy-glass-shadow: 0 18px 44px rgba(22, 23, 46, 0.1);
+  --iozy-glass-shadow-strong: 0 26px 60px rgba(22, 23, 46, 0.14);
+  --iozy-backdrop-veil: rgba(246, 245, 252, 0.92);
+  --iozy-backdrop-brightness: 1.06;
+
+  /* Couleurs des thèmes de questions et des états (texte lisible sur fond et
+     surfaces). Le dégradé de la marque va du rose au violet. */
+  --tone-pink: #c21a5e;
+  --tone-cyan: #0a7c8a;
+  --tone-violet: #6a4fe0;
+  --tone-amber: #8a5f00;
+  --tone-green: #2b7a36;
+  --tone-ink: #ffffff;
+  --brand-from: #e0337a;
+  --brand-to: #6a4fe0;
+  --brand-ink: #ffffff;
+
+  /* Lueurs du fond : trois taches floues qui dérivent lentement. */
+  --glow-1: rgba(255, 92, 154, 0.2);
+  --glow-2: rgba(79, 216, 232, 0.2);
+  --glow-3: rgba(169, 147, 255, 0.18);
+}
+
+/* ---- Mode sombre (défaut de l'app) ---- */
+.dark-theme,
+[data-theme='dark'] {
+  --iozy-bg: #0e0f1f;
+  --iozy-surface: #171930;
+  --iozy-surface2: #20233f;
+  --iozy-text: #eef0ff;
+  --iozy-text-dim: #a9adcf;
+  --iozy-text-muted: #8b90b8;
+  --iozy-text-faint: #8b90b8;
+  --iozy-accent: #ff5c9a;
+  --iozy-accent-text: #ff5c9a;
+  --iozy-accent-press: #ff7fb0;
+  --iozy-accent-ink: #0e0f1f;
+  --iozy-accent-tint: rgba(255, 92, 154, 0.16);
+  --iozy-ok: #8fe388;
+  --iozy-ok-ink: #0e0f1f;
+  --iozy-ok-tint: rgba(143, 227, 136, 0.14);
+  --iozy-warn: #ffcf5c;
+  --iozy-warn-ink: #0e0f1f;
+  --iozy-warn-tint: rgba(255, 207, 92, 0.14);
+  --iozy-danger: #ff8a8a;
+  --iozy-danger-text: #ff8a8a;
+  --iozy-danger-ink: #0e0f1f;
+  --iozy-danger-tint: rgba(255, 138, 138, 0.14);
+  --iozy-info: #4fd8e8;
+  --iozy-line: rgba(238, 240, 255, 0.1);
+  --iozy-line-strong: rgba(238, 240, 255, 0.18);
+  --iozy-field-border: rgba(238, 240, 255, 0.36);
+  --iozy-hover-surface: rgba(238, 240, 255, 0.12);
+  --iozy-scrim: rgba(5, 6, 15, 0.65);
+  --iozy-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --iozy-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --iozy-shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.6);
+  --iozy-shadow-accent: 0 10px 30px rgba(255, 92, 154, 0.28);
+  --iozy-hover-brightness: 1.12;
+  --iozy-glass-surface: rgba(255, 255, 255, 0.06);
+  --iozy-glass-surface-strong: rgba(14, 15, 31, 0.6);
+  --iozy-glass-line: rgba(255, 255, 255, 0.12);
+  --iozy-glass-highlight: rgba(255, 255, 255, 0.16);
+  --iozy-glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  --iozy-glass-shadow-strong: 0 30px 70px rgba(0, 0, 0, 0.45);
+  --iozy-backdrop-veil: rgba(14, 15, 31, 0.82);
+  --iozy-backdrop-brightness: 0.62;
+
+  --tone-pink: #ff5c9a;
+  --tone-cyan: #4fd8e8;
+  --tone-violet: #a993ff;
+  --tone-amber: #ffcf5c;
+  --tone-green: #8fe388;
+  --tone-ink: #0e0f1f;
+  --brand-from: #ff5c9a;
+  --brand-to: #a993ff;
+  --brand-ink: #0e0f1f;
+
+  --glow-1: rgba(255, 92, 154, 0.3);
+  --glow-2: rgba(79, 216, 232, 0.22);
+  --glow-3: rgba(169, 147, 255, 0.22);
+}
+
+/* ---- Le fond : trois lueurs floues qui dérivent lentement derrière tout.
+   Posées par <AmbientGlow /> (components/layout) ; fixes, sous le contenu,
+   ignorées par les lecteurs d'écran et la souris. ---- */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-glow span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: ambient-drift var(--duration-glow-drift) ease-in-out infinite;
+}
+
+.ambient-glow span:nth-child(1) {
+  width: 46vmax;
+  height: 46vmax;
+  right: -16vmax;
+  top: -14vmax;
+  background: var(--glow-1);
+}
+
+.ambient-glow span:nth-child(2) {
+  width: 40vmax;
+  height: 40vmax;
+  left: -18vmax;
+  top: 38%;
+  background: var(--glow-2);
+  animation-delay: -8s;
+}
+
+.ambient-glow span:nth-child(3) {
+  width: 36vmax;
+  height: 36vmax;
+  right: -10vmax;
+  bottom: -16vmax;
+  background: var(--glow-3);
+  animation-delay: -15s;
+}
+
+/* Le contenu passe devant les lueurs. */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-3vmax, 2.5vmax) scale(1.08);
+  }
+}
+
+/* Les autres animations de la charte (entrée en fondu, apparition, égaliseur,
+   respiration) sont définies dans les modules qui les utilisent : un module
+   CSS renomme les animations qu'il cite. Valeurs : docs/CHARTE.md. */

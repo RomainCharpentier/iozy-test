@@ -4,6 +4,7 @@ import type { Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
 import { isSolo, isOnline } from '@/lib/game/gameMode'
 import MediaPlayer from '@/components/media/MediaPlayer'
+import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
 import AnswerInput from '@/pages/GamePage/question/AnswerInput'
 import MediaSyncOverlay from '@/pages/GamePage/question/MediaSyncOverlay'
@@ -300,6 +301,16 @@ export default function QuestionCard({
   const isVideoReveal =
     isRevealPhase && (question.type === 'video' || isYouTubeUrl(question.mediaUrl))
 
+  // Le chrono du cadran d'écoute (Soundwave) : seulement pendant le guess. Pas de
+  // hook ici : ce composant a un retour anticipé (`!question`) plus haut.
+  const roundClock =
+    isRevealPhase || waitingForGo
+      ? null
+      : {
+          secondsRemaining: timeRemaining,
+          totalSeconds: question.timeLimit || TIMING.DEFAULT_TIME_LIMIT,
+        }
+
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
 
@@ -343,32 +354,34 @@ export default function QuestionCard({
             <div
               className={`${gameStyles.mediaStage} ${isVideoReveal ? gameStyles.mediaStageVideo : ''} ${isRevealPhase ? gameStyles.mediaStageReveal : ''}`}
             >
-              <MediaPlayer
-                type={question.type}
-                mediaUrl={question.mediaUrl}
-                autoPlay={
-                  (isSolo(gameMode) && !waitingForGo) ||
-                  (isOnline(gameMode) && shouldStartMedia && !waitingForGo && mediaReady)
-                }
-                showVideo={isRevealPhase}
-                restartVideo={false}
-                timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
-                onVideoRestarted={() => {}}
-                // Pendant la transition, l'extrait se charge mais ne joue pas (solo et en ligne)
-                shouldPause={shouldPause || waitingForGo}
-                onRevealVideoStart={onRevealVideoStart}
-                onMediaReady={handleMediaReady}
-                onMediaStart={() => {
-                  if (onMediaStart) {
-                    onMediaStart()
+              <RoundClockContext.Provider value={roundClock}>
+                <MediaPlayer
+                  type={question.type}
+                  mediaUrl={question.mediaUrl}
+                  autoPlay={
+                    (isSolo(gameMode) && !waitingForGo) ||
+                    (isOnline(gameMode) && shouldStartMedia && !waitingForGo && mediaReady)
                   }
-                }}
-                startTime={startTime}
-                startSeconds={getQuestionStartTime(question)}
-                startFraction={question.startFraction}
-                mediaDuration={question.duration}
-                muted={muted}
-              />
+                  showVideo={isRevealPhase}
+                  restartVideo={false}
+                  timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
+                  onVideoRestarted={() => {}}
+                  // Pendant la transition, l'extrait se charge mais ne joue pas (solo et en ligne)
+                  shouldPause={shouldPause || waitingForGo}
+                  onRevealVideoStart={onRevealVideoStart}
+                  onMediaReady={handleMediaReady}
+                  onMediaStart={() => {
+                    if (onMediaStart) {
+                      onMediaStart()
+                    }
+                  }}
+                  startTime={startTime}
+                  startSeconds={getQuestionStartTime(question)}
+                  startFraction={question.startFraction}
+                  mediaDuration={question.duration}
+                  muted={muted}
+                />
+              </RoundClockContext.Provider>
             </div>
           </>
         )}

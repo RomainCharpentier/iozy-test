@@ -51,11 +51,11 @@
   padding: 0.75rem 1rem 0;
 }
 
-/* « Iozy » en encre, « Test » en accent : la marque porte l'accent dans son
-   propre nom, elle n'a pas besoin d'un bloc coloré autour. */
+/* La tuile « Onde », puis « iozy » en encre et « test » en accent. */
 .wordmark {
   display: flex;
   align-items: center;
+  gap: 0.6rem;
   height: 100%;
   font-family: var(--font-family-display);
   font-size: var(--font-size-base);
@@ -70,7 +70,13 @@
 }
 
 .wordmarkAccent {
-  color: var(--accent-primary);
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.wordmarkMark {
+  flex-shrink: 0;
+  display: block;
 }
 
 .shortcuts {

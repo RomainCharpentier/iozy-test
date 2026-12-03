@@ -1,18 +1,17 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App'
-// Polices de la charte (auto-hébergées, mêmes graisses qu'IozyCore) :
-// Space Grotesk pour les titres, Inter pour le texte. Voir docs/CHARTE.md.
-import '@fontsource/space-grotesk/500.css'
-import '@fontsource/space-grotesk/700.css'
-import '@fontsource/inter/400.css'
-import '@fontsource/inter/500.css'
-import '@fontsource/inter/600.css'
-import '@fontsource/inter/700.css'
-// La charte Iozy : paquet `iozykit`, épinglé sur un commit dans
-// package.json (rien n'est copié dans le dépôt). Tokens d'abord : les styles
-// de l'app sont des alias dessus.
+// Police de la charte IozyTest (auto-hébergée) : Plus Jakarta Sans, une seule
+// famille, 800 pour les titres. Voir docs/CHARTE.md.
+import '@fontsource/plus-jakarta-sans/400.css'
+import '@fontsource/plus-jakarta-sans/500.css'
+import '@fontsource/plus-jakarta-sans/600.css'
+import '@fontsource/plus-jakarta-sans/700.css'
+import '@fontsource/plus-jakarta-sans/800.css'
+// Les classes du paquet `iozykit` (boutons, champs, barres de verre), puis la
+// charte propre à IozyTest, qui donne leurs valeurs aux rôles `--iozy-*`.
 import 'iozykit/css/tokens.css'
+import '@/styles/charte.css'
 import 'iozykit/css/base.css'
 import 'iozykit/css/components.css'
 import '@/styles/main.scss'

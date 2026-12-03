@@ -1,6 +1,8 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
 import { useState, useEffect, useId, useRef } from 'react'
 import { motion } from 'motion/react'
+import type { ReactNode } from 'react'
+import { Check, SkipForward, Timer, X } from 'lucide-react'
 import * as Popover from '@radix-ui/react-popover'
 import type { GameMode, Player } from '@/lib/game/types'
 import { isSolo } from '@/lib/game/gameMode'
@@ -18,10 +20,10 @@ export type AnswerSaveStatus = 'empty' | 'pending' | 'saved'
 
 type RevealResult = 'correct' | 'incorrect' | 'none'
 
-const REVEAL_RESULT: Record<RevealResult, { icon: string; title: string }> = {
-  correct: { icon: '✓', title: 'Bien joué !' },
-  incorrect: { icon: '✗', title: 'Raté !' },
-  none: { icon: '⏱', title: 'Pas de réponse' },
+const REVEAL_RESULT: Record<RevealResult, { icon: ReactNode; title: string }> = {
+  correct: { icon: <Check size={16} strokeWidth={3} />, title: 'Bien joué !' },
+  incorrect: { icon: <X size={16} strokeWidth={3} />, title: 'Raté !' },
+  none: { icon: <Timer size={16} strokeWidth={2.5} />, title: 'Pas de réponse' },
 }
 
 interface AnswerInputProps {
@@ -319,7 +321,7 @@ export default function AnswerInput({
                 data-testid="skip-button"
               >
                 <span className={styles.skipIcon} aria-hidden="true">
-                  {skip.icon}
+                  {skip.icon === '✓' ? <Check size={16} /> : <SkipForward size={16} />}
                 </span>
                 <span className={styles.skipLabel}>{skip.label}</span>
                 <span className={styles.skipShortLabel} aria-hidden="true">
@@ -380,7 +382,9 @@ export default function AnswerInput({
                     <span className={styles.overlayLabel}>
                       {revealResult === 'correct' ? 'La réponse :' : 'La bonne réponse :'}
                     </span>{' '}
-                    <span className={styles.overlayAnswer}>{correctAnswer}</span>
+                    <span className={styles.overlayAnswer} title={correctAnswer}>
+                      {correctAnswer}
+                    </span>
                   </div>
                 </div>
                 {typeof revealSecondsRemaining === 'number' &&

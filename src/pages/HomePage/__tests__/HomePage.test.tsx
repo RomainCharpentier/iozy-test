@@ -131,10 +131,9 @@ describe('On joue ?', () => {
     expect(screen.queryByText('Salon ouvert')).toBeNull()
   })
 
-  it('Choisir les thèmes mène au choix des thèmes', async () => {
+  it('n’offre pas le choix des thèmes : il se fait à la création d’une partie', async () => {
     getAll.mockResolvedValue({ films: [q('f', 'films')] })
     renderHome()
-    fireEvent.click(screen.getByRole('button', { name: 'Choisir les thèmes' }))
-    expect(screen.getByTestId('where').textContent).toBe('/categories')
+    expect(screen.queryByRole('button', { name: /thèmes/i })).toBeNull()
   })
 })

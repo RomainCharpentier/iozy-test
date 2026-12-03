@@ -2,7 +2,8 @@ import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AnimatePresence, motion } from 'motion/react'
-import { GameService } from '@/services/gameService'
+import type { ReactNode } from 'react'
+import { Flag, LogOut, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 
 interface GameTopBarProps {
@@ -18,7 +19,7 @@ interface GameTopBarProps {
 }
 
 interface ActionButtonProps {
-  icon: string
+  icon: ReactNode
   label: string
   description: string // aria-label et infobulle (le libellé est masqué sur petit écran)
   onClick: () => void
@@ -128,7 +129,7 @@ export default function GameTopBar({
     <div className={gameStyles.gameInterfaceHeaderActions}>
       {inviteLink && (
         <ActionButton
-          icon="🔗"
+          icon={<UserPlus size={17} />}
           label="Inviter"
           description="Copier le lien du salon pour inviter des joueurs"
           onClick={handleCopyInviteLink}
@@ -137,7 +138,7 @@ export default function GameTopBar({
       )}
       {!isGameEnded && onToggleMute && (
         <ActionButton
-          icon={muted ? '🔇' : '🔊'}
+          icon={muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
           label="Son"
           description={muted ? 'Rétablir le son' : 'Couper le son'}
           pressed={muted}
@@ -146,7 +147,7 @@ export default function GameTopBar({
         />
       )}
       <ActionButton
-        icon="🚪"
+        icon={<LogOut size={17} />}
         label="Quitter"
         description={isGameEnded ? 'Quitter le salon' : 'Quitter la partie'}
         onClick={() => {
@@ -165,7 +166,7 @@ export default function GameTopBar({
       <div className={gameStyles.gameInterfaceHeader} data-testid="game-topbar">
         <div className={gameStyles.gameInterfaceHeaderMain}>
           <div className={gameStyles.gameInterfaceEndHeading}>
-            <span aria-hidden="true">🏁</span>
+            <Flag size={16} aria-hidden="true" />
             <span className={gameStyles.gameInterfaceQuestion}>Partie terminée</span>
             <span className={gameStyles.gameInterfaceTotal}>
               {totalQuestions} question{totalQuestions > 1 ? 's' : ''}
@@ -189,13 +190,26 @@ export default function GameTopBar({
             <span className={gameStyles.gameInterfaceTotal}>{totalQuestions}</span>
           </div>
           <div className={gameStyles.gameInterfaceProgressContainer}>
-            <div className={gameStyles.gameInterfaceProgressBar}>
-              <div
-                className={gameStyles.gameInterfaceProgressFill}
-                style={{
-                  width: `${GameService.calculateProgress(currentQuestionIndex, totalQuestions)}%`,
-                }}
-              />
+            <div
+              className={gameStyles.gameInterfaceProgressBar}
+              role="progressbar"
+              aria-label={`Question ${currentQuestionIndex + 1} sur ${totalQuestions}`}
+              aria-valuemin={1}
+              aria-valuemax={totalQuestions}
+              aria-valuenow={currentQuestionIndex + 1}
+            >
+              {Array.from({ length: totalQuestions }, (_, i) => (
+                <span
+                  key={i}
+                  className={`${gameStyles.gameInterfaceProgressSegment} ${
+                    i < currentQuestionIndex
+                      ? gameStyles.gameInterfaceProgressSegmentDone
+                      : i === currentQuestionIndex
+                        ? gameStyles.gameInterfaceProgressSegmentCurrent
+                        : ''
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -204,7 +218,7 @@ export default function GameTopBar({
             className={`${gameStyles.gameInterfaceTimerSection} ${getTimerUrgencyClass(timeRemaining)}`}
           >
             <div className={gameStyles.gameInterfaceTimerIcon} aria-hidden="true">
-              ⏱️
+              <Timer size={16} />
             </div>
             <div className={gameStyles.gameInterfaceTimerValue}>{formatTime(timeRemaining)}</div>
           </div>
