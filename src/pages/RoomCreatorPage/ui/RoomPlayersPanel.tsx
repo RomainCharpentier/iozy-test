@@ -4,7 +4,7 @@ import type { Player } from '@/lib/game/types'
 import SectionHeader from '@/components/common/SectionHeader'
 import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
-import { useIozyAccount } from '@/lib/account/IozyAccount'
+import { useAccount } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
 
@@ -31,7 +31,7 @@ export default function RoomPlayersPanel({
   onRemovePlayer,
   teams = 0,
 }: RoomPlayersPanelProps) {
-  const account = useIozyAccount()
+  const account = useAccount()
   const connected = players.filter((p) => p.connected !== false).length
 
   return (
@@ -54,11 +54,11 @@ export default function RoomPlayersPanel({
         checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
       />
 
-      {/* Avec un compte Iozy, le nom est son pseudo : rien à valider ici. */}
+      {/* Avec un compte, le nom est son pseudo : rien à valider ici. */}
       {account ? (
         <div className={styles.field}>
           <label className={styles.label} htmlFor="room-player-name">
-            Votre nom (le pseudo de ton compte Iozy)
+            Ton nom (le pseudo de ton compte)
           </label>
           <input
             id="room-player-name"

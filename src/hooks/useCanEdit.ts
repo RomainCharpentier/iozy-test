@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { canEditBank } from '@/services/bankService'
 
-// Une seule question au serveur par chargement de l'app : la connexion à un
-// compte Iozy se fait sur IozyCore, qui recharge la page en revenant.
+// Une seule question au serveur par chargement de l'app.
 let pending: Promise<boolean> | null = null
 
 /**

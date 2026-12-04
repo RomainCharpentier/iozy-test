@@ -2,8 +2,11 @@ import styles from '@/components/common/NameSheet.module.scss'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { settingsService } from '@/services/settingsService'
-import { useIozyAccount } from '@/lib/account/IozyAccount'
+import { useAccount } from '@/lib/account/GameAccount'
+import AvatarPicker from '@/components/common/AvatarPicker'
+import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 
 export const NAME_MIN = 2
 export const NAME_MAX = 20
@@ -16,7 +19,7 @@ export function checkPlayerName(name: string): string | null {
   return null
 }
 
-/** Le nom déjà connu sur cet appareil (compte Iozy ou réglages), ou '' */
+/** Le nom déjà connu sur cet appareil (compte ou réglages), ou '' */
 export function knownPlayerName(accountPseudo?: string | null): string {
   return (accountPseudo || settingsService.getSetting('username') || '').trim()
 }
@@ -36,6 +39,7 @@ interface NameSheetProps {
 export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameSheetProps) {
   const [name, setName] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [avatar, setAvatar] = useState(getLocalPlayerAvatar)
 
   const submit = () => {
     const problem = checkPlayerName(name)
@@ -43,7 +47,7 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
       setError(problem)
       return
     }
-    settingsService.updateSetting('username', name.trim())
+    settingsService.saveSettings({ username: name.trim(), avatar })
     onSubmit(name.trim())
   }
 
@@ -64,7 +68,10 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
             </Dialog.Close>
           </div>
           <Dialog.Description id="name-sheet-desc" className={styles.description}>
-            Il s’affiche aux autres joueurs, {purpose}. Il reste sur cet appareil.
+            Il s’affiche aux autres joueurs, {purpose}. Il reste sur cet appareil.{' '}
+            <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
+              J’ai un compte
+            </Link>
           </Dialog.Description>
           <form
             className={styles.form}
@@ -93,6 +100,15 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
                 {error}
               </p>
             )}
+            <span id="name-sheet-avatar" className={styles.avatarLabel}>
+              Ton avatar
+            </span>
+            <AvatarPicker
+              value={avatar}
+              onPick={setAvatar}
+              labelledBy="name-sheet-avatar"
+              compact
+            />
             <button type="submit" className="iozy-btn iozy-btn--primary">
               C’est parti
             </button>
@@ -105,14 +121,14 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
 
 /**
  * `ensureName(purpose, then)` : appelle `then(nom)` tout de suite si le nom est connu
- * (compte Iozy, réglages), sinon ouvre la feuille et l'appelle à la validation.
+ * (compte, réglages), sinon ouvre la feuille et l'appelle à la validation.
  * Rendre `sheet` dans la page.
  */
 export function useEnsureName(): {
   ensureName: (purpose: string, then: (name: string) => void) => void
   sheet: ReactNode
 } {
-  const account = useIozyAccount()
+  const account = useAccount()
   const [purpose, setPurpose] = useState<string | null>(null)
   const pendingRef = useRef<((name: string) => void) | null>(null)
 

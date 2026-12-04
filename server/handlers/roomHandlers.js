@@ -46,7 +46,7 @@ import {
 import { normalizeCategoryList } from '../domain/bank.js';
 import { isValidDifficulty } from '../domain/difficulty.js';
 import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/identity.js';
-import { lookupAccount } from '../infrastructure/iozyAccount.js';
+import { lookupAccount } from './accountHandlers.js';
 import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS } from '../domain/teams.js';
 
 /**
@@ -67,14 +67,14 @@ function sendError(socket, code, message) {
   socket.emit('error', { code, message });
 }
 
-// Résolution du compte Iozy d'un cookie (phase 7) ; remplaçable en test
+// Résolution du compte du jeu d'un cookie de session ; remplaçable en test
 let accountLookup = lookupAccount;
 export function setAccountLookup(fn) {
   accountLookup = fn || lookupAccount;
 }
 
 export function setupRoomHandlers(socket, io) {
-  // Identité (phase 7) : le compte Iozy est résolu en arrière-plan à la connexion, jamais
+  // Identité (phase 7) : le compte du jeu est résolu en arrière-plan à la connexion, jamais
   // attendu ; il est posé sur le joueur de ce socket dès qu'il est connu.
   const identity = { accountKey: null, bound: null };
   const cookie = socket.handshake?.headers?.cookie;

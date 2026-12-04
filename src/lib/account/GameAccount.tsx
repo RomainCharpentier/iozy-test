@@ -1,0 +1,111 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
+import { settingsService } from '@/services/settingsService'
+import * as accountService from '@/services/accountService'
+import type { GameAccount } from '@/services/accountService'
+import { isAvatarChoice } from '@/utils/playerAvatar'
+
+/**
+ * Le compte du jeu : un compte par app, rien de commun avec IozyCore. Le serveur pose
+ * un cookie de session HttpOnly ; ici on demande une fois qui est connecté.
+ *
+ * Avec un compte, son pseudo EST le nom de joueur et son avatar celui des parties
+ * (copiés dans les réglages de l'appareil, que lisent salon et partie). Sans compte,
+ * on joue avec le nom et l'avatar de l'appareil. Un serveur muet ne déconnecte personne.
+ */
+export type { GameAccount }
+
+/** La longueur maximale d'un nom de joueur (voir NameSheet) */
+const MAX_PLAYER_NAME = 20
+
+/** Le compte devient le joueur de l'appareil : son pseudo et son avatar */
+export function adoptAccount(account: GameAccount): void {
+  const name = account.pseudo.trim().slice(0, MAX_PLAYER_NAME)
+  const settings = settingsService.getSettings()
+  const avatar = isAvatarChoice(account.avatar) ? account.avatar : settings.avatar
+  if (settings.username !== name || !settings.usernameFromAccount || settings.avatar !== avatar) {
+    settingsService.saveSettings({ username: name, usernameFromAccount: true, avatar })
+  }
+}
+
+/**
+ * Plus de compte : un nom qui venait d'un compte part avec lui, la porte redemandera
+ * un nom. Un nom choisi sans compte reste, c'est le sien. L'avatar reste.
+ */
+export function dropAccountName(): void {
+  if (settingsService.getSetting('usernameFromAccount')) {
+    settingsService.saveSettings({ username: '', usernameFromAccount: false })
+  }
+}
+
+interface AccountContextValue {
+  account: GameAccount | null
+  signup: (pseudo: string, password: string, avatar: string) => Promise<GameAccount>
+  login: (pseudo: string, password: string) => Promise<GameAccount>
+  logout: () => Promise<void>
+  update: (change: { pseudo?: string; avatar?: string }) => Promise<GameAccount>
+}
+
+const AccountContext = createContext<AccountContextValue | null>(null)
+
+/**
+ * Demande une fois qui est connecté, adopte son pseudo et son avatar, puis monte l'app :
+ * un aller-retour au plus, et tout l'arbre lit le bon nom d'emblée.
+ */
+export function AccountProvider({ children }: { children: ReactNode }) {
+  const [account, setAccount] = useState<GameAccount | null | undefined>(undefined)
+
+  useEffect(() => {
+    let alive = true
+    accountService.lookupAccount().then((lookup) => {
+      if (!alive) return
+      if (lookup.status === 'account') {
+        adoptAccount(lookup.account)
+        setAccount(lookup.account)
+        return
+      }
+      if (lookup.status === 'none') dropAccountName()
+      setAccount(null)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const enter = useCallback((next: GameAccount) => {
+    adoptAccount(next)
+    setAccount(next)
+    return next
+  }, [])
+
+  const value = useMemo<AccountContextValue>(
+    () => ({
+      account: account ?? null,
+      signup: async (pseudo, password, avatar) =>
+        enter(await accountService.signup(pseudo, password, avatar)),
+      login: async (pseudo, password) => enter(await accountService.login(pseudo, password)),
+      logout: async () => {
+        await accountService.logout()
+        dropAccountName()
+        setAccount(null)
+      },
+      update: async (change) => enter(await accountService.updateAccount(change)),
+    }),
+    [account, enter]
+  )
+
+  if (account === undefined) return null
+  return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>
+}
+
+/** Le compte connecté, ou null */
+export function useAccount(): GameAccount | null {
+  return useContext(AccountContext)?.account ?? null
+}
+
+/** Inscription, connexion, déconnexion, profil ; hors fournisseur (tests), une erreur claire */
+export function useAccountActions(): Omit<AccountContextValue, 'account'> {
+  const context = useContext(AccountContext)
+  if (!context) throw new Error('useAccountActions hors de AccountProvider')
+  return context
+}

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight, RefreshCw } from 'lucide-react'
 import { useGameState } from '@/lib/game/GameContext'
-import { useIozyAccount } from '@/lib/account/IozyAccount'
+import { useAccount } from '@/lib/account/GameAccount'
 import { checkPlayerName, knownPlayerName, NAME_MAX } from '@/components/common/NameSheet'
 import { settingsService } from '@/services/settingsService'
 import { loadCategories } from '@/services/categoryService'
@@ -29,7 +29,7 @@ export default function InvitePage() {
   const { code: rawCode = '' } = useParams()
   const code = normalizeRoomCode(rawCode)
   const { setGameState } = useGameState()
-  const account = useIozyAccount()
+  const account = useAccount()
   const [result, setResult] = useState<PreviewResult | null>(null)
   const [name, setName] = useState(() => knownPlayerName(account?.pseudo))
   const [nameError, setNameError] = useState<string | null>(null)
@@ -210,7 +210,7 @@ export default function InvitePage() {
           }}
         >
           <label className={styles.label} htmlFor="invite-name">
-            {account ? 'Ton pseudo Iozy' : 'Ton nom de joueur'}
+            {account ? 'Ton pseudo' : 'Ton nom de joueur'}
           </label>
           <input
             id="invite-name"

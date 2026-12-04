@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import SectionHeader from '@/components/common/SectionHeader'
 import EmptyState from '@/components/common/EmptyState'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import { useIozyAccount } from '@/lib/account/IozyAccount'
+import { useAccount } from '@/lib/account/GameAccount'
 import {
   ERASED_NAME,
   describeEveningSize,
@@ -18,11 +18,12 @@ import {
 } from '@/services/eveningService'
 
 /**
- * « Soirées » (N-02) : les soirées jouées sur cet appareil (et, connecté, sur le
+ * « Mes parties » (N-02) : les soirées jouées sur cet appareil (et, connecté, sur le
  * compte), la plus récente d'abord. Gardées un an ; « Effacer mon nom » (Q-09).
+ * Vit dans le Profil (`embedded` : titre de niveau 2) ; `/soirees` y mène.
  */
-export default function EveningsPage() {
-  const account = useIozyAccount()
+export default function EveningsPage({ embedded = false }: { embedded?: boolean }) {
+  const account = useAccount()
   const [evenings, setEvenings] = useState<EveningSummary[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [confirmErase, setConfirmErase] = useState(false)
@@ -55,7 +56,7 @@ export default function EveningsPage() {
 
   const subtitle =
     evenings === null
-      ? 'Chargement des soirées…'
+      ? 'Chargement de tes parties…'
       : evenings.length === 0
         ? 'Chaque partie terminée entre ici, avec ceux qui y étaient.'
         : `${evenings.length} soirée${evenings.length > 1 ? 's' : ''} ${
@@ -64,7 +65,11 @@ export default function EveningsPage() {
 
   return (
     <div className={styles.page}>
-      <SectionHeader level={1} title="Soirées" subtitle={subtitle} />
+      <SectionHeader
+        level={embedded ? 2 : 1}
+        title={<span id="my-games">Mes parties</span>}
+        subtitle={subtitle}
+      />
 
       {evenings === null ? (
         <div className={styles.list} role="status">
@@ -76,7 +81,7 @@ export default function EveningsPage() {
       ) : failed ? (
         <EmptyState
           icon={CalendarHeart}
-          title="Les soirées ne répondent pas"
+          title="Tes parties ne répondent pas"
           detail="Le serveur n’a pas pu les lire. Les parties continuent de s’enregistrer."
           action={
             <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={load}>
@@ -87,7 +92,7 @@ export default function EveningsPage() {
       ) : evenings.length === 0 ? (
         <EmptyState
           icon={CalendarHeart}
-          title="Pas encore de soirée"
+          title="Pas encore de partie"
           detail="Joue une partie jusqu’au bout : elle apparaîtra ici, avec le classement et les extraits."
           action={
             <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>

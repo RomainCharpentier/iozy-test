@@ -118,7 +118,7 @@ describe('Bibliothèque', () => {
     api.canEdit.mockResolvedValue(true)
     renderAt('/packs')
     expect(await screen.findByRole('navigation', { name: 'Rayons des packs' })).toBeTruthy()
-    expect(screen.getByRole('link', { name: /Créer un pack/ })).toBeTruthy()
+    expect(await screen.findByRole('link', { name: /Créer un pack/ })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Corbeille/ })).toBeTruthy()
   })
 

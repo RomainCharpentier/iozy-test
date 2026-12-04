@@ -1,24 +1,14 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/SettingsPage/SettingsMenu.module.scss'
-import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Moon, RotateCcw, Sun, Volume2 } from 'lucide-react'
 import { settingsService, UserSettings } from '@/services/settingsService'
 import { soundManager } from '@/utils/sounds'
-import { AVATAR_CHOICES, DEFAULT_AVATAR, isAvatarChoice } from '@/utils/playerAvatar'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import BackLink from '@/components/common/BackLink'
 import SectionHeader from '@/components/common/SectionHeader'
 import { destinationLabelFor } from '@/components/layout/navItems'
-import {
-  PROFILE_URL,
-  saveAccountAppearance,
-  saveAccountSound,
-  useIozyAccount,
-} from '@/lib/account/IozyAccount'
-
-/** Le temps qu'un curseur de volume se pose avant d'écrire sur le compte. */
-const SOUND_SAVE_DELAY_MS = 400
 
 /** Les réglages, comme la page Profil d'IozyCore : une colonne étroite, une
  *  carte par sujet, chaque changement enregistré aussitôt (pas de bouton
@@ -26,44 +16,13 @@ const SOUND_SAVE_DELAY_MS = 400
 export default function SettingsMenu() {
   // Le lien retour NOMME d'où l'on vient (l'en-tête passe son origine en state).
   const back = destinationLabelFor((useLocation().state as { from?: string } | null)?.from)
-  // Avec un compte Iozy, le nom de joueur est son pseudo : il se change sur IozyCore.
-  const account = useIozyAccount()
   const [settings, setSettings] = useState<UserSettings>(settingsService.getSettings())
   const [showResetDialog, setShowResetDialog] = useState(false)
-  // Même règle que getLocalPlayerAvatar : rien de choisi = l'avatar par défaut.
-  const currentAvatar = isAvatarChoice(settings.avatar) ? settings.avatar : DEFAULT_AVATAR
-  // Avec un compte, le son est le réglage du profil commun d'Iozy : il part
-  // aussi sur le compte. Sans réponse, il reste sur l'appareil, et on le dit.
-  const [soundSaveFailed, setSoundSaveFailed] = useState(false)
-  const soundTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  useEffect(
-    () => () => {
-      if (soundTimer.current) clearTimeout(soundTimer.current)
-    },
-    []
-  )
-
-  const shareSound = (enabled: boolean, volume: number) => {
-    if (!account) return
-    if (soundTimer.current) clearTimeout(soundTimer.current)
-    // Un glissé du curseur n'est pas vingt enregistrements : on attend qu'il se pose.
-    soundTimer.current = setTimeout(() => {
-      void saveAccountSound({ enabled, volume }).then((ok) => setSoundSaveFailed(!ok))
-    }, SOUND_SAVE_DELAY_MS)
-  }
 
   const handleSettingChange = <K extends keyof UserSettings>(key: K, value: UserSettings[K]) => {
     const newSettings = { ...settings, [key]: value }
     setSettings(newSettings)
     settingsService.updateSetting(key, value)
-
-    if (key === 'soundEnabled' || key === 'soundVolume') {
-      shareSound(newSettings.soundEnabled, newSettings.soundVolume)
-    }
-    // Le thème suit le compte (DR-13)
-    if (key === 'theme' && account && (value === 'dark' || value === 'light')) {
-      void saveAccountAppearance(value)
-    }
 
     // settingsService applique déjà le son ; on ne fait qu'entendre le changement.
     if (key === 'soundEnabled') {
@@ -81,8 +40,6 @@ export default function SettingsMenu() {
     settingsService.resetSettings()
     const defaultSettings = settingsService.getSettings()
     setSettings(defaultSettings)
-    // Le son d'origine vaut aussi pour le compte : sinon il reviendrait au prochain chargement.
-    shareSound(defaultSettings.soundEnabled, defaultSettings.soundVolume)
     soundManager.playClick()
     setShowResetDialog(false)
   }
@@ -93,67 +50,19 @@ export default function SettingsMenu() {
       <SectionHeader
         level={1}
         title="Réglages"
-        subtitle={
-          account
-            ? "Ils s'appliquent aussitôt. Le son suit ton compte Iozy ; le reste reste sur cet appareil."
-            : "Ces réglages restent sur cet appareil et s'appliquent aussitôt."
-        }
+        subtitle="Ces réglages restent sur cet appareil et s'appliquent aussitôt."
       />
 
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-account">
         <SectionHeader
-          title={<span id="settings-account">Compte</span>}
-          subtitle={
-            account
-              ? 'Ton nom de joueur est le pseudo de ton compte Iozy.'
-              : 'Le nom que les autres joueurs voient pendant les parties.'
+          title={<span id="settings-account">Ton nom et ton avatar</span>}
+          subtitle="Ils se règlent dans ton profil, avec ou sans compte."
+          action={
+            <Link to="/profil" className={`${ds.btn} ${ds.btnSecondary}`}>
+              Ouvrir mon profil
+            </Link>
           }
         />
-        <label className={styles.field}>
-          <span className={styles.label}>Nom d'utilisateur</span>
-          <input
-            type="text"
-            className={ds.input}
-            value={account ? account.pseudo : settings.username}
-            onChange={(e) => handleSettingChange('username', e.target.value)}
-            placeholder="Votre nom"
-            maxLength={20}
-            readOnly={!!account}
-            aria-describedby={account ? 'settings-account-source' : undefined}
-          />
-        </label>
-        {account && (
-          <p id="settings-account-source" className={styles.hint}>
-            Pour le changer : <a href={PROFILE_URL}>ton profil sur IozyCore</a>.
-          </p>
-        )}
-        <div className={styles.field}>
-          <span id="settings-avatar" className={styles.label}>
-            Avatar
-          </span>
-          {/* L'avatar s'affiche dans la liste des joueurs ; il part avec la
-              prochaine partie créée ou rejointe. */}
-          <div role="radiogroup" aria-labelledby="settings-avatar" className={styles.avatarGrid}>
-            {AVATAR_CHOICES.map(({ emoji, label }) => {
-              const selected = emoji === currentAvatar
-              return (
-                <button
-                  key={emoji}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  aria-label={label}
-                  title={label}
-                  className={`${ds.chip} ${selected ? ds.chipActive : ''} ${styles.avatarChoice}`}
-                  onClick={() => handleSettingChange('avatar', emoji)}
-                >
-                  <span aria-hidden="true">{emoji}</span>
-                </button>
-              )
-            })}
-          </div>
-          <p className={styles.hint}>Visible des autres joueurs à ta prochaine partie.</p>
-        </div>
       </section>
 
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-sound">
@@ -161,19 +70,6 @@ export default function SettingsMenu() {
           title={<span id="settings-sound">Son</span>}
           subtitle="Les sons de l'interface : clics, départ de manche, bonne réponse."
         />
-        {account && (
-          <p className={styles.hint} role="status">
-            {soundSaveFailed ? (
-              "Ton compte n'a pas répondu : le son reste réglé sur cet appareil pour l'instant."
-            ) : (
-              <>
-                Réglage partagé avec <a href={PROFILE_URL}>ton profil Iozy</a> : le changer ici le
-                change là-bas.
-              </>
-            )}
-          </p>
-        )}
-
         <div className={styles.row}>
           <label htmlFor="soundEnabled" className={styles.rowLabel}>
             Activer les sons

@@ -1,4 +1,4 @@
-import { CalendarHeart, Library, Play, type LucideIcon } from 'lucide-react'
+import { CircleUserRound, Library, Play, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -17,9 +17,10 @@ export interface NavItem {
  * bureau et par la barre d'onglets mobile (même principe qu'IozyCore : deux
  * copies « tenues à jour à la main » finissent toujours par diverger).
  *
- * Trois entrées (Q-13) : ce qu'on fait avec l'app (jouer), ce qui la nourrit
- * (les packs) et ce qu'elle garde (les soirées, N-02). Les réglages et le
- * thème ne sont pas des destinations, ce sont des raccourcis de l'en-tête.
+ * Deux entrées pour tout le monde : jouer, et qui tu es (Profil : nom, avatar,
+ * compte, mes parties). Les packs se lancent depuis « Jouer » ; leur rayon
+ * n'est une destination que pour l'éditeur. Les réglages et le thème sont des
+ * raccourcis de l'en-tête.
  */
 export const NAV_ITEMS: NavItem[] = [
   {
@@ -29,16 +30,17 @@ export const NAV_ITEMS: NavItem[] = [
     activeWhen: (p) => p === '/' || p.startsWith('/salon') || p.startsWith('/rejoindre'),
   },
   {
+    to: '/profil',
+    label: 'Profil',
+    icon: CircleUserRound,
+    activeWhen: (p) => p.startsWith('/profil') || p.startsWith('/soirees'),
+  },
+  {
     to: '/packs',
     label: 'Packs',
     icon: Library,
     activeWhen: (p) => p.startsWith('/packs'),
-  },
-  {
-    to: '/soirees',
-    label: 'Soirées',
-    icon: CalendarHeart,
-    activeWhen: (p) => p.startsWith('/soirees'),
+    editorOnly: true,
   },
 ]
 

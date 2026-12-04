@@ -1,0 +1,75 @@
+/**
+ * Le compte du jeu (un compte par app) : qui est connecté, inscription, connexion,
+ * pseudo et avatar. Les pages passent par ici (ou par `lib/account`), jamais par `api/`.
+ */
+import { ApiError } from '@/api/client'
+import { accountApi, type GameAccount } from '@/api/account'
+
+export type { GameAccount }
+
+export const PSEUDO_MIN = 2
+export const PSEUDO_MAX = 20
+export const PASSWORD_MIN = 8
+
+/** Ce que dit le serveur : un compte, personne, ou rien (serveur muet : on ne déconnecte pas) */
+export type AccountLookup =
+  | { status: 'account'; account: GameAccount }
+  | { status: 'none' }
+  | { status: 'unreachable' }
+
+export async function lookupAccount(): Promise<AccountLookup> {
+  try {
+    const { account } = await accountApi.me()
+    return account ? { status: 'account', account } : { status: 'none' }
+  } catch {
+    return { status: 'unreachable' }
+  }
+}
+
+/** Une erreur d'API lisible, et le champ qu'elle concerne s'il y en a un */
+export interface AccountError {
+  message: string
+  field?: 'pseudo' | 'password' | 'avatar'
+}
+
+export function accountErrorOf(error: unknown): AccountError {
+  if (error instanceof ApiError && error.status !== undefined) {
+    const field = error.response?.field
+    return {
+      message: error.message,
+      ...(field === 'pseudo' || field === 'password' || field === 'avatar' ? { field } : {}),
+    }
+  }
+  return { message: 'Le serveur ne répond pas. Réessaie dans un instant.' }
+}
+
+/** Vérification avant envoi (le serveur refait la même) ; null si tout va bien */
+export function checkSignup(pseudo: string, password: string): AccountError | null {
+  const p = pseudo.trim()
+  if (p.length < PSEUDO_MIN || p.length > PSEUDO_MAX) {
+    return { message: `Ton pseudo fait ${PSEUDO_MIN} à ${PSEUDO_MAX} caractères.`, field: 'pseudo' }
+  }
+  if (password.length < PASSWORD_MIN) {
+    return {
+      message: `Ton mot de passe fait au moins ${PASSWORD_MIN} caractères.`,
+      field: 'password',
+    }
+  }
+  return null
+}
+
+export async function signup(pseudo: string, password: string, avatar: string) {
+  return (await accountApi.signup(pseudo.trim(), password, avatar)).account
+}
+
+export async function login(pseudo: string, password: string) {
+  return (await accountApi.login(pseudo.trim(), password)).account
+}
+
+export function logout(): Promise<void> {
+  return accountApi.logout()
+}
+
+export async function updateAccount(change: { pseudo?: string; avatar?: string }) {
+  return (await accountApi.update(change)).account
+}

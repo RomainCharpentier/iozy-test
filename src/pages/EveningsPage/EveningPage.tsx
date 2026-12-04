@@ -145,7 +145,7 @@ export default function EveningPage() {
   if (evening === null) {
     return (
       <div className={styles.page}>
-        <BackLink to="/soirees" label="Soirées" />
+        <BackLink to="/profil" label="Profil" />
         <EmptyState
           icon={CalendarX}
           title="Soirée introuvable"
@@ -172,7 +172,7 @@ export default function EveningPage() {
 
   return (
     <div className={styles.page}>
-      <BackLink to="/soirees" label="Soirées" />
+      <BackLink to="/profil" label="Profil" />
       {editing ? (
         <form
           className={styles.rename}

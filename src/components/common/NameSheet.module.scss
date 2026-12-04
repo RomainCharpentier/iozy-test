@@ -116,3 +116,13 @@
   color: var(--color-error);
   font-size: var(--font-size-sm);
 }
+
+.accountLink {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.avatarLabel {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}

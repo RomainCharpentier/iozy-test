@@ -12,7 +12,7 @@ import { settingsService } from '@/services/settingsService'
 import SectionHeader from '@/components/common/SectionHeader'
 import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
-import { useIozyAccount } from '@/lib/account/IozyAccount'
+import { useAccount } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
@@ -36,8 +36,8 @@ export default function RoomJoiner({
     () => initialPlayerName || settingsService.getSetting('username') || ''
   )
   const [hasJoined, setHasJoined] = useState(!!initialPlayerName)
-  // Avec un compte Iozy, le nom est son pseudo : il se lit, il ne se retape pas.
-  const account = useIozyAccount()
+  // Avec un compte, le nom est son pseudo : il se lit, il ne se retape pas.
+  const account = useAccount()
 
   // Vrai entre le clic sur « Démarrer la partie » (invité devenu hôte) et la réponse du serveur
   const [isStarting, setIsStarting] = useState(false)
@@ -137,7 +137,7 @@ export default function RoomJoiner({
           }
           subtitle={
             account
-              ? 'Tu rejoins sous le pseudo de ton compte Iozy.'
+              ? 'Tu rejoins sous le pseudo de ton compte.'
               : 'Le nom que les autres joueurs verront pendant la partie.'
           }
         />

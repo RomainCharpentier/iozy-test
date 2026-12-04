@@ -1,79 +1,16 @@
 /**
- * Phase 7 (infrastructure) : compte Iozy derrière un cookie, dépôts des soirées et des
- * statistiques d'extraits. Dossier temporaire : jamais le vrai data/, jamais le réseau.
+ * Phase 7 (infrastructure) : dépôts des soirées et des
+ * statistiques d'extraits. Dossier temporaire : jamais le vrai data/.
  */
 import { test, describe, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
-import { lookupAccount, clearAccountCache, ACCOUNT_CACHE_MS } from './iozyAccount.js';
 import { addGameToEvening, loadEvenings, findEvening, updateEvening, eraseIdentity, EveningNotFoundError } from './eveningRepository.js';
 import { loadExtractStats, recordExtractStats } from './extractStatsRepository.js';
 import { CorruptedDataFileError } from './jsonFile.js';
 import { dataFilePath } from './dataFile.js';
-
-const ENV = { NODE_ENV: 'production', IOZYCORE_API_URL: 'http://core.test/' };
-
-function fakeFetch(reply) {
-  const calls = [];
-  const impl = async (url, options) => {
-    calls.push({ url, cookie: options.headers.cookie });
-    if (reply instanceof Error) throw reply;
-    return { status: reply.status ?? 200, json: async () => reply.body };
-  };
-  impl.calls = calls;
-  return impl;
-}
-
-describe('Compte Iozy (lookupAccount)', () => {
-  beforeEach(() => clearAccountCache());
-
-  test('compte non invité avec un id → { id } ; cookie relayé, URL sans double barre', async () => {
-    const fetchImpl = fakeFetch({ body: { id: 42, invite: false, email: 'a@b.c' } });
-    assert.deepStrictEqual(await lookupAccount('sid=1', { env: ENV, fetchImpl }), { id: '42' });
-    assert.deepStrictEqual(fetchImpl.calls, [{ url: 'http://core.test/api/auth/me', cookie: 'sid=1' }]);
-  });
-
-  test('invité, sans id, 401, panne : null', async () => {
-    for (const reply of [
-      { body: { id: 'u1', invite: true } },
-      { body: { invite: false } },
-      { status: 401, body: {} },
-      new Error('réseau'),
-    ]) {
-      clearAccountCache();
-      assert.strictEqual(await lookupAccount('sid=1', { env: ENV, fetchImpl: fakeFetch(reply) }), null);
-    }
-  });
-
-  test('sans cookie ou sous NODE_ENV=test : null sans réseau', async () => {
-    const fetchImpl = fakeFetch({ body: { id: 'u1', invite: false } });
-    assert.strictEqual(await lookupAccount('', { env: ENV, fetchImpl }), null);
-    assert.strictEqual(await lookupAccount(undefined, { env: ENV, fetchImpl }), null);
-    assert.strictEqual(await lookupAccount('sid=1', { env: { NODE_ENV: 'test' }, fetchImpl }), null);
-    assert.strictEqual(fetchImpl.calls.length, 0);
-  });
-
-  test('cache de 5 min par cookie ; une panne n’est pas gardée', async () => {
-    let t = 1_000_000;
-    const now = () => t;
-    const fetchImpl = fakeFetch({ body: { id: 'u1', invite: false } });
-    await lookupAccount('sid=1', { env: ENV, fetchImpl, now });
-    await lookupAccount('sid=1', { env: ENV, fetchImpl, now });
-    assert.strictEqual(fetchImpl.calls.length, 1);
-    await lookupAccount('sid=2', { env: ENV, fetchImpl, now });
-    assert.strictEqual(fetchImpl.calls.length, 2);
-    t += ACCOUNT_CACHE_MS + 1;
-    await lookupAccount('sid=1', { env: ENV, fetchImpl, now });
-    assert.strictEqual(fetchImpl.calls.length, 3);
-
-    const down = fakeFetch(new Error('réseau'));
-    await lookupAccount('sid=3', { env: ENV, fetchImpl: down, now });
-    await lookupAccount('sid=3', { env: ENV, fetchImpl: down, now });
-    assert.strictEqual(down.calls.length, 2);
-  });
-});
 
 describe('Dépôts de la mémoire', () => {
   let dir;

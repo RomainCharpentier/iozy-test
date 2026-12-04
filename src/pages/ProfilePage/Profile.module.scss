@@ -1,0 +1,104 @@
+@use '../../styles/breakpoints' as bp;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.bigAvatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--iozy-accent);
+  background: var(--accent-alpha-1);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: var(--font-size-3xl);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.signOut {
+  margin-left: auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 26rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.inline {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 26rem;
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.hint {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--error-text);
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: #{bp.$bp-sm - 1px}) {
+  .signOut {
+    margin-left: 0;
+  }
+}

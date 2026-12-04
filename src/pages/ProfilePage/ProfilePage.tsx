@@ -1,0 +1,292 @@
+import styles from '@/pages/ProfilePage/Profile.module.scss'
+import ds from '@/styles/shared/DesignSystem.module.scss'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import { LogIn, LogOut, UserPlus } from 'lucide-react'
+import { toast } from 'sonner'
+import SectionHeader from '@/components/common/SectionHeader'
+import EveningsPage from '@/pages/EveningsPage/EveningsPage'
+import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
+import { settingsService } from '@/services/settingsService'
+import {
+  accountErrorOf,
+  checkSignup,
+  PASSWORD_MIN,
+  PSEUDO_MAX,
+  type AccountError,
+} from '@/services/accountService'
+import { DEFAULT_AVATAR, isAvatarChoice } from '@/utils/playerAvatar'
+import AvatarPicker from '@/components/common/AvatarPicker'
+
+type Mode = 'login' | 'signup'
+
+/** Se connecter ou créer un compte : pseudo et mot de passe, rien d'autre */
+function AccountForm({ avatar }: { avatar: string }) {
+  const { login, signup } = useAccountActions()
+  const [mode, setMode] = useState<Mode>('signup')
+  const [pseudo, setPseudo] = useState(() => settingsService.getSetting('username') || '')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState<AccountError | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    const local = mode === 'signup' ? checkSignup(pseudo, password) : null
+    if (local) {
+      setError(local)
+      return
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      const account =
+        mode === 'signup' ? await signup(pseudo, password, avatar) : await login(pseudo, password)
+      toast.success(
+        mode === 'signup'
+          ? `Compte créé. Bienvenue ${account.pseudo} !`
+          : `Content de te revoir, ${account.pseudo}.`
+      )
+    } catch (caught) {
+      setError(accountErrorOf(caught))
+      setPassword('')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const switchTo = (next: Mode) => {
+    setMode(next)
+    setError(null)
+  }
+
+  return (
+    <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-account">
+      <SectionHeader
+        title={<span id="profile-account">Ton compte</span>}
+        subtitle="Facultatif : ton pseudo, ton avatar et tes parties te suivent sur tous tes appareils."
+      />
+      <div className={styles.modes} role="tablist" aria-label="Compte">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'signup'}
+          className={`${ds.chip} ${mode === 'signup' ? ds.chipActive : ''}`}
+          onClick={() => switchTo('signup')}
+        >
+          Créer un compte
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'login'}
+          className={`${ds.chip} ${mode === 'login' ? ds.chipActive : ''}`}
+          onClick={() => switchTo('login')}
+        >
+          J’ai déjà un compte
+        </button>
+      </div>
+      <form className={styles.form} onSubmit={submit} noValidate data-testid="account-form">
+        <label className={styles.field}>
+          <span className={styles.label}>Pseudo</span>
+          <input
+            className={ds.input}
+            value={pseudo}
+            onChange={(e) => setPseudo(e.target.value)}
+            maxLength={PSEUDO_MAX}
+            autoComplete="username"
+            aria-invalid={error?.field === 'pseudo' || undefined}
+            required
+          />
+        </label>
+        <label className={styles.field}>
+          <span className={styles.label}>Mot de passe</span>
+          <input
+            className={ds.input}
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+            aria-invalid={error?.field === 'password' || undefined}
+            aria-describedby="profile-password-hint"
+            required
+          />
+          <span id="profile-password-hint" className={styles.hint}>
+            {mode === 'signup' ? `Au moins ${PASSWORD_MIN} caractères.` : ' '}
+          </span>
+        </label>
+        {error && (
+          <p className={styles.error} role="alert" data-testid="account-error">
+            {error.message}
+          </p>
+        )}
+        <button type="submit" className={`${ds.btn} ${ds.btnPrimary}`} disabled={busy}>
+          {mode === 'signup' ? (
+            <UserPlus size={16} aria-hidden="true" />
+          ) : (
+            <LogIn size={16} aria-hidden="true" />
+          )}
+          {mode === 'signup' ? 'Créer mon compte' : 'Me connecter'}
+        </button>
+      </form>
+    </section>
+  )
+}
+
+/**
+ * `/profil` : qui tu es dans le jeu. Ton nom et ton avatar (avec ou sans compte),
+ * le compte (créer, se connecter, se déconnecter) et « Mes parties ».
+ */
+export default function ProfilePage() {
+  const account = useAccount()
+  const { update, logout } = useAccountActions()
+  const [name, setName] = useState(() => account?.pseudo ?? settingsService.getSetting('username'))
+  const [avatar, setAvatar] = useState(() => {
+    const current = account?.avatar ?? settingsService.getSetting('avatar')
+    return isAvatarChoice(current) ? current : DEFAULT_AVATAR
+  })
+  const [nameError, setNameError] = useState<string | null>(null)
+
+  useEffect(() => {
+    document.title = 'Profil · IozyTest'
+  }, [])
+
+  // Connexion ou déconnexion : la page reprend le nom et l'avatar qui valent
+  useEffect(() => {
+    setName(account?.pseudo ?? settingsService.getSetting('username'))
+    const current = account?.avatar ?? settingsService.getSetting('avatar')
+    setAvatar(isAvatarChoice(current) ? current : DEFAULT_AVATAR)
+    setNameError(null)
+  }, [account])
+
+  const pickAvatar = async (emoji: string) => {
+    const previous = avatar
+    setAvatar(emoji)
+    if (!account) {
+      settingsService.updateSetting('avatar', emoji)
+      return
+    }
+    try {
+      await update({ avatar: emoji })
+    } catch (caught) {
+      setAvatar(previous)
+      toast.error(accountErrorOf(caught).message)
+    }
+  }
+
+  const saveName = async () => {
+    const trimmed = name.trim()
+    if (!account) {
+      settingsService.updateSetting('username', trimmed)
+      return
+    }
+    if (trimmed === account.pseudo) return
+    try {
+      await update({ pseudo: trimmed })
+      setNameError(null)
+      toast.success('Pseudo enregistré.')
+    } catch (caught) {
+      setNameError(accountErrorOf(caught).message)
+    }
+  }
+
+  const signOut = async () => {
+    try {
+      await logout()
+      toast.success('Tu es déconnecté. Tes parties restent sur ton compte.')
+    } catch {
+      toast.error('Impossible de te déconnecter pour l’instant.')
+    }
+  }
+
+  return (
+    <div className={styles.page}>
+      <header className={styles.identity}>
+        <span className={styles.bigAvatar} aria-hidden="true">
+          {avatar}
+        </span>
+        <div>
+          <h1 className={styles.name}>{account?.pseudo || name.trim() || 'Joueur sans nom'}</h1>
+          <p className={styles.status} data-testid="profile-status">
+            {account
+              ? 'Connecté à ton compte IozyTest'
+              : 'Sans compte : tout reste sur cet appareil'}
+          </p>
+        </div>
+        {account && (
+          <button
+            type="button"
+            className={`${ds.btn} ${ds.btnSecondary} ${styles.signOut}`}
+            onClick={signOut}
+          >
+            <LogOut size={16} aria-hidden="true" />
+            Se déconnecter
+          </button>
+        )}
+      </header>
+
+      <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-me">
+        <SectionHeader
+          title={<span id="profile-me">Ton nom et ton avatar</span>}
+          subtitle={
+            account
+              ? 'Ce que les autres voient en partie, enregistré sur ton compte.'
+              : 'Ce que les autres voient en partie, gardé sur cet appareil.'
+          }
+        />
+        <form
+          className={styles.field}
+          onSubmit={(e) => {
+            e.preventDefault()
+            void saveName()
+          }}
+        >
+          <label className={styles.label} htmlFor="profile-name">
+            {account ? 'Pseudo' : 'Nom de joueur'}
+          </label>
+          <div className={styles.inline}>
+            <input
+              id="profile-name"
+              className={ds.input}
+              value={name}
+              maxLength={PSEUDO_MAX}
+              onChange={(e) => setName(e.target.value)}
+              onBlur={() => {
+                if (!account) void saveName()
+              }}
+              placeholder="Ton nom"
+              aria-invalid={nameError ? true : undefined}
+            />
+            {account && (
+              <button
+                type="submit"
+                className={`${ds.btn} ${ds.btnSecondary}`}
+                disabled={name.trim() === account.pseudo}
+              >
+                Enregistrer
+              </button>
+            )}
+          </div>
+          {nameError && (
+            <p className={styles.error} role="alert">
+              {nameError}
+            </p>
+          )}
+        </form>
+        <div className={styles.field}>
+          <span id="profile-avatar" className={styles.label}>
+            Avatar
+          </span>
+          <AvatarPicker
+            value={avatar}
+            labelledBy="profile-avatar"
+            onPick={(emoji) => void pickAvatar(emoji)}
+          />
+        </div>
+      </section>
+
+      {!account && <AccountForm avatar={avatar} />}
+
+      <EveningsPage embedded />
+    </div>
+  )
+}

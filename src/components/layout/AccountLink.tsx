@@ -1,28 +1,27 @@
-import { loginUrl, PROFILE_URL, useIozyAccount } from '@/lib/account/IozyAccount'
-import { initialsOf } from '@/lib/account/initials'
+import { Link, useLocation } from 'react-router-dom'
+import { useAccount } from '@/lib/account/GameAccount'
 
 /**
- * Le compte, le même sur chaque page du site : sans compte Iozy, le lien
- * « Connexion » ; avec, l'avatar de la barre du haut (les initiales, cerclées
- * de la couleur vive, classe `.iozy-avatar` d'IozyKit) qui mène au profil
- * d'IozyCore. La connexion ramène ici une fois faite. Seule à la racine (dev,
- * Vercel), l'app n'a pas d'IozyCore à côté : rien.
+ * Le compte, le même sur chaque page : sans compte, « Connexion » ; avec, son avatar
+ * cerclé de la couleur vive (classe `.iozy-avatar` d'IozyKit). Les deux mènent au Profil.
  */
 export default function AccountLink() {
-  const account = useIozyAccount()
-  if (import.meta.env.BASE_URL === '/') return null
+  const account = useAccount()
+  const here = useLocation().pathname.startsWith('/profil')
   return account ? (
-    <a
+    <Link
+      to="/profil"
       className="iozy-verre iozy-avatar"
-      href={PROFILE_URL}
       title={`Mon profil — ${account.pseudo}`}
       aria-label={`Mon profil — ${account.pseudo}`}
+      aria-current={here ? 'page' : undefined}
+      data-testid="account-link"
     >
-      {initialsOf(account.pseudo) || 'IO'}
-    </a>
+      <span aria-hidden="true">{account.avatar}</span>
+    </Link>
   ) : (
-    <a className="iozy-compte" href={loginUrl(window.location.pathname + window.location.search)}>
+    <Link to="/profil" className="iozy-compte" data-testid="account-link">
       Connexion
-    </a>
+    </Link>
   )
 }

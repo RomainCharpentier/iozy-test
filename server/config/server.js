@@ -13,6 +13,7 @@ import { createWriteGuard } from './writeGuard.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
 import { createEveningHandlers } from '../handlers/eveningHandlers.js';
+import { createAccountHandlers } from '../handlers/accountHandlers.js';
 import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
 import { listPacks, getPack, createPackHandler, updatePackHandler, deletePackHandler } from '../handlers/packHandlers.js';
@@ -31,7 +32,8 @@ import { isValidRoomCode } from '../handlers/validation.js';
  *                  questions (injectable en test)
  * @param suggestHandlers l'aide au nommage des réponses (injectable en test)
  * @param linkHandlers   le contrôle des liens (injectable en test : jamais YouTube)
- * @param eveningHandlers les soirées enregistrées (injectable en test : compte Iozy simulé)
+ * @param eveningHandlers les soirées enregistrées (injectable en test : compte simulé)
+ * @param accountHandlers les comptes du jeu (injectable en test : horloge)
  */
 export function createExpressApp({
   basePath = '',
@@ -40,8 +42,12 @@ export function createExpressApp({
   suggestHandlers = createSuggestHandlers(),
   linkHandlers = createLinkHandlers(),
   eveningHandlers = createEveningHandlers(),
+  accountHandlers = createAccountHandlers({ basePath }),
 } = {}) {
   const app = express();
+  // Derrière le nginx du NAS (réseau Docker privé) : la vraie adresse du joueur et le
+  // HTTPS d'origine, pour le frein aux connexions et le cookie Secure
+  app.set('trust proxy', 'loopback, linklocal, uniquelocal');
 
   // Configuration CORS pour production et développement
   const corsOptions = process.env.NODE_ENV === 'production'
@@ -100,6 +106,13 @@ export function createExpressApp({
   api.get('/bank/suggestions', getBankSuggestions);
   // Difficulté des extraits (D-02) : pour l'éditeur
   api.get('/bank/difficulty', writeGuard, getBankDifficulty);
+
+  // Comptes du jeu : un compte par app, session dans un cookie HttpOnly
+  api.post('/account/signup', accountHandlers.signup);
+  api.post('/account/login', accountHandlers.login);
+  api.post('/account/logout', accountHandlers.logout);
+  api.get('/account/me', accountHandlers.me);
+  api.patch('/account/me', accountHandlers.update);
 
   // Soirées enregistrées (N-02) : données des joueurs, protégées par leur secret
   // d'appareil, leur compte ou l'uuid de la soirée ; jamais par writeGuard

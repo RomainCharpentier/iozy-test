@@ -1,6 +1,13 @@
 import styles from '@/App.module.scss'
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useSearchParams } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+  useSearchParams,
+} from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { GameProvider, useGameState } from '@/lib/game/GameContext'
 import { loadResume } from '@/lib/game/resume'
@@ -8,7 +15,7 @@ import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
 import { LogoMark } from '@/components/common/Logo'
-import { IozyAccountProvider } from '@/lib/account/IozyAccount'
+import { AccountProvider } from '@/lib/account/GameAccount'
 
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
 const InvitePage = lazy(() => import('@/pages/InvitePage/InvitePage'))
@@ -18,7 +25,7 @@ const PackPage = lazy(() => import('@/pages/PacksPage/PackPage'))
 const VideoImportPage = lazy(() => import('@/pages/EditorPage/VideoImportPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage/SettingsPage'))
 const ScreenPage = lazy(() => import('@/pages/ScreenPage/ScreenPage'))
-const EveningsPage = lazy(() => import('@/pages/EveningsPage/EveningsPage'))
+const ProfilePage = lazy(() => import('@/pages/ProfilePage/ProfilePage'))
 const EveningPage = lazy(() => import('@/pages/EveningsPage/EveningPage'))
 
 /** En partie, la coquille s'efface : l'écran de jeu occupe tout (phase 4 : `/salon/:code`). */
@@ -70,63 +77,61 @@ function App() {
         <Toaster position="top-right" richColors closeButton />
         <UpdateNotification />
         <GameOverlay />
-        {/* Qui est connecté sur le site (le compte Iozy), demandé une fois avant
-            tout : son pseudo est le nom de joueur. */}
-        <IozyAccountProvider>
-        {/* La coquille (en-tête, grille, barre au pouce) habille tout sauf la
+        {/* Qui est connecté (le compte du jeu), demandé une fois avant tout : son
+            pseudo est le nom de joueur, son avatar celui des parties. */}
+        <AccountProvider>
+          {/* La coquille (en-tête, grille, barre au pouce) habille tout sauf la
             partie et la porte d'entrée, qui gardent l'ancien conteneur. */}
-        <AppShell>
-          <ErrorBoundary>
-            <Suspense
-              fallback={
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    minHeight: '100vh',
-                    color: 'var(--text-color)',
-                  }}
-                >
-                  <div style={{ textAlign: 'center' }}>
-                    <div className={styles.spinner} style={{ margin: '0 auto 1rem' }} />
-                    <p>Chargement...</p>
+          <AppShell>
+            <ErrorBoundary>
+              <Suspense
+                fallback={
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      minHeight: '100vh',
+                      color: 'var(--text-color)',
+                    }}
+                  >
+                    <div style={{ textAlign: 'center' }}>
+                      <div className={styles.spinner} style={{ margin: '0 auto 1rem' }} />
+                      <p>Chargement...</p>
+                    </div>
                   </div>
-                </div>
-              }
-            >
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/rejoindre/:code" element={<InvitePage />} />
-                <Route path="/salon/:code" element={<SalonPage />} />
-                <Route path="/packs" element={<PacksPage section="packs" />} />
-                <Route path="/packs/banque" element={<PacksPage section="bank" />} />
-                <Route path="/packs/a-verifier" element={<PacksPage section="health" />} />
-                <Route path="/packs/corbeille" element={<PacksPage section="trash" />} />
-                <Route path="/packs/importer" element={<VideoImportPage />} />
-                <Route path="/packs/:id" element={<PackPage />} />
-                <Route path="/reglages" element={<SettingsPage />} />
-                <Route path="/ecran" element={<ScreenPage />} />
-                <Route path="/soirees" element={<EveningsPage />} />
-                <Route path="/soirees/:id" element={<EveningPage />} />
-                {/* Anciennes adresses */}
-                <Route path="/username" element={<Navigate to="/" replace />} />
-                <Route path="/categories" element={<Navigate to="/" replace />} />
-                <Route path="/room/create" element={<Navigate to="/" replace />} />
-                <Route path="/room/join" element={<LegacyJoinRedirect />} />
-                <Route path="/game" element={<LegacyGameRedirect />} />
-                <Route path="/editor" element={<Navigate to="/packs/banque" replace />} />
-                <Route
-                  path="/editor/import-video"
-                  element={<LegacyEditorImportRedirect />}
-                />
-                <Route path="/settings" element={<Navigate to="/reglages" replace />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </Suspense>
-          </ErrorBoundary>
-        </AppShell>
-        </IozyAccountProvider>
+                }
+              >
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/rejoindre/:code" element={<InvitePage />} />
+                  <Route path="/salon/:code" element={<SalonPage />} />
+                  <Route path="/packs" element={<PacksPage section="packs" />} />
+                  <Route path="/packs/banque" element={<PacksPage section="bank" />} />
+                  <Route path="/packs/a-verifier" element={<PacksPage section="health" />} />
+                  <Route path="/packs/corbeille" element={<PacksPage section="trash" />} />
+                  <Route path="/packs/importer" element={<VideoImportPage />} />
+                  <Route path="/packs/:id" element={<PackPage />} />
+                  <Route path="/reglages" element={<SettingsPage />} />
+                  <Route path="/ecran" element={<ScreenPage />} />
+                  <Route path="/profil" element={<ProfilePage />} />
+                  <Route path="/soirees" element={<Navigate to="/profil" replace />} />
+                  <Route path="/soirees/:id" element={<EveningPage />} />
+                  {/* Anciennes adresses */}
+                  <Route path="/username" element={<Navigate to="/" replace />} />
+                  <Route path="/categories" element={<Navigate to="/" replace />} />
+                  <Route path="/room/create" element={<Navigate to="/" replace />} />
+                  <Route path="/room/join" element={<LegacyJoinRedirect />} />
+                  <Route path="/game" element={<LegacyGameRedirect />} />
+                  <Route path="/editor" element={<Navigate to="/packs/banque" replace />} />
+                  <Route path="/editor/import-video" element={<LegacyEditorImportRedirect />} />
+                  <Route path="/settings" element={<Navigate to="/reglages" replace />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </Suspense>
+            </ErrorBoundary>
+          </AppShell>
+        </AccountProvider>
       </BrowserRouter>
     </GameProvider>
   )

@@ -1,7 +1,7 @@
 /**
  * Routes REST des soirées enregistrées (N-02, phase 7). Aucune n'est gardée par
  * writeGuard : ce sont les données des joueurs, protégées par le secret d'appareil, le
- * compte Iozy (cookie) ou l'uuid de la soirée, qui sert de lien.
+ * compte du jeu (cookie) ou l'uuid de la soirée, qui sert de lien.
  *
  * - POST  /api/evenings/mine  { deviceSecret? }        → { evenings: [résumé] }
  * - GET   /api/evenings/:id                            → fiche publique
@@ -17,14 +17,14 @@ import {
   loadEvenings,
   updateEvening,
 } from '../infrastructure/eveningRepository.js';
-import { lookupAccount as defaultLookupAccount } from '../infrastructure/iozyAccount.js';
+import { lookupAccount as defaultLookupAccount } from './accountHandlers.js';
 
 const NOT_FOUND = 'Soirée introuvable';
 
 class ForbiddenError extends Error {}
 
 /**
- * @param lookupAccount résout le compte Iozy d'un cookie (injectable en test)
+ * @param lookupAccount résout le compte du jeu d'un cookie (injectable en test)
  */
 export function createEveningHandlers({ lookupAccount = defaultLookupAccount } = {}) {
   /** Corps JSON exigé (pas de formulaire d'un autre site) ; secret valide s'il est là */

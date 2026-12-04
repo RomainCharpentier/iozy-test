@@ -15,8 +15,7 @@ const getApiBaseUrl = () => {
 
 export const API_BASE_URL = getApiBaseUrl()
 
-export const UNAUTHORIZED_MESSAGE =
-  'Connecte-toi à ton compte Iozy pour modifier les questions et les catégories.'
+export const UNAUTHORIZED_MESSAGE = 'Réservé à l’éditeur de la banque.'
 
 export class ApiError extends Error {
   constructor(
@@ -32,6 +31,8 @@ export class ApiError extends Error {
 export async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`
   const config: RequestInit = {
+    // Le cookie de session du compte part aussi vers un serveur d'une autre origine (dev)
+    credentials: 'include',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -52,7 +53,7 @@ export async function apiRequest<T>(endpoint: string, options?: RequestInit): Pr
       } catch {
         errorMessage = response.statusText || errorMessage
       }
-      // Les écritures de la banque de questions demandent un compte Iozy
+      // Les écritures de la banque de questions sont réservées
       // (server/config/writeGuard.js) : un message lisible si le serveur n'en
       // donne pas.
       if (response.status === 401 && !errorData?.error) {

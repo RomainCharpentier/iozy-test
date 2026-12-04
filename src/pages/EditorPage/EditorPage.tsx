@@ -69,7 +69,7 @@ export default function EditorPage() {
         <EmptyState
           icon={Lock}
           title="Réservé à l’éditeur de la banque"
-          detail="Les extraits et leurs réponses ne se montrent qu’à qui les écrit : connecte-toi à ton compte Iozy pour en ajouter ou en modifier."
+          detail="Les extraits et leurs réponses ne se montrent qu’à qui les écrit : l’édition de la banque est réservée."
           action={
             canSignIn ? (
               <a className={`${ds.btn} ${ds.btnPrimary}`} href="/">

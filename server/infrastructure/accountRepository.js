@@ -1,0 +1,115 @@
+/**
+ * Infrastructure - Les comptes du jeu et leurs sessions : `{ accounts: [], sessions: [] }`.
+ * Fichier : `ACCOUNTS_FILE` (tests), sinon `data/accounts.json` (gitignoré).
+ * Mêmes garanties que les autres fichiers (`jsonFile.js`). Les sessions expirées sont
+ * retirées à chaque écriture et ignorées à la lecture.
+ */
+import { randomUUID } from 'node:crypto';
+import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
+import { dataFilePath } from './dataFile.js';
+import { SESSION_DAYS, newSessionToken, pseudoKeyOf, sessionTokenHash } from '../domain/account.js';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function getAccountsFile() {
+  return dataFilePath('ACCOUNTS_FILE', 'accounts.json');
+}
+
+export class PseudoTakenError extends Error {
+  constructor() {
+    super('Ce pseudo est déjà pris.');
+    this.name = 'PseudoTakenError';
+  }
+}
+
+const withWriteLock = createWriteLock();
+
+function isData(d) {
+  return d !== null && typeof d === 'object' && Array.isArray(d.accounts) && Array.isArray(d.sessions);
+}
+
+async function readAll() {
+  return readJsonFile(getAccountsFile(), {
+    empty: () => ({ accounts: [], sessions: [] }),
+    isValid: isData,
+    label: 'Fichier des comptes illisible',
+  });
+}
+
+async function writeAll(data, now = Date.now()) {
+  await writeJsonFile(getAccountsFile(), {
+    accounts: data.accounts,
+    sessions: data.sessions.filter(s => s.expiresAt > now),
+  });
+}
+
+export async function findAccountByPseudo(pseudo) {
+  const key = pseudoKeyOf(pseudo);
+  return (await readAll()).accounts.find(a => a.pseudoKey === key) ?? null;
+}
+
+export async function findAccountById(id) {
+  return (await readAll()).accounts.find(a => a.id === id) ?? null;
+}
+
+/** Crée un compte ; PseudoTakenError si le pseudo (à la casse et aux accents près) existe */
+export function createAccount({ pseudo, passwordHash, avatar }, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    const pseudoKey = pseudoKeyOf(pseudo);
+    if (data.accounts.some(a => a.pseudoKey === pseudoKey)) throw new PseudoTakenError();
+    const at = new Date(now).toISOString();
+    const account = { id: randomUUID(), pseudo, pseudoKey, passwordHash, avatar, createdAt: at, updatedAt: at };
+    await writeAll({ ...data, accounts: [...data.accounts, account] }, now);
+    return account;
+  });
+}
+
+/** Change le pseudo et/ou l'avatar ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
+export function updateAccount(id, { pseudo, avatar }, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    const index = data.accounts.findIndex(a => a.id === id);
+    if (index < 0) return null;
+    const next = { ...data.accounts[index], updatedAt: new Date(now).toISOString() };
+    if (pseudo !== undefined) {
+      const pseudoKey = pseudoKeyOf(pseudo);
+      if (data.accounts.some(a => a.id !== id && a.pseudoKey === pseudoKey)) throw new PseudoTakenError();
+      next.pseudo = pseudo;
+      next.pseudoKey = pseudoKey;
+    }
+    if (avatar !== undefined) next.avatar = avatar;
+    const accounts = [...data.accounts];
+    accounts[index] = next;
+    await writeAll({ ...data, accounts }, now);
+    return next;
+  });
+}
+
+/** Ouvre une session ; renvoie `{ token, expiresAt }` (le jeton n'est gardé qu'en empreinte) */
+export function createSession(accountId, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    const token = newSessionToken();
+    const expiresAt = now + SESSION_DAYS * DAY_MS;
+    await writeAll({ ...data, sessions: [...data.sessions, { tokenHash: sessionTokenHash(token), accountId, expiresAt }] }, now);
+    return { token, expiresAt };
+  });
+}
+
+/** Le compte d'un jeton de session encore valide, ou null */
+export async function findSessionAccount(token, now = Date.now()) {
+  const data = await readAll();
+  const tokenHash = sessionTokenHash(token);
+  const session = data.sessions.find(s => s.tokenHash === tokenHash && s.expiresAt > now);
+  if (!session) return null;
+  return data.accounts.find(a => a.id === session.accountId) ?? null;
+}
+
+export function deleteSession(token, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    const tokenHash = sessionTokenHash(token);
+    await writeAll({ ...data, sessions: data.sessions.filter(s => s.tokenHash !== tokenHash) }, now);
+  });
+}

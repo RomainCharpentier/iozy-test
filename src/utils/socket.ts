@@ -95,6 +95,8 @@ export const connectSocket = (): Socket => {
   const s = io(socketUrl, {
     path: socketPath,
     transports: ['websocket', 'polling'],
+    // Le cookie de session du compte accompagne la poignée de main (voir lib/account)
+    withCredentials: true,
     reconnection: true,
     reconnectionAttempts: Infinity,
     reconnectionDelay: 1000,

@@ -2,7 +2,7 @@ import styles from '@/pages/HomePage/HomeMenu.module.scss'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Play } from 'lucide-react'
+import { ChevronRight, Library, Play } from 'lucide-react'
 import { LogoMark } from '@/components/common/Logo'
 import Equalizer from '@/components/common/Equalizer'
 import { soundManager } from '@/utils/sounds'
@@ -130,6 +130,11 @@ export default function HomeMenu({
             </span>
             <Equalizer bars={5} className={styles.quickEq} />
           </button>
+          <Link to="/packs" className={styles.packLink} data-testid="home-packs">
+            <Library size={16} aria-hidden="true" />
+            Ou choisis un pack : des sélections toutes prêtes
+            <ChevronRight size={16} aria-hidden="true" />
+          </Link>
         </div>
 
         <form

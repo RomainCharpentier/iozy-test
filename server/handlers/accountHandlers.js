@@ -1,0 +1,188 @@
+/**
+ * Gestionnaires REST - Les comptes du jeu (un compte par app, rien de commun avec IozyCore).
+ *
+ *   POST  /api/account/signup  { pseudo, password, avatar? } → 201 { account }, pose le cookie
+ *   POST  /api/account/login   { pseudo, password }          → { account }, pose le cookie
+ *   POST  /api/account/logout                                → 204, retire le cookie
+ *   GET   /api/account/me                                    → { account } (null sans session)
+ *   PATCH /api/account/me      { pseudo?, avatar? }          → { account }
+ *
+ * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
+ * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
+ * même adresse : 429 pendant 15 min. `lookupAccount(cookie)` sert aux salons et aux soirées.
+ */
+import {
+  SESSION_COOKIE, SESSION_DAYS, hashPassword, isValidPassword, normalizePseudo,
+  sessionTokenFromCookie, toPublicAccount, verifyPassword, PASSWORD_MIN, PSEUDO_MIN, PSEUDO_MAX,
+} from '../domain/account.js';
+import {
+  PseudoTakenError, createAccount, createSession, deleteSession, findAccountByPseudo,
+  findSessionAccount, updateAccount,
+} from '../infrastructure/accountRepository.js';
+import { normalizeAvatar } from './validation.js';
+import { DEFAULT_AVATAR } from '../domain/room.js';
+
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILURES = 10;
+const MESSAGES = {
+  pseudo: `Pseudo de ${PSEUDO_MIN} à ${PSEUDO_MAX} caractères : lettres, chiffres, espace, point, tiret.`,
+  password: `Mot de passe d’au moins ${PASSWORD_MIN} caractères.`,
+  taken: 'Ce pseudo est déjà pris.',
+  wrong: 'Pseudo ou mot de passe incorrect.',
+  throttled: 'Trop d’essais. Réessaie dans quelques minutes.',
+  signedOut: 'Tu n’es pas connecté.',
+  json: 'Le corps de la requête doit être du JSON.',
+};
+
+/** Le compte d'un en-tête Cookie : `{ id }`, sinon null (jamais d'erreur) */
+export async function lookupAccount(cookie) {
+  const token = sessionTokenFromCookie(cookie);
+  if (!token) return null;
+  try {
+    const account = await findSessionAccount(token);
+    return account ? { id: account.id } : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * @param basePath le préfixe du site (chemin du cookie)
+ * @param now      horloge injectable (tests)
+ */
+export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
+  const failures = new Map(); // adresse → { count, until }
+
+  function throttled(ip) {
+    const entry = failures.get(ip);
+    if (!entry) return false;
+    if (entry.until <= now()) {
+      failures.delete(ip);
+      return false;
+    }
+    return entry.count >= LOGIN_MAX_FAILURES;
+  }
+
+  function recordFailure(ip) {
+    const entry = failures.get(ip);
+    if (!entry || entry.until <= now()) failures.set(ip, { count: 1, until: now() + LOGIN_WINDOW_MS });
+    else entry.count += 1;
+  }
+
+  function cookieOptions(req) {
+    const secure = req.secure || req.get('x-forwarded-proto') === 'https';
+    return `Path=${basePath || '/'}; HttpOnly; SameSite=Lax${secure ? '; Secure' : ''}`;
+  }
+
+  function setSessionCookie(req, res, token) {
+    res.append('Set-Cookie', `${SESSION_COOKIE}=${token}; Max-Age=${SESSION_DAYS * 24 * 60 * 60}; ${cookieOptions(req)}`);
+  }
+
+  function clearSessionCookie(req, res) {
+    res.append('Set-Cookie', `${SESSION_COOKIE}=; Max-Age=0; ${cookieOptions(req)}`);
+  }
+
+  function readBody(req, res) {
+    if (!req.is('application/json')) {
+      res.status(415).json({ error: MESSAGES.json });
+      return null;
+    }
+    return req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+  }
+
+  async function currentAccount(req) {
+    const token = sessionTokenFromCookie(req.get('cookie'));
+    return token ? { token, account: await findSessionAccount(token, now()) } : { token: null, account: null };
+  }
+
+  async function signup(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const pseudo = normalizePseudo(body.pseudo);
+    if (!pseudo) return res.status(400).json({ error: MESSAGES.pseudo, field: 'pseudo' });
+    if (!isValidPassword(body.password)) return res.status(400).json({ error: MESSAGES.password, field: 'password' });
+    try {
+      const account = await createAccount({
+        pseudo,
+        passwordHash: await hashPassword(body.password),
+        avatar: normalizeAvatar(body.avatar, DEFAULT_AVATAR),
+      }, now());
+      const { token } = await createSession(account.id, now());
+      setSessionCookie(req, res, token);
+      res.status(201).json({ account: toPublicAccount(account) });
+    } catch (error) {
+      if (error instanceof PseudoTakenError) return res.status(409).json({ error: MESSAGES.taken, field: 'pseudo' });
+      throw error;
+    }
+  }
+
+  async function login(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const ip = req.ip || 'inconnue';
+    if (throttled(ip)) return res.status(429).json({ error: MESSAGES.throttled });
+    const pseudo = normalizePseudo(body.pseudo);
+    const account = pseudo ? await findAccountByPseudo(pseudo) : null;
+    // Même travail et même réponse que le pseudo existe ou non
+    const ok = await verifyPassword(
+      typeof body.password === 'string' ? body.password : '',
+      account?.passwordHash ?? 'scrypt$AAAAAAAAAAAAAAAAAAAAAA$' + 'A'.repeat(86)
+    );
+    if (!account || !ok) {
+      recordFailure(ip);
+      return res.status(401).json({ error: MESSAGES.wrong });
+    }
+    failures.delete(ip);
+    const { token } = await createSession(account.id, now());
+    setSessionCookie(req, res, token);
+    res.json({ account: toPublicAccount(account) });
+  }
+
+  async function logout(req, res) {
+    const token = sessionTokenFromCookie(req.get('cookie'));
+    if (token) await deleteSession(token, now());
+    clearSessionCookie(req, res);
+    res.status(204).end();
+  }
+
+  async function me(req, res) {
+    const { token, account } = await currentAccount(req);
+    // Un cookie qui ne mène plus à rien (session expirée) est retiré
+    if (token && !account) clearSessionCookie(req, res);
+    res.set('Cache-Control', 'no-store');
+    res.json({ account: account ? toPublicAccount(account) : null });
+  }
+
+  async function update(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    const change = {};
+    if (body.pseudo !== undefined) {
+      const pseudo = normalizePseudo(body.pseudo);
+      if (!pseudo) return res.status(400).json({ error: MESSAGES.pseudo, field: 'pseudo' });
+      change.pseudo = pseudo;
+    }
+    if (body.avatar !== undefined) {
+      const avatar = normalizeAvatar(body.avatar, null);
+      if (!avatar) return res.status(400).json({ error: 'Avatar invalide.', field: 'avatar' });
+      change.avatar = avatar;
+    }
+    try {
+      const next = await updateAccount(account.id, change, now());
+      res.json({ account: toPublicAccount(next) });
+    } catch (error) {
+      if (error instanceof PseudoTakenError) return res.status(409).json({ error: MESSAGES.taken, field: 'pseudo' });
+      throw error;
+    }
+  }
+
+  /** Une erreur inattendue devient un 500 lisible, jamais un crash */
+  const safe = fn => (req, res) => fn(req, res).catch(error => {
+    console.error('[compte]', error);
+    if (!res.headersSent) res.status(500).json({ error: 'Erreur serveur.' });
+  });
+
+  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update) };
+}
