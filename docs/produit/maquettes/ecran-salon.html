@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Écran de salon — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .tv { font-size: 28px; }
+  .tv .tvbar { display:flex; align-items:center; gap:28px; padding:40px 64px 0; }
+  .tv .h1 { font-size: 96px; }
+  .tv .big2 { font-size: 56px; font-weight: 800; letter-spacing:-.02em; }
+  .tv .label2 { font-size: 22px; font-weight: 800; letter-spacing:.12em; color: var(--dim); }
+  .tv .prow { padding: 14px 18px; gap: 18px; font-size: 30px; border-radius: 20px; }
+  .tv .prow .sub { font-size: 20px; }
+  .tv .av { width: 64px; height: 64px; font-size: 34px; }
+  .tv .segs i { height: 10px; }
+  .ticker { display:flex; gap:16px; align-items:center; padding:16px 26px; border-radius:22px; background:var(--ok-tint); border:1px solid rgba(143,227,136,.4); font-size:30px; font-weight:700; }
+  .code-tv { font-family: ui-monospace, Consolas, monospace; font-size: 120px; font-weight: 800; letter-spacing: .14em; color: var(--accent); line-height:1; }
+  .vid { border-radius: 26px; background: linear-gradient(135deg, #3b2a6b, #c2416f 60%, #ffcf5c); display:grid; place-items:center; color: rgba(255,255,255,.85); font-size: 30px; font-weight: 700; position:relative; overflow:hidden; }
+  .vid::after { content:''; position:absolute; inset:0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 50%); }
+  .pad-ctl { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  .pad-ctl .btn { height:64px; flex-direction:column; gap:4px; font-size:13px; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>L'écran de salon</h1>
+<p>Pour les soirées où tout le monde est dans la même pièce : <b>la télé joue l'extrait et affiche la partie, les téléphones ne servent qu'à répondre</b>. Un seul lecteur règle à la fois la cacophonie de cinq téléphones, le départ décalé de chaque appareil (qui fausse le score à la rapidité) et la place de celui qui regarde sans jouer. Propositions liées : <span class="tag ids">N-03</span><span class="tag ids">A-01 rapidité</span><span class="tag ids">A-07 QR</span><span class="tag ids">N-07 soirée</span><span class="tag ids">DR-05 son sur chaque appareil</span><span class="tag ids">DR-10 animateur</span>. Fiche : <a href="../conception/07-fiches-de-conception.md">conception/07</a>, UX-04. Scénario : <a href="../conception/04-parcours-en-maquettes.md">conception/04</a>, S3.</p>
+<p class="note">Rien de cet écran n'existe aujourd'hui : il n'y a pas de rôle « écran » ni « spectateur », chaque client lit l'extrait (vérifié dans <code>QuestionCard</code> et <code>components/media/players</code>). Les captures « Avant » sont donc celles de la manche ordinaire, dans <a href="manche.html">Manche</a>.</p>
+
+<h2><span class="tag wf">Fil de fer</span> Comment la télé rejoint le salon</h2>
+<div class="row">
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Salon de l'hôte, sur l'ordinateur branché à la télé</div>
+      <div class="box" style="height:90px">« Ouvrir l'écran de salon » → plein écran<br><span class="wf-note">l'hôte joue alors sur son téléphone (même compte / même playerId)</span></div>
+      <div class="box grow" style="font-size:22px">ÉCRAN : QR + code + joueurs</div>
+    </div></div></div>
+    <figcaption><b>A · L'ordinateur de l'hôte devient l'écran.</b> Un bouton, un onglet plein écran. L'hôte continue sur son téléphone en scannant le QR. Le cas le plus courant : un portable branché en HDMI.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:140px;font-size:22px">Télé (navigateur) : <b>/test/ecran</b><br>affiche « 4821 »</div>
+      <div class="box" style="height:110px">Téléphone de l'hôte, dans le salon :<br>« Écran de salon » → saisir 4821</div>
+      <div class="box grow">La télé passe en écran du salon K7QF2M</div>
+    </div></div></div>
+    <figcaption><b>B · Un appareil à part se jumelle par code.</b> Pour une télé connectée, une tablette posée sur le meuble, un vieux portable. Aucun compte à saisir sur la télé.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:120px">Téléphone de l'hôte : bouton « Caster »</div>
+      <div class="box grow">Chromecast / AirPlay : l'app « récepteur » tourne sur la télé</div>
+      <div class="wf-note">SDK propriétaires, application à faire certifier, HTTPS obligatoire sur le NAS…</div>
+    </div></div></div>
+    <figcaption><b>C · Diffusion native (Cast, AirPlay).</b> Le geste le plus familier, mais une dépendance lourde et deux écosystèmes à maintenir.</figcaption>
+  </figure>
+</div>
+<div class="compare">
+  <div class="reco-box"><h4>A + B (recommandé)</h4><p>A d'abord (aucune saisie, réutilise l'onglet ouvert) ; B dès qu'une télé ou une tablette a son propre navigateur. Les deux reposent sur le même rôle « écran » côté serveur : B ne coûte qu'une page de jumelage.</p></div>
+  <div><h4>C · Cast</h4><p>Écarté pour l'instant : effort XL pour un gain de confort. Le mode « recopie d'écran » des télés couvre déjà le besoin avec A.</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> La télé (1920 × 1080, lisible à 3 mètres)</h2>
+<div class="row">
+<figure class="shot" id="ecran-attente">
+  <div class="device tv"><div class="screen tv">
+    <span class="glow g1" style="width:900px;height:900px"></span><span class="glow g2" style="width:800px;height:800px"></span>
+    <div class="flex g32" style="padding:90px 110px 0;align-items:flex-start">
+      <div class="col g24 grow">
+        <span class="label2">BLINDTEST · OPENINGS 2000 · SOIRÉE</span>
+        <span class="h1" style="font-weight:800;letter-spacing:-.03em;line-height:1">Prenez vos téléphones</span>
+        <span class="muted" style="font-size:34px;max-width:900px">Scannez le code, donnez votre nom, c'est tout. Le son sera sur la télé.</span>
+        <div class="flex g24 center mt24"><div class="qr" style="width:330px;padding:16px"></div><div class="col g8"><span class="label2">OU ALLEZ SUR</span><span style="font-size:40px;font-weight:800">nas.local/test</span><span class="label2 mt16">CODE</span><span class="code-tv">K7QF2M</span></div></div>
+      </div>
+      <div class="glass col g12" style="width:560px;padding:32px;border-radius:30px">
+        <div class="flex between center"><span class="label2">JOUEURS</span><span class="big2" style="font-size:44px">5</span></div>
+        <div class="prow"><span class="av">🦊</span><b>Romain</b><span class="badge acc" style="font-size:16px;margin-left:auto">anime</span></div>
+        <div class="prow"><span class="av">🎧</span><b>Léa</b></div>
+        <div class="prow"><span class="av">🎸</span><b>Hugo</b></div>
+        <div class="prow"><span class="av">🐼</span><b>Paul</b></div>
+        <div class="prow"><span class="av">🐱</span><b>Inès</b></div>
+        <div class="prow" style="opacity:.5"><span class="av" style="border:2px dashed var(--line-strong);background:none"></span><span>en attente…</span></div>
+        <span class="muted" style="font-size:22px;margin-top:8px">Romain lance quand tout le monde est là.</span>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Attente.</b> La télé fait le travail d'invitation : un QR de 330 px est lisible depuis le canapé. Romain a choisi d'<b>animer</b> (il connaît la banque, DR-10) : il apparaît mais ne marque pas.</figcaption>
+</figure>
+</div>
+<div class="row">
+<figure class="shot" id="ecran-manche">
+  <div class="device tv"><div class="screen tv">
+    <span class="glow g1" style="width:900px;height:900px"></span><span class="glow g2" style="width:800px;height:800px"></span>
+    <div class="tvbar">
+      <div class="col g8" style="width:640px"><span style="font-size:32px"><b>Question 4</b> <span class="muted">sur 10</span></span><div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <span class="grow"></span>
+      <span class="badge neutral" style="font-size:26px;padding:12px 22px">Anime · Opening</span>
+    </div>
+    <div class="flex g32" style="padding:30px 64px 0">
+      <div class="col center g32 grow" style="padding-top:30px">
+        <div class="ring-wrap" data-ring=".65" data-size="520"><span class="big" style="font-size:200px">13</span></div>
+        <div class="ticker"><span class="av" style="width:52px;height:52px;font-size:28px">🎸</span>Hugo a trouvé · 6,1 s</div>
+      </div>
+      <div class="glass col g8" style="width:600px;padding:28px;border-radius:30px">
+        <div class="flex between center"><span class="label2">CLASSEMENT</span><span class="badge ok" style="font-size:20px;padding:6px 14px">2 sur 4 ont trouvé</span></div>
+        <div class="prow found"><span class="av">🎧</span><div class="col"><b>Léa</b><span class="sub">trouvé · 2,8 s</span></div><span class="pts">418</span></div>
+        <div class="prow found"><span class="av">🎸</span><div class="col"><b>Hugo</b><span class="sub">trouvé · 6,1 s</span></div><span class="pts">383</span></div>
+        <div class="prow"><span class="av">🐼</span><div class="col"><b>Paul</b><span class="sub">cherche…</span></div><span class="pts">205</span></div>
+        <div class="prow"><span class="av">🐱</span><div class="col"><b>Inès</b><span class="sub">1 essai raté</span></div><span class="pts">196</span></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Manche en cours.</b> Le cadran fait 520 px, le chiffre 200 px : lisible de loin. Le bandeau vert « Hugo a trouvé » est le moment de tension du concept B de la <a href="manche.html">manche</a>, en grand. La vidéo reste cachée (comme aujourd'hui) jusqu'à la révélation.</figcaption>
+</figure>
+</div>
+<div class="row">
+<figure class="shot" id="ecran-revelation">
+  <div class="device tv"><div class="screen tv">
+    <span class="glow g1" style="width:900px;height:900px"></span><span class="glow g3" style="width:800px;height:800px"></span>
+    <div class="tvbar"><span style="font-size:32px"><b>Question 4</b> <span class="muted">sur 10</span></span><span class="grow"></span><span class="badge info" style="font-size:24px;padding:10px 20px"><i data-i="clock" data-s="22"></i>suivante dans 6 s</span></div>
+    <div class="flex g32" style="padding:30px 64px 0">
+      <div class="vid" style="width:1060px;height:596px">La vidéo de l'extrait continue ici</div>
+      <div class="col g16 grow">
+        <span class="label2">C'ÉTAIT</span>
+        <span class="big2" style="font-size:72px;line-height:1.02">Fullmetal Alchemist</span>
+        <span class="muted" style="font-size:28px">Opening 1 · Porno Graffitti · 2003</span>
+        <div class="col g8 mt16">
+          <div class="prow found"><span class="av">🎧</span><b>Léa</b><span class="sub" style="margin-left:auto">2,8 s</span><span class="pts" style="margin-left:18px">+112</span></div>
+          <div class="prow found"><span class="av">🎸</span><b>Hugo</b><span class="sub" style="margin-left:auto">6,1 s</span><span class="pts" style="margin-left:18px">+82</span></div>
+          <div class="prow found"><span class="av">🐱</span><b>Inès</b><span class="sub" style="margin-left:auto">9,4 s</span><span class="pts" style="margin-left:18px">+72</span></div>
+          <div class="prow"><span class="av">🐼</span><b>Paul</b><span class="sub" style="margin-left:auto">pas trouvé</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass flex g32 center" style="margin:40px 64px 0;padding:22px 34px;border-radius:26px;font-size:30px">
+      <span class="label2">CLASSEMENT</span>
+      <span><b>1.</b> Léa <b class="num">530</b></span><span><b>2.</b> Hugo <b class="num">465</b></span><span><b>3.</b> Inès <b class="num">268</b></span><span><b>4.</b> Paul <b class="num">205</b></span>
+      <span class="grow"></span><span class="badge acc" style="font-size:22px;padding:8px 16px">Léa : 65 points d’avance</span>
+    </div>
+  </div></div>
+  <figcaption><b>Révélation sur la télé.</b> La vidéo se dévoile en grand : c'est ce que la salle regarde ensemble. 8 s fixes (A-05), l'animateur peut avancer plus tôt. Léa marque 112 : 92 pour 2,8 s sur 20 s (100 − 60 × 2,8 / 20), + 20 parce qu'elle est la première (barème A-01).</figcaption>
+</figure>
+</div>
+<div class="row">
+<figure class="shot" id="ecran-podium">
+  <div class="device tv"><div class="screen tv">
+    <span class="glow g1" style="width:900px;height:900px"></span><span class="glow g3" style="width:800px;height:800px"></span>
+    <div class="col center g16" style="padding-top:70px;text-align:center">
+      <span class="label2">PARTIE 2 SUR LA SOIRÉE · OPENINGS 2000</span>
+      <span class="h1" style="font-weight:800;letter-spacing:-.03em">Léa gagne !</span>
+    </div>
+    <div class="flex g32" style="justify-content:center;align-items:flex-end;margin-top:40px">
+      <div class="col center g12"><span class="av xl" style="width:120px;height:120px;font-size:60px">🎸</span><b style="font-size:34px">Hugo</b><div class="card col center" style="width:260px;height:200px;justify-content:center;border-radius:26px 26px 0 0"><span class="big2">2</span><span class="muted">812 pts</span></div></div>
+      <div class="col center g12"><span class="av xl" style="width:150px;height:150px;font-size:76px;box-shadow:0 0 0 5px var(--amber)">🎧</span><b style="font-size:40px">Léa</b><div class="card col center" style="width:280px;height:280px;justify-content:center;border-radius:26px 26px 0 0;background:var(--accent-tint);border-color:var(--accent)"><span class="big2" style="font-size:80px">1</span><span class="muted">904 pts</span></div></div>
+      <div class="col center g12"><span class="av xl" style="width:110px;height:110px;font-size:56px">🐱</span><b style="font-size:34px">Inès</b><div class="card col center" style="width:260px;height:150px;justify-content:center;border-radius:26px 26px 0 0"><span class="big2">3</span><span class="muted">640 pts</span></div></div>
+      <div class="glass col g8" style="width:520px;padding:28px;border-radius:30px;margin-left:60px;align-self:center">
+        <span class="label2">LA SOIRÉE</span>
+        <div class="prow"><b>Léa</b><span class="sub">2 victoires</span><span class="pts">1 826</span></div>
+        <div class="prow"><b>Hugo</b><span class="sub">—</span><span class="pts">1 590</span></div>
+        <div class="prow"><b>Inès</b><span class="sub">—</span><span class="pts">1 213</span></div>
+        <div class="prow"><b>Paul</b><span class="sub">—</span><span class="pts">1 104</span></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Podium sur la télé, avec la soirée (N-07).</b> Le classement de la partie, et à droite celui de la soirée qui se cumule d'une partie à l'autre dans le même salon. Aujourd'hui « Rejouer » remet tous les scores à zéro (<code>restartGame</code>).</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Les téléphones : manette et animateur</h2>
+<div class="row">
+<figure class="shot" id="ecran-m-manette"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mgame col g12" style="padding:14px 16px 0">
+    <div class="flex between center"><span class="small"><b>4</b><span class="muted">/10</span></span><span class="badge info"><i data-i="clock" data-s="13"></i> 0:13</span><span class="badge neutral">196 pts · 4e</span></div>
+    <div class="banner info" style="padding:9px 12px"><i data-i="tv" data-s="16"></i><span class="small">Le son est sur la télé.</span></div>
+    <div class="flex center g8 small"><span class="dot ok"></span>Léa et Hugo ont trouvé</div>
+    <div style="height:150px"></div>
+    <div class="col g8">
+      <div class="flex between small"><span class="muted">Titre de l'anime</span><span class="tries"><i></i><i></i><i class="used"></i></span></div>
+      <div class="input focus" style="height:58px;font-size:19px">Full metal<span class="caret"></span></div>
+      <span class="btn primary lg block">Valider</span>
+      <span class="btn ghost block">Passer</span>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>Manette.</b> Pas de cadran ni de vidéo : on regarde la télé. Le champ et les essais sont gros et en bas, à portée du pouce. Tient sur 360 px de large sans défilement (critère de N-03).</figcaption></figure>
+
+<figure class="shot" id="ecran-m-manette-trouve"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g3"></span>
+  <div class="mgame col g16" style="padding:14px 16px 0">
+    <div class="flex between center"><span class="small"><b>4</b><span class="muted">/10</span></span><span class="badge info"><i data-i="clock" data-s="13"></i> 0:09</span><span class="badge neutral">196 pts · 4e</span></div>
+    <div class="col center g8" style="margin-top:90px;text-align:center">
+      <span class="av xl" style="background:var(--ok-tint);color:var(--ok)"><i data-i="check" data-s="44"></i></span>
+      <span class="h2">Trouvé ! +72</span>
+      <span class="small muted">3e à trouver · 9,4 s</span>
+      <span class="small muted mt16">Regarde la télé : la manche continue pour les autres.</span>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>Manette, trouvé.</b> Le joueur sait combien il a marqué et à quelle place ; il n'a plus rien à faire : il lève les yeux vers la télé.</figcaption></figure>
+
+<figure class="shot" id="ecran-m-animateur"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mgame col g12" style="padding:14px 16px 0">
+    <div class="flex between center"><span class="small"><b>Tu animes</b></span><span class="badge info">Question 4/10 · 0:09</span></div>
+    <div class="card col g4" style="padding:12px"><span class="tiny muted">RÉPONSE (toi seul la vois)</span><b>Fullmetal Alchemist</b><span class="tiny muted">Opening 1 · Porno Graffitti · 2003</span></div>
+    <div class="pad-ctl"><span class="btn"><i data-i="pause" data-s="18"></i>Pause</span><span class="btn"><i data-i="eye" data-s="18"></i>Révéler</span><span class="btn"><i data-i="skip" data-s="18"></i>Extrait suivant</span><span class="btn"><i data-i="volume" data-s="18"></i>Volume télé</span></div>
+    <span class="tiny muted" style="font-weight:800;letter-spacing:.08em;margin-top:4px">À TRANCHER</span>
+    <div class="card col g8" style="padding:12px">
+      <div class="flex center g8"><span class="av sm">🐼</span><b class="small">Paul</b><span class="small muted">a écrit</span></div>
+      <span>« Full metal alchimiste »</span>
+      <span class="tiny muted">Refusé (trop loin de la réponse). Tu l'acceptes ?</span>
+      <div class="flex g8"><span class="btn sm grow"><i data-i="check" data-s="14"></i>Accepter</span><span class="btn sm ghost grow">Laisser refusé</span></div>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>Animateur (DR-10).</b> L'hôte qui ne joue pas voit la réponse, pilote le rythme et tranche les refus contestables. Accepter ajoute aussi l'écriture aux alias de l'extrait (A-02), pour la prochaine fois.</figcaption></figure>
+</div>
+
+<h2><span class="tag etat">États</span> Jumelage et coupure</h2>
+<div class="row">
+<figure class="shot" id="ecran-jumelage">
+  <div class="device tv"><div class="screen tv">
+    <span class="glow g1" style="width:900px;height:900px"></span><span class="glow g2" style="width:800px;height:800px"></span>
+    <div class="col center g24" style="padding-top:200px;text-align:center">
+      <span class="tile-logo" style="width:110px;height:110px;border-radius:30px"></span>
+      <span class="label2">ÉCRAN DE SALON IOZYTEST</span>
+      <span class="code-tv" style="font-size:200px">4821</span>
+      <span class="muted" style="font-size:36px;max-width:1200px">Sur le téléphone de l'hôte, dans le salon : <b style="color:var(--text)">Écran de salon → Une autre télé</b>, puis saisissez ce code.</span>
+    </div>
+  </div></div>
+  <figcaption><b>Jumelage (concept B).</b> La télé ouvre <code>/test/ecran</code> et n'a rien à saisir : c'est le téléphone de l'hôte qui tape le code. Le code change toutes les 10 minutes.</figcaption>
+</figure>
+</div>
+<div class="row">
+<figure class="shot" id="ecran-coupure">
+  <div class="device tv"><div class="screen tv">
+    <span class="glow g2" style="width:800px;height:800px"></span>
+    <div class="tvbar" style="opacity:.35"><span style="font-size:32px"><b>Question 6</b> <span class="muted">sur 10</span></span></div>
+    <div class="col center g24" style="padding-top:150px;text-align:center">
+      <span class="av xl" style="width:150px;height:150px;background:var(--warn-tint);color:var(--amber)"><i data-i="wifi" data-s="70"></i></span>
+      <span class="big2" style="font-size:80px">Partie en pause</span>
+      <span class="muted" style="font-size:36px;max-width:1300px">L'écran a perdu le serveur. Il reprend tout seul dès que le réseau revient ; la manche en cours sera rejouée depuis le début.</span>
+    </div>
+  </div></div>
+  <figcaption><b>L'écran se déconnecte.</b> Puisqu'il est le seul à jouer le son, la partie ne peut pas continuer sans lui : le serveur suspend le chrono (contrairement à un joueur, dont l'absence ne bloque personne). Les manettes affichent « Pause : la télé s'est déconnectée ».</figcaption>
+</figure>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) Avec un seul lecteur, le score à la rapidité devient <b>juste</b> : le temps part du même instant pour tous. C'est un argument pour livrer N-03 peu après A-01. (2) L'animateur a besoin de voir la réponse : un troisième rôle, pas un joueur caché. Il donne une issue propre à DR-10 (l'hôte qui connaît la banque). (3) L'écran déconnecté doit <b>mettre en pause</b> la partie : nouvel état pour la machine à états (F-05). (4) La manette n'a pas besoin du cadran : l'interface téléphone devient plus simple que celle d'aujourd'hui. Repris dans <a href="../conception/01-revision-de-l-audit.md">conception/01</a>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

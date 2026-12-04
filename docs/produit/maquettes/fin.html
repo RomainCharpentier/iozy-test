@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fin de partie — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .pod { display:flex; gap:14px; align-items:flex-end; justify-content:center; }
+  .pod .step { width:150px; border-radius:20px 20px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--surface); border:1px solid var(--line); border-bottom:0; }
+  .pod .step b { font-size:40px; font-weight:800; line-height:1; } .pod .step span { font-size:13px; color:var(--dim); }
+  .pod .first { background:var(--accent-tint); border-color:var(--accent); }
+  .moment { display:flex; gap:12px; align-items:center; padding:12px 14px; border-radius:14px; background:var(--surface2); }
+  .moment .ic { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; flex:none; }
+  .rec td .thumb { width:86px; font-size:15px; border-radius:9px; }
+  .who { display:flex; }
+  .who .av { margin-left:-6px; border:2px solid var(--surface); }
+  .story { border-radius:26px; padding:26px 22px; background: linear-gradient(160deg, #2a1640, #0e0f1f 55%, #0f3a44); color:#eef0ff; display:flex; flex-direction:column; gap:12px; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Fin de partie</h1>
+<p>Le moment qu'on raconte le lendemain. Aujourd'hui la partie se termine sur un podium et trois boutons ; la cible y ajoute ce qui s'est passé (les moments, chaque extrait, la soirée) et une suite évidente. Propositions liées : <span class="tag ids">A-04 récapitulatif</span><span class="tag ids">N-07 soirée</span><span class="tag ids">N-05 défi</span><span class="tag ids">A-02 alias</span><span class="tag ids">D-03 apports</span><span class="tag ids">N-02 mémoire</span>. Fiche : <a href="../conception/07-fiches-de-conception.md">conception/07</a>, UX-05.</p>
+
+<h2><span class="tag avant">Avant</span> Ce qui existe (capture du 2026-12-03)</h2>
+<div class="row">
+  <figure class="shot"><img src="actuel/podium.png" alt="Podium actuel"><figcaption><b>Podium actuel</b> (partie de 2 extraits contre un robot de test). Clair et festif. Manquent : ce que chaque extrait était (on ne peut pas réécouter celui qu'on a raté), la vitesse de chacun, le cumul de la soirée (« Rejouer » remet tout à zéro), une façon de garder ou partager le résultat. Les scores en « 0 / 2 » se lisent comme une note scolaire.</figcaption></figure>
+</div>
+
+<h2><span class="tag wf">Fil de fer</span> Trois concepts</h2>
+<div class="row">
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16 center" style="height:100%">
+      <div class="box" style="height:80px;width:600px;font-size:22px">X l'emporte</div>
+      <div class="box" style="height:240px;width:600px">Podium (points de rapidité)</div>
+      <div class="box" style="height:60px;width:600px">Ta ligne</div>
+      <div class="box" style="height:60px;width:600px">Rejouer · Changer de pack · Quitter</div>
+    </div></div></div>
+    <figcaption><b>A · Conservateur.</b> Le podium actuel, avec les nouveaux points. Rien de plus.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="flex g16 grow">
+        <div class="col g16 grow"><div class="box" style="height:70px;font-size:22px">Léa gagne</div><div class="box grow">Podium + ta ligne</div><div class="box" style="height:56px">Rejouer · Changer de pack · Partager</div></div>
+        <div class="col g16" style="width:380px"><div class="box" style="height:150px">LA SOIRÉE (cumul du salon)</div><div class="box grow">MOMENTS<br>plus rapide · personne n'a trouvé · remontée</div></div>
+      </div>
+      <div class="box" style="height:90px">↓ Récapitulatif : les 10 extraits, qui a trouvé, en combien, Réécouter</div>
+    </div></div></div>
+    <figcaption><b>B · Optimisé : podium, moments, récap.</b> Le podium d'abord, puis ce qui se raconte ; le récapitulatif juste dessous. <span class="tag reco">Recommandé</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:60px">Léa gagne</div>
+      <div class="box grow" style="font-size:20px">La course : une courbe par joueur, manche après manche<br><span class="wf-note">rejouée en accéléré, 10 s</span></div>
+      <div class="box" style="height:60px">Moments · Rejouer · Partager</div>
+    </div></div></div>
+    <figcaption><b>C · Ambitieux : la course rejouée.</b> Le classement manche par manche, animé : on voit les remontées. Spectaculaire sur l'écran de salon.</figcaption>
+  </figure>
+</div>
+<div class="compare">
+  <div><h4>A</h4><p>− Laisse le joueur sans réponse à « c'était quoi, le 4 ? » ; la fin reste un cul-de-sac.</p></div>
+  <div class="reco-box"><h4>B · Optimisé (recommandé)</h4><p>+ Chaque partie produit une histoire et un objet à revoir (A-04) ; le cumul (N-07) donne une raison de rejouer.<br>+ Tout se calcule avec ce que le serveur sait déjà en fin de partie (réponses, temps avec A-01).<br>Effort M.</p></div>
+  <div><h4>C</h4><p>+ Très fort à la télé.<br>− Une animation à soigner, peu utile sur téléphone. <b>À ajouter à B sur l'écran de salon</b>, plus tard.</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Podium et moments, concept B</h2>
+<div class="row">
+<figure class="shot" id="fin-podium">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g3"></span>
+    <div style="text-align:center;padding-top:12px" class="small"><b>iozy<span class="accent">test</span></b> · Openings 2000</div>
+    <div class="flex g24" style="padding:18px 40px 0">
+      <div class="col g16 grow center">
+        <span class="small accent" style="font-weight:800;letter-spacing:.1em">PARTIE 2 DE LA SOIRÉE · 10 EXTRAITS</span>
+        <h1 style="font-size:62px">Léa gagne !</h1>
+        <div class="pod mt8">
+          <div class="col center g8"><span class="av lg">🎸</span><b>Hugo</b><div class="step" style="height:130px"><b>2</b><span>812 pts</span></div></div>
+          <div class="col center g8"><span class="av xl" style="box-shadow:0 0 0 4px var(--amber)">🎧</span><b>Léa</b><div class="step first" style="height:180px"><b>1</b><span>904 pts</span></div></div>
+          <div class="col center g8"><span class="av lg">🦊</span><b>Romain</b><div class="step" style="height:100px"><b>3</b><span>788 pts</span></div></div>
+        </div>
+        <div class="prow me" style="width:520px;margin-top:-2px"><span class="small muted">3e</span><span class="av sm ring">🦊</span><b>Romain · toi</b><span class="sub">7 trouvés sur 10 · 6,9 s en moyenne</span><span class="pts">788</span></div>
+        <div class="flex g8 mt8"><span class="btn primary lg"><i data-i="redo" data-s="18"></i>Rejouer</span><span class="btn lg"><i data-i="layers" data-s="18"></i>Changer de pack</span><span class="btn lg"><i data-i="share" data-s="18"></i>Partager</span></div>
+        <span class="tiny muted">Rejouer : 10 autres extraits d'Openings 2000, mêmes joueurs, la soirée continue.</span>
+      </div>
+      <div class="col g16" style="width:380px">
+        <div class="card col g8">
+          <div class="flex between center"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LA SOIRÉE</span><span class="badge neutral">2 parties</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="av sm">🎧</span><b>Léa</b><span class="badge acc"><i data-i="crown" data-s="11"></i>×2</span><span class="pts">1 826</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="av sm">🎸</span><b>Hugo</b><span class="pts">1 590</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="av sm">🦊</span><b>Romain</b><span class="pts">1 412</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="av sm">🐼</span><b>Paul</b><span class="pts">1 104</span></div>
+        </div>
+        <div class="card col g8">
+          <span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LES MOMENTS</span>
+          <div class="moment"><span class="ic" style="background:var(--accent-tint);color:var(--accent)"><i data-i="bolt"></i></span><div class="col"><b class="small">Éclair : Léa en 1,9 s</b><span class="tiny muted">sur Naruto, opening 4</span></div></div>
+          <div class="moment"><span class="ic" style="background:var(--warn-tint);color:var(--amber)"><i data-i="eye"></i></span><div class="col"><b class="small">Personne n'a trouvé</b><span class="tiny muted">Paranoia Agent, l'extrait 6</span></div></div>
+          <div class="moment"><span class="ic" style="background:var(--ok-tint);color:var(--ok)"><i data-i="star"></i></span><div class="col"><b class="small">Remontée : Hugo, de 5e à 2e</b><span class="tiny muted">4 extraits trouvés d'affilée</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex center g8 small muted" style="position:absolute;bottom:18px;left:0;right:0;justify-content:center"><i data-i="chev" data-s="14" style="transform:rotate(90deg)"></i>Les 10 extraits, en dessous</div>
+    <span class="pin" style="left:930px;top:84px">1</span><span class="pin" style="left:930px;top:330px">2</span><span class="pin" style="left:254px;top:572px">3</span><span class="pin" style="left:610px;top:772px">4</span>
+  </div></div>
+  <figcaption><b>Fin de partie, hôte au bureau.</b>
+    <ol><li>La soirée (N-07) : le cumul du salon, partie après partie.</li><li>Les moments : trois phrases calculées (le plus rapide, l'extrait que personne n'a trouvé, la plus grosse remontée). Elles nourrissent aussi le partage.</li><li>« Rejouer » garde le pack et la soirée, et évite les extraits déjà joués (le serveur le fait déjà).</li><li>Le récapitulatif est sur la même page, juste en dessous (pas un écran de plus).</li></ol>
+  </figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Le récapitulatif (A-04)</h2>
+<div class="row">
+<figure class="shot" id="fin-recap">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="pad col g12">
+      <div class="flex between center"><b class="h2">Les 10 extraits</b><div class="flex g8"><span class="seg"><span class="on">Tous</span><span>Ceux que j'ai ratés <b>3</b></span></span></div></div>
+      <table class="t rec">
+        <thead><tr><th></th><th>#</th><th>Réponse</th><th>Qui a trouvé</th><th>Le plus rapide</th><th>Toi</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="thumb t2">忍</span></td><td>1</td><td><b>Naruto</b><br><span class="small muted">Opening 4 · Asian Kung-Fu Generation</span></td><td><div class="who"><span class="av sm">🎧</span><span class="av sm">🎸</span><span class="av sm">🦊</span><span class="av sm">🐼</span></div></td><td>Léa · 1,9 s</td><td><span class="badge ok">3,2 s · +90</span></td><td><span class="btn sm"><i data-i="play" data-s="13"></i>Réécouter</span></td></tr>
+          <tr><td><span class="thumb">⚔</span></td><td>2</td><td><b>Bleach</b><br><span class="small muted">Opening 1 · Orange Range</span></td><td><div class="who"><span class="av sm">🎸</span><span class="av sm">🦊</span></div></td><td>Hugo · 4,4 s</td><td><span class="badge ok">5,0 s · +85</span></td><td><span class="btn sm"><i data-i="play" data-s="13"></i>Réécouter</span></td></tr>
+          <tr class="sel"><td><span class="thumb t4">🌸</span></td><td>3</td><td><b>Fruits Basket</b><br><span class="small muted">Opening · Ritsuko Okazaki</span></td><td><div class="who"><span class="av sm">🎧</span></div></td><td>Léa · 11,0 s</td><td><span class="badge bad">raté · « Furuba »</span></td><td><span class="btn sm"><i data-i="play" data-s="13"></i>Réécouter</span></td></tr>
+          <tr><td><span class="thumb t5">🐉</span></td><td>4</td><td><b>Fullmetal Alchemist</b><br><span class="small muted">Opening 1 · Porno Graffitti</span></td><td><div class="who"><span class="av sm">🎧</span><span class="av sm">🎸</span><span class="av sm">🦊</span></div></td><td>Léa · 2,8 s</td><td><span class="badge ok">9,4 s · +72</span></td><td><span class="btn sm"><i data-i="play" data-s="13"></i>Réécouter</span></td></tr>
+          <tr><td><span class="thumb t3">🎌</span></td><td>5</td><td><b>Death Note</b><br><span class="small muted">Opening 1 · Nightmare</span></td><td><div class="who"><span class="av sm">🎸</span><span class="av sm">🐼</span><span class="av sm">🦊</span><span class="av sm">🎧</span></div></td><td>Hugo · 2,1 s</td><td><span class="badge ok">4,0 s · +88</span></td><td><span class="btn sm"><i data-i="play" data-s="13"></i>Réécouter</span></td></tr>
+          <tr><td><span class="thumb t6">🌀</span></td><td>6</td><td><b>Paranoia Agent</b><br><span class="small muted">Opening · Susumu Hirasawa</span></td><td><span class="small muted">personne</span></td><td>—</td><td><span class="badge neutral">passé</span></td><td><span class="btn sm"><i data-i="play" data-s="13"></i>Réécouter</span></td></tr>
+        </tbody>
+      </table>
+      <span class="small muted">… et 4 autres extraits.</span>
+      <div class="flex g8 small muted center"><i data-i="lock" data-s="14"></i>Pour l'hôte : <span class="accent">ajouter des extraits à un pack</span> · <span class="accent">corriger une réponse</span></div>
+    </div>
+    <div class="toast" style="right:40px;bottom:30px"><span class="eqbars" data-n="4"></span><div class="col"><b>Fruits Basket</b><span class="tiny muted">lecture de l'extrait, au départ joué</span></div><span class="icon-btn" style="width:32px;height:32px"><i data-i="pause" data-s="14"></i></span></div>
+  </div></div>
+  <figcaption><b>Le récapitulatif.</b> Chaque extrait, qui l'a trouvé (avatars dans l'ordre d'arrivée), le plus rapide, ta réponse. « Réécouter » rejoue l'extrait <b>au même départ</b> que pendant la partie (la <code>startFraction</code> est connue). La ligne de l'extrait raté est surlignée ; le filtre « Ceux que j'ai ratés » sert à apprendre.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Sur téléphone</h2>
+<div class="row">
+<figure class="shot" id="fin-m-podium"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g3"></span>
+  <div class="col g12 center" style="padding:26px 18px 0;text-align:center">
+    <span class="tiny accent" style="font-weight:800;letter-spacing:.1em">PARTIE TERMINÉE</span>
+    <h1 style="font-size:36px">Tu finis 2e</h1>
+    <span class="small muted">812 points · 8 trouvés sur 10 · Léa gagne</span>
+    <div class="pod mt8" style="gap:8px">
+      <div class="col center g4"><span class="av ring">🎸</span><div class="step" style="width:92px;height:80px"><b style="font-size:28px">2</b><span>812</span></div></div>
+      <div class="col center g4"><span class="av lg" style="box-shadow:0 0 0 3px var(--amber)">🎧</span><div class="step first" style="width:92px;height:110px"><b style="font-size:28px">1</b><span>904</span></div></div>
+      <div class="col center g4"><span class="av">🦊</span><div class="step" style="width:92px;height:60px"><b style="font-size:28px">3</b><span>788</span></div></div>
+    </div>
+  </div>
+  <div class="col g8" style="padding:14px 18px 0">
+    <div class="moment"><span class="ic" style="background:var(--accent-tint);color:var(--accent)"><i data-i="bolt"></i></span><div class="col" style="text-align:left"><b class="small">Ton meilleur : Bleach en 4,4 s</b><span class="tiny muted">le plus rapide sur cet extrait</span></div></div>
+    <div class="flex g8"><span class="btn block grow"><i data-i="eye" data-s="16"></i>Les extraits</span><span class="btn block grow"><i data-i="share" data-s="16"></i>Partager</span></div>
+    <div class="flex center g8 small muted" style="justify-content:center;margin-top:6px"><span class="eqbars" data-n="4" style="height:12px"></span>Romain choisit la suite…</div>
+  </div>
+</div></div>
+<figcaption><b>Fin, côté invité.</b> Sa place d'abord (« Tu finis 2e », ici Hugo), puis le podium. Un moment <b>personnel</b> plutôt que ceux de la salle. L'invité ne relance pas : il voit que l'hôte décide.</figcaption></figure>
+
+<figure class="shot" id="fin-m-extrait"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="btn sm ghost"><i data-i="left" data-s="14"></i>Les extraits</span><span class="small muted">3 / 10</span></div>
+  <div class="col g12" style="padding:14px 18px 0">
+    <div class="thumb t4" style="font-size:18px"><span class="flex center g8"><i data-i="play" data-s="22"></i>Réécouter</span></div>
+    <b class="h2">Fruits Basket</b>
+    <span class="small muted">Opening · « For Fruits Basket » · Ritsuko Okazaki · 2001</span>
+    <div class="card col g8" style="padding:14px">
+      <div class="flex between center small"><span>Tu as écrit</span><span class="badge bad">refusé</span></div>
+      <b>« Furuba »</b>
+      <span class="tiny muted">C'est le surnom courant de la série, mais il n'est pas dans les réponses acceptées : aucune tolérance aux fautes ne peut le rattraper.</span>
+    </div>
+    <div class="card col g8" style="padding:14px">
+      <b class="small">Ta réponse aurait dû compter ?</b>
+      <span class="tiny muted">L'hôte reçoit ta demande ; s'il l'accepte, ton écriture devient une réponse acceptée la prochaine fois (A-02). Les points de cette partie ne changent pas.</span>
+      <span class="btn sm">Proposer « Furuba »</span>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>Un extrait du récap, sur téléphone.</b> Réécouter, savoir ce que c'était, et contester une réponse refusée. La contestation alimente les alias (A-02) au lieu d'un débat oral sans suite.</figcaption></figure>
+
+<figure class="shot" id="fin-m-partage"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="col g12" style="padding:20px 22px 0">
+    <div class="story">
+      <span class="flex center g8" style="font-weight:800"><span class="tile-logo"></span><span>iozy<span style="color:#ff5c9a">test</span></span></span>
+      <span style="font-size:13px;opacity:.7;font-weight:700;letter-spacing:.08em">SOIRÉE DU 14 DÉCEMBRE · OPENINGS 2000</span>
+      <b style="font-size:34px;line-height:1.05">Léa gagne, encore.</b>
+      <div class="col g4" style="font-size:15px"><span>🥇 Léa · 904</span><span>🥈 Hugo · 812</span><span>🥉 Romain · 788</span></div>
+      <div style="height:1px;background:rgba(255,255,255,.15)"></div>
+      <span style="font-size:14px">⚡ Léa en 1,9 s sur Naruto</span>
+      <span style="font-size:14px">🌀 Personne n'a trouvé Paranoia Agent</span>
+      <span style="font-size:12px;opacity:.6">Défie-nous sur les mêmes extraits : nas.local/test/d/7f3a</span>
+    </div>
+  </div>
+  <div class="sheet col g12" style="padding-bottom:22px">
+    <b>Partager</b>
+    <div class="flex g16" style="justify-content:space-around"><div class="col center g4"><span class="av">💬</span><span class="tiny">Messages</span></div><div class="col center g4"><span class="av">📷</span><span class="tiny">Image</span></div><div class="col center g4"><span class="av"><i data-i="link" data-s="18"></i></span><span class="tiny">Lien défi</span></div><div class="col center g4"><span class="av"><i data-i="dots" data-s="18"></i></span><span class="tiny">Autres</span></div></div>
+  </div>
+</div></div>
+<figcaption><b>Partager.</b> Une image au format story générée à partir du podium et des moments, et un <b>lien de défi</b> (N-05) qui fait rejouer les mêmes extraits aux mêmes départs à quelqu'un qui n'était pas là. Le partage passe par la feuille native du téléphone.</figcaption></figure>
+</div>
+
+<h2><span class="tag etat">États</span> Garder les apports d'une soirée contributive</h2>
+<div class="row">
+<figure class="shot" id="fin-apports">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="scrim"></div>
+    <div class="modal col g12" style="left:240px;top:60px;width:800px">
+      <div class="flex between center"><b class="h2">Garder les apports de la soirée ?</b><span class="icon-btn"><i data-i="x"></i></span></div>
+      <span class="small muted">Tes amis ont apporté 10 extraits. Choisis ceux qui rejoignent ta banque ; les autres disparaissent à la fermeture du salon.</span>
+      <table class="t">
+        <thead><tr><th><span class="ck on">✓</span></th><th>Extrait</th><th>Apporté par</th><th>En partie</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ck on">✓</span></td><td><b>Take On Me</b> <span class="small muted">· a-ha · 1985</span></td><td>Inès</td><td>3 sur 4 ont trouvé</td></tr>
+          <tr><td><span class="ck on">✓</span></td><td><b>Totoro</b> <span class="small muted">· Joe Hisaishi</span></td><td>Léa</td><td>personne · <span class="badge warn">très dur</span></td></tr>
+          <tr><td><span class="ck on">✓</span></td><td><b>Kaamelott</b> <span class="small muted">· générique</span></td><td>Hugo</td><td>4 sur 4 · 1,6 s</td></tr>
+          <tr><td><span class="ck"></span></td><td><b>Ma vidéo de vacances</b> <span class="small muted">· réponse douteuse</span></td><td>Paul</td><td><span class="badge bad">2 contestations</span></td></tr>
+          <tr><td><span class="ck on">✓</span></td><td><b>Zelda : Ocarina of Time</b> <span class="small muted">· Koji Kondo</span></td><td>Hugo</td><td>2 sur 4</td></tr>
+        </tbody>
+      </table>
+      <div class="flex g12 center"><span class="small">Ajouter à</span><span class="chip on"><i data-i="layers" data-s="14"></i>Nouveau pack « Soirée du 14 »</span><span class="chip">Noël 2026</span><span class="grow"></span><span class="btn ghost">Tout laisser</span><span class="btn primary">Garder 9 extraits</span></div>
+    </div>
+  </div></div>
+  <figcaption><b>Fin d'un salon contributif (D-03).</b> Rien n'entre dans la banque sans l'hôte. Les résultats de la partie aident à décider : un extrait que personne n'a trouvé est marqué « très dur », un extrait contesté est décoché par défaut.</figcaption>
+</figure>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) Les « moments » ne demandent aucune donnée nouvelle si A-01 enregistre le temps de chaque bonne réponse : c'est un argument pour garder <code>atMs</code> dans l'état de la partie dès A-01. (2) « Réécouter au même départ » exige de garder la <code>startFraction</code> jusqu'à la fin : elle l'est déjà dans le tirage. (3) La contestation d'une réponse est le chemin le plus naturel pour remplir les alias (A-02) ; elle remplace l'idée d'une saisie d'alias par l'éditeur seul. (4) Les surnoms (« Furuba » pour <i>Fruits Basket</i>) ne seront jamais rattrapés par la tolérance aux fautes : seuls les alias le peuvent. Repris dans <a href="../conception/01-revision-de-l-audit.md">conception/01</a>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

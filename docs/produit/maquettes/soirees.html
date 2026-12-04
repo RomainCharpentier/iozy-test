@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Soirées — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .sv { display:flex; gap:16px; align-items:center; padding:16px; border-radius:18px; background:var(--surface); border:1px solid var(--line); }
+  .sv.on { border-color:var(--accent); background:var(--accent-tint); }
+  .sv .mosaic { width:72px; border-radius:12px; flex:none; }
+  .sv .mosaic .thumb { font-size:13px; }
+  .stat { display:flex; flex-direction:column; gap:2px; padding:14px 16px; border-radius:16px; background:var(--surface2); }
+  .stat b { font-size:28px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .stat span { font-size:12.5px; color:var(--dim); }
+  /* Barres : une série, une teinte, extrémités arrondies 4px côté valeur, texte en encre de texte */
+  .bars { display:flex; flex-direction:column; gap:10px; }
+  .bars .r { display:grid; grid-template-columns: 110px 1fr 56px; gap:12px; align-items:center; font-size:13.5px; }
+  .bars .track { height:10px; background:var(--surface2); border-radius:0 4px 4px 0; position:relative; }
+  .bars .track i { position:absolute; left:0; top:0; bottom:0; background:var(--cyan); border-radius:0 4px 4px 0; }
+  .bars .v { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+  .tl { display:flex; flex-direction:column; gap:0; }
+  .tl .p { display:grid; grid-template-columns: 64px 1fr auto; gap:14px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+  .tl .p:last-child { border:0; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Soirées : la mémoire du jeu</h1>
+<p>Aujourd'hui, tout disparaît à la fin d'une partie : les salons vivent en mémoire et rien n'est écrit (vérifié). Ce domaine est entièrement nouveau ; il donne une raison de revenir (« revanche ! ») et nourrit la banque (quels extraits sont trop faciles, introuvables). Propositions liées : <span class="tag ids">N-02 mémoire</span><span class="tag ids">N-07 soirée</span><span class="tag ids">D-02 difficulté</span><span class="tag ids">N-05 défi</span><span class="tag ids">F-04 base</span>. Fiche : <a href="../conception/07-fiches-de-conception.md">conception/07</a>, UX-07.</p>
+<p class="note">Toutes les données affichées sont fictives. Aucune maquette de cette page n'a d'équivalent actuel. Les graphiques sont des barres d'une seule série, dans une seule teinte (le cyan de la charte) ; chaque valeur est écrite à côté de sa barre, et la page « Joueur » garde un tableau équivalent pour qui ne lit pas les barres.</p>
+
+<h2><span class="tag wf">Fil de fer</span> Trois concepts</h2>
+<div class="row">
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Historique</div>
+      <div class="box grow">Liste plate des parties : date · pack · gagnant · scores<br><span class="wf-note">une partie = une ligne</span></div>
+    </div></div></div>
+    <figcaption><b>A · Conservateur : un historique.</b> Simple à faire, mais une soirée de quatre parties devient quatre lignes sans lien.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Soirées · Joueurs · Extraits</div>
+      <div class="flex g16 grow"><div class="box" style="width:420px">Soirées (un salon = une soirée)<br>Noël 2026 · 4 parties · Léa</div><div class="box grow">Fiche : classement de soirée, parties, moments, extraits les plus durs, revanche</div></div>
+    </div></div></div>
+    <figcaption><b>B · Optimisé : la soirée comme unité.</b> Ce que les gens racontent (« la soirée de Noël »), avec les chiffres de chaque joueur pour qui a un compte Iozy. <span class="tag reco">Recommandé</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:110px">Profil : niveau 12 · 340 XP · titre « Oreille d'or »</div>
+      <div class="box grow">Trophées : 50 extraits trouvés · 10 victoires · série de 5<br><span class="wf-note">défis quotidiens</span></div>
+    </div></div></div>
+    <figcaption><b>C · Ambitieux : profils et trophées.</b> Progression et objectifs personnels.</figcaption>
+  </figure>
+</div>
+<div class="compare">
+  <div><h4>A</h4><p>− Ne répond pas à « qui a gagné Noël ? ».</p></div>
+  <div class="reco-box"><h4>B · Optimisé (recommandé)</h4><p>+ L'unité colle à l'usage (un groupe, un soir).<br>+ Les chiffres par extrait servent la banque (D-02).<br>− Demande une vraie base (F-04) et une règle de conservation des noms d'invités (Q-09).<br>Effort L.</p></div>
+  <div><h4>C</h4><p>− Pousse à jouer seul pour progresser, à l'opposé du jeu entre amis. Trophées et niveaux sont écartés ; les « moments » de fin de partie suffisent à créer des souvenirs.</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Liste et fiche d'une soirée (bureau)</h2>
+<div class="row">
+<figure class="shot" id="soirees-liste">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a class="on"><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g24" style="padding:24px 40px 0;align-items:flex-start">
+      <div class="col g12" style="width:560px">
+        <div class="flex between center"><b class="h2">Soirées</b><span class="seg"><span class="on">Toutes</span><span>Où j'ai joué</span></span></div>
+        <div class="sv on"><div class="mosaic"><span class="thumb">❄</span><span class="thumb t3">🎄</span><span class="thumb t4">✨</span><span class="thumb t6">🎁</span></div><div class="col grow g4"><b>Noël 2026</b><span class="small muted">24 déc. · 4 parties · 6 joueurs</span><span class="small"><i data-i="crown" data-s="13"></i> Léa · toi 2e</span></div><i data-i="chev"></i></div>
+        <div class="sv"><div class="mosaic"><span class="thumb t5">🎤</span><span class="thumb">🎸</span><span class="thumb t3">🥁</span><span class="thumb t6">🎷</span></div><div class="col grow g4"><b>Soirée du 14</b><span class="small muted">14 déc. · 2 parties · 5 joueurs · contributive</span><span class="small"><i data-i="crown" data-s="13"></i> Hugo · toi 1er</span></div><i data-i="chev"></i></div>
+        <div class="sv"><div class="mosaic"><span class="thumb t2">忍</span><span class="thumb">⚔</span><span class="thumb t4">🌸</span><span class="thumb t5">🐉</span></div><div class="col grow g4"><b>Mardi animes</b><span class="small muted">2 déc. · 3 parties · 3 joueurs · à distance</span><span class="small"><i data-i="crown" data-s="13"></i> Romain (toi)</span></div><i data-i="chev"></i></div>
+        <div class="sv"><div class="mosaic"><span class="thumb t3">📼</span><span class="thumb t6">🕺</span><span class="thumb t2">📺</span><span class="thumb t5">🎹</span></div><div class="col grow g4"><b>Anniversaire d'Hugo</b><span class="small muted">22 nov. · 1 partie · 9 joueurs</span><span class="small"><i data-i="crown" data-s="13"></i> Inès · toi 4e</span></div><i data-i="chev"></i></div>
+      </div>
+      <div class="col g16 grow">
+        <div class="card lg col g12">
+          <div class="flex between center"><b class="h3">Toi, depuis septembre</b><span class="small accent">Tes chiffres</span></div>
+          <div class="flex g12"><div class="stat grow"><b>23</b><span>parties</span></div><div class="stat grow"><b>61 %</b><span>extraits trouvés</span></div><div class="stat grow"><b>6,2 s</b><span>en moyenne</span></div><div class="stat grow"><b>5</b><span>victoires</span></div></div>
+        </div>
+        <div class="card lg col g12">
+          <b class="h3">Ton groupe</b>
+          <div class="list">
+            <div class="li"><span class="av sm">🎧</span><b class="grow">Léa</b><span class="small muted">14 parties ensemble</span><span class="badge neutral">elle mène 9 à 5</span></div>
+            <div class="li"><span class="av sm">🎸</span><b class="grow">Hugo</b><span class="small muted">11 parties</span><span class="badge neutral">tu mènes 7 à 4</span></div>
+            <div class="li"><span class="av sm">🐼</span><b class="grow">Paul</b><span class="small muted">8 parties</span><span class="badge neutral">tu mènes 6 à 2</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Soirées, compte Iozy connecté.</b> À gauche les soirées (un salon = une soirée, N-07), à droite ce qui se compare : tes chiffres et tes face-à-face avec les habitués. « Ton groupe » ne compte que les joueurs connectés à un compte Iozy ; les invités apparaissent dans les soirées sous leur nom, sans fiche.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="soirees-fiche">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g3"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a class="on"><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g24" style="padding:22px 40px 0;align-items:flex-start">
+      <div class="col g12" style="width:420px">
+        <span class="small muted"><i data-i="left" data-s="14"></i> Soirées</span>
+        <b class="h1" style="font-size:40px">Noël 2026</b>
+        <span class="small muted">24 décembre · 21 h 10 – 23 h 02 · pack Noël 2026 · écran de salon</span>
+        <div class="card col g4" style="padding:14px">
+          <span class="tiny muted" style="font-weight:800;letter-spacing:.08em">CLASSEMENT DE LA SOIRÉE</span>
+          <div class="prow" style="padding:6px 4px"><span class="small muted">1</span><span class="av sm">🎧</span><b>Léa</b><span class="badge acc"><i data-i="crown" data-s="11"></i>×2</span><span class="pts">3 512</span></div>
+          <div class="prow me" style="padding:6px 4px"><span class="small muted">2</span><span class="av sm">🦊</span><b>Romain</b><span class="badge acc"><i data-i="crown" data-s="11"></i>×1</span><span class="pts">3 288</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="small muted">3</span><span class="av sm">🎸</span><b>Hugo</b><span class="badge acc"><i data-i="crown" data-s="11"></i>×1</span><span class="pts">3 190</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="small muted">4</span><span class="av sm">👵</span><b>Mamie Jo</b><span class="pts">2 044</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="small muted">5</span><span class="av sm">🐼</span><b>Paul</b><span class="pts">1 980</span></div>
+          <div class="prow" style="padding:6px 4px"><span class="small muted">6</span><span class="av sm">🧒</span><b>Tim</b><span class="badge acc"><i data-i="crown" data-s="11"></i>×1</span><span class="pts">1 102</span></div>
+        </div>
+        <div class="flex g8"><span class="btn primary grow"><i data-i="redo" data-s="16"></i>Revanche avec eux</span><span class="btn"><i data-i="share" data-s="16"></i></span></div>
+      </div>
+      <div class="col g12 grow">
+        <div class="card col">
+          <span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LES PARTIES</span>
+          <div class="tl">
+            <div class="p"><span class="small muted">21 h 10</span><div class="col"><b class="small">Partie 1 · Express</b><span class="tiny muted">5 extraits · Léa gagne</span></div><span class="btn sm">Récap</span></div>
+            <div class="p"><span class="small muted">21 h 24</span><div class="col"><b class="small">Partie 2 · Soirée</b><span class="tiny muted">10 extraits · Romain gagne de 6 points</span></div><span class="btn sm">Récap</span></div>
+            <div class="p"><span class="small muted">22 h 05</span><div class="col"><b class="small">Partie 3 · Soirée, en équipes</b><span class="tiny muted">10 extraits · équipe Hugo + Tim</span></div><span class="btn sm">Récap</span></div>
+            <div class="p"><span class="small muted">22 h 40</span><div class="col"><b class="small">Partie 4 · Soirée</b><span class="tiny muted">10 extraits · Léa gagne</span></div><span class="btn sm">Récap</span></div>
+          </div>
+        </div>
+        <div class="flex g12">
+          <div class="card col g8 grow"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LES PLUS DURS</span><div class="flex between small"><span>Le Grinch (1966)</span><b>0 / 6</b></div><div class="flex between small"><span>Petit Papa Noël, version jazz</span><b>1 / 6</b></div><div class="flex between small"><span>Maman j'ai raté l'avion</span><b>2 / 6</b></div></div>
+          <div class="card col g8 grow"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LES MOMENTS</span><span class="small"><i data-i="bolt" data-s="14"></i> Mamie Jo en 1,4 s sur Tino Rossi</span><span class="small"><i data-i="star" data-s="14"></i> Tim, 8 ans : 3 extraits d'affilée</span><span class="small"><i data-i="users" data-s="14"></i> Partie 2 gagnée de 6 points</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Fiche d'une soirée.</b> Le classement de la soirée, les quatre parties avec leur récapitulatif (A-04), les extraits les plus durs (utile pour la prochaine fois, D-02) et les moments. « Revanche avec eux » recrée un salon et prévient les participants qui ont un compte.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="soirees-joueur">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a class="on"><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g24" style="padding:22px 40px 0;align-items:flex-start">
+      <div class="col g12" style="width:380px">
+        <span class="small muted"><i data-i="left" data-s="14"></i> Soirées</span>
+        <div class="flex g12 center"><span class="av lg ring">🦊</span><div class="col"><b class="h2">Romain</b><span class="small muted">compte Iozy · depuis septembre 2026</span></div></div>
+        <div class="flex g8"><div class="stat grow"><b>23</b><span>parties</span></div><div class="stat grow"><b>5</b><span>victoires</span></div></div>
+        <div class="flex g8"><div class="stat grow"><b>61 %</b><span>trouvés</span></div><div class="stat grow"><b>6,2 s</b><span>temps moyen</span></div></div>
+        <div class="card col g8" style="padding:14px"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">TON PLUS RAPIDE</span><b>Naruto, opening 4</b><span class="small muted">1,6 s · Mardi animes</span></div>
+      </div>
+      <div class="col g12 grow">
+        <div class="card lg col g12">
+          <div class="flex between center"><b class="h3">Extraits trouvés, par genre</b><span class="seg"><span class="on">Barres</span><span>Tableau</span></span></div>
+          <div class="bars">
+            <div class="r"><span>Animes</span><div class="track"><i style="width:78%"></i></div><span class="v">78 %</span></div>
+            <div class="r"><span>Jeux vidéo</span><div class="track"><i style="width:71%"></i></div><span class="v">71 %</span></div>
+            <div class="r"><span>Séries TV</span><div class="track"><i style="width:58%"></i></div><span class="v">58 %</span></div>
+            <div class="r"><span>Chansons</span><div class="track"><i style="width:52%"></i></div><span class="v">52 %</span></div>
+            <div class="r"><span>Films</span><div class="track"><i style="width:34%"></i></div><span class="v">34 %</span></div>
+          </div>
+          <span class="tiny muted">Sur 212 extraits joués. Survoler une barre donne le détail (extraits joués, temps moyen).</span>
+        </div>
+        <div class="card lg col g8">
+          <b class="h3">Face-à-face</b>
+          <table class="t">
+            <thead><tr><th>Contre</th><th>Parties</th><th>Devant</th><th>Écart moyen</th></tr></thead>
+            <tbody>
+              <tr><td><span class="av sm" style="display:inline-grid">🎧</span> Léa</td><td>14</td><td>5 fois</td><td>−84 pts</td></tr>
+              <tr><td><span class="av sm" style="display:inline-grid">🎸</span> Hugo</td><td>11</td><td>7 fois</td><td>+41 pts</td></tr>
+              <tr><td><span class="av sm" style="display:inline-grid">🐼</span> Paul</td><td>8</td><td>6 fois</td><td>+112 pts</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Chiffres d'un joueur.</b> Une série, une couleur, valeurs écrites, barres triées de la plus haute à la plus basse ; la bascule « Tableau » donne les mêmes chiffres en lignes. Pas de niveau ni de trophée (concept C écarté).</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag etat">États</span> Vide, sans compte, téléphone</h2>
+<div class="row">
+<figure class="shot" id="soirees-vide">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g3"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a class="on"><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="col center g16" style="padding:120px 0 0;text-align:center">
+      <span class="av xl" style="background:var(--surface2)"><i data-i="history" data-s="40"></i></span>
+      <h1 style="font-size:44px">Pas encore de soirée</h1>
+      <span class="muted" style="max-width:520px">Chaque partie terminée s'écrit ici : qui a gagné, les extraits, les moments. Ta première soirée apparaîtra à la fin de ta première partie.</span>
+      <span class="btn primary lg mt8"><i data-i="play" data-s="18"></i>Lancer une partie</span>
+    </div>
+  </div></div>
+  <figcaption><b>Aucune soirée.</b> L'état vide explique ce qui viendra et mène à la seule action utile.</figcaption>
+</figure>
+</div>
+<div class="row">
+<figure class="shot" id="soirees-m-liste"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><b class="h2">Soirées</b><span class="me-pill">🦊</span></div>
+  <div class="col g12" style="padding:16px 16px 0">
+    <div class="flex g8"><div class="stat grow" style="padding:10px 12px"><b style="font-size:22px">23</b><span>parties</span></div><div class="stat grow" style="padding:10px 12px"><b style="font-size:22px">61 %</b><span>trouvés</span></div><div class="stat grow" style="padding:10px 12px"><b style="font-size:22px">5</b><span>victoires</span></div></div>
+    <div class="sv" style="padding:12px"><div class="mosaic" style="width:58px"><span class="thumb">❄</span><span class="thumb t3">🎄</span><span class="thumb t4">✨</span><span class="thumb t6">🎁</span></div><div class="col grow"><b>Noël 2026</b><span class="tiny muted">24 déc. · 4 parties · Léa</span></div><span class="badge neutral">2e</span></div>
+    <div class="sv" style="padding:12px"><div class="mosaic" style="width:58px"><span class="thumb t5">🎤</span><span class="thumb">🎸</span><span class="thumb t3">🥁</span><span class="thumb t6">🎷</span></div><div class="col grow"><b>Soirée du 14</b><span class="tiny muted">14 déc. · 2 parties · Hugo</span></div><span class="badge acc">1er</span></div>
+    <div class="sv" style="padding:12px"><div class="mosaic" style="width:58px"><span class="thumb t2">忍</span><span class="thumb">⚔</span><span class="thumb t4">🌸</span><span class="thumb t5">🐉</span></div><div class="col grow"><b>Mardi animes</b><span class="tiny muted">2 déc. · 3 parties</span></div><span class="badge acc">1er</span></div>
+  </div>
+  <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a><i data-i="layers" data-s="18"></i>Packs</a><a class="on"><i data-i="history" data-s="18"></i>Soirées</a></div>
+</div></div>
+<figcaption><b>Soirées sur téléphone.</b> Trois chiffres en tête, puis les soirées avec ta place.</figcaption></figure>
+
+<figure class="shot" id="soirees-m-sans-compte"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><b class="h2">Soirées</b></div>
+  <div class="col g12" style="padding:16px 16px 0">
+    <div class="banner info"><i data-i="phone"></i><div class="small">Sans compte, tes soirées ne sont gardées <b>que sur ce téléphone</b>.</div></div>
+    <div class="sv" style="padding:12px"><div class="mosaic" style="width:58px"><span class="thumb">❄</span><span class="thumb t3">🎄</span><span class="thumb t4">✨</span><span class="thumb t6">🎁</span></div><div class="col grow"><b>Noël 2026</b><span class="tiny muted">chez Romain · tu étais « Inès »</span></div><span class="badge neutral">3e</span></div>
+    <div class="card col g8" style="padding:14px"><b class="small">Garder tes chiffres partout</b><span class="tiny muted">Un compte Iozy relie tes parties d'un appareil à l'autre et te met dans « le groupe » des habitués.</span><span class="btn sm primary">Créer un compte Iozy</span></div>
+    <div class="card col g8" style="padding:14px"><b class="small">Ton nom dans les soirées des autres</b><span class="tiny muted">« Inès » apparaît dans 1 soirée de Romain. Tu peux le remplacer par « Joueur invité ».</span><span class="btn sm">Effacer mon nom</span></div>
+  </div>
+  <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a><i data-i="layers" data-s="18"></i>Packs</a><a class="on"><i data-i="history" data-s="18"></i>Soirées</a></div>
+</div></div>
+<figcaption><b>Invité sans compte.</b> Ce qui est gardé et où, sans détour ; et le droit d'effacer son nom des soirées des autres (vie privée, Q-09). La création de compte passe par IozyCore, qui en a déjà le parcours.</figcaption></figure>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) La soirée de Noël mélange un adulte, une grand-mère et un enfant : le score à la rapidité seul écrase les plus lents. Les équipes (N-04) et un niveau « Facile » (D-02) prennent du poids dans un usage familial. (2) La revanche suppose de savoir <b>joindre</b> les participants : seuls ceux qui ont un compte peuvent être prévenus ; pour les autres, le lien du salon suffit. (3) Il faut décider ce qu'un invité sans compte laisse derrière lui (son nom, ses réponses) et combien de temps : question Q-09, à trancher avant de livrer N-02. Repris dans <a href="../conception/01-revision-de-l-audit.md">conception/01</a>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "iozytest-maquettes-outils",
+  "private": true,
+  "description": "Rendu et test des maquettes. Hors de l'application : rien ici n'est construit ni déployé.",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

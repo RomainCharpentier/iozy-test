@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Manche — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .gbar { display:flex; align-items:center; gap:14px; margin:0 28px; padding:12px 16px; border-radius:18px; }
+  .gstage { position:relative; border-radius:22px; background: radial-gradient(circle at 50% 45%, rgba(79,216,232,.08), transparent 60%), var(--surface); border:1px solid var(--line); display:grid; place-items:center; }
+  .kbd { position:absolute !important; left:0; right:0; bottom:0; height:250px; background:#2a2c40; border-top:1px solid rgba(255,255,255,.08); display:grid; grid-template-columns:repeat(10,1fr); gap:6px; padding:10px 6px 40px; z-index:5 !important; }
+  .kbd i { background:#4a4d66; border-radius:6px; height:42px; }
+  .sugg { background:var(--surface); border:1px solid var(--line-strong); border-radius:14px; overflow:hidden; }
+  .sugg div { padding:11px 16px; font-size:15px; border-bottom:1px solid var(--line); }
+  .sugg div:last-child { border:0 }
+  .sugg b { color: var(--accent); }
+  .mgame { padding: 14px 16px 0; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>La manche</h1>
+<p>Le cœur du jeu : écouter, trouver, marquer. Propositions liées : <span class="tag ids">A-01 rapidité</span><span class="tag ids">A-03 autocomplétion</span><span class="tag ids">A-11 indice</span><span class="tag ids">A-05 rythme</span><span class="tag ids">F-03 attente plafonnée</span><span class="tag ids">A-08 extrait illisible</span>. Fiche détaillée : <a href="../conception/07-fiches-de-conception.md">conception/07</a>, fiche UX-03.</p>
+
+<h2><span class="tag avant">Avant</span> Ce qui existe (capture du 2026-12-03)</h2>
+<div class="row">
+  <figure class="shot"><img src="actuel/manche.png" alt="Écran de manche actuel"><figcaption><b>Devinette.</b> Le cadran (resté sur 10 : artefact du banc d'essai sans codecs YouTube), un seul champ, « Passer ». En tapant « Bo », l'autocomplétion propose <i>Bohemian Rhapsody</i> pour un extrait de <b>film</b> : la liste vient de toute la banque des thèmes en jeu.</figcaption></figure>
+  <figure class="shot"><img src="actuel/revelation.png" alt="Révélation actuelle"><figcaption><b>Révélation.</b> Lisible et claire. Mais elle dure autant que le chrono (20 s par défaut), et rien ne dit qui a trouvé <b>en premier</b> : le score ne dépend pas du temps.</figcaption></figure>
+</div>
+
+<h2><span class="tag wf">Fil de fer</span> Trois concepts pour la manche</h2>
+<div class="row">
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf">
+      <div class="pad col g16" style="height:100%">
+        <div class="box" style="height:56px">Barre : question 4/10 · chrono · score · inviter · son · quitter</div>
+        <div class="flex g16 grow">
+          <div class="col g16 grow"><div class="box grow" style="font-size:20px">Cadran d'écoute (inchangé)</div><div class="box" style="height:64px">Champ de réponse · « Passer »<br><span class="wf-note">pas de retour avant la fin, le temps de la dernière modification compte</span></div></div>
+          <div class="box" style="width:300px">Classement<br><span class="wf-note">« a répondu » (comme aujourd'hui)</span></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>A · Conservateur : rapidité silencieuse.</b> Même écran ; seul le barème change (points selon l'instant de la dernière modification). Aucune tension visible pendant la manche.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf">
+      <div class="pad col g16" style="height:100%">
+        <div class="box" style="height:56px">Barre : question 4/10 · chrono · score · …</div>
+        <div class="flex g16 grow">
+          <div class="col g16 grow"><div class="box grow" style="font-size:20px">Cadran d'écoute<br><span class="wf-note">+ « Léa a trouvé ! » qui passe</span></div>
+          <div class="box" style="height:44px">Indice : se débloque à mi-chrono</div>
+          <div class="box" style="height:64px">Champ · Entrée = un essai · ● ● ○ essais restants</div></div>
+          <div class="box" style="width:300px">Classement vivant<br><span class="wf-note">« trouvé en 2,8 s » en vert, sans la réponse</span></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>B · Optimisé : essais et fil des trouvailles.</b> Trois essais jugés tout de suite. La salle voit qui a trouvé, jamais quoi. L'indice se mérite. <span class="tag reco">Recommandé</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf">
+      <div class="pad col g16" style="height:100%">
+        <div class="flex g16 grow">
+          <div class="box grow" style="font-size:20px">TÉLÉ : cadran géant, « 3 ont trouvé », classement, QR entre les manches</div>
+          <div class="col g12" style="width:220px"><div class="box grow">TÉLÉPHONE 1<br>champ + essais<br><span class="wf-note">aucun son</span></div><div class="box grow">TÉLÉPHONE 2</div></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>C · Ambitieux : écran de salon.</b> La télé joue et affiche ; les téléphones sont des manettes. Règle le son en présentiel, et un seul lecteur rend le départ juste pour tous. Voir <a href="ecran-salon.html">Écran de salon</a>.</figcaption>
+  </figure>
+</div>
+<div class="compare">
+  <div><h4>A · Conservateur</h4><p>+ Aucun changement d'interface, aucun moyen de sonder la réponse.<br>− La tension reste invisible ; les joueurs ne comprennent pas pourquoi ils ont moins de points.<br>Effort S.</p></div>
+  <div class="reco-box"><h4>B · Optimisé (recommandé)</h4><p>+ La course devient visible : « Léa a trouvé » est le moment fort.<br>+ Trois essais empêchent de tester toutes les suggestions.<br>− Change une règle connue : à annoncer dans le salon (A-06).<br>Effort M. Évolue vers les équipes (N-04) et l'écran de salon (C) sans rien jeter.</p></div>
+  <div><h4>C · Écran de salon</h4><p>+ La meilleure soirée en présentiel.<br>− Inutile à distance ; un second mode à maintenir.<br>Effort L. <b>Ce n'est pas une alternative à B mais un mode en plus</b>, qui réutilise B sur les manettes.</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Devinette, concept B (bureau)</h2>
+<div class="row">
+<figure class="shot" id="manche-devinette">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div style="text-align:center;padding-top:12px" class="small"><b>iozy<span class="accent">test</span></b> · Openings 2000</div>
+    <div class="gbar glass mt8">
+      <div class="col g4" style="width:420px"><span class="small"><b>Question 4</b> <span class="muted">sur 10</span></span><div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <span class="grow"></span>
+      <span class="badge info" style="font-size:15px;padding:7px 12px"><i data-i="clock" data-s="15"></i> 0:13</span>
+      <span class="badge neutral" style="font-size:15px;padding:7px 12px">Score <span class="accent num">&nbsp;312</span></span>
+      <span class="btn sm"><i data-i="users" data-s="15"></i>Inviter</span><span class="btn sm"><i data-i="volume" data-s="15"></i>Son</span><span class="btn sm danger"><i data-i="logout" data-s="15"></i>Quitter</span>
+    </div>
+    <div class="flex g16" style="margin:14px 28px 0;height:640px">
+      <div class="col g12 grow">
+        <div class="flex between center"><span class="chip">🎌 Anime · Opening 1</span><span class="small muted">Plus tu trouves vite, plus tu marques</span></div>
+        <div class="gstage grow">
+          <div class="ring-wrap" data-ring=".65" data-size="250"><span class="big">13</span></div>
+          <div class="eqbars" data-n="7" style="position:absolute;bottom:140px"></div>
+          <div class="toast" style="top:24px;left:50%;transform:translateX(-50%);background:var(--ok-tint);border-color:var(--ok)"><span class="av sm">🎧</span><span><b>Léa</b> a trouvé · 2,8 s</span></div>
+        </div>
+        <div class="lock"><i data-i="lock" data-s="16"></i>Indice à 0:10 · une bonne réponse après l'indice rapporte 60 points au plus</div>
+        <div class="flex g12 center">
+          <div class="input focus grow" style="height:60px;font-size:20px">Fullmet<span class="caret"></span></div>
+          <div class="col center g4" style="width:110px"><span class="tries"><i></i><i></i><i class="used"></i></span><span class="tiny muted">2 essais</span></div>
+          <span class="btn" style="height:60px"><i data-i="skip"></i>Passer</span>
+        </div>
+      </div>
+      <div class="glass" style="width:310px;padding:16px">
+        <div class="flex between center"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">CLASSEMENT</span><span class="badge ok">2 sur 5 ont trouvé</span></div>
+        <div class="col g4 mt12">
+          <div class="prow found"><span class="av sm">🎧</span><div class="col"><b>Léa</b><span class="sub">trouvé · 2,8 s</span></div><span class="pts">418</span></div>
+          <div class="prow me"><span class="av sm ring">🦊</span><div class="col"><b>Romain · toi</b><span class="sub">1 essai raté</span></div><span class="pts">312</span></div>
+          <div class="prow found"><span class="av sm">🎸</span><div class="col"><b>Hugo</b><span class="sub">trouvé · 6,1 s</span></div><span class="pts">297</span></div>
+          <div class="prow"><span class="av sm">🐼</span><div class="col"><b>Paul</b><span class="sub">cherche…</span></div><span class="pts">205</span></div>
+          <div class="prow"><span class="av sm">🐱</span><div class="col"><b>Inès</b><span class="sub">a voté « Passer »</span></div><span class="pts">96</span></div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="left:610px;top:150px">1</span><span class="pin" style="left:690px;top:612px">2</span><span class="pin" style="left:1044px;top:688px">3</span><span class="pin" style="left:1196px;top:220px">4</span>
+  </div></div>
+  <figcaption><b>Devinette, concept B.</b>
+    <ol><li>« Léa a trouvé · 2,8 s » passe sur le cadran, sans la réponse (A-01). Son discret de réussite chez les autres.</li>
+    <li>L'indice est <b>verrouillé</b> jusqu'à mi-chrono et coûte des points (A-11). Il n'est pas dans la page avant : pas de triche par l'inspecteur.</li>
+    <li>Trois essais : Entrée ou une suggestion = un essai jugé tout de suite. La frappe seule n'envoie rien.</li>
+    <li>Le classement vit pendant la manche : trouvé (vert, avec le temps), essais ratés, vote « Passer ».</li></ol>
+  </figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Révélation de 8 secondes (bureau)</h2>
+<div class="row">
+<figure class="shot" id="manche-revelation">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g3"></span>
+    <div style="text-align:center;padding-top:12px" class="small"><b>iozy<span class="accent">test</span></b> · Openings 2000</div>
+    <div class="gbar glass mt8">
+      <div class="col g4" style="width:420px"><span class="small"><b>Question 4</b> <span class="muted">sur 10</span></span><div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <span class="grow"></span><span class="badge neutral" style="font-size:15px;padding:7px 12px">Score <span class="accent num">&nbsp;312</span></span>
+      <span class="btn sm"><i data-i="users" data-s="15"></i>Inviter</span><span class="btn sm"><i data-i="volume" data-s="15"></i>Son</span><span class="btn sm danger"><i data-i="logout" data-s="15"></i>Quitter</span>
+    </div>
+    <div class="flex g16" style="margin:14px 28px 0;height:640px">
+      <div class="col g12 grow">
+        <div class="thumb t4" style="aspect-ratio:auto;height:390px;font-size:40px">▶ vidéo de l'extrait</div>
+        <div class="card flex g16 center" style="padding:18px 22px">
+          <span class="av" style="background:var(--ok-tint);color:var(--ok)"><i data-i="check" data-s="22"></i></span>
+          <div class="col grow"><span class="small muted">La bonne réponse</span><span class="h2">Fullmetal Alchemist: Brotherhood</span><span class="small muted">Opening 1 · « Again » · YUI · 2009 &nbsp;·&nbsp; aussi accepté : Hagane no Renkinjutsushi, FMA</span></div>
+          <div class="col" style="text-align:right"><span class="badge ok">Tu as trouvé · 9,4 s</span><span class="h2 accent num mt8">+ 72</span></div>
+        </div>
+        <div class="flex g8 center"><div class="progress grow"><i style="width:40%"></i></div><span class="small muted num">Suivant dans 5 s</span><span class="btn sm">Suivant · 3/5</span></div>
+      </div>
+      <div class="glass" style="width:310px;padding:16px">
+        <div class="tiny muted" style="font-weight:800;letter-spacing:.08em">QUI A TROUVÉ</div>
+        <div class="col g4 mt12">
+          <div class="prow found"><span class="av sm">🎧</span><div class="col"><b>Léa</b><span class="sub">1re · 2,8 s · +112</span></div><span class="pts">530</span></div>
+          <div class="prow found"><span class="av sm">🎸</span><div class="col"><b>Hugo</b><span class="sub">6,1 s · +82</span></div><span class="pts">379</span></div>
+          <div class="prow found me"><span class="av sm ring">🦊</span><div class="col"><b>Romain · toi</b><span class="sub">9,4 s · +72</span></div><span class="pts">384</span></div>
+          <div class="prow"><span class="av sm">🐼</span><div class="col"><b>Paul</b><span class="sub">« Full Metal Panic » · 3 essais</span></div><span class="pts">205</span></div>
+          <div class="prow"><span class="av sm">🐱</span><div class="col"><b>Inès</b><span class="sub">a passé</span></div><span class="pts">96</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Révélation, 8 s fixes (A-05).</b> La réponse principale, les détails (champs structurés A-10) et les alias acceptés (A-02). À droite, l'ordre d'arrivée et les points gagnés : c'est là que la rapidité se lit. « Suivant » se vote à la majorité (3 sur 5 suffisent). La vidéo continue dans le récapitulatif de fin pour qui veut réécouter.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag etat">États</span> La manche sur téléphone, cas par cas</h2>
+<p>Le téléphone n'est pas un bureau réduit : le classement passe en une ligne (« 2 ont trouvé · tu es 2e »), le champ est collé au clavier, les essais sont à côté du champ. Ce sont les états qu'un joueur rencontre vraiment.</p>
+<div class="row">
+<figure class="shot" id="manche-m-suggestions"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mgame col g12">
+    <div class="flex between center"><span class="small"><b>4</b><span class="muted">/10</span></span><span class="badge info"><i data-i="clock" data-s="13"></i> 0:13</span><span class="badge neutral">312 pts · 2e</span></div>
+    <div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="flex center g8 small"><span class="dot ok"></span>Léa et Hugo ont trouvé</div>
+    <div class="ring-wrap" data-ring=".65" data-size="120" style="margin:4px auto"><span class="big" style="font-size:36px">13</span></div>
+    <div class="sugg"><div><b>Ful</b>lmetal Alchemist</div><div><b>Ful</b>lmetal Alchemist: Brotherhood</div><div><b>Ful</b>l Metal Panic!</div><div><b>Fu</b>ture Diary</div></div>
+    <div class="flex g8 center"><div class="input focus grow">Ful<span class="caret"></span></div><span class="tries"><i></i><i></i><i></i></span></div>
+  </div>
+  <div class="kbd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div></div>
+<figcaption><b>Saisie.</b> Suggestions dès 3 lettres, tirées d'un dictionnaire <b>plus large que la banque</b> (A-03) : deux bonnes réponses possibles et deux leurres. Choisir une suggestion = un essai.</figcaption></figure>
+
+<figure class="shot" id="manche-m-rate"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mgame col g12">
+    <div class="flex between center"><span class="small"><b>4</b><span class="muted">/10</span></span><span class="badge info"><i data-i="clock" data-s="13"></i> 0:11</span><span class="badge neutral">312 pts · 2e</span></div>
+    <div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ring-wrap" data-ring=".55" data-size="170" style="margin:20px auto"><span class="big" style="font-size:46px">11</span></div>
+    <div class="banner bad"><i data-i="x"></i><div><b>Pas « Full Metal Panic! »</b><br><span class="small">Encore 2 essais.</span></div></div>
+    <div class="flex g8 center"><div class="input bad grow"><span class="ph">Ta réponse…</span></div><span class="tries"><i></i><i></i><i class="used"></i></span></div>
+  </div>
+  <div class="kbd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div></div>
+<figcaption><b>Essai raté.</b> Retour immédiat, le champ se vide, un point d'essai s'éteint. Vibration courte sur téléphone. Les autres ne voient rien.</figcaption></figure>
+
+<figure class="shot" id="manche-m-trouve"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g3"></span>
+  <div class="mgame col g16">
+    <div class="flex between center"><span class="small"><b>4</b><span class="muted">/10</span></span><span class="badge info"><i data-i="clock" data-s="13"></i> 0:09</span><span class="badge neutral">312 pts · 2e</span></div>
+    <div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="col center g8" style="margin-top:60px;text-align:center">
+      <span class="av xl" style="background:var(--ok-tint);color:var(--ok)"><i data-i="check" data-s="44"></i></span>
+      <span class="h1" style="font-size:40px">Trouvé !</span>
+      <span class="muted">en 9,4 s · 3e à trouver</span>
+      <span class="h1 accent num" style="font-size:56px">+72</span>
+      <span class="small muted">compté à la révélation</span>
+    </div>
+    <div class="input ok"><i data-i="check"></i>Fullmetal Alchemist</div>
+    <div class="flex between center small"><span class="muted">L'artiste aussi ?</span><span class="chip">Artiste +30</span></div>
+  </div>
+</div></div>
+<figcaption><b>Trouvé.</b> Le champ se fige. S'il reste un champ à deviner (artiste, A-01 + champs structurés), il apparaît <b>après</b> le titre : un seul champ à la fois sur téléphone, au lieu de tous en même temps.</figcaption></figure>
+
+<figure class="shot" id="manche-m-indice"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mgame col g12">
+    <div class="flex between center"><span class="small"><b>7</b><span class="muted">/10</span></span><span class="badge warn"><i data-i="clock" data-s="13"></i> 0:08</span><span class="badge neutral">540 pts · 1er</span></div>
+    <div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+    <div class="flex center g8 small"><span class="dot"></span>Personne n'a encore trouvé</div>
+    <div class="ring-wrap" data-ring=".4" data-size="170" data-color="var(--amber)" style="margin:16px auto"><span class="big" style="font-size:46px">8</span></div>
+    <div class="hint"><i data-i="bulb"></i><div><b>Indice</b> · Jeu Nintendo, 1998<br><span class="small muted">60 points au plus désormais</span></div></div>
+    <div class="flex g8 center"><div class="input grow"><span class="ph">Ta réponse…</span></div><span class="tries"><i></i><i></i><i></i></span></div>
+  </div>
+</div></div>
+<figcaption><b>Indice débloqué</b> à mi-chrono (A-11). Le chrono passe à l'ambre sous 10 s. Ligne d'état : personne n'a trouvé.</figcaption></figure>
+
+<figure class="shot" id="manche-m-epuise"><div class="device mobile"><div class="screen">
+  <span class="glow g2"></span>
+  <div class="mgame col g16">
+    <div class="flex between center"><span class="small"><b>4</b><span class="muted">/10</span></span><span class="badge info"><i data-i="clock" data-s="13"></i> 0:06</span><span class="badge neutral">312 pts · 3e</span></div>
+    <div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="col center g8" style="margin-top:70px;text-align:center">
+      <span class="tries" style="transform:scale(1.6)"><i class="used"></i><i class="used"></i><i class="used"></i></span>
+      <span class="h2 mt16">Plus d'essai</span>
+      <span class="muted">Écoute encore : la réponse arrive dans 6 s.</span>
+    </div>
+    <span class="btn block mt24"><i data-i="skip"></i>Passer · 2/5</span>
+  </div>
+</div></div>
+<figcaption><b>Plus d'essai.</b> Rien à taper : l'écran propose de voter « Passer » (majorité, A-05).</figcaption></figure>
+
+<figure class="shot" id="manche-m-retard"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mgame col g16">
+    <div class="flex between center"><span class="small"><b>5</b><span class="muted">/10</span></span><span class="badge info"><i data-i="clock" data-s="13"></i> 0:12</span><span class="badge neutral">388 pts</span></div>
+    <div class="banner warn"><i data-i="clock"></i><div><b>La manche a commencé sans toi</b><br><span class="small">Ton extrait a mis du temps à charger. Il te reste 12 s.</span></div></div>
+    <div class="ring-wrap" data-ring=".6" data-size="170" style="margin:10px auto"><span class="big" style="font-size:46px">12</span></div>
+    <div class="flex g8 center"><div class="input grow"><span class="ph">Ta réponse…</span></div><span class="tries"><i></i><i></i><i></i></span></div>
+  </div>
+</div></div>
+<figcaption><b>Retardataire.</b> Avec F-03, la salle part 8 s après le premier prêt ; le joueur lent rattrape le chrono en cours au lieu de bloquer tout le monde.</figcaption></figure>
+
+<figure class="shot" id="manche-m-coupure"><div class="device mobile"><div class="screen">
+  <span class="glow g2"></span>
+  <div class="mgame col g16" style="opacity:.45">
+    <div class="flex between center"><span class="small"><b>5</b><span class="muted">/10</span></span><span class="badge info">0:07</span><span class="badge neutral">388 pts</span></div>
+    <div class="ring-wrap" data-ring=".35" data-size="170" style="margin:60px auto 0"><span class="big" style="font-size:46px">7</span></div>
+  </div>
+  <div class="sheet" style="text-align:center"><div class="col center g8"><i data-i="wifi" data-s="30"></i><b class="h3">Connexion perdue</b><span class="small muted">On te reconnecte… Ta place et ton score sont gardés 20 s, puis tu reprends à la manche en cours.</span><span class="btn sm mt8">Réessayer maintenant</span></div></div>
+</div></div>
+<figcaption><b>Coupure.</b> Le comportement existe déjà (grâce de 20 s) ; la maquette le <b>dit</b> au joueur. Après un rechargement, la page revient dans la partie (A-13).</figcaption></figure>
+
+<figure class="shot" id="manche-m-illisible"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mgame col g16">
+    <div class="flex between center"><span class="small"><b>6</b><span class="muted">/10</span></span><span class="badge neutral">—</span><span class="badge neutral">388 pts</span></div>
+    <div class="col center g8" style="margin-top:70px;text-align:center">
+      <span class="av lg" style="background:var(--warn-tint);color:var(--amber)"><i data-i="alert" data-s="30"></i></span>
+      <span class="h2">Extrait illisible</span>
+      <span class="muted small">YouTube refuse de lire cette vidéo ici. Elle est signalée à l'éditeur de la banque ; la partie passe à la suivante.</span>
+      <span class="badge neutral mt8">Question 7 dans 3 s</span>
+    </div>
+  </div>
+</div></div>
+<figcaption><b>Extrait illisible.</b> Si tous les appareils échouent, l'extrait est sauté et ne compte pas ; l'éditeur le retrouve dans « À vérifier » (A-08).</figcaption></figure>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) Les champs à deviner (artiste…) affichés tous ensemble sur téléphone poussent le clavier hors de l'écran : un champ à la fois, après le titre. (2) Avec la rapidité, le temps doit partir du <b>début réel de la lecture</b> de chaque appareil, pas de la réception du signal ; d'où l'intérêt de l'écran de salon (un seul lecteur). (3) « Passer » n'a de sens qu'une fois ses essais épuisés ou sa réponse trouvée : le bouton change de place selon l'état. Ces points sont repris dans <a href="../conception/01-revision-de-l-audit.md">conception/01</a>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

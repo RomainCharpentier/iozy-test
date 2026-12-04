@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Prototype jouable — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .pc { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-end; background:#14162b; border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px 18px; margin:16px 0; }
+  .pc .grp { display:flex; flex-direction:column; gap:6px; }
+  .pc .grp > span { font-size:12px; color:#a9adcf; font-weight:700; }
+  .pc .opts { display:flex; gap:4px; background:#0e0f1f; padding:4px; border-radius:12px; }
+  .pc button { font: 700 13.5px 'PJS', system-ui, sans-serif; color:#a9adcf; background:transparent; border:0; border-radius:9px; padding:8px 12px; cursor:pointer; }
+  .pc button.on { background:#eef0ff; color:#0e0f1f; }
+  .pc button.go { background:#ff5c9a; color:#0e0f1f; padding:11px 20px; border-radius:12px; font-size:15px; }
+  .pc button:focus-visible, .proto button:focus-visible { outline:2px solid #4fd8e8; outline-offset:2px; }
+  .stage-wrap { display:flex; justify-content:center; }
+  .screen.proto { position:relative !important; width:1240px; height:760px; border-radius:16px; box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 20px 40px rgba(0,0,0,.4); }
+  .screen.proto.manette { width:390px; }
+  .proto button { font-family:inherit; cursor:pointer; }
+  .proto .btn { cursor:pointer; }
+  .proto input.answer { all:unset; flex:1; font-size:19px; color:var(--text); }
+  .proto .answer-box { position:relative; flex:1; display:flex; }
+  .proto .answer-box .input { flex:1; height:58px; }
+  .proto .sugg { position:absolute !important; left:0; right:0; bottom:66px; background:var(--surface); border:1px solid var(--line-strong); border-radius:14px; overflow:hidden; z-index:12 !important; box-shadow:0 18px 40px rgba(0,0,0,.4); }
+  .proto .sugg div { padding:10px 16px; font-size:15px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .proto .sugg div:last-child { border:0; }
+  .proto .sugg div.sel { background:var(--surface2); }
+  .proto .sugg b { color:var(--accent); }
+  .proto .clue { font-size:84px; letter-spacing:.12em; line-height:1; }
+  .proto .flash { position:absolute !important; left:50%; top:22px; transform:translateX(-50%); z-index:10 !important; white-space:nowrap; }
+  .proto .overlay { position:absolute !important; inset:0; display:grid; place-items:center; background:rgba(8,9,20,.7); z-index:20 !important; text-align:center; }
+  .proto .gstage { position:relative; border-radius:22px; background: radial-gradient(circle at 50% 45%, rgba(79,216,232,.08), transparent 60%), var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+  .proto .ringbox { position:relative; width:200px; height:200px; display:grid; place-items:center; }
+  .proto .ringbox svg { position:absolute; inset:0; transform:rotate(-90deg); }
+  .proto .ringbox b { font-size:60px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .measure { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:14px; }
+  .measure div { background:#14162b; border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:10px 14px; font-size:13px; color:#cfd2ef; }
+  .measure b { display:block; font-size:20px; color:#fff; }
+  @media (prefers-reduced-motion: reduce) { .proto * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Prototype jouable</h1>
+<p>Pour <b>sentir</b> la règle proposée avant de la coder : jouez une partie contre trois robots (Léa rapide, Hugo moyen, Paul lent), avec la règle actuelle puis avec la règle proposée, et comparez. Il tranche la question <a href="../14-questions-ouvertes.md">Q-03</a> (le barème) et éprouve <span class="tag ids">A-01 rapidité et essais</span><span class="tag ids">A-03 autocomplétion</span><span class="tag ids">A-05 révélation de 8 s</span><span class="tag ids">A-11 indice</span><span class="tag ids">N-03 manette</span>.</p>
+<p class="note"><b>Pas de son.</b> Les extraits sont remplacés par des <b>rébus en emojis</b> : le prototype teste les règles, le rythme et l'interface, pas l'oreille. Tout se passe dans la page (aucun serveur, aucune donnée envoyée). Clavier : Entrée envoie, ↑ ↓ parcourent les suggestions, Échap les ferme.</p>
+
+<div class="pc" role="group" aria-label="Réglages du prototype">
+  <div class="grp"><span>Règle</span><div class="opts" data-k="mode"><button data-v="rapide" class="on">Proposée (rapidité, 3 essais)</button><button data-v="actuel">Actuelle (+1, sans retour)</button></div></div>
+  <div class="grp"><span>Format</span><div class="opts" data-k="fmt"><button data-v="express" class="on">Express · 5 × 15 s</button><button data-v="soiree">Soirée · 10 × 20 s</button></div></div>
+  <div class="grp"><span>Vue</span><div class="opts" data-k="view"><button data-v="bureau" class="on">Bureau</button><button data-v="manette">Manette (téléphone)</button></div></div>
+  <div class="grp"><span>Robots</span><div class="opts" data-k="bots"><button data-v="detendus" class="on">Détendus</button><button data-v="forts">Forts</button></div></div>
+  <button class="go" id="go">Lancer la partie</button>
+</div>
+
+<div class="stage-wrap"><div id="game" class="screen proto" aria-live="off"></div></div>
+<div id="sr" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></div>
+
+<h2>Ce que le prototype mesure</h2>
+<p>À la fin de chaque partie, le tableau ci-dessous garde ses chiffres, pour comparer les deux règles côte à côte.</p>
+<div class="measure" id="measures"><div>Aucune partie jouée pour l'instant.</div></div>
+<div class="note mt16"><b>Comment s'en servir pour décider (Q-03).</b> Jouer une partie Express avec chaque règle, puis regarder : (1) la durée totale et la part passée à attendre la révélation ; (2) l'écart de points entre un joueur rapide et un joueur lent ; (3) le moment où l'on a envie de taper. Avec la règle actuelle, attendre puis corriger est la meilleure stratégie ; avec la règle proposée, la première seconde compte. Les valeurs du barème (100 → 40, +20, plafond 60) sont des points de départ à régler <b>en jouant</b>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+<script>
+(function () {
+  'use strict'
+  const $ = (s, r = document) => r.querySelector(s)
+  const game = $('#game')
+  const sr = $('#sr')
+
+  // Banque fictive : rébus en emojis, réponse, autres écritures acceptées, indice
+  const BANK = [
+    { a: 'Le Roi Lion', al: ['The Lion King', 'Roi Lion'], clue: '🦁 👑 🌅', hint: 'Disney · 1994' },
+    { a: 'Harry Potter', al: [], clue: '⚡ 👓 🧙', hint: 'Saga de films · 2001' },
+    { a: 'Titanic', al: [], clue: '🚢 🧊 💔', hint: 'James Cameron · 1997' },
+    { a: 'Jurassic Park', al: [], clue: '🦖 🏝️ 🚙', hint: 'Spielberg · 1993' },
+    { a: 'SOS Fantômes', al: ['Ghostbusters'], clue: '👻 🚫 📞', hint: 'Comédie · 1984' },
+    { a: 'Super Mario Bros', al: ['Mario', 'Super Mario'], clue: '🍄 🔧 🏰', hint: 'Nintendo · 1985' },
+    { a: "Bob l'éponge", al: ['SpongeBob', 'Bob leponge'], clue: '🧽 🍍 🌊', hint: 'Dessin animé · 1999' },
+    { a: 'Dragon Ball', al: ['Dragon Ball Z', 'DBZ'], clue: '🐉 🟠 🥋', hint: 'Anime · 1986' },
+    { a: 'One Piece', al: [], clue: '🏴‍☠️ 👒 🍖', hint: 'Anime · 1999' },
+    { a: 'La Reine des neiges', al: ['Frozen'], clue: '❄️ 👸 ⛄', hint: 'Disney · 2013' },
+    { a: 'Retour vers le futur', al: ['Back to the Future'], clue: '🚗 ⚡ ⏰', hint: 'Zemeckis · 1985' },
+    { a: 'Pokémon', al: ['Pokemon'], clue: '🐭 ⚡ 🔴', hint: 'Game Freak · 1996' },
+    { a: 'Les Simpson', al: ['The Simpsons', 'Simpson'], clue: '🍩 💛 📺', hint: 'Série · 1989' },
+    { a: 'Star Wars', al: ['La Guerre des étoiles'], clue: '⭐ ⚔️ 🌌', hint: 'George Lucas · 1977' },
+    { a: 'Toy Story', al: [], clue: '🤠 🚀 🧸', hint: 'Pixar · 1995' },
+  ]
+  // Règle proposée : un dictionnaire plus large que la banque (A-03), avec des leurres
+  const DECOYS = ['Le Roi Scorpion', 'Le Roi Arthur', 'Harry et Sally', 'Titan A.E.', 'Jurassic World', 'Super Mario Galaxy',
+    'Super Mario 64', 'Dragon Quest', 'Dragon Ball Super', 'One Punch Man', 'La Reine Margot', 'Star Trek', 'Toy Story 2',
+    'Les Sopranos', 'Pokémon Go', 'Shrek', 'Naruto', 'Zelda', 'Totoro', 'Les Visiteurs', 'Les Indestructibles',
+    'SOS Fantômes 2', 'Titeuf', 'Bob le bricoleur', 'Retour vers l’enfer', 'Le Seigneur des anneaux', 'Les Schtroumpfs']
+  const BOTS = [
+    { id: 'lea', name: 'Léa', av: '🎧', p: 0.85, a: 0.08, b: 0.45 },
+    { id: 'hugo', name: 'Hugo', av: '🎸', p: 0.65, a: 0.18, b: 0.7 },
+    { id: 'paul', name: 'Paul', av: '🐼', p: 0.45, a: 0.3, b: 0.9 },
+  ]
+  const ME = { id: 'me', name: 'Toi', av: '🦊' }
+
+  const opt = { mode: 'rapide', fmt: 'express', view: 'bureau', bots: 'detendus' }
+  document.querySelectorAll('.pc .opts').forEach((g) => {
+    g.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return
+      g.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b))
+      opt[g.dataset.k] = b.dataset.v
+    })
+  })
+
+  // ---------- Outils ----------
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  function lev(a, b) {
+    const m = a.length, n = b.length; if (!m) return n; if (!n) return m
+    let prev = Array.from({ length: n + 1 }, (_, j) => j)
+    for (let i = 1; i <= m; i++) {
+      const cur = [i]
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+      prev = cur
+    }
+    return prev[n]
+  }
+  // Même tolérance que le serveur : distance ≤ 1, ou ≤ 10 % de la longueur
+  function isRight(text, q) {
+    const x = norm(text); if (!x) return false
+    return [q.a, ...q.al].some((c) => { const y = norm(c); const d = lev(x, y); return d === 0 || d <= 1 || d <= y.length * 0.1 })
+  }
+  const rnd = Math.random
+  const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+  const fmtS = (s) => s.toFixed(1).replace('.', ',') + ' s'
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+  const icon = (name, size) => { const i = document.createElement('i'); i.dataset.i = name; i.dataset.s = size; return i }
+
+  // ---------- État ----------
+  let S = null
+  let tick = null
+
+  function start() {
+    clearInterval(tick)
+    const fmt = opt.fmt === 'express' ? { n: 5, T: 15 } : { n: 10, T: 20 }
+    S = {
+      mode: opt.mode, view: opt.view, strong: opt.bots === 'forts', n: fmt.n, T: fmt.T,
+      qs: shuffle(BANK).slice(0, fmt.n), i: -1, phase: 'idle',
+      scores: { me: 0, lea: 0, hugo: 0, paul: 0 }, rounds: [], startedAt: performance.now(), revealMs: 0, guessMs: 0,
+    }
+    S.pool = S.mode === 'rapide' ? BANK.map((q) => q.a).concat(DECOYS) : BANK.map((q) => q.a)
+    game.classList.toggle('manette', S.view === 'manette')
+    next()
+    tick = setInterval(onTick, 100)
+  }
+
+  function next() {
+    S.i++
+    if (S.i >= S.n) return end()
+    S.phase = 'transition'; S.phaseAt = performance.now()
+    game.innerHTML = `<span class="glow g1"></span><span class="glow g2"></span><div class="overlay"><div class="col center g8"><span class="small muted">${S.mode === 'rapide' ? 'Règle proposée' : 'Règle actuelle'}</span><span style="font-size:44px;font-weight:800">Question ${S.i + 1} sur ${S.n}</span><span class="eqbars" data-n="5" style="height:26px"></span></div></div>`
+    paint()
+  }
+
+  function newRound() {
+    const q = S.qs[S.i], T = S.T
+    const r = { q, me: { found: false, t: null, pts: 0, tries: 0, last: '', skip: false, sent: '' }, bots: {}, first: null, hint: false, rv: new Set(), feed: [] }
+    BOTS.forEach((b) => {
+      let p = b.p, a = b.a, bb = b.b
+      if (S.strong) { p = Math.min(0.97, p + 0.1); a *= 0.6; bb *= 0.6 }
+      const finds = rnd() < p
+      const t = finds ? (a + rnd() * (bb - a)) * T : null
+      r.bots[b.id] = {
+        finds, t, found: false, pts: 0, status: 'cherche…', skip: false, missed: false,
+        missAt: rnd() < 0.35 ? (finds ? t * rnd() : rnd() * T * 0.8) : null,
+        skipAt: S.mode === 'actuel' ? T * (0.8 + rnd() * 0.15) : (finds ? null : T * (0.7 + rnd() * 0.2)),
+        voteAt: S.mode === 'rapide' ? 1.5 + rnd() * 2.5 : 5 + rnd() * 7,
+      }
+    })
+    return r
+  }
+
+  function beginGuess() {
+    S.phase = 'guess'; S.phaseAt = performance.now(); S.r = newRound()
+    renderGuess()
+  }
+
+  function onTick() {
+    if (!S) return
+    const now = performance.now(), el = (now - S.phaseAt) / 1000
+    if (S.phase === 'transition' && el >= 3) return beginGuess()
+    if (S.phase === 'guess') return tickGuess(el)
+    if (S.phase === 'reveal') return tickReveal(el)
+  }
+
+  function tickGuess(el) {
+    const r = S.r, T = S.T
+    BOTS.forEach((b) => {
+      const s = r.bots[b.id]
+      if (s.missAt != null && !s.missed && el >= s.missAt && !s.found) { s.missed = true; s.status = S.mode === 'rapide' ? '1 essai raté' : 'a répondu' }
+      if (s.finds && !s.found && el >= s.t) {
+        s.found = true
+        if (S.mode === 'rapide') {
+          s.pts = Math.round(100 - 60 * s.t / T); if (r.hint && s.t >= T / 2) s.pts = Math.min(s.pts, 60)
+          if (!r.first) { r.first = b.id; s.pts += 20 }
+          s.status = 'trouvé · ' + fmtS(s.t)
+          announce(`${b.name} a trouvé · ${fmtS(s.t)}`, b.av)
+        } else { s.status = 'a répondu' }
+      }
+      if (s.skipAt != null && !s.skip && el >= s.skipAt) { s.skip = true; if (!s.found || S.mode === 'actuel') s.status = S.mode === 'rapide' ? 'a voté « Passer »' : (s.found || s.missed ? 'a répondu · vote « Passer »' : 'vote « Passer »') }
+    })
+    if (S.mode === 'rapide' && !r.hint && el >= T / 2) { r.hint = true; paintHint() }
+    updateGuess(el)
+    const meDone = r.me.found || r.me.tries >= 3 || r.me.skip
+    const botsDone = BOTS.every((b) => { const s = r.bots[b.id]; return S.mode === 'rapide' ? (s.found || s.skip) : s.skip })
+    if (el >= T || (meDone && botsDone)) endGuess(Math.min(el, T))
+  }
+
+  function endGuess(el) {
+    const r = S.r
+    S.guessMs += el * 1000
+    if (S.mode === 'actuel') {
+      const text = $('#answer') ? $('#answer').value : r.me.last
+      r.me.last = text
+      if (isRight(text, r.q)) { r.me.found = true; r.me.pts = 1 }
+      BOTS.forEach((b) => { const s = r.bots[b.id]; if (s.finds) { s.found = true; s.pts = 1 } })
+    }
+    S.scores.me += r.me.pts
+    BOTS.forEach((b) => { S.scores[b.id] += r.bots[b.id].pts })
+    S.rounds.push(r)
+    S.phase = 'reveal'; S.phaseAt = performance.now(); S.revealDur = S.mode === 'rapide' ? 8 : S.T
+    renderReveal()
+  }
+
+  function tickReveal(el) {
+    const r = S.r
+    BOTS.forEach((b) => { if (el >= r.bots[b.id].voteAt) r.rv.add(b.id) })
+    const need = S.mode === 'rapide' ? 3 : 4
+    const left = Math.max(0, S.revealDur - el)
+    const c = $('#rv-count'); if (c) c.textContent = `${r.rv.size}/${need}`
+    const l = $('#rv-left'); if (l) l.textContent = `Suivant dans ${Math.ceil(left)} s`
+    const p = $('#rv-prog'); if (p) p.style.width = (100 * el / S.revealDur) + '%'
+    if (el >= S.revealDur || r.rv.size >= need) { S.revealMs += Math.min(el, S.revealDur) * 1000; next() }
+  }
+
+  function end() {
+    clearInterval(tick)
+    S.phase = 'end'
+    const total = (performance.now() - S.startedAt) / 1000
+    renderEnd(total)
+    recordMeasure(total)
+  }
+
+  // ---------- Saisie ----------
+  let sugg = [], sel = -1
+  function onInput(e) {
+    const v = e.target.value
+    if (S.mode === 'actuel') S.r.me.last = v
+    const min = S.mode === 'rapide' ? 3 : 2
+    const x = norm(v)
+    if (v.trim().length < min || !x) { sugg = []; return paintSugg() }
+    const pre = [], sub = []
+    S.pool.forEach((c) => { const y = norm(c); if (y.startsWith(x)) pre.push(c); else if (y.includes(x)) sub.push(c) })
+    sugg = pre.concat(sub).slice(0, 5); sel = -1; paintSugg()
+  }
+  function onKey(e) {
+    if (e.key === 'ArrowDown' && sugg.length) { sel = (sel + 1) % sugg.length; paintSugg(); e.preventDefault() }
+    else if (e.key === 'ArrowUp' && sugg.length) { sel = (sel - 1 + sugg.length) % sugg.length; paintSugg(); e.preventDefault() }
+    else if (e.key === 'Escape') { sugg = []; paintSugg() }
+    else if (e.key === 'Enter') { e.preventDefault(); submit(sel >= 0 ? sugg[sel] : e.target.value) }
+  }
+  function paintSugg() {
+    const box = $('#sugg'); if (!box) return
+    const inp = $('#answer'); const x = inp ? norm(inp.value) : ''
+    if (!sugg.length) { box.hidden = true; box.innerHTML = ''; return }
+    box.hidden = false
+    box.innerHTML = sugg.map((s, k) => {
+      const n = norm(s), at = n.indexOf(x)
+      const label = at === 0 ? `<b>${esc(s.slice(0, inp.value.trim().length))}</b>${esc(s.slice(inp.value.trim().length))}` : esc(s)
+      return `<div role="option" data-k="${k}" class="${k === sel ? 'sel' : ''}" aria-selected="${k === sel}">${label}</div>`
+    }).join('')
+  }
+  function submit(text) {
+    const r = S.r; if (!r || S.phase !== 'guess') return
+    text = (text || '').trim(); if (!text) return
+    sugg = []; paintSugg()
+    const inp = $('#answer')
+    if (S.mode === 'actuel') {
+      r.me.last = text; if (inp) inp.value = text
+      flash('<i data-i="check" data-s="16"></i>Réponse enregistrée : elle sera jugée à la fin du chrono', 'neutral')
+      return
+    }
+    if (r.me.found || r.me.tries >= 3) return
+    r.me.tries++
+    const el = (performance.now() - S.phaseAt) / 1000
+    if (isRight(text, r.q)) {
+      r.me.found = true; r.me.t = el; r.me.sent = text
+      let pts = Math.round(100 - 60 * el / S.T); if (r.hint) pts = Math.min(pts, 60)
+      if (!r.first) { r.first = 'me'; pts += 20 }
+      r.me.pts = pts
+      if (inp) { inp.value = r.q.a; inp.disabled = true }
+      flash(`<i data-i="check" data-s="16"></i>Trouvé en ${fmtS(el)} · +${pts}${r.first === 'me' ? ' (premier !)' : ''}`, 'ok')
+      announce(`Trouvé, plus ${pts} points`)
+    } else {
+      r.me.sent = text
+      const leftTries = 3 - r.me.tries
+      if (inp) inp.value = ''
+      flash(`<i data-i="x" data-s="16"></i>Pas « ${esc(text)} » · ${leftTries ? 'encore ' + leftTries + ' essai' + (leftTries > 1 ? 's' : '') : 'plus d’essai'}`, 'bad')
+      if (navigator.vibrate) try { navigator.vibrate(30) } catch (e) {}
+      if (!leftTries && inp) inp.disabled = true
+    }
+    updateGuess(el)
+  }
+  function skip() { if (S && S.phase === 'guess') { S.r.me.skip = true; updateGuess((performance.now() - S.phaseAt) / 1000) } }
+
+  // ---------- Affichage ----------
+  function paint() { window.__iozyPaint && window.__iozyPaint(game) }
+  function flash(html, kind) {
+    const f = $('#flash'); if (!f) return
+    f.className = 'flash banner ' + (kind === 'ok' ? 'ok' : kind === 'bad' ? 'bad' : 'info')
+    f.innerHTML = html; f.hidden = false; paint()
+    clearTimeout(flash.t); flash.t = setTimeout(() => { f.hidden = true }, 2200)
+  }
+  function announce(text, av) {
+    sr.textContent = text
+    const feed = $('#feed'); if (!feed || S.mode !== 'rapide' || !av) return
+    feed.innerHTML = `<div class="ev"><span class="av sm">${av}</span>${esc(text)}</div>`
+    clearTimeout(announce.t); announce.t = setTimeout(() => { if ($('#feed')) $('#feed').innerHTML = '' }, 2500)
+  }
+  function ranking() {
+    const r = S.r
+    const rows = [ME].concat(BOTS).map((p) => {
+      const pre = S.scores[p.id]
+      let status, found
+      if (p.id === 'me') {
+        found = r.me.found && S.mode === 'rapide'
+        status = S.mode === 'rapide'
+          ? (r.me.found ? 'trouvé · ' + fmtS(r.me.t) : r.me.tries >= 3 ? 'plus d’essai' : r.me.skip ? 'a voté « Passer »' : r.me.tries ? r.me.tries + ' essai' + (r.me.tries > 1 ? 's' : '') + ' raté' + (r.me.tries > 1 ? 's' : '') : 'cherche…')
+          : (r.me.last ? 'a répondu' : 'cherche…')
+      } else { const s = r.bots[p.id]; found = s.found && S.mode === 'rapide'; status = s.status }
+      return { p, pre, status, found }
+    }).sort((a, b) => b.pre - a.pre)
+    return rows
+  }
+  function renderGuess() {
+    const r = S.r, rapide = S.mode === 'rapide'
+    const bar = `<div class="flex g12 center" style="margin:16px 20px 0;padding:12px 16px;border-radius:18px" id="gbar"></div>`
+    const inputRow = `
+      <div class="flex g12 center" style="${S.view === 'manette' ? 'flex-direction:column;align-items:stretch' : ''}">
+        <div class="answer-box"><div class="input focus"><input id="answer" class="answer" autocomplete="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse"></div><div id="sugg" class="sugg" role="listbox" hidden></div></div>
+        <div class="flex g12 center" style="${S.view === 'manette' ? 'justify-content:space-between' : ''}">
+          ${rapide ? '<div class="col center g4" style="width:90px"><span class="tries" id="tries"></span><span class="tiny muted" id="tries-t"></span></div>' : ''}
+          <button class="btn" id="skip" style="height:58px">Passer</button>
+        </div>
+      </div>`
+    const hint = rapide ? `<div id="hint" class="lock"><i data-i="lock" data-s="16"></i>Indice à mi-chrono · une bonne réponse après l'indice rapporte 60 points au plus</div>` : ''
+    if (S.view === 'bureau') {
+      game.innerHTML = `<span class="glow g1"></span><span class="glow g2"></span>${bar}
+        <div class="flex g16" style="margin:14px 20px 0;height:620px">
+          <div class="col g12 grow">
+            <div class="gstage grow" id="stage">
+              <div id="flash" class="flash banner" hidden></div>
+              <div id="feed" class="feed" style="position:absolute;top:70px"></div>
+              <div class="ringbox"><svg width="200" height="200"><circle cx="100" cy="100" r="92" stroke="var(--surface2)" stroke-width="12" fill="none"/><circle id="ring" cx="100" cy="100" r="92" stroke="var(--cyan)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="0"/></svg><b id="chrono">${S.T}</b></div>
+              <div class="clue" aria-label="Rébus">${r.q.clue}</div>
+              <span class="small muted">Rébus à la place de l'extrait (pas de son dans le prototype)</span>
+            </div>
+            ${hint}${inputRow}
+          </div>
+          <div class="glass col" style="width:300px;padding:16px"><div class="flex between center"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">CLASSEMENT</span><span class="badge ok" id="found-n"></span></div><div class="col g4 mt12" id="rank"></div></div>
+        </div>`
+    } else {
+      game.innerHTML = `<span class="glow g1"></span>
+        <div class="col g12" style="padding:16px 16px 0;height:100%">
+          <div id="gbar" class="flex between center"></div>
+          <div class="card col center g8" style="padding:14px"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">SUR LA TÉLÉ</span><div class="clue" style="font-size:44px">${r.q.clue}</div></div>
+          <div class="flex center g8 small" id="mline"><span class="dot"></span>Personne n'a encore trouvé</div>
+          <div class="grow"></div>
+          <div id="flash" class="flash banner" hidden style="top:auto;bottom:240px"></div>
+          ${hint}${inputRow}
+          <div style="height:24px"></div>
+        </div>`
+    }
+    const inp = $('#answer')
+    inp.addEventListener('input', onInput); inp.addEventListener('keydown', onKey)
+    $('#sugg').addEventListener('mousedown', (e) => { const d = e.target.closest('[data-k]'); if (d) { e.preventDefault(); submit(sugg[+d.dataset.k]) } })
+    $('#skip').addEventListener('click', skip)
+    sugg = []; sel = -1
+    paint(); updateGuess(0); inp.focus()
+  }
+  function paintHint() {
+    const h = $('#hint'); if (!h) return
+    h.className = 'hint'; h.innerHTML = ''; h.append(icon('bulb', 16)); h.insertAdjacentText('beforeend', ' Indice : ' + S.r.q.hint); paint()
+  }
+  function updateGuess(el) {
+    const r = S.r, left = Math.max(0, S.T - el), rapide = S.mode === 'rapide'
+    const bar = $('#gbar')
+    if (bar) {
+      const segs = Array.from({ length: S.n }, (_, k) => `<i class="${k < S.i ? 'done' : k === S.i ? 'now' : ''}"></i>`).join('')
+      const rank = ranking(), myRank = rank.findIndex((x) => x.p.id === 'me') + 1
+      bar.innerHTML = S.view === 'bureau'
+        ? `<div class="col g4" style="width:380px"><span class="small"><b>Question ${S.i + 1}</b> <span class="muted">sur ${S.n}</span></span><div class="segs">${segs}</div></div><span class="grow"></span>
+           <span class="badge ${rapide ? 'acc' : 'neutral'}">${rapide ? 'Règle proposée' : 'Règle actuelle'}</span>
+           <span class="badge ${left <= 5 ? 'acc' : 'info'}" style="font-size:15px;padding:7px 12px">0:${String(Math.ceil(left)).padStart(2, '0')}</span>
+           <span class="badge neutral" style="font-size:15px;padding:7px 12px">Score&nbsp;<span class="accent">${S.scores.me}</span></span>`
+        : `<span class="small"><b>${S.i + 1}</b><span class="muted">/${S.n}</span></span><span class="badge ${left <= 5 ? 'acc' : 'info'}">0:${String(Math.ceil(left)).padStart(2, '0')}</span><span class="badge neutral">${S.scores.me} pts · ${myRank}e</span>`
+      bar.classList.toggle('glass', S.view === 'bureau')
+    }
+    const ch = $('#chrono'); if (ch) { ch.textContent = Math.ceil(left); ch.style.color = left <= 5 ? 'var(--accent)' : '' }
+    const ring = $('#ring'); if (ring) { ring.setAttribute('stroke-dashoffset', String(578 * (1 - left / S.T))); ring.setAttribute('stroke', left <= 5 ? 'var(--accent)' : 'var(--cyan)') }
+    const rows = ranking()
+    const rk = $('#rank')
+    if (rk) rk.innerHTML = rows.map((x) => `<div class="prow ${x.found ? 'found' : ''} ${x.p.id === 'me' ? 'me' : ''}"><span class="av sm ${x.p.id === 'me' ? 'ring' : ''}">${x.p.av}</span><div class="col"><b>${x.p.name}</b><span class="sub">${x.status}</span></div><span class="pts">${x.pre}</span></div>`).join('')
+    const foundN = rapide ? rows.filter((x) => x.found).length : null
+    const fn = $('#found-n'); if (fn) { fn.textContent = rapide ? `${foundN} sur 4 ont trouvé` : `${rows.filter((x) => x.status !== 'cherche…').length} sur 4 ont répondu`; fn.className = 'badge ' + (rapide ? 'ok' : 'neutral') }
+    const ml = $('#mline')
+    if (ml) {
+      const names = rows.filter((x) => x.found && x.p.id !== 'me').map((x) => x.p.name)
+      ml.innerHTML = rapide ? (names.length ? `<span class="dot ok"></span>${names.join(' et ')} ${names.length > 1 ? 'ont' : 'a'} trouvé` : `<span class="dot"></span>Personne d'autre n'a encore trouvé`) : `<span class="dot"></span>${rows.filter((x) => x.status !== 'cherche…' && x.p.id !== 'me').length} ont répondu`
+    }
+    const tr = $('#tries')
+    if (tr) { tr.innerHTML = [0, 1, 2].map((k) => `<i class="${k < 3 - r.me.tries || r.me.found ? '' : 'used'}"></i>`).join(''); $('#tries-t').textContent = r.me.found ? 'trouvé' : (3 - r.me.tries) + ' essai' + (3 - r.me.tries > 1 ? 's' : '') }
+    const sk = $('#skip'); if (sk) { sk.textContent = r.me.skip ? 'Vote envoyé' : (r.me.found || r.me.tries >= 3) ? 'Passer (fini)' : 'Passer'; sk.disabled = r.me.skip }
+  }
+  function renderReveal() {
+    const r = S.r, rapide = S.mode === 'rapide'
+    const list = [ME].concat(BOTS).map((p) => {
+      const s = p.id === 'me' ? r.me : r.bots[p.id]
+      const t = p.id === 'me' ? r.me.t : s.t
+      const ans = p.id === 'me' && !rapide ? (r.me.last ? `« ${esc(r.me.last)} »` : 'pas de réponse') : ''
+      return { p, found: s.found, t, pts: s.pts, ans }
+    }).sort((a, b) => (b.found - a.found) || ((a.t ?? 99) - (b.t ?? 99)))
+    const need = rapide ? 3 : 4
+    const rows = list.map((x) => `<div class="prow ${x.found ? 'found' : ''} ${x.p.id === 'me' ? 'me' : ''}"><span class="av sm">${x.p.av}</span><div class="col"><b>${x.p.name}${r.first === x.p.id ? ' · 1er' : ''}</b><span class="sub">${x.found ? (rapide ? fmtS(x.t) : 'juste') : 'pas trouvé'}${x.ans ? ' · ' + x.ans : ''}</span></div><span class="pts">${x.pts ? '+' + x.pts : ''}</span></div>`).join('')
+    const total = `Classement : ${[ME].concat(BOTS).map((p) => ({ p, s: S.scores[p.id] })).sort((a, b) => b.s - a.s).map((x) => `${x.p.name} ${x.s}`).join(' · ')}`
+    const html = `
+      <div class="col center g8" style="text-align:center"><span class="tiny muted" style="font-weight:800;letter-spacing:.1em">C'ÉTAIT</span><span class="clue" style="font-size:54px">${r.q.clue}</span><span style="font-size:${S.view === 'bureau' ? 40 : 28}px;font-weight:800">${esc(r.q.a)}</span><span class="small muted">${esc(r.q.hint)}${r.q.al.length ? ' · aussi accepté : ' + r.q.al.map(esc).join(', ') : ''}</span></div>
+      <div class="col g4" style="width:${S.view === 'bureau' ? 420 : 340}px">${rows}</div>
+      <span class="small muted">${total}</span>
+      <div class="flex g12 center" style="width:${S.view === 'bureau' ? 520 : 340}px"><div class="progress grow"><i id="rv-prog" style="width:0"></i></div><span class="small muted num" id="rv-left"></span><button class="btn sm" id="rv">Suivant · <span id="rv-count">0/${need}</span></button></div>
+      <span class="tiny muted">${rapide ? 'Révélation de 8 s ; « Suivant » à la majorité (3 sur 4).' : 'Révélation aussi longue que le chrono ; « Suivant » à l’unanimité, comme aujourd’hui.'}</span>`
+    game.innerHTML = `<span class="glow g1"></span><span class="glow g3"></span><div class="col center g16" style="height:100%;justify-content:center;padding:20px">${html}</div>`
+    $('#rv').addEventListener('click', () => { r.rv.add('me'); $('#rv').disabled = true })
+    paint()
+  }
+  function renderEnd(total) {
+    const order = [ME].concat(BOTS).map((p) => ({ p, s: S.scores[p.id] })).sort((a, b) => b.s - a.s)
+    const myRank = order.findIndex((x) => x.p.id === 'me') + 1
+    const rapide = S.mode === 'rapide'
+    const recap = S.rounds.map((r, k) => {
+      const finders = [ME].concat(BOTS).filter((p) => (p.id === 'me' ? r.me.found : r.bots[p.id].found))
+      const me = r.me.found ? (rapide ? `${fmtS(r.me.t)} · +${r.me.pts}` : '+1') : (rapide ? (r.me.tries >= 3 ? '3 essais ratés' : r.me.skip ? 'passé' : 'pas trouvé') : (r.me.last ? `« ${esc(r.me.last)} »` : '—'))
+      return `<tr><td>${k + 1}</td><td style="font-size:20px">${r.q.clue}</td><td><b>${esc(r.q.a)}</b></td><td>${finders.map((p) => p.av).join(' ') || '<span class="muted">personne</span>'}</td><td>${me}</td></tr>`
+    }).join('')
+    const mins = Math.floor(total / 60), secs = Math.round(total % 60)
+    game.innerHTML = `<span class="glow g1"></span><span class="glow g3"></span>
+      <div class="col g16" style="padding:24px 28px;height:100%;overflow:auto">
+        <div class="flex between center"><div class="col"><span class="small accent" style="font-weight:800;letter-spacing:.1em">PARTIE TERMINÉE · ${rapide ? 'RÈGLE PROPOSÉE' : 'RÈGLE ACTUELLE'}</span><span style="font-size:${S.view === 'bureau' ? 44 : 30}px;font-weight:800">${order[0].p.id === 'me' ? 'Tu gagnes !' : order[0].p.name + ' gagne'}</span><span class="muted">Tu finis ${myRank}${myRank === 1 ? 'er' : 'e'} · ${S.scores.me} point${S.scores.me > 1 ? 's' : ''} · partie de ${mins} min ${String(secs).padStart(2, '0')} s</span></div>
+        ${S.view === 'bureau' ? '<div class="flex g8"><button class="btn primary" id="again">Rejouer</button><button class="btn" id="swap">Rejouer avec l’autre règle</button></div>' : ''}</div>
+        <div class="flex g8 wrap">${order.map((x, k) => `<span class="chip ${x.p.id === 'me' ? 'on' : ''}">${k + 1}. ${x.p.av} ${x.p.name} <span class="n">${x.s}</span></span>`).join('')}</div>
+        <table class="t"><thead><tr><th>#</th><th>Rébus</th><th>Réponse</th><th>Qui a trouvé</th><th>Toi</th></tr></thead><tbody>${recap}</tbody></table>
+        ${S.view === 'manette' ? '<div class="flex g8"><button class="btn primary grow" id="again">Rejouer</button><button class="btn grow" id="swap">Autre règle</button></div>' : ''}
+      </div>`
+    $('#again').addEventListener('click', start)
+    $('#swap').addEventListener('click', () => {
+      const g = document.querySelector('.pc .opts[data-k="mode"]'); const other = S.mode === 'rapide' ? 'actuel' : 'rapide'
+      g.querySelector(`[data-v="${other}"]`).click(); start()
+    })
+    paint()
+  }
+  const measures = []
+  function recordMeasure(total) {
+    const rapide = S.mode === 'rapide'
+    const bots = BOTS.map((b) => S.scores[b.id])
+    measures.push({ rule: rapide ? 'Proposée' : 'Actuelle', fmt: `${S.n} × ${S.T} s`, total, reveal: S.revealMs / 1000, guess: S.guessMs / 1000, me: S.scores.me, spread: Math.max(...bots) - Math.min(...bots) })
+    $('#measures').innerHTML = measures.map((m, k) => `<div><span>Partie ${k + 1} · règle ${m.rule.toLowerCase()} · ${m.fmt}</span><b>${Math.floor(m.total / 60)} min ${String(Math.round(m.total % 60)).padStart(2, '0')} s</b>dont ${Math.round(m.reveal)} s de révélations et ${Math.round(m.guess)} s de devinettes · ton score ${m.me} · écart entre robots ${m.spread} pt${m.spread > 1 ? 's' : ''}</div>`).join('')
+  }
+
+  $('#go').addEventListener('click', start)
+  // Écran d'accueil du prototype
+  game.innerHTML = `<span class="glow g1"></span><span class="glow g2"></span><div class="col center g16" style="height:100%;justify-content:center;text-align:center;padding:30px"><span class="tile-logo" style="width:64px;height:64px;border-radius:18px"></span><span style="font-size:44px;font-weight:800">Prêt ?</span><span class="muted" style="max-width:520px">Choisis une règle et un format au-dessus, puis lance la partie. Commence par la règle actuelle si tu veux sentir la différence.</span><button class="btn primary lg" id="go2">Lancer la partie</button></div>`
+  $('#go2').addEventListener('click', start)
+  paint()
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+# 11 - Priorités
+
+**Le seul endroit où vit le statut des propositions.** Quand une proposition est acceptée, commencée, livrée, reportée ou refusée, c'est cette ligne qui change (voir [README](README.md), « Faire vivre ce dossier »). Statuts possibles : `proposée`, `acceptée`, `en cours`, `livrée`, `reportée`, `refusée`. Au 2026-12-04, tout est `proposée`.
+
+Priorités : **P0** critique, **P1** essentielle, **P2** forte valeur, **P3** différenciante, **P4** exploratoire. Effort : **S** moins d'une journée, **M** deux à quatre jours, **L** une à deux semaines, **XL** plus de deux semaines. La colonne « Phase » renvoie à [12 - Feuille de route](12-feuille-de-route.md) ; « UX » aux [fiches de conception](conception/07-fiches-de-conception.md).
+
+---
+
+## 1. En un coup d'œil
+
+| Priorité | Nombre | Lesquelles |
+|---|---|---|
+| P0 | 2 | F-01, F-02 |
+| P1 | 10 | F-03, A-01, A-02, A-03, A-04, A-05, A-09 (1 et 4), A-12, A-13, N-01 |
+| P2 | 15 | F-04, F-05, F-06, A-06, A-07, A-08, A-09 (2 et 3), A-10, A-11, A-14, N-02, N-03, N-07, D-03, Q-15 (contraste) |
+| P3 | 5 | N-04, N-05, N-06, D-01, D-02 |
+| P4 | 4 | X-01, X-02, X-03, X-04 |
+
+A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de suite, (2) et (3) attendent la base.
+
+## 2. Toutes les propositions
+
+| ID | Proposition | Pilier | Prio. | Effort | Confiance | Dépend de | Phase | UX | Maquettes | Statut |
+|---|---|---|---|---|---|---|---|---|---|---|
+| F-01 | Livrer ce qui est testé | socle | **P0** | S | haute | droits ghcr | 1 | — | — | proposée |
+| F-02 | Fermer les fuites de réponses | jouer juste | **P0** | M | haute | — | 1 | UX-03, UX-06 | `packs-m-lecture-seule` | proposée |
+| F-03 | Ne jamais bloquer une salle | ensemble | P1 | S | haute | — | 1 | UX-03 | `manche-m-retard`, `manche-m-coupure` | proposée |
+| F-04 | Une vraie base pour la banque et les résultats | socle | P2 | M | moyenne | Q-06 | 5 | — | — | proposée |
+| F-05 | Une manche décrite une fois, des deux côtés | socle | P2 | L (étalé) | haute | — | 2 à 6 | — | états dans [conception/02](conception/02-architecture-information.md) | proposée |
+| F-06 | Retirer ce qui ne sert plus | socle | P2 | S à M | haute | Q-08 | 4 | — | — | proposée |
+| A-01 | Le score à la rapidité | jouer juste | P1 | M | haute ; barème moyen | F-02, A-03 | 2 | UX-03 | `manche-*`, prototype | proposée |
+| A-02 | Les autres façons de dire la bonne réponse | jouer juste | P1 | S + M | haute | — | 2 (normalisation), 3 (alias) | UX-04, UX-06 | `fin-m-extrait`, `packs-extrait` | proposée |
+| A-03 | Une autocomplétion qui aide sans souffler | jouer juste | P1 | S puis M | haute | F-02, A-02 | 2 | UX-03 | `manche-m-suggestions` | proposée |
+| A-04 | Le récapitulatif de fin de partie | se souvenir | P1 | M | haute | A-01 conseillé | 3 | UX-04 | `fin-recap`, `fin-podium` | proposée |
+| A-05 | Un rythme de soirée | jouer juste | P1 | S | moyenne | — | 2 | UX-03 | `manche-revelation` | proposée |
+| A-06 | Annoncer les règles et tenir les promesses | lancer | P2 | S | haute | A-01 | 2 | UX-01, UX-02 | `salon-hote` | proposée |
+| A-07 | Un salon fait pour inviter | lancer | P2 | S à M | haute | — | 4 | UX-01, UX-02 | `salon-hote`, `lancement-m-invitation`, `salon-m-retire`, `lancement-m-en-cours` | proposée |
+| A-08 | Une banque qui se surveille | nourrir | P2 | M | moyenne | F-03, F-04 | 5 | UX-06 | `packs-a-verifier`, `manche-m-illisible` | proposée |
+| A-09 (1, 4) | Éditer sans risque : écritures par extrait, refus d'écraser | nourrir | P1 | S à M | haute | — | 1 | UX-06 | `packs-conflit` | proposée |
+| A-09 (2, 3) | Éditer sans risque : identifiant propre, corbeille | nourrir | P2 | M | haute | F-04 conseillé | 5 | UX-06 | `packs-corbeille` | proposée |
+| A-10 | Compléter la banque en lot | nourrir | P2 | M | moyenne | Q-07 | 5 | UX-06 | `packs-import` | proposée |
+| A-11 | Un indice qui se mérite | jouer juste | P2 | S | moyenne | A-01 | 2 | UX-03 | `manche-m-indice` | proposée |
+| A-12 | L'éditeur à ceux qui éditent | nourrir | P1 | S | haute | F-02, Q-04 | 1 | UX-06 | `packs-m-lecture-seule` | proposée |
+| A-13 | Revenir dans sa partie après un rechargement | lancer | P1 | S | haute | — | 1 | UX-01 | `lancement-m-reprise` | proposée |
+| A-14 | « Tu entends ? » avant le premier extrait *(conception)* | lancer | P2 (P1 si confirmé sur iPhone) | S | basse | — | 2 | UX-02 | `salon-m-son`, `salon-m-son-aide` | proposée |
+| N-01 | Les packs | nourrir | P1 | L | haute ; le mot moyen | F-02, F-04, Q-05 | 5 | UX-06 | `packs-*` | proposée |
+| N-02 | La mémoire des soirées | se souvenir | P2 | L | moyenne | F-04, A-04, Q-09 | 7 | UX-07 | `soirees-*` | proposée |
+| N-03 | L'écran de salon | ensemble | P2 (P1 si Q-02 dit présentiel) | L | moyenne | F-05, A-01 conseillé | 6 | UX-05 | `ecran-*` | proposée |
+| N-04 | Les équipes | jouer juste | P3 | M | moyenne | A-01 | 8 | — | `soirees-fiche` (partie en équipes) | proposée |
+| N-05 | Le défi (jouer chacun son tour) | ensemble | P3 | M | moyenne | F-04, N-02 | 8 | — | `fin-m-partage` (lien de défi) | proposée |
+| N-06 | Des extraits servis par IozyTest | nourrir | P3 | M à L | moyenne | Q-10 | 8 | — | — | proposée |
+| N-07 | La soirée : un classement qui dure le temps d'un salon *(conception)* | se souvenir | P2 | S puis M | moyenne | — | 3 | UX-04 | `fin-podium`, `ecran-podium` | proposée |
+| D-01 | Le blindtest de ta collection | nourrir | P3 | M | basse | Q-11 | 8 | — | — | proposée |
+| D-02 | Des extraits qui connaissent leur difficulté | se souvenir | P3 | M | moyenne | N-02 | 7 | UX-07 | `packs-page` (réussite par extrait) | proposée |
+| D-03 | Chacun apporte ses extraits *(conception)* | nourrir | P2 | M | moyenne | F-02, A-10, Q-14 | 8 | UX-02, UX-04 | `salon-contributif`, `salon-m-apport`, `fin-apports` | proposée |
+| X-01 | Répondre à voix haute | ensemble | P4 | M | — | N-03 | 8 | — | — | proposée |
+| X-02 | Des manches qui changent la règle | jouer juste | P4 | M par variante | — | F-05 | 8 | — | — | proposée |
+| X-03 | Un pack à partir d'une idée | nourrir | P4 | M | — | Q-07 | 8 | — | — | proposée |
+| X-04 | Sortir du cercle | — | P4 | L | — | Q-01 | — | — | — | proposée |
+| Q-15 | Contraste du cyan des thèmes en mode clair *(conception)* | socle | P2 | S | haute (calculé) | — | 1 | — | `ds-composants-clair` | proposée |
+
+## 3. Les décisions à revoir
+
+Elles n'ont pas de priorité propre : elles suivent la proposition qui les tranche.
+
+| ID | Décision actuelle | Recommandation | Tranchée par | Statut |
+|---|---|---|---|---|
+| DR-01 | Score sans temps | Rapidité, essais limités | A-01 | proposée |
+| DR-02 | Autocomplétion = banque | Dictionnaire élargi | A-03 | proposée |
+| DR-03 | Révélation = chrono | 8 s | A-05 | proposée |
+| DR-04 | Attente sans limite | 8 s puis départ | F-03 | proposée |
+| DR-05 | Son sur chaque appareil | Rôle « écran » en option | N-03 | proposée |
+| DR-06 | L'hôte envoie les questions | Tirage par le serveur | F-02 | proposée |
+| DR-07 | Une vidéo = une question | Identifiant propre ; plusieurs plages par vidéo | A-09 | proposée |
+| DR-08 | Catégorie seul axe | Packs | N-01 | proposée |
+| DR-09 | Éditeur pour tous | Jouer · Packs · Soirées | A-12, Q-13 | proposée |
+| DR-10 | L'hôte connaît la banque *(conception)* | Animateur, apports | N-03, D-03 | proposée |
+| DR-11 | Solo dans le code, pas dans l'app | Supprimer | F-06 | proposée |
+| DR-12 | JSON réécrit | SQLite | F-04 | proposée |
+| DR-13 | Réglages sur l'appareil | Profil Iozy pour les comptes | N-02 | proposée |
+| DR-14 | Deux curseurs | Formats nommés, sur l'accueil | A-06, UX-01 | proposée |
+
+## 4. Les questions et ce qu'elles débloquent
+
+Détail et recommandations dans [14](14-questions-ouvertes.md).
+
+| Question | Débloque | Avant la phase |
+|---|---|---|
+| Q-01 Pour qui ? | X-04, le principe « le cercle, pas le public » | 1 (déjà supposé) |
+| Q-02 Présentiel ou à distance ? | Priorité et place de N-03 | 3 |
+| Q-03 Barème de rapidité | A-01 | 2 |
+| Q-04 Qui édite ? | A-12, F-02 | 1 |
+| Q-05 Le mot « pack » | N-01 | 5 |
+| Q-06 Quelle base ? | F-04 | 5 |
+| Q-07 Coût de l'IA | A-10, D-03, X-03 | 5 |
+| Q-08 Supprimer le solo ? | F-06 | 4 |
+| Q-09 Que garder des soirées ? | N-02 | 7 |
+| Q-10 YouTube seul ? | N-06 | 8 |
+| Q-11 Lien avec IozyCore ? | D-01 | 8 |
+| Q-12 Mise à jour du NAS | F-01 | 1 |
+| Q-13 Navigation cible | A-12, phase 4 | 4 |
+| Q-14 Salon contributif jouable ? | D-03 | 8 |
+| Q-15 Contraste du cyan | correctif de la charte | 1 |
+| Q-16 La phrase de vision amendée | [10](10-vision-cible.md) | — |
+
+## 5. Ce qui a bougé depuis l'audit
+
+- **Ajoutées pendant la conception** ([conception/01](conception/01-revision-de-l-audit.md)) : A-14, N-07, D-03, DR-10, Q-13 à Q-16.
+- **Précisées** : A-01 (deux critères), A-06 et DR-14 (les formats vont sur l'accueil), A-07 (arrivée en pleine partie), N-02 (dernière soirée de l'appareil, « Effacer mon nom »).
+- **Aucune priorité de l'audit n'a été abaissée ou relevée** ; N-03 et N-04 ont gagné un argument chacun, à confirmer par Q-02 et deux soirées réelles.

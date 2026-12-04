@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<!-- Fichier fabriqué par outils/galerie.py : modifier le script, pas cette page. -->
+<style>
+  .lead { font-size: 16px !important; color: #d4d7f0 !important; max-width: 980px !important; }
+  .kpis { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 8px; }
+  .kpis div { background: #14162b; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 10px 16px; min-width: 130px; }
+  .kpis b { display: block; font-size: 24px; color: #fff; } .kpis span { font-size: 12.5px; color: #a9adcf; }
+  .tiles .tile .meta { display: block; margin-top: 6px; color: #8f93b8; font-size: 12px; }
+  .tiles .tile em { font-style: normal; color: #c4f5bf; }
+  .strip { display: flex; flex-wrap: wrap; gap: 14px 10px; padding: 4px 2px 12px; align-items: flex-start; }
+  .strip .step { flex: none; text-decoration: none; color: #b9bddc; display: flex; flex-direction: column; gap: 6px; }
+  .strip .step img { height: 150px; width: auto; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); display: block; background: #0e0f1f; }
+  .strip .step.desktop span, .strip .step.tv span { max-width: 240px; }
+  .strip .step.mobile span { max-width: 120px; }
+  .strip .step.m img { height: 150px; }
+  .strip .step span { font-size: 11.5px; line-height: 1.35; }
+  .strip .step i { font-style: normal; font-weight: 800; color: #ff8db8; margin-right: 5px; }
+  .strip .step:hover img { border-color: #ff5c9a; }
+  .legend { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: center; max-width: 980px; font-size: 13.5px; color: #b9bddc; }
+  table.inv { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 10px; }
+  table.inv th, table.inv td { text-align: left; padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+  table.inv th { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; position: sticky; top: 46px; background: #0b0c18; }
+  table.inv td { color: #b9bddc; } table.inv code { font-size: 12px; }
+  .tag.old { background: #3b2a2a; color: #f3c2c2; }
+  ol.how li { margin: 4px 0; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Maquettes et prototypes</h1>
+<p class="lead">L'expérience cible d'IozyTest, dessinée écran par écran : ce qui existe, les concepts comparés, la proposition retenue et tous ses états. Version 1 du 2026-12-03. Rien ici ne touche à l'application : ce sont des pages HTML autonomes, avec des données fictives.</p>
+<div class="kpis">
+  <div><b>63</b><span>écrans dessinés</span></div>
+  <div><b>27 · 30 · 6</b><span>bureau · téléphone · télé</span></div>
+  <div><b>28</b><span>écrans d'état (erreur, vide, coupure…)</span></div>
+  <div><b>7</b><span>parcours en images</span></div>
+  <div><b>1</b><span>prototype jouable (8 captures)</span></div>
+</div>
+<div class="note">Les noms (Romain, Léa, Hugo, Inès, Paul, Tim), les scores, les packs et les titres d'extraits sont <b>inventés</b>. Les vignettes de l'éditeur actuel sont floutées. Chaque page signale ses hypothèses ; les comportements que je n'ai pas pu vérifier dans le code sont marqués comme tels dans les légendes.</div>
+
+<h2>Par domaine</h2>
+<p>Chaque page suit le même ordre : <span class="tag avant">Avant</span> ce qui existe, <span class="tag wf">Fil de fer</span> trois concepts (prudent, optimisé, ambitieux) et leur comparaison, <span class="tag hf">Haute fidélité</span> le concept recommandé, <span class="tag etat">États</span> ce qui peut arriver d'autre.</p>
+<div class="tiles">
+<a class="tile" href="lancement.html"><img loading="lazy" src="rendus/lancement-accueil.png" alt=""><b>Lancer</b><span>Accueil, arrivée par un lien, première visite, reprise après un rechargement.</span><span class="meta">10 écrans · <em>B · deux portes et la mémoire</em></span></a>
+<a class="tile" href="salon.html"><img loading="lazy" src="rendus/salon-hote.png" alt=""><b>Salon</b><span>Inviter (code et QR), voir arriver, tester le son, régler à la demande, salon contributif.</span><span class="meta">10 écrans · <em>B · le salon d&#x27;accueil</em></span></a>
+<a class="tile" href="manche.html"><img loading="lazy" src="rendus/manche-devinette.png" alt=""><b>Manche</b><span>Le cœur du jeu : essais jugés tout de suite, fil des trouvailles, indice, révélation de 8 s.</span><span class="meta">10 écrans · <em>B · essais et fil des trouvailles</em></span></a>
+<a class="tile" href="ecran-salon.html"><img loading="lazy" src="rendus/ecran-manche.png" alt=""><b>Écran de salon</b><span>La télé montre, les téléphones jouent : jumelage, manette, animateur, coupure.</span><span class="meta">9 écrans · <em>A + B · l&#x27;onglet ouvert, puis le code</em></span></a>
+<a class="tile" href="fin.html"><img loading="lazy" src="rendus/fin-podium.png" alt=""><b>Fin de partie</b><span>Podium, moments forts, récapitulatif, contestation d&#x27;un extrait, partage.</span><span class="meta">6 écrans · <em>B · podium, moments, récap</em></span></a>
+<a class="tile" href="packs.html"><img loading="lazy" src="rendus/packs-bibliotheque.png" alt=""><b>Packs</b><span>Bibliothèque, page d&#x27;un pack, import en lot, santé de la banque, corbeille, conflit.</span><span class="meta">9 écrans · <em>B · packs + banque</em></span></a>
+<a class="tile" href="soirees.html"><img loading="lazy" src="rendus/soirees-fiche.png" alt=""><b>Soirées</b><span>La mémoire des parties : liste, fiche d&#x27;une soirée, chiffres d&#x27;un joueur, invité sans compte.</span><span class="meta">6 écrans · <em>B · la soirée comme unité</em></span></a>
+<a class="tile" href="design-system.html"><img loading="lazy" src="rendus/ds-jeu.png" alt=""><b>Design system</b><span>Principes, contrastes mesurés, typographie, composants, états, mouvement, appareils.</span><span class="meta">3 écrans · <em>Charte « Néon maîtrisé » prolongée</em></span></a>
+<a class="tile" href="prototype.html"><img loading="lazy" src="rendus/proto-bureau-saisie.png" alt=""><b>Prototype jouable</b><span>Une partie complète contre trois robots, règle actuelle ou proposée, au bureau ou en manette.</span><span class="meta">interactif · 8 captures · <em>Mesure la durée et l’écart des scores</em></span></a>
+</div>
+
+<h2>Parcours en images</h2>
+<p>Les mêmes écrans, dans l'ordre où une personne les traverse. Un clic ouvre l'écran dans sa page, avec sa légende complète.</p>
+<h3 id="s1">S1 · Le vendredi de Romain</h3><p>Romain, hôte, au bureau : de l&#x27;accueil au récapitulatif. Récit détaillé : <a href="../conception/04-parcours-en-maquettes.md#s1">conception/04</a>.</p><div class="strip"><a class="step desktop" href="lancement.html#lancement-accueil" title="Accueil, hôte connecté à son compte Iozy."><img loading="lazy" src="rendus/lancement-accueil.png" alt="Accueil, hôte connecté à son compte Iozy."><span><i>1</i>Accueil, hôte connecté à son compte Iozy.</span></a><a class="step desktop" href="salon.html#salon-hote" title="L&#x27;hôte attend ses amis."><img loading="lazy" src="rendus/salon-hote.png" alt="L&#x27;hôte attend ses amis."><span><i>2</i>L&#x27;hôte attend ses amis.</span></a><a class="step desktop" href="salon.html#salon-reglages" title="« Modifier » : le détail, à la demande."><img loading="lazy" src="rendus/salon-reglages.png" alt="« Modifier » : le détail, à la demande."><span><i>3</i>« Modifier » : le détail, à la demande.</span></a><a class="step desktop" href="manche.html#manche-devinette" title="Devinette, concept B."><img loading="lazy" src="rendus/manche-devinette.png" alt="Devinette, concept B."><span><i>4</i>Devinette, concept B.</span></a><a class="step desktop" href="manche.html#manche-revelation" title="Révélation, 8 s fixes (A-05)."><img loading="lazy" src="rendus/manche-revelation.png" alt="Révélation, 8 s fixes (A-05)."><span><i>5</i>Révélation, 8 s fixes (A-05).</span></a><a class="step desktop" href="fin.html#fin-podium" title="Fin de partie, hôte au bureau."><img loading="lazy" src="rendus/fin-podium.png" alt="Fin de partie, hôte au bureau."><span><i>6</i>Fin de partie, hôte au bureau.</span></a><a class="step desktop" href="fin.html#fin-recap" title="Le récapitulatif."><img loading="lazy" src="rendus/fin-recap.png" alt="Le récapitulatif."><span><i>7</i>Le récapitulatif.</span></a></div>
+<h3 id="s2">S2 · Inès, invitée sur son téléphone</h3><p>Elle reçoit un lien, joue et partage, sans compte ni réglage. Récit détaillé : <a href="../conception/04-parcours-en-maquettes.md#s2">conception/04</a>.</p><div class="strip"><a class="step mobile" href="lancement.html#lancement-m-invitation" title="Arrivée par un lien d&#x27;invitation (A-07)."><img loading="lazy" src="rendus/lancement-m-invitation.png" alt="Arrivée par un lien d&#x27;invitation (A-07)."><span><i>1</i>Arrivée par un lien d&#x27;invitation (A-07).</span></a><a class="step mobile" href="lancement.html#lancement-m-prenom" title="Première visite, au premier geste."><img loading="lazy" src="rendus/lancement-m-prenom.png" alt="Première visite, au premier geste."><span><i>2</i>Première visite, au premier geste.</span></a><a class="step mobile" href="salon.html#salon-m-son" title="Test du son (A-14)."><img loading="lazy" src="rendus/salon-m-son.png" alt="Test du son (A-14)."><span><i>3</i>Test du son (A-14).</span></a><a class="step mobile" href="salon.html#salon-m-invite" title="Invité prêt."><img loading="lazy" src="rendus/salon-m-invite.png" alt="Invité prêt."><span><i>4</i>Invité prêt.</span></a><a class="step mobile" href="manche.html#manche-m-suggestions" title="Saisie."><img loading="lazy" src="rendus/manche-m-suggestions.png" alt="Saisie."><span><i>5</i>Saisie.</span></a><a class="step mobile" href="manche.html#manche-m-rate" title="Essai raté."><img loading="lazy" src="rendus/manche-m-rate.png" alt="Essai raté."><span><i>6</i>Essai raté.</span></a><a class="step mobile" href="manche.html#manche-m-trouve" title="Trouvé."><img loading="lazy" src="rendus/manche-m-trouve.png" alt="Trouvé."><span><i>7</i>Trouvé.</span></a><a class="step mobile" href="fin.html#fin-m-podium" title="Fin, côté invité."><img loading="lazy" src="rendus/fin-m-podium.png" alt="Fin, côté invité."><span><i>8</i>Fin, côté invité.</span></a><a class="step mobile" href="fin.html#fin-m-partage" title="Partager."><img loading="lazy" src="rendus/fin-m-partage.png" alt="Partager."><span><i>9</i>Partager.</span></a></div>
+<h3 id="s3">S3 · La soirée sur la télé</h3><p>La télé montre, chacun joue sur son téléphone, Romain anime. Récit détaillé : <a href="../conception/04-parcours-en-maquettes.md#s3">conception/04</a>.</p><div class="strip"><a class="step tv" href="ecran-salon.html#ecran-jumelage" title="Jumelage (concept B)."><img loading="lazy" src="rendus/ecran-jumelage.png" alt="Jumelage (concept B)."><span><i>1</i>Jumelage (concept B).</span></a><a class="step tv" href="ecran-salon.html#ecran-attente" title="Attente."><img loading="lazy" src="rendus/ecran-attente.png" alt="Attente."><span><i>2</i>Attente.</span></a><a class="step mobile" href="ecran-salon.html#ecran-m-manette" title="Manette."><img loading="lazy" src="rendus/ecran-m-manette.png" alt="Manette."><span><i>3</i>Manette.</span></a><a class="step tv" href="ecran-salon.html#ecran-manche" title="Manche en cours."><img loading="lazy" src="rendus/ecran-manche.png" alt="Manche en cours."><span><i>4</i>Manche en cours.</span></a><a class="step mobile" href="ecran-salon.html#ecran-m-manette-trouve" title="Manette, trouvé."><img loading="lazy" src="rendus/ecran-m-manette-trouve.png" alt="Manette, trouvé."><span><i>5</i>Manette, trouvé.</span></a><a class="step tv" href="ecran-salon.html#ecran-revelation" title="Révélation sur la télé."><img loading="lazy" src="rendus/ecran-revelation.png" alt="Révélation sur la télé."><span><i>6</i>Révélation sur la télé.</span></a><a class="step tv" href="ecran-salon.html#ecran-podium" title="Podium sur la télé, avec la soirée (N-07)."><img loading="lazy" src="rendus/ecran-podium.png" alt="Podium sur la télé, avec la soirée (N-07)."><span><i>7</i>Podium sur la télé, avec la soirée (N-07).</span></a><a class="step mobile" href="ecran-salon.html#ecran-m-animateur" title="Animateur (DR-10)."><img loading="lazy" src="rendus/ecran-m-animateur.png" alt="Animateur (DR-10)."><span><i>8</i>Animateur (DR-10).</span></a></div>
+<h3 id="s4">S4 · Préparer la soirée de Noël</h3><p>Romain importe une playlist, corrige, compose un pack et le prête. Récit détaillé : <a href="../conception/04-parcours-en-maquettes.md#s4">conception/04</a>.</p><div class="strip"><a class="step desktop" href="packs.html#packs-bibliotheque" title="Bibliothèque."><img loading="lazy" src="rendus/packs-bibliotheque.png" alt="Bibliothèque."><span><i>1</i>Bibliothèque.</span></a><a class="step desktop" href="packs.html#packs-import" title="Import d&#x27;une playlist, en lot (A-10)."><img loading="lazy" src="rendus/packs-import.png" alt="Import d&#x27;une playlist, en lot (A-10)."><span><i>2</i>Import d&#x27;une playlist, en lot (A-10).</span></a><a class="step desktop" href="packs.html#packs-a-verifier" title="La santé de la banque (A-08)."><img loading="lazy" src="rendus/packs-a-verifier.png" alt="La santé de la banque (A-08)."><span><i>3</i>La santé de la banque (A-08).</span></a><a class="step desktop" href="packs.html#packs-extrait" title="Modifier un extrait."><img loading="lazy" src="rendus/packs-extrait.png" alt="Modifier un extrait."><span><i>4</i>Modifier un extrait.</span></a><a class="step desktop" href="packs.html#packs-page" title="Page d&#x27;un pack."><img loading="lazy" src="rendus/packs-page.png" alt="Page d&#x27;un pack."><span><i>5</i>Page d&#x27;un pack.</span></a><a class="step mobile" href="packs.html#packs-m-lecture-seule" title="Le même pack, vu par un invité (A-12, F-02)."><img loading="lazy" src="rendus/packs-m-lecture-seule.png" alt="Le même pack, vu par un invité (A-12, F-02)."><span><i>6</i>Le même pack, vu par un invité (A-12, F-02).</span></a></div>
+<h3 id="s5">S5 · Chacun apporte ses extraits</h3><p>Salon contributif : les invités ajoutent des extraits, l&#x27;hôte garde les bons. Récit détaillé : <a href="../conception/04-parcours-en-maquettes.md#s5">conception/04</a>.</p><div class="strip"><a class="step desktop" href="salon.html#salon-contributif" title="Salon contributif (D-03), vu par l&#x27;hôte."><img loading="lazy" src="rendus/salon-contributif.png" alt="Salon contributif (D-03), vu par l&#x27;hôte."><span><i>1</i>Salon contributif (D-03), vu par l&#x27;hôte.</span></a><a class="step mobile" href="salon.html#salon-m-apport" title="L&#x27;invité apporte un extrait."><img loading="lazy" src="rendus/salon-m-apport.png" alt="L&#x27;invité apporte un extrait."><span><i>2</i>L&#x27;invité apporte un extrait.</span></a><a class="step desktop" href="manche.html#manche-devinette" title="Devinette, concept B."><img loading="lazy" src="rendus/manche-devinette.png" alt="Devinette, concept B."><span><i>3</i>Devinette, concept B.</span></a><a class="step desktop" href="fin.html#fin-apports" title="Fin d&#x27;un salon contributif (D-03)."><img loading="lazy" src="rendus/fin-apports.png" alt="Fin d&#x27;un salon contributif (D-03)."><span><i>4</i>Fin d&#x27;un salon contributif (D-03).</span></a></div>
+<h3 id="s6">S6 · Quand ça casse</h3><p>Rechargement, coupure, extrait illisible, hôte parti, conflit d&#x27;écriture, serveur absent. Récit détaillé : <a href="../conception/04-parcours-en-maquettes.md#s6">conception/04</a>.</p><div class="strip"><a class="step mobile" href="lancement.html#lancement-m-reprise" title="Après un rechargement ou un téléphone qui a dormi (A-13)."><img loading="lazy" src="rendus/lancement-m-reprise.png" alt="Après un rechargement ou un téléphone qui a dormi (A-13)."><span><i>1</i>Après un rechargement ou un téléphone qui a dormi (A-13).</span></a><a class="step mobile" href="lancement.html#lancement-m-en-cours" title="Lien ouvert en pleine partie."><img loading="lazy" src="rendus/lancement-m-en-cours.png" alt="Lien ouvert en pleine partie."><span><i>2</i>Lien ouvert en pleine partie.</span></a><a class="step mobile" href="manche.html#manche-m-coupure" title="Coupure."><img loading="lazy" src="rendus/manche-m-coupure.png" alt="Coupure."><span><i>3</i>Coupure.</span></a><a class="step mobile" href="manche.html#manche-m-illisible" title="Extrait illisible."><img loading="lazy" src="rendus/manche-m-illisible.png" alt="Extrait illisible."><span><i>4</i>Extrait illisible.</span></a><a class="step mobile" href="salon.html#salon-m-nouvel-hote" title="L&#x27;hôte s&#x27;en va."><img loading="lazy" src="rendus/salon-m-nouvel-hote.png" alt="L&#x27;hôte s&#x27;en va."><span><i>5</i>L&#x27;hôte s&#x27;en va.</span></a><a class="step tv" href="ecran-salon.html#ecran-coupure" title="L&#x27;écran se déconnecte."><img loading="lazy" src="rendus/ecran-coupure.png" alt="L&#x27;écran se déconnecte."><span><i>6</i>L&#x27;écran se déconnecte.</span></a><a class="step desktop" href="packs.html#packs-conflit" title="Conflit d&#x27;écriture (A-09, réponse 409)."><img loading="lazy" src="rendus/packs-conflit.png" alt="Conflit d&#x27;écriture (A-09, réponse 409)."><span><i>7</i>Conflit d&#x27;écriture (A-09, réponse 409).</span></a><a class="step desktop" href="lancement.html#lancement-injoignable" title="Serveur injoignable."><img loading="lazy" src="rendus/lancement-injoignable.png" alt="Serveur injoignable."><span><i>8</i>Serveur injoignable.</span></a></div>
+<h3 id="s7">S7 · Le lendemain</h3><p>Romain revient par le partage de Léa, retrouve la soirée et ses chiffres. Récit détaillé : <a href="../conception/04-parcours-en-maquettes.md#s7">conception/04</a>.</p><div class="strip"><a class="step mobile" href="fin.html#fin-m-partage" title="Partager."><img loading="lazy" src="rendus/fin-m-partage.png" alt="Partager."><span><i>1</i>Partager.</span></a><a class="step mobile" href="soirees.html#soirees-m-liste" title="Soirées sur téléphone."><img loading="lazy" src="rendus/soirees-m-liste.png" alt="Soirées sur téléphone."><span><i>2</i>Soirées sur téléphone.</span></a><a class="step desktop" href="soirees.html#soirees-fiche" title="Fiche d&#x27;une soirée."><img loading="lazy" src="rendus/soirees-fiche.png" alt="Fiche d&#x27;une soirée."><span><i>3</i>Fiche d&#x27;une soirée.</span></a><a class="step desktop" href="soirees.html#soirees-joueur" title="Chiffres d&#x27;un joueur."><img loading="lazy" src="rendus/soirees-joueur.png" alt="Chiffres d&#x27;un joueur."><span><i>4</i>Chiffres d&#x27;un joueur.</span></a></div>
+
+<h2>Point de départ : l'application du 2026-12-03</h2>
+<p>Les captures de l'app actuelle qui servent de « Avant » dans les pages. Faites en local, données de développement.</p>
+<div class="strip"><a class="step desktop" href="actuel/accueil.png"><img src="actuel/accueil.png" alt="Accueil « On joue ? »"><span>Accueil « On joue ? »</span></a><a class="step desktop" href="actuel/porte.png"><img src="actuel/porte.png" alt="Porte du nom"><span>Porte du nom</span></a><a class="step desktop m" href="actuel/rejoindre-mobile.png"><img src="actuel/rejoindre-mobile.png" alt="Rejoindre, téléphone"><span>Rejoindre, téléphone</span></a><a class="step desktop" href="actuel/salon.png"><img src="actuel/salon.png" alt="Salon"><span>Salon</span></a><a class="step desktop" href="actuel/manche.png"><img src="actuel/manche.png" alt="Manche"><span>Manche</span></a><a class="step desktop" href="actuel/revelation.png"><img src="actuel/revelation.png" alt="Révélation"><span>Révélation</span></a><a class="step desktop" href="actuel/podium.png"><img src="actuel/podium.png" alt="Podium"><span>Podium</span></a><a class="step desktop" href="actuel/editeur.png"><img src="actuel/editeur.png" alt="Éditeur (vignettes floutées)"><span>Éditeur (vignettes floutées)</span></a><a class="step desktop" href="actuel/import.png"><img src="actuel/import.png" alt="Import YouTube"><span>Import YouTube</span></a></div>
+
+<h2>Mode d'emploi</h2>
+<ol class="how">
+  <li><b>Ouvrir</b> : un double-clic sur <code>index.html</code> suffit, sans serveur. Les polices et les icônes sont dans <code>assets/</code>.</li>
+  <li><b>Taille</b> : les écrans sont réduits pour tenir dans la page (bureau à 50 %, téléphone à 72 %, télé à 40 %). Ajouter <code>?render</code> à l'adresse d'une page les affiche à 100 %, sans en-tête ; les images de <code>rendus/</code> sont faites ainsi.</li>
+  <li><b>Prototype</b> : <a href="prototype.html">prototype.html</a> se joue au clavier. Choisir la règle (actuelle ou proposée), le format, la vue (bureau ou manette) et la force des robots, puis « Lancer ». Le tableau sous la partie compare les mesures des deux règles.</li>
+  <li><b>Refaire les images</b> : <code>outils/render.mjs</code> (Playwright) rend chaque écran dans <code>rendus/</code> ; <code>outils/prototype-test.mjs</code> joue des parties complètes et refait les captures du prototype ; <code>outils/galerie.py</code> refait cette page. Voir <a href="outils/LISEZMOI.md">outils/LISEZMOI.md</a>.</li>
+</ol>
+<h3>Étiquettes</h3>
+<div class="legend">
+  <span class="tag avant">Avant</span><span>Capture de l'application actuelle.</span>
+  <span class="tag wf">Fil de fer</span><span>Structure seule, pour comparer des concepts sans juger les couleurs.</span>
+  <span class="tag hf">Haute fidélité</span><span>Le concept recommandé, dans la charte « Néon maîtrisé ».</span>
+  <span class="tag etat">États</span><span>Vide, erreur, coupure, droits, retard : ce qui arrive en dehors du parcours heureux.</span>
+  <span class="tag reco">Recommandé</span><span>Le concept que je propose de construire, avec ses raisons et ses limites.</span>
+  <span class="tag ids">A-07</span><span>Renvoi à une proposition de l'audit (<a href="../06-ameliorations.md">06</a>, <a href="../07-nouvelles-fonctions.md">07</a>, <a href="../08-decisions-a-revoir.md">08</a>).</span>
+  <span class="tag old">Remplacé en v2</span><span>Pas encore utilisé : marquera une proposition remplacée, qui restera visible.</span>
+</div>
+
+<h2>Inventaire des écrans</h2>
+<p>Relu dans les pages à chaque fabrication de la galerie. Les identifiants servent d'ancre : <code>salon.html#salon-hote</code>.</p>
+<table class="inv">
+<thead><tr><th>Domaine</th><th>Écran</th><th>Appareil</th><th>Nature</th><th>Légende</th></tr></thead>
+<tbody>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-accueil"><code>lancement-accueil</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Accueil, hôte connecté à son compte Iozy.</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-accueil-clair"><code>lancement-accueil-clair</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Même accueil en mode clair, sans compte et avant les packs.</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-m-accueil"><code>lancement-m-accueil</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Accueil téléphone.</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-m-invitation"><code>lancement-m-invitation</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Arrivée par un lien d&#x27;invitation (A-07).</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-m-prenom"><code>lancement-m-prenom</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Première visite, au premier geste.</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-m-code-faux"><code>lancement-m-code-faux</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Code inconnu.</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-m-en-cours"><code>lancement-m-en-cours</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Lien ouvert en pleine partie.</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-m-reprise"><code>lancement-m-reprise</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Après un rechargement ou un téléphone qui a dormi (A-13).</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-banque-vide"><code>lancement-banque-vide</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>Première utilisation, propriétaire de la banque.</td></tr>
+<tr><td>Lancer</td><td><a href="lancement.html#lancement-injoignable"><code>lancement-injoignable</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>Serveur injoignable.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-hote"><code>salon-hote</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>L&#x27;hôte attend ses amis.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-m-invite"><code>salon-m-invite</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Invité prêt.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-m-son"><code>salon-m-son</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Test du son (A-14).</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-m-son-aide"><code>salon-m-son-aide</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Pas de son.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-seul"><code>salon-seul</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>L&#x27;hôte est seul.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-reglages"><code>salon-reglages</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>« Modifier » : le détail, à la demande.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-contributif"><code>salon-contributif</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>Salon contributif (D-03), vu par l&#x27;hôte.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-m-apport"><code>salon-m-apport</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>L&#x27;invité apporte un extrait.</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-m-retire"><code>salon-m-retire</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Retiré par l&#x27;hôte (A-07).</td></tr>
+<tr><td>Salon</td><td><a href="salon.html#salon-m-nouvel-hote"><code>salon-m-nouvel-hote</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>L&#x27;hôte s&#x27;en va.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-devinette"><code>manche-devinette</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Devinette, concept B.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-revelation"><code>manche-revelation</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Révélation, 8 s fixes (A-05).</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-suggestions"><code>manche-m-suggestions</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Saisie.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-rate"><code>manche-m-rate</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Essai raté.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-trouve"><code>manche-m-trouve</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Trouvé.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-indice"><code>manche-m-indice</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Indice débloqué</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-epuise"><code>manche-m-epuise</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Plus d&#x27;essai.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-retard"><code>manche-m-retard</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Retardataire.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-coupure"><code>manche-m-coupure</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Coupure.</td></tr>
+<tr><td>Manche</td><td><a href="manche.html#manche-m-illisible"><code>manche-m-illisible</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Extrait illisible.</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-attente"><code>ecran-attente</code></a></td><td>Télé 1920 × 1080</td><td>Parcours principal</td><td>Attente.</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-manche"><code>ecran-manche</code></a></td><td>Télé 1920 × 1080</td><td>Parcours principal</td><td>Manche en cours.</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-revelation"><code>ecran-revelation</code></a></td><td>Télé 1920 × 1080</td><td>Parcours principal</td><td>Révélation sur la télé.</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-podium"><code>ecran-podium</code></a></td><td>Télé 1920 × 1080</td><td>Parcours principal</td><td>Podium sur la télé, avec la soirée (N-07).</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-m-manette"><code>ecran-m-manette</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Manette.</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-m-manette-trouve"><code>ecran-m-manette-trouve</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Manette, trouvé.</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-m-animateur"><code>ecran-m-animateur</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Animateur (DR-10).</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-jumelage"><code>ecran-jumelage</code></a></td><td>Télé 1920 × 1080</td><td>État</td><td>Jumelage (concept B).</td></tr>
+<tr><td>Écran de salon</td><td><a href="ecran-salon.html#ecran-coupure"><code>ecran-coupure</code></a></td><td>Télé 1920 × 1080</td><td>État</td><td>L&#x27;écran se déconnecte.</td></tr>
+<tr><td>Fin de partie</td><td><a href="fin.html#fin-podium"><code>fin-podium</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Fin de partie, hôte au bureau.</td></tr>
+<tr><td>Fin de partie</td><td><a href="fin.html#fin-recap"><code>fin-recap</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Le récapitulatif.</td></tr>
+<tr><td>Fin de partie</td><td><a href="fin.html#fin-m-podium"><code>fin-m-podium</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Fin, côté invité.</td></tr>
+<tr><td>Fin de partie</td><td><a href="fin.html#fin-m-extrait"><code>fin-m-extrait</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Un extrait du récap, sur téléphone.</td></tr>
+<tr><td>Fin de partie</td><td><a href="fin.html#fin-m-partage"><code>fin-m-partage</code></a></td><td>Téléphone 375 × 780</td><td>Parcours principal</td><td>Partager.</td></tr>
+<tr><td>Fin de partie</td><td><a href="fin.html#fin-apports"><code>fin-apports</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>Fin d&#x27;un salon contributif (D-03).</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-bibliotheque"><code>packs-bibliotheque</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Bibliothèque.</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-page"><code>packs-page</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Page d&#x27;un pack.</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-extrait"><code>packs-extrait</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Modifier un extrait.</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-import"><code>packs-import</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Import d&#x27;une playlist, en lot (A-10).</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-a-verifier"><code>packs-a-verifier</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>La santé de la banque (A-08).</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-conflit"><code>packs-conflit</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>Conflit d&#x27;écriture (A-09, réponse 409).</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-corbeille"><code>packs-corbeille</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>Supprimer sans regret (A-09).</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-m-pack"><code>packs-m-pack</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Un pack sur téléphone, propriétaire.</td></tr>
+<tr><td>Packs</td><td><a href="packs.html#packs-m-lecture-seule"><code>packs-m-lecture-seule</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Le même pack, vu par un invité (A-12, F-02).</td></tr>
+<tr><td>Soirées</td><td><a href="soirees.html#soirees-liste"><code>soirees-liste</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Soirées, compte Iozy connecté.</td></tr>
+<tr><td>Soirées</td><td><a href="soirees.html#soirees-fiche"><code>soirees-fiche</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Fiche d&#x27;une soirée.</td></tr>
+<tr><td>Soirées</td><td><a href="soirees.html#soirees-joueur"><code>soirees-joueur</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Chiffres d&#x27;un joueur.</td></tr>
+<tr><td>Soirées</td><td><a href="soirees.html#soirees-vide"><code>soirees-vide</code></a></td><td>Bureau 1280 × 800</td><td>État</td><td>Aucune soirée.</td></tr>
+<tr><td>Soirées</td><td><a href="soirees.html#soirees-m-liste"><code>soirees-m-liste</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Soirées sur téléphone.</td></tr>
+<tr><td>Soirées</td><td><a href="soirees.html#soirees-m-sans-compte"><code>soirees-m-sans-compte</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Invité sans compte.</td></tr>
+<tr><td>Design system</td><td><a href="design-system.html#ds-composants-sombre"><code>ds-composants-sombre</code></a></td><td>Bureau 1280 × 800</td><td>Référence</td><td>Composants de base, sombre.</td></tr>
+<tr><td>Design system</td><td><a href="design-system.html#ds-composants-clair"><code>ds-composants-clair</code></a></td><td>Bureau 1280 × 800</td><td>Référence</td><td>Les mêmes, en mode clair.</td></tr>
+<tr><td>Design system</td><td><a href="design-system.html#ds-jeu"><code>ds-jeu</code></a></td><td>Bureau 1280 × 800</td><td>Référence</td><td>Composants propres au jeu.</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-bureau-saisie.png"><code>proto-bureau-saisie</code></a></td><td>Bureau</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-bureau-trouve.png"><code>proto-bureau-trouve</code></a></td><td>Bureau</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-bureau-revelation.png"><code>proto-bureau-revelation</code></a></td><td>Bureau</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-bureau-fin.png"><code>proto-bureau-fin</code></a></td><td>Bureau</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-manette-saisie.png"><code>proto-manette-saisie</code></a></td><td>Manette (téléphone)</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-manette-trouve.png"><code>proto-manette-trouve</code></a></td><td>Manette (téléphone)</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-manette-revelation.png"><code>proto-manette-revelation</code></a></td><td>Manette (téléphone)</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+<tr><td>Prototype jouable</td><td><a href="rendus/proto-manette-fin.png"><code>proto-manette-fin</code></a></td><td>Manette (téléphone)</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
+</tbody>
+</table>
+
+<h2>Historique des propositions</h2>
+<p>Une version suivante ajoute ses écrans sans effacer ceux-ci. Un écran remplacé garde sa place avec l'étiquette <span class="tag old">Remplacé en vN</span> et un lien vers son remplaçant ; les concepts non retenus (fils de fer A et C) restent sur leur page.</p>
+<table class="inv">
+<thead><tr><th>Version</th><th>Date</th><th>Contenu</th><th>Statut</th></tr></thead>
+<tbody>
+<tr><td>v1</td><td>2026-12-03</td><td>Huit domaines, 63 écrans, sept parcours, design system, prototype jouable. Issue de la relecture de l'audit (<a href="../conception/01-revision-de-l-audit.md">conception/01</a>).</td><td>Proposée, à valider</td></tr>
+</tbody>
+</table>
+
+<h2>Documents</h2>
+<ul>
+  <li><a href="../README.md">Sommaire de l'audit produit</a> (01 à 15).</li>
+  <li><a href="../conception/README.md">Conception</a> : relecture de l'audit, architecture d'information, concepts, parcours, design system, contextes d'usage, fiches UX-01 à UX-07, évaluation de la vision.</li>
+  <li><a href="../12-feuille-de-route.md">Feuille de route</a> et <a href="../13-backlog.md">backlog</a>, mis à jour avec les maquettes.</li>
+</ul>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

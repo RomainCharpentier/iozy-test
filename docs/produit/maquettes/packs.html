@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Packs — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .lib { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:18px; }
+  .pk { display:flex; flex-direction:column; gap:8px; }
+  .pk .mosaic { aspect-ratio: 4/3; }
+  .pk b { font-size:15px; } .pk .meta { font-size:12.5px; color:var(--dim); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .side { width:250px; flex:none; display:flex; flex-direction:column; gap:4px; }
+  .side a { display:flex; gap:10px; align-items:center; padding:9px 12px; border-radius:12px; font-weight:700; font-size:14px; color:var(--dim); }
+  .side a.on { background:var(--surface2); color:var(--text); }
+  .side a .n { margin-left:auto; font-size:12px; color:var(--dim); font-weight:600; }
+  .t td .thumb { width:72px; font-size:14px; border-radius:8px; }
+  .range { position:relative; height:44px; border-radius:10px; background:var(--surface2); overflow:hidden; }
+  .range .wave { position:absolute; inset:8px 10px; display:flex; justify-content:space-between; align-items:center; }
+  .range .wave i { width:5px; background:var(--line-strong); border-radius:3px; }
+  .range .sel { position:absolute; top:0; bottom:0; border:2px solid var(--accent); background:var(--accent-tint); border-radius:8px; }
+  .alias { display:inline-flex; gap:6px; align-items:center; height:30px; padding:0 10px; border-radius:99px; background:var(--surface2); font-size:13px; font-weight:600; }
+  .conf { width:60px; height:6px; border-radius:9px; background:var(--surface2); overflow:hidden; display:inline-block; vertical-align:middle; }
+  .conf i { display:block; height:100%; background:var(--ok); }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Packs et banque d'extraits</h1>
+<p>Tout ce qui sert à <b>nourrir</b> le jeu. L'éditeur actuel est une liste de questions par catégorie ; la cible s'organise en <b>packs</b> (une ambiance de soirée), garde les genres comme filtres, et surveille la santé de la banque. L'éditeur n'est plus une destination de la barre pour tous : il vit dans « Packs », et seuls ceux qui ont le droit d'écrire voient les boutons d'édition. Propositions liées : <span class="tag ids">N-01 packs</span><span class="tag ids">A-08 santé</span><span class="tag ids">A-09 éditer sans risque</span><span class="tag ids">A-10 en lot</span><span class="tag ids">A-12 éditeur réservé</span><span class="tag ids">A-02 alias</span><span class="tag ids">D-02 difficulté</span>. Fiche : <a href="../conception/07-fiches-de-conception.md">conception/07</a>, UX-06.</p>
+
+<h2><span class="tag avant">Avant</span> Ce qui existe (captures du 2026-12-03)</h2>
+<div class="row">
+  <figure class="shot"><img src="actuel/editeur.png" alt="Éditeur actuel"><figcaption><b>Éditeur.</b> Une grille de cartes filtrée par catégorie, avec recherche. Lisible à 39 extraits ; à 500, la grille et les cinq onglets ne suffiront plus. Rien ne signale un extrait cassé ou jamais trouvé. Les vignettes de la capture sont floutées dans ce dossier.</figcaption></figure>
+  <figure class="shot"><img src="actuel/import.png" alt="Import YouTube actuel"><figcaption><b>Import.</b> Un champ qui accepte une vidéo ou une playlist, puis l'aide au nommage (référentiels publics et IA). Une playlist se charge et se coche en entier, mais chaque réponse part du <b>titre brut</b> de la vidéo (« Le Roi Lion - L'histoire de la vie (VF HD) ») ; l'aide au nommage se demande vidéo par vidéo et les champs structurés ne s'y règlent pas (<code>VideoImportPage.tsx</code>).</figcaption></figure>
+</div>
+
+<h2><span class="tag wf">Fil de fer</span> Trois concepts pour organiser la banque</h2>
+<div class="row">
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Éditeur · Questions | Catégories</div>
+      <div class="box" style="height:50px">Onglets : Toutes · Chansons · … · <b>Noël 2026</b> · <b>Années 80</b></div>
+      <div class="box grow">Grille de cartes (inchangée)</div>
+    </div></div></div>
+    <figcaption><b>A · Conservateur : des catégories-ambiances.</b> On crée « Noël 2026 » comme une catégorie. Déjà possible aujourd'hui. Mais un extrait n'a qu'une catégorie : il faut choisir entre « Films » et « Noël ».</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Barre : Jouer · <b>Packs</b> · Soirées</div>
+      <div class="flex g16 grow">
+        <div class="box" style="width:200px">Tes packs<br>Par genre<br>Toute la banque<br>À vérifier (3)<br>Corbeille</div>
+        <div class="col g16 grow"><div class="box" style="height:50px">Créer un pack ▾ (playlist · sélection · vide)</div><div class="box grow">Couvertures de packs<br><span class="wf-note">clic → page du pack → liste d'extraits → panneau d'édition</span></div></div>
+      </div>
+    </div></div></div>
+    <figcaption><b>B · Optimisé : packs + banque.</b> Un extrait vit dans la banque et peut figurer dans plusieurs packs ; les genres deviennent des packs automatiques et des filtres. <span class="tag reco">Recommandé</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Recherche : genre:anime année:2000-2009 réussite:&lt;40 %</div>
+      <div class="flex g16 grow"><div class="box" style="width:220px">Facettes<br>genre · décennie · étiquettes · difficulté · santé</div><div class="box grow">Résultats<br><span class="wf-note">« Enregistrer comme pack intelligent »</span></div></div>
+    </div></div></div>
+    <figcaption><b>C · Ambitieux : banque à facettes.</b> Étiquettes libres et recherche combinée ; un pack est une requête enregistrée qui se remplit seule.</figcaption>
+  </figure>
+</div>
+<div class="compare">
+  <div><h4>A · Conservateur</h4><p>+ Rien à développer.<br>− Mélange genre et ambiance dans un seul axe ; la liste d'onglets explose ; pas d'ordre dans une soirée.</p></div>
+  <div class="reco-box"><h4>B · Optimisé (recommandé)</h4><p>+ Le pack est l'unité qu'on prépare, qu'on joue, qu'on partage et dont on garde l'historique.<br>+ Les genres restent utiles, sans dupliquer.<br>− Demande une table « pack » (F-04) et le tirage côté serveur (F-02).<br>Effort L.</p></div>
+  <div><h4>C · Ambitieux</h4><p>+ Très puissant à 1 000 extraits.<br>− Demande à l'hôte de penser en requêtes. <b>À garder en partie</b> : les filtres de B (genre, santé, difficulté) suffisent ; les packs intelligents attendront un vrai besoin.</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> La bibliothèque des packs (bureau)</h2>
+<div class="row">
+<figure class="shot" id="packs-bibliotheque">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g24" style="padding:24px 40px 0">
+      <div class="side">
+        <a class="on"><i data-i="layers" data-s="16"></i>Tes packs<span class="n">6</span></a>
+        <a><i data-i="music" data-s="16"></i>Par genre<span class="n">5</span></a>
+        <a><i data-i="search" data-s="16"></i>Toute la banque<span class="n">142</span></a>
+        <a><i data-i="alert" data-s="16"></i>À vérifier<span class="n badge warn" style="margin-left:auto">3</span></a>
+        <a><i data-i="trash" data-s="16"></i>Corbeille<span class="n">2</span></a>
+        <div class="sep"></div>
+        <div class="card flat col g8" style="padding:14px"><b class="small">Ta banque</b><span class="tiny muted">142 extraits · 81 % déjà joués · 3 liens à réparer</span><div class="progress"><i style="width:81%"></i></div></div>
+      </div>
+      <div class="col g16 grow">
+        <div class="flex between center"><b class="h2">Tes packs</b><div class="flex g8"><div class="input" style="height:40px;width:240px;font-size:14px"><i data-i="search" data-s="15"></i><span class="ph">Chercher un extrait…</span></div><span class="btn primary"><i data-i="plus" data-s="16"></i>Créer un pack</span></div></div>
+        <div class="lib">
+          <div class="pk"><div class="mosaic"><span class="thumb">❄</span><span class="thumb t3">🎄</span><span class="thumb t4">✨</span><span class="thumb t6">🎁</span></div><b>Noël 2026</b><span class="meta">25 extraits · ≈ 12 min</span><span class="meta"><span class="badge neutral">joué 4 fois</span><span class="badge ok">facile</span></span></div>
+          <div class="pk"><div class="mosaic"><span class="thumb t2">忍</span><span class="thumb">⚔</span><span class="thumb t4">🌸</span><span class="thumb t5">🐉</span></div><b>Openings 2000</b><span class="meta">24 extraits · ≈ 11 min</span><span class="meta"><span class="badge neutral">joué 2 fois</span><span class="badge warn">difficile</span></span></div>
+          <div class="pk"><div class="mosaic"><span class="thumb t3">📼</span><span class="thumb t6">🕺</span><span class="thumb t2">📺</span><span class="thumb t5">🎹</span></div><b>Années 80</b><span class="meta">31 extraits · ≈ 14 min</span><span class="meta"><span class="badge warn"><i data-i="alert" data-s="11"></i>2 à vérifier</span></span></div>
+          <div class="pk"><div class="mosaic"><span class="thumb t4">🎮</span><span class="thumb t5">🍄</span><span class="thumb">🗡</span><span class="thumb t2">👾</span></div><b>Musiques de jeux</b><span class="meta">18 extraits · ≈ 8 min</span><span class="meta"><span class="badge neutral">jamais joué</span></span></div>
+          <div class="pk"><div class="mosaic"><span class="thumb t6">📺</span><span class="thumb t3">🧸</span><span class="thumb t2">🚀</span><span class="thumb t4">🦸</span></div><b>Génériques Club Dorothée</b><span class="meta">16 extraits · ≈ 7 min</span><span class="meta"><span class="badge ok">facile</span></span></div>
+          <div class="pk"><div class="mosaic"><span class="thumb t5">🎤</span><span class="thumb">🎸</span><span class="thumb t3">🥁</span><span class="thumb t6">🎷</span></div><b>Soirée du 14</b><span class="meta">9 extraits · apports des invités</span><span class="meta"><span class="badge info">nouveau</span></span></div>
+          <div class="pk" style="justify-content:center;align-items:center;border:2px dashed var(--line-strong);border-radius:14px;min-height:150px"><i data-i="plus" data-s="26"></i><b class="small">Créer un pack</b><span class="meta">playlist · sélection · vide</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Bibliothèque.</b> Les packs se reconnaissent à leur mosaïque (les quatre premières vignettes). Chaque pack dit sa durée, son usage (joué 4 fois) et sa difficulté calculée (D-02, après quelques parties). « À vérifier » et « Corbeille » rendent visibles la santé (A-08) et le droit à l'erreur (A-09).</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="packs-page">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g24" style="padding:22px 40px 0;align-items:flex-start">
+      <div class="col g12" style="width:300px">
+        <span class="small muted"><i data-i="left" data-s="14"></i> Tes packs</span>
+        <div class="mosaic"><span class="thumb t3">📼</span><span class="thumb t6">🕺</span><span class="thumb t2">📺</span><span class="thumb t5">🎹</span></div>
+        <b class="h2">Années 80</b>
+        <span class="small muted">Tubes, génériques et pubs des années 80. Pour les parents et les curieux.</span>
+        <div class="flex g8 wrap"><span class="badge neutral">31 extraits</span><span class="badge neutral">≈ 14 min</span><span class="badge ok">facile · 68 % trouvés</span></div>
+        <span class="small muted">Dernière partie : 24 déc. · Léa 1re</span>
+        <span class="btn primary lg block"><i data-i="play" data-s="18"></i>Jouer ce pack</span>
+        <div class="flex g8"><span class="btn sm grow"><i data-i="bolt" data-s="14"></i>Défier</span><span class="btn sm grow"><i data-i="share" data-s="14"></i>Partager</span><span class="btn sm"><i data-i="dots" data-s="14"></i></span></div>
+      </div>
+      <div class="col g12 grow">
+        <div class="banner warn"><i data-i="alert"></i><div class="grow small"><b>2 extraits à vérifier</b> : une vidéo retirée de YouTube, une intégration refusée par sa chaîne.</div><span class="btn sm">Voir</span></div>
+        <div class="flex between center"><div class="flex g8"><span class="chip on">Tous</span><span class="chip">Chansons <span class="n">22</span></span><span class="chip">Séries <span class="n">6</span></span><span class="chip">Pubs <span class="n">3</span></span></div><span class="btn sm"><i data-i="plus" data-s="14"></i>Ajouter des extraits</span></div>
+        <table class="t">
+          <thead><tr><th></th><th>Réponse</th><th>À deviner aussi</th><th>Réussite</th><th>État</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="thumb t3">📼</span></td><td><b>Take On Me</b><br><span class="small muted">a-ha · 1985</span></td><td><span class="badge neutral">artiste</span></td><td>9 / 10 · 3,1 s</td><td><span class="badge ok">OK</span></td><td><i data-i="edit" data-s="16"></i></td></tr>
+            <tr><td><span class="thumb t6">🕺</span></td><td><b>Billie Jean</b><br><span class="small muted">Michael Jackson · 1982</span></td><td><span class="badge neutral">artiste</span></td><td>10 / 10 · 1,8 s <span class="badge info">trop facile ?</span></td><td><span class="badge ok">OK</span></td><td><i data-i="edit" data-s="16"></i></td></tr>
+            <tr class="sel"><td><span class="thumb t2">📺</span></td><td><b>Goldorak</b><br><span class="small muted">générique français · 1978</span></td><td>—</td><td>6 / 10 · 7,4 s</td><td><span class="badge bad">vidéo retirée</span></td><td><i data-i="edit" data-s="16"></i></td></tr>
+            <tr><td><span class="thumb t5">🎹</span></td><td><b>Tainted Love</b><br><span class="small muted">Soft Cell · 1981</span></td><td><span class="badge neutral">artiste</span></td><td>2 / 10 · 14,2 s</td><td><span class="badge ok">OK</span></td><td><i data-i="edit" data-s="16"></i></td></tr>
+            <tr><td><span class="thumb">🎙</span></td><td><b>Les Démons de minuit</b><br><span class="small muted">Images · 1986</span></td><td><span class="badge neutral">artiste</span></td><td><span class="muted">jamais joué</span></td><td><span class="badge warn">intégration refusée</span></td><td><i data-i="edit" data-s="16"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Page d'un pack.</b> À gauche, ce qu'il faut pour décider de jouer ; à droite, le contenu pour qui le prépare. La colonne « Réussite » (N-02, D-02) et l'état (A-08) disent où agir : un extrait trouvé 10 fois sur 10 en 1,8 s est peut-être trop facile ; un extrait retiré de YouTube est signalé avant la soirée, pas pendant.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="packs-extrait">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g24" style="padding:22px 40px 0;align-items:flex-start">
+      <div class="col g12" style="width:560px">
+        <span class="small muted"><i data-i="left" data-s="14"></i> Années 80</span>
+        <div class="thumb t5" style="font-size:18px">Lecteur de la vidéo (aperçu)</div>
+        <div class="col g4"><div class="flex between small"><span class="label">L'extrait joué</span><span class="small muted">départ au hasard entre 0:20 et 2:40 · durée de la partie</span></div>
+          <div class="range"><div class="wave"><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i></div><div class="sel" style="left:10%;width:62%"></div></div>
+        </div>
+        <div class="flex g8"><span class="btn sm"><i data-i="play" data-s="14"></i>Écouter un départ au hasard</span><span class="btn sm ghost">Fixer le départ</span></div>
+      </div>
+      <div class="col g12 grow">
+        <div class="flex between center"><b class="h2">Tainted Love</b><span class="small muted"><i data-i="check" data-s="14"></i> Enregistré il y a 2 s</span></div>
+        <div class="field"><label>Réponse principale</label><div class="input">Tainted Love</div></div>
+        <div class="field"><label>Aussi accepté</label><div class="flex g8 wrap"><span class="alias">Tainted Love (Soft Cell) <i data-i="x" data-s="12"></i></span><span class="alias" style="background:var(--warn-tint)">Tainted Luv <span class="tiny muted">proposé par Paul</span> <i data-i="check" data-s="12"></i></span><span class="alias"><i data-i="plus" data-s="12"></i>ajouter</span></div></div>
+        <div class="flex g12"><div class="field grow"><label>Artiste <span class="badge acc">à deviner</span></label><div class="input">Soft Cell</div></div><div class="field" style="width:120px"><label>Année</label><div class="input">1981</div></div></div>
+        <div class="field"><label>Dans les packs</label><div class="flex g8 wrap"><span class="chip on">Années 80</span><span class="chip on">Toute la banque</span><span class="chip"><i data-i="plus" data-s="14"></i>Ajouter à un pack</span></div></div>
+        <div class="flex g8 mt8"><span class="btn danger sm"><i data-i="trash" data-s="14"></i>Mettre à la corbeille</span><span class="grow"></span><span class="small muted">Trouvé 2 fois sur 10 · le plus dur du pack</span></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Modifier un extrait.</b> La plage de départ se voit sur une forme d'onde stylisée (le départ reste tiré au hasard dans cette plage). Les alias (A-02) affichent ceux proposés par les joueurs après une partie, à valider d'un clic. Enregistrement automatique avec une confirmation discrète ; la suppression passe par la corbeille (A-09).</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="packs-import">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="col g12" style="padding:22px 40px 0">
+      <div class="flex between center"><div class="col"><b class="h2">Nouveau pack depuis une playlist</b><span class="small muted">« Disney 90 » · 18 vidéos · réponses proposées par AniList, Wikidata, Deezer et l'IA</span></div><div class="flex g8 center"><span class="small">Nom du pack</span><div class="input" style="height:40px;width:220px;font-size:14px">Disney 90</div></div></div>
+      <div class="flex g8 center"><span class="badge ok">14 sûres</span><span class="badge warn">3 à confirmer</span><span class="badge bad">1 refusée par YouTube</span><span class="grow"></span><span class="small muted">Genre pour tout le pack</span><span class="chip on">Films</span></div>
+      <table class="t">
+        <thead><tr><th><span class="ck on">✓</span></th><th>Vidéo</th><th>Réponse proposée</th><th>Artiste</th><th>Confiance</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="ck on">✓</span></td><td class="small">Le Roi Lion - L'histoire de la vie (VF HD)</td><td><b>Le Roi Lion</b></td><td>Elton John</td><td><span class="conf"><i style="width:95%"></i></span></td><td></td></tr>
+          <tr><td><span class="ck on">✓</span></td><td class="small">Aladdin | Ce rêve bleu | Disney</td><td><b>Aladdin</b></td><td>—</td><td><span class="conf"><i style="width:92%"></i></span></td><td></td></tr>
+          <tr class="sel"><td><span class="ck on">✓</span></td><td class="small">Hercule - De zéro en héros [FR]</td><td><b>Hercule</b> <span class="tiny muted">ou « De zéro en héros » ?</span></td><td>—</td><td><span class="conf"><i style="width:55%;background:var(--amber)"></i></span></td><td><span class="btn sm">Confirmer</span></td></tr>
+          <tr><td><span class="ck on">✓</span></td><td class="small">Pocahontas l'air du vent</td><td><b>Pocahontas</b></td><td>—</td><td><span class="conf"><i style="width:90%"></i></span></td><td></td></tr>
+          <tr><td><span class="ck"></span></td><td class="small muted">Vidéo privée</td><td colspan="3" class="small" style="color:var(--danger)">Lecture intégrée refusée par la chaîne : ne peut pas être jouée</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="flex g8 center"><span class="small muted">Ce qu'on demande aux joueurs :</span><span class="seg"><span class="on">le film</span><span>la chanson</span><span>les deux</span></span><span class="grow"></span><span class="btn ghost">Annuler</span><span class="btn primary"><i data-i="check" data-s="16"></i>Créer le pack (17 extraits)</span></div>
+    </div>
+  </div></div>
+  <figcaption><b>Import d'une playlist, en lot (A-10).</b> Aujourd'hui une playlist arrive avec les titres bruts et l'aide se clique vidéo par vidéo. Ici : l'aide nomme toute la playlist d'un coup, triée par confiance ; on ne regarde que les 3 douteuses. La vidéo dont l'intégration est refusée est écartée <b>avant</b> d'entrer dans la banque (A-08). Le choix « le film / la chanson » règle la réponse attendue pour tout le pack.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag etat">États</span> Erreurs, conflits, droits</h2>
+<div class="row">
+<figure class="shot" id="packs-a-verifier">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g24" style="padding:24px 40px 0">
+      <div class="side">
+        <a><i data-i="layers" data-s="16"></i>Tes packs<span class="n">6</span></a>
+        <a><i data-i="music" data-s="16"></i>Par genre<span class="n">5</span></a>
+        <a><i data-i="search" data-s="16"></i>Toute la banque<span class="n">142</span></a>
+        <a class="on"><i data-i="alert" data-s="16"></i>À vérifier<span class="n badge warn" style="margin-left:auto">3</span></a>
+        <a><i data-i="trash" data-s="16"></i>Corbeille<span class="n">2</span></a>
+      </div>
+      <div class="col g12 grow">
+        <b class="h2">À vérifier</b>
+        <span class="small muted">Contrôlé chaque nuit et à chaque partie. Dernier contrôle : aujourd'hui, 4 h.</span>
+        <div class="card col g8"><div class="flex g12 center"><span class="thumb t2" style="width:96px;font-size:15px">📺</span><div class="col grow"><b>Goldorak</b><span class="small muted">Années 80 · Génériques Club Dorothée</span></div><span class="badge bad">vidéo retirée de YouTube</span></div><div class="flex g8"><span class="btn sm primary"><i data-i="link" data-s="14"></i>Remplacer le lien</span><span class="btn sm"><i data-i="search" data-s="14"></i>Chercher une autre vidéo</span><span class="btn sm ghost">Mettre à la corbeille</span></div></div>
+        <div class="card col g8"><div class="flex g12 center"><span class="thumb" style="width:96px;font-size:15px">🎙</span><div class="col grow"><b>Les Démons de minuit</b><span class="small muted">Années 80</span></div><span class="badge warn">intégration refusée par la chaîne</span></div><span class="small muted">La vidéo existe mais ne se lit qu'en dehors des sites tiers. Une autre version (live, reprise) est souvent autorisée.</span></div>
+        <div class="card col g8"><div class="flex g12 center"><span class="thumb t4" style="width:96px;font-size:15px">🌸</span><div class="col grow"><b>Fruits Basket</b><span class="small muted">Openings 2000</span></div><span class="badge info">réponse contestée 2 fois</span></div><span class="small muted">Proposé par les joueurs : « Furuba » (2 fois). <span class="accent">Accepter comme alias</span></span></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>La santé de la banque (A-08).</b> Trois sources : le contrôle automatique des liens (oEmbed), l'échec de lecture pendant une partie, et les contestations des joueurs. Chaque cas propose l'action qui le règle.</figcaption>
+</figure>
+
+<figure class="shot" id="packs-conflit">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="scrim"></div>
+    <div class="modal col g16" style="left:290px;top:120px;width:700px">
+      <div class="flex g12 center"><span class="av" style="background:var(--warn-tint);color:var(--amber)"><i data-i="alert" data-s="20"></i></span><b class="h2">Cet extrait a changé entre-temps</b></div>
+      <span class="small muted">Pendant que tu le modifiais, il a été enregistré depuis un autre appareil (il y a 3 min). Choisis ce que tu gardes, champ par champ.</span>
+      <table class="t">
+        <thead><tr><th>Champ</th><th>Ta version</th><th>Version enregistrée</th></tr></thead>
+        <tbody>
+          <tr><td>Réponse</td><td><b>Tainted Love</b></td><td>Tainted Love</td></tr>
+          <tr class="sel"><td>Artiste</td><td><span class="ck on">✓</span> <b>Soft Cell</b></td><td><span class="ck"></span> Gloria Jones</td></tr>
+          <tr><td>Aussi accepté</td><td>Tainted Luv</td><td><span class="ck on">✓</span> Tainted Luv, Tainted Love (Soft Cell)</td></tr>
+        </tbody>
+      </table>
+      <div class="flex g8" style="justify-content:flex-end"><span class="btn ghost">Abandonner mes changements</span><span class="btn primary">Enregistrer ce mélange</span></div>
+    </div>
+  </div></div>
+  <figcaption><b>Conflit d'écriture (A-09, réponse 409).</b> Aujourd'hui, la dernière sauvegarde écrase l'autre sans prévenir. Ici, le serveur refuse une écriture faite sur une version périmée, et l'éditeur propose un choix champ par champ.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="packs-corbeille">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="col g12" style="padding:24px 40px 0">
+      <b class="h2">Années 80</b>
+      <table class="t">
+        <thead><tr><th></th><th>Réponse</th><th>Réussite</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td><span class="thumb t3" style="width:72px;font-size:14px">📼</span></td><td><b>Take On Me</b></td><td>9 / 10</td><td><span class="badge ok">OK</span></td></tr>
+          <tr><td><span class="thumb t6" style="width:72px;font-size:14px">🕺</span></td><td><b>Billie Jean</b></td><td>10 / 10</td><td><span class="badge ok">OK</span></td></tr>
+          <tr><td><span class="thumb t5" style="width:72px;font-size:14px">🎹</span></td><td><b>Tainted Love</b></td><td>2 / 10</td><td><span class="badge ok">OK</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="toast" style="left:50%;transform:translateX(-50%);bottom:40px"><i data-i="trash" data-s="18"></i><span>« Goldorak » est dans la corbeille (30 jours).</span><span class="btn sm">Annuler</span></div>
+  </div></div>
+  <figcaption><b>Supprimer sans regret (A-09).</b> Pas de fenêtre « Êtes-vous sûr ? » : l'extrait part à la corbeille, et « Annuler » le remet à sa place. La corbeille se vide seule après 30 jours.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="packs-m-pack"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="btn sm ghost"><i data-i="left" data-s="14"></i>Packs</span><span class="icon-btn"><i data-i="dots" data-s="16"></i></span></div>
+  <div class="col g12" style="padding:12px 18px 0">
+    <div class="flex g12 center"><div class="mosaic" style="width:96px"><span class="thumb t3" style="font-size:14px">📼</span><span class="thumb t6" style="font-size:14px">🕺</span><span class="thumb t2" style="font-size:14px">📺</span><span class="thumb t5" style="font-size:14px">🎹</span></div><div class="col"><b class="h2">Années 80</b><span class="small muted">31 extraits · ≈ 14 min · facile</span></div></div>
+    <span class="btn primary lg block"><i data-i="play" data-s="18"></i>Jouer ce pack</span>
+    <div class="flex g8"><span class="btn sm grow"><i data-i="bolt" data-s="14"></i>Défier</span><span class="btn sm grow"><i data-i="share" data-s="14"></i>Partager</span></div>
+    <div class="list">
+      <div class="li"><span class="thumb t3" style="width:64px;font-size:13px">📼</span><div class="col grow"><b class="small">Take On Me</b><span class="tiny muted">a-ha · 9/10</span></div></div>
+      <div class="li"><span class="thumb t6" style="width:64px;font-size:13px">🕺</span><div class="col grow"><b class="small">Billie Jean</b><span class="tiny muted">Michael Jackson · 10/10</span></div></div>
+      <div class="li"><span class="thumb t2" style="width:64px;font-size:13px">📺</span><div class="col grow"><b class="small">Goldorak</b><span class="tiny" style="color:var(--danger)">vidéo retirée</span></div></div>
+      <div class="li"><span class="thumb t5" style="width:64px;font-size:13px">🎹</span><div class="col grow"><b class="small">Tainted Love</b><span class="tiny muted">Soft Cell · 2/10</span></div></div>
+    </div>
+  </div>
+  <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a class="on"><i data-i="layers" data-s="18"></i>Packs</a><a><i data-i="history" data-s="18"></i>Soirées</a></div>
+</div></div>
+<figcaption><b>Un pack sur téléphone, propriétaire.</b> Jouer d'abord ; la liste ensuite. L'édition fine reste au bureau (lecteur, plage de départ), mais un lien peut être remplacé depuis le téléphone.</figcaption></figure>
+
+<figure class="shot" id="packs-m-lecture-seule"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="btn sm ghost"><i data-i="left" data-s="14"></i>Packs</span></div>
+  <div class="col g12" style="padding:12px 18px 0">
+    <div class="flex g12 center"><div class="mosaic" style="width:96px"><span class="thumb t3" style="font-size:14px">📼</span><span class="thumb t6" style="font-size:14px">🕺</span><span class="thumb t2" style="font-size:14px">📺</span><span class="thumb t5" style="font-size:14px">🎹</span></div><div class="col"><b class="h2">Années 80</b><span class="small muted">par Romain · 31 extraits</span></div></div>
+    <span class="btn primary lg block"><i data-i="play" data-s="18"></i>Jouer ce pack</span>
+    <div class="banner info"><i data-i="lock"></i><div class="small">Les titres sont cachés pour ne pas gâcher la partie. Seul Romain modifie ce pack.</div></div>
+    <div class="list">
+      <div class="li"><span class="thumb t3" style="width:64px;font-size:13px">?</span><div class="col grow"><b class="small">Extrait 1</b><span class="tiny muted">chanson</span></div></div>
+      <div class="li"><span class="thumb t6" style="width:64px;font-size:13px">?</span><div class="col grow"><b class="small">Extrait 2</b><span class="tiny muted">chanson</span></div></div>
+      <div class="li"><span class="thumb t2" style="width:64px;font-size:13px">?</span><div class="col grow"><b class="small">Extrait 3</b><span class="tiny muted">série</span></div></div>
+    </div>
+  </div>
+  <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a class="on"><i data-i="layers" data-s="18"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+</div></div>
+<figcaption><b>Le même pack, vu par un invité (A-12, F-02).</b> Il peut le lancer mais ne voit ni les titres ni les vignettes : ce qui est aujourd'hui lisible par tous via <code>GET /api/questions</code> (vérifié : un client a gagné 2 manches sur 2 en lisant la banque) ne l'est plus.</figcaption></figure>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) La vue invité d'un pack doit cacher les vignettes autant que les titres : une vignette YouTube suffit souvent à reconnaître l'extrait. (2) La contestation d'une réponse en fin de partie arrive naturellement dans « À vérifier » : la santé de la banque n'est pas que technique. (3) Le choix « le film / la chanson » est le vrai réglage d'un pack Disney ou d'un pack d'openings : il manque aujourd'hui (une seule réponse par extrait). Il touche à DR-07 (une vidéo = une question). Repris dans <a href="../conception/01-revision-de-l-audit.md">conception/01</a>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

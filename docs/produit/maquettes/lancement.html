@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lancer — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .hero { display:grid; grid-template-columns: 1.15fr .85fr; gap:36px; padding: 34px 64px 0; }
+  .quick { display:flex; align-items:center; gap:16px; padding:18px 20px; border-radius:22px; background:var(--accent); color:var(--accent-ink); box-shadow:0 18px 40px rgba(255,92,154,.32); }
+  .quick .ico { width:54px; height:54px; border-radius:16px; background:rgba(255,255,255,.28); display:grid; place-items:center; }
+  .quick .fmt { margin-left:auto; display:flex; gap:6px; }
+  .quick .fmt span { padding:7px 11px; border-radius:11px; font-size:12.5px; font-weight:800; background:rgba(14,15,31,.12); }
+  .quick .fmt span.on { background:var(--accent-ink); color:var(--accent); }
+  .screen.light .quick .fmt span.on { color:var(--accent); background:#fff; }
+  .packc { display:flex; flex-direction:column; gap:8px; }
+  .packc .mosaic { width:100%; aspect-ratio:4/3; }
+  .packc b { font-size:14px; } .packc span { font-size:12px; color:var(--dim); }
+  .mquick { border-radius:22px; padding:18px; background:var(--accent); color:var(--accent-ink); box-shadow:0 14px 30px rgba(255,92,154,.3); }
+  .codebox { display:flex; gap:8px; }
+  .codebox .input { font-family: ui-monospace, Consolas, monospace; letter-spacing:.3em; font-size:20px; font-weight:700; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Lancer une partie</h1>
+<p>Tout ce qui se passe avant le salon : l'accueil, l'arrivée par un lien, la première visite. Objectif du pilier « Lancer » : <b>une partie démarre en moins de 30 secondes</b>, que l'on soit l'hôte ou l'invité. Propositions liées : <span class="tag ids">DR-14 formats nommés</span><span class="tag ids">N-01 packs</span><span class="tag ids">A-07 inviter</span><span class="tag ids">A-13 reprise</span><span class="tag ids">N-02 soirées</span>. Fiche : <a href="../conception/07-fiches-de-conception.md">conception/07</a>, UX-01 et UX-02.</p>
+
+<h2><span class="tag avant">Avant</span> Ce qui existe (capture du 2026-12-03)</h2>
+<div class="row">
+  <figure class="shot"><img src="actuel/accueil.png" alt="Accueil actuel"><figcaption><b>Accueil « On joue ? ».</b> Une action principale très claire (« Partie rapide ») et un champ de code. Mais le sous-titre promet « On lance tout de suite » alors que l'on arrive dans un salon à régler, et rien ne rappelle la dernière soirée ni ce que contient la banque.</figcaption></figure>
+  <figure class="shot"><img src="actuel/porte.png" alt="Porte d'entrée du nom"><figcaption><b>La porte du nom (<code>/username</code>).</b> Un écran à part avant tout le reste à la première visite. Une étape de plus avant de jouer, posée au moment où l'on n'a encore rien vu du jeu.</figcaption></figure>
+  <figure class="shot"><img class="m" src="actuel/rejoindre-mobile.png" alt="Rejoindre sur téléphone"><figcaption><b>Rejoindre par lien, sur téléphone.</b> L'invité arrive sur l'accueil avec le code prérempli : il doit comprendre qu'il faut appuyer sur « Rejoindre », sans savoir qui l'invite ni combien ils sont.</figcaption></figure>
+</div>
+
+<h2><span class="tag wf">Fil de fer</span> Trois concepts pour l'accueil</h2>
+<div class="row">
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Barre : Jouer · Éditeur · thème · réglages</div>
+      <div class="flex g24 grow">
+        <div class="col g16 grow"><div class="box" style="height:110px;font-size:26px">On joue ?</div><div class="box" style="height:80px">Partie rapide</div><div class="box" style="height:70px">Rejoindre : code</div><div class="box" style="height:90px">+ Packs récents (3 vignettes)</div></div>
+        <div class="box" style="width:380px">Visuel (onde)</div>
+      </div>
+    </div></div></div>
+    <figcaption><b>A · Conservateur.</b> L'accueil actuel, plus une rangée « Packs récents » sous le champ de code. Ne règle ni la promesse « tout de suite » ni l'arrivée de l'invité.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Barre : Jouer · Packs · Soirées · compte</div>
+      <div class="box" style="height:44px">Bandeau de reprise : « Tu étais dans le salon K7QF2M · Revenir »</div>
+      <div class="flex g24 grow">
+        <div class="col g16 grow"><div class="box" style="height:90px;font-size:26px">On joue ?</div><div class="box" style="height:84px">Partie rapide + format (Express · Soirée · Marathon)</div><div class="box grow">Jouer un pack : 3 couvertures + « Tous les packs »</div></div>
+        <div class="col g16" style="width:380px"><div class="box" style="height:150px">Rejoindre : code<br><span class="wf-note">ou scanner le QR de l'hôte</span></div><div class="box grow">Dernière soirée : Noël 2026 · Léa 1re · Revoir</div></div>
+      </div>
+    </div></div></div>
+    <figcaption><b>B · Optimisé : deux portes et la mémoire.</b> Créer (avec le format choisi d'un geste) ou rejoindre ; les packs juste en dessous ; la dernière soirée donne une raison de revenir. <span class="tag reco">Recommandé</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Barre</div>
+      <div class="box" style="height:80px;font-size:24px">Ce soir, on est…</div>
+      <div class="flex g16"><div class="box grow" style="height:120px">Dans le même salon<br><span class="wf-note">→ écran de salon</span></div><div class="box grow" style="height:120px">Chacun chez soi<br><span class="wf-note">→ lien</span></div><div class="box grow" style="height:120px">Seul<br><span class="wf-note">→ défi</span></div></div>
+      <div class="box" style="height:80px">Combien de temps ? 5 min · 15 min · 45 min</div>
+      <div class="box grow">→ proposition : pack + format + mode</div>
+    </div></div></div>
+    <figcaption><b>C · Ambitieux : l'assistant « Ce soir ».</b> Trois questions et l'app compose la soirée. Bien pour une première fois, lent pour les habitués : deux écrans de plus avant le salon.</figcaption>
+  </figure>
+</div>
+<div class="compare">
+  <div><h4>A · Conservateur</h4><p>+ Effort S, rien à réapprendre.<br>− La promesse fausse reste ; l'invité arrive toujours sur un écran qui ne lui est pas destiné.</p></div>
+  <div class="reco-box"><h4>B · Optimisé (recommandé)</h4><p>+ Le format se choisit avant le salon : le salon n'a plus de réglage obligatoire.<br>+ Les packs et la dernière soirée sont la face visible de N-01 et N-02.<br>− Demande les packs (N-01) pour être complet ; sans eux, la rangée affiche les genres.<br>Effort M.</p></div>
+  <div><h4>C · Ambitieux</h4><p>+ Guide un nouveau venu vers le bon mode (écran de salon, défi).<br>− Ralentit 9 parties sur 10. <b>À garder pour la toute première visite seulement</b>, sous forme d'une carte « Première soirée ? » dans B, si les tests montrent que les modes ne sont pas trouvés.</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Accueil, concept B</h2>
+<div class="row">
+<figure class="shot" id="lancement-accueil">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="banner info" style="margin:18px 64px 0"><i data-i="history"></i><div class="grow"><b>Tu étais dans le salon K7QF2M</b> <span class="muted small">· partie en cours, question 6 sur 10</span></div><span class="btn sm primary">Revenir</span><span class="btn sm ghost">Ignorer</span></div>
+    <div class="hero">
+      <div class="col g16">
+        <span class="kicker"><span class="eqbars" data-n="4" style="height:10px"></span>Le blindtest entre amis</span>
+        <h1 style="font-size:68px">On joue ?</h1>
+        <div class="quick">
+          <span class="ico"><i data-i="play" data-s="24"></i></span>
+          <div class="col"><b style="font-size:20px">Partie rapide</b><span class="small" style="opacity:.8">Toute la banque · 142 extraits</span></div>
+          <div class="fmt"><span>Express</span><span class="on">Soirée</span><span>Marathon</span></div>
+        </div>
+        <div class="flex between center mt8"><b class="h3">Jouer un pack</b><span class="small muted">Tous les packs <i data-i="chev" data-s="14"></i></span></div>
+        <div class="flex g16">
+          <div class="packc grow"><div class="mosaic"><span class="thumb">❄</span><span class="thumb t3">🎄</span><span class="thumb t4">✨</span><span class="thumb t6">🎁</span></div><b>Noël 2026</b><span>25 extraits · joué il y a 9 jours</span></div>
+          <div class="packc grow"><div class="mosaic"><span class="thumb t2">忍</span><span class="thumb">⚔</span><span class="thumb t4">🌸</span><span class="thumb t5">🐉</span></div><b>Openings 2000</b><span>24 extraits · jamais joué</span></div>
+          <div class="packc grow"><div class="mosaic"><span class="thumb t3">📼</span><span class="thumb t6">🕺</span><span class="thumb t2">📺</span><span class="thumb t5">🎹</span></div><b>Années 80</b><span>31 extraits · 2 à vérifier</span></div>
+        </div>
+      </div>
+      <div class="col g16">
+        <div class="card lg glass col g12">
+          <b class="h3">Rejoindre une partie</b>
+          <div class="codebox"><div class="input grow"><span class="ph">K7QF2M</span></div><span class="btn" style="height:48px">Rejoindre</span></div>
+          <span class="small muted"><i data-i="qr" data-s="14"></i> Sur téléphone, scanne le QR affiché par l'hôte.</span>
+        </div>
+        <div class="card lg col g12">
+          <div class="flex between center"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">DERNIÈRE SOIRÉE</span><span class="badge neutral">24 déc.</span></div>
+          <b class="h2">Noël 2026</b>
+          <span class="small muted">4 parties · 6 joueurs · pack Noël 2026</span>
+          <div class="flex g8 center"><span class="av sm">🎧</span><b>Léa</b><span class="badge acc"><i data-i="crown" data-s="12"></i>2 victoires</span><span class="grow"></span><span class="small muted">toi : 2e</span></div>
+          <div class="flex g8"><span class="btn sm"><i data-i="eye" data-s="14"></i>Revoir</span><span class="btn sm"><i data-i="redo" data-s="14"></i>Revanche</span></div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="left:420px;top:86px">1</span>
+    <span class="pin" style="left:620px;top:335px">2</span>
+    <span class="pin" style="left:60px;top:470px">3</span>
+    <span class="pin" style="left:1215px;top:525px">4</span>
+  </div></div>
+  <figcaption><b>Accueil, hôte connecté à son compte Iozy.</b>
+    <ol><li>Reprise (A-13) : n'apparaît que si une partie de ce navigateur est encore vivante.</li><li>Format choisi sur le bouton même (DR-14) : un clic crée le salon déjà réglé. « Soirée » = 10 extraits × 20 s, le réglage actuel.</li><li>Les packs (N-01) remplacent les cases de thèmes ; le badge « 2 à vérifier » vient de la santé de la banque (A-08).</li><li>Dernière soirée (N-02, N-07) : revoir le récapitulatif ou relancer le même salon avec les mêmes amis.</li></ol>
+  </figcaption>
+</figure>
+
+<figure class="shot" id="lancement-accueil-clair">
+  <div class="device desktop"><div class="screen light">
+    <span class="glow g1"></span><span class="glow g3"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="btn sm">Se connecter</span></div>
+    </div>
+    <div class="hero" style="padding-top:60px">
+      <div class="col g16">
+        <span class="kicker"><span class="eqbars" data-n="4" style="height:10px"></span>Le blindtest entre amis</span>
+        <h1 style="font-size:68px">On joue ?</h1>
+        <div class="quick">
+          <span class="ico"><i data-i="play" data-s="24"></i></span>
+          <div class="col"><b style="font-size:20px">Partie rapide</b><span class="small" style="opacity:.85">Toute la banque · 39 extraits</span></div>
+          <div class="fmt"><span>Express</span><span class="on">Soirée</span><span>Marathon</span></div>
+        </div>
+        <div class="flex between center mt8"><b class="h3">Jouer un genre</b><span class="small muted">Les packs arrivent avec N-01</span></div>
+        <div class="flex g8 wrap"><span class="chip">Chansons <span class="n">13</span></span><span class="chip">Séries TV <span class="n">5</span></span><span class="chip">Animes <span class="n">9</span></span><span class="chip">Films <span class="n">5</span></span><span class="chip">Jeux vidéo <span class="n">7</span></span></div>
+      </div>
+      <div class="col g16">
+        <div class="card lg col g12">
+          <b class="h3">Rejoindre une partie</b>
+          <div class="codebox"><div class="input grow"><span class="ph">K7QF2M</span></div><span class="btn" style="height:48px">Rejoindre</span></div>
+          <span class="small muted"><i data-i="qr" data-s="14"></i> Sur téléphone, scanne le QR affiché par l'hôte.</span>
+        </div>
+        <div class="card lg flat col g8">
+          <b class="h3">Garder tes soirées</b>
+          <span class="small muted">Connecte-toi avec ton compte Iozy pour retrouver tes parties et tes chiffres sur tous tes appareils.</span>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Même accueil en mode clair, sans compte et avant les packs.</b> Étape intermédiaire réaliste : le format et la rangée par genre se livrent avant N-01. Sans compte, la carte « Dernière soirée » laisse la place à une invitation à se connecter (le pseudo du compte IozyCore est déjà repris aujourd'hui).</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Sur téléphone</h2>
+<div class="row">
+<figure class="shot" id="lancement-m-accueil"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g2"></span>
+  <div class="mhead"><span class="flex center g8" style="font-weight:800"><span class="tile-logo"></span><span>iozy<span class="accent">test</span></span></span><span class="me-pill">🦊</span></div>
+  <div class="col g16" style="padding:22px 18px 0">
+    <h1 style="font-size:40px">On joue ?</h1>
+    <div class="mquick col g12">
+      <div class="flex center g12"><span class="ico" style="width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.28);display:grid;place-items:center"><i data-i="play" data-s="22"></i></span><div class="col"><b style="font-size:18px">Partie rapide</b><span class="small" style="opacity:.8">Soirée · 10 extraits × 20 s</span></div></div>
+    </div>
+    <div class="card col g8" style="padding:16px">
+      <b>Rejoindre</b>
+      <div class="codebox"><div class="input grow" style="font-size:17px"><span class="ph">CODE</span></div><span class="icon-btn" style="height:48px;width:48px"><i data-i="qr" data-s="20"></i></span></div>
+    </div>
+    <div class="flex between center"><b>Tes packs</b><span class="small muted">Tout voir</span></div>
+    <div class="flex g12">
+      <div class="packc" style="width:110px"><div class="mosaic"><span class="thumb">❄</span><span class="thumb t3">🎄</span><span class="thumb t4">✨</span><span class="thumb t6">🎁</span></div><b>Noël 2026</b></div>
+      <div class="packc" style="width:110px"><div class="mosaic"><span class="thumb t2">忍</span><span class="thumb">⚔</span><span class="thumb t4">🌸</span><span class="thumb t5">🐉</span></div><b>Openings 2000</b></div>
+      <div class="packc" style="width:110px"><div class="mosaic"><span class="thumb t3">📼</span><span class="thumb t6">🕺</span><span class="thumb t2">📺</span><span class="thumb t5">🎹</span></div><b>Années 80</b></div>
+    </div>
+  </div>
+  <div class="tabbar"><a class="on"><i data-i="play" data-s="18"></i>Jouer</a><a><i data-i="layers" data-s="18"></i>Packs</a><a><i data-i="history" data-s="18"></i>Soirées</a></div>
+</div></div>
+<figcaption><b>Accueil téléphone.</b> Une barre d'onglets en bas (Jouer · Packs · Soirées), comme les autres apps Iozy. Le format s'affiche sous « Partie rapide » et se change d'un appui long ou dans le salon. Le bouton QR ouvre l'appareil photo.</figcaption></figure>
+
+<figure class="shot" id="lancement-m-invitation"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g3"></span>
+  <div class="col g16 center" style="padding:44px 22px 0;text-align:center">
+    <span class="tile-logo" style="width:48px;height:48px;border-radius:14px"></span>
+    <div class="flex g8 center"><span class="av lg">🦊</span></div>
+    <b class="h2">Romain t'invite à un blindtest</b>
+    <span class="small muted">Pack « Openings 2000 » · format Soirée</span>
+    <div class="flex" style="margin-top:2px"><span class="av sm">🎧</span><span class="av sm" style="margin-left:-8px">🎸</span><span class="av sm" style="margin-left:-8px">🐼</span><span class="small muted" style="margin-left:8px;align-self:center">Léa, Hugo et Paul sont là</span></div>
+  </div>
+  <div class="col g12" style="padding:24px 20px 0">
+    <div class="field"><label>Ton nom</label><div class="input focus">Inès<span class="caret" style="margin-left:0"></span></div></div>
+    <div class="flex g8"><span class="av ring">🐱</span><span class="av">🐙</span><span class="av">🦄</span><span class="av">🐸</span><span class="av">🤖</span><span class="av">🎃</span></div>
+    <span class="btn primary lg block mt8">Entrer dans le salon</span>
+    <span class="tiny muted" style="text-align:center">Pas de compte à créer. Ton nom n'est gardé que sur ce téléphone.</span>
+  </div>
+</div></div>
+<figcaption><b>Arrivée par un lien d'invitation (A-07).</b> La porte du nom et l'écran « Rejoindre » fusionnent : on voit <b>qui</b> invite et <b>qui</b> est déjà là, on donne un nom, on entre. Avec un compte Iozy, le nom est prérempli et l'écran se réduit à « Entrer ».</figcaption></figure>
+
+<figure class="shot" id="lancement-m-prenom"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="flex center g8" style="font-weight:800"><span class="tile-logo"></span><span>iozy<span class="accent">test</span></span></span></div>
+  <div class="col g16" style="padding:22px 18px 0;opacity:.5">
+    <h1 style="font-size:40px">On joue ?</h1>
+    <div class="mquick"><b style="font-size:18px">Partie rapide</b></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="sheet col g12">
+    <b class="h3">Comment on t'appelle ?</b>
+    <span class="small muted">Les autres joueurs verront ce nom.</span>
+    <div class="input focus">Romain<span class="caret" style="margin-left:0"></span></div>
+    <div class="flex g8"><span class="av ring">🦊</span><span class="av">🎧</span><span class="av">🎸</span><span class="av">🐼</span><span class="av">🐱</span><span class="av">🐙</span></div>
+    <span class="btn primary lg block mt8">Créer le salon</span>
+    <span class="tiny muted" style="text-align:center">Tu as un compte Iozy ? <span class="accent">Se connecter</span></span>
+  </div>
+</div></div>
+<figcaption><b>Première visite, au premier geste.</b> Le nom est demandé quand on appuie sur « Partie rapide », dans une feuille, au lieu d'une page à part avant tout (DR : la porte <code>/username</code> disparaît). Ce qu'on a voulu faire continue juste après.</figcaption></figure>
+</div>
+
+<h2><span class="tag etat">États</span> Ce qui peut arriver avant de jouer</h2>
+<div class="row">
+<figure class="shot" id="lancement-m-code-faux"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="flex center g8" style="font-weight:800"><span class="tile-logo"></span><span>iozy<span class="accent">test</span></span></span><span class="me-pill">🐱</span></div>
+  <div class="col g16" style="padding:22px 18px 0">
+    <h1 style="font-size:40px">On joue ?</h1>
+    <div class="card col g8" style="padding:16px">
+      <b>Rejoindre</b>
+      <div class="codebox"><div class="input bad grow" style="font-size:17px">K7QF2N</div><span class="btn" style="height:48px">OK</span></div>
+      <div class="flex g8 small" style="color:var(--danger)"><i data-i="alert" data-s="15"></i><span>Aucun salon K7QF2N. Il est peut-être terminé, ou une lettre est différente.</span></div>
+      <span class="small muted">Le plus simple : demande à l'hôte d'afficher son QR code.</span>
+    </div>
+  </div>
+  <div class="tabbar"><a class="on"><i data-i="play" data-s="18"></i>Jouer</a><a><i data-i="layers" data-s="18"></i>Packs</a><a><i data-i="history" data-s="18"></i>Soirées</a></div>
+</div></div>
+<figcaption><b>Code inconnu.</b> Le message dit quoi faire ensuite, sans quitter l'écran. Le code est tolérant : <code>0</code> et <code>O</code>, <code>1</code> et <code>I</code> sont confondus (à décider côté serveur : l'alphabet des codes peut simplement les exclure).</figcaption></figure>
+
+<figure class="shot" id="lancement-m-en-cours"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g3"></span>
+  <div class="col g16 center" style="padding:60px 22px 0;text-align:center">
+    <span class="av lg" style="background:rgba(79,216,232,.13);color:var(--cyan)"><i data-i="play" data-s="28"></i></span>
+    <b class="h2">La partie a commencé</b>
+    <span class="muted small">Romain et 4 amis en sont à la question 4 sur 10. Tu peux entrer maintenant : tu joues les 6 suivantes, avec 0 point pour les manches manquées.</span>
+    <div class="flex g8 center small"><span class="dot ok"></span>Manche en cours : tu entres à la suivante, dans 12 s</div>
+  </div>
+  <div class="col g12" style="padding:28px 20px 0">
+    <span class="btn primary lg block">Entrer dans la partie</span>
+    <span class="btn ghost block">Regarder sans jouer</span>
+  </div>
+</div></div>
+<figcaption><b>Lien ouvert en pleine partie.</b> Le serveur accepte déjà ce cas (<code>roomHandlers.js</code> l'ajoute et le synchronise) mais l'invité n'est pas prévenu. Ici, il sait où en est la partie, et entre <b>à la manche suivante</b> pour ne pas arriver au milieu d'un chrono. « Regarder sans jouer » prépare le rôle de spectateur de N-03.</figcaption></figure>
+
+<figure class="shot" id="lancement-m-reprise"><div class="device mobile"><div class="screen">
+  <span class="glow g2"></span>
+  <div class="col g16 center" style="padding:90px 22px 0;text-align:center">
+    <div class="ring-wrap" data-ring=".4" data-size="110"><i data-i="redo" data-s="34"></i></div>
+    <b class="h2">On te ramène dans la partie</b>
+    <span class="muted small">Salon K7QF2M · question 6 sur 10 · tu es 2e avec 388 points.</span>
+  </div>
+  <div class="col g12" style="padding:30px 20px 0"><span class="btn primary lg block">Revenir maintenant</span><span class="btn ghost block">Quitter la partie</span></div>
+</div></div>
+<figcaption><b>Après un rechargement ou un téléphone qui a dormi (A-13).</b> Aujourd'hui, <code>GameContext</code> n'étant pas gardé, un rechargement renvoie à l'accueil alors que le serveur garde la place 20 s. Le jeton de session existe déjà : il suffit de le relire au démarrage.</figcaption></figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="lancement-banque-vide">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="col center g16" style="padding:90px 0 0;text-align:center">
+      <span class="tile-logo" style="width:64px;height:64px;border-radius:18px"></span>
+      <h1 style="font-size:50px">Ta banque est vide</h1>
+      <span class="muted" style="max-width:560px">Un blindtest, ce sont des extraits. Le plus rapide : une playlist YouTube que tu as déjà. IozyTest propose les réponses, tu les valides.</span>
+      <div class="flex g16 mt16">
+        <div class="card lg col g8" style="width:300px;text-align:left"><i data-i="link" data-s="22"></i><b class="h3">Depuis une playlist</b><span class="small muted">Colle le lien : 20 extraits nommés en 3 minutes.</span><span class="btn primary sm mt8">Coller un lien</span></div>
+        <div class="card lg col g8" style="width:300px;text-align:left"><i data-i="plus" data-s="22"></i><b class="h3">Un extrait à la fois</b><span class="small muted">Une vidéo, un départ, une réponse.</span><span class="btn sm mt8">Ajouter un extrait</span></div>
+        <div class="card lg col g8" style="width:300px;text-align:left"><i data-i="users" data-s="22"></i><b class="h3">Chacun apporte les siens</b><span class="small muted">Tes amis ajoutent leurs extraits depuis le salon (D-03).</span><span class="btn sm mt8">Créer un salon contributif</span></div>
+      </div>
+      <span class="small muted mt16">Ou rejoins la partie d'un ami : <span class="accent">entrer un code</span></span>
+    </div>
+  </div></div>
+  <figcaption><b>Première utilisation, propriétaire de la banque.</b> Aujourd'hui, une banque vide donne le même accueil qu'une banque pleine <i>(ce que fait alors « Partie rapide » n'a pas été essayé)</i>. Ici, l'accueil devient un point de départ, avec trois manières de remplir. Un visiteur sans droit d'édition voit seulement « Rejoindre » (A-12).</figcaption>
+</figure>
+
+<figure class="shot" id="lancement-injoignable">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="banner warn" style="margin:18px 64px 0"><i data-i="wifi"></i><div class="grow"><b>Le serveur de jeu ne répond pas.</b> <span class="small">On réessaie toutes les 5 s. Si ça dure, le NAS est peut-être en veille.</span></div><span class="btn sm">Réessayer</span></div>
+    <div class="hero">
+      <div class="col g16">
+        <h1 style="font-size:68px">On joue ?</h1>
+        <div class="quick" style="opacity:.45;box-shadow:none"><span class="ico"><i data-i="play" data-s="24"></i></span><div class="col"><b style="font-size:20px">Partie rapide</b><span class="small">Indisponible pour l'instant</span></div></div>
+        <div class="flex g16 mt8">
+          <div class="packc grow"><div class="mosaic skel"></div><span class="skel" style="height:14px;width:70%"></span></div>
+          <div class="packc grow"><div class="mosaic skel"></div><span class="skel" style="height:14px;width:60%"></span></div>
+          <div class="packc grow"><div class="mosaic skel"></div><span class="skel" style="height:14px;width:75%"></span></div>
+        </div>
+      </div>
+      <div class="col g16"><div class="card lg col g12" style="opacity:.5"><b class="h3">Rejoindre une partie</b><div class="codebox"><div class="input grow"><span class="ph">K7QF2M</span></div><span class="btn" style="height:48px">Rejoindre</span></div></div></div>
+    </div>
+  </div></div>
+  <figcaption><b>Serveur injoignable.</b> Les actions qui en dépendent sont grisées <b>avec la raison</b>, pas cachées ; les packs restent en squelette. <i>Le comportement actuel serveur coupé n'a pas été observé pendant l'audit : à vérifier avant de chiffrer.</i></figcaption>
+</figure>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) Mettre le format sur le bouton « Partie rapide » retire le seul réglage obligatoire du salon : le salon devient un lieu d'accueil, plus un formulaire (repris dans <a href="salon.html">Salon</a>). (2) L'arrivée en pleine partie est déjà acceptée par le serveur : c'est un état à <b>dessiner</b>, pas à développer. (3) Sans compte, la carte « Dernière soirée » n'a rien à montrer : N-02 doit garder au moins la dernière soirée de l'appareil, sinon l'accueil n'a pas de mémoire pour la majorité des invités. Voir <a href="../conception/01-revision-de-l-audit.md">conception/01</a>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

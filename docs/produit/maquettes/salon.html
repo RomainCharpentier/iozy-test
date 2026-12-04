@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Salon — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .sgrid { display:grid; grid-template-columns: 330px 1fr 380px; gap:20px; padding: 22px 40px 0; }
+  .code-big { font-family: ui-monospace, Consolas, monospace; font-size:40px; font-weight:800; letter-spacing:.12em; color:var(--accent); }
+  .snd { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; }
+  .snd.ok { color:var(--ok); } .snd.wait { color:var(--amber); } .snd.no { color:var(--dim); }
+  .fmtc { flex:1; border:1px solid var(--line-strong); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; }
+  .fmtc b { font-size:14px; } .fmtc span { font-size:11.5px; color:var(--dim); }
+  .fmtc.on { border-color:var(--accent); background:var(--accent-tint); }
+  .rule { display:flex; gap:10px; align-items:center; font-size:13.5px; }
+  .rule svg { color:var(--cyan); }
+  .slider { height:6px; border-radius:99px; background:var(--surface2); position:relative; }
+  .slider i { position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:var(--accent); }
+  .slider b { position:absolute; top:-7px; width:20px; height:20px; border-radius:99px; background:var(--accent); box-shadow:0 0 0 4px var(--accent-tint); }
+  .contrib { display:flex; gap:10px; align-items:center; padding:9px 10px; border-radius:12px; background:var(--surface2); }
+  .contrib .thumb { width:64px; font-size:16px; border-radius:8px; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Le salon</h1>
+<p>Le salon est le seul moment où tout le monde attend tout le monde. Aujourd'hui c'est un formulaire de réglages ; la cible en fait un <b>lieu d'accueil</b> : inviter vite, vérifier que chacun entend, annoncer les règles, puis lancer. Propositions liées : <span class="tag ids">A-07 inviter</span><span class="tag ids">A-14 « Tu entends ? »</span><span class="tag ids">A-06 règles</span><span class="tag ids">DR-14 formats</span><span class="tag ids">D-03 chacun apporte</span><span class="tag ids">N-03 écran de salon</span><span class="tag ids">N-07 soirée</span>. Fiche : <a href="../conception/07-fiches-de-conception.md">conception/07</a>, UX-02.</p>
+
+<h2><span class="tag avant">Avant</span> Ce qui existe (capture du 2026-12-03)</h2>
+<div class="row">
+  <figure class="shot"><img src="actuel/salon.png" alt="Salon actuel"><figcaption><b>Salon actuel, vu par l'hôte.</b> Deux colonnes équilibrées : joueurs et configuration. Ce qui manque : un QR code (on recopie un lien <code>localhost</code> à la main), l'état de chaque joueur (a-t-il du son ?), les règles. Les deux curseurs obligent à choisir des nombres au lieu d'une durée de soirée ; « Votre nom » occupe la place de l'invitation.</figcaption></figure>
+</div>
+
+<h2><span class="tag wf">Fil de fer</span> Trois concepts</h2>
+<div class="row">
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:60px">Salon 7WIGP7 · Partager le lien</div>
+      <div class="flex g24 grow">
+        <div class="col g16 grow"><div class="box grow">Joueurs</div><div class="box" style="height:70px">Lien + votre nom</div></div>
+        <div class="col g16 grow"><div class="box" style="height:90px">Thèmes (cases)</div><div class="box" style="height:70px">Format : Express · Soirée · Marathon</div><div class="box" style="height:60px">Règles en une ligne</div><div class="box" style="height:56px">Démarrer</div></div>
+      </div>
+    </div></div></div>
+    <figcaption><b>A · Conservateur.</b> Même mise en page ; les curseurs deviennent trois formats ; une ligne de règles. Effort S.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Barre</div>
+      <div class="flex g16 grow">
+        <div class="box" style="width:260px">INVITER<br>code géant · QR<br>copier · partager<br><span class="wf-note">ouvrir l'écran de salon</span></div>
+        <div class="box grow">JOUEURS<br>avatar · nom · son ✓ / en test / ?<br><span class="wf-note">retirer un joueur (hôte)</span></div>
+        <div class="col g12" style="width:300px"><div class="box grow">LA PARTIE<br>pack · format · mode<br>règles (3 lignes)<br><span class="wf-note">« Modifier » ouvre le détail</span></div><div class="box" style="height:60px">Lancer · 5 prêts</div></div>
+      </div>
+    </div></div></div>
+    <figcaption><b>B · Optimisé : le salon d'accueil.</b> Trois colonnes dans l'ordre du temps : inviter, voir arriver, lancer. Les réglages tiennent dans un résumé. <span class="tag reco">Recommandé</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device desktop"><div class="screen wf"><div class="pad col g16" style="height:100%">
+      <div class="box" style="height:50px">Barre</div>
+      <div class="flex g16 grow">
+        <div class="box" style="width:260px">Inviter</div>
+        <div class="box grow">APPORTS<br>Léa : 3 extraits ✓<br>Hugo : 1 (nom à vérifier)<br>Inès : en train de coller…<br><span class="wf-note">l'attente devient un jeu</span></div>
+        <div class="box" style="width:300px">Partie : 12 apports + 8 de la banque<br>Lancer</div>
+      </div>
+    </div></div></div>
+    <figcaption><b>C · Ambitieux : le salon où l'on apporte.</b> Chacun colle ses liens YouTube depuis son téléphone (D-03) ; on ne marque pas sur ses propres extraits.</figcaption>
+  </figure>
+</div>
+<div class="compare">
+  <div><h4>A · Conservateur</h4><p>+ Rapide à livrer.<br>− L'hôte reste un opérateur de formulaire ; l'invitation reste un lien à recopier ; personne ne sait qui a du son.</p></div>
+  <div class="reco-box"><h4>B · Optimisé (recommandé)</h4><p>+ Chaque colonne répond à une question : « comment ils entrent ? », « tout le monde est là et entend ? », « on joue à quoi ? ».<br>+ La pastille de son (A-14) supprime la cause n° 1 d'attente au lancement.<br>− Trois colonnes : se replie en onglets sur tablette en portrait.<br>Effort M.</p></div>
+  <div><h4>C · Ambitieux</h4><p>+ Règle d'un coup le manque d'extraits, l'avantage de l'hôte qui connaît les réponses (DR-10) et l'ennui de l'attente.<br>− Dépend du tirage par le serveur (F-02) et de l'aide au nommage côté invité.<br><b>Pas un autre salon : une option de B</b> (« Chacun apporte ses extraits »).</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Salon de l'hôte, concept B</h2>
+<div class="row">
+<figure class="shot" id="salon-hote">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="sgrid">
+      <div class="card lg col g12">
+        <span class="tiny muted" style="font-weight:800;letter-spacing:.08em">INVITER</span>
+        <span class="code-big">K7QF2M</span>
+        <div class="qr" style="width:180px"></div>
+        <span class="small muted">Scanne avec l'appareil photo du téléphone.</span>
+        <div class="flex g8"><span class="btn sm grow"><i data-i="link" data-s="14"></i>Copier le lien</span><span class="btn sm"><i data-i="share" data-s="14"></i></span></div>
+        <div class="sep" style="margin:4px 0"></div>
+        <span class="btn sm"><i data-i="tv" data-s="15"></i>Ouvrir l'écran de salon</span>
+        <span class="tiny muted">La télé joue les extraits, les téléphones répondent (N-03).</span>
+      </div>
+      <div class="card lg col g8">
+        <div class="flex between center"><b class="h3">Joueurs <span class="muted">5</span></b><span class="badge ok"><i data-i="volume" data-s="12"></i>4 entendent</span></div>
+        <div class="list">
+          <div class="li"><span class="av">🦊</span><div class="col grow"><b>Romain <span class="badge acc"><i data-i="crown" data-s="11"></i>hôte</span></b><span class="snd ok"><i data-i="volume" data-s="13"></i>Son vérifié</span></div></div>
+          <div class="li"><span class="av">🎧</span><div class="col grow"><b>Léa</b><span class="snd ok"><i data-i="volume" data-s="13"></i>Son vérifié</span></div><span class="icon-btn" style="width:32px;height:32px"><i data-i="dots" data-s="16"></i></span></div>
+          <div class="li"><span class="av">🎸</span><div class="col grow"><b>Hugo</b><span class="snd ok"><i data-i="volume" data-s="13"></i>Son vérifié</span></div><span class="icon-btn" style="width:32px;height:32px"><i data-i="dots" data-s="16"></i></span></div>
+          <div class="li"><span class="av">🐼</span><div class="col grow"><b>Paul</b><span class="snd wait"><span class="eqbars" data-n="3" style="height:11px"></span>Teste son son…</span></div><span class="icon-btn" style="width:32px;height:32px"><i data-i="dots" data-s="16"></i></span></div>
+          <div class="li"><span class="av">🐱</span><div class="col grow"><b>Inès</b><span class="snd ok"><i data-i="volume" data-s="13"></i>Son vérifié · sur téléphone</span></div><span class="icon-btn" style="width:32px;height:32px"><i data-i="dots" data-s="16"></i></span></div>
+        </div>
+        <div class="banner info mt8"><i data-i="history"></i><div class="small"><b>Soirée en cours :</b> 2e partie de ce salon. Léa mène (1 victoire).</div></div>
+      </div>
+      <div class="card lg col g12">
+        <div class="flex between center"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LA PARTIE</span><span class="small accent">Modifier</span></div>
+        <div class="flex g12 center"><div class="mosaic" style="width:64px;border-radius:10px"><span class="thumb t2" style="font-size:12px">忍</span><span class="thumb" style="font-size:12px">⚔</span><span class="thumb t4" style="font-size:12px">🌸</span><span class="thumb t5" style="font-size:12px">🐉</span></div><div class="col"><b class="h3">Openings 2000</b><span class="small muted">24 extraits · animes</span></div></div>
+        <div class="flex g8"><div class="fmtc"><b>Express</b><span>5 × 15 s</span></div><div class="fmtc on"><b>Soirée</b><span>10 × 20 s</span></div><div class="fmtc"><b>Marathon</b><span>25 × 20 s</span></div></div>
+        <span class="small muted">≈ 6 minutes · chacun entend le son sur son appareil</span>
+        <div class="sep" style="margin:2px 0"></div>
+        <span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LES RÈGLES</span>
+        <div class="rule"><i data-i="bolt" data-s="16"></i>Plus tu trouves vite, plus tu marques (100 à 40)</div>
+        <div class="rule"><i data-i="check" data-s="16"></i>3 essais par extrait, le 1er à trouver gagne +20</div>
+        <div class="rule"><i data-i="bulb" data-s="16"></i>Un indice à mi-chrono, qui plafonne à 60</div>
+        <span class="btn primary lg block mt8"><i data-i="play" data-s="18"></i>Lancer la partie</span>
+        <span class="tiny muted" style="text-align:center">Paul n'a pas fini son test : il pourra régler le son pendant la 1re manche.</span>
+      </div>
+    </div>
+    <span class="pin" style="left:30px;top:120px">1</span><span class="pin" style="left:1010px;top:160px">2</span><span class="pin" style="left:378px;top:400px">3</span><span class="pin" style="left:880px;top:470px">4</span><span class="pin" style="left:880px;top:690px">5</span>
+  </div></div>
+  <figcaption><b>L'hôte attend ses amis.</b>
+    <ol><li>Inviter d'abord : code lisible de loin, QR (A-07), lien qui ouvre l'écran d'invitation de <a href="lancement.html">Lancer</a>.</li><li>Les joueurs et leur son (A-14). Le menu « … » permet de retirer quelqu'un.</li><li>Soirée (N-07) : le salon garde le classement entre les parties.</li><li>Format nommé (DR-14) ; « Modifier » ouvre le détail (pack, thèmes, durée, mode, sur mesure).</li><li>Règles annoncées (A-06), écrites comme on les dirait à voix haute. Le bouton n'est jamais bloqué par un joueur lent.</li></ol>
+  </figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Salon de l'invité, sur téléphone</h2>
+<div class="row">
+<figure class="shot" id="salon-m-invite"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g2"></span>
+  <div class="mhead"><span class="small muted">Salon <b style="color:var(--text)">K7QF2M</b></span><span class="btn sm ghost"><i data-i="logout" data-s="14"></i>Quitter</span></div>
+  <div class="col g16" style="padding:18px 18px 0">
+    <div class="col g4"><b class="h2">Openings 2000</b><span class="small muted">Soirée · 10 extraits · par Romain</span></div>
+    <div class="card col g8" style="padding:14px">
+      <div class="flex between center"><b>5 joueurs</b><span class="badge ok">4 entendent</span></div>
+      <div class="flex g8"><span class="av">🦊</span><span class="av">🎧</span><span class="av">🎸</span><span class="av">🐼</span><span class="av ring">🐱</span></div>
+    </div>
+    <div class="banner ok"><i data-i="volume"></i><div class="small"><b>Ton son marche.</b> Monte le volume si besoin, on ne le coupera pas.</div></div>
+    <div class="card col g8" style="padding:14px">
+      <span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LES RÈGLES</span>
+      <div class="rule"><i data-i="bolt" data-s="15"></i>Plus vite = plus de points</div>
+      <div class="rule"><i data-i="check" data-s="15"></i>3 essais par extrait</div>
+      <div class="rule"><i data-i="bulb" data-s="15"></i>Indice à mi-chrono</div>
+    </div>
+    <div class="flex center g8 small muted" style="justify-content:center;margin-top:6px"><span class="eqbars" data-n="4" style="height:12px"></span>Romain va lancer la partie…</div>
+  </div>
+</div></div>
+<figcaption><b>Invité prêt.</b> Ce qu'un invité doit savoir, et rien d'autre : avec qui, sur quoi, les règles, et « ton son marche ». Le nom et l'avatar se règlent en touchant son propre rond.</figcaption></figure>
+
+<figure class="shot" id="salon-m-son"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="small muted">Salon <b style="color:var(--text)">K7QF2M</b></span></div>
+  <div class="col g16 center" style="padding:50px 22px 0;text-align:center">
+    <div class="ring-wrap" data-ring="1" data-size="150" data-color="var(--accent)"><span class="eqbars" data-n="5" style="height:44px;gap:6px"></span></div>
+    <b class="h2">Tu entends ?</b>
+    <span class="muted small">On joue 3 secondes de musique. C'est aussi ce qui débloque le son sur ton téléphone pour toute la partie.</span>
+  </div>
+  <div class="col g12" style="padding:28px 20px 0">
+    <span class="btn primary lg block"><i data-i="check" data-s="18"></i>Oui, j'entends</span>
+    <span class="btn block">Je n'entends rien</span>
+  </div>
+</div></div>
+<figcaption><b>Test du son (A-14).</b> Proposé automatiquement à l'arrivée. Le geste qui lance le test vaut aussi autorisation de lecture pour le navigateur : la 1re manche ne reste plus bloquée sur un téléphone qui attend un toucher.</figcaption></figure>
+
+<figure class="shot" id="salon-m-son-aide"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="small muted">Salon <b style="color:var(--text)">K7QF2M</b></span></div>
+  <div class="col g12" style="padding:30px 20px 0">
+    <span class="av lg" style="background:var(--warn-tint);color:var(--amber)"><i data-i="mute" data-s="30"></i></span>
+    <b class="h2">On règle ça</b>
+    <div class="list">
+      <div class="li"><span class="av sm">1</span><span class="small">Le bouton silencieux sur le côté du téléphone est-il activé ?</span></div>
+      <div class="li"><span class="av sm">2</span><span class="small">Monte le volume <b>pendant</b> que la musique joue.</span></div>
+      <div class="li"><span class="av sm">3</span><span class="small">Des écouteurs Bluetooth connectés ailleurs ?</span></div>
+    </div>
+    <span class="btn primary block mt8"><i data-i="redo" data-s="16"></i>Réessayer</span>
+    <span class="btn ghost block">Jouer sans le son (je suis à côté de la télé)</span>
+  </div>
+</div></div>
+<figcaption><b>Pas de son.</b> Trois causes fréquentes, dans l'ordre. « Jouer sans le son » est une vraie option : en présentiel, un seul appareil qui joue suffit.</figcaption></figure>
+</div>
+
+<h2><span class="tag etat">États</span> Les autres moments du salon</h2>
+<div class="row">
+<figure class="shot" id="salon-seul">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g3"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="flex g32 center" style="padding:60px 90px 0">
+      <div class="col g16 grow">
+        <span class="kicker">Salon prêt</span>
+        <h1 style="font-size:56px">Il manque tes amis</h1>
+        <span class="muted" style="max-width:480px">Montre ce QR code ou envoie le lien. Le salon reste ouvert tant que tu es là ; tes réglages sont faits (Openings 2000 · Soirée).</span>
+        <div class="flex g8 mt8"><span class="btn primary"><i data-i="share" data-s="16"></i>Envoyer le lien</span><span class="btn"><i data-i="link" data-s="16"></i>Copier</span><span class="btn"><i data-i="tv" data-s="16"></i>Écran de salon</span></div>
+        <span class="small muted mt16">Juste tester tes extraits ? <span class="accent">Lancer seul</span></span>
+      </div>
+      <div class="col center g12"><span class="code-big" style="font-size:52px">K7QF2M</span><div class="qr" style="width:300px"></div></div>
+    </div>
+  </div></div>
+  <figcaption><b>L'hôte est seul.</b> L'écran qui suit un clic sur « Partie rapide » n'a qu'une tâche : faire venir les autres. Le QR est grand parce que ce premier écran est souvent montré à quelqu'un d'à côté.</figcaption>
+</figure>
+
+<figure class="shot" id="salon-reglages">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="scrim"></div>
+    <div class="modal col g16" style="left:250px;top:70px;width:780px">
+      <div class="flex between center"><b class="h2">Régler la partie</b><span class="icon-btn"><i data-i="x"></i></span></div>
+      <div class="col g8"><span class="label">Jouer sur</span><div class="flex g8 wrap"><span class="chip on"><i data-i="layers" data-s="14"></i>Openings 2000 <span class="n">24</span></span><span class="chip">Toute la banque <span class="n">142</span></span><span class="chip">Noël 2026 <span class="n">25</span></span><span class="chip">Années 80 <span class="n">31</span></span><span class="chip"><i data-i="plus" data-s="14"></i>Autre pack</span></div></div>
+      <div class="col g8"><span class="label">Format</span><div class="flex g8"><div class="fmtc"><b>Express</b><span>5 × 15 s</span></div><div class="fmtc"><b>Soirée</b><span>10 × 20 s</span></div><div class="fmtc"><b>Marathon</b><span>25 × 20 s</span></div><div class="fmtc on"><b>Sur mesure</b><span>12 × 25 s</span></div></div></div>
+      <div class="flex g24">
+        <div class="col g12 grow"><div class="flex between small"><span>Extraits</span><b>12</b></div><div class="slider"><i style="width:22%"></i><b style="left:21%"></b></div></div>
+        <div class="col g12 grow"><div class="flex between small"><span>Temps pour répondre</span><b>25 s</b></div><div class="slider"><i style="width:30%"></i><b style="left:29%"></b></div></div>
+      </div>
+      <div class="col g8"><span class="label">Où est le son ?</span><div class="seg"><span class="on">Sur chaque appareil</span><span>Sur l'écran de salon</span></div></div>
+      <div class="col g8"><span class="label">Options</span>
+        <div class="flex between center"><span class="small">Indice à mi-chrono</span><span class="switch on"></span></div>
+        <div class="flex between center"><span class="small">Chacun apporte ses extraits (D-03)</span><span class="switch"></span></div>
+        <div class="flex between center"><span class="small">Je ne joue pas, j'anime</span><span class="switch"></span></div>
+      </div>
+      <div class="flex g8" style="justify-content:flex-end"><span class="btn ghost">Annuler</span><span class="btn primary">Appliquer</span></div>
+    </div>
+  </div></div>
+  <figcaption><b>« Modifier » : le détail, à la demande.</b> Les curseurs d'aujourd'hui survivent dans « Sur mesure ». Les options nouvelles (son sur l'écran, apports, animateur) sont toutes ici, désactivées par défaut : un salon ordinaire ne montre aucun de ces choix.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="salon-contributif">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a class="on"><i data-i="play" data-s="14"></i>Jouer</a><a><i data-i="layers" data-s="15"></i>Packs</a><a><i data-i="history" data-s="15"></i>Soirées</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="ic-btn"><i data-i="gear" data-s="17"></i></span><span class="me-pill">🦊</span></div>
+    </div>
+    <div class="sgrid">
+      <div class="card lg col g12"><span class="tiny muted" style="font-weight:800;letter-spacing:.08em">INVITER</span><span class="code-big">K7QF2M</span><div class="qr" style="width:170px"></div><span class="small muted">Chacun ajoute 1 à 5 extraits depuis son téléphone.</span></div>
+      <div class="card lg col g8">
+        <div class="flex between center"><b class="h3">Les apports <span class="muted">11</span></b><span class="badge info">objectif : 10 et plus</span></div>
+        <div class="col g8">
+          <div class="flex between center small"><span><b>Léa</b> · 3 extraits</span><span class="snd ok"><i data-i="check" data-s="13"></i>prêts</span></div>
+          <div class="flex g8"><div class="contrib grow"><span class="thumb t2">♪</span><span class="small">Extrait de Léa n° 1</span></div><div class="contrib grow"><span class="thumb">♪</span><span class="small">n° 2</span></div><div class="contrib grow"><span class="thumb t4">♪</span><span class="small">n° 3</span></div></div>
+          <div class="flex between center small mt8"><span><b>Hugo</b> · 4 extraits</span><span class="snd wait"><i data-i="alert" data-s="13"></i>1 réponse à confirmer</span></div>
+          <div class="flex between center small mt8"><span><b>Paul</b> · 2 extraits</span><span class="snd ok"><i data-i="check" data-s="13"></i>prêts</span></div>
+          <div class="flex between center small mt8"><span><b>Inès</b></span><span class="snd wait"><span class="eqbars" data-n="3" style="height:11px"></span>ajoute un extrait…</span></div>
+          <div class="flex between center small mt8"><span><b>Romain</b> (toi) · 2 extraits</span><span class="small accent">Ajouter</span></div>
+        </div>
+        <div class="banner info mt8"><i data-i="eye"></i><div class="small">Les titres restent cachés, même pour toi : seul leur auteur les connaît.</div></div>
+      </div>
+      <div class="card lg col g12">
+        <span class="tiny muted" style="font-weight:800;letter-spacing:.08em">LA PARTIE</span>
+        <b class="h3">10 apports prêts + 5 de ta banque</b>
+        <span class="small muted">15 extraits × 20 s · ≈ 9 minutes</span>
+        <div class="rule"><i data-i="users" data-s="16"></i>Sur ton propre extrait, tu ne marques pas : tu regardes les autres chercher</div>
+        <div class="rule"><i data-i="layers" data-s="16"></i>À la fin, tu choisis ce que tu gardes dans un pack</div>
+        <span class="btn primary lg block mt8"><i data-i="play" data-s="18"></i>Lancer la partie</span>
+        <span class="tiny muted" style="text-align:center">L'apport d'Hugo sans réponse confirmée sera laissé de côté.</span>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Salon contributif (D-03), vu par l'hôte.</b> L'hôte ne voit pas les titres des apports : il joue à égalité. Un apport sans réponse confirmée ne bloque pas le lancement, il est mis de côté. Rien n'entre dans la banque sans l'hôte (écran de fin).</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="salon-m-apport"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span>
+  <div class="mhead"><span class="small muted">Salon <b style="color:var(--text)">K7QF2M</b> · tes apports <b style="color:var(--text)">2/5</b></span></div>
+  <div class="col g12" style="padding:18px 18px 0">
+    <b class="h2">Ajoute un extrait</b>
+    <div class="input ok small" style="font-size:13px">youtube.com/watch?v=… <span class="grow"></span><i data-i="check" data-s="16"></i></div>
+    <div class="thumb t2" style="font-size:16px">Aperçu de la vidéo</div>
+    <div class="col g4"><span class="label">On propose comme réponse</span><div class="input focus">Take On Me<span class="caret" style="margin-left:0"></span></div><span class="tiny muted">Artiste trouvé : a-ha (1985). Les autres devront trouver le titre.</span></div>
+    <div class="flex g8 small center"><i data-i="clock" data-s="14"></i>Départ de l'extrait : au hasard <span class="accent">changer</span></div>
+    <span class="btn primary lg block mt8">C'est bien ça, ajouter</span>
+  </div>
+</div></div>
+<figcaption><b>L'invité apporte un extrait.</b> Il colle un lien depuis l'appli YouTube ; l'aide au nommage existante (<code>/api/suggest</code>) propose la réponse, il la confirme. Moins de 30 secondes visées. Aujourd'hui cette aide est réservée aux comptes autorisés à écrire : ici, elle est appelée au nom de l'hôte, limitée à 5 apports par invité.</figcaption></figure>
+
+<figure class="shot" id="salon-m-retire"><div class="device mobile"><div class="screen">
+  <span class="glow g2"></span>
+  <div class="col g16 center" style="padding:120px 22px 0;text-align:center">
+    <span class="av lg"><i data-i="logout" data-s="28"></i></span>
+    <b class="h2">Tu n'es plus dans le salon</b>
+    <span class="muted small">Romain t'a retiré du salon K7QF2M.</span>
+    <span class="btn primary mt16">Retour à l'accueil</span>
+  </div>
+</div></div>
+<figcaption><b>Retiré par l'hôte (A-07).</b> Un message neutre, sans détail. La fonction de retrait n'existe pas encore : un intrus dans un salon ouvert par lien ne peut aujourd'hui pas être sorti.</figcaption></figure>
+
+<figure class="shot" id="salon-m-nouvel-hote"><div class="device mobile"><div class="screen">
+  <span class="glow g1"></span><span class="glow g2"></span>
+  <div class="mhead"><span class="small muted">Salon <b style="color:var(--text)">K7QF2M</b></span></div>
+  <div class="col g16" style="padding:18px 18px 0">
+    <div class="banner warn"><i data-i="crown"></i><div class="small"><b>Romain est parti. C'est toi l'hôte</b> : tu peux lancer la partie et régler le format.</div></div>
+    <div class="col g4"><b class="h2">Openings 2000</b><span class="small muted">Soirée · 10 extraits</span></div>
+    <div class="card col g8" style="padding:14px"><b>4 joueurs</b><div class="flex g8"><span class="av ring">🎧</span><span class="av">🎸</span><span class="av">🐼</span><span class="av">🐱</span></div></div>
+    <span class="btn primary lg block mt8"><i data-i="play" data-s="18"></i>Lancer la partie</span>
+    <span class="tiny muted" style="text-align:center">Les extraits de Romain restent disponibles : le tirage est déjà sur le serveur.</span>
+  </div>
+</div></div>
+<figcaption><b>L'hôte s'en va.</b> Le serveur passe déjà l'hôte au premier joueur connecté (<code>transferHost</code>) ; ce qui manque est de <b>le dire</b> au nouvel hôte. La phrase du bas suppose F-02 : aujourd'hui, les questions viennent du navigateur de l'hôte, donc un nouvel hôte relancerait avec sa propre banque.</figcaption></figure>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) Avec un format choisi à l'accueil, le salon n'a plus de champ obligatoire : on peut le concevoir pour l'attente, pas pour la saisie. (2) Le test du son règle deux problèmes en un geste : savoir qui entend, et débloquer la lecture automatique des navigateurs mobiles. (3) Le salon contributif rend visible un trou : l'aide au nommage est gardée par <code>writeGuard</code> ; l'ouvrir aux invités demande une règle (quota par salon, au nom de l'hôte). (4) Le changement d'hôte dépend de F-02 pour rester cohérent. Repris dans <a href="../conception/01-revision-de-l-audit.md">conception/01</a>.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

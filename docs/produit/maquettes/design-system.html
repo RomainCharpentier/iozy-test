@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Design system — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  table.g { border-collapse: collapse; font-size: 13.5px; margin: 10px 0 4px; }
+  table.g th { text-align:left; color:#a9adcf; font-size:12px; padding:6px 12px; border-bottom:1px solid rgba(255,255,255,.12); }
+  table.g td { padding:7px 12px; border-bottom:1px solid rgba(255,255,255,.06); color:#d7daf3; vertical-align: middle; }
+  .sw { display:inline-block; width:22px; height:22px; border-radius:6px; vertical-align:middle; margin-right:8px; border:1px solid rgba(255,255,255,.2); }
+  .warnc { color:#ffcf5c; font-weight:700; }
+  .dsp { padding: 30px 36px; display:grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; align-content:start; }
+  .dsp h4 { margin:0 0 10px; font-size:12px; letter-spacing:.1em; color:var(--dim); font-weight:800; }
+  .dsp .blk { display:flex; flex-direction:column; gap:10px; }
+  .typo div { display:flex; align-items:baseline; gap:14px; }
+  .typo span.m { width:120px; font-size:11.5px; color:var(--dim); flex:none; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Design system</h1>
+<p>Le système de la charte « Néon maîtrisé » (<a href="../../CHARTE.md">docs/CHARTE.md</a>) prolongé pour les écrans de ce dossier. <b>L'identité ne change pas</b> : mêmes couleurs, même police, mêmes rayons, une seule couleur d'action. Ce qui s'ajoute : des composants de jeu (essais, fil « a trouvé », pastille de son, couverture de pack, carte de format, manette), une échelle pour la télé, et des règles d'état écrites. Documentation détaillée : <a href="../conception/05-design-system.md">conception/05</a>.</p>
+
+<h2>Principes</h2>
+<ol>
+  <li><b>Une action dominante par écran.</b> Le rose ne sert qu'à elle (« Partie rapide », « Lancer la partie », « Valider »). Tout le reste est neutre.</li>
+  <li><b>L'état se dit trois fois.</b> Couleur + icône + mots : « Son vérifié » en vert avec une icône de haut-parleur ; un essai raté éteint un point <i>et</i> écrit « Encore 2 essais ».</li>
+  <li><b>Lisible au pouce et de loin.</b> Cibles de 44 px au moins sur téléphone ; sur la télé, le texte principal fait au moins 48 px.</li>
+  <li><b>Le néon se mérite.</b> Lueurs, ombre rose et animations marquent les moments forts (trouver, gagner) ; un écran de réglage reste calme.</li>
+  <li><b>Le jeu ne ment pas.</b> Aucune promesse que l'écran suivant ne tient (« On lance tout de suite ») ; aucune information cachée qui change le score (les règles sont annoncées).</li>
+</ol>
+
+<h2>Couleurs et contrastes mesurés</h2>
+<p>Ratios WCAG calculés sur les valeurs de <code>src/styles/charte.css</code> (script du 2026-12-03, formule de luminance relative). Seuil AA : 4,5:1 pour le texte courant, 3:1 pour le grand texte (≥ 24 px, ou 19 px gras) et les éléments graphiques.</p>
+<table class="g">
+  <thead><tr><th>Rôle</th><th>Sombre</th><th>sur fond / surface / surface 2</th><th>Clair</th><th>sur fond / surface / surface 2</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td>Texte</td><td><span class="sw" style="background:#EEF0FF"></span>#EEF0FF</td><td>16,8 / 15,2 / 13,5</td><td><span class="sw" style="background:#16172E"></span>#16172E</td><td>16,2 / 17,6 / 14,9</td><td>tout</td></tr>
+    <tr><td>Texte discret</td><td><span class="sw" style="background:#A9ADCF"></span>#A9ADCF</td><td>8,6 / 7,9 / 7,0</td><td><span class="sw" style="background:#55587A"></span>#55587A</td><td>6,3 / 6,9 / 5,8</td><td>sous-titres, libellés</td></tr>
+    <tr><td>Action (rose)</td><td><span class="sw" style="background:#FF5C9A"></span>#FF5C9A</td><td>6,6 / 6,0 / 5,3</td><td><span class="sw" style="background:#C21A5E"></span>#C21A5E</td><td>5,4 / 5,8 / 4,9</td><td>action, focus, score ; encre sur aplat : 6,6 et 5,8</td></tr>
+    <tr><td>Cyan</td><td><span class="sw" style="background:#4FD8E8"></span>#4FD8E8</td><td>11,1 / 10,1 / 9,0</td><td><span class="sw" style="background:#0A7C8A"></span>#0A7C8A</td><td>4,5 / 4,9 / <span class="warnc">4,2</span></td><td>chrono, progression, barres de stats</td></tr>
+    <tr><td>Violet</td><td><span class="sw" style="background:#A993FF"></span>#A993FF</td><td>7,5 / 6,8 / 6,0</td><td><span class="sw" style="background:#6A4FE0"></span>#6A4FE0</td><td>5,1 / 5,5 / 4,7</td><td>thèmes, avatars</td></tr>
+    <tr><td>Ambre</td><td><span class="sw" style="background:#FFCF5C"></span>#FFCF5C</td><td>12,9 / 11,8 / 10,4</td><td><span class="sw" style="background:#8A5F00"></span>#8A5F00</td><td>5,2 / 5,6 / 4,8</td><td>avertissement, indice</td></tr>
+    <tr><td>Vert (juste)</td><td><span class="sw" style="background:#8FE388"></span>#8FE388</td><td>12,2 / 11,1 / 9,8</td><td><span class="sw" style="background:#2B7A36"></span>#2B7A36</td><td>4,9 / 5,3 / 4,5</td><td>trouvé, son vérifié</td></tr>
+    <tr><td>Rouge (faux)</td><td><span class="sw" style="background:#FF8A8A"></span>#FF8A8A</td><td>8,4 / 7,6 / 6,7</td><td><span class="sw" style="background:#B3261E"></span>#B3261E</td><td>6,0 / 6,5 / 5,5</td><td>raté, erreur, retirer</td></tr>
+  </tbody>
+</table>
+<p class="note"><b>À corriger :</b> en mode clair, le cyan des thèmes (<code>--tone-cyan</code>, #0A7C8A) fait <b>4,2:1</b> sur la surface 2, sous le seuil du texte courant. Les deux usages actuels en couleur de texte passent (un bouton sur la surface blanche, 4,9:1 ; l'égaliseur de l'accueil, un graphique, seuil 3:1), mais ces maquettes posent des badges et des compteurs cyan sur la surface 2. Le correctif existe déjà dans la charte : <code>--iozy-info</code> vaut #0A6F7B en mode clair et fait 5,4:1 sur le fond, 5,9:1 sur la surface et <b>5,0:1</b> sur la surface 2 (calculé). Aligner <code>--tone-cyan</code> sur cette valeur. Le vert clair sur la surface 2 est juste au seuil (4,5:1) : à surveiller. Question Q-15.</p>
+
+<h2>Typographie, espacements, rayons</h2>
+<table class="g">
+  <thead><tr><th>Style</th><th>Taille / graisse</th><th>Usage</th><th>Télé (×2 environ)</th></tr></thead>
+  <tbody>
+    <tr><td>Affiche</td><td>68 px / 800, interlettrage −3 %</td><td>« On joue ? », « Léa gagne ! »</td><td>96 à 120 px</td></tr>
+    <tr><td>Titre 1</td><td>44 px / 800</td><td>titre d'écran</td><td>72 px</td></tr>
+    <tr><td>Titre 2</td><td>24 px / 800</td><td>titre de carte, réponse révélée sur téléphone</td><td>56 px</td></tr>
+    <tr><td>Titre 3</td><td>17 px / 800</td><td>sous-partie</td><td>34 px</td></tr>
+    <tr><td>Texte</td><td>15 px / 400–600</td><td>courant</td><td>28 à 30 px</td></tr>
+    <tr><td>Petit</td><td>13 px</td><td>méta, aides</td><td>22 px (minimum télé)</td></tr>
+    <tr><td>Chiffres</td><td>tabular-nums, 800</td><td>score, chrono, compteurs</td><td>cadran 200 px</td></tr>
+  </tbody>
+</table>
+<p>Espacements : 4, 8, 12, 16, 24, 32, 40 px. Rayons : 14 (contrôles), 18 (cartes), 22 (grandes cartes), 26 (panneaux, feuilles), 99 (pastilles). Marges d'écran : 40 px au bureau, 16–18 px sur téléphone, 64 px sur la télé (zone sûre des téléviseurs).</p>
+
+<h2><span class="tag hf">Haute fidélité</span> Composants, mode sombre et mode clair</h2>
+<div class="row">
+<figure class="shot" id="ds-composants-sombre">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span>
+    <div class="dsp">
+      <div class="blk"><h4>BOUTONS</h4>
+        <div class="flex g8 wrap"><span class="btn primary">Lancer la partie</span><span class="btn">Copier le lien</span><span class="btn ghost">Annuler</span><span class="btn danger">Quitter</span></div>
+        <div class="flex g8 wrap center"><span class="btn primary lg"><i data-i="play" data-s="18"></i>Grand</span><span class="btn sm"><i data-i="share" data-s="14"></i>Petit</span><span class="btn off">Désactivé</span><span class="icon-btn"><i data-i="gear"></i></span></div>
+      </div>
+      <div class="blk"><h4>CHAMPS</h4>
+        <div class="input"><span class="ph">Ta réponse…</span></div>
+        <div class="flex g8"><div class="input focus grow">Fullmet<span class="caret"></span></div><div class="input ok grow"><i data-i="check" data-s="16"></i>Trouvé</div><div class="input bad grow"><i data-i="x" data-s="16"></i>Raté</div></div>
+      </div>
+      <div class="blk"><h4>CHOIX</h4>
+        <div class="flex g8 wrap"><span class="chip on">Animes <span class="n">9</span></span><span class="chip">Films <span class="n">5</span></span><span class="seg"><span class="on">Soirée</span><span>Express</span></span><span class="switch on"></span><span class="switch"></span></div>
+      </div>
+      <div class="blk"><h4>BADGES ET PASTILLES</h4>
+        <div class="flex g8 wrap"><span class="badge ok"><i data-i="check" data-s="11"></i>trouvé</span><span class="badge bad"><i data-i="x" data-s="11"></i>raté</span><span class="badge warn"><i data-i="alert" data-s="11"></i>à vérifier</span><span class="badge info">0:13</span><span class="badge acc">hôte</span><span class="badge neutral">joué 4 fois</span></div>
+      </div>
+      <div class="blk"><h4>BANDEAUX</h4>
+        <div class="banner info"><i data-i="history"></i><span class="small">Tu étais dans le salon K7QF2M.</span></div>
+        <div class="banner warn"><i data-i="wifi"></i><span class="small">Le serveur ne répond pas : on réessaie.</span></div>
+      </div>
+      <div class="blk"><h4>JOUEURS</h4>
+        <div class="prow found"><span class="av sm">🎧</span><div class="col"><b>Léa</b><span class="sub">trouvé · 2,8 s</span></div><span class="pts">418</span></div>
+        <div class="prow me"><span class="av sm ring">🦊</span><div class="col"><b>Romain · toi</b><span class="sub">1 essai raté</span></div><span class="pts">312</span></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Composants de base, sombre.</b> Ceux du kit (<code>iozy-btn</code>, champs, verre) habillés par la charte ; les états « trouvé / raté » des champs et les badges sont nouveaux et suivent le principe « l'état se dit trois fois ».</figcaption>
+</figure>
+<figure class="shot" id="ds-composants-clair">
+  <div class="device desktop"><div class="screen light">
+    <span class="glow g1"></span>
+    <div class="dsp">
+      <div class="blk"><h4>BOUTONS</h4>
+        <div class="flex g8 wrap"><span class="btn primary">Lancer la partie</span><span class="btn">Copier le lien</span><span class="btn ghost">Annuler</span><span class="btn danger">Quitter</span></div>
+        <div class="flex g8 wrap center"><span class="btn primary lg"><i data-i="play" data-s="18"></i>Grand</span><span class="btn sm"><i data-i="share" data-s="14"></i>Petit</span><span class="btn off">Désactivé</span><span class="icon-btn"><i data-i="gear"></i></span></div>
+      </div>
+      <div class="blk"><h4>CHAMPS</h4>
+        <div class="input"><span class="ph">Ta réponse…</span></div>
+        <div class="flex g8"><div class="input focus grow">Fullmet<span class="caret"></span></div><div class="input ok grow"><i data-i="check" data-s="16"></i>Trouvé</div><div class="input bad grow"><i data-i="x" data-s="16"></i>Raté</div></div>
+      </div>
+      <div class="blk"><h4>CHOIX</h4>
+        <div class="flex g8 wrap"><span class="chip on">Animes <span class="n">9</span></span><span class="chip">Films <span class="n">5</span></span><span class="seg"><span class="on">Soirée</span><span>Express</span></span><span class="switch on"></span><span class="switch"></span></div>
+      </div>
+      <div class="blk"><h4>BADGES ET PASTILLES</h4>
+        <div class="flex g8 wrap"><span class="badge ok"><i data-i="check" data-s="11"></i>trouvé</span><span class="badge bad"><i data-i="x" data-s="11"></i>raté</span><span class="badge warn"><i data-i="alert" data-s="11"></i>à vérifier</span><span class="badge info">0:13</span><span class="badge acc">hôte</span><span class="badge neutral">joué 4 fois</span></div>
+      </div>
+      <div class="blk"><h4>BANDEAUX</h4>
+        <div class="banner info"><i data-i="history"></i><span class="small">Tu étais dans le salon K7QF2M.</span></div>
+        <div class="banner warn"><i data-i="wifi"></i><span class="small">Le serveur ne répond pas : on réessaie.</span></div>
+      </div>
+      <div class="blk"><h4>JOUEURS</h4>
+        <div class="prow found"><span class="av sm">🎧</span><div class="col"><b>Léa</b><span class="sub">trouvé · 2,8 s</span></div><span class="pts">418</span></div>
+        <div class="prow me"><span class="av sm ring">🦊</span><div class="col"><b>Romain · toi</b><span class="sub">1 essai raté</span></div><span class="pts">312</span></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Les mêmes, en mode clair.</b> Mêmes rôles, mêmes formes. Le badge « 0:13 » (cyan sur sa teinte) est l'endroit où le contraste du cyan clair est le plus juste : voir la note ci-dessus.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Les composants de jeu, nouveaux</h2>
+<div class="row">
+<figure class="shot" id="ds-jeu">
+  <div class="device desktop"><div class="screen">
+    <span class="glow g1"></span><span class="glow g2"></span>
+    <div class="dsp">
+      <div class="blk"><h4>CADRAN D'ÉCOUTE (existe)</h4>
+        <div class="flex g24 center"><div class="ring-wrap" data-ring=".7" data-size="130"><span class="big" style="font-size:44px">14</span></div><div class="ring-wrap" data-ring=".2" data-size="130" data-color="var(--accent)"><span class="big" style="font-size:44px;color:var(--accent)">4</span></div><span class="small muted" style="max-width:150px">Passe au rose sous 5 s, comme aujourd'hui.</span></div>
+      </div>
+      <div class="blk"><h4>ESSAIS (A-01)</h4>
+        <div class="flex g16 center"><span class="tries"><i></i><i></i><i></i></span><span class="tries"><i></i><i></i><i class="used"></i></span><span class="tries"><i class="used"></i><i class="used"></i><i class="used"></i></span><span class="small muted">plein = restant · vide = utilisé · toujours avec « 2 essais »</span></div>
+        <h4 style="margin-top:14px">FIL « A TROUVÉ » (A-01)</h4>
+        <div class="feed"><div class="ev"><span class="av sm">🎧</span>Léa a trouvé · 2,8 s</div></div>
+        <span class="tiny muted">Annoncé aux lecteurs d'écran (région <code>aria-live="polite"</code>) ; jamais la réponse.</span>
+      </div>
+      <div class="blk"><h4>INDICE (A-11)</h4>
+        <div class="lock"><i data-i="lock" data-s="16"></i>Indice à 0:10 · plafonne les points à 60</div>
+        <div class="hint"><i data-i="bulb" data-s="16"></i>Studio Bones · 2003</div>
+      </div>
+      <div class="blk"><h4>PASTILLE DE SON (A-14)</h4>
+        <div class="flex g16 wrap small"><span style="color:var(--ok)" class="flex center g4"><i data-i="volume" data-s="14"></i>Son vérifié</span><span style="color:var(--amber)" class="flex center g4"><span class="eqbars" data-n="3" style="height:11px"></span>Teste son son…</span><span class="flex center g4 muted"><i data-i="mute" data-s="14"></i>Sans le son</span></div>
+      </div>
+      <div class="blk"><h4>COUVERTURE DE PACK (N-01) · CARTE DE FORMAT (DR-14)</h4>
+        <div class="flex g16 center"><div class="mosaic" style="width:110px"><span class="thumb t3" style="font-size:15px">📼</span><span class="thumb t6" style="font-size:15px">🕺</span><span class="thumb t2" style="font-size:15px">📺</span><span class="thumb t5" style="font-size:15px">🎹</span></div>
+          <div style="border:1px solid var(--accent);background:var(--accent-tint);border-radius:14px;padding:10px 14px" class="col"><b>Soirée</b><span class="tiny muted">10 × 20 s · ≈ 6 min</span></div></div>
+      </div>
+      <div class="blk"><h4>INVITATION (A-07)</h4>
+        <div class="flex g16 center"><div class="qr" style="width:110px"></div><div class="col g4"><span style="font-family:ui-monospace,Consolas,monospace;font-size:28px;font-weight:800;letter-spacing:.12em;color:var(--accent)">K7QF2M</span><span class="tiny muted">code sans 0/O ni 1/I</span></div></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Composants propres au jeu.</b> Le cadran existe déjà (<code>components/media/Soundwave</code>) ; les autres sont à créer. Chacun a un état « vide », un état « actif » et un équivalent textuel.</figcaption>
+</figure>
+</div>
+
+<h2>États : une grammaire commune</h2>
+<table class="g">
+  <thead><tr><th>État</th><th>Forme</th><th>Exemple dans les maquettes</th></tr></thead>
+  <tbody>
+    <tr><td>Première utilisation</td><td>écran plein : explication + 1 à 3 entrées</td><td><a href="lancement.html">banque vide</a>, <a href="soirees.html">pas encore de soirée</a></td></tr>
+    <tr><td>Chargement</td><td>squelettes à la forme du contenu (jamais un rond qui tourne seul)</td><td><a href="lancement.html">serveur injoignable</a></td></tr>
+    <tr><td>Succès</td><td>retour immédiat sur place + confirmation discrète (« Enregistré il y a 2 s »)</td><td><a href="manche.html">trouvé</a>, <a href="packs.html">extrait</a></td></tr>
+    <tr><td>Erreur récupérable</td><td>bandeau ou message sous le champ, qui dit quoi faire</td><td><a href="lancement.html">code inconnu</a>, <a href="manche.html">extrait illisible</a></td></tr>
+    <tr><td>Avertissement</td><td>bandeau ambre + action</td><td><a href="packs.html">à vérifier</a></td></tr>
+    <tr><td>Suppression</td><td>corbeille + toast « Annuler » ; pas de « Êtes-vous sûr ? »</td><td><a href="packs.html">corbeille</a></td></tr>
+    <tr><td>Conflit</td><td>fenêtre de choix champ par champ</td><td><a href="packs.html">conflit 409</a></td></tr>
+    <tr><td>Interruption, reprise</td><td>feuille qui dit ce qui est gardé et combien de temps</td><td><a href="manche.html">coupure</a>, <a href="lancement.html">reprise</a></td></tr>
+    <tr><td>Indisponible</td><td>action grisée <b>avec la raison</b>, jamais cachée sans un mot</td><td><a href="lancement.html">serveur injoignable</a></td></tr>
+    <tr><td>Droits</td><td>bandeau cadenas qui dit qui peut faire quoi</td><td><a href="packs.html">pack en lecture seule</a></td></tr>
+  </tbody>
+</table>
+
+<h2>Mouvement</h2>
+<p>Les durées de la charte restent (entrées 0,6 s, apparitions 0,45 s, survol 180 ms). S'ajoutent : <b>réponse jugée</b> 160 ms (le champ vire au vert ou au rouge, une vibration courte de 30 ms sur téléphone) ; <b>« a trouvé »</b> glisse en 240 ms et reste 2,5 s ; <b>podium</b> monte marche par marche (3e, 2e, 1er) en 1,2 s au total. Sous <code>prefers-reduced-motion</code> : aucun déplacement, seulement des fondus de 120 ms ; la vibration reste (elle n'est pas visuelle).</p>
+
+<h2>Accessibilité</h2>
+<ul>
+  <li><b>Clavier</b> pendant la manche : la saisie a le focus dès le « go » ; ↑ ↓ parcourent les suggestions, Entrée envoie un essai, Échap ferme la liste ; « Passer » est atteignable au clavier mais jamais par Entrée seule.</li>
+  <li><b>Lecteur d'écran</b> : le chrono s'annonce aux paliers (10 s, 5 s), pas chaque seconde ; « Léa a trouvé » en <code>aria-live="polite"</code> ; le résultat d'un essai en <code>assertive</code>.</li>
+  <li><b>Couleur</b> : aucun état porté par la couleur seule (essais pleins/vides + texte ; trouvé = coche + mot).</li>
+  <li><b>Cibles</b> : 44 × 44 px minimum sur téléphone ; la manette met le champ et « Valider » dans la moitié basse.</li>
+  <li><b>Son</b> : le jeu est sonore par nature ; le mode « écran de salon » permet à une personne sourde ou malentendante de jouer sur les extraits visuels (images, X-02) en suivant la télé. À explorer, non résolu.</li>
+</ul>
+
+<h2>Appareils</h2>
+<table class="g">
+  <thead><tr><th>Largeur</th><th>Navigation</th><th>Mise en page</th></tr></thead>
+  <tbody>
+    <tr><td>&lt; 768 px (téléphone)</td><td>barre d'onglets en bas : Jouer · Packs · Soirées</td><td>une colonne ; feuilles plutôt que fenêtres ; manette en mode écran de salon</td></tr>
+    <tr><td>768–1199 px (tablette)</td><td>capsule en haut</td><td>salon en deux colonnes (inviter + joueurs, puis « la partie » dessous) ; manche sans colonne de classement (bandeau en haut)</td></tr>
+    <tr><td>≥ 1200 px (bureau)</td><td>capsule en haut</td><td>mises en page des maquettes ; contenu limité à 1 200 px de large</td></tr>
+    <tr><td>Télé (rôle écran)</td><td>aucune ; pilotée par les téléphones</td><td>1920 × 1080, marges 64 px, texte ≥ 22 px, principal ≥ 48 px</td></tr>
+  </tbody>
+</table>
+</main>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Jeu de blindtest multijoueur (deviner séries, animes, chansons, films, jeux à partir d'un média audio/vidéo/image/YouTube). Une des apps Iozy (IozyCore = le catalogue de collection, IozyTest = le jeu). IozyTest a **sa propre charte**, « Néon maîtrisé » ([docs/CHARTE.md](docs/CHARTE.md), valeurs dans `src/styles/charte.css`) ; le paquet `iozykit` (épinglé sur un tag par l'archive HTTPS dans `package.json`) ne fournit plus que des classes de composants (boutons, champs, barres de verre), habillées par cette charte.
 Front React 19 + Vite 7 + TypeScript (`src/`) ; back Node ≥22 Express + Socket.IO en JS ESM (`server/`).
-Détails par zone : [src/CLAUDE.md](src/CLAUDE.md) et [server/CLAUDE.md](server/CLAUDE.md). Dette connue : [docs/REVIEW.md](docs/REVIEW.md).
+Détails par zone : [src/CLAUDE.md](src/CLAUDE.md) et [server/CLAUDE.md](server/CLAUDE.md). Dette connue : [docs/REVIEW.md](docs/REVIEW.md). Dossier produit (audit, conception, maquettes, feuille de route) : [docs/produit/](docs/produit/README.md).
 
 ## Commandes
 
