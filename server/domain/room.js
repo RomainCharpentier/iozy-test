@@ -62,6 +62,12 @@ export function createRoom(roomCode, hostPlayerId, hostSocketId, hostName, categ
     defaultTimeLimit,
     // Jetons de session secrets { playerId: sessionToken } - jamais diffusés
     sessionTokens: {},
+    // L'hôte joue (true) ou anime (false, DR-10)
+    hostPlays: true,
+    // Écran de salon jumelé (N-03) : { socketId, connected, token } ; jamais diffusé tel quel
+    screen: null,
+    // Pause (F-05) : { reason: 'host' | 'screen-lost', since, phase, remainingMs }
+    pause: null,
     // État du jeu pour synchronisation
     game: null // { questionIndex, startedAt, durationMs, answers: { playerId: answer } }
   };
@@ -200,7 +206,9 @@ export function toPublicPlayer(player) {
     isHost: player.isHost || false,
     connected: player.connected || false,
     // « Tu entends ? » (A-14) : le joueur a testé le son dans le salon
-    soundChecked: player.soundChecked === true
+    soundChecked: player.soundChecked === true,
+    // Animateur (DR-10) : l'hôte qui ne joue pas
+    isAnimator: player.isAnimator === true
   };
 }
 
@@ -299,8 +307,78 @@ export function transferHost(room) {
     room.players[0].isHost = true;
   }
 
+  // Hors partie, le nouvel hôte prend le rôle choisi pour l'hôte (joueur ou animateur)
+  if (room.gameState !== 'playing') refreshAnimators(room);
   room.updatedAt = Date.now();
   return room;
+}
+
+/**
+ * Animateur (DR-10) : avec `hostPlays === false`, l'hôte anime au lieu de jouer.
+ * Posé au départ de la partie et au réglage du salon ; pendant une partie, le rôle
+ * reste à celui qui l'avait au départ.
+ */
+export function refreshAnimators(room) {
+  if (!room) return;
+  const animates = room.hostPlays === false;
+  for (const player of room.players) {
+    player.isAnimator = animates && player.isHost === true;
+  }
+}
+
+export function isAnimator(player) {
+  return player?.isAnimator === true;
+}
+
+/** Joueurs qui jouent vraiment : l'animateur ne marque pas et n'est pas classé */
+export function playingPlayers(players) {
+  return (players || []).filter(p => !isAnimator(p));
+}
+
+/** Le socket est-il l'écran de ce salon ? */
+export function isScreenSocket(room, socketId) {
+  return !!room?.screen && !!socketId && room.screen.socketId === socketId;
+}
+
+/** Jumelle un écran (N-03) : nouveau jeton secret ; renvoie `{ token, previousSocketId }` */
+export function pairScreen(room, socketId) {
+  const previousSocketId = room.screen?.socketId ?? null;
+  const token = randomUUID();
+  room.screen = { socketId, connected: true, token };
+  room.updatedAt = Date.now();
+  return { token, previousSocketId };
+}
+
+/** Jeton d'écran (comparaison à temps constant) */
+export function verifyScreenToken(room, token) {
+  const expected = room?.screen?.token;
+  if (typeof expected !== 'string' || typeof token !== 'string') return false;
+  const a = Buffer.from(expected);
+  const b = Buffer.from(token);
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+/**
+ * Où en est le départ de la question (F-03, N-03) : les joueurs connectés (l'animateur
+ * ne compte pas, sauf s'il est seul) et l'écran connecté doivent être prêts.
+ */
+export function readyStatus(room) {
+  const game = room?.game;
+  const ready = game?.readyPlayers instanceof Set ? game.readyPlayers : new Set();
+  const connected = (room?.players || []).filter(p => p.connected);
+  const players = playingPlayers(connected).length > 0 ? playingPlayers(connected) : connected;
+  const screenWaited = room?.screen?.connected === true;
+  const screenReady = game?.screenReady === true;
+  const playersReady = players.filter(p => ready.has(p.id)).length;
+  return {
+    allReady: players.length > 0 && playersReady === players.length && (!screenWaited || screenReady),
+    someoneReady: connected.some(p => ready.has(p.id)) || (screenWaited && screenReady),
+    readyCount: playersReady,
+    totalPlayers: players.length,
+    // Sockets à resynchroniser au « go » s'ils n'étaient pas prêts
+    waitingScreen: screenWaited && !screenReady
+  };
 }
 
 /**
@@ -342,7 +420,8 @@ export function getRoomPreview(room) {
       questionCount: room.lobbyQuestionCount ?? null,
       rules: room.rules ?? null,
       // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
-      packs: room.packs ?? []
+      packs: room.packs ?? [],
+      hostPlays: room.hostPlays !== false
     }
   };
 }
@@ -393,8 +472,14 @@ export function getRoomState(room) {
       questionCount: room.lobbyQuestionCount ?? null,
       rules: room.rules ?? null,
       // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
-      packs: room.packs ?? []
+      packs: room.packs ?? [],
+      // L'hôte joue ou anime (DR-10)
+      hostPlays: room.hostPlays !== false
     },
+    // Écran de salon (N-03) : jamais son socket ni son jeton
+    screen: room.screen ? { connected: room.screen.connected === true } : null,
+    // Pause (F-05)
+    pause: room.pause ? { reason: room.pause.reason, since: room.pause.since } : null,
     game: getPublicGame(room), // { questionIndex, startedAt, durationMs, answeredPlayers, ... }
     // Classement de la soirée (N-07), cumulé sur les parties du salon
     evening: getPublicEvening(room),
@@ -413,27 +498,27 @@ export function getRoomState(room) {
       state.game.readyPlayers = Array.from(room.game.readyPlayers);
     }
     
-    const connectedPlayers = room.players.filter(p => p.connected);
-    const readyPlayers = Array.from(room.game.readyPlayers || []);
-    const allReady = connectedPlayers.length > 0 && 
-                     connectedPlayers.every(p => room.game.readyPlayers.has(p.id));
+    const { allReady, readyCount, totalPlayers } = readyStatus(room);
     
     if (state.game.startedAt && state.game.durationMs) {
       state.game.step = 'playing';
       const elapsed = now - state.game.startedAt;
-      state.game.timeRemainingMs = Math.max(0, state.game.durationMs - elapsed);
+      // En pause, le chrono est figé (F-05)
+      state.game.timeRemainingMs = room.pause?.phase === 'guess'
+        ? room.pause.remainingMs
+        : Math.max(0, state.game.durationMs - elapsed);
       state.game.serverTime = now;
     } else if (state.game.goAt) {
       state.game.step = 'starting';
       state.game.serverTime = now;
     } else if (allReady) {
       state.game.step = 'ready';
-      state.game.readyCount = readyPlayers.length;
-      state.game.totalPlayers = connectedPlayers.length;
+      state.game.readyCount = readyCount;
+      state.game.totalPlayers = totalPlayers;
     } else {
       state.game.step = 'loading';
-      state.game.readyCount = readyPlayers.length;
-      state.game.totalPlayers = connectedPlayers.length;
+      state.game.readyCount = readyCount;
+      state.game.totalPlayers = totalPlayers;
     }
   }
   

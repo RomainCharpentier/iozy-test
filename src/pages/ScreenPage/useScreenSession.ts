@@ -1,0 +1,258 @@
+/**
+ * L'écran du salon (N-03) : une télé ouvre `/ecran`, affiche un code à 4 chiffres,
+ * l'hôte le saisit dans son salon. L'écran n'est pas un joueur : il suit la partie
+ * (room:state, game:*), joue l'extrait et dit au serveur quand il l'a chargé.
+ * Son jeton reste en mémoire : un rechargement de la page redemande un code.
+ */
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { connectSocket } from '@/utils/socket'
+import type { Question } from '@/types'
+
+export interface ScreenPlayer {
+  id: string
+  name: string
+  avatar?: string
+  score: number
+  isHost?: boolean
+  connected?: boolean
+  isAnimator?: boolean
+}
+
+export type ScreenStage = 'code' | 'lobby' | 'game' | 'end'
+
+export interface ScreenRound {
+  questionIndex: number
+  total: number
+  question: Question | null
+  waitingForGo: boolean
+  isReveal: boolean
+  /** Échéance locale du chrono (guess ou reveal) */
+  deadline: number | null
+  /** Temps figé pendant une pause, en ms */
+  frozenMs: number | null
+  revealedAnswer: string | null
+  foundIds: string[]
+}
+
+const EMPTY_ROUND: ScreenRound = {
+  questionIndex: 0,
+  total: 0,
+  question: null,
+  waitingForGo: true,
+  isReveal: false,
+  deadline: null,
+  frozenMs: null,
+  revealedAnswer: null,
+  foundIds: [],
+}
+
+/** Temps restant affiché (secondes entières, arrondi au-dessus) */
+export function secondsLeft(round: Pick<ScreenRound, 'deadline' | 'frozenMs'>, now: number) {
+  if (round.frozenMs !== null) return Math.ceil(round.frozenMs / 1000)
+  if (round.deadline === null) return null
+  return Math.max(0, Math.ceil((round.deadline - now) / 1000))
+}
+
+/** Les joueurs classés pour l'écran (l'animateur ne joue pas) */
+export function rankPlayers(players: ScreenPlayer[]): ScreenPlayer[] {
+  return players
+    .filter((p) => !p.isAnimator)
+    .slice()
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
+}
+
+export function useScreenSession() {
+  const [code, setCode] = useState<{ code: string; expiresAt: number } | null>(null)
+  const [roomCode, setRoomCode] = useState<string | null>(null)
+  const [stage, setStage] = useState<ScreenStage>('code')
+  const [players, setPlayers] = useState<ScreenPlayer[]>([])
+  const [round, setRound] = useState<ScreenRound>(EMPTY_ROUND)
+  const [paused, setPaused] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const pairing = useRef<{ roomCode: string; token: string } | null>(null)
+  const readySentFor = useRef<number | null>(null)
+  const roundRef = useRef(round)
+  roundRef.current = round
+
+  const askCode = useCallback(() => {
+    connectSocket().emit('screen:hello', {})
+  }, [])
+
+  useEffect(() => {
+    const socket = connectSocket()
+
+    const applyRoomState = (state: {
+      players?: ScreenPlayer[]
+      phase?: string
+      pause?: { reason: string } | null
+    }) => {
+      if (state.players) setPlayers(state.players)
+      if (state.pause !== undefined) setPaused(state.pause?.reason ?? null)
+      if (state.phase === 'waiting') setStage((s) => (s === 'end' ? s : 'lobby'))
+    }
+
+    const onConnect = () => {
+      const p = pairing.current
+      if (p) socket.emit('screen:rejoin', { roomCode: p.roomCode, screenToken: p.token })
+      else socket.emit('screen:hello', {})
+    }
+    const onCode = (payload: { code: string; expiresAt: number }) => {
+      setCode(payload)
+      setError(null)
+    }
+    const onPaired = (payload: {
+      roomCode: string
+      screenToken: string
+      state?: Parameters<typeof applyRoomState>[0]
+    }) => {
+      pairing.current = { roomCode: payload.roomCode, token: payload.screenToken }
+      setRoomCode(payload.roomCode)
+      setCode(null)
+      setStage(payload.state?.phase === 'playing' ? 'game' : 'lobby')
+      if (payload.state) applyRoomState(payload.state)
+    }
+    const onReleased = () => {
+      pairing.current = null
+      setRoomCode(null)
+      setStage('code')
+      setRound(EMPTY_ROUND)
+      setPaused(null)
+      socket.emit('screen:hello', {})
+    }
+    const onError = (payload: { code?: string; message?: string }) => {
+      if (payload?.code === 'SCREEN_TOKEN_INVALID') onReleased()
+      else if (payload?.message) setError(payload.message)
+    }
+
+    const startQuestion = (payload: {
+      currentQuestion?: Question
+      questions?: Question[]
+      questionIndex?: number
+    }) => {
+      readySentFor.current = null
+      setStage('game')
+      setRound({
+        ...EMPTY_ROUND,
+        questionIndex: payload.questionIndex ?? 0,
+        total: payload.questions?.length ?? roundRef.current.total,
+        question: payload.currentQuestion ?? payload.questions?.[payload.questionIndex ?? 0] ?? null,
+      })
+    }
+    const onGo = (payload: { startedAt: number; durationMs: number; serverTime: number }) => {
+      const remaining = payload.startedAt + payload.durationMs - payload.serverTime
+      setRound((r) => ({ ...r, waitingForGo: false, deadline: Date.now() + remaining }))
+    }
+    const onSync = (payload: { timeRemainingMs: number; questionIndex?: number }) => {
+      setRound((r) =>
+        payload.questionIndex !== undefined && payload.questionIndex !== r.questionIndex
+          ? r
+          : r.isReveal
+            ? r
+            : { ...r, waitingForGo: false, deadline: Date.now() + payload.timeRemainingMs }
+      )
+    }
+    const onReveal = (payload: { durationMs?: number; correctAnswer?: string }) => {
+      setRound((r) => ({
+        ...r,
+        waitingForGo: false,
+        isReveal: true,
+        revealedAnswer: payload.correctAnswer ?? r.revealedAnswer,
+        deadline: Date.now() + (payload.durationMs ?? 8000),
+      }))
+    }
+    const onFound = (payload: { playerId: string; field?: string | null; questionIndex: number }) => {
+      if (payload.field) return
+      setRound((r) =>
+        r.questionIndex === payload.questionIndex && !r.foundIds.includes(payload.playerId)
+          ? { ...r, foundIds: [...r.foundIds, payload.playerId] }
+          : r
+      )
+    }
+    // Règle « classique » : qui a trouvé n'est connu qu'à la validation
+    const onValidated = (payload: { correctPlayers?: string[]; players?: ScreenPlayer[] }) => {
+      if (payload.players) setPlayers(payload.players)
+      const ids = payload.correctPlayers ?? []
+      if (ids.length) setRound((r) => ({ ...r, foundIds: [...new Set([...r.foundIds, ...ids])] }))
+    }
+    const onPausedEvt = (payload: { reason: string; remainingMs?: number }) => {
+      setPaused(payload.reason)
+      setRound((r) => ({
+        ...r,
+        frozenMs:
+          payload.remainingMs ?? (r.deadline !== null ? Math.max(0, r.deadline - Date.now()) : null),
+      }))
+    }
+    const onResumed = (payload: { remainingMs?: number }) => {
+      setPaused(null)
+      setRound((r) => ({
+        ...r,
+        frozenMs: null,
+        deadline:
+          payload.remainingMs !== undefined
+            ? Date.now() + payload.remainingMs
+            : r.frozenMs !== null
+              ? Date.now() + r.frozenMs
+              : r.deadline,
+      }))
+    }
+    const onEnd = (payload: { players?: ScreenPlayer[] }) => {
+      if (payload.players) setPlayers(payload.players)
+      setStage('end')
+    }
+
+    socket.on('connect', onConnect)
+    socket.on('screen:code', onCode)
+    socket.on('screen:paired', onPaired)
+    socket.on('screen:released', onReleased)
+    socket.on('error', onError)
+    socket.on('room:state', applyRoomState)
+    socket.on('game:start', startQuestion)
+    socket.on('game:next', startQuestion)
+    socket.on('game:go', onGo)
+    socket.on('game:sync', onSync)
+    socket.on('game:reveal', onReveal)
+    socket.on('game:player-found', onFound)
+    socket.on('game:answers-validated', onValidated)
+    socket.on('game:paused', onPausedEvt)
+    socket.on('game:resumed', onResumed)
+    socket.on('game:end', onEnd)
+    if (socket.connected) onConnect()
+
+    return () => {
+      socket.off('connect', onConnect)
+      socket.off('screen:code', onCode)
+      socket.off('screen:paired', onPaired)
+      socket.off('screen:released', onReleased)
+      socket.off('error', onError)
+      socket.off('room:state', applyRoomState)
+      socket.off('game:start', startQuestion)
+      socket.off('game:next', startQuestion)
+      socket.off('game:go', onGo)
+      socket.off('game:sync', onSync)
+      socket.off('game:reveal', onReveal)
+      socket.off('game:player-found', onFound)
+      socket.off('game:answers-validated', onValidated)
+      socket.off('game:paused', onPausedEvt)
+      socket.off('game:resumed', onResumed)
+      socket.off('game:end', onEnd)
+    }
+  }, [])
+
+  // Un code expiré est renouvelé tout seul
+  useEffect(() => {
+    if (!code) return
+    const delay = Math.max(1000, code.expiresAt - Date.now())
+    const timer = setTimeout(askCode, delay)
+    return () => clearTimeout(timer)
+  }, [code, askCode])
+
+  /** Extrait chargé : l'écran est prêt (une fois par question) */
+  const mediaReady = useCallback(() => {
+    const index = roundRef.current.questionIndex
+    if (!roomCode || readySentFor.current === index) return
+    readySentFor.current = index
+    connectSocket().emit('game:ready', { roomCode })
+  }, [roomCode])
+
+  return { code, roomCode, stage, players, round, paused, error, mediaReady }
+}

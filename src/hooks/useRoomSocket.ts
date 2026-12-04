@@ -28,6 +28,8 @@ export interface RoomSettings {
   rules?: GameRules | null
   /** Packs choisis (N-01) ; vide = tirage par thèmes */
   packs?: { id: string; name: string }[]
+  /** L'hôte joue (défaut) ou anime (DR-10) */
+  hostPlays?: boolean
 }
 
 export interface UseRoomSocketJoinResult {

@@ -16,7 +16,10 @@ export function recordRound(room, { found = [], foundAt = {}, roundPoints = {}, 
   const game = room.game;
   if (!game) return;
   const scores = {};
-  for (const player of room.players) scores[player.id] = player.score;
+  // L'animateur n'est pas classé (DR-10)
+  for (const player of room.players) {
+    if (player.isAnimator !== true) scores[player.id] = player.score;
+  }
   room.roundHistory = room.roundHistory || [];
   // Une manche n'est enregistrée qu'une fois (validation unique, mais on reste prudent)
   room.roundHistory = room.roundHistory.filter(r => r.questionIndex !== game.questionIndex);
@@ -85,8 +88,10 @@ export function buildRecap(room) {
 export function recordEvening(room) {
   const evening = room.evening || { games: 0, players: {} };
   evening.games += 1;
-  const best = Math.max(0, ...room.players.map(p => p.score || 0));
-  for (const player of room.players) {
+  // L'animateur n'est pas classé (DR-10)
+  const classed = room.players.filter(p => p.isAnimator !== true);
+  const best = Math.max(0, ...classed.map(p => p.score || 0));
+  for (const player of classed) {
     const entry = evening.players[player.id] || { id: player.id, points: 0, wins: 0, games: 0 };
     entry.name = player.name;
     entry.avatar = player.avatar;

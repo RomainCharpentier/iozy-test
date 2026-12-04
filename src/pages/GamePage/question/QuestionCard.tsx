@@ -5,7 +5,7 @@ import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
-import { Headphones } from 'lucide-react'
+import { Headphones, Tv } from 'lucide-react'
 import AnswerInput, { type RevealRow } from '@/pages/GamePage/question/AnswerInput'
 import ExtraAnswerField from '@/pages/GamePage/question/ExtraAnswerField'
 import { PUBLIC_FIELD_KEYS, fieldLabel, formatSongType, guessFieldsOf } from '@/lib/questionFields'
@@ -36,6 +36,11 @@ interface QuestionCardProps {
   onMediaReady?: () => void
   onMediaStart?: () => void // Appelé quand le média commence vraiment à jouer
   onMediaError?: () => void // L'extrait ne se lit pas : signalé au serveur (A-08)
+  /**
+   * Un écran de salon joue l'extrait (N-03) : ce téléphone est une manette, sans lecteur.
+   * Il est prêt tout de suite et son chrono part au « go ».
+   */
+  mediaOnScreen?: boolean
   onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   waitingForGo?: boolean
   gameStep?: string // loading, ready, starting, playing
@@ -78,6 +83,7 @@ export default function QuestionCard({
   onMediaReady,
   onMediaStart,
   onMediaError,
+  mediaOnScreen = false,
   onRevealVideoStart,
   waitingForGo = false,
   gameStep = 'loading',
@@ -222,6 +228,28 @@ export default function QuestionCard({
       setTimeout(() => onMediaReady(), 100)
     }
   }, [onMediaReady])
+
+  // Manette (N-03) : aucun média à charger, prête dès l'affichage de la question
+  useEffect(() => {
+    if (mediaOnScreen) handleMediaReady()
+  }, [mediaOnScreen, question.id, handleMediaReady])
+  // … et son chrono part au « go », comme celui de l'écran
+  const controllerStartedRef = useRef<string | number | null>(null)
+  useEffect(() => {
+    if (!mediaOnScreen || waitingForGo || !mediaReady || isRevealPhase) return
+    const key = question.id ?? question.mediaUrl
+    if (controllerStartedRef.current === key) return
+    controllerStartedRef.current = key
+    onMediaStart?.()
+  }, [
+    mediaOnScreen,
+    waitingForGo,
+    mediaReady,
+    isRevealPhase,
+    question.id,
+    question.mediaUrl,
+    onMediaStart,
+  ])
 
   // Envoi automatique avec un court délai (immédiat près de la fin du chrono)
   const isGuessActive = !isRevealPhase && !isGameEnded
@@ -411,32 +439,39 @@ export default function QuestionCard({
             <div
               className={`${gameStyles.mediaStage} ${isVideoReveal ? gameStyles.mediaStageVideo : ''} ${isRevealPhase ? gameStyles.mediaStageReveal : ''}`}
             >
-              <RoundClockContext.Provider value={roundClock}>
-                <MediaPlayer
-                  type={question.type}
-                  mediaUrl={question.mediaUrl}
-                  autoPlay={shouldStartMedia && !waitingForGo && mediaReady}
-                  showVideo={isRevealPhase}
-                  restartVideo={false}
-                  timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
-                  onVideoRestarted={() => {}}
-                  // Pendant la transition, l'extrait se charge mais ne joue pas
-                  shouldPause={shouldPause || waitingForGo}
-                  onRevealVideoStart={onRevealVideoStart}
-                  onMediaReady={handleMediaReady}
-                  onMediaStart={() => {
-                    if (onMediaStart) {
-                      onMediaStart()
-                    }
-                  }}
-                  onMediaError={onMediaError}
-                  startTime={startTime}
-                  startSeconds={getQuestionStartTime(question)}
-                  startFraction={question.startFraction}
-                  mediaDuration={getQuestionPlayableEnd(question)}
-                  muted={muted}
-                />
-              </RoundClockContext.Provider>
+              {mediaOnScreen ? (
+                <div className={gameStyles.onScreen} role="status">
+                  <Tv size={40} aria-hidden="true" />
+                  <p>Le son est sur l’écran du salon.</p>
+                </div>
+              ) : (
+                <RoundClockContext.Provider value={roundClock}>
+                  <MediaPlayer
+                    type={question.type}
+                    mediaUrl={question.mediaUrl}
+                    autoPlay={shouldStartMedia && !waitingForGo && mediaReady}
+                    showVideo={isRevealPhase}
+                    restartVideo={false}
+                    timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
+                    onVideoRestarted={() => {}}
+                    // Pendant la transition, l'extrait se charge mais ne joue pas
+                    shouldPause={shouldPause || waitingForGo}
+                    onRevealVideoStart={onRevealVideoStart}
+                    onMediaReady={handleMediaReady}
+                    onMediaStart={() => {
+                      if (onMediaStart) {
+                        onMediaStart()
+                      }
+                    }}
+                    onMediaError={onMediaError}
+                    startTime={startTime}
+                    startSeconds={getQuestionStartTime(question)}
+                    startFraction={question.startFraction}
+                    mediaDuration={getQuestionPlayableEnd(question)}
+                    muted={muted}
+                  />
+                </RoundClockContext.Provider>
+              )}
             </div>
           </>
         )}

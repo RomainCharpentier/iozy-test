@@ -7,6 +7,7 @@ import { createExpressApp } from './config/server.js';
 import { createSocketServer } from './config/socket.js';
 import { setupRoomHandlers } from './handlers/roomHandlers.js';
 import { setupGameHandlers } from './handlers/gameHandlers.js';
+import { setupScreenHandlers } from './handlers/screenHandlers.js';
 import { startLinkChecks } from './infrastructure/linkCheckRunner.js';
 
 /** '' pour la racine ; sinon un seul `/` devant, aucun derrière : `test`, `/test/` et `/test` valent `/test`. */
@@ -33,6 +34,7 @@ const io = createSocketServer(httpServer, { basePath });
 io.on('connection', (socket) => {
     setupRoomHandlers(socket, io);
     setupGameHandlers(socket, io);
+    setupScreenHandlers(socket, io);
 });
 
 // Démarrer le serveur

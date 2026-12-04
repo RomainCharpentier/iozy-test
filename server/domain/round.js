@@ -111,7 +111,10 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
   if (!isSpeedRound(room)) return { ok: false, reason: 'CLASSIC_RULES' };
   if (!game.startedAt || now < game.startedAt) return { ok: false, reason: 'NOT_STARTED' };
   if (game.validatedAnswers?._validated) return { ok: false, reason: 'ROUND_OVER' };
-  if (!room.players.some(p => p.id === playerId)) return { ok: false, reason: 'UNKNOWN_PLAYER' };
+  const player = room.players.find(p => p.id === playerId);
+  if (!player) return { ok: false, reason: 'UNKNOWN_PLAYER' };
+  // L'animateur ne joue pas (DR-10)
+  if (player.isAnimator === true) return { ok: false, reason: 'ANIMATOR' };
 
   const question = room.questions?.[game.questionIndex];
   if (!question) return { ok: false, reason: 'NOT_PLAYING' };
@@ -171,7 +174,8 @@ export function everyoneDone(room) {
   if (!game || !isSpeedRound(room)) return false;
   const question = room.questions?.[game.questionIndex];
   const keys = guessKeys(question);
-  const connected = room.players.filter(p => p.connected !== false);
+  // L'animateur ne joue pas (DR-10) : on ne l'attend pas
+  const connected = room.players.filter(p => p.connected !== false && p.isAnimator !== true);
   if (connected.length === 0) return false;
   const done = target => !!target && (target.found || target.attempts >= MAX_ATTEMPTS);
   return connected.every(p => {

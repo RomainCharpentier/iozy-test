@@ -10,6 +10,7 @@ import { withStartFractions } from './questionMedia.js';
 import { isSpeedRound, totalizeSpeedRound } from './round.js';
 import { buildRecap, recordEvening, recordRound } from './recap.js';
 import { applyEveningAliases } from './contest.js';
+import { refreshAnimators, isAnimator, playingPlayers } from './room.js';
 
 // Durée par défaut d'une question (secondes), alignée sur TIME_LIMIT.DEFAULT (handlers/validation.js)
 const DEFAULT_TIME_LIMIT = 20;
@@ -30,6 +31,9 @@ function resetGameMemory(room) {
     room.roundHistory = [];
     room.lastRecap = null;
     room.contests = [];
+    // Nouvelle partie : plus de pause (F-05), rôle de l'hôte fixé pour la partie (DR-10)
+    room.pause = null;
+    refreshAnimators(room);
 }
 
 function setQuestionPool(room, questions, questionCount, previous = []) {
@@ -163,7 +167,7 @@ export function storeAnswer(room, socketId, answer, fieldAnswers = null) {
     if (!room || room.gameState !== 'playing') return { isValid: false };
 
     const player = room.players.find(p => p.socketId === socketId || p.id === socketId);
-    if (!player) return { isValid: false };
+    if (!player || isAnimator(player)) return { isValid: false };
 
     const currentQuestion = room.questions[room.currentQuestionIndex];
     if (!currentQuestion) return { isValid: false };
@@ -341,7 +345,8 @@ export function voteSkip(room, socketId) {
     }
 
     const player = room.players.find(p => p.socketId === socketId || p.id === socketId);
-    if (!player) {
+    // L'animateur ne vote pas (DR-10) : il passe par game:next
+    if (!player || isAnimator(player)) {
         return { voted: false };
     }
 
@@ -356,7 +361,7 @@ export function voteSkip(room, socketId) {
 
     // Tous les joueurs connectés ont voté (comme pour game:ready, un joueur déconnecté
     // ne bloque pas le vote ; le client affiche « X/Y » avec Y = joueurs connectés)
-    const connectedPlayers = room.players.filter(p => p.connected !== false);
+    const connectedPlayers = playingPlayers(room.players).filter(p => p.connected !== false);
     const allPlayersVoted = connectedPlayers.length > 0 &&
         connectedPlayers.every(p => room.game.skipVotes.has(p.id));
     // Pendant la devinette, « Passer » demande tout le monde ; à la révélation, « Suivant »
@@ -397,12 +402,14 @@ export function nextQuestion(room) {
         // Fin de la partie : récapitulatif (A-04) et classement de la soirée (N-07)
         room.gameState = 'finished';
         room.game = null; // Nettoyer l'état de jeu
+        room.pause = null;
         room.lastRecap = buildRecap(room);
         recordEvening(room);
         return {
             room,
             isFinished: true,
-            players: [...room.players].sort((a, b) => b.score - a.score)
+            // L'animateur n'est pas classé (DR-10)
+            players: playingPlayers(room.players).sort((a, b) => b.score - a.score)
         };
     }
 

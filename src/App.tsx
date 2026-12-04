@@ -17,6 +17,7 @@ const PacksPage = lazy(() => import('@/pages/PacksPage/PacksPage'))
 const PackPage = lazy(() => import('@/pages/PacksPage/PackPage'))
 const VideoImportPage = lazy(() => import('@/pages/EditorPage/VideoImportPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage/SettingsPage'))
+const ScreenPage = lazy(() => import('@/pages/ScreenPage/ScreenPage'))
 
 /** En partie, la coquille s'efface : l'écran de jeu occupe tout (phase 4 : `/salon/:code`). */
 export function useInGame(): boolean {
@@ -103,6 +104,7 @@ function App() {
                 <Route path="/packs/importer" element={<VideoImportPage />} />
                 <Route path="/packs/:id" element={<PackPage />} />
                 <Route path="/reglages" element={<SettingsPage />} />
+                <Route path="/ecran" element={<ScreenPage />} />
                 {/* Anciennes adresses */}
                 <Route path="/username" element={<Navigate to="/" replace />} />
                 <Route path="/categories" element={<Navigate to="/" replace />} />

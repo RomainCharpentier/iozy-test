@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { Flag, LogOut, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
+import { Flag, LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 
 interface GameTopBarProps {
@@ -16,6 +16,8 @@ interface GameTopBarProps {
   inviteLink?: string | null
   muted?: boolean
   onToggleMute?: () => void
+  /** Hôte seulement : met la partie en pause pour tous (F-05) */
+  onPause?: () => void
 }
 
 interface ActionButtonProps {
@@ -88,6 +90,7 @@ export default function GameTopBar({
   inviteLink,
   muted = false,
   onToggleMute,
+  onPause,
 }: GameTopBarProps) {
   // Petit « +N » qui s'envole au-dessus du score à chaque gain de points. On compare au
   // score précédent plutôt que d'écouter un évènement dédié : ça marche quel que soit le
@@ -144,6 +147,15 @@ export default function GameTopBar({
           pressed={muted}
           onClick={onToggleMute}
           testId="mute-button"
+        />
+      )}
+      {!isGameEnded && onPause && (
+        <ActionButton
+          icon={<Pause size={17} />}
+          label="Pause"
+          description="Mettre la partie en pause pour tout le monde"
+          onClick={onPause}
+          testId="pause-button"
         />
       )}
       <ActionButton

@@ -33,7 +33,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   // La partie (plein écran, son propre bandeau et sa propre barre) vit HORS de la
   // coquille, sous la même adresse que son salon (`/salon/:code`).
-  if (pathname.startsWith('/salon/') && gameState?.stage === 'game') {
+  // L'écran du salon (`/ecran`, N-03) aussi : une télé n'a pas de navigation.
+  if ((pathname.startsWith('/salon/') && gameState?.stage === 'game') || pathname === '/ecran') {
     return <div className={appStyles.app}>{children}</div>
   }
 

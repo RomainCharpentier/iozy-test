@@ -36,6 +36,9 @@ interface RoomConfigPanelProps {
   /** Packs choisis ; vide = tirage par thèmes */
   selectedPackIds?: string[]
   onPacksChange?: (packIds: string[]) => void
+  /** L'hôte joue (défaut) ou anime : il voit la réponse et pilote la manche (DR-10) */
+  hostPlays?: boolean
+  onHostPlaysChange?: (hostPlays: boolean) => void
 }
 
 export default function RoomConfigPanel({
@@ -57,6 +60,8 @@ export default function RoomConfigPanel({
   packs = [],
   selectedPackIds = [],
   onPacksChange,
+  hostPlays = true,
+  onHostPlaysChange,
 }: RoomConfigPanelProps) {
   // D'où se tirent les extraits : les thèmes cochés, ou des packs
   const [source, setSource] = useState<'themes' | 'packs'>(
@@ -279,6 +284,41 @@ export default function RoomConfigPanel({
               />
               Indice dès le début (sinon à mi-chrono, et la réponse vaut 60 points au plus)
             </label>
+          )}
+        </div>
+      )}
+
+      {onHostPlaysChange && (
+        <div className={styles.section}>
+          <span className={styles.label} id="room-host-label">
+            Toi
+          </span>
+          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-host-label">
+            {(
+              [
+                [true, 'Je joue', 'Tu cherches comme les autres'],
+                [false, 'J’anime', 'Tu vois la réponse, tu mets en pause, tu révèles'],
+              ] as const
+            ).map(([plays, label, hint]) => (
+              <button
+                key={label}
+                type="button"
+                role="radio"
+                aria-checked={hostPlays === plays}
+                className={`${styles.segment} ${hostPlays === plays ? styles.segmentSelected : ''}`}
+                onClick={() => {
+                  soundManager.playClick()
+                  onHostPlaysChange(plays)
+                }}
+                title={hint}
+                data-testid={plays ? 'host-plays' : 'host-animates'}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {!hostPlays && (
+            <p className={styles.startNote}>Tu ne marques pas de points : tu vois la réponse et tu pilotes.</p>
           )}
         </div>
       )}

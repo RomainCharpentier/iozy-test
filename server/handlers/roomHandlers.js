@@ -19,17 +19,15 @@ import {
   getRoomState,
   issueSessionToken,
   verifySessionToken,
-  toPublicPlayers,
-  toPublicQuestion,
-  toPublicQuestions,
   DEFAULT_AVATAR,
+  refreshAnimators,
   kickPlayer,
   isKicked,
   normalizeRoomCodeInput
 } from '../domain/room.js';
 import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
-import { maybeStartQuestion, emitGuessState } from './gameHandlers.js';
+import { maybeStartQuestion, syncPlayerToGame } from './gameHandlers.js';
 import { normalizeRules, CLASSIC_RULES } from '../domain/round.js';
 import { isValidPackIds, normalizePackIds, packLabels } from '../domain/pack.js';
 import { loadPacks } from '../infrastructure/packRepository.js';
@@ -62,51 +60,6 @@ function broadcastRoomState(io, roomCode, room) {
  */
 function sendError(socket, code, message) {
   socket.emit('error', { code, message });
-}
-
-/**
- * Synchronise un joueur qui rejoint une partie en cours
- */
-function syncPlayerToGame(socket, room) {
-  if (room.gameState !== 'playing' || !room.game) {
-    return;
-  }
-
-  const gameStartData = {
-    currentQuestion: toPublicQuestion(room.questions[room.game.questionIndex]),
-    questions: toPublicQuestions(room.questions),
-    questionIndex: room.game.questionIndex,
-    players: toPublicPlayers(room.players),
-    defaultTimeLimit: room.defaultTimeLimit,
-    durationMs: room.game.durationMs,
-    rules: room.rules ?? null
-  };
-  socket.emit('game:start', gameStartData);
-  emitGuessState(socket, room);
-
-  // Si la partie a déjà démarré, synchroniser directement avec le temps restant
-  if (room.game.startedAt && room.game.durationMs) {
-    const now = Date.now();
-    const elapsed = now - room.game.startedAt;
-    const timeRemainingMs = Math.max(0, room.game.durationMs - elapsed);
-
-    socket.emit('game:sync', {
-      startedAt: room.game.startedAt,
-      durationMs: room.game.durationMs,
-      timeRemainingMs,
-      serverTime: now,
-      questionIndex: room.game.questionIndex
-    });
-  } else if (room.game.goAt && room.game.goAt - Date.now() <= 1000) {
-    // « go » imminent ; pendant la transition, le joueur recevra le game:go diffusé à tous
-    // La partie attend le signal "go", envoyer les informations de synchronisation
-    socket.emit('game:go', {
-      goAt: room.game.goAt,
-      startedAt: room.game.startedAt || room.game.goAt,
-      durationMs: room.game.durationMs,
-      serverTime: Date.now()
-    });
-  }
 }
 
 export function setupRoomHandlers(socket, io) {
@@ -275,9 +228,9 @@ export function setupRoomHandlers(socket, io) {
 
   // Réglages du salon par l'hôte, avant la partie (A-06) : les invités lisent les
   // règles, le nombre d'extraits et les thèmes avant le premier extrait
-  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, packIds }) => {
+  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, packIds, hostPlays }) => {
     const safeRules = rules == null ? undefined : normalizeRules(rules, CLASSIC_RULES);
-    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || !isValidPackIds(packIds)) {
+    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || !isValidPackIds(packIds) || (hostPlays !== undefined && typeof hostPlays !== 'boolean')) {
       sendInvalidPayload(socket);
       return;
     }
@@ -314,6 +267,11 @@ export function setupRoomHandlers(socket, io) {
     if (packLabelList) {
       room.packs = packLabelList;
       room.packIds = packLabelList.map(pack => pack.id);
+    }
+    // L'hôte joue ou anime (DR-10)
+    if (typeof hostPlays === 'boolean') {
+      room.hostPlays = hostPlays;
+      refreshAnimators(room);
     }
     room.updatedAt = Date.now();
     roomRepository.update(roomCode, room);

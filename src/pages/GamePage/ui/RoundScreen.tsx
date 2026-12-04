@@ -39,6 +39,10 @@ interface RoundScreenProps {
   onRevealVideoStart?: () => void
   speed?: SpeedRound
   revealDurationSeconds?: number
+  /** Écran de salon relié : manette, sans lecteur (N-03) */
+  mediaOnScreen?: boolean
+  /** Partie en pause (F-05) : l'extrait s'arrête */
+  paused?: boolean
 }
 
 export default function RoundScreen({
@@ -75,6 +79,8 @@ export default function RoundScreen({
   onRevealVideoStart,
   speed,
   revealDurationSeconds,
+  mediaOnScreen = false,
+  paused = false,
 }: RoundScreenProps) {
   return (
     <>
@@ -90,6 +96,8 @@ export default function RoundScreen({
         onMediaStart={onMediaStart}
         onMediaError={onMediaError}
         onRevealVideoStart={onRevealVideoStart}
+        mediaOnScreen={mediaOnScreen}
+        shouldPause={paused}
         waitingForGo={waitingForGo}
         gameStep={gameStep}
         externalTimeRemaining={timeRemaining}

@@ -2,7 +2,7 @@
  * Gestionnaires d'événements Socket.io pour le jeu
  */
 
-import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions } from '../domain/room.js';
+import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator } from '../domain/room.js';
 import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getCorrectFields } from '../domain/game.js';
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
@@ -13,7 +13,7 @@ import { buildPackPool, isValidPackIds, normalizePackIds, packLabels } from '../
 import { loadPacks } from '../infrastructure/packRepository.js';
 import { loadDeadKeys, recordMediaReport } from '../infrastructure/linkCheckRepository.js';
 import { normalizeRules, isSpeedRound, submitGuess, guessStateOf, everyoneDone, CLASSIC_RULES } from '../domain/round.js';
-import { FIELD_KEY_RE } from '../domain/questionFields.js';
+import { FIELD_KEY_RE, cleanFields, guessKeys } from '../domain/questionFields.js';
 import { submitContest, resolveContest, getPublicContests } from '../domain/contest.js';
 import { getPublicEvening } from '../domain/recap.js';
 import { addContest } from '../infrastructure/contestRepository.js';
@@ -44,9 +44,11 @@ function broadcastRoomState(io, roomCode, room) {
 const GO_LEAD_MS = 1000;
 
 /**
- * Synchronise un joueur qui rejoint une partie en cours
+ * Synchronise un joueur (ou l'écran de salon) qui rejoint une partie en cours :
+ * le `game:start` public sur la question en cours, puis `game:sync` ; en pause,
+ * le chrono est figé et `game:paused` suit ; l'animateur reçoit la réponse.
  */
-function syncPlayerToGame(socket, room) {
+export function syncPlayerToGame(socket, room) {
   if (room.gameState !== 'playing' || !room.game) {
     return;
   }
@@ -65,17 +67,7 @@ function syncPlayerToGame(socket, room) {
 
   // Si la partie a déjà démarré, synchroniser directement avec le temps restant
   if (room.game.startedAt && room.game.durationMs) {
-    const now = Date.now();
-    const elapsed = now - room.game.startedAt;
-    const timeRemainingMs = Math.max(0, room.game.durationMs - elapsed);
-
-    socket.emit('game:sync', {
-      startedAt: room.game.startedAt,
-      durationMs: room.game.durationMs,
-      timeRemainingMs,
-      serverTime: now,
-      questionIndex: room.game.questionIndex
-    });
+    socket.emit('game:sync', buildSyncPayload(room));
   } else if (room.game.goAt && room.game.goAt - Date.now() <= 1000) {
     // « go » imminent ; pendant la transition, le joueur recevra le game:go diffusé à tous
     // La partie attend le signal "go", envoyer les informations de synchronisation
@@ -85,6 +77,77 @@ function syncPlayerToGame(socket, room) {
       durationMs: room.game.durationMs,
       serverTime: Date.now()
     });
+  }
+
+  if (room.pause) {
+    socket.emit('game:paused', pausedPayload(room));
+  }
+
+  const player = findPlayerBySocketId(room, socket.id);
+  if (isAnimator(player) && room.game.startedAt) {
+    socket.emit('game:animator-answer', animatorAnswerOf(room));
+  }
+}
+
+/**
+ * `game:sync` de la question en cours. En pause (F-05), le temps restant est figé
+ * et `startedAt` est recalé pour que `startedAt + durationMs - serverTime` le redonne.
+ */
+function buildSyncPayload(room) {
+  const game = room.game;
+  const now = Date.now();
+  const frozen = room.pause?.phase === 'guess' ? room.pause.remainingMs : null;
+  const timeRemainingMs = frozen ?? Math.max(0, game.durationMs - (now - game.startedAt));
+  const payload = {
+    startedAt: frozen === null ? game.startedAt : now + frozen - game.durationMs,
+    durationMs: game.durationMs,
+    timeRemainingMs,
+    serverTime: now,
+    questionIndex: game.questionIndex
+  };
+  if (game.validatedAnswers?._validated) {
+    // Révélation en cours : son temps restant (figé en pause)
+    payload.phase = 'reveal';
+    payload.revealRemainingMs = room.pause?.phase === 'reveal'
+      ? room.pause.remainingMs
+      : Math.max(0, (game.revealEndsAt ?? now) - now);
+  } else {
+    payload.phase = 'guess';
+  }
+  if (room.pause) payload.paused = true;
+  return payload;
+}
+
+function pausedPayload(room) {
+  return {
+    reason: room.pause.reason,
+    questionIndex: room.game?.questionIndex ?? null,
+    remainingMs: room.pause.remainingMs
+  };
+}
+
+/**
+ * Ce que l'animateur voit (DR-10) : la réponse de la question en cours. Envoyé à lui
+ * seul, jamais diffusé ni dans `room:state`.
+ */
+function animatorAnswerOf(room) {
+  const question = room.questions?.[room.game.questionIndex];
+  return {
+    questionIndex: room.game.questionIndex,
+    answer: question?.answer ?? null,
+    aliases: Array.isArray(question?.aliases) ? [...question.aliases] : [],
+    fields: cleanFields(question?.fields),
+    guess: guessKeys(question)
+  };
+}
+
+/** Envoie la réponse à l'animateur connecté, s'il y en a un */
+function emitAnimatorAnswer(io, room) {
+  if (!room?.game) return;
+  for (const player of room.players) {
+    if (isAnimator(player) && player.connected && player.socketId) {
+      io.to(player.socketId).emit('game:animator-answer', animatorAnswerOf(room));
+    }
   }
 }
 
@@ -170,6 +233,8 @@ export function emitGuessState(socket, room) {
 export function endGuessPhase(io, roomCode, room) {
   if (!room?.game || room.gameState !== 'playing') return;
   if (room.game.validatedAnswers?._validated) return;
+  // En pause, rien n'avance (F-05)
+  if (room.pause) return;
   roomRepository.clearGameTimer(roomCode);
 
   const validationResult = validateAnswers(room);
@@ -201,18 +266,25 @@ export function endGuessPhase(io, roomCode, room) {
     correctFields: getCorrectFields(room)
   });
 
+  scheduleRevealTimer(io, roomCode, room, REVEAL_MS);
+}
+
+/** Fin de la révélation dans `delayMs` (aussi au resume d'une pause) */
+function scheduleRevealTimer(io, roomCode, room, delayMs) {
+  const game = room.game;
   const revealTimer = setTimeout(safeTimerCallback('reveal', () => {
     const current = roomRepository.get(roomCode);
     // Partie relancée ou question déjà passée entre-temps : rien à faire
     if (!current || current.gameState !== 'playing' || current.game !== game) return;
     advanceQuestion(io, roomCode, current);
-  }), REVEAL_MS);
+  }), delayMs);
   roomRepository.setGameTimer(roomCode, revealTimer);
 }
 
 /** Question suivante, ou fin de partie */
 export function advanceQuestion(io, roomCode, room) {
   if (!room || room.gameState !== 'playing') return;
+  if (room.pause) return;
   roomRepository.clearGameTimer(roomCode);
   resetSkipVotes(room);
 
@@ -280,11 +352,11 @@ export const READY_WAIT_MS = (() => {
 export function maybeStartQuestion(io, roomCode, room, { force = false, readyWaitMs = READY_WAIT_MS } = {}) {
   if (!room?.game || room.gameState !== 'playing' || room.game.goAt) return false;
   if (!(room.game.readyPlayers instanceof Set)) return false;
+  // En pause, le départ attend le resume (F-05)
+  if (room.pause) return false;
 
-  const connectedPlayers = room.players.filter(p => p.connected);
-  const allReady = connectedPlayers.length > 0 &&
-                   connectedPlayers.every(p => room.game.readyPlayers.has(p.id));
-  const someoneReady = connectedPlayers.some(p => room.game.readyPlayers.has(p.id));
+  // Joueurs connectés (sans l'animateur) et écran connecté (N-03, DR-10)
+  const { allReady, someoneReady } = readyStatus(room);
   if (!allReady && !(force && someoneReady)) {
     armReadyWait(io, roomCode, room, readyWaitMs);
     return false;
@@ -301,6 +373,7 @@ export function maybeStartQuestion(io, roomCode, room, { force = false, readyWai
     const current = roomRepository.get(roomCode);
     // Question changée, partie finie ou relancée entre-temps : ce « go » est périmé
     if (!current?.game || current.gameState !== 'playing' || current.game.goAt !== goAt) return;
+    if (current.pause) return;
     // Réponses déjà validées pour cette question : ne pas relancer un chrono qui les validerait à nouveau
     if (current.game.validatedAnswers?._validated) return;
     // Le chrono serveur part maintenant (startedAt), pas pendant la transition
@@ -318,16 +391,23 @@ export function maybeStartQuestion(io, roomCode, room, { force = false, readyWai
     // Les retardataires (extrait pas encore chargé) partent avec le même chrono que les
     // autres : leur échéance est celle de la salle, pas « maintenant + durée » (F-03)
     const now = Date.now();
+    const lateSync = {
+      startedAt: goAt,
+      durationMs: current.game.durationMs,
+      timeRemainingMs: Math.max(0, goAt + current.game.durationMs - now),
+      serverTime: now,
+      questionIndex: current.game.questionIndex
+    };
     for (const player of current.players) {
       if (!player.connected || !player.socketId || current.game.readyPlayers.has(player.id)) continue;
-      io.to(player.socketId).emit('game:sync', {
-        startedAt: goAt,
-        durationMs: current.game.durationMs,
-        timeRemainingMs: Math.max(0, goAt + current.game.durationMs - now),
-        serverTime: now,
-        questionIndex: current.game.questionIndex
-      });
+      io.to(player.socketId).emit('game:sync', lateSync);
     }
+    // L'écran en retard rattrape aussi le chrono de la salle
+    if (current.screen?.connected && current.screen.socketId && current.game.screenReady !== true) {
+      io.to(current.screen.socketId).emit('game:sync', lateSync);
+    }
+    // L'animateur lit la réponse pendant que la salle cherche (DR-10)
+    emitAnimatorAnswer(io, current);
   };
 
   const delay = goAt - GO_LEAD_MS - now;
@@ -347,21 +427,98 @@ export function maybeStartQuestion(io, roomCode, room, { force = false, readyWai
 function armReadyWait(io, roomCode, room, readyWaitMs) {
   const game = room.game;
   if (!readyWaitMs || game.readyWaitIndex === game.questionIndex) return;
-  if (!room.players.some(p => p.connected && game.readyPlayers.has(p.id))) return;
+  if (!readyStatus(room).someoneReady) return;
   const questionIndex = game.questionIndex;
   game.readyWaitIndex = questionIndex;
+  // Une pause périme ce minuteur (F-05) : le resume en pose un neuf
+  const seq = (game.readyWaitSeq ?? 0) + 1;
+  game.readyWaitSeq = seq;
   game.readyDeadlineAt = Date.now() + readyWaitMs;
   roomRepository.update(roomCode, room);
   const timer = setTimeout(safeTimerCallback('game:ready:wait', () => {
     const current = roomRepository.get(roomCode);
     // Même partie, même question, toujours en attente : on part sans les retardataires
     if (current?.game !== game || game.questionIndex !== questionIndex || game.goAt) return;
-    if (game.validatedAnswers?._validated) return;
+    if (game.validatedAnswers?._validated || game.readyWaitSeq !== seq || current.pause) return;
     console.log('[game:ready] ⏱️ Attente plafonnée écoulée, départ sans les retardataires', { roomCode, questionIndex });
     maybeStartQuestion(io, roomCode, current, { force: true, readyWaitMs });
   }), readyWaitMs);
   // Ne retient pas le processus (arrêt du serveur, fin des tests)
   timer.unref?.();
+}
+
+/**
+ * Met la partie en pause (F-05) : le minuteur de la phase en cours (attente du « go »,
+ * devinette ou révélation) est annulé et son temps restant gardé. Raison `host` ou
+ * `screen-lost` ; une pause de l'hôte devient `screen-lost` si l'écran tombe ensuite.
+ * Renvoie true si quelque chose a changé.
+ */
+export function pauseGame(io, roomCode, room, reason) {
+  if (!room?.game || room.gameState !== 'playing') return false;
+  if (room.pause) {
+    if (room.pause.reason === reason || reason !== 'screen-lost') return false;
+    room.pause.reason = reason;
+  } else {
+    const game = room.game;
+    const now = Date.now();
+    let phase;
+    let remainingMs;
+    if (game.validatedAnswers?._validated) {
+      phase = 'reveal';
+      remainingMs = Math.max(0, (game.revealEndsAt ?? now) - now);
+    } else if (game.startedAt) {
+      phase = 'guess';
+      remainingMs = Math.max(0, game.startedAt + game.durationMs - now);
+    } else {
+      // Avant le « go » : on oublie un départ planifié, le resume le relancera
+      phase = 'waiting';
+      remainingMs = game.durationMs;
+      game.goAt = null;
+      game.readyWaitIndex = null;
+      game.readyWaitSeq = (game.readyWaitSeq ?? 0) + 1;
+    }
+    roomRepository.clearGameTimer(roomCode);
+    room.pause = { reason, since: now, phase, remainingMs };
+  }
+  room.updatedAt = Date.now();
+  roomRepository.update(roomCode, room);
+  io.to(roomCode).emit('game:paused', pausedPayload(room));
+  broadcastRoomState(io, roomCode, room);
+  return true;
+}
+
+/**
+ * Reprend la partie (F-05) : le minuteur repart avec le temps restant, et l'instant de
+ * départ de la phase est recalé (le temps passé en pause ne compte pas, points compris).
+ */
+export function resumeGame(io, roomCode, room) {
+  if (!room?.game || room.gameState !== 'playing' || !room.pause) return false;
+  const { phase, remainingMs } = room.pause;
+  const game = room.game;
+  const now = Date.now();
+  room.pause = null;
+
+  if (phase === 'guess') {
+    game.startedAt = now + remainingMs - game.durationMs;
+    roomRepository.update(roomCode, room);
+    scheduleNextQuestionTimer(io, roomCode, room);
+  } else if (phase === 'reveal') {
+    game.revealEndsAt = now + remainingMs;
+    roomRepository.update(roomCode, room);
+    scheduleRevealTimer(io, roomCode, room, remainingMs);
+  }
+
+  io.to(roomCode).emit('game:resumed', { questionIndex: game.questionIndex, remainingMs });
+  if (game.startedAt) {
+    io.to(roomCode).emit('game:sync', buildSyncPayload(room));
+  }
+  if (phase === 'waiting') {
+    roomRepository.update(roomCode, room);
+    // Attente du « go » relancée normalement
+    if (maybeStartQuestion(io, roomCode, room)) return true;
+  }
+  broadcastRoomState(io, roomCode, room);
+  return true;
 }
 
 export function setupGameHandlers(socket, io) {
@@ -583,6 +740,16 @@ export function setupGameHandlers(socket, io) {
       socketId: socket.id
     });
 
+    // L'écran de salon (N-03) : la salle attend aussi qu'il ait chargé l'extrait
+    if (isScreenSocket(room, socket.id)) {
+      room.game.screenReady = true;
+      roomRepository.update(roomCode, room);
+      if (!maybeStartQuestion(io, roomCode, room)) {
+        broadcastRoomState(io, roomCode, room);
+      }
+      return;
+    }
+
     const player = findPlayerBySocketId(room, socket.id);
     if (!player) {
       console.log('[game:ready] Joueur non trouvé par socketId', { 
@@ -622,10 +789,11 @@ export function setupGameHandlers(socket, io) {
     }
 
     const room = roomRepository.get(roomCode);
-    if (!room) return;
+    if (!room || room.pause) return;
 
     const player = findPlayerBySocketId(room, socket.id);
-    if (!player) return;
+    // L'animateur ne joue pas (DR-10)
+    if (!player || isAnimator(player)) return;
 
     // Stocker la réponse sans la valider (validation à la fin du guess)
     const result = storeAnswer(room, socket.id, safeAnswer, safeFields);
@@ -653,9 +821,9 @@ export function setupGameHandlers(socket, io) {
     }
 
     const room = roomRepository.get(roomCode);
-    if (!room?.game) return;
+    if (!room?.game || room.pause) return;
     const player = findPlayerBySocketId(room, socket.id);
-    if (!player) return;
+    if (!player || isAnimator(player)) return;
 
     const questionIndex = room.game.questionIndex;
     const result = submitGuess(room, player.id, safeText, field ?? null);
@@ -750,14 +918,14 @@ export function setupGameHandlers(socket, io) {
       return;
     }
 
-    // Vérifier que la partie est toujours en cours
-    if (room.gameState !== 'playing') {
+    // Vérifier que la partie est toujours en cours, et pas en pause (F-05)
+    if (room.gameState !== 'playing' || room.pause) {
       return;
     }
 
-
     const player = findPlayerBySocketId(room, socket.id);
-    if (!player) {
+    // L'animateur ne vote pas (DR-10)
+    if (!player || isAnimator(player)) {
       return;
     }
 
@@ -801,11 +969,71 @@ export function setupGameHandlers(socket, io) {
       sendError(socket, 'UNAUTHORIZED', 'Seul l\'hôte peut passer à la question suivante');
       return;
     }
-    if (room.gameState !== 'playing' || !room.game) return;
+    if (room.gameState !== 'playing' || !room.game || room.pause) return;
 
-    // Question suivante tout de suite (outil d'hôte ; à la révélation, le « Suivant » de
-    // l'hôte passe par game:skip-vote, où sa voix décide)
+    // Question suivante tout de suite, quelle que soit la règle (outil d'hôte et
+    // d'animateur ; à la révélation, le « Suivant » d'un hôte joueur peut aussi passer
+    // par game:skip-vote, où sa voix décide)
     advanceQuestion(io, roomCode, room);
+  }));
+
+  // Pause de l'hôte (F-05)
+  socket.on('game:pause', withPayload(socket, 'game:pause', ({ roomCode }) => {
+    if (!isValidRoomCode(roomCode)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) {
+      sendError(socket, 'ROOM_NOT_FOUND', 'Salon introuvable');
+      return;
+    }
+    if (!isHost(room, socket.id)) {
+      sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte met la partie en pause');
+      return;
+    }
+    if (room.gameState !== 'playing' || !room.game || room.pause) return;
+    pauseGame(io, roomCode, room, 'host');
+  }));
+
+  // Reprise (F-05) : refusée tant que l'écran perdu n'est pas revenu (ou retiré)
+  socket.on('game:resume', withPayload(socket, 'game:resume', ({ roomCode }) => {
+    if (!isValidRoomCode(roomCode)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) {
+      sendError(socket, 'ROOM_NOT_FOUND', 'Salon introuvable');
+      return;
+    }
+    if (!isHost(room, socket.id)) {
+      sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte reprend la partie');
+      return;
+    }
+    if (!room.pause) return;
+    if (room.pause.reason === 'screen-lost' && room.screen && !room.screen.connected) {
+      sendError(socket, 'SCREEN_LOST', 'L’écran n’est pas revenu : reconnecte-le ou continue sans écran.');
+      return;
+    }
+    resumeGame(io, roomCode, room);
+  }));
+
+  // Révéler tout de suite (DR-10) : même chemin que la fin du chrono
+  socket.on('game:reveal-now', withPayload(socket, 'game:reveal-now', ({ roomCode }) => {
+    if (!isValidRoomCode(roomCode)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) return;
+    if (!isHost(room, socket.id)) {
+      sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte révèle la réponse');
+      return;
+    }
+    if (room.gameState !== 'playing' || !room.game || room.pause) return;
+    if (!room.game.startedAt || room.game.validatedAnswers?._validated) return;
+    endGuessPhase(io, roomCode, room);
   }));
 }
 

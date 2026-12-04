@@ -13,6 +13,7 @@ import { loadPacks, type PackSummary } from '@/services/packService'
 import RoomConnectingState from '@/pages/RoomCreatorPage/ui/RoomConnectingState'
 import RoomPlayersPanel from '@/pages/RoomCreatorPage/ui/RoomPlayersPanel'
 import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
+import ScreenPairPanel from '@/pages/RoomCreatorPage/ui/ScreenPairPanel'
 import RoomInvitePanel from '@/pages/RoomCreatorPage/ui/RoomInvitePanel'
 import SectionHeader from '@/components/common/SectionHeader'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
@@ -95,6 +96,8 @@ export default function RoomCreator({
   const [creationTimeLimit] = useState(timeLimit)
   // Règles de la partie (phase 2) : rapidité par défaut, classique en option
   const [rules, setRules] = useState<GameRules>(DEFAULT_RULES)
+  // L'hôte joue (défaut) ou anime (DR-10)
+  const [hostPlays, setHostPlays] = useState(true)
 
   const [availableQuestionsCount, setAvailableQuestionsCount] = useState<number>(0)
   // 0 = pas encore réglé : le chargement des questions disponibles pose alors le défaut.
@@ -122,6 +125,7 @@ export default function RoomCreator({
         if (saved.questionCount) setQuestionCount(saved.questionCount)
         if (saved.defaultTimeLimit) setTimeLimit(saved.defaultTimeLimit)
         if (saved.rules) setRules(saved.rules)
+        if (saved.hostPlays === false) setHostPlays(false)
         if (Array.isArray(saved.packs)) setSelectedPackIds(saved.packs.map((p) => p.id))
       }
       onRoomReady?.(code)
@@ -192,11 +196,12 @@ export default function RoomCreator({
         categories: selectedCategories,
         packIds: selectedPackIds,
         defaultTimeLimit: timeLimit,
+        hostPlays,
         ...(questionCount > 0 ? { questionCount } : {}),
       })
     }, 150)
     return () => window.clearTimeout(timeoutId)
-  }, [roomCode, rules, selectedCategories, selectedPackIds, timeLimit, questionCount])
+  }, [roomCode, rules, selectedCategories, selectedPackIds, timeLimit, questionCount, hostPlays])
 
   const handleSetName = () => {
     if (!playerName.trim() || !roomCode) return
@@ -315,6 +320,7 @@ export default function RoomCreator({
         categories: selectedCategories,
         packIds: selectedPackIds,
         rules,
+        hostPlays,
       })
     } catch (err) {
       console.error('Erreur au démarrage de la partie :', err)
@@ -331,6 +337,8 @@ export default function RoomCreator({
     if (!usesPacks && selectedCategories.length === 0) return 'Choisis au moins un thème'
     if (!currentPlayerName) return 'Vous devez définir votre nom pour démarrer'
     if (players.length === 0) return "Attendez qu'au moins un joueur rejoigne"
+    if (!hostPlays && players.filter((p) => !p.isHost).length === 0)
+      return 'Pour animer, il faut au moins un joueur'
     if (availableQuestionsCount === 0) return 'Aucune question disponible'
     return null
   }
@@ -363,7 +371,12 @@ export default function RoomCreator({
           shareLink={shareLink}
           copied={copied}
           onCopyLink={handleCopyLink}
-          extra={inviteExtra?.(roomCode)}
+          extra={
+            <>
+              {inviteExtra?.(roomCode)}
+              <ScreenPairPanel roomCode={roomCode} />
+            </>
+          }
         />
 
         <RoomPlayersPanel
@@ -396,6 +409,7 @@ export default function RoomCreator({
             (usesPacks || selectedCategories.length > 0) &&
             !!currentPlayerName &&
             players.length > 0 &&
+            (hostPlays || players.some((p) => !p.isHost)) &&
             availableQuestionsCount > 0
           }
           startError={getStartError()}
@@ -403,6 +417,8 @@ export default function RoomCreator({
           isStarting={isStartingGame}
           rules={rules}
           onRulesChange={setRules}
+          hostPlays={hostPlays}
+          onHostPlaysChange={setHostPlays}
         />
       </div>
 

@@ -1,0 +1,182 @@
+import styles from '@/pages/ScreenPage/ScreenPage.module.scss'
+import { useEffect, useState } from 'react'
+import { Pause, TvMinimal } from 'lucide-react'
+import MediaPlayer from '@/components/media/MediaPlayer'
+import { LogoMark } from '@/components/common/Logo'
+import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
+import { TIMING } from '@/services/gameService'
+import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
+import type { ScreenPlayer } from '@/pages/ScreenPage/useScreenSession'
+
+/** Horloge de l'écran : un rendu par quart de seconde suffit à un chrono en secondes */
+function useNow(active: boolean) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (!active) return
+    const id = window.setInterval(() => setNow(Date.now()), 250)
+    return () => window.clearInterval(id)
+  }, [active])
+  return now
+}
+
+function PlayerChips({ players, foundIds }: { players: ScreenPlayer[]; foundIds?: string[] }) {
+  return (
+    <ul className={styles.players}>
+      {rankPlayers(players).map((p) => (
+        <li
+          key={p.id}
+          className={styles.player}
+          data-found={foundIds?.includes(p.id) ? 'true' : undefined}
+          data-away={p.connected === false ? 'true' : undefined}
+        >
+          <span aria-hidden="true">{p.avatar}</span>
+          <span className={styles.playerName}>{p.name}</span>
+          <span className={styles.playerScore}>{p.score}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/**
+ * `/ecran` : la télé du salon (N-03). Hors coquille, sombre, lisible à 3 mètres :
+ * le code à saisir, puis les joueurs, l'extrait (le son est ici), qui a trouvé,
+ * la réponse, le podium.
+ */
+export default function ScreenPage() {
+  const { code, roomCode, stage, players, round, paused, error, mediaReady } = useScreenSession()
+  const now = useNow(stage === 'game' || stage === 'code')
+
+  useEffect(() => {
+    document.title = 'Écran du salon · IozyTest'
+  }, [])
+
+  if (stage === 'code') {
+    const minutes = code ? Math.max(1, Math.round((code.expiresAt - now) / 60000)) : null
+    return (
+      <main className={`dark-theme ${styles.screen}`} data-testid="screen-page">
+        <div className={styles.brand}>
+          <LogoMark size={40} />
+          <span>
+            iozy<span className={styles.brandAccent}>test</span>
+          </span>
+        </div>
+        <div className={styles.center}>
+          <TvMinimal size={64} aria-hidden="true" className={styles.icon} />
+          <p className={styles.lead}>Dans le salon, sur le téléphone de l’hôte : « Écran de salon »</p>
+          <p className={styles.code} data-testid="screen-code" aria-live="polite">
+            {code ? code.code.split('').join(' ') : '· · · ·'}
+          </p>
+          {minutes !== null && (
+            <p className={styles.detail}>
+              Valable encore {minutes} min, un nouveau code viendra tout seul.
+            </p>
+          )}
+          {error && <p className={styles.detail}>{error}</p>}
+        </div>
+      </main>
+    )
+  }
+
+  if (stage === 'end') {
+    const podium = rankPlayers(players).slice(0, 3)
+    return (
+      <main className={`dark-theme ${styles.screen}`} data-testid="screen-page">
+        <div className={styles.center}>
+          <p className={styles.kicker}>Fin de la partie</p>
+          <ol className={styles.podium}>
+            {podium.map((p, i) => (
+              <li key={p.id} className={styles.podiumStep} data-rank={i + 1}>
+                <span className={styles.podiumRank}>{i + 1}</span>
+                <span className={styles.podiumAvatar} aria-hidden="true">
+                  {p.avatar}
+                </span>
+                <span className={styles.podiumName}>{p.name}</span>
+                <span className={styles.playerScore}>{p.score}</span>
+              </li>
+            ))}
+          </ol>
+          <p className={styles.detail}>Salon {roomCode} · l’hôte relance quand il veut.</p>
+        </div>
+      </main>
+    )
+  }
+
+  if (stage === 'lobby' || !round.question) {
+    const playing = players.filter((p) => !p.isAnimator)
+    return (
+      <main className={`dark-theme ${styles.screen}`} data-testid="screen-page">
+        <div className={styles.brand}>
+          <LogoMark size={40} />
+          <span>Salon {roomCode}</span>
+        </div>
+        <div className={styles.center}>
+          <p className={styles.kicker}>Écran relié</p>
+          <p className={styles.lead}>
+            {playing.length === 0
+              ? 'En attente des joueurs…'
+              : `${playing.length} joueur${playing.length > 1 ? 's' : ''} dans le salon`}
+          </p>
+          <PlayerChips players={players} />
+          <p className={styles.detail}>Le son de la partie sortira ici.</p>
+        </div>
+      </main>
+    )
+  }
+
+  const left = secondsLeft(round, now)
+  const question = round.question
+  const playing = players.filter((p) => !p.isAnimator)
+  return (
+    <main className={`dark-theme ${styles.screen} ${styles.game}`} data-testid="screen-page">
+      <header className={styles.gameHeader}>
+        <span>
+          Extrait {round.questionIndex + 1} sur {round.total}
+        </span>
+        <span className={styles.timer} data-testid="screen-timer">
+          {round.waitingForGo ? '…' : left !== null ? `${left} s` : ''}
+        </span>
+      </header>
+
+      <div className={styles.stage} data-reveal={round.isReveal ? 'true' : undefined}>
+        <MediaPlayer
+          key={`${round.questionIndex}-${question.mediaUrl}`}
+          type={question.type}
+          mediaUrl={question.mediaUrl}
+          autoPlay={!round.waitingForGo}
+          showVideo={round.isReveal}
+          restartVideo={false}
+          timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
+          shouldPause={round.waitingForGo || paused !== null}
+          onMediaReady={mediaReady}
+          startSeconds={getQuestionStartTime(question)}
+          startFraction={question.startFraction}
+          mediaDuration={getQuestionPlayableEnd(question)}
+        />
+        {round.waitingForGo && <p className={styles.overlayText}>Ça commence…</p>}
+      </div>
+
+      <footer className={styles.gameFooter}>
+        {round.isReveal && round.revealedAnswer ? (
+          <p className={styles.answer} data-testid="screen-answer">
+            {round.revealedAnswer}
+          </p>
+        ) : (
+          <p className={styles.lead}>
+            {round.foundIds.length} sur {playing.length} ont trouvé
+          </p>
+        )}
+        <PlayerChips players={players} foundIds={round.foundIds} />
+      </footer>
+
+      {paused && (
+        <div className={styles.pause} role="status" data-testid="screen-paused">
+          <Pause size={72} aria-hidden="true" />
+          <p className={styles.lead}>
+            {paused === 'screen-lost' ? 'L’écran revient…' : 'Pause'}
+          </p>
+        </div>
+      )}
+    </main>
+  )
+}

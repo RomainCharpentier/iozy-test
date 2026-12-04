@@ -13,6 +13,9 @@ import { useMediaMuted } from '@/hooks/useMediaMuted'
 import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggestions'
 import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
+import { useRoomControl } from '@/pages/GamePage/useRoomControl'
+import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
+import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
 import type { Category, Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
@@ -57,6 +60,26 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   })
   // Fin de partie (phase 3) : récapitulatif, soirée, contestations
   const endOfGame = useEndOfGame({ roomCode: roomCode ?? null, enabled: true })
+  // Phase 6 : écran du salon, pause, animateur
+  const control = useRoomControl({ roomCode: roomCode ?? null, playerId: getPlayerId() })
+  // Pause : les ticks du chrono s'arrêtent ; à la reprise, le début de phase est décalé
+  // de la durée de la pause (game:sync réaligne ensuite le guess sur le serveur)
+  const pausedRef = useRef(false)
+  const pausedAtRef = useRef<number | null>(null)
+  useEffect(() => {
+    const paused = control.pause !== null
+    if (paused && !pausedRef.current) {
+      pausedRef.current = true
+      pausedAtRef.current = Date.now()
+    } else if (!paused && pausedRef.current) {
+      pausedRef.current = false
+      if (pausedAtRef.current !== null && phaseStartTimeRef.current !== null) {
+        phaseStartTimeRef.current += Date.now() - pausedAtRef.current
+      }
+      pausedAtRef.current = null
+      timerTickRef.current?.()
+    }
+  }, [control.pause])
   // Durée du reveal annoncée par le serveur (A-05 : 8 s fixes)
   const [revealSeconds, setRevealSeconds] = useState<number | undefined>(undefined)
   // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
@@ -425,7 +448,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
       setIsRevealPhase(initialRemaining === 0)
 
       const updateTimer = () => {
-        if (gameEndedRef.current) {
+        if (gameEndedRef.current || pausedRef.current) {
           return
         }
 
@@ -482,7 +505,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
 
     // Calculer depuis startedAt (chrono lancé par le média, ou repli du « go »)
     const updateTimer = () => {
-      if (gameEndedRef.current) {
+      if (gameEndedRef.current || pausedRef.current) {
         return
       }
 
@@ -1047,7 +1070,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
 
       // Redémarrer le timer avec la logique de reveal
       const updateRevealTimer = () => {
-        if (gameEndedRef.current) {
+        if (gameEndedRef.current || pausedRef.current) {
           return
         }
 
@@ -1476,6 +1499,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
           onToggleMute={toggleMediaMuted}
           onQuit={() => setShowQuitConfirm(true)}
           isGameEnded={showScore}
+          onPause={isHost && !control.isAnimator && !control.pause ? control.pauseGame : undefined}
         />
 
         {/* Main: Zone media/waveform centrée */}
@@ -1495,9 +1519,30 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 onQuit={() => setShowQuitConfirm(true)}
                 onSoundPlayed={handleScoreSoundPlayed}
               />
+            ) : control.isAnimator ? (
+              <AnimatorPanel
+                questionIndex={currentQuestionIndex}
+                totalQuestions={gameQuestions.length}
+                timeRemaining={timeRemaining}
+                isRevealPhase={isRevealPhase}
+                waitingForGo={waitingForGo}
+                answer={control.animatorAnswer}
+                revealedAnswer={currentRevealedAnswer}
+                foundCount={speed.isSpeed ? speed.foundPlayerIds.length : correctPlayers.size}
+                playerCount={Math.max(0, gamePlayers.length - 1)}
+                paused={control.pause !== null}
+                onPause={control.pauseGame}
+                onResume={control.resumeGame}
+                onReveal={control.revealNow}
+                onNext={control.nextQuestion}
+                onReady={handleMediaReady}
+                onStart={handleMediaStart}
+              />
             ) : (
               <RoundScreen
                 question={currentQuestion}
+                mediaOnScreen={control.screenConnected}
+                paused={control.pause !== null}
                 speed={speed}
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
@@ -1545,6 +1590,15 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
             )}
           </div>
         </div>
+
+        {control.pause && !showScore && (
+          <PauseOverlay
+            pause={control.pause}
+            isHost={isHost}
+            onResume={control.resumeGame}
+            onContinueWithoutScreen={control.continueWithoutScreen}
+          />
+        )}
 
         {/* Sortie confirmée : room:leave puis retour à l'accueil (barre du haut et écran de fin) */}
         <QuitGameDialog
