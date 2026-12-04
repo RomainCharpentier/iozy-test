@@ -23,6 +23,8 @@ import AvatarPicker from '@/components/common/AvatarPicker'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ProgressSection from '@/pages/ProfilePage/ui/ProgressSection'
 import AvatarWorkshop from '@/pages/ProfilePage/ui/AvatarWorkshop'
+import CharacterWorkshop from '@/pages/ProfilePage/ui/CharacterWorkshop'
+import type { CharacterSpec } from '@/components/character/parts'
 
 type Mode = 'login' | 'signup'
 
@@ -73,7 +75,7 @@ function AccountForm({ avatar }: { avatar: string }) {
       />
       <p className={styles.pitch} data-testid="account-pitch">
         Avec un compte, chaque partie rapporte de l’expérience : monte de niveau, décroche des
-        succès et débloque des personnages, des fonds, des cadres et des titres pour ton avatar.
+        succès et débloque de quoi habiller ton personnage : coiffures, couleurs, tenues, accessoires, titres.
       </p>
       <div className={styles.modes} role="tablist" aria-label="Compte">
         <button
@@ -211,6 +213,17 @@ export default function ProfilePage() {
     }
   }
 
+  const saveCharacter = async (spec: CharacterSpec | null) => {
+    try {
+      await update({ look: { character: spec } })
+      toast.success(spec ? 'Personnage enregistré.' : 'Ton emoji est de retour.')
+      return true
+    } catch (caught) {
+      toast.error(accountErrorOf(caught).message)
+      return false
+    }
+  }
+
   const saveName = async () => {
     const trimmed = name.trim()
     if (!account) {
@@ -266,6 +279,24 @@ export default function ProfilePage() {
         )}
       </header>
 
+      {account && progress?.character && (
+        <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-character">
+          <SectionHeader
+            title={<span id="profile-character">Ton personnage</span>}
+            subtitle={
+              account.look?.character
+                ? 'Il te représente en partie : dans la liste, sur scène et sur le podium.'
+                : 'Habille-le, puis adopte-le : il remplacera ton emoji en partie.'
+            }
+          />
+          <CharacterWorkshop
+            progress={progress}
+            current={account.look?.character ?? null}
+            onSave={saveCharacter}
+          />
+        </section>
+      )}
+
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-me">
         <SectionHeader
           title={<span id="profile-me">Ton nom et ton avatar</span>}
@@ -318,6 +349,7 @@ export default function ProfilePage() {
           <AvatarWorkshop
             progress={progress}
             avatar={avatar}
+            hasCharacter={Boolean(account.look?.character)}
             onPickAvatar={(emoji) => void pickAvatar(emoji)}
             onPickLook={(slot, id) => void pickLook(slot, id)}
           />

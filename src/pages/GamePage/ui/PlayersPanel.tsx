@@ -106,6 +106,13 @@ export default function PlayersPanel({
                 avatar={player.avatar}
                 name={player.name}
                 look={player.look}
+                expression={
+                  hasFound || isCorrect || (isRevealPhase && isPlayerCorrect)
+                    ? 'joie'
+                    : isRevealPhase && isValidated
+                      ? 'triste'
+                      : undefined
+                }
               />
               <div className={gameStyles.gameInterfacePlayerInfo}>
                 <div className={gameStyles.gameInterfacePlayerName}>{player.name}</div>

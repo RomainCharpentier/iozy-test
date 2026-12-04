@@ -72,3 +72,23 @@
   line-height: 1;
   pointer-events: none;
 }
+
+/* Personnage 2D : sa tête remplit la pastille, sur un fond par défaut s'il n'en a pas choisi */
+.look[data-character] {
+  overflow: hidden;
+  padding: 0;
+  font-size: inherit;
+}
+.look[data-character]:not([data-bg]) {
+  background: var(--iozy-surface2);
+}
+/* Le cadre est une ombre portée : la garder visible malgré overflow hidden */
+.look[data-character][data-frame] {
+  overflow: visible;
+}
+.face {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}

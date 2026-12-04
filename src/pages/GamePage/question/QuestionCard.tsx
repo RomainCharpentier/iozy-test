@@ -1,5 +1,5 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react'
 import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
@@ -66,6 +66,8 @@ interface QuestionCardProps {
   speed?: SpeedRound
   /** Durée de la révélation annoncée par le serveur (8 s, A-05) */
   revealDurationSeconds?: number
+  /** La scène des joueurs (personnages), entre l'extrait et la réponse */
+  stage?: ReactNode
 }
 
 /** Ce que le serveur révèle des champs d'une question, et le résultat du joueur local */
@@ -107,6 +109,7 @@ export default function QuestionCard({
   selfId,
   speed,
   revealDurationSeconds: serverRevealSeconds,
+  stage,
 }: QuestionCardProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
 
@@ -476,6 +479,8 @@ export default function QuestionCard({
           </>
         )}
       </div>
+
+      {stage}
 
       <div className={gameStyles.gameInterfaceAnswer}>
         <AnswerInput

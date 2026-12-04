@@ -5,9 +5,10 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
 import {
-  XP, applyGame, checkLook, emptyProgress, gameSummaryFor, isBaseAllowed, isGatedBase, levelOf,
+  DEFAULT_LOOK, XP, applyGame, checkLook, emptyProgress, gameSummaryFor, isBaseAllowed, isGatedBase, levelOf,
   levelProgress, normalizeProgress, toPublicLook, toPublicProgress, xpForLevel,
 } from './progress.js'
+import { DEFAULT_CHARACTER } from './character.js'
 
 const summary = (over = {}) => ({
   extracts: 2, found: 0, fastFinds: 0, bestMs: null, foundByCategory: {},
@@ -121,10 +122,10 @@ describe('Avatar', () => {
     assert.strictEqual(toPublicLook(null), null)
     assert.strictEqual(toPublicLook({ bg: 'aucun' }), null)
     assert.deepStrictEqual(toPublicLook({ bg: 'cyan', frame: 'or', accessory: 'couronne', title: 'champion' }), {
-      bg: 'cyan', frame: 'or', accessory: '👑', title: 'Champion',
+      bg: 'cyan', frame: 'or', accessory: '👑', title: 'Champion', character: null,
     })
     assert.deepStrictEqual(toPublicLook({ bg: 'bidon', accessory: 'bidon', title: 'eclair' }), {
-      bg: 'aucun', frame: 'aucun', accessory: null, title: 'Éclair',
+      bg: 'aucun', frame: 'aucun', accessory: null, title: 'Éclair', character: null,
     })
   })
 
@@ -141,3 +142,44 @@ describe('Avatar', () => {
     assert.strictEqual(view.look.frame, 'aucun')
   })
 })
+
+describe('Personnage 2D', () => {
+  const lvl = n => ({ ...emptyProgress(), xp: xpForLevel(n) });
+
+  test('création : pièces libres, cases absentes par défaut', () => {
+    const { look } = checkLook({ character: { hair: 'long', skin: 'cacao' } }, null, emptyProgress());
+    assert.deepStrictEqual(look.character, { ...DEFAULT_CHARACTER, hair: 'long', skin: 'cacao' });
+  });
+
+  test('verrouillé refusé avec l’indice, inconnu refusé, case inconnue refusée', () => {
+    assert.deepStrictEqual(checkLook({ character: { hairColor: 'rose' } }, null, emptyProgress()), { error: 'Pas encore débloqué : Niveau 2.' });
+    assert.deepStrictEqual(checkLook({ character: { headwear: 'couronne' } }, null, lvl(20)), { error: 'Pas encore débloqué : Succès « Champion ».' });
+    assert.ok(checkLook({ character: { hair: 'crete' } }, null, lvl(20)).error);
+    assert.ok(checkLook({ character: { nez: 'long' } }, null, lvl(20)).error);
+    assert.ok(checkLook({ character: 'long' }, null, lvl(20)).error);
+    assert.ok(checkLook({ character: { hairColor: 'rose' } }, null, lvl(2)).look);
+  });
+
+  test('une pièce déjà portée reste portable ; null revient à l’emoji', () => {
+    const current = { ...DEFAULT_LOOK, character: { ...DEFAULT_CHARACTER, hairColor: 'rose' } };
+    const { look } = checkLook({ character: { hair: 'carre', hairColor: 'rose' } }, current, emptyProgress());
+    assert.strictEqual(look.character.hairColor, 'rose');
+    assert.strictEqual(checkLook({ character: null }, current, emptyProgress()).look.character, undefined);
+  });
+
+  test('public : le personnage complet, même sans fond ni cadre ; abîmé → complété', () => {
+    const pub = toPublicLook({ character: { hair: 'pique', skin: 'inconnu' } });
+    assert.strictEqual(pub.character.hair, 'pique');
+    assert.strictEqual(pub.character.skin, DEFAULT_CHARACTER.skin);
+    assert.strictEqual(toPublicLook({ character: 'x' }), null);
+  });
+
+  test('vue Profil : catalogue du personnage ; une montée de niveau annonce ses pièces', () => {
+    const view = toPublicProgress(emptyProgress(), null);
+    assert.strictEqual(view.look.character, null);
+    const rose = view.character.hairColor.find(i => i.id === 'rose');
+    assert.deepStrictEqual([rose.unlocked, rose.hint], [false, 'Niveau 2']);
+    const { gained } = applyGame({ ...emptyProgress(), xp: 95 }, { extracts: 1, found: 0, fastFinds: 0, bestMs: null, foundByCategory: {}, rank: 1, players: 1, score: 0, teamWin: false });
+    assert.ok(gained.unlocked.some(u => u.slot === 'hairColor' && u.id === 'rose'));
+  });
+});

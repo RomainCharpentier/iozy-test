@@ -7,8 +7,11 @@
  *
  * Progress = { xp, games, wins, podiums, found, fastFinds, perfectGames, teamWins,
  *              bestMs, foundByCategory: { [thème]: n }, achievements: { [id]: date ISO } }
- * Look     = { bg, frame, accessory, title } (ids du catalogue ; null = rien)
+ * Look     = { bg, frame, accessory, title, character? } (ids du catalogue ; `character` :
+ *            le personnage 2D, voir `character.js` ; absent = l'emoji du compte)
  */
+
+import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, findCharacterItem, normalizeCharacter } from './character.js';
 
 /** Une trouvaille « rapide » (succès Réflexes) et « éclair » */
 export const FAST_MS = 3000;
@@ -194,7 +197,34 @@ export function checkLook(requested, current, progress) {
     if (!isUnlocked(item, progress)) return { error: `Pas encore débloqué : ${unlockHint(item)}.` };
     look[slot] = item.id;
   }
+  if (requested.character !== undefined) {
+    const checked = checkCharacter(requested.character, look.character, progress);
+    if (checked.error) return checked;
+    if (checked.character) look.character = checked.character;
+    else delete look.character;
+  }
   return { look };
+}
+
+/**
+ * Le personnage demandé (`null` = revenir à l'emoji) : chaque case doit exister et être
+ * débloquée ; les cases absentes gardent `current`, sinon le personnage par défaut.
+ */
+export function checkCharacter(requested, current, progress) {
+  if (requested === null) return { character: null };
+  if (typeof requested !== 'object' || Array.isArray(requested)) return { error: 'Personnage invalide.' };
+  const character = { ...DEFAULT_CHARACTER, ...(normalizeCharacter(current) || {}) };
+  for (const [slot, id] of Object.entries(requested)) {
+    if (!CHARACTER_SLOTS.includes(slot)) return { error: 'Personnage invalide.' };
+    const item = findCharacterItem(slot, id);
+    if (!item) return { error: 'Personnage invalide.' };
+    // Une pièce déjà portée reste portable (rien ne se reperd), une nouvelle doit être débloquée
+    if (character[slot] !== id && !isUnlocked(item, progress)) {
+      return { error: `Pas encore débloqué : ${unlockHint(item)}.` };
+    }
+    character[slot] = id;
+  }
+  return { character };
 }
 
 /** Ce que les autres voient : ids du fond et du cadre, l'emoji de l'accessoire, le texte du titre */
@@ -207,8 +237,9 @@ export function toPublicLook(look) {
     frame: findItem('frame', full.frame) ? full.frame : 'aucun',
     accessory: accessory?.emoji ?? null,
     title: title && title.id !== 'aucun' ? title.label : null,
+    character: normalizeCharacter(full.character),
   };
-  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.accessory && !pub.title ? null : pub;
+  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.accessory && !pub.title && !pub.character ? null : pub;
 }
 
 function categoriesOf(question) {
@@ -281,8 +312,12 @@ export function applyGame(progressIn, summary, now = new Date().toISOString()) {
   }
 
   const unlocked = [];
-  for (const slot of ['base', ...LOOK_SLOTS]) {
-    for (const item of COSMETICS[slot]) {
+  const shelves = [
+    ...['base', ...LOOK_SLOTS].map(slot => [slot, COSMETICS[slot]]),
+    ...CHARACTER_SLOTS.map(slot => [slot, CHARACTER[slot]]),
+  ];
+  for (const [slot, items] of shelves) {
+    for (const item of items) {
       if (item.unlock && !isUnlocked(item, before) && isUnlocked(item, p)) {
         unlocked.push({ slot, id: item.id, label: item.label, ...(item.emoji ? { emoji: item.emoji } : {}) });
       }
@@ -297,13 +332,14 @@ export function applyGame(progressIn, summary, now = new Date().toISOString()) {
 /** La vue « Profil » de la progression : niveau, succès, catalogue avec ce qui est débloqué */
 export function toPublicProgress(progressIn, look) {
   const p = normalizeProgress(progressIn);
-  const slot = name => COSMETICS[name].map(item => ({
+  const describe = items => items.map(item => ({
     id: item.id,
     label: item.label,
     ...(item.emoji !== undefined ? { emoji: item.emoji } : {}),
     unlocked: isUnlocked(item, p),
     ...(item.unlock ? { hint: unlockHint(item) } : {}),
   }));
+  const slot = name => describe(COSMETICS[name]);
   return {
     ...levelProgress(p.xp),
     stats: { games: p.games, wins: p.wins, podiums: p.podiums, found: p.found, bestMs: p.bestMs },
@@ -311,6 +347,7 @@ export function toPublicProgress(progressIn, look) {
       id: a.id, name: a.name, description: a.description, unlockedAt: p.achievements[a.id] ?? null,
     })),
     catalog: { base: slot('base'), bg: slot('bg'), frame: slot('frame'), accessory: slot('accessory'), title: slot('title') },
-    look: { ...DEFAULT_LOOK, ...(look || {}) },
+    character: Object.fromEntries(CHARACTER_SLOTS.map(name => [name, describe(CHARACTER[name])])),
+    look: { ...DEFAULT_LOOK, ...(look || {}), character: normalizeCharacter(look?.character) },
   };
 }

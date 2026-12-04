@@ -5,6 +5,8 @@ import { soundManager } from '@/utils/sounds'
 import type { Player } from '@/lib/game/types'
 import { buildPodium, rankLabel, type PodiumStep } from '@/lib/game/podium'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import Character from '@/components/character/Character'
+import { characterOf } from '@/pages/GamePage/ui/Troupe'
 
 interface PodiumProps {
   players: Player[]
@@ -84,11 +86,12 @@ export default function Podium({
       <div className={styles.stepPlayers} aria-hidden="true">
         {step.players.map((player) => (
           <div key={player.id} className={styles.stepPlayer}>
-            <PlayerAvatar
-              className={styles.avatar}
-              avatar={player.avatar}
-              name={player.name}
-              look={player.look}
+            {/* Le podium montre les personnages en pied : le premier lève les bras */}
+            <Character
+              spec={characterOf(player)}
+              expression={step.rank === 1 ? 'joie' : step.rank === 2 ? 'malice' : 'neutre'}
+              pose={step.rank === 1 ? 'victoire' : step.rank === 2 ? 'salut' : 'repos'}
+              className={styles.figure}
             />
             <span className={styles.stepName}>{nameOf(player)}</span>
             {player.look?.title && <span className={styles.stepTitle}>{player.look.title}</span>}

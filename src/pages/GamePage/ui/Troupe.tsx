@@ -1,0 +1,133 @@
+import styles from '@/pages/GamePage/ui/Troupe.module.scss'
+import Character from '@/components/character/Character'
+import {
+  characterFromSeed,
+  type CharacterSpec,
+  type Expression,
+  type Pose,
+} from '@/components/character/parts'
+import { formatFoundAt } from '@/lib/game/rules'
+import type { Player } from '@/lib/game/types'
+
+/** Au-delà, la scène ne montre que les têtes (et passe sur deux rangées) */
+export const TROUPE_FULL_BODY_MAX = 8
+
+export type BubbleTone = 'found' | 'wait' | 'ok' | 'ko' | 'none'
+
+export interface ActorState {
+  expression: Expression
+  pose: Pose
+  bubble: string | null
+  tone: BubbleTone
+  points: number | null
+}
+
+export interface TroupeRound {
+  isRevealPhase: boolean
+  /** Rapidité : qui a trouvé pendant la devinette */
+  foundPlayerIds: string[]
+  /** Classique : qui a envoyé une réponse */
+  answeredPlayers: Set<string>
+  /** Après validation : réponse tapée, juste ou fausse, points et instant (rapidité) */
+  playerAnswers: Record<string, string>
+  validatedAnswers: Record<string, boolean>
+  roundPoints?: Record<string, number>
+  foundAt?: Record<string, number>
+}
+
+/**
+ * Ce que fait un personnage à un instant de la manche. Pendant la devinette, jamais la
+ * réponse : seulement « Trouvé » ou « Réponse envoyée » (même règle que le classement).
+ * Au reveal, ce qu'il a tapé (déjà diffusé par `game:answers-validated`) et son visage.
+ */
+export function actorStateOf(playerId: string, round: TroupeRound): ActorState {
+  if (!round.isRevealPhase) {
+    if (round.foundPlayerIds.includes(playerId)) {
+      return { expression: 'joie', pose: 'salut', bubble: 'Trouvé !', tone: 'found', points: null }
+    }
+    if (round.answeredPlayers.has(playerId)) {
+      return { expression: 'malice', pose: 'repos', bubble: 'Réponse envoyée', tone: 'wait', points: null }
+    }
+    return { expression: 'neutre', pose: 'repos', bubble: null, tone: 'none', points: null }
+  }
+  const verdict = round.validatedAnswers[playerId]
+  const answer = round.playerAnswers[playerId]?.trim()
+  const points = round.roundPoints?.[playerId] ?? null
+  const at = round.foundAt?.[playerId]
+  if (verdict === true) {
+    return {
+      expression: 'joie',
+      pose: 'victoire',
+      bubble: answer || (typeof at === 'number' ? `Trouvé · ${formatFoundAt(at)}` : 'Trouvé'),
+      tone: 'ok',
+      points,
+    }
+  }
+  if (answer) return { expression: 'triste', pose: 'repos', bubble: answer, tone: 'ko', points }
+  return { expression: 'surpris', pose: 'repos', bubble: null, tone: 'none', points }
+}
+
+/** Le personnage d'un joueur : celui de son compte, sinon un personnage stable tiré de son id */
+export function characterOf(player: Player): CharacterSpec {
+  return player.look?.character ?? characterFromSeed(player.id)
+}
+
+interface TroupeProps extends TroupeRound {
+  players: Player[]
+  selfId?: string
+  questionIndex: number
+}
+
+/**
+ * La scène sous l'extrait : chaque joueur est un personnage debout, qui saute quand il
+ * trouve et réagit au reveal. Décorative pour les lecteurs d'écran : le classement à
+ * côté dit la même chose en texte.
+ */
+export default function Troupe({ players, selfId, questionIndex, ...round }: TroupeProps) {
+  const actors = players.filter((p) => !p.isAnimator)
+  if (actors.length === 0) return null
+  const headsOnly = actors.length > TROUPE_FULL_BODY_MAX
+  return (
+    <div
+      className={styles.troupe}
+      data-heads={headsOnly ? 'true' : undefined}
+      data-testid="troupe"
+      aria-hidden="true"
+    >
+      {actors.map((player) => {
+        const state = actorStateOf(player.id, round)
+        const found = state.tone === 'found' || state.tone === 'ok'
+        return (
+          <div
+            key={player.id}
+            className={styles.actor}
+            data-tone={state.tone}
+            data-self={player.id === selfId ? 'true' : undefined}
+            data-testid="troupe-actor"
+            data-expression={state.expression}
+          >
+            {state.bubble && (
+              <span className={styles.bubble} data-tone={state.tone}>
+                {state.bubble}
+              </span>
+            )}
+            <Character
+              // La clé rejoue le saut à chaque trouvaille
+              key={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}`}
+              spec={characterOf(player)}
+              expression={state.expression}
+              pose={headsOnly ? 'repos' : state.pose}
+              crop={headsOnly ? 'tete' : 'corps'}
+              hop={found}
+              className={styles.body}
+            />
+            <span className={styles.name}>{player.id === selfId ? 'Toi' : player.name}</span>
+            {typeof state.points === 'number' && state.points > 0 && (
+              <span className={styles.points}>+{state.points}</span>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}

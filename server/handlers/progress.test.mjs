@@ -45,7 +45,7 @@ async function go(clients) {
 describe('Progression en fin de partie', () => {
   test('gains au compte, look diffusé, rien pour l’invité', async () => {
     const account = await createAccount({ pseudo: 'Léa', passwordHash: 'scrypt$x$y', avatar: '🦊' })
-    await updateAccount(account.id, { look: { bg: 'rose', frame: 'aucun', accessory: 'aucun', title: 'aucun' } })
+    await updateAccount(account.id, { look: { bg: 'rose', frame: 'aucun', accessory: 'aucun', title: 'aucun', character: { hair: 'couettes', hairColor: 'blond' } } })
     const { token } = await createSession(account.id)
 
     const host = await server.connect()
@@ -57,7 +57,11 @@ describe('Progression en fin de partie', () => {
     await lea.waitFor('room:joined')
     const withLook = await host.waitFor('room:state', s => s.players.some(p => p.id === 'id-Lea' && p.look))
     const leaPublic = withLook.players.find(p => p.id === 'id-Lea')
-    assert.deepStrictEqual(leaPublic.look, { bg: 'rose', frame: 'aucun', accessory: null, title: null })
+    assert.deepStrictEqual(leaPublic.look, {
+      bg: 'rose', frame: 'aucun', accessory: null, title: null,
+      // Le personnage 2D voyage avec le look, complété par les pièces par défaut
+      character: { skin: 'peche', hair: 'couettes', hairColor: 'blond', eyes: 'grands', iris: 'noisette', outfit: 'sweat', cloth: 'rose', headwear: 'aucun', glasses: 'aucun' },
+    })
     assert.strictEqual(leaPublic.avatar, '🦊')
     assert.ok(!JSON.stringify(host.log).includes(account.id), 'jamais l’id du compte')
 

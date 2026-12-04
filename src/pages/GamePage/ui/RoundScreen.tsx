@@ -1,6 +1,7 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import QuestionCard, { type FieldsReveal } from '@/pages/GamePage/question/QuestionCard'
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
+import Troupe from '@/pages/GamePage/ui/Troupe'
 import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
@@ -122,6 +123,20 @@ export default function RoundScreen({
         selfId={selfId}
         speed={speed}
         revealDurationSeconds={revealDurationSeconds}
+        stage={
+          <Troupe
+            players={players}
+            selfId={selfId}
+            questionIndex={currentQuestionIndex}
+            isRevealPhase={isRevealPhase}
+            foundPlayerIds={speed?.isSpeed ? speed.foundPlayerIds : []}
+            answeredPlayers={answeredPlayers}
+            playerAnswers={playerAnswers}
+            validatedAnswers={validatedAnswers}
+            roundPoints={speed?.roundPoints?.points}
+            foundAt={speed?.roundPoints?.foundAt}
+          />
+        }
       />
 
       <div className={gameStyles.gamePlayersPanel}>

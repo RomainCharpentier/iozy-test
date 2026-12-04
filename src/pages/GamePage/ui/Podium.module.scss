@@ -367,3 +367,14 @@
   color: var(--text-secondary);
   font-size: var(--font-size-xs);
 }
+
+/* Le personnage en pied sur sa marche (proportions du dessin : 240 × 300) */
+.figure {
+  width: calc(var(--avatar) * 1.5);
+  aspect-ratio: 240 / 300;
+  filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--vive) 35%, transparent));
+}
+
+.stepPlayers:has(.stepPlayer + .stepPlayer) .figure {
+  width: calc(var(--avatar) * 1.05);
+}

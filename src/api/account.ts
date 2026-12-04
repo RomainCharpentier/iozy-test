@@ -1,5 +1,6 @@
 import { apiRequest } from '@/api/client'
 import type { PlayerLook } from '@/lib/game/types'
+import type { CharacterSlot, CharacterSpec } from '@/components/character/parts'
 
 /** Le compte du jeu tel que le serveur le montre (jamais d'id ni de mot de passe) */
 export interface GameAccount {
@@ -45,7 +46,9 @@ export interface AccountProgress {
   stats: { games: number; wins: number; podiums: number; found: number; bestMs: number | null }
   achievements: Achievement[]
   catalog: Record<'base' | LookSlot, CatalogItem[]>
-  look: LookChoice
+  /** Les pièces du personnage 2D, case par case */
+  character: Record<CharacterSlot, CatalogItem[]>
+  look: LookChoice & { character: CharacterSpec | null }
 }
 
 /** Ce qu'une partie a rapporté (`account:progress`, en fin de partie) */
@@ -54,10 +57,15 @@ export interface ProgressGain {
   levelBefore: number
   level: number
   achievements: { id: string; name: string; description: string }[]
-  unlocked: { slot: 'base' | LookSlot; id: string; label: string; emoji?: string }[]
+  unlocked: { slot: 'base' | LookSlot | CharacterSlot; id: string; label: string; emoji?: string }[]
 }
 
-export type AccountChange = { pseudo?: string; avatar?: string; look?: Partial<LookChoice> }
+export type AccountChange = {
+  pseudo?: string
+  avatar?: string
+  /** `character: null` revient à l'emoji */
+  look?: Partial<LookChoice> & { character?: Partial<CharacterSpec> | null }
+}
 
 type AccountReply = { account: GameAccount }
 

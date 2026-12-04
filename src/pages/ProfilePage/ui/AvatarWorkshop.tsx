@@ -15,6 +15,8 @@ const SLOTS: { slot: LookSlot; label: string }[] = [
 interface AvatarWorkshopProps {
   progress: AccountProgress
   avatar: string
+  /** Avec un personnage 2D, l'emoji et son accessoire ne se voient plus : on les cache */
+  hasCharacter?: boolean
   onPickAvatar: (emoji: string) => void
   onPickLook: (slot: LookSlot, id: string) => void
 }
@@ -64,6 +66,7 @@ function Choice({
 export default function AvatarWorkshop({
   progress,
   avatar,
+  hasCharacter = false,
   onPickAvatar,
   onPickLook,
 }: AvatarWorkshopProps) {
@@ -91,9 +94,10 @@ export default function AvatarWorkshop({
       wide: slot !== 'accessory',
     })),
   ]
+  const shown = hasCharacter ? rows.filter((r) => r.key !== 'base' && r.key !== 'accessory') : rows
   return (
     <div className={styles.workshop} data-testid="avatar-workshop">
-      {rows.map((row) => (
+      {shown.map((row) => (
         <div key={row.key} className={styles.row}>
           <span id={`workshop-${row.key}`} className={styles.rowLabel}>
             {row.label}
@@ -116,6 +120,7 @@ export default function AvatarWorkshop({
                         frame: row.key === 'frame' ? item.id : 'aucun',
                         accessory: null,
                         title: null,
+                        character: progress.look.character,
                       }}
                     />
                   ) : undefined

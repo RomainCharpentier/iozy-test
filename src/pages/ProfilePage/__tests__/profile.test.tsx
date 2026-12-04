@@ -188,7 +188,18 @@ describe('Profil : progression et atelier', () => {
       accessory: [item('aucun', 'Aucun', true, { emoji: null })],
       title: [item('aucun', 'Aucun'), item('premiere-partie', 'Première partie')],
     },
-    look: { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun' },
+    character: {
+      skin: [item('peche', 'Pêche')],
+      hair: [item('court', 'Courts'), item('long', 'Longs'), { ...item('pique', 'En pétard', false), hint: 'Succès « Éclair »' }],
+      hairColor: [item('chatain', 'Châtain'), { ...item('bleu', 'Bleu', false), hint: 'Niveau 3' }],
+      eyes: [item('grands', 'Grands')],
+      iris: [item('noisette', 'Noisette')],
+      outfit: [item('sweat', 'Sweat à capuche')],
+      cloth: [item('rose', 'Rose vif')],
+      headwear: [item('aucun', 'Rien sur la tête')],
+      glasses: [item('aucun', 'Sans lunettes')],
+    },
+    look: { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun', character: null },
   }
 
   afterEach(() => {
@@ -223,6 +234,41 @@ describe('Profil : progression et atelier', () => {
     })
     const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
     expect(JSON.parse(String(patch[1]?.body))).toEqual({ look: { bg: 'rose' } })
+  })
+
+  it('personnage : pièces verrouillées bloquées, prochain palier, « Adopter » l’envoie au compte', async () => {
+    const account = { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 2, look: null }
+    const character = {
+      skin: 'peche', hair: 'long', hairColor: 'chatain', eyes: 'grands', iris: 'noisette',
+      outfit: 'sweat', cloth: 'rose', headwear: 'aucun', glasses: 'aucun',
+    }
+    const fetchMock = mockServer((url, init) => {
+      if (url.endsWith('/api/account/progress')) return reply(200, PROGRESS)
+      if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
+        return reply(200, {
+          account: { ...account, look: { bg: 'aucun', frame: 'aucun', accessory: null, title: null, character } },
+        })
+      }
+      if (url.endsWith('/api/account/me')) return reply(200, { account })
+    })
+    await renderProfile()
+    await screen.findByTestId('character-workshop')
+    expect(screen.getByTestId('character-next').textContent).toMatch(/niveau 3.*Bleu/)
+
+    const spiky = screen.getByRole('radio', { name: 'En pétard — Succès « Éclair »' })
+    expect(spiky.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(spiky)
+    expect(spiky.getAttribute('aria-checked')).toBe('false')
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Longs' }))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Adopter ce personnage' }))
+    })
+    const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
+    expect(JSON.parse(String(patch[1]?.body)).look.character.hair).toBe('long')
+    // Adopté : l'emoji disparaît, on peut y revenir
+    expect(await screen.findByRole('button', { name: 'Revenir à mon emoji' })).toBeTruthy()
+    expect(screen.queryByRole('radio', { name: /Pieuvre/ })).toBeNull()
   })
 
   it('sans compte : l’invitation dit ce qu’un compte apporte', async () => {
