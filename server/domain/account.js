@@ -6,8 +6,10 @@
  * aléatoire posé dans un cookie HttpOnly ; le serveur n'en garde que l'empreinte.
  *
  * Account = { id, pseudo, pseudoKey, passwordHash, avatar, createdAt, updatedAt, role? }
- * `role: 'admin'` (ou un pseudo de `IOZYTEST_ADMINS`) : toutes les pièces, l'éditeur de la
- * banque et la gestion des joueurs.
+ * Rôles emboîtés (`role`, absent = joueur) :
+ *  - 'editeur' : gère la banque de sons (extraits, packs, à vérifier, corbeille) ;
+ *  - 'admin' (ou un pseudo de `IOZYTEST_ADMINS`) : éditeur, plus la gestion des joueurs
+ *    et toutes les pièces du personnage.
  * Session = { tokenHash, accountId, expiresAt }
  */
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
@@ -103,14 +105,28 @@ export function isAdminByEnv(account, env = process.env) {
   return Boolean(account) && adminPseudoKeys(env).includes(account.pseudoKey);
 }
 
+export const ROLES = ['joueur', 'editeur', 'admin'];
+
 export function isAdmin(account, env = process.env) {
   return Boolean(account) && (account.role === 'admin' || isAdminByEnv(account, env));
+}
+
+/** Peut gérer la banque de sons : un éditeur, et tout admin */
+export function isEditor(account, env = process.env) {
+  return Boolean(account) && (account.role === 'editeur' || isAdmin(account, env));
+}
+
+/** Le rôle effectif d'un compte : 'admin', 'editeur' ou 'joueur' */
+export function roleOf(account, env = process.env) {
+  if (isAdmin(account, env)) return 'admin';
+  return isEditor(account, env) ? 'editeur' : 'joueur';
 }
 
 /** Ce que le client voit d'un compte : jamais l'id, l'empreinte ni la clé */
 export function toPublicAccount(account) {
   return {
     ...(isAdmin(account) ? { admin: true } : {}),
+    ...(isEditor(account) ? { editor: true } : {}),
     pseudo: account.pseudo,
     avatar: account.avatar,
     createdAt: account.createdAt,

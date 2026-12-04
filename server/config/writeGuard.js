@@ -4,7 +4,7 @@
  * Une écriture passe dans l'un de ces cas, dans cet ordre :
  *  1. l'en-tête `X-Iozytest-Admin-Token` vaut `IOZYTEST_ADMIN_TOKEN` (scripts,
  *     IozyTest seul sans IozyCore) ;
- *  2. le cookie de la requête ouvre un compte IozyTest admin (`isAdminRequest`) ;
+ *  2. le cookie de la requête ouvre un compte IozyTest éditeur ou admin (`isEditorRequest`) ;
  *  3. hors production, si aucun jeton n'est réglé : tout passe, avec un
  *     avertissement dans le journal (dev local) ;
  *  4. le cookie de la requête ouvre un compte Iozy non invité : on le relaie à
@@ -18,7 +18,7 @@
  */
 
 import { timingSafeEqual } from 'crypto';
-import { isAdminRequest as defaultIsAdminRequest } from '../handlers/accountHandlers.js';
+import { isEditorRequest as defaultIsEditorRequest } from '../handlers/accountHandlers.js';
 
 const TOKEN_HEADER = 'x-iozytest-admin-token';
 const DEFAULT_IOZYCORE_API_URL = 'http://iozycore-api:8080';
@@ -58,13 +58,13 @@ async function hasIozyAccount(cookie, apiUrl, fetchImpl) {
  * @param env       les variables lues (process.env par défaut ; injectables en test)
  * @param fetchImpl le fetch utilisé pour joindre IozyCore (injectable en test)
  * @param log       où écrire l'avertissement du mode ouvert
- * @param isAdminRequest vrai si la requête vient d'un compte admin du jeu (injectable en test)
+ * @param isEditorRequest vrai si la requête vient d'un compte éditeur ou admin du jeu (injectable en test)
  */
 export function createWriteGuard({
   env = process.env,
   fetchImpl = globalThis.fetch,
   log = console.warn,
-  isAdminRequest = defaultIsAdminRequest,
+  isEditorRequest = defaultIsEditorRequest,
 } = {}) {
   const token = env.IOZYTEST_ADMIN_TOKEN || '';
   const apiUrl = env.IOZYCORE_API_URL || DEFAULT_IOZYCORE_API_URL;
@@ -74,7 +74,7 @@ export function createWriteGuard({
   /** Vrai si la requête peut lire et modifier la banque. */
   async function canEdit(req) {
     if (token && sameToken(req.get(TOKEN_HEADER), token)) return true;
-    if (await isAdminRequest(req)) return true;
+    if (await isEditorRequest(req)) return true;
     // Le mode ouvert avant IozyCore : en dev, IozyCore est souvent injoignable
     // et l'interroger retarderait chaque écriture (un cookie de localhost part
     // vers tous les ports).

@@ -1,5 +1,5 @@
 /**
- * Joueurs (admin) : la liste des comptes, renommer, nommer admin, supprimer après
+ * Joueurs (admin) : la liste des comptes, renommer, choisir le rôle, supprimer après
  * confirmation ; ni son propre rôle ni son propre compte. Serveur simulé (fetch).
  */
 import { vi, afterEach } from 'vitest'
@@ -36,6 +36,7 @@ const account = (id: string, pseudo: string, admin = false, extra: object = {}) 
   level: 3,
   games: 4,
   wins: 1,
+  role: admin ? 'admin' : 'joueur',
   admin,
   adminByEnv: false,
   sessions: 1,
@@ -44,7 +45,7 @@ const account = (id: string, pseudo: string, admin = false, extra: object = {}) 
 
 afterEach(() => vi.restoreAllMocks())
 
-it('liste, renomme, nomme admin et supprime ; pas soi-même', async () => {
+it('liste, renomme, nomme éditeur et supprime ; pas soi-même', async () => {
   let list = [account('a1', 'admin', true, { adminByEnv: true }), account('l1', 'Léa')]
   const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     const url = String(input)
@@ -59,7 +60,7 @@ it('liste, renomme, nomme admin et supprime ; pas soi-même', async () => {
           ? {
               ...a,
               ...(body.pseudo ? { pseudo: body.pseudo } : {}),
-              ...(body.role ? { admin: body.role === 'admin' } : {}),
+              ...(body.role ? { role: body.role, admin: body.role === 'admin' } : {}),
             }
           : a
       )
@@ -89,9 +90,7 @@ it('liste, renomme, nomme admin et supprime ; pas soi-même', async () => {
     ).toBe(true)
   )
   expect(
-    within(admin)
-      .getByRole('button', { name: /Retirer admin/ })
-      .hasAttribute('disabled')
+    within(admin).getByRole('combobox', { name: 'Rôle de admin' }).hasAttribute('disabled')
   ).toBe(true)
 
   fireEvent.click(within(lea).getByRole('button', { name: 'Renommer Léa' }))
@@ -102,11 +101,19 @@ it('liste, renomme, nomme admin et supprime ; pas soi-même', async () => {
   const renamed = await screen.findByTestId('player-Léa B')
 
   await act(async () => {
-    fireEvent.click(within(renamed).getByRole('button', { name: /Nommer admin/ }))
+    fireEvent.change(within(renamed).getByRole('combobox', { name: 'Rôle de Léa B' }), {
+      target: { value: 'editeur' },
+    })
   })
   await waitFor(() =>
-    expect(within(screen.getByTestId('player-Léa B')).getByText('Admin')).toBeTruthy()
+    expect(
+      within(screen.getByTestId('player-Léa B')).getByText('Éditeur', { selector: 'span' })
+    ).toBeTruthy()
   )
+  const patch = fetchMock.mock.calls.find(
+    ([, init]) => init?.method === 'PATCH' && String(init.body).includes('role')
+  )!
+  expect(JSON.parse(String(patch[1]?.body))).toEqual({ role: 'editeur' })
 
   fireEvent.click(
     within(screen.getByTestId('player-Léa B')).getByRole('button', { name: /Supprimer le compte/ })

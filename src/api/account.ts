@@ -6,6 +6,8 @@ import type { CharacterSlot, CharacterSpec } from '@/components/character/parts'
 export interface GameAccount {
   /** Admin : toutes les pièces, l'éditeur de la banque, la gestion des joueurs */
   admin?: boolean
+  /** Éditeur (ou admin) : gère la banque de sons */
+  editor?: boolean
   pseudo: string
   avatar: string
   createdAt: string

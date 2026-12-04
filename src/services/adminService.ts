@@ -2,9 +2,16 @@
  * La gestion des joueurs (comptes admin) : liste, pseudo, rôle, mot de passe, sessions,
  * suppression. Les pages passent par ici, jamais par `api/`.
  */
-import { adminApi, type AdminAccount } from '@/api/admin'
+import { adminApi, type AccountRole, type AdminAccount } from '@/api/admin'
 
-export type { AdminAccount }
+export type { AccountRole, AdminAccount }
+
+/** Les rôles affichés : l'éditeur gère la banque de sons, l'admin aussi, plus les joueurs */
+export const ROLE_LABELS: Record<AccountRole, string> = {
+  joueur: 'Joueur',
+  editeur: 'Éditeur',
+  admin: 'Admin',
+}
 
 export async function loadAccounts(): Promise<AdminAccount[]> {
   return (await adminApi.accounts()).accounts
@@ -14,8 +21,8 @@ export async function renameAccount(id: string, pseudo: string) {
   return (await adminApi.update(id, { pseudo: pseudo.trim() })).account
 }
 
-export async function setAccountRole(id: string, admin: boolean) {
-  return (await adminApi.update(id, { role: admin ? 'admin' : 'joueur' })).account
+export async function setAccountRole(id: string, role: AccountRole) {
+  return (await adminApi.update(id, { role })).account
 }
 
 export async function resetAccountPassword(id: string, password: string) {

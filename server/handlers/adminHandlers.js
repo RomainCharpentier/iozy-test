@@ -2,7 +2,7 @@
  * Gestionnaires REST - La gestion des joueurs, réservée aux comptes admin du jeu.
  *
  *   GET    /api/admin/accounts                       → { accounts: [...] }
- *   PATCH  /api/admin/accounts/:id  { pseudo?, role? } → { account }
+ *   PATCH  /api/admin/accounts/:id  { pseudo?, role?: 'joueur'|'editeur'|'admin' } → { account }
  *   POST   /api/admin/accounts/:id/password { password } → { account } (déconnecté partout)
  *   POST   /api/admin/accounts/:id/logout            → { account } (déconnecté partout)
  *   DELETE /api/admin/accounts/:id                   → 204
@@ -11,7 +11,9 @@
  * un admin d'office (`IOZYTEST_ADMINS`) le reste. Jamais d'empreinte de mot de passe ni de
  * jeton dans une réponse. Écritures en JSON seulement.
  */
-import { hashPassword, isAdmin, isAdminByEnv, isValidPassword, normalizePseudo, PASSWORD_MIN, PSEUDO_MAX, PSEUDO_MIN } from '../domain/account.js';
+import {
+  hashPassword, isAdmin, isAdminByEnv, isValidPassword, normalizePseudo, roleOf, ROLES, PASSWORD_MIN, PSEUDO_MAX, PSEUDO_MIN,
+} from '../domain/account.js';
 import { levelOf, normalizeProgress } from '../domain/progress.js';
 import {
   PseudoTakenError, deleteAccount, deleteSessionsOf, listAccounts, updateAccount,
@@ -24,7 +26,7 @@ const MESSAGES = {
   pseudo: `Pseudo de ${PSEUDO_MIN} à ${PSEUDO_MAX} caractères : lettres, chiffres, espace, point, tiret.`,
   password: `Mot de passe d’au moins ${PASSWORD_MIN} caractères.`,
   taken: 'Ce pseudo est déjà pris.',
-  role: 'Rôle inconnu : « admin » ou « joueur ».',
+  role: 'Rôle inconnu : « joueur », « editeur » ou « admin ».',
   selfRole: 'Tu ne peux pas retirer ton propre rôle d’admin.',
   envRole: 'Cet admin l’est par la configuration du serveur (IOZYTEST_ADMINS).',
   selfDelete: 'Tu ne peux pas supprimer ton propre compte d’ici.',
@@ -41,6 +43,7 @@ export function toAdminAccount(account, sessions = 0) {
     level: levelOf(progress.xp),
     games: progress.games,
     wins: progress.wins,
+    role: roleOf(account),
     admin: isAdmin(account),
     adminByEnv: isAdminByEnv(account),
     sessions,
@@ -90,7 +93,7 @@ export function createAdminHandlers({ accountOfRequest = defaultAccountOfRequest
     const entries = await listAccounts(now());
     const accounts = entries
       .map(({ account, sessions }) => toAdminAccount(account, sessions))
-      .sort((a, b) => Number(b.admin) - Number(a.admin) || a.pseudo.localeCompare(b.pseudo, 'fr'));
+      .sort((a, b) => ROLES.indexOf(b.role) - ROLES.indexOf(a.role) || a.pseudo.localeCompare(b.pseudo, 'fr'));
     res.json({ accounts });
   }
 
@@ -110,12 +113,12 @@ export function createAdminHandlers({ accountOfRequest = defaultAccountOfRequest
       if (isAdminByEnv(target)) change.role = 'admin';
     }
     if (body.role !== undefined) {
-      if (body.role !== 'admin' && body.role !== 'joueur') return res.status(400).json({ error: MESSAGES.role, field: 'role' });
-      if (body.role === 'joueur') {
+      if (!ROLES.includes(body.role)) return res.status(400).json({ error: MESSAGES.role, field: 'role' });
+      if (body.role !== 'admin') {
         if (target.id === me.id) return res.status(400).json({ error: MESSAGES.selfRole, field: 'role' });
         if (isAdminByEnv(target)) return res.status(400).json({ error: MESSAGES.envRole, field: 'role' });
       }
-      change.role = body.role === 'admin' ? 'admin' : null;
+      change.role = body.role === 'joueur' ? null : body.role;
     }
     try {
       await updateAccount(target.id, change, now());

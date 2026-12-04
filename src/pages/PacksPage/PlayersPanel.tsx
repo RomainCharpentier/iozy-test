@@ -2,7 +2,7 @@ import styles from '@/pages/PacksPage/PlayersPanel.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
-import { KeyRound, LogOut, Pencil, ShieldCheck, ShieldOff, Trash2, Users, X } from 'lucide-react'
+import { KeyRound, LogOut, Pencil, Trash2, Users, X } from 'lucide-react'
 import SectionHeader from '@/components/common/SectionHeader'
 import EmptyState from '@/components/common/EmptyState'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
@@ -15,8 +15,12 @@ import {
   renameAccount,
   resetAccountPassword,
   setAccountRole,
+  ROLE_LABELS,
+  type AccountRole,
   type AdminAccount,
 } from '@/services/adminService'
+
+const ROLE_ORDER: AccountRole[] = ['joueur', 'editeur', 'admin']
 
 type Editing = { id: string; field: 'pseudo' | 'password' } | null
 
@@ -30,7 +34,8 @@ const dateFormat = new Intl.DateTimeFormat('fr-FR', {
 })
 
 /**
- * Les joueurs (comptes admin seulement) : renommer, nommer ou retirer un admin, donner un
+ * Les joueurs (comptes admin seulement) : renommer, choisir le rôle (joueur, éditeur qui gère
+ * la banque de sons, admin qui gère aussi les joueurs), donner un
  * nouveau mot de passe (le joueur est déconnecté partout), déconnecter, supprimer. Le
  * serveur refuse qu'un admin retire son propre rôle ou supprime son propre compte.
  */
@@ -104,7 +109,8 @@ export default function PlayersPanel() {
   }
 
   const total = accounts?.length ?? 0
-  const admins = accounts?.filter((a) => a.admin).length ?? 0
+  const admins = accounts?.filter((a) => a.role === 'admin').length ?? 0
+  const editors = accounts?.filter((a) => a.role === 'editeur').length ?? 0
 
   return (
     <>
@@ -113,7 +119,7 @@ export default function PlayersPanel() {
         title="Joueurs"
         subtitle={
           accounts
-            ? `${total} compte${total > 1 ? 's' : ''}, dont ${admins} admin${admins > 1 ? 's' : ''}. Un admin a toutes les pièces du personnage, l’éditeur et cette page.`
+            ? `${total} compte${total > 1 ? 's' : ''} : ${admins} admin${admins > 1 ? 's' : ''}, ${editors} éditeur${editors > 1 ? 's' : ''}. Un éditeur gère la banque de sons ; un admin aussi, plus les joueurs, avec toutes les pièces du personnage.`
             : 'Les comptes du jeu.'
         }
       />
@@ -138,7 +144,11 @@ export default function PlayersPanel() {
                   <span className={styles.text}>
                     <span className={styles.pseudo}>
                       {account.pseudo}
-                      {account.admin && <span className={styles.badge}>Admin</span>}
+                      {account.role !== 'joueur' && (
+                        <span className={styles.badge} data-role={account.role}>
+                          {ROLE_LABELS[account.role]}
+                        </span>
+                      )}
                       {isMe && <span className={styles.me}>toi</span>}
                     </span>
                     <span className={styles.meta}>
@@ -184,33 +194,32 @@ export default function PlayersPanel() {
                     >
                       <LogOut size={16} aria-hidden="true" />
                     </button>
-                    <button
-                      type="button"
-                      className={`${ds.btn} ${ds.btnSecondary}`}
-                      disabled={busy || (account.admin && (isMe || account.adminByEnv))}
+                    <select
+                      className={`${ds.input} ${styles.role}`}
+                      aria-label={`Rôle de ${account.pseudo}`}
+                      value={account.role}
+                      disabled={busy || (account.role === 'admin' && (isMe || account.adminByEnv))}
                       title={
                         account.adminByEnv
                           ? 'Admin par la configuration du serveur'
-                          : isMe && account.admin
+                          : isMe && account.role === 'admin'
                             ? 'Tu ne peux pas retirer ton propre rôle'
-                            : undefined
+                            : 'Rôle'
                       }
-                      onClick={() =>
+                      onChange={(e) => {
+                        const role = e.target.value as AccountRole
                         void run(
-                          () => setAccountRole(account.id, !account.admin),
-                          account.admin
-                            ? `${account.pseudo} n’est plus admin.`
-                            : `${account.pseudo} est admin.`
+                          () => setAccountRole(account.id, role),
+                          `${account.pseudo} : ${ROLE_LABELS[role].toLowerCase()}.`
                         )
-                      }
+                      }}
                     >
-                      {account.admin ? (
-                        <ShieldOff size={16} aria-hidden="true" />
-                      ) : (
-                        <ShieldCheck size={16} aria-hidden="true" />
-                      )}
-                      {account.admin ? 'Retirer admin' : 'Nommer admin'}
-                    </button>
+                      {ROLE_ORDER.map((role) => (
+                        <option key={role} value={role}>
+                          {ROLE_LABELS[role]}
+                        </option>
+                      ))}
+                    </select>
                     <button
                       type="button"
                       className={`${ds.btn} ${ds.btnTertiary} ${styles.icon} ${styles.danger}`}

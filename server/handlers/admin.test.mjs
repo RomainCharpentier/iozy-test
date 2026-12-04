@@ -117,6 +117,20 @@ describe('Comptes admin', () => {
     assert.strictEqual((await chef.call('PATCH', `/api/admin/accounts/${leaId}`, { role: 'joueur' })).body.account.admin, false)
     assert.strictEqual((await chef.call('PATCH', `/api/admin/accounts/${leaId}`, { role: 'roi' })).status, 400)
 
+    // Éditeur : la banque de sons, mais ni les joueurs ni les pièces de l'admin
+    const editor = (await chef.call('PATCH', `/api/admin/accounts/${leaId}`, { role: 'editeur' })).body.account
+    assert.deepStrictEqual([editor.role, editor.admin], ['editeur', false])
+    assert.deepStrictEqual((await lea.call('GET', '/api/editor/status')).body, { canEdit: true })
+    assert.strictEqual((await lea.call('GET', '/api/account/me')).body.account.editor, true)
+    assert.strictEqual((await lea.call('GET', '/api/admin/accounts')).status, 403)
+    const leaProgress = (await lea.call('GET', '/api/account/progress')).body
+    assert.ok(Object.values(leaProgress.character).flat().some(item => !item.unlocked))
+    // L'admin est aussi éditeur
+    assert.strictEqual((await chef.call('GET', '/api/account/me')).body.account.editor, true)
+    assert.strictEqual((await chef.call('PATCH', `/api/admin/accounts/${chefId}`, { role: 'editeur' })).status, 400)
+    await chef.call('PATCH', `/api/admin/accounts/${leaId}`, { role: 'joueur' })
+    assert.deepStrictEqual((await lea.call('GET', '/api/editor/status')).body, { canEdit: false })
+
     // Nouveau mot de passe : Léa est déconnectée, l'ancien ne marche plus
     assert.strictEqual((await chef.call('POST', `/api/admin/accounts/${leaId}/password`, { password: 'court' })).status, 400)
     const reset = await chef.call('POST', `/api/admin/accounts/${leaId}/password`, { password: 'nouveaumdp1' })
