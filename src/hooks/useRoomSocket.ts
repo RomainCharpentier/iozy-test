@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef, type MutableRefObject } from 'react'
 import { connectSocket, getSocket, setCurrentRoom, clearCurrentRoom } from '@/utils/socket'
 import { getPlayerId } from '@/utils/playerId'
+import { getDeviceSecret } from '@/utils/deviceSecret'
 import { getSessionToken, setSessionToken } from '@/utils/sessionToken'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 import type { Player } from '@/lib/game/types'
@@ -30,6 +31,10 @@ export interface RoomSettings {
   packs?: { id: string; name: string }[]
   /** L'hôte joue (défaut) ou anime (DR-10) */
   hostPlays?: boolean
+  /** Niveau de la partie (D-02) */
+  difficulty?: 'mixed' | 'easy' | 'expert'
+  /** Nombre d'équipes (N-04) ; 0 = chacun pour soi */
+  teams?: number
 }
 
 export interface UseRoomSocketJoinResult {
@@ -192,6 +197,7 @@ export function useRoomSocketJoin(
       playerName: trimmedName,
       playerAvatar: getLocalPlayerAvatar(),
       sessionToken: getSessionToken(roomCode),
+      deviceSecret: getDeviceSecret(),
     })
 
     return () => {
@@ -262,6 +268,7 @@ export function useRoomSocketCreate(
             playerName: playerName || 'Hôte',
             playerAvatar: getLocalPlayerAvatar(),
             sessionToken: getSessionToken(existingRoomCode),
+            deviceSecret: getDeviceSecret(),
           })
           return
         }
@@ -271,6 +278,7 @@ export function useRoomSocketCreate(
           playerAvatar: getLocalPlayerAvatar(),
           categories,
           defaultTimeLimit: timeLimit,
+          deviceSecret: getDeviceSecret(),
         })
       }
 

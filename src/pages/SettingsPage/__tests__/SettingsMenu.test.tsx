@@ -71,7 +71,11 @@ describe('SettingsMenu : le son partagé avec le profil Iozy', () => {
         if (ecriture instanceof Error) throw ecriture
         return ecriture
       }
-      return reponse(200, { pseudo: 'Romain', invite: false, preferences: { blindtestSound: null } })
+      return reponse(200, {
+        pseudo: 'Romain',
+        invite: false,
+        preferences: { blindtestSound: null },
+      })
     })
     render(
       <MemoryRouter>

@@ -5,7 +5,9 @@
  */
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { loadDeadKeys } from '../infrastructure/linkCheckRepository.js';
-import { bankSummary, normalizeCategoryList, playableQuestions, suggestionsFor } from '../domain/bank.js';
+import { bankSummary, normalizeCategoryList, playableQuestions, questionKey, suggestionsFor } from '../domain/bank.js';
+import { difficultyOf } from '../domain/difficulty.js';
+import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
 
 const CATEGORIES_MAX = 100;
 
@@ -43,5 +45,24 @@ export async function getBankSuggestions(req, res) {
   } catch (error) {
     console.error('Erreur lors de la lecture des suggestions:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });
+  }
+}
+
+/**
+ * GET /api/bank/difficulty (éditeur, D-02) - `{ [questionKey]: difficultyOf(...) }` pour
+ * les extraits joués encore dans la banque ; un extrait absent n'a jamais été joué.
+ */
+export async function getBankDifficulty(req, res) {
+  try {
+    const [data, stats] = await Promise.all([loadQuestions(), loadExtractStats()]);
+    const result = {};
+    for (const question of playableQuestions(data)) {
+      const key = questionKey(question);
+      if (key != null && Object.prototype.hasOwnProperty.call(stats, key)) result[key] = difficultyOf(stats[key]);
+    }
+    res.json(result);
+  } catch (error) {
+    console.error('Erreur lors de la lecture de la difficulté:', error);
+    res.status(500).json({ error: 'Statistiques illisibles pour le moment' });
   }
 }

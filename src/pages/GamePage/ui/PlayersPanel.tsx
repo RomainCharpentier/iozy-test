@@ -2,6 +2,8 @@ import gameStyles from '@/pages/GamePage/Game.module.scss'
 import type { Player } from '@/lib/game/types'
 import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
 import { formatFoundAt } from '@/lib/game/rules'
+import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
+import type { TeamStanding } from '@/lib/game/teams'
 
 interface PlayersPanelProps {
   players: Player[]
@@ -19,6 +21,9 @@ interface PlayersPanelProps {
     roundPoints?: Record<string, number>
     foundAt?: Record<string, number>
   }
+  /** Équipes (N-04) : classement des équipes au-dessus des joueurs */
+  teamStandings?: TeamStanding[]
+  selfId?: string
 }
 
 export default function PlayersPanel({
@@ -32,11 +37,16 @@ export default function PlayersPanel({
   isGameEnded = false,
   totalQuestions = 0,
   speedRound,
+  teamStandings,
+  selfId,
 }: PlayersPanelProps) {
-  if (players.length === 0) return null
+  // L'animateur ne joue pas : il n'est pas classé
+  const ranked = players.filter((p) => !p.isAnimator)
+  if (ranked.length === 0) return null
 
   // Copie triée : ne pas muter le tableau reçu en props
-  const sortedPlayers = [...players].sort((a, b) => b.score - a.score)
+  const sortedPlayers = [...ranked].sort((a, b) => b.score - a.score)
+  const selfTeam = players.find((p) => p.id === selfId)?.team ?? null
 
   // Couronne réservée à un vainqueur net : score strictement positif et strictement
   // supérieur au deuxième (pas de couronne sur une égalité ou à 0 point partout).
@@ -52,10 +62,13 @@ export default function PlayersPanel({
             {isGameEnded ? 'Classement Final' : 'Classement'}
           </span>
           {!isGameEnded && (
-            <span className={gameStyles.gameInterfaceSidebarCount}>{players.length}</span>
+            <span className={gameStyles.gameInterfaceSidebarCount}>{ranked.length}</span>
           )}
         </div>
       </div>
+      {teamStandings && teamStandings.length > 0 && (
+        <TeamStandings standings={teamStandings} selfTeam={selfTeam} />
+      )}
       <div className={gameStyles.gameInterfacePlayers}>
         {sortedPlayers.map((player, index) => {
           const isCorrect = isRevealPhase && correctPlayers.has(player.id)
@@ -120,9 +133,13 @@ export default function PlayersPanel({
                 {!isGameEnded && !isRevealPhase && !hasFound && isRequestingSkip && (
                   <div className={gameStyles.gameInterfacePlayerAnswer}>Veut passer</div>
                 )}
-                {!isGameEnded && !isRevealPhase && !speedRound && !isRequestingSkip && hasAnswered && (
-                  <div className={gameStyles.gameInterfacePlayerAnswer}>Réponse envoyée</div>
-                )}
+                {!isGameEnded &&
+                  !isRevealPhase &&
+                  !speedRound &&
+                  !isRequestingSkip &&
+                  hasAnswered && (
+                    <div className={gameStyles.gameInterfacePlayerAnswer}>Réponse envoyée</div>
+                  )}
               </div>
               {/* Un seul format de score : « X / N » en fin de partie, le nombre de points sinon */}
               <div className={gameStyles.gameInterfacePlayerScore}>

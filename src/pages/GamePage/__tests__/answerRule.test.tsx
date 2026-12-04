@@ -163,14 +163,7 @@ afterEach(() => {
 
 /** Partie en ligne démarrée sur la question 1, chrono lancé */
 function startOnlineGame() {
-  render(
-    <Game
-      categories={['animes']}
-      players={players}
-      roomCode={ROOM}
-      onEndGame={() => {}}
-    />
-  )
+  render(<Game categories={['animes']} players={players} roomCode={ROOM} onEndGame={() => {}} />)
   server('room:rejoined')
   server('game:start', { questions: publicQuestions, questionIndex: 0, players })
   server('game:go', { durationMs: DURATION_MS })
@@ -277,14 +270,7 @@ describe('Réponse en ligne', () => {
   })
 
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
-    render(
-      <Game
-        categories={['animes']}
-          players={players}
-        roomCode={ROOM}
-        onEndGame={() => {}}
-      />
-    )
+    render(<Game categories={['animes']} players={players} roomCode={ROOM} onEndGame={() => {}} />)
     // Séquence de game:get-state pour une question déjà validée
     server('room:joined', {})
     server('room:state', {
@@ -320,14 +306,7 @@ describe('Réponse en ligne', () => {
   })
 
   it('média lent qui démarre après le reveal serveur : le champ reste figé', () => {
-    render(
-      <Game
-        categories={['animes']}
-          players={players}
-        roomCode={ROOM}
-        onEndGame={() => {}}
-      />
-    )
+    render(<Game categories={['animes']} players={players} roomCode={ROOM} onEndGame={() => {}} />)
     server('room:rejoined')
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
     server('game:go', { durationMs: DURATION_MS })

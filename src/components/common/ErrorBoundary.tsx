@@ -45,9 +45,7 @@ export default class ErrorBoundary extends Component<Props, State> {
               ⚠️
             </div>
             <h1 className={styles.title}>Oups ! Une erreur est survenue</h1>
-            <p className={styles.message}>
-              L'application a rencontré un problème inattendu.
-            </p>
+            <p className={styles.message}>L'application a rencontré un problème inattendu.</p>
             {import.meta.env.DEV && this.state.error && (
               <details className={styles.details}>
                 <summary>Détails de l'erreur (développement)</summary>
@@ -61,7 +59,10 @@ export default class ErrorBoundary extends Component<Props, State> {
               <button className={`${ds.btn} ${ds.btnPrimary}`} onClick={this.handleReset}>
                 Retour à l'accueil
               </button>
-              <button className={`${ds.btn} ${ds.btnSecondary}`} onClick={() => window.location.reload()}>
+              <button
+                className={`${ds.btn} ${ds.btnSecondary}`}
+                onClick={() => window.location.reload()}
+              >
                 Recharger la page
               </button>
             </div>

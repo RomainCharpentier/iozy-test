@@ -20,7 +20,12 @@ describe('QuestionFieldsEditor', () => {
   it('garde le choix de la personne : pas de nouvelle activation après un retrait', () => {
     const onChange = vi.fn()
     render(
-      <QuestionFieldsEditor kind="song" fields={{ artist: 'Luis' }} guess={[]} onChange={onChange} />
+      <QuestionFieldsEditor
+        kind="song"
+        fields={{ artist: 'Luis' }}
+        guess={[]}
+        onChange={onChange}
+      />
     )
     fireEvent.change(screen.getByLabelText('Artiste'), { target: { value: 'Luis Fonsi' } })
     expect(onChange).toHaveBeenCalledWith({ artist: 'Luis Fonsi' }, [])

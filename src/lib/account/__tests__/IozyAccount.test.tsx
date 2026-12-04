@@ -48,7 +48,7 @@ describe('fetchIozyAccount', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       reponse(200, { pseudo: 'Romain', invite: false })
     )
-    expect(await fetchIozyAccount()).toEqual({ pseudo: 'Romain', sound: null })
+    expect(await fetchIozyAccount()).toEqual({ pseudo: 'Romain', sound: null, appearance: null })
   })
 
   it('lit le son du blindtest réglé sur le compte (profil commun)', async () => {
@@ -62,7 +62,20 @@ describe('fetchIozyAccount', () => {
     expect(await fetchIozyAccount()).toEqual({
       pseudo: 'Romain',
       sound: { enabled: false, volume: 35 },
+      appearance: null,
     })
+  })
+
+  it('lit le thème du compte (DR-13) ; « suivre le système » laisse celui de l’appareil', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+    fetchMock.mockResolvedValueOnce(
+      reponse(200, { pseudo: 'Romain', invite: false, preferences: { appearance: 'LIGHT' } })
+    )
+    expect((await fetchIozyAccount())?.appearance).toBe('light')
+    fetchMock.mockResolvedValueOnce(
+      reponse(200, { pseudo: 'Romain', invite: false, preferences: { appearance: 'SYSTEM' } })
+    )
+    expect((await fetchIozyAccount())?.appearance).toBeNull()
   })
 
   it('ne compte ni une visite, ni une absence de session, ni une panne', async () => {

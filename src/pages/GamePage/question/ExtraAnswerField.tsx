@@ -68,7 +68,8 @@ export default function ExtraAnswerField({
         ? 'pending'
         : 'saved'
   const hasAnswer = trimmed.length > 0
-  const result = !isReveal || !hasAnswer ? '' : isCorrect ? styles.inputCorrect : styles.inputIncorrect
+  const result =
+    !isReveal || !hasAnswer ? '' : isCorrect ? styles.inputCorrect : styles.inputIncorrect
   // Règle « rapidité » : figé une fois trouvé ou sans essai
   const locked = isReveal || (!!guess && (guess.target.found || guess.target.attemptsLeft <= 0))
 

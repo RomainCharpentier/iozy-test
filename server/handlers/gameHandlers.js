@@ -17,6 +17,9 @@ import { FIELD_KEY_RE, cleanFields, guessKeys } from '../domain/questionFields.j
 import { submitContest, resolveContest, getPublicContests } from '../domain/contest.js';
 import { getPublicEvening } from '../domain/recap.js';
 import { addContest } from '../infrastructure/contestRepository.js';
+import { rememberFinishedGame } from './eveningRecorder.js';
+import { isValidDifficulty, difficultyRanks } from '../domain/difficulty.js';
+import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
 import {
   withPayload,
   safeTimerCallback,
@@ -192,6 +195,22 @@ function resolveQuestionPool(questions, categories, timeLimit, packIds = []) {
 }
 
 /**
+ * Rangs de tirage pour la difficulté choisie (D-02) : null pour `mixed` (synchrone,
+ * l'ordre des événements ne change pas), sinon une promesse. Statistiques illisibles :
+ * tirage habituel, journalisé.
+ */
+function resolveDifficultyRanks(difficulty) {
+  if (difficulty !== 'easy' && difficulty !== 'expert') return null;
+  return loadExtractStats().then(
+    stats => difficultyRanks(stats, difficulty),
+    error => {
+      console.error('[game:start] Statistiques d’extraits illisibles : tirage habituel', error);
+      return null;
+    }
+  );
+}
+
+/**
  * Retient les packs de la partie (N-01) : ceux qui existent, avec leur nom lu au
  * moment du tirage. `game:restart` rejoue le même pool, donc les mêmes packs.
  */
@@ -293,6 +312,8 @@ export function advanceQuestion(io, roomCode, room) {
   roomRepository.update(roomCode, result.room);
 
   if (result.isFinished) {
+    // Mémoire (phase 7) : l'id de la soirée existe avant game:end, l'écriture suit
+    rememberFinishedGame(result.room);
     broadcastRoomState(io, roomCode, result.room);
     io.to(roomCode).emit('game:end', {
       players: toPublicPlayers(result.players),
@@ -522,8 +543,8 @@ export function resumeGame(io, roomCode, room) {
 }
 
 export function setupGameHandlers(socket, io) {
-  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories, rules, packIds }) => {
-    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null) || !isValidPackIds(packIds)) {
+  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories, rules, packIds, difficulty }) => {
+    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null) || !isValidPackIds(packIds) || (difficulty !== undefined && !isValidDifficulty(difficulty))) {
       sendInvalidPayload(socket);
       return;
     }
@@ -555,6 +576,14 @@ export function setupGameHandlers(socket, io) {
       sendError(socket, ...resolved.error);
       return;
     }
+    // Difficulté (D-02) : celle envoyée remplace le réglage du salon
+    if (difficulty !== undefined) room.difficulty = difficulty;
+    let ranks = resolveDifficultyRanks(room.difficulty);
+    if (ranks instanceof Promise) {
+      ranks = await ranks;
+      if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
+    }
+    room.difficultyRanks = ranks;
 
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);
@@ -621,6 +650,13 @@ export function setupGameHandlers(socket, io) {
       sendError(socket, ...resolved.error);
       return;
     }
+    // Difficulté réglée dans le salon (D-02)
+    let ranks = resolveDifficultyRanks(room.difficulty);
+    if (ranks instanceof Promise) {
+      ranks = await ranks;
+      if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
+    }
+    room.difficultyRanks = ranks;
 
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);

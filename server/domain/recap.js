@@ -111,5 +111,6 @@ export function getPublicEvening(room) {
   const players = Object.values(room.evening.players)
     .map(entry => ({ ...entry, present: connected.has(entry.id) }))
     .sort((a, b) => b.points - a.points || b.wins - a.wins || a.name.localeCompare(b.name, 'fr'));
-  return { games: room.evening.games, players };
+  // Soirée enregistrée (phase 7) : son id sert de lien dès la première fin de partie
+  return { ...(room.eveningId ? { id: room.eveningId } : {}), games: room.evening.games, players };
 }

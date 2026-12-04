@@ -25,25 +25,29 @@ export default function AttemptsBadge({
   return (
     <span
       className={`${styles.attempts} ${left === 0 ? styles.attemptsOut : ''}`}
-      title={left === 0 ? 'Plus d’essai' : `${left} essai${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''}`}
+      title={
+        left === 0
+          ? 'Plus d’essai'
+          : `${left} essai${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''}`
+      }
       data-testid="attempts-left"
       data-left={left}
     >
-      {pending ? (
-        '…'
-      ) : left === 0 ? (
-        'Plus d’essai'
-      ) : (
-        Array.from({ length: MAX_ATTEMPTS }, (_, i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className={`${styles.attemptDot} ${i < left ? styles.attemptDotLeft : ''}`}
-          />
-        ))
-      )}
+      {pending
+        ? '…'
+        : left === 0
+          ? 'Plus d’essai'
+          : Array.from({ length: MAX_ATTEMPTS }, (_, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className={`${styles.attemptDot} ${i < left ? styles.attemptDotLeft : ''}`}
+              />
+            ))}
       <span className={styles.visuallyHidden}>
-        {left === 0 ? 'Plus d’essai.' : `${left} essai${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''}.`}
+        {left === 0
+          ? 'Plus d’essai.'
+          : `${left} essai${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''}.`}
       </span>
     </span>
   )

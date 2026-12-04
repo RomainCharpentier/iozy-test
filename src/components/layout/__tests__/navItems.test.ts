@@ -6,8 +6,8 @@ import { NAV_ITEMS, destinationLabelFor, visibleNavItems } from '@/components/la
  * ses destinations, jamais celles de la collection, qu'on rejoint par la marque.
  */
 describe('les destinations de l’app', () => {
-  it('ne sont que les siennes : jouer, et les packs qui nourrissent le jeu', () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(['Jouer', 'Packs'])
+  it('ne sont que les siennes : jouer, les packs qui nourrissent le jeu, les soirées (Q-13)', () => {
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(['Jouer', 'Packs', 'Soirées'])
     expect(NAV_ITEMS.every((item) => !item.to.startsWith('/core'))).toBe(true)
   })
 
@@ -25,9 +25,10 @@ describe('les destinations de l’app', () => {
 
 /** A-12 : l'entrée « Éditeur » n'apparaît que pour qui peut éditer la banque. */
 describe('visibleNavItems', () => {
-  it('montre les packs à tous (la bibliothèque ne donne aucune réponse, phase 5)', () => {
-    expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(['Jouer', 'Packs'])
-    expect(visibleNavItems(false).map((i) => i.label)).toEqual(['Jouer', 'Packs'])
-    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Packs'])
+  it('montre les packs et les soirées à tous (aucune réponse, phases 5 et 7)', () => {
+    const all = ['Jouer', 'Packs', 'Soirées']
+    expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(all)
+    expect(visibleNavItems(false).map((i) => i.label)).toEqual(all)
+    expect(visibleNavItems(true).map((i) => i.label)).toEqual(all)
   })
 })

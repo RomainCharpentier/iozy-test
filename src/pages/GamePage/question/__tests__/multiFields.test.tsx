@@ -7,8 +7,20 @@ import ExtraAnswerField from '@/pages/GamePage/question/ExtraAnswerField'
 const NO_SUGGESTIONS: string[] = []
 
 const rows: RevealRow[] = [
-  { key: 'answer', label: 'Titre', correct: "L'Attaque des Titans", mine: 'attaque des titans', ok: true },
-  { key: 'song', label: 'Chanson', correct: 'Guren no Yumiya', mine: 'Shinzou wo Sasageyo', ok: false },
+  {
+    key: 'answer',
+    label: 'Titre',
+    correct: "L'Attaque des Titans",
+    mine: 'attaque des titans',
+    ok: true,
+  },
+  {
+    key: 'song',
+    label: 'Chanson',
+    correct: 'Guren no Yumiya',
+    mine: 'Shinzou wo Sasageyo',
+    ok: false,
+  },
   { key: 'artist', label: 'Artiste', correct: 'Linked Horizon', mine: 'Linked Horizon', ok: true },
   { key: 'studio', label: 'Studio', correct: 'Wit Studio', ok: null },
 ]

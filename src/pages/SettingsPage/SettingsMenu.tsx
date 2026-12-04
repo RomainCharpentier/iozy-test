@@ -10,7 +10,12 @@ import ConfirmDialog from '@/components/common/ConfirmDialog'
 import BackLink from '@/components/common/BackLink'
 import SectionHeader from '@/components/common/SectionHeader'
 import { destinationLabelFor } from '@/components/layout/navItems'
-import { PROFILE_URL, saveAccountSound, useIozyAccount } from '@/lib/account/IozyAccount'
+import {
+  PROFILE_URL,
+  saveAccountAppearance,
+  saveAccountSound,
+  useIozyAccount,
+} from '@/lib/account/IozyAccount'
 
 /** Le temps qu'un curseur de volume se pose avant d'écrire sur le compte. */
 const SOUND_SAVE_DELAY_MS = 400
@@ -54,6 +59,10 @@ export default function SettingsMenu() {
 
     if (key === 'soundEnabled' || key === 'soundVolume') {
       shareSound(newSettings.soundEnabled, newSettings.soundVolume)
+    }
+    // Le thème suit le compte (DR-13)
+    if (key === 'theme' && account && (value === 'dark' || value === 'light')) {
+      void saveAccountAppearance(value)
     }
 
     // settingsService applique déjà le son ; on ne fait qu'entendre le changement.

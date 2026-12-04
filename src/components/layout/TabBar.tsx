@@ -14,7 +14,12 @@ export default function TabBar() {
       {navItems.map(({ to, label, icon: Icone, activeWhen }) => {
         const actif = activeWhen(pathname)
         return (
-          <Link key={to} to={to} aria-current={actif ? 'page' : undefined} className="iozy-onglets__onglet">
+          <Link
+            key={to}
+            to={to}
+            aria-current={actif ? 'page' : undefined}
+            className="iozy-onglets__onglet"
+          >
             <Icone size={20} strokeWidth={actif ? 2.15 : 1.75} aria-hidden="true" />
             <span>{label}</span>
           </Link>

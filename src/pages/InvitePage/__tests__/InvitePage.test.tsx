@@ -73,7 +73,9 @@ describe('Invitation', () => {
   it('dit qui invite, avec qui (trois noms au plus) et à quoi', async () => {
     loadRoomPreview.mockResolvedValue(preview())
     renderInvite()
-    expect(await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })
+    ).toBeTruthy()
     expect(screen.getByText(/avec Romain, Léa, Hugo et 1 autre/)).toBeTruthy()
     expect(await screen.findByText(/10 extraits/)).toBeTruthy()
   })
@@ -103,13 +105,17 @@ describe('Invitation', () => {
   it('code inconnu : la saisie reste, on réessaie', async () => {
     loadRoomPreview.mockResolvedValue({ status: 'not-found' })
     renderInvite('K7QF2N')
-    expect(await screen.findByRole('heading', { name: 'Aucun salon avec le code K7QF2N' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: 'Aucun salon avec le code K7QF2N' })
+    ).toBeTruthy()
     const field = screen.getByRole('textbox', { name: 'Code du salon' }) as HTMLInputElement
     expect(field.value).toBe('K7QF2N')
     loadRoomPreview.mockResolvedValue(preview())
     fireEvent.change(field, { target: { value: 'k7qf2m' } })
     fireEvent.click(screen.getByRole('button', { name: /Réessayer/ }))
-    expect(await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })
+    ).toBeTruthy()
     expect(loadRoomPreview).toHaveBeenLastCalledWith('K7QF2M')
   })
 })

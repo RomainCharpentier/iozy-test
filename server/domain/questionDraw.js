@@ -67,8 +67,11 @@ function sameOrder(a, b) {
  * - `previous` (questions de la partie précédente) : on évite autant que possible
  *   de les reprendre. S'il faut en réutiliser (pool trop petit), on complète avec
  *   elles, et si la sélection est identique on garantit au moins un nouvel ordre.
+ * - `priority(question)` (facultatif, D-02) : rang de tirage, le plus petit d'abord
+ *   (difficulté demandée, puis extraits pas encore classés, puis les autres). À rang égal,
+ *   les questions non jouées passent d'abord. Sans `priority`, tirage inchangé.
  */
-export function drawQuestions(pool, count, { previous = [], random = Math.random } = {}) {
+export function drawQuestions(pool, count, { previous = [], random = Math.random, priority = null } = {}) {
   const unique = dedupeQuestions(pool);
   if (unique.length === 0) return [];
 
@@ -82,11 +85,14 @@ export function drawQuestions(pool, count, { previous = [], random = Math.random
   const fresh = unique.filter(question => !isPrevious(question));
   const reused = unique.filter(isPrevious);
 
-  // Priorité aux questions non jouées, complétées si besoin par des questions déjà jouées
-  const selection = [
-    ...shuffle(fresh, random).slice(0, size),
-    ...shuffle(reused, random).slice(0, Math.max(0, size - fresh.length))
-  ];
+  // Priorité aux questions non jouées, complétées si besoin par des questions déjà jouées ;
+  // avec `priority`, rang par rang
+  const ranks = priority ? [...new Set(unique.map(priority))].sort((a, b) => a - b) : [null];
+  const ordered = ranks.flatMap(rank => {
+    const inRank = question => rank === null || priority(question) === rank;
+    return [...shuffle(fresh.filter(inRank), random), ...shuffle(reused.filter(inRank), random)];
+  });
+  const selection = ordered.slice(0, size);
 
   // Mélange final : les questions déjà jouées ne restent pas groupées en fin de partie
   let result = shuffle(selection, random);

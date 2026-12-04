@@ -178,9 +178,7 @@ export default function GameSettingsPopup({
               ✕
             </button>
           </div>
-          <CategorySelector
-            onStartGame={handleCategorySelected}
-          />
+          <CategorySelector onStartGame={handleCategorySelected} />
         </div>
       )}
 

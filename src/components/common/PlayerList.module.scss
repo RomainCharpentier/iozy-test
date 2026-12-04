@@ -54,6 +54,20 @@
   color: var(--accent-text);
 }
 
+// Équipe (N-04) : un point au ton de l'équipe, le texte en encre
+.tagTeam {
+  background: transparent;
+  border: 1px solid var(--iozy-line);
+  color: var(--text-primary);
+}
+
+.teamDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--team-tone);
+}
+
 .tagSoundOk {
   background: var(--success-alpha);
   color: var(--success);

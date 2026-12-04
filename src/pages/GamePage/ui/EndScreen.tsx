@@ -2,6 +2,7 @@ import EndOfGame from '@/pages/GamePage/ui/end/EndOfGame'
 import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
 import type { Player } from '@/lib/game/types'
 import { getPlayerId } from '@/utils/playerId'
+import type { TeamStanding } from '@/lib/game/teams'
 
 interface EndScreenProps {
   /** Règle « rapidité » : le score est en points, pas « N / extraits » */
@@ -12,6 +13,8 @@ interface EndScreenProps {
   defaultTimeLimit?: number
   totalQuestions: number
   players: Player[]
+  /** Équipes (N-04) : leur classement en tête de l'écran */
+  teamStandings?: TeamStanding[]
   isHost: boolean
   shouldPlaySound: boolean
   onRestart: () => void
@@ -27,6 +30,7 @@ export default function EndScreen({
   defaultTimeLimit,
   totalQuestions,
   players,
+  teamStandings,
   isHost,
   shouldPlaySound,
   onRestart,
@@ -37,6 +41,7 @@ export default function EndScreen({
   return (
     <EndOfGame
       end={end}
+      teamStandings={teamStandings}
       defaultTimeLimit={defaultTimeLimit}
       players={players}
       totalQuestions={totalQuestions}

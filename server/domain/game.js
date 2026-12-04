@@ -11,6 +11,8 @@ import { isSpeedRound, totalizeSpeedRound } from './round.js';
 import { buildRecap, recordEvening, recordRound } from './recap.js';
 import { applyEveningAliases } from './contest.js';
 import { refreshAnimators, isAnimator, playingPlayers } from './room.js';
+import { questionKey } from './bank.js';
+import { rankOf } from './difficulty.js';
 
 // Durée par défaut d'une question (secondes), alignée sur TIME_LIMIT.DEFAULT (handlers/validation.js)
 const DEFAULT_TIME_LIMIT = 20;
@@ -36,11 +38,20 @@ function resetGameMemory(room) {
     refreshAnimators(room);
 }
 
+/**
+ * Ordre de tirage selon la difficulté choisie (D-02) : `room.difficultyRanks`, posé par
+ * le handler avant le départ ({ clé: 0|1|2 }) ; null = tirage habituel.
+ */
+function drawPriority(room) {
+    const ranks = room.difficultyRanks;
+    return ranks ? question => rankOf(ranks, questionKey(question)) : null;
+}
+
 function setQuestionPool(room, questions, questionCount, previous = []) {
     const pool = applyEveningAliases(room, dedupeQuestions(questions));
     room.questionPool = pool;
     resetGameMemory(room);
-    const selection = questionCount == null ? pool : drawQuestions(pool, questionCount, { previous });
+    const selection = questionCount == null ? pool : drawQuestions(pool, questionCount, { previous, priority: drawPriority(room) });
     // Nouveau point de départ aléatoire pour chaque question, à chaque partie
     room.questions = withStartFractions(selection);
     room.questionCount = room.questions.length;
@@ -127,7 +138,7 @@ export function restartGame(room) {
     if (room.questions && room.questions.length > 0) {
         const pool = room.questionPool && room.questionPool.length > 0 ? room.questionPool : room.questions;
         const count = room.questionCount || room.questions.length;
-        room.questions = withStartFractions(drawQuestions(pool, count, { previous: room.questions }));
+        room.questions = withStartFractions(drawQuestions(pool, count, { previous: room.questions, priority: drawPriority(room) }));
     }
 
     room.currentQuestionIndex = 0;

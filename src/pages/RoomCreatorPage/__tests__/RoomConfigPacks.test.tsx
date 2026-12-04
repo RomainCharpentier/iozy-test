@@ -17,8 +17,24 @@ import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
 import type { PackSummary } from '@/services/packService'
 
 const PACKS: PackSummary[] = [
-  { id: 'p1', name: 'Années 80', description: '', cover: { emoji: '📼', tone: 'rose' }, count: 12, categories: [], updatedAt: '' },
-  { id: 'p2', name: 'Vide', description: '', cover: { emoji: '', tone: 'vert' }, count: 0, categories: [], updatedAt: '' },
+  {
+    id: 'p1',
+    name: 'Années 80',
+    description: '',
+    cover: { emoji: '📼', tone: 'rose' },
+    count: 12,
+    categories: [],
+    updatedAt: '',
+  },
+  {
+    id: 'p2',
+    name: 'Vide',
+    description: '',
+    cover: { emoji: '', tone: 'vert' },
+    count: 0,
+    categories: [],
+    updatedAt: '',
+  },
 ]
 
 function renderPanel(selectedPackIds: string[], onPacksChange = vi.fn()) {
@@ -46,8 +62,12 @@ function renderPanel(selectedPackIds: string[], onPacksChange = vi.fn()) {
 describe('Salon : des packs', () => {
   it('« Jouer ce pack » arrive avec le pack coché, les packs vides ne sont pas proposés', () => {
     renderPanel(['p1'])
-    expect(screen.getByRole('radio', { name: 'Des packs' }).getAttribute('aria-checked')).toBe('true')
-    expect(screen.getByRole('button', { name: /Années 80/ }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('radio', { name: 'Des packs' }).getAttribute('aria-checked')).toBe(
+      'true'
+    )
+    expect(screen.getByRole('button', { name: /Années 80/ }).getAttribute('aria-pressed')).toBe(
+      'true'
+    )
     expect(screen.queryByRole('button', { name: /Vide/ })).toBeNull()
     expect(screen.getByText('12 extraits dans ce pack.')).toBeTruthy()
   })

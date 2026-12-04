@@ -108,7 +108,9 @@ describe("Libellés de l'éditeur", () => {
     expect(await screen.findByRole('heading', { name: 'Modifier la question' })).toBeTruthy()
     // Pas de champ de lien : la vidéo est celle de la question
     expect(screen.queryByLabelText("Lien d'une vidéo ou d'une playlist")).toBeNull()
-    expect(((await screen.findByLabelText(/Titre de l’œuvre|Réponse/)) as HTMLInputElement).value).toBe('Réponse A')
+    expect(
+      ((await screen.findByLabelText(/Titre de l’œuvre|Réponse/)) as HTMLInputElement).value
+    ).toBe('Réponse A')
     expect((screen.getByLabelText(/Indice/) as HTMLInputElement).value).toBe('Un indice')
     expect((screen.getByLabelText("Début de l'extrait") as HTMLInputElement).value).toBe('0:30')
     expect((screen.getByLabelText(/Fin de l'extrait/) as HTMLInputElement).value).toBe('1:35')

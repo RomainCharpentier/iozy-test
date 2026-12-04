@@ -135,7 +135,8 @@ export function useScreenSession() {
         ...EMPTY_ROUND,
         questionIndex: payload.questionIndex ?? 0,
         total: payload.questions?.length ?? roundRef.current.total,
-        question: payload.currentQuestion ?? payload.questions?.[payload.questionIndex ?? 0] ?? null,
+        question:
+          payload.currentQuestion ?? payload.questions?.[payload.questionIndex ?? 0] ?? null,
       })
     }
     const onGo = (payload: { startedAt: number; durationMs: number; serverTime: number }) => {
@@ -160,7 +161,11 @@ export function useScreenSession() {
         deadline: Date.now() + (payload.durationMs ?? 8000),
       }))
     }
-    const onFound = (payload: { playerId: string; field?: string | null; questionIndex: number }) => {
+    const onFound = (payload: {
+      playerId: string
+      field?: string | null
+      questionIndex: number
+    }) => {
       if (payload.field) return
       setRound((r) =>
         r.questionIndex === payload.questionIndex && !r.foundIds.includes(payload.playerId)
@@ -179,7 +184,8 @@ export function useScreenSession() {
       setRound((r) => ({
         ...r,
         frozenMs:
-          payload.remainingMs ?? (r.deadline !== null ? Math.max(0, r.deadline - Date.now()) : null),
+          payload.remainingMs ??
+          (r.deadline !== null ? Math.max(0, r.deadline - Date.now()) : null),
       }))
     }
     const onResumed = (payload: { remainingMs?: number }) => {

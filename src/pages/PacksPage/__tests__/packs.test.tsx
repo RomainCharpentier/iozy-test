@@ -24,7 +24,13 @@ vi.mock('@/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/api')>()
   return {
     ...actual,
-    packsApi: { list: api.list, get: api.get, create: api.create, update: api.update, remove: api.remove },
+    packsApi: {
+      list: api.list,
+      get: api.get,
+      create: api.create,
+      update: api.update,
+      remove: api.remove,
+    },
     trashApi: { list: api.trashList, restore: api.restore, purge: api.purge },
     linksApi: { list: api.links, check: vi.fn(), dismiss: vi.fn() },
     suggestApi: { suggest: vi.fn(), batch: api.batch },
@@ -131,7 +137,13 @@ describe('Page d’un pack (éditeur)', () => {
     questionIds: ['q1'],
     createdAt: '2026-12-01T00:00:00.000Z',
     questions: [
-      { id: 'q1', category: 'animes', type: 'video', mediaUrl: 'https://youtu.be/a', answer: 'Naruto' },
+      {
+        id: 'q1',
+        category: 'animes',
+        type: 'video',
+        mediaUrl: 'https://youtu.be/a',
+        answer: 'Naruto',
+      },
     ],
     missing: [],
   }
@@ -139,11 +151,18 @@ describe('Page d’un pack (éditeur)', () => {
   it('retirer un extrait du pack l’enregistre avec la version lue', async () => {
     api.canEdit.mockResolvedValue(true)
     api.get.mockResolvedValue(detail)
-    api.update.mockResolvedValue({ ...detail, questionIds: [], updatedAt: '2026-12-02T00:00:00.000Z' })
+    api.update.mockResolvedValue({
+      ...detail,
+      questionIds: [],
+      updatedAt: '2026-12-02T00:00:00.000Z',
+    })
     renderAt('/packs/p1')
     fireEvent.click(await screen.findByRole('button', { name: 'Retirer « Naruto » du pack' }))
     await waitFor(() => expect(api.update).toHaveBeenCalled())
-    expect(api.update.mock.calls[0][1]).toMatchObject({ questionIds: [], updatedAt: SUMMARY.updatedAt })
+    expect(api.update.mock.calls[0][1]).toMatchObject({
+      questionIds: [],
+      updatedAt: SUMMARY.updatedAt,
+    })
     expect(await screen.findByText(/Ce pack est vide/)).toBeTruthy()
   })
 
@@ -163,7 +182,13 @@ describe('Corbeille', () => {
       {
         id: 'q9',
         deletedAt: new Date().toISOString(),
-        question: { id: 'q9', category: 'animes', type: 'video', mediaUrl: 'x', answer: 'Goldorak' },
+        question: {
+          id: 'q9',
+          category: 'animes',
+          type: 'video',
+          mediaUrl: 'x',
+          answer: 'Goldorak',
+        },
       },
     ])
     api.restore.mockResolvedValue({ id: 'q9' })
@@ -189,7 +214,12 @@ describe('packService', () => {
   it('préfère une référence publique à l’IA, et ne casse pas si l’aide est en panne', async () => {
     api.batch.mockResolvedValueOnce({
       results: [
-        { suggestions: [{ answer: 'Aladdin (IA)', source: 'IA' }, { answer: 'Aladdin', source: 'Wikidata' }] },
+        {
+          suggestions: [
+            { answer: 'Aladdin (IA)', source: 'IA' },
+            { answer: 'Aladdin', source: 'Wikidata' },
+          ],
+        },
         { suggestions: [{ answer: 'Hercule ?', source: 'IA' }] },
         { suggestions: [] },
       ],

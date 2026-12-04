@@ -9,6 +9,8 @@ import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
 import { useState, useEffect } from 'react'
 import { type GameRules, describeGame, describeRules } from '@/lib/game/rules'
+import { DIFFICULTY_CHOICES, type GameDifficulty } from '@/services/eveningService'
+import { TEAM_COUNTS } from '@/lib/game/teams'
 import type { PackSummary } from '@/services/packService'
 
 interface RoomConfigPanelProps {
@@ -39,6 +41,12 @@ interface RoomConfigPanelProps {
   /** L'hôte joue (défaut) ou anime : il voit la réponse et pilote la manche (DR-10) */
   hostPlays?: boolean
   onHostPlaysChange?: (hostPlays: boolean) => void
+  /** Niveau de la partie (D-02) : selon la réussite passée des extraits */
+  difficulty?: GameDifficulty
+  onDifficultyChange?: (difficulty: GameDifficulty) => void
+  /** Équipes (N-04) : 0, 2, 3 ou 4 */
+  teams?: number
+  onTeamsChange?: (teams: number) => void
 }
 
 export default function RoomConfigPanel({
@@ -62,6 +70,10 @@ export default function RoomConfigPanel({
   onPacksChange,
   hostPlays = true,
   onHostPlaysChange,
+  difficulty = 'mixed',
+  onDifficultyChange,
+  teams = 0,
+  onTeamsChange,
 }: RoomConfigPanelProps) {
   // D'où se tirent les extraits : les thèmes cochés, ou des packs
   const [source, setSource] = useState<'themes' | 'packs'>(
@@ -288,6 +300,73 @@ export default function RoomConfigPanel({
         </div>
       )}
 
+      {onTeamsChange && (
+        <div className={styles.section}>
+          <span className={styles.label} id="room-teams-label">
+            Équipes
+          </span>
+          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-teams-label">
+            {TEAM_COUNTS.map((n) => (
+              <button
+                key={n}
+                type="button"
+                role="radio"
+                aria-checked={teams === n}
+                className={`${styles.segment} ${teams === n ? styles.segmentSelected : ''}`}
+                onClick={() => {
+                  soundManager.playClick()
+                  onTeamsChange(n)
+                }}
+                data-testid={`teams-${n}`}
+              >
+                {n === 0 ? 'Chacun pour soi' : `${n} équipes`}
+              </button>
+            ))}
+          </div>
+          {teams > 0 && (
+            <p className={styles.startNote}>
+              Chacun choisit son équipe. Sur chaque extrait, l’équipe marque la meilleure réponse de
+              ses membres : être plus nombreux ne donne pas plus de points.
+            </p>
+          )}
+        </div>
+      )}
+
+      {onDifficultyChange && (
+        <div className={styles.section}>
+          <span className={styles.label} id="room-difficulty-label">
+            Niveau
+          </span>
+          <div
+            className={styles.segmented}
+            role="radiogroup"
+            aria-labelledby="room-difficulty-label"
+          >
+            {DIFFICULTY_CHOICES.map((choice) => (
+              <button
+                key={choice.id}
+                type="button"
+                role="radio"
+                aria-checked={difficulty === choice.id}
+                className={`${styles.segment} ${difficulty === choice.id ? styles.segmentSelected : ''}`}
+                onClick={() => {
+                  soundManager.playClick()
+                  onDifficultyChange(choice.id)
+                }}
+                title={choice.hint}
+              >
+                {choice.label}
+              </button>
+            ))}
+          </div>
+          {difficulty !== 'mixed' && (
+            <p className={styles.startNote}>
+              Selon les parties déjà jouées ; les extraits encore jamais joués complètent.
+            </p>
+          )}
+        </div>
+      )}
+
       {onHostPlaysChange && (
         <div className={styles.section}>
           <span className={styles.label} id="room-host-label">
@@ -318,7 +397,9 @@ export default function RoomConfigPanel({
             ))}
           </div>
           {!hostPlays && (
-            <p className={styles.startNote}>Tu ne marques pas de points : tu vois la réponse et tu pilotes.</p>
+            <p className={styles.startNote}>
+              Tu ne marques pas de points : tu vois la réponse et tu pilotes.
+            </p>
           )}
         </div>
       )}

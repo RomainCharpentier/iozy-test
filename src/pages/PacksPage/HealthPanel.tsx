@@ -17,6 +17,7 @@ import {
   type LinkIssue,
 } from '@/services/packService'
 import { QuestionService } from '@/services/questionService'
+import { describeFlags, loadDifficulty, type ExtractDifficulty } from '@/services/eveningService'
 import type { Question } from '@/types'
 
 /**
@@ -28,6 +29,8 @@ export default function HealthPanel() {
   const [issues, setIssues] = useState<LinkIssue[] | null>(null)
   const [questions, setQuestions] = useState<Question[]>([])
   const [checking, setChecking] = useState(false)
+  // Ce que les parties disent des extraits (D-02) : trop faciles, introuvables
+  const [difficulty, setDifficulty] = useState<Record<string, ExtractDifficulty>>({})
 
   useEffect(() => {
     loadLinkIssues()
@@ -36,7 +39,12 @@ export default function HealthPanel() {
     QuestionService.getAllQuestions()
       .then(setQuestions)
       .catch(() => setQuestions([]))
+    loadDifficulty().then(setDifficulty)
   }, [])
+
+  const flagged = questions
+    .map((q) => ({ question: q, flags: describeFlags(difficulty[questionKey(q)]) }))
+    .filter((entry) => entry.flags.length > 0)
 
   const drop = (key: string) => setIssues((list) => (list ?? []).filter((i) => i.key !== key))
 
@@ -118,6 +126,25 @@ export default function HealthPanel() {
           )
         }
       />
+
+      {flagged.length > 0 && (
+        <ul className={styles.list} aria-label="Extraits à revoir d’après les parties">
+          {flagged.map(({ question, flags }) => (
+            <li key={questionKey(question)} className={styles.row}>
+              <span className={styles.rowText}>
+                <span className={styles.rowAnswer}>{question.answer}</span>
+                <span className={styles.stateWarn}>{flags.join(' · ')}</span>
+              </span>
+              <Link
+                to={`/packs/importer?edit=${encodeURIComponent(questionKey(question))}`}
+                className={`${ds.btn} ${ds.btnTertiary}`}
+              >
+                Ouvrir
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {issues === null ? (
         <p role="status" className={styles.loading}>

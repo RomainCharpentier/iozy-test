@@ -32,7 +32,9 @@ interface RoomStatePayload {
   players?: PublicPlayer[]
   screen?: { connected: boolean } | null
   pause?: RoomPause | null
-  settings?: { hostPlays?: boolean }
+  settings?: { hostPlays?: boolean; teams?: number }
+  /** Équipes (N-04) : score cumulé par équipe, calculé par le serveur */
+  teamScores?: Record<string, number> | null
 }
 
 export function useRoomControl({
@@ -46,6 +48,8 @@ export function useRoomControl({
   const [pause, setPause] = useState<RoomPause | null>(null)
   const [isAnimator, setIsAnimator] = useState(false)
   const [animatorAnswer, setAnimatorAnswer] = useState<AnimatorAnswer | null>(null)
+  const [teams, setTeams] = useState(0)
+  const [teamScores, setTeamScores] = useState<Record<string, number> | null>(null)
 
   useEffect(() => {
     const socket = getSocket()
@@ -54,6 +58,8 @@ export function useRoomControl({
     const handleRoomState = (state: RoomStatePayload) => {
       if (state.screen !== undefined) setScreen(state.screen ?? null)
       if (state.pause !== undefined) setPause(state.pause ?? null)
+      if (state.settings) setTeams(state.settings.teams ?? 0)
+      if (state.teamScores !== undefined) setTeamScores(state.teamScores ?? null)
       const me = state.players?.find((p) => p.id === playerId)
       if (me) {
         setIsAnimator(
@@ -65,12 +71,25 @@ export function useRoomControl({
       setPause({ reason, since: Date.now() })
     const handleResumed = () => setPause(null)
     const handleAnimatorAnswer = (payload: AnimatorAnswer) => setAnimatorAnswer(payload)
+    // Le cumul des équipes suit chaque validation et la fin de partie
+    const handleTeamScores = (payload: { teamScores?: Record<string, number> | null }) => {
+      if (payload?.teamScores) setTeamScores(payload.teamScores)
+    }
+    const handleGameEnd = (payload: { teams?: { id: string; score: number }[] }) => {
+      if (Array.isArray(payload?.teams)) {
+        setTeamScores(Object.fromEntries(payload.teams.map((t) => [t.id, t.score])))
+      }
+    }
 
     socket.on('room:state', handleRoomState)
     socket.on('game:paused', handlePaused)
     socket.on('game:resumed', handleResumed)
     socket.on('game:animator-answer', handleAnimatorAnswer)
+    socket.on('game:answers-validated', handleTeamScores)
+    socket.on('game:end', handleGameEnd)
     return () => {
+      socket.off('game:answers-validated', handleTeamScores)
+      socket.off('game:end', handleGameEnd)
       socket.off('room:state', handleRoomState)
       socket.off('game:paused', handlePaused)
       socket.off('game:resumed', handleResumed)
@@ -92,6 +111,9 @@ export function useRoomControl({
     pause,
     isAnimator,
     animatorAnswer,
+    /** Nombre d'équipes réglé (0 = chacun pour soi) */
+    teams,
+    teamScores,
     pauseGame: () => emit('game:pause'),
     resumeGame: () => emit('game:resume'),
     /** Écran perdu : on continue sans lui (le son revient sur chaque appareil) */

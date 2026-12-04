@@ -1,0 +1,52 @@
+/**
+ * Ce qu'une fin de partie laisse sur disque (phase 7 « La mémoire ») : la soirée
+ * enregistrée (N-02) et les statistiques des extraits joués (D-02).
+ *
+ * `rememberFinishedGame(room)` est synchrone pour ce qui compte avant `game:end` :
+ * `room.eveningId` existe dès la première fin. Les écritures suivent, sans jamais
+ * retarder la partie ; une erreur est journalisée.
+ */
+import { randomUUID } from 'node:crypto';
+import { buildGameRecord } from '../domain/evening.js';
+import { addGameToEvening } from '../infrastructure/eveningRepository.js';
+import { recordExtractStats } from '../infrastructure/extractStatsRepository.js';
+
+const pending = new Set();
+
+function track(promise) {
+  pending.add(promise);
+  promise.finally(() => pending.delete(promise));
+}
+
+/** Attend les écritures en cours (tests) */
+export async function flushMemoryWrites() {
+  while (pending.size > 0) await Promise.allSettled([...pending]);
+}
+
+export function rememberFinishedGame(room) {
+  if (!room) return;
+  if (!room.eveningId) room.eveningId = randomUUID();
+  const endedAt = new Date().toISOString();
+  let record;
+  try {
+    record = buildGameRecord(room, endedAt);
+  } catch (error) {
+    console.error('[soirée] Partie non enregistrée', error);
+    return;
+  }
+  const startedAt = new Date(room.createdAt || Date.now()).toISOString();
+  track(
+    addGameToEvening({
+      id: room.eveningId,
+      roomCode: room.code,
+      startedAt,
+      participants: record.participants,
+      game: record.game,
+    }).catch(error => console.error('[soirée] Écriture impossible', error))
+  );
+  track(
+    recordExtractStats(record.stats, endedAt).catch(error =>
+      console.error('[difficulté] Statistiques non enregistrées', error)
+    )
+  );
+}

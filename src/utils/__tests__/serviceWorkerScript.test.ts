@@ -33,7 +33,10 @@ function fakeCaches(existing: string[]) {
   return { api, opened, precached, deleted }
 }
 
-function loadWorker(caches: ReturnType<typeof fakeCaches>['api'], scriptUrl = 'http://localhost:8081/test/sw.js') {
+function loadWorker(
+  caches: ReturnType<typeof fakeCaches>['api'],
+  scriptUrl = 'http://localhost:8081/test/sw.js'
+) {
   const handlers: Record<string, Handler> = {}
   const self = {
     location: { href: scriptUrl, origin: new URL(scriptUrl).origin },
@@ -67,7 +70,12 @@ describe('public/sw.js', () => {
   })
 
   it("purge à l'activation tout cache qui n'est pas le sien, et garde les siens", async () => {
-    const caches = fakeCaches(['blindtest-20261017', 'iozyplay-v1', 'iozytest-v1', 'iozytest-v1-runtime'])
+    const caches = fakeCaches([
+      'blindtest-20261017',
+      'iozyplay-v1',
+      'iozytest-v1',
+      'iozytest-v1-runtime',
+    ])
     await fire(loadWorker(caches.api).activate)
     expect(caches.deleted).toEqual(['blindtest-20261017', 'iozyplay-v1'])
   })
@@ -76,7 +84,10 @@ describe('public/sw.js', () => {
     const handlers = loadWorker(fakeCaches([]).api)
     const handled = (url: string) => {
       let responded = false
-      handlers.fetch({ request: { url, method: 'GET' }, respondWith: () => void (responded = true) })
+      handlers.fetch({
+        request: { url, method: 'GET' },
+        respondWith: () => void (responded = true),
+      })
       return responded
     }
     expect(handled('http://localhost:8081/api/auth/me')).toBe(false)

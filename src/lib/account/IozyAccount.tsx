@@ -18,6 +18,19 @@ export interface IozyAccount {
    * quand le compte ne l'a jamais réglé : l'appareil garde alors le sien.
    */
   sound: AccountSound | null
+  /**
+   * Le thème choisi sur le compte (DR-13, profil commun d'Iozy), ou null quand
+   * il suit le système ou n'a jamais été choisi : l'appareil garde alors le sien.
+   */
+  appearance: AccountAppearance | null
+}
+
+export type AccountAppearance = 'dark' | 'light'
+
+function lireApparence(valeur: unknown): AccountAppearance | null {
+  if (valeur === 'DARK') return 'dark'
+  if (valeur === 'LIGHT') return 'light'
+  return null
 }
 
 /** Le son tel que le compte le garde : activé ou non, volume de 0 à 100. */
@@ -65,14 +78,18 @@ export async function lookupIozyAccount(): Promise<IozyAccountLookup> {
     const compte = (await response.json()) as {
       pseudo?: unknown
       invite?: unknown
-      preferences?: { blindtestSound?: unknown } | null
+      preferences?: { blindtestSound?: unknown; appearance?: unknown } | null
     }
     if (compte.invite || typeof compte.pseudo !== 'string' || !compte.pseudo.trim()) {
       return { status: 'none' }
     }
     return {
       status: 'account',
-      account: { pseudo: compte.pseudo.trim(), sound: lireSon(compte.preferences?.blindtestSound) },
+      account: {
+        pseudo: compte.pseudo.trim(),
+        sound: lireSon(compte.preferences?.blindtestSound),
+        appearance: lireApparence(compte.preferences?.appearance),
+      },
     }
   } catch {
     return { status: 'unreachable' }
@@ -112,7 +129,25 @@ function jetonCsrf(): string | undefined {
  * Rend false quand le compte n'a pas répondu : le réglage reste alors sur
  * l'appareil, et l'écran le dit.
  */
-export async function saveAccountSound(sound: AccountSound): Promise<boolean> {
+export function saveAccountSound(sound: AccountSound): Promise<boolean> {
+  return saveAccountPreferences({ blindtestSound: sound })
+}
+
+/** Le thème part sur le compte (DR-13) : IozyCore et les autres appareils le reprennent. */
+export function saveAccountAppearance(theme: AccountAppearance): Promise<boolean> {
+  return saveAccountPreferences({ appearance: theme === 'dark' ? 'DARK' : 'LIGHT' })
+}
+
+/** Le thème du compte devient celui de l'appareil, s'il en a un. */
+export function adoptAccountAppearance(appearance: AccountAppearance | null): void {
+  if (!appearance) return
+  if (settingsService.getSetting('theme') !== appearance) {
+    settingsService.updateSetting('theme', appearance)
+  }
+}
+
+/** PATCH /api/auth/me : seuls les champs nommés changent (IozyCore fusionne) */
+async function saveAccountPreferences(preferences: Record<string, unknown>): Promise<boolean> {
   if (standalone()) return false
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), ACCOUNT_TIMEOUT_MS)
@@ -125,7 +160,7 @@ export async function saveAccountSound(sound: AccountSound): Promise<boolean> {
         'Content-Type': 'application/json',
         ...(jeton ? { 'X-XSRF-TOKEN': decodeURIComponent(jeton) } : {}),
       },
-      body: JSON.stringify({ preferences: { blindtestSound: sound } }),
+      body: JSON.stringify({ preferences }),
       signal: controller.signal,
     })
     return response.ok
@@ -183,6 +218,7 @@ export function IozyAccountProvider({ children }: { children: ReactNode }) {
       if (lookup.status === 'account') {
         adoptAccountName(lookup.account.pseudo)
         adoptAccountSound(lookup.account.sound)
+        adoptAccountAppearance(lookup.account.appearance)
         setAccount(lookup.account)
         return
       }

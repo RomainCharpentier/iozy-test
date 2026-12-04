@@ -421,7 +421,9 @@ export function getRoomPreview(room) {
       rules: room.rules ?? null,
       // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
       packs: room.packs ?? [],
-      hostPlays: room.hostPlays !== false
+      hostPlays: room.hostPlays !== false,
+      // Difficulté du tirage (D-02)
+      difficulty: room.difficulty ?? 'mixed'
     }
   };
 }
@@ -474,7 +476,9 @@ export function getRoomState(room) {
       // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
       packs: room.packs ?? [],
       // L'hôte joue ou anime (DR-10)
-      hostPlays: room.hostPlays !== false
+      hostPlays: room.hostPlays !== false,
+      // Difficulté du tirage (D-02) : mixed, easy, expert
+      difficulty: room.difficulty ?? 'mixed'
     },
     // Écran de salon (N-03) : jamais son socket ni son jeton
     screen: room.screen ? { connected: room.screen.connected === true } : null,

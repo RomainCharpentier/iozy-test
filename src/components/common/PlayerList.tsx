@@ -1,6 +1,7 @@
 import { Crown, UserMinus, Volume2, WifiOff } from 'lucide-react'
 import type { Player } from '@/lib/game/types'
 import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
+import { teamById } from '@/lib/game/teams'
 import styles from '@/components/common/PlayerList.module.scss'
 
 /** Les joueurs d'un salon, en lignes de liste : avatar, nom, et l'étiquette
@@ -35,6 +36,15 @@ export default function PlayerList({
               {getPlayerAvatarLabel(player)}
             </span>
             <span className={styles.name}>{player.name}</span>
+            {teamById(player.team) && (
+              <span
+                className={`${styles.tag} ${styles.tagTeam}`}
+                style={{ '--team-tone': teamById(player.team)?.tone } as React.CSSProperties}
+              >
+                <span className={styles.teamDot} aria-hidden="true" />
+                {teamById(player.team)?.name}
+              </span>
+            )}
             {player.isHost && (
               <span className={styles.tag}>
                 <Crown size={13} aria-hidden="true" />

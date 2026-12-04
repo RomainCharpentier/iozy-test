@@ -1,6 +1,6 @@
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { useMemo, useState, type ComponentProps } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { CalendarHeart, ChevronDown } from 'lucide-react'
 import Podium from '@/pages/GamePage/ui/Podium'
 import EveningPanel from '@/pages/GamePage/ui/end/EveningPanel'
 import MomentsPanel from '@/pages/GamePage/ui/end/MomentsPanel'
@@ -9,6 +9,8 @@ import ContestsPanel from '@/pages/GamePage/ui/end/ContestsPanel'
 import ReplayPlayer from '@/pages/GamePage/ui/end/ReplayPlayer'
 import { momentsOf, replayStartOf, type RecapRound } from '@/lib/game/recap'
 import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
+import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
+import type { TeamStanding } from '@/lib/game/teams'
 
 type PodiumProps = ComponentProps<typeof Podium>
 
@@ -19,8 +21,14 @@ type PodiumProps = ComponentProps<typeof Podium>
 export default function EndOfGame({
   end,
   defaultTimeLimit,
+  teamStandings,
   ...podium
-}: PodiumProps & { end?: EndOfGameData; defaultTimeLimit?: number }) {
+}: PodiumProps & {
+  end?: EndOfGameData
+  defaultTimeLimit?: number
+  teamStandings?: TeamStanding[]
+}) {
+  const selfTeam = podium.players.find((p) => p.id === podium.selfId)?.team ?? null
   const recap = end?.recap ?? null
   const evening = end?.evening ?? null
   const contests = end?.contests ?? []
@@ -42,6 +50,9 @@ export default function EndOfGame({
 
   return (
     <div className={styles.layout} data-testid="end-of-game">
+      {teamStandings && teamStandings.length > 0 && (
+        <TeamStandings standings={teamStandings} final selfTeam={selfTeam} />
+      )}
       <div className={`${styles.top} ${showAside ? styles.topWithAside : ''}`}>
         <Podium {...podium} gameNumber={evening?.games} />
         {showAside && (
@@ -51,6 +62,20 @@ export default function EndOfGame({
           </div>
         )}
       </div>
+
+      {evening?.id && (
+        // Un nouvel onglet : le salon reste ouvert pour la partie suivante
+        <a
+          href={`${import.meta.env.BASE_URL}soirees/${evening.id}`}
+          target="_blank"
+          rel="noreferrer"
+          className={styles.eveningLink}
+          data-testid="evening-link"
+        >
+          <CalendarHeart size={16} aria-hidden="true" />
+          Gardée dans « Soirées » : la fiche de la soirée
+        </a>
+      )}
 
       {recap && recap.rounds.length > 0 && (
         <button

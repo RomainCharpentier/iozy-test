@@ -63,7 +63,9 @@ export default function ScreenPage() {
         </div>
         <div className={styles.center}>
           <TvMinimal size={64} aria-hidden="true" className={styles.icon} />
-          <p className={styles.lead}>Dans le salon, sur le téléphone de l’hôte : « Écran de salon »</p>
+          <p className={styles.lead}>
+            Dans le salon, sur le téléphone de l’hôte : « Écran de salon »
+          </p>
           <p className={styles.code} data-testid="screen-code" aria-live="polite">
             {code ? code.code.split('').join(' ') : '· · · ·'}
           </p>
@@ -172,9 +174,7 @@ export default function ScreenPage() {
       {paused && (
         <div className={styles.pause} role="status" data-testid="screen-paused">
           <Pause size={72} aria-hidden="true" />
-          <p className={styles.lead}>
-            {paused === 'screen-lost' ? 'L’écran revient…' : 'Pause'}
-          </p>
+          <p className={styles.lead}>{paused === 'screen-lost' ? 'L’écran revient…' : 'Pause'}</p>
         </div>
       )}
     </main>

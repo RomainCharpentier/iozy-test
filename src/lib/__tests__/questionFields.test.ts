@@ -37,7 +37,9 @@ describe('questionFields', () => {
   })
 
   it('construit les champs à enregistrer, sans guess hors fields ni type à deviner', () => {
-    expect(buildQuestionFields('song', { artist: 'Luis Fonsi', year: '' }, ['artist', 'year'])).toEqual({
+    expect(
+      buildQuestionFields('song', { artist: 'Luis Fonsi', year: '' }, ['artist', 'year'])
+    ).toEqual({
       fields: { artist: 'Luis Fonsi' },
       guess: ['artist'],
     })

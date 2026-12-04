@@ -141,12 +141,7 @@ afterEach(() => {
 /** Partie en ligne : question 1 annoncée, en attente du « go » */
 function startLoading() {
   const view = render(
-    <Game
-      categories={['animes']}
-      players={players}
-      roomCode={ROOM}
-      onEndGame={() => {}}
-    />
+    <Game categories={['animes']} players={players} roomCode={ROOM} onEndGame={() => {}} />
   )
   server('room:rejoined')
   server('game:start', { questions: publicQuestions, questionIndex: 0, players })

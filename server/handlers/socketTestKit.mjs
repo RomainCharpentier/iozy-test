@@ -47,8 +47,9 @@ export async function startServer() {
   const url = `http://127.0.0.1:${httpServer.address().port}`
   const clients = []
 
-  async function connect() {
-    const socket = connectClient(url, { transports: ['websocket'], reconnection: false, forceNew: true })
+  /** `options` : options socket.io-client en plus (ex. `extraHeaders` pour un cookie) */
+  async function connect(options = {}) {
+    const socket = connectClient(url, { transports: ['websocket'], reconnection: false, forceNew: true, ...options })
     const log = []
     const waiters = []
     socket.onAny((event, data) => {

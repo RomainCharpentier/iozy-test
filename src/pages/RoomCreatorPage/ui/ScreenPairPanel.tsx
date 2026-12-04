@@ -88,7 +88,7 @@ export default function ScreenPairPanel({ roomCode }: { roomCode: string }) {
               pair()
             }}
           >
-            <label className="sr-only" htmlFor="screen-code">
+            <label className="iozy-sr-only" htmlFor="screen-code">
               Code de la télé
             </label>
             <input

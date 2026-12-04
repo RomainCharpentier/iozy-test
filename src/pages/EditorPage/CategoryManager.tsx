@@ -405,7 +405,9 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
                           </div>
                         )}
                         {errors.emoji && (
-                          <div className={`${styles.youtubeErrorMessage} ${styles.fieldErrorInline}`}>
+                          <div
+                            className={`${styles.youtubeErrorMessage} ${styles.fieldErrorInline}`}
+                          >
                             <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
                               ⚠️
                             </span>

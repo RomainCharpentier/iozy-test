@@ -13,6 +13,8 @@ export interface Player {
   connected?: boolean // état de connexion
   disconnectedAt?: number // timestamp de déconnexion
   soundChecked?: boolean // « Tu entends ? » : son testé dans le salon (A-14)
+  isAnimator?: boolean // l'hôte qui anime ne joue pas (DR-10)
+  team?: string | null // équipe choisie dans le salon (N-04)
 }
 
 export interface GameState {

@@ -51,7 +51,10 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
     <Dialog.Root open={open} onOpenChange={(next) => !next && onCancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay} />
-        <Dialog.Content className={`iozy-verre--fort ${styles.sheet}`} aria-describedby="name-sheet-desc">
+        <Dialog.Content
+          className={`iozy-verre--fort ${styles.sheet}`}
+          aria-describedby="name-sheet-desc"
+        >
           <div className={styles.header}>
             <Dialog.Title className={styles.title}>Ton nom de joueur</Dialog.Title>
             <Dialog.Close asChild>

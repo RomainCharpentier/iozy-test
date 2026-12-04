@@ -64,7 +64,10 @@ describe('AnimatorPanel (DR-10)', () => {
 
   it('montre la réponse de la question en cours, pas celle d’une autre', () => {
     const { rerender } = render(
-      <AnimatorPanel {...base} answer={{ questionIndex: 2, answer: 'Naruto', aliases: ['ナルト'] }} />
+      <AnimatorPanel
+        {...base}
+        answer={{ questionIndex: 2, answer: 'Naruto', aliases: ['ナルト'] }}
+      />
     )
     expect(screen.getByRole('heading', { name: 'Naruto' })).toBeTruthy()
     expect(screen.getByText(/13 s · 1 sur 3 ont trouvé/)).toBeTruthy()

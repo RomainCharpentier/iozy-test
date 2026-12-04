@@ -40,7 +40,10 @@ export const FIELD_DEFS: Record<FieldKind, FieldDef[]> = {
     YEAR,
   ],
   series: [{ key: 'creator', label: 'Créateur', placeholder: 'Créateur ou créatrice' }, YEAR],
-  film: [{ key: 'director', label: 'Réalisateur', placeholder: 'Réalisateur ou réalisatrice' }, YEAR],
+  film: [
+    { key: 'director', label: 'Réalisateur', placeholder: 'Réalisateur ou réalisatrice' },
+    YEAR,
+  ],
   game: [
     { key: 'publisher', label: 'Éditeur', placeholder: 'Nintendo' },
     { key: 'platform', label: 'Console', placeholder: 'Super Nintendo' },
@@ -58,10 +61,7 @@ const KIND_PATTERNS: Array<[FieldKind, RegExp]> = [
 ]
 
 function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 }
 
 /**
@@ -70,7 +70,9 @@ function normalize(text: string): string {
  */
 export function fieldKindFor(categories: Array<string | { id: string; name?: string }>): FieldKind {
   for (const category of categories) {
-    const text = normalize(typeof category === 'string' ? category : `${category.id} ${category.name ?? ''}`)
+    const text = normalize(
+      typeof category === 'string' ? category : `${category.id} ${category.name ?? ''}`
+    )
     for (const [kind, pattern] of KIND_PATTERNS) {
       if (pattern.test(text)) return kind
     }
@@ -148,7 +150,9 @@ export function buildQuestionFields(
 }
 
 /** Les champs de la question à deviner en partie : { clé, libellé } dans l'ordre de `guess` */
-export function guessFieldsOf(question: Pick<Question, 'guess'>): Array<{ key: string; label: string }> {
+export function guessFieldsOf(
+  question: Pick<Question, 'guess'>
+): Array<{ key: string; label: string }> {
   return (question.guess ?? [])
     .filter((key) => !PUBLIC_FIELD_KEYS.includes(key))
     .map((key) => ({ key, label: fieldLabel(key) }))

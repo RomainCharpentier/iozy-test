@@ -50,6 +50,8 @@ export interface EveningEntry {
 }
 
 export interface Evening {
+  /** Soirée enregistrée (N-02) : sa fiche est `/soirees/:id` */
+  id?: string
   games: number
   players: EveningEntry[]
 }

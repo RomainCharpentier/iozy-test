@@ -103,10 +103,15 @@ describe('utils/socket', () => {
     // Même socket.id conservé (connectionStateRecovery) : on réintègre quand même la room
     s.simulateDisconnect()
     s.simulateConnect()
-    expect(s.emit).toHaveBeenCalledWith('room:rejoin', {
-      roomCode: 'ABCD',
-      playerId: 'player-uuid',
-    })
+    expect(s.emit).toHaveBeenCalledWith(
+      'room:rejoin',
+      expect.objectContaining({
+        roomCode: 'ABCD',
+        playerId: 'player-uuid',
+        // Le secret de l'appareil retrouve ses soirées (N-02)
+        deviceSecret: expect.stringMatching(/^[A-Za-z0-9_-]{16,128}$/),
+      })
+    )
 
     s.simulateDisconnect()
     s.simulateConnect()

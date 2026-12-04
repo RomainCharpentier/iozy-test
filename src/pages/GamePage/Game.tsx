@@ -14,6 +14,7 @@ import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggest
 import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
 import { useRoomControl } from '@/pages/GamePage/useRoomControl'
+import { teamStandings as computeTeamStandings } from '@/lib/game/teams'
 import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
 import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
@@ -28,6 +29,7 @@ import {
 import { getSocket, connectSocket, setCurrentRoom, clearCurrentRoom } from '@/utils/socket'
 import { saveResume } from '@/lib/game/resume'
 import { getPlayerId } from '@/utils/playerId'
+import { getDeviceSecret } from '@/utils/deviceSecret'
 import { getSessionToken, setSessionToken } from '@/utils/sessionToken'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 import { getSavedUsername, pickPlayerName } from '@/utils/playerName'
@@ -85,6 +87,8 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
   const revealMsRef = useRef<number | null>(null)
   const [gamePlayers, setGamePlayers] = useState<Player[]>(players)
+  // Équipes (N-04) : le serveur calcule les scores, on ne fait que classer (calcul léger)
+  const teamRanking = computeTeamStandings(gamePlayers, control.teams, control.teamScores)
   const [showScore, setShowScore] = useState(false)
   const [isHost, setIsHost] = useState(true)
   const [gameStarted, setGameStarted] = useState(false)
@@ -933,6 +937,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
         playerName: pickPlayerName(myNameRef.current, getSavedUsername()),
         playerAvatar: getLocalPlayerAvatar(),
         sessionToken: getSessionToken(roomCode),
+        deviceSecret: getDeviceSecret(),
       })
     }
 
@@ -1234,7 +1239,12 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     socket.once('room:rejoined', handleRoomJoinedOrRejoined)
 
     // Essayer de rejoindre la room
-    socket.emit('room:rejoin', { roomCode, playerId, sessionToken: getSessionToken(roomCode) })
+    socket.emit('room:rejoin', {
+      roomCode,
+      playerId,
+      sessionToken: getSessionToken(roomCode),
+      deviceSecret: getDeviceSecret(),
+    })
 
     // Timeout de sécurité : si on ne reçoit pas room:joined/rejoined après 2 secondes,
     // essayer room:join (peut-être que le joueur n'a jamais rejoint)
@@ -1511,7 +1521,8 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 end={endOfGame}
                 defaultTimeLimit={getCurrentTimeLimit()}
                 totalQuestions={gameQuestions.length}
-                players={gamePlayers}
+                players={gamePlayers.filter((p) => !p.isAnimator)}
+                teamStandings={teamRanking}
                 isHost={isHost}
                 shouldPlaySound={!successSoundPlayedRef.current}
                 onRestart={handleRestart}
@@ -1550,6 +1561,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 onMediaError={() => reportMediaError(roomCode ?? null, currentQuestionIndex)}
                 totalQuestions={gameQuestions.length}
                 players={gamePlayers}
+                teamStandings={teamRanking}
                 timeRemaining={timeRemaining}
                 isRevealPhase={isRevealPhase}
                 skipVotes={skipVotes}

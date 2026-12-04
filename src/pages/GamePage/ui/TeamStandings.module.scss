@@ -1,0 +1,107 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.final {
+  width: 100%;
+  max-width: 40rem;
+  align-self: center;
+  padding: var(--space-4);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  .final & {
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Le ton de l'équipe ne colore que le repère ; le texte reste en encre
+.row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--team-tone);
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-surface);
+
+  .final & {
+    grid-template-columns: 1.5rem minmax(0, 10rem) minmax(0, 1fr) auto;
+  }
+}
+
+.mine {
+  background: var(--accent-alpha-1);
+}
+
+.rank {
+  display: inline-flex;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+
+  svg {
+    color: var(--accent-text);
+  }
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  min-width: 0;
+}
+
+.self {
+  font-weight: var(--font-weight-normal, 400);
+  color: var(--text-secondary);
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--team-tone);
+}
+
+.members {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+}

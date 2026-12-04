@@ -40,3 +40,7 @@ dist-ssr
 data/contests.json
 data/trash.json
 data/link-checks.json
+
+# Phase 7 « La mémoire » : soirées des joueurs et difficulté des extraits, propres à chaque installation
+data/evenings.json
+data/extract-stats.json

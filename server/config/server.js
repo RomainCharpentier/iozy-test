@@ -11,7 +11,8 @@ import { getPlaylistVideos, getVideoDuration } from '../handlers/youtubeHandlers
 import { getProfileHandler, createOrUpdateProfileHandler, deleteProfileHandler } from '../handlers/profileHandlers.js';
 import { createWriteGuard } from './writeGuard.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
-import { getBankSummary, getBankSuggestions } from '../handlers/bankHandlers.js';
+import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
+import { createEveningHandlers } from '../handlers/eveningHandlers.js';
 import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
 import { listPacks, getPack, createPackHandler, updatePackHandler, deletePackHandler } from '../handlers/packHandlers.js';
@@ -30,6 +31,7 @@ import { isValidRoomCode } from '../handlers/validation.js';
  *                  questions (injectable en test)
  * @param suggestHandlers l'aide au nommage des réponses (injectable en test)
  * @param linkHandlers   le contrôle des liens (injectable en test : jamais YouTube)
+ * @param eveningHandlers les soirées enregistrées (injectable en test : compte Iozy simulé)
  */
 export function createExpressApp({
   basePath = '',
@@ -37,6 +39,7 @@ export function createExpressApp({
   writeGuard = createWriteGuard(),
   suggestHandlers = createSuggestHandlers(),
   linkHandlers = createLinkHandlers(),
+  eveningHandlers = createEveningHandlers(),
 } = {}) {
   const app = express();
 
@@ -95,6 +98,15 @@ export function createExpressApp({
   // Ce que le jeu peut lire sans voir une réponse
   api.get('/bank/summary', getBankSummary);
   api.get('/bank/suggestions', getBankSuggestions);
+  // Difficulté des extraits (D-02) : pour l'éditeur
+  api.get('/bank/difficulty', writeGuard, getBankDifficulty);
+
+  // Soirées enregistrées (N-02) : données des joueurs, protégées par leur secret
+  // d'appareil, leur compte ou l'uuid de la soirée ; jamais par writeGuard
+  api.post('/evenings/mine', eveningHandlers.mine);
+  api.post('/evenings/erase', eveningHandlers.erase);
+  api.get('/evenings/:id', eveningHandlers.get);
+  api.patch('/evenings/:id', eveningHandlers.rename);
 
   // L'éditeur est-il ouvert à cette requête ? (A-12 : la navigation le cache sinon)
   api.get('/editor/status', async (req, res) => {

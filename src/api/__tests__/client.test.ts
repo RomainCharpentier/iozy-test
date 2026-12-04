@@ -13,7 +13,9 @@ describe('apiRequest', () => {
   })
 
   it('garde le message du serveur sur un 401', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(response(401, { error: 'Refusé par le serveur' }))
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      response(401, { error: 'Refusé par le serveur' })
+    )
     await expect(apiRequest('/api/questions', { method: 'PUT' })).rejects.toMatchObject({
       status: 401,
       message: 'Refusé par le serveur',

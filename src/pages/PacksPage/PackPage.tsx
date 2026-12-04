@@ -34,6 +34,11 @@ import {
 } from '@/services/packService'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
+import {
+  describeDifficulty,
+  loadDifficulty,
+  type ExtractDifficulty,
+} from '@/services/eveningService'
 import { usePlayPack } from '@/pages/PacksPage/usePlayPack'
 import type { CategoryInfo, Question } from '@/types'
 
@@ -267,6 +272,8 @@ function PackEditor({ id }: { id: string }) {
   const [pack, setPack] = useState<PackDetail | null | undefined>(undefined)
   const [bank, setBank] = useState<Question[]>([])
   const [issues, setIssues] = useState<LinkIssue[]>([])
+  // Réussite de chaque extrait dans les parties passées (D-02)
+  const [difficulty, setDifficulty] = useState<Record<string, ExtractDifficulty>>({})
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState(false)
@@ -293,6 +300,7 @@ function PackEditor({ id }: { id: string }) {
     loadLinkIssues()
       .then(setIssues)
       .catch(() => setIssues([]))
+    loadDifficulty().then(setDifficulty)
     loadCategories()
       .then(setCategories)
       .catch(() => {})
@@ -571,7 +579,12 @@ function PackEditor({ id }: { id: string }) {
                     <span className={styles.rowText}>
                       <span className={styles.rowAnswer}>{q.answer}</span>
                       <span className={styles.rowMeta}>
-                        {categoriesOf(q).map(themeName).join(' · ')}
+                        {[
+                          categoriesOf(q).map(themeName).join(' · '),
+                          describeDifficulty(difficulty[key]),
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
                       </span>
                     </span>
                     <span

@@ -1,0 +1,62 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-2);
+}
+
+// Le ton de l'équipe ne colore que le repère (point, filet) : le texte reste en encre
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--iozy-line);
+  border-left: 4px solid var(--team-tone);
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--iozy-line-strong);
+    border-left-color: var(--team-tone);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+}
+
+.mine {
+  background: var(--accent-alpha-1);
+  border-color: var(--iozy-line-strong);
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--team-tone);
+}
+
+.members {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}

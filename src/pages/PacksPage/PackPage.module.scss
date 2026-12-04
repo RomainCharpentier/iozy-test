@@ -270,7 +270,9 @@
   }
 
   &:has(input:checked) {
-    box-shadow: 0 0 0 2px var(--iozy-bg), 0 0 0 4px var(--accent-text);
+    box-shadow:
+      0 0 0 2px var(--iozy-bg),
+      0 0 0 4px var(--accent-text);
   }
 
   &:has(input:focus-visible) {

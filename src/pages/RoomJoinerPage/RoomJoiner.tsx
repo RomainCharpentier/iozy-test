@@ -11,6 +11,7 @@ import { soundManager } from '@/utils/sounds'
 import { settingsService } from '@/services/settingsService'
 import SectionHeader from '@/components/common/SectionHeader'
 import PlayerList from '@/components/common/PlayerList'
+import TeamPicker from '@/components/common/TeamPicker'
 import { useIozyAccount } from '@/lib/account/IozyAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
@@ -203,7 +204,11 @@ export default function RoomJoiner({
       />
 
       {settings?.questionCount && (
-        <section className={`${ds.card} ${styles.card}`} aria-label="La partie" data-testid="joiner-game-summary">
+        <section
+          className={`${ds.card} ${styles.card}`}
+          aria-label="La partie"
+          data-testid="joiner-game-summary"
+        >
           <p className={styles.summaryLine}>
             {describeGame({
               questionCount: settings.questionCount,
@@ -222,6 +227,14 @@ export default function RoomJoiner({
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="joiner-players">
         <SectionHeader title={<span id="joiner-players">Joueurs</span>} />
         <PlayerList players={players} showSoundCheck />
+        {roomCode && settings?.teams ? (
+          <TeamPicker
+            roomCode={roomCode}
+            count={settings.teams}
+            players={players}
+            selfId={getPlayerId()}
+          />
+        ) : null}
         <SoundCheckButton
           roomCode={roomCode}
           checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}

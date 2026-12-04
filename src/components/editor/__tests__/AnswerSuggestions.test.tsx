@@ -106,11 +106,7 @@ describe('AnswerSuggestions', () => {
     )
     expect(await screen.findByRole('button', { name: /Black Clover/ })).toBeTruthy()
     expect(suggest).toHaveBeenCalledTimes(1)
-    expect(onPick).toHaveBeenCalledWith(
-      'Black Clover',
-      'Anime · 2017 · Studio Pierrot',
-      undefined
-    )
+    expect(onPick).toHaveBeenCalledWith('Black Clover', 'Anime · 2017 · Studio Pierrot', undefined)
   })
 
   it('en automatique, ne remplace pas une réponse déjà saisie', async () => {

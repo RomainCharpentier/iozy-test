@@ -1,5 +1,6 @@
 import { io, Socket } from 'socket.io-client'
 import { getPlayerId } from '@/utils/playerId'
+import { getDeviceSecret } from '@/utils/deviceSecret'
 import { getSessionToken } from '@/utils/sessionToken'
 
 /**
@@ -61,6 +62,7 @@ const handleConnect = () => {
       roomCode: currentRoomCode,
       playerId: getPlayerId(),
       sessionToken: getSessionToken(currentRoomCode),
+      deviceSecret: getDeviceSecret(),
     })
   }
 

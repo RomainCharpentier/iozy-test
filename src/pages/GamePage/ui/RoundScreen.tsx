@@ -4,6 +4,7 @@ import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
+import type { TeamStanding } from '@/lib/game/teams'
 
 interface RoundScreenProps {
   question: Question
@@ -43,6 +44,8 @@ interface RoundScreenProps {
   mediaOnScreen?: boolean
   /** Partie en pause (F-05) : l'extrait s'arrête */
   paused?: boolean
+  /** Équipes (N-04) : leur classement au-dessus des joueurs */
+  teamStandings?: TeamStanding[]
 }
 
 export default function RoundScreen({
@@ -69,6 +72,7 @@ export default function RoundScreen({
   answerAckPending,
   readyPlayerIds,
   selfId,
+  teamStandings,
   onAnswer,
   onFieldAnswer,
   fieldsReveal,
@@ -123,6 +127,8 @@ export default function RoundScreen({
       <div className={gameStyles.gamePlayersPanel}>
         <PlayersPanel
           players={players}
+          teamStandings={teamStandings}
+          selfId={selfId}
           correctPlayers={correctPlayers}
           answeredPlayers={answeredPlayers}
           isRevealPhase={isRevealPhase}
