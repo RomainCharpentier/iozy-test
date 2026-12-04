@@ -9,8 +9,6 @@ import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questi
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { buildPool, normalizeCategoryList, playableQuestions, questionKey } from '../domain/bank.js';
-import { buildPackPool, isValidPackIds, normalizePackIds, packLabels } from '../domain/pack.js';
-import { loadPacks } from '../infrastructure/packRepository.js';
 import { loadDeadKeys, recordMediaReport } from '../infrastructure/linkCheckRepository.js';
 import { normalizeRules, isSpeedRound, submitGuess, guessStateOf, everyoneDone, CLASSIC_RULES } from '../domain/round.js';
 import { FIELD_KEY_RE, cleanFields, guessKeys } from '../domain/questionFields.js';
@@ -176,26 +174,19 @@ function refuseUnbalancedTeams(socket, room) {
 /**
  * Le pool d'une partie (F-02) : les questions envoyées par l'hôte s'il en
  * envoie (ancien contrat, gardé pour les tests et les salons maison), sinon
- * celles que le serveur lit lui-même dans la banque : celles des packs choisis
- * (N-01, sans filtre de thème) s'il y en a, sinon celles des thèmes choisis.
+ * celles que le serveur lit lui-même dans la banque, dans les thèmes choisis.
  * Les liens morts (A-08) sont exclus. Le client n'a donc plus besoin de lire
  * la banque, ni ses réponses.
- * Renvoie `{ pool, packs? }`, `{ error: [code, message] }`, ou une promesse de
+ * Renvoie `{ pool }`, `{ error: [code, message] }`, ou une promesse de
  * l'un des deux quand il faut lire la banque (les cas sans lecture restent
  * synchrones, l'ordre des événements ne change pas).
  */
-function resolveQuestionPool(questions, categories, timeLimit, packIds = []) {
+function resolveQuestionPool(questions, categories, timeLimit) {
   if (Array.isArray(questions) && questions.length > 0) return { pool: questions };
-  if (packIds.length === 0 && !categories) return { error: ['NO_QUESTIONS', 'Aucune question disponible'] };
-  return Promise.all([loadQuestions(), loadDeadKeys(), packIds.length > 0 ? loadPacks() : []]).then(
-    ([data, dead, packs]) => {
+  if (!categories) return { error: ['NO_QUESTIONS', 'Aucune question disponible'] };
+  return Promise.all([loadQuestions(), loadDeadKeys()]).then(
+    ([data, dead]) => {
       const playable = playableQuestions(data, dead);
-      if (packIds.length > 0) {
-        const pool = buildPackPool(playable, packs, packIds, timeLimit);
-        return pool.length > 0
-          ? { pool, packs: packLabels(packs, packIds) }
-          : { error: ['NO_QUESTIONS', 'Aucun extrait jouable dans ces packs'] };
-      }
       const pool = buildPool(playable, categories, timeLimit);
       return pool.length > 0 ? { pool } : { error: ['NO_QUESTIONS', 'Aucune question dans ces thèmes'] };
     },
@@ -220,20 +211,6 @@ function resolveDifficultyRanks(difficulty) {
       return null;
     }
   );
-}
-
-/**
- * Retient les packs de la partie (N-01) : ceux qui existent, avec leur nom lu au
- * moment du tirage. `game:restart` rejoue le même pool, donc les mêmes packs.
- */
-function rememberPacks(room, chosenPacks, resolved) {
-  if (resolved.packs) {
-    room.packs = resolved.packs;
-    room.packIds = resolved.packs.map(pack => pack.id);
-  } else if (chosenPacks.length === 0) {
-    room.packs = [];
-    room.packIds = [];
-  }
 }
 
 /**
@@ -560,8 +537,8 @@ export function resumeGame(io, roomCode, room) {
 }
 
 export function setupGameHandlers(socket, io) {
-  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories, rules, packIds, difficulty }) => {
-    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null) || !isValidPackIds(packIds) || (difficulty !== undefined && !isValidDifficulty(difficulty))) {
+  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories, rules, difficulty }) => {
+    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null) || (difficulty !== undefined && !isValidDifficulty(difficulty))) {
       sendInvalidPayload(socket);
       return;
     }
@@ -580,10 +557,8 @@ export function setupGameHandlers(socket, io) {
 
     // Thèmes cochés dans le salon, sinon ceux de room:create (invité devenu hôte)
     const chosenCategories = normalizeCategoryList(categories) ?? normalizeCategoryList(room.categories);
-    // Packs envoyés, sinon ceux choisis dans le salon (room:settings) ; [] = les thèmes
-    const chosenPacks = packIds != null ? normalizePackIds(packIds) : normalizePackIds(room.packIds);
     const timeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
-    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit, chosenPacks);
+    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit);
     if (resolved instanceof Promise) {
       resolved = await resolved;
       // La banque a été lue pendant que le salon pouvait changer : revérifier
@@ -618,7 +593,6 @@ export function setupGameHandlers(socket, io) {
     if (chosenCategories) {
       room.categories = chosenCategories;
     }
-    rememberPacks(room, chosenPacks, resolved);
     roomRepository.update(roomCode, room);
     
     // Envoyer l'état de démarrage (sans startedAt, sera défini au "go")
@@ -638,8 +612,8 @@ export function setupGameHandlers(socket, io) {
     // Pas de timeout de sécurité - on attend vraiment que tous les joueurs soient prêts
   }));
 
-  socket.on('game:restart-with-categories', withPayload(socket, 'game:restart-with-categories', async ({ roomCode, questions, categories, defaultTimeLimit, questionCount, rules, packIds }) => {
-    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null) || !isValidPackIds(packIds)) {
+  socket.on('game:restart-with-categories', withPayload(socket, 'game:restart-with-categories', async ({ roomCode, questions, categories, defaultTimeLimit, questionCount, rules }) => {
+    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null)) {
       sendInvalidPayload(socket);
       return;
     }
@@ -657,10 +631,8 @@ export function setupGameHandlers(socket, io) {
     }
     
     const chosenCategories = normalizeCategoryList(categories);
-    // « Changer les thèmes » : sans packIds, ce sont les thèmes qui comptent
-    const chosenPacks = normalizePackIds(packIds);
     const timeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
-    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit, chosenPacks);
+    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit);
     if (resolved instanceof Promise) {
       resolved = await resolved;
       if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
@@ -684,7 +656,6 @@ export function setupGameHandlers(socket, io) {
 
     room.rules = normalizeRules(rules, room.rules ?? CLASSIC_RULES);
     restartGameWithCategories(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), chosenCategories ?? room.categories, timeLimit, normalizeQuestionCount(questionCount));
-    rememberPacks(room, chosenPacks, resolved);
     roomRepository.update(roomCode, room);
     
     // Programmer le timer

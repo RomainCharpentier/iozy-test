@@ -28,7 +28,6 @@ const room = (over: Partial<PublicRoom> = {}): PublicRoom => ({
   totalQuestions: null,
   settings: {
     categories: ['films', 'animes'],
-    packs: [],
     mode: 'speed',
     questionCount: 10,
     teams: 0,
@@ -70,15 +69,14 @@ describe('Parties publiques', () => {
       describePublicRoom(
         room({
           settings: {
-            categories: [],
-            packs: ['Disney'],
+            categories: ['anime'],
             mode: 'classic',
             questionCount: null,
             teams: 2,
           },
         })
       )
-    ).toBe('Classique · Disney · 2 équipes')
+    ).toBe('Classique · 1 thème · 2 équipes')
   })
 
   it('liste les salons, « Complet » désactivé, « Rejoindre » mène à l’invitation', async () => {

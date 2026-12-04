@@ -1,5 +1,5 @@
 /**
- * Fichiers JSON de `data/` : mêmes garanties que `questionRepository` (corbeille, packs,
+ * Fichiers JSON de `data/` : mêmes garanties que `questionRepository` (corbeille,
  * contrôle des liens).
  * - un fichier absent vaut la valeur vide ; un fichier illisible ou de mauvaise forme lève
  *   CorruptedDataFileError, et rien ne l'écrase ensuite ;

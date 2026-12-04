@@ -7,7 +7,7 @@
  *
  * Account = { id, pseudo, pseudoKey, passwordHash, avatar, createdAt, updatedAt, role? }
  * Rôles emboîtés (`role`, absent = joueur) :
- *  - 'editeur' : gère la banque de sons (extraits, packs, à vérifier, corbeille) ;
+ *  - 'editeur' : gère la banque de sons (les extraits) ;
  *  - 'admin' (ou un pseudo de `IOZYTEST_ADMINS`) : éditeur, plus la gestion des joueurs
  *    et toutes les pièces du personnage.
  * Session = { tokenHash, accountId, expiresAt }

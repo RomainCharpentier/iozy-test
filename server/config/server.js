@@ -17,7 +17,6 @@ import { createAccountHandlers } from '../handlers/accountHandlers.js';
 import { createAdminHandlers } from '../handlers/adminHandlers.js';
 import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
-import { listPacks, getPack, createPackHandler, updatePackHandler, deletePackHandler } from '../handlers/packHandlers.js';
 import { createLinkHandlers } from '../handlers/linkHandlers.js';
 import { appVersion } from './version.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
@@ -92,12 +91,6 @@ export function createExpressApp({
   api.post('/trash/:id/restore', writeGuard, restoreTrashItem);
   api.delete('/trash/:id', writeGuard, deleteTrashItem);
 
-  // Packs (N-01) : la liste est publique (nombres et thèmes), le reste réservé
-  api.get('/packs', listPacks);
-  api.get('/packs/:id', writeGuard, getPack);
-  api.post('/packs', writeGuard, createPackHandler);
-  api.put('/packs/:id', writeGuard, updatePackHandler);
-  api.delete('/packs/:id', writeGuard, deletePackHandler);
 
   // Contrôle des liens (A-08)
   api.get('/links', writeGuard, linkHandlers.list);

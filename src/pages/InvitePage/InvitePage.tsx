@@ -189,9 +189,7 @@ export default function InvitePage() {
             <li>
               {describeGame({
                 questionCount,
-                themeNames: preview.settings.packs?.length
-                  ? preview.settings.packs.map((p) => p.name)
-                  : preview.settings.categories.map((id) => themeNames[id] ?? id),
+                themeNames: preview.settings.categories.map((id) => themeNames[id] ?? id),
                 timeLimitSeconds: preview.settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
               })}
             </li>

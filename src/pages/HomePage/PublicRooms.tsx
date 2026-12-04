@@ -13,8 +13,7 @@ export const PUBLIC_ROOMS_REFRESH_MS = 10_000
 export function describePublicRoom(room: PublicRoom): string {
   const parts = [room.settings.mode === 'speed' ? 'Rapidité' : 'Classique']
   if (room.settings.questionCount) parts.push(`${room.settings.questionCount} extraits`)
-  if (room.settings.packs.length > 0) parts.push(room.settings.packs.join(', '))
-  else if (room.settings.categories.length > 0) {
+  if (room.settings.categories.length > 0) {
     const n = room.settings.categories.length
     parts.push(`${n} thème${n > 1 ? 's' : ''}`)
   }

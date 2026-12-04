@@ -179,8 +179,6 @@ export default function RoomCreator({
         roomCode,
         rules,
         categories: selectedCategories,
-        // Plus de packs côté client : un salon d'avant revient au tirage par thèmes
-        packIds: [],
         defaultTimeLimit: timeLimit,
         hostPlays,
         difficulty,
@@ -317,7 +315,6 @@ export default function RoomCreator({
         defaultTimeLimit: timeLimit,
         questionCount: questionCount,
         categories: selectedCategories,
-        packIds: [],
         rules,
         hostPlays,
         difficulty,

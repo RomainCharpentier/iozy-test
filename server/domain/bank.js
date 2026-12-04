@@ -18,7 +18,7 @@ export function categoriesOf(question) {
 }
 
 /**
- * La clé d'une question hors de la banque (packs, contrôle des liens, corbeille) :
+ * La clé d'une question hors de la banque (contrôle des liens, corbeille, statistiques) :
  * son id, sinon son mediaUrl (anciennes questions sans id). null si aucune.
  */
 export function questionKey(question) {

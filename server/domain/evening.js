@@ -117,12 +117,11 @@ export function buildGameRecord(room, endedAt) {
     stats.push({ questionKey: key, players: classed.length, found: foundIds.length, foundMs: timed.map(e => e.ms) });
   }
 
-  const packNames = (room.packs || []).map(pack => pack.name).filter(name => typeof name === 'string');
   const categories = Array.isArray(room.categories) ? room.categories.filter(c => typeof c === 'string') : [];
   const game = {
     endedAt,
     mode: room.rules?.mode === 'speed' ? 'speed' : 'classic',
-    source: packNames.length > 0 ? { packs: packNames } : { categories },
+    source: { categories },
     questionCount: room.questions?.length ?? 0,
     ranking,
     extracts,

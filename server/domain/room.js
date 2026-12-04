@@ -435,8 +435,6 @@ export function getRoomPreview(room) {
       defaultTimeLimit: room.defaultTimeLimit,
       questionCount: room.lobbyQuestionCount ?? null,
       rules: room.rules ?? null,
-      // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
-      packs: room.packs ?? [],
       hostPlays: room.hostPlays !== false,
       // Difficulté du tirage (D-02)
       difficulty: room.difficulty ?? 'mixed',
@@ -479,7 +477,6 @@ export function listPublicRooms(rooms) {
       totalQuestions: room.gameState === 'playing' ? room.questions?.length ?? 0 : null,
       settings: {
         categories: room.categories,
-        packs: (room.packs ?? []).map(pack => pack.name),
         mode: room.rules?.mode ?? 'classic',
         questionCount: room.lobbyQuestionCount ?? null,
         teams: room.teams ?? 0,
@@ -537,8 +534,6 @@ export function getRoomState(room) {
       // Réglés par l'hôte dans le salon (room:settings), lus par les invités (A-06)
       questionCount: room.lobbyQuestionCount ?? null,
       rules: room.rules ?? null,
-      // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
-      packs: room.packs ?? [],
       // L'hôte joue ou anime (DR-10)
       hostPlays: room.hostPlays !== false,
       // Difficulté du tirage (D-02) : mixed, easy, expert

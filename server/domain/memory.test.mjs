@@ -56,7 +56,6 @@ function finishedRoom({ mode = 'speed' } = {}) {
     createdAt: Date.parse('2026-12-04T19:30:00Z'),
     rules: { mode },
     categories: ['anime'],
-    packs: [],
     players: [
       { id: 'p-hugo', name: 'Hugo', avatar: '🎤', score: 0, isAnimator: true, deviceKey: 'dk-hugo' },
       { id: 'p-paul', name: 'Paul', avatar: '🦊', score: 120, deviceKey: 'dk-paul', accountKey: 'ak-paul' },
@@ -120,12 +119,11 @@ describe('Soirées enregistrées (N-02)', () => {
     assert.ok(!text.includes('Une réponse fausse') && !text.includes('One Piece'));
     assert.deepStrictEqual(stats[0], { questionKey: 'q1', players: 2, found: 1, foundMs: [2500] });
 
-    // Même joueur, même clé à la partie suivante ; pack nommé dans la source
-    room.packs = [{ id: 'pk', name: 'Années 90' }];
+    // Même joueur, même clé à la partie suivante
     room.rules = { mode: 'classic' };
     const again = buildGameRecord(room, '2026-12-04T22:00:00.000Z');
     assert.strictEqual(again.participants[1].key, keys['p-paul']);
-    assert.deepStrictEqual(again.game.source, { packs: ['Années 90'] });
+    assert.deepStrictEqual(again.game.source, { categories: ['anime'] });
     assert.strictEqual(again.game.mode, 'classic');
   });
 

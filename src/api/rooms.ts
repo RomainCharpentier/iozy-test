@@ -16,8 +16,6 @@ export interface RoomPreview {
     defaultTimeLimit?: number
     questionCount?: number | null
     rules?: GameRules | null
-    /** Packs choisis par l'hôte (N-01) */
-    packs?: { id: string; name: string }[]
     /** Salon public et son plafond */
     isPublic?: boolean
     maxPlayers?: number | null
@@ -38,7 +36,6 @@ export interface PublicRoom {
   totalQuestions: number | null
   settings: {
     categories: string[]
-    packs: string[]
     mode: 'speed' | 'classic'
     questionCount: number | null
     teams: number
