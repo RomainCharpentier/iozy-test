@@ -20,7 +20,7 @@ import { listPacks, getPack, createPackHandler, updatePackHandler, deletePackHan
 import { createLinkHandlers } from '../handlers/linkHandlers.js';
 import { appVersion } from './version.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
-import { getRoomPreview, normalizeRoomCodeInput } from '../domain/room.js';
+import { getRoomPreview, listPublicRooms, normalizeRoomCodeInput } from '../domain/room.js';
 import { isValidRoomCode } from '../handlers/validation.js';
 
 /**
@@ -126,6 +126,12 @@ export function createExpressApp({
   api.get('/editor/status', async (req, res) => {
     const canEdit = typeof writeGuard.canEdit === 'function' ? await writeGuard.canEdit(req) : false;
     res.json({ canEdit });
+  });
+
+  // Les salons publics (accueil) : jamais un salon privé, jamais un identifiant
+  api.get('/rooms/public', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({ rooms: listPublicRooms(roomRepository.getAll()) });
   });
 
   // La page d'invitation (UX-01) : qui invite, qui est là, où en est la partie.

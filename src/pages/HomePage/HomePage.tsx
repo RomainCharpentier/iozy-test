@@ -2,6 +2,7 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import HomeMenu, { type BankSize } from '@/pages/HomePage/HomeMenu'
+import PublicRooms from '@/pages/HomePage/PublicRooms'
 import { useEnsureName } from '@/components/common/NameSheet'
 import { useGameState } from '@/lib/game/GameContext'
 import { settingsService } from '@/services/settingsService'
@@ -96,6 +97,7 @@ export default function HomePage() {
         onFormatChange={changeFormat}
         onQuickGame={() => ensureName('pour créer le salon', createRoom)}
       />
+      <PublicRooms />
       {sheet}
     </>
   )

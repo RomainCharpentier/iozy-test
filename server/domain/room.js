@@ -73,6 +73,8 @@ export function createRoom(roomCode, hostPlayerId, hostSocketId, hostName, categ
     // Équipes (N-04) : 0 = chacun pour soi, 2 à 4 ; cumul de la partie par équipe
     teams: 0,
     teamScores: null,
+    // Salon public : listé sur l'accueil, plafonné à PUBLIC_MAX_PLAYERS (privé par défaut)
+    isPublic: false,
     // État du jeu pour synchronisation
     game: null // { questionIndex, startedAt, durationMs, answers: { playerId: answer } }
   };
@@ -439,9 +441,55 @@ export function getRoomPreview(room) {
       // Difficulté du tirage (D-02)
       difficulty: room.difficulty ?? 'mixed',
       // Équipes (N-04) : 0 = chacun pour soi
-      teams: room.teams ?? 0
-    }
+      teams: room.teams ?? 0,
+      isPublic: room.isPublic === true,
+      maxPlayers: room.isPublic === true ? PUBLIC_MAX_PLAYERS : null
+    },
+    full: isRoomFull(room)
   };
+}
+
+/** Un salon public n'accueille pas plus de joueurs (l'hôte compris) */
+export const PUBLIC_MAX_PLAYERS = 12;
+/** La liste de l'accueil s'arrête là */
+export const PUBLIC_LIST_MAX = 30;
+
+/** Plus de place pour un nouveau joueur (un salon privé n'a pas de plafond) */
+export function isRoomFull(room) {
+  return room?.isPublic === true && room.players.length >= PUBLIC_MAX_PLAYERS;
+}
+
+/**
+ * Les salons publics, pour l'accueil : ceux où au moins un joueur est là, ouverts
+ * d'abord, puis les plus remplis. Ni identifiant, ni jeton, ni réponse.
+ */
+export function listPublicRooms(rooms) {
+  const list = [];
+  for (const room of rooms) {
+    if (room.isPublic !== true || !room.players.some(p => p.connected !== false)) continue;
+    const host = room.players.find(p => p.isHost) || null;
+    list.push({
+      code: room.code,
+      phase: room.gameState,
+      host: host ? { name: host.name, avatar: host.avatar || DEFAULT_AVATAR, look: host.look ?? null } : null,
+      players: room.players.length,
+      maxPlayers: PUBLIC_MAX_PLAYERS,
+      full: isRoomFull(room),
+      questionIndex: room.gameState === 'playing' ? room.game?.questionIndex ?? 0 : null,
+      totalQuestions: room.gameState === 'playing' ? room.questions?.length ?? 0 : null,
+      settings: {
+        categories: room.categories,
+        packs: (room.packs ?? []).map(pack => pack.name),
+        mode: room.rules?.mode ?? 'classic',
+        questionCount: room.lobbyQuestionCount ?? null,
+        teams: room.teams ?? 0,
+      },
+      createdAt: room.createdAt,
+    });
+  }
+  const order = phase => (phase === 'playing' ? 1 : 0);
+  list.sort((a, b) => order(a.phase) - order(b.phase) || Number(a.full) - Number(b.full) || b.players - a.players || b.createdAt - a.createdAt);
+  return list.slice(0, PUBLIC_LIST_MAX).map(({ createdAt, ...rest }) => rest);
 }
 
 /**
@@ -496,7 +544,10 @@ export function getRoomState(room) {
       // Difficulté du tirage (D-02) : mixed, easy, expert
       difficulty: room.difficulty ?? 'mixed',
       // Équipes (N-04) : 0 = chacun pour soi, 2 à 4
-      teams: room.teams ?? 0
+      teams: room.teams ?? 0,
+      // Salon public (listé sur l'accueil) et son plafond
+      isPublic: room.isPublic === true,
+      maxPlayers: room.isPublic === true ? PUBLIC_MAX_PLAYERS : null
     },
     // Cumul de la partie par équipe (N-04), null sans équipes
     teamScores: publicTeamScores(room),

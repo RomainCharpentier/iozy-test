@@ -11,6 +11,7 @@ Le produit visé, ses piliers, et une soirée type racontée de bout en bout. É
 Version de l'audit : « la soirée blindtest clé en main, avec tes propres extraits ». Deux changements, nés des maquettes :
 
 - **« de ton cercle »** : IozyTest est fait pour la famille et les amis du propriétaire, sur son NAS (Q-01). Le dire écarte d'emblée les salons publics, la modération et les classements mondiaux.
+  *Révisé le 2026-12-04 à la demande du propriétaire* : un salon peut désormais être rendu **public** par son hôte (privé par défaut), listé sur l'accueil de l'installation, plafonné à 12 joueurs, avec « Retirer » comme seule modération. Ni classement mondial ni salon public entre installations.
 - **« vos »** au lieu de « tes » : les extraits viennent aussi des invités (D-03), et l'hôte peut animer plutôt que jouer sur une banque qu'il connaît (DR-10).
 
 ## 2. Pour qui

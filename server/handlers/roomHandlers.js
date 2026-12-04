@@ -23,6 +23,7 @@ import {
   refreshAnimators,
   kickPlayer,
   isKicked,
+  isRoomFull,
   normalizeRoomCodeInput
 } from '../domain/room.js';
 import { getGameState } from '../domain/game.js';
@@ -217,6 +218,12 @@ export function setupRoomHandlers(socket, io) {
       return;
     }
 
+    // Salon public plein : un nouveau joueur n'entre plus (ceux déjà là reviennent)
+    if (isRoomFull(room)) {
+      sendError(socket, 'ROOM_FULL', 'Ce salon est complet.');
+      return;
+    }
+
     // Nouveau joueur - vérifier que la partie n'a pas commencé
     // Si la partie a commencé, permettre quand même la reconnexion et envoyer l'état actuel
     if (!isWaiting(room)) {
@@ -300,9 +307,9 @@ export function setupRoomHandlers(socket, io) {
 
   // Réglages du salon par l'hôte, avant la partie (A-06) : les invités lisent les
   // règles, le nombre d'extraits et les thèmes avant le premier extrait
-  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, packIds, hostPlays, difficulty, teams }) => {
+  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, packIds, hostPlays, difficulty, teams, isPublic }) => {
     const safeRules = rules == null ? undefined : normalizeRules(rules, CLASSIC_RULES);
-    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || !isValidPackIds(packIds) || (hostPlays !== undefined && typeof hostPlays !== 'boolean') || (difficulty !== undefined && !isValidDifficulty(difficulty))) {
+    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || !isValidPackIds(packIds) || (hostPlays !== undefined && typeof hostPlays !== 'boolean') || (difficulty !== undefined && !isValidDifficulty(difficulty)) || (isPublic !== undefined && typeof isPublic !== 'boolean')) {
       sendInvalidPayload(socket);
       return;
     }
@@ -327,6 +334,15 @@ export function setupRoomHandlers(socket, io) {
     if (!isHost(room, socket.id)) {
       sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte règle le salon');
       return;
+    }
+    // Public ou privé : se change à tout moment, même en partie
+    if (typeof isPublic === 'boolean' && isPublic !== room.isPublic) {
+      room.isPublic = isPublic;
+      if (room.gameState === 'playing') {
+        room.updatedAt = Date.now();
+        broadcastRoomState(io, roomCode, room);
+        return;
+      }
     }
     if (room.gameState === 'playing') return;
 

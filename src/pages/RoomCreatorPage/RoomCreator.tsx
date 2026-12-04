@@ -104,6 +104,8 @@ export default function RoomCreator({
   const [difficulty, setDifficulty] = useState<GameDifficulty>('mixed')
   // Équipes (N-04) : 0 = chacun pour soi
   const [teams, setTeams] = useState(0)
+  // Salon public (listé sur l'accueil) : privé par défaut
+  const [isPublic, setIsPublic] = useState(false)
 
   const [availableQuestionsCount, setAvailableQuestionsCount] = useState<number>(0)
   // 0 = pas encore réglé : le chargement des questions disponibles pose alors le défaut.
@@ -134,6 +136,7 @@ export default function RoomCreator({
         if (saved.hostPlays === false) setHostPlays(false)
         if (saved.difficulty) setDifficulty(saved.difficulty)
         if (typeof saved.teams === 'number') setTeams(saved.teams)
+        if (saved.isPublic === true) setIsPublic(true)
         if (Array.isArray(saved.packs)) setSelectedPackIds(saved.packs.map((p) => p.id))
       }
       onRoomReady?.(code)
@@ -207,6 +210,7 @@ export default function RoomCreator({
         hostPlays,
         difficulty,
         teams,
+        isPublic,
         ...(questionCount > 0 ? { questionCount } : {}),
       })
     }, 150)
@@ -221,6 +225,7 @@ export default function RoomCreator({
     hostPlays,
     difficulty,
     teams,
+    isPublic,
   ])
 
   const handleSetName = () => {
@@ -447,6 +452,8 @@ export default function RoomCreator({
           onDifficultyChange={setDifficulty}
           teams={teams}
           onTeamsChange={setTeams}
+          isPublic={isPublic}
+          onPublicChange={setIsPublic}
         />
       </div>
 

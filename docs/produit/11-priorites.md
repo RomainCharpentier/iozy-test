@@ -56,7 +56,7 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 | X-01 | Répondre à voix haute | ensemble | P4 | M | — | N-03 | 8 | — | — | reportée (essai court d'abord ; dépend de la reconnaissance vocale du navigateur, inégale) |
 | X-02 | Des manches qui changent la règle | jouer juste | P4 | M par variante | — | F-05 | 8 | — | — | reportée (essai court d'abord ; la manche de base vient d'être tendue) |
 | X-03 | Un pack à partir d'une idée | nourrir | P4 | M | — | Q-07 | 8 | — | — | reportée (essai court d'abord ; Q-07 : sources publiques avant l'IA) |
-| X-04 | Sortir du cercle | — | P4 | L | — | Q-01 | — | — | — | reportée (Q-01 : le cercle, pas le public) |
+| X-04 | Sortir du cercle | — | P4 | L | — | Q-01 | — | — | — | en partie livrée (2026-12-04) : salons publics de l'installation, privés par défaut, 12 joueurs |
 | Q-15 | Contraste du cyan des thèmes en mode clair *(conception)* | socle | P2 | S | haute (calculé) | — | 1 | — | `ds-composants-clair` | livrée |
 
 ## 3. Les décisions à revoir

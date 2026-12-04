@@ -168,7 +168,9 @@ export default function InvitePage() {
           )}
         </div>
         <h1 id="invite-title" className={styles.title}>
-          {hostName} t’invite à un blindtest
+          {preview.settings.isPublic
+            ? `Le salon public de ${hostName}`
+            : `${hostName} t’invite à un blindtest`}
         </h1>
         <p className={styles.lead}>
           Salon <span className={styles.code}>{preview.code}</span>
@@ -199,6 +201,12 @@ export default function InvitePage() {
           )}
           {preview.phase === 'finished' && (
             <li>La partie vient de finir : tu seras là pour la suivante.</li>
+          )}
+          {preview.full && (
+            <li className={styles.playing} role="status" data-testid="invite-full">
+              Ce salon est complet ({preview.players.length} joueurs). Essaie un autre salon public
+              depuis l’accueil.
+            </li>
           )}
         </ul>
 
@@ -233,7 +241,11 @@ export default function InvitePage() {
               {nameError}
             </p>
           )}
-          <button type="submit" className={`iozy-btn iozy-btn--primary ${styles.enter}`}>
+          <button
+            type="submit"
+            className={`iozy-btn iozy-btn--primary ${styles.enter}`}
+            disabled={preview.full === true}
+          >
             {playing ? 'Entrer dans la partie' : 'Entrer dans le salon'}
             <ArrowRight size={18} aria-hidden="true" />
           </button>

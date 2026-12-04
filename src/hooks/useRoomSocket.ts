@@ -35,6 +35,9 @@ export interface RoomSettings {
   difficulty?: 'mixed' | 'easy' | 'expert'
   /** Nombre d'équipes (N-04) ; 0 = chacun pour soi */
   teams?: number
+  /** Salon public : listé sur l'accueil, plafonné à `maxPlayers` */
+  isPublic?: boolean
+  maxPlayers?: number | null
 }
 
 export interface UseRoomSocketJoinResult {

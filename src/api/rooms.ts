@@ -1,5 +1,6 @@
 import { apiRequest } from '@/api/client'
 import type { GameRules } from '@/lib/game/rules'
+import type { PlayerLook } from '@/lib/game/types'
 
 /** Ce que la page d'invitation montre d'un salon (UX-01) : rien de secret */
 export interface RoomPreview {
@@ -17,10 +18,35 @@ export interface RoomPreview {
     rules?: GameRules | null
     /** Packs choisis par l'hôte (N-01) */
     packs?: { id: string; name: string }[]
+    /** Salon public et son plafond */
+    isPublic?: boolean
+    maxPlayers?: number | null
+  }
+  /** Salon public plein : un nouveau joueur n'entre plus */
+  full?: boolean
+}
+
+/** Un salon public, tel que l'accueil le liste */
+export interface PublicRoom {
+  code: string
+  phase: 'waiting' | 'playing' | 'finished'
+  host: { name: string; avatar: string; look: PlayerLook | null } | null
+  players: number
+  maxPlayers: number
+  full: boolean
+  questionIndex: number | null
+  totalQuestions: number | null
+  settings: {
+    categories: string[]
+    packs: string[]
+    mode: 'speed' | 'classic'
+    questionCount: number | null
+    teams: number
   }
 }
 
 export const roomsApi = {
   preview: async (code: string): Promise<RoomPreview> =>
     apiRequest<RoomPreview>(`/api/rooms/${encodeURIComponent(code)}`),
+  listPublic: async (): Promise<{ rooms: PublicRoom[] }> => apiRequest('/api/rooms/public'),
 }

@@ -47,7 +47,13 @@ interface RoomConfigPanelProps {
   /** Équipes (N-04) : 0, 2, 3 ou 4 */
   teams?: number
   onTeamsChange?: (teams: number) => void
+  /** Salon public : listé sur l'accueil de tous, plafonné en joueurs */
+  isPublic?: boolean
+  onPublicChange?: (isPublic: boolean) => void
 }
+
+/** Le plafond d'un salon public (même valeur que `PUBLIC_MAX_PLAYERS` côté serveur) */
+export const PUBLIC_MAX_PLAYERS = 12
 
 export default function RoomConfigPanel({
   categories: selectedCategories,
@@ -74,6 +80,8 @@ export default function RoomConfigPanel({
   onDifficultyChange,
   teams = 0,
   onTeamsChange,
+  isPublic = false,
+  onPublicChange,
 }: RoomConfigPanelProps) {
   // D'où se tirent les extraits : les thèmes cochés, ou des packs
   const [source, setSource] = useState<'themes' | 'packs'>(
@@ -362,6 +370,44 @@ export default function RoomConfigPanel({
           {difficulty !== 'mixed' && (
             <p className={styles.startNote}>
               Selon les parties déjà jouées ; les extraits encore jamais joués complètent.
+            </p>
+          )}
+        </div>
+      )}
+
+      {onPublicChange && (
+        <div className={styles.section}>
+          <span className={styles.label} id="room-access-label">
+            Qui peut entrer
+          </span>
+          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-access-label">
+            {(
+              [
+                [false, 'Sur invitation', 'Seuls ceux qui ont le code ou le lien'],
+                [true, 'Public', 'Visible sur l’accueil de tous les joueurs'],
+              ] as const
+            ).map(([open, label, hint]) => (
+              <button
+                key={label}
+                type="button"
+                role="radio"
+                aria-checked={isPublic === open}
+                className={`${styles.segment} ${isPublic === open ? styles.segmentSelected : ''}`}
+                onClick={() => {
+                  soundManager.playClick()
+                  onPublicChange(open)
+                }}
+                title={hint}
+                data-testid={open ? 'room-public' : 'room-private'}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {isPublic && (
+            <p className={styles.startNote} data-testid="room-public-note">
+              Ton salon apparaît sur l’accueil : n’importe qui peut entrer, {PUBLIC_MAX_PLAYERS}{' '}
+              joueurs au plus. Tu peux retirer un joueur à tout moment.
             </p>
           )}
         </div>

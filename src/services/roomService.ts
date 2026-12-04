@@ -3,8 +3,18 @@
  * de demander quoi que ce soit, et les adresses d'un salon.
  */
 import { ApiError, roomsApi, type RoomPreview } from '@/api'
+import type { PublicRoom } from '@/api/rooms'
 
-export type { RoomPreview }
+export type { PublicRoom, RoomPreview }
+
+/** Les salons publics ouverts, pour l'accueil ; null si le serveur ne répond pas */
+export async function loadPublicRooms(): Promise<PublicRoom[] | null> {
+  try {
+    return (await roomsApi.listPublic()).rooms
+  } catch {
+    return null
+  }
+}
 
 export type PreviewResult =
   | { status: 'ok'; preview: RoomPreview }

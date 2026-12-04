@@ -42,10 +42,19 @@ export default function RoomJoiner({
   // Vrai entre le clic sur « Démarrer la partie » (invité devenu hôte) et la réponse du serveur
   const [isStarting, setIsStarting] = useState(false)
 
-  const handleError = useCallback((code: string, message: string) => {
-    toast.error(`Erreur : ${message}`)
-    setIsStarting(false)
-  }, [])
+  const handleError = useCallback(
+    (code: string, message: string) => {
+      setIsStarting(false)
+      // Salon plein (public) : rien à attendre ici, retour à l'accueil
+      if (code === 'ROOM_FULL') {
+        toast.error('Ce salon est complet. Choisis-en un autre sur l’accueil.')
+        onBack()
+        return
+      }
+      toast.error(`Erreur : ${message}`)
+    },
+    [onBack]
+  )
 
   const { players, isHost, settings, gameStarted, leaveRoom } = useRoomSocketJoin({
     roomCode,
