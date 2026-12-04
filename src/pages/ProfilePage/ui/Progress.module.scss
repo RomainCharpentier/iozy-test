@@ -186,8 +186,12 @@
   font-size: var(--font-size-sm);
 }
 
+// La pastille d'aperçu (tête du personnage sur le fond ou dans le cadre) : taille fixe
 .preview {
-  font-size: var(--font-size-base);
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  overflow: hidden;
 }
 
 .lock {

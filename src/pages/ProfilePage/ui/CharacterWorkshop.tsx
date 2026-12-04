@@ -91,6 +91,9 @@ const EXPRESSIONS: { id: Expression; label: string }[] = [
   { id: 'malice', label: 'Malice' },
 ]
 
+/** L'indice court d'une tuile : « Niveau 3 », ou le seul nom du succès (le titre dit tout) */
+const shortHint = (hint?: string) => (hint ?? 'à débloquer').replace(/^Succès « (.*) »$/, '$1')
+
 const sameSpec = (a: CharacterSpec | null, b: CharacterSpec | null) =>
   JSON.stringify(a) === JSON.stringify(b)
 
@@ -242,7 +245,7 @@ export default function CharacterWorkshop({
         />
         <span className={styles.tileLabel}>
           {blocked && <Lock size={11} aria-hidden="true" />}
-          {blocked ? choice.hint : choice.label}
+          {blocked ? shortHint(choice.hint) : choice.label}
         </span>
       </button>
     )
@@ -333,7 +336,7 @@ export default function CharacterWorkshop({
               <div
                 role="radiogroup"
                 aria-labelledby={`character-${row.slot}`}
-                className={row.kind === 'swatch' ? styles.swatches : styles.tiles}
+                className={row.kind === 'tile' ? styles.tiles : styles.swatches}
               >
                 {(catalog[row.slot] ?? []).map((choice) => item(row, choice))}
               </div>

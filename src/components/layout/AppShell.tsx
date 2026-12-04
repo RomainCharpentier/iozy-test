@@ -9,12 +9,12 @@ import appStyles from '@/App.module.scss'
 
 /** Trois largeurs de contenu nommées plutôt que des tests de route épars :
  *  `wide` pour l'éditeur (tables), `narrow` pour les réglages (formulaire),
- *  `medium` pour tout ce qui se joue. */
+ *  `medium` pour tout ce qui se joue (et le Profil, pour l'atelier du personnage). */
 type ContentWidth = 'wide' | 'medium' | 'narrow'
 
 function contentWidthFor(pathname: string): ContentWidth {
   if (pathname.startsWith('/packs') || pathname.startsWith('/salon/')) return 'wide'
-  if (pathname.startsWith('/soirees') || pathname.startsWith('/profil')) return 'narrow'
+  if (pathname.startsWith('/soirees')) return 'narrow'
   if (pathname.startsWith('/reglages')) return 'narrow'
   return 'medium'
 }
