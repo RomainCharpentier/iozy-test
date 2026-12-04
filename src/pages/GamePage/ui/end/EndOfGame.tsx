@@ -1,3 +1,4 @@
+import type { PlayerLook } from '@/lib/game/types'
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { useMemo, useState, type ComponentProps } from 'react'
 import { CalendarHeart, ChevronDown } from 'lucide-react'
@@ -37,10 +38,11 @@ export default function EndOfGame({
 
   // Les joueurs partis restent nommés grâce au classement de la soirée
   const people = useMemo(() => {
-    const list = podium.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar }))
+    const list: { id: string; name: string; look?: PlayerLook | null }[] = podium.players.map(
+      (p) => ({ id: p.id, name: p.name, look: p.look })
+    )
     for (const entry of evening?.players ?? []) {
-      if (!list.some((p) => p.id === entry.id))
-        list.push({ id: entry.id, name: entry.name, avatar: entry.avatar })
+      if (!list.some((p) => p.id === entry.id)) list.push({ id: entry.id, name: entry.name })
     }
     return list
   }, [podium.players, evening])
@@ -62,7 +64,9 @@ export default function EndOfGame({
         {showAside && (
           <div className={styles.aside}>
             {showProgress && <ProgressPanel gain={end?.gain ?? null} />}
-            {showEvening && <EveningPanel evening={evening} selfId={podium.selfId} />}
+            {showEvening && (
+              <EveningPanel evening={evening} selfId={podium.selfId} players={people} />
+            )}
             {moments.length > 0 && <MomentsPanel moments={moments} />}
           </div>
         )}

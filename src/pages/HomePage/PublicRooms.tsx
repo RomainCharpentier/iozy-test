@@ -102,12 +102,7 @@ export default function PublicRooms() {
             const hostName = room.host?.name ?? 'Quelqu’un'
             return (
               <li key={room.code} className={styles.row} data-testid="public-room">
-                <PlayerAvatar
-                  className={styles.avatar}
-                  avatar={room.host?.avatar}
-                  name={hostName}
-                  look={room.host?.look}
-                />
+                <PlayerAvatar className={styles.avatar} seed={hostName} look={room.host?.look} />
                 <div className={styles.info}>
                   <span className={styles.name}>Salon de {hostName}</span>
                   <span className={styles.meta}>

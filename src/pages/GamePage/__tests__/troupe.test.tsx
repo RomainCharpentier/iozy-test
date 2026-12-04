@@ -24,8 +24,18 @@ const players: Player[] = [
 
 describe('Troupe', () => {
   it('devinette : « Trouvé ! » sans la réponse ; classique : « Réponse envoyée »', () => {
-    const r = round({ foundPlayerIds: ['lea'], answeredPlayers: new Set(['paul']), playerAnswers: { lea: 'Le Roi Lion' } })
-    expect(actorStateOf('lea', r)).toMatchObject({ expression: 'joie', bubble: 'Trouvé !', tone: 'found' })
+    const r = round({
+      foundPlayerIds: ['lea'],
+      answeredPlayers: new Set(['paul']),
+      playerAnswers: { lea: 'Le Roi Lion' },
+    })
+    expect(actorStateOf('lea', r)).toMatchObject({
+      expression: 'joie',
+      bubble: 'Trouvé !',
+      tone: 'found',
+    })
+    // Le cri choisi pour son personnage remplace « Trouvé ! »
+    expect(actorStateOf('lea', r, 'Yatta !')).toMatchObject({ bubble: 'Yatta !', tone: 'found' })
     expect(actorStateOf('paul', r)).toMatchObject({ bubble: 'Réponse envoyée', tone: 'wait' })
     render(<Troupe players={players} selfId="paul" questionIndex={0} {...r} />)
     expect(screen.getByTestId('troupe').textContent).not.toMatch(/Roi Lion/)
@@ -41,15 +51,29 @@ describe('Troupe', () => {
       validatedAnswers: { lea: true, paul: false },
       roundPoints: { lea: 92 },
     })
-    expect(actorStateOf('lea', r)).toMatchObject({ expression: 'joie', pose: 'victoire', bubble: 'roi lion', tone: 'ok', points: 92 })
-    expect(actorStateOf('paul', r)).toMatchObject({ expression: 'triste', bubble: 'Bambi', tone: 'ko' })
+    expect(actorStateOf('lea', r)).toMatchObject({
+      expression: 'joie',
+      pose: 'victoire',
+      bubble: 'roi lion',
+      tone: 'ok',
+      points: 92,
+    })
+    expect(actorStateOf('paul', r)).toMatchObject({
+      expression: 'triste',
+      bubble: 'Bambi',
+      tone: 'ko',
+    })
     expect(actorStateOf('zoe', r)).toMatchObject({ expression: 'surpris', bubble: null })
     render(<Troupe players={players} questionIndex={0} {...r} />)
     expect(screen.getByText('+92')).toBeTruthy()
   })
 
   it('au-delà de 8 joueurs, les têtes seules', () => {
-    const many = Array.from({ length: TROUPE_FULL_BODY_MAX + 1 }, (_, i) => ({ id: `p${i}`, name: `J${i}`, score: 0 }))
+    const many = Array.from({ length: TROUPE_FULL_BODY_MAX + 1 }, (_, i) => ({
+      id: `p${i}`,
+      name: `J${i}`,
+      score: 0,
+    }))
     render(<Troupe players={many} questionIndex={0} {...round()} />)
     expect(screen.getByTestId('troupe').getAttribute('data-heads')).toBe('true')
   })
@@ -59,8 +83,9 @@ describe('Personnage', () => {
   it('un invité a un personnage stable, tiré de son id, en pièces libres', () => {
     expect(characterFromSeed('abc')).toEqual(characterFromSeed('abc'))
     expect(characterOf({ id: 'abc', name: 'A', score: 0 })).toEqual(characterFromSeed('abc'))
-    const free = ['court', 'carre', 'long', 'couettes']
-    for (const seed of ['a', 'b', 'c', 'd', 'e']) expect(free).toContain(characterFromSeed(seed).hair)
+    const free = ['court', 'carre', 'long', 'couettes', 'odango', 'hime', 'afro']
+    for (const seed of ['a', 'b', 'c', 'd', 'e'])
+      expect(free).toContain(characterFromSeed(seed).hair)
   })
 
   it('un id inconnu retombe sur la pièce par défaut, rien n’est recopié', () => {

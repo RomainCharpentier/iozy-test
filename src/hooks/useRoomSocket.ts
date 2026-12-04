@@ -4,6 +4,7 @@ import { getPlayerId } from '@/utils/playerId'
 import { getDeviceSecret } from '@/utils/deviceSecret'
 import { getSessionToken, setSessionToken } from '@/utils/sessionToken'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
+import { getLocalCharacter } from '@/utils/playerCharacter'
 import type { Player } from '@/lib/game/types'
 import type { GameRules } from '@/lib/game/rules'
 import { TIMING } from '@/services/gameService'
@@ -199,6 +200,7 @@ export function useRoomSocketJoin(
       playerId,
       playerName: trimmedName,
       playerAvatar: getLocalPlayerAvatar(),
+      playerCharacter: getLocalCharacter(),
       sessionToken: getSessionToken(roomCode),
       deviceSecret: getDeviceSecret(),
     })
@@ -270,6 +272,7 @@ export function useRoomSocketCreate(
             playerId,
             playerName: playerName || 'Hôte',
             playerAvatar: getLocalPlayerAvatar(),
+            playerCharacter: getLocalCharacter(),
             sessionToken: getSessionToken(existingRoomCode),
             deviceSecret: getDeviceSecret(),
           })
@@ -279,6 +282,7 @@ export function useRoomSocketCreate(
           playerId,
           playerName: playerName || 'Hôte',
           playerAvatar: getLocalPlayerAvatar(),
+          playerCharacter: getLocalCharacter(),
           categories,
           defaultTimeLimit: timeLimit,
           deviceSecret: getDeviceSecret(),

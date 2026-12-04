@@ -20,6 +20,40 @@
   }
 }
 
+/* Au repos, chacun bouge selon son caractère (en pied et en buste seulement) */
+.character[data-expression='neutre']:not([data-crop='tete']) {
+  :global(.pz-body) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  &[data-personality='enjoue'] :global(.pz-body) {
+    animation: bounce 2.4s ease-in-out infinite;
+  }
+  &[data-personality='timide'] :global(.pz-body) {
+    animation: sway 4s ease-in-out infinite;
+  }
+  &[data-personality='frimeur'] :global(.pz-body) {
+    animation: lean 5s ease-in-out infinite;
+  }
+  &[data-personality='tenebreux'] :global(.pz-body),
+  &[data-personality='endormi'] :global(.pz-body) {
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+}
+
+/* Les « z » de l'endormi s'envolent */
+.character :global(.pz-zzz) {
+  animation: drift 3s ease-in-out infinite;
+}
+
+/* Le compagnon respire à côté */
+.character :global(.pz-pet) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pet 2.8s ease-in-out infinite;
+}
+
 /* Une trouvaille : un saut, une fois */
 .hop svg {
   animation: hop 0.6s var(--ease-out-soft, ease-out) 1;
@@ -49,9 +83,76 @@
   }
 }
 
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5%);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes lean {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  75%,
+  90% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.015);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.55;
+  }
+}
+
+@keyframes pet {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.04, 0.96);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .character :global(.pz-eyes),
+  .character :global(.pz-body),
+  .character :global(.pz-zzz),
+  .character :global(.pz-pet),
   .hop svg {
-    animation: none;
+    animation: none !important;
   }
 }

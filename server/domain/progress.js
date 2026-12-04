@@ -150,6 +150,7 @@ export const COSMETICS = {
 };
 
 export const LOOK_SLOTS = ['bg', 'frame', 'accessory', 'title'];
+const ANNOUNCED_LOOK_SLOTS = ['bg', 'frame', 'title'];
 export const DEFAULT_LOOK = { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun' };
 
 export function isUnlocked(item, progress) {
@@ -312,8 +313,10 @@ export function applyGame(progressIn, summary, now = new Date().toISOString()) {
   }
 
   const unlocked = [];
+  // L'emoji (personnage et accessoire) a laissé la place au personnage 2D : on n'annonce
+  // plus que ses pièces et son décor (fond, cadre, titre)
   const shelves = [
-    ...['base', ...LOOK_SLOTS].map(slot => [slot, COSMETICS[slot]]),
+    ...ANNOUNCED_LOOK_SLOTS.map(slot => [slot, COSMETICS[slot]]),
     ...CHARACTER_SLOTS.map(slot => [slot, CHARACTER[slot]]),
   ];
   for (const [slot, items] of shelves) {

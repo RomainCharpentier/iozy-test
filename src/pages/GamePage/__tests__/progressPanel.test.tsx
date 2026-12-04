@@ -8,20 +8,30 @@ import ProgressPanel from '@/pages/GamePage/ui/end/ProgressPanel'
 import { AccountProvider } from '@/lib/account/GameAccount'
 
 function reply(status: number, body: unknown) {
-  return { ok: true, status, statusText: '', headers: new Headers(), json: async () => body } as unknown as Response
+  return {
+    ok: true,
+    status,
+    statusText: '',
+    headers: new Headers(),
+    json: async () => body,
+  } as unknown as Response
 }
 
 function withAccount(account: unknown) {
-  return vi
-    .spyOn(globalThis, 'fetch')
-    .mockImplementation(async () => reply(200, { account }))
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async () => reply(200, { account }))
 }
 
 const GAIN = {
   xp: 75,
   levelBefore: 1,
   level: 2,
-  achievements: [{ id: 'premiere-victoire', name: 'Première victoire', description: 'Finir premier d’une partie.' }],
+  achievements: [
+    {
+      id: 'premiere-victoire',
+      name: 'Première victoire',
+      description: 'Finir premier d’une partie.',
+    },
+  ],
   unlocked: [
     { slot: 'accessory' as const, id: 'couronne', label: 'Couronne', emoji: '👑' },
     { slot: 'frame' as const, id: 'or', label: 'Or' },
@@ -32,7 +42,13 @@ describe('Ta progression (fin de partie)', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('avec un compte : XP, niveau gagné, succès et pièces débloquées ; le compte est relu', async () => {
-    const fetchMock = withAccount({ pseudo: 'Léa', avatar: '🦊', createdAt: 'x', level: 1, look: null })
+    const fetchMock = withAccount({
+      pseudo: 'Léa',
+      avatar: '🦊',
+      createdAt: 'x',
+      level: 1,
+      look: null,
+    })
     render(
       <AccountProvider>
         <ProgressPanel gain={GAIN} />

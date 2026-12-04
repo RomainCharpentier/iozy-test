@@ -1,6 +1,7 @@
 import styles from '@/pages/GamePage/ui/Troupe.module.scss'
 import Character from '@/components/character/Character'
 import {
+  catchphraseOf,
   characterFromSeed,
   type CharacterSpec,
   type Expression,
@@ -39,14 +40,26 @@ export interface TroupeRound {
  * Ce que fait un personnage à un instant de la manche. Pendant la devinette, jamais la
  * réponse : seulement « Trouvé » ou « Réponse envoyée » (même règle que le classement).
  * Au reveal, ce qu'il a tapé (déjà diffusé par `game:answers-validated`) et son visage.
+ * Le « Trouvé ! » est le cri choisi pour son personnage (« Yatta ! », « Trop facile ! »…).
  */
-export function actorStateOf(playerId: string, round: TroupeRound): ActorState {
+export function actorStateOf(
+  playerId: string,
+  round: TroupeRound,
+  /** Ce que crie son personnage quand il trouve */
+  cry = 'Trouvé !'
+): ActorState {
   if (!round.isRevealPhase) {
     if (round.foundPlayerIds.includes(playerId)) {
-      return { expression: 'joie', pose: 'salut', bubble: 'Trouvé !', tone: 'found', points: null }
+      return { expression: 'joie', pose: 'salut', bubble: cry, tone: 'found', points: null }
     }
     if (round.answeredPlayers.has(playerId)) {
-      return { expression: 'malice', pose: 'repos', bubble: 'Réponse envoyée', tone: 'wait', points: null }
+      return {
+        expression: 'malice',
+        pose: 'repos',
+        bubble: 'Réponse envoyée',
+        tone: 'wait',
+        points: null,
+      }
     }
     return { expression: 'neutre', pose: 'repos', bubble: null, tone: 'none', points: null }
   }
@@ -104,7 +117,8 @@ export default function Troupe({
       aria-hidden="true"
     >
       {actors.map((player) => {
-        const state = actorStateOf(player.id, round)
+        const spec = characterOf(player)
+        const state = actorStateOf(player.id, round, catchphraseOf(spec))
         const found = state.tone === 'found' || state.tone === 'ok'
         return (
           <div
@@ -123,7 +137,7 @@ export default function Troupe({
             <Character
               // La clé rejoue le saut à chaque trouvaille
               key={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}`}
-              spec={characterOf(player)}
+              spec={spec}
               expression={state.expression}
               pose={headsOnly ? 'repos' : state.pose}
               crop={headsOnly ? 'tete' : 'corps'}

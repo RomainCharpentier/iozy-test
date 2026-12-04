@@ -1,6 +1,6 @@
 import styles from '@/pages/ProfilePage/Profile.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { LogIn, LogOut, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
@@ -11,26 +11,33 @@ import { settingsService } from '@/services/settingsService'
 import {
   accountErrorOf,
   checkSignup,
+  loadCharacterCatalog,
   loadProgress,
   PASSWORD_MIN,
   PSEUDO_MAX,
   type AccountError,
   type AccountProgress,
+  type CatalogItem,
   type LookSlot,
 } from '@/services/accountService'
-import { DEFAULT_AVATAR, isAvatarChoice } from '@/utils/playerAvatar'
-import AvatarPicker from '@/components/common/AvatarPicker'
+import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
+import { getLocalCharacter, saveLocalCharacter } from '@/utils/playerCharacter'
+import { getPlayerId } from '@/utils/playerId'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ProgressSection from '@/pages/ProfilePage/ui/ProgressSection'
-import AvatarWorkshop from '@/pages/ProfilePage/ui/AvatarWorkshop'
+import DecorWorkshop from '@/pages/ProfilePage/ui/DecorWorkshop'
 import CharacterWorkshop from '@/pages/ProfilePage/ui/CharacterWorkshop'
-import type { CharacterSpec } from '@/components/character/parts'
+import {
+  characterFromSeed,
+  type CharacterSlot,
+  type CharacterSpec,
+} from '@/components/character/parts'
 
 type Mode = 'login' | 'signup'
 
 /** Se connecter ou créer un compte : pseudo et mot de passe, rien d'autre */
-function AccountForm({ avatar }: { avatar: string }) {
-  const { login, signup } = useAccountActions()
+function AccountForm() {
+  const { login, signup, update } = useAccountActions()
   const [mode, setMode] = useState<Mode>('signup')
   const [pseudo, setPseudo] = useState(() => settingsService.getSetting('username') || '')
   const [password, setPassword] = useState('')
@@ -48,7 +55,14 @@ function AccountForm({ avatar }: { avatar: string }) {
     setError(null)
     try {
       const account =
-        mode === 'signup' ? await signup(pseudo, password, avatar) : await login(pseudo, password)
+        mode === 'signup'
+          ? await signup(pseudo, password, getLocalPlayerAvatar())
+          : await login(pseudo, password)
+      // Un nouveau compte part du personnage composé sur l'appareil (pièces libres)
+      const character = getLocalCharacter()
+      if (mode === 'signup' && character) {
+        await update({ look: { character } }).catch(() => undefined)
+      }
       toast.success(
         mode === 'signup'
           ? `Compte créé. Bienvenue ${account.pseudo} !`
@@ -71,11 +85,12 @@ function AccountForm({ avatar }: { avatar: string }) {
     <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-account">
       <SectionHeader
         title={<span id="profile-account">Ton compte</span>}
-        subtitle="Facultatif : ton pseudo, ton avatar et tes parties te suivent sur tous tes appareils."
+        subtitle="Facultatif : ton pseudo, ton personnage et tes parties te suivent sur tous tes appareils."
       />
       <p className={styles.pitch} data-testid="account-pitch">
         Avec un compte, chaque partie rapporte de l’expérience : monte de niveau, décroche des
-        succès et débloque de quoi habiller ton personnage : coiffures, couleurs, tenues, accessoires, titres.
+        succès et débloque de quoi habiller ton personnage : coiffures, tenues, accessoires,
+        compagnons, cris de victoire, titres.
       </p>
       <div className={styles.modes} role="tablist" aria-label="Compte">
         <button
@@ -123,7 +138,7 @@ function AccountForm({ avatar }: { avatar: string }) {
             required
           />
           <span id="profile-password-hint" className={styles.hint}>
-            {mode === 'signup' ? `Au moins ${PASSWORD_MIN} caractères.` : ' '}
+            {mode === 'signup' ? `Au moins ${PASSWORD_MIN} caractères.` : ' '}
           </span>
         </label>
         {error && (
@@ -145,21 +160,26 @@ function AccountForm({ avatar }: { avatar: string }) {
 }
 
 /**
- * `/profil` : qui tu es dans le jeu. Ton nom et ton avatar (avec ou sans compte),
+ * `/profil` : qui tu es dans le jeu. Ton personnage 2D (avec ou sans compte), ton nom,
  * le compte (créer, se connecter, se déconnecter) et « Mes parties ».
  */
 export default function ProfilePage() {
   const account = useAccount()
   const { update, logout } = useAccountActions()
   const [name, setName] = useState(() => account?.pseudo ?? settingsService.getSetting('username'))
-  const [avatar, setAvatar] = useState(() => {
-    const current = account?.avatar ?? settingsService.getSetting('avatar')
-    return isAvatarChoice(current) ? current : DEFAULT_AVATAR
-  })
   const [nameError, setNameError] = useState<string | null>(null)
   const [progress, setProgress] = useState<AccountProgress | null>(null)
+  // Sans compte : le catalogue (pièces libres) et le personnage gardé sur l'appareil
+  const [guestCatalog, setGuestCatalog] = useState<Record<CharacterSlot, CatalogItem[]> | null>(
+    null
+  )
+  const [localCharacter, setLocalCharacter] = useState<CharacterSpec | null>(
+    () => getLocalCharacter() ?? null
+  )
+  // Le personnage qu'on voit déjà en partie tant qu'on n'en a pas composé (tiré de l'id)
+  const fallback = useMemo(() => characterFromSeed(getPlayerId() || 'invite'), [])
 
-  // La progression du compte : relue à chaque changement du compte (look, avatar, partie)
+  // La progression du compte : relue à chaque changement du compte (look, partie)
   useEffect(() => {
     if (!account) {
       setProgress(null)
@@ -179,31 +199,27 @@ export default function ProfilePage() {
   }, [account])
 
   useEffect(() => {
+    if (account || guestCatalog) return
+    let alive = true
+    loadCharacterCatalog()
+      .then((catalog) => {
+        if (alive) setGuestCatalog(catalog)
+      })
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [account, guestCatalog])
+
+  useEffect(() => {
     document.title = 'Profil · IozyTest'
   }, [])
 
-  // Connexion ou déconnexion : la page reprend le nom et l'avatar qui valent
+  // Connexion ou déconnexion : la page reprend le nom qui vaut
   useEffect(() => {
     setName(account?.pseudo ?? settingsService.getSetting('username'))
-    const current = account?.avatar ?? settingsService.getSetting('avatar')
-    setAvatar(isAvatarChoice(current) ? current : DEFAULT_AVATAR)
     setNameError(null)
   }, [account])
-
-  const pickAvatar = async (emoji: string) => {
-    const previous = avatar
-    setAvatar(emoji)
-    if (!account) {
-      settingsService.updateSetting('avatar', emoji)
-      return
-    }
-    try {
-      await update({ avatar: emoji })
-    } catch (caught) {
-      setAvatar(previous)
-      toast.error(accountErrorOf(caught).message)
-    }
-  }
 
   const pickLook = async (slot: LookSlot, id: string) => {
     try {
@@ -213,10 +229,16 @@ export default function ProfilePage() {
     }
   }
 
-  const saveCharacter = async (spec: CharacterSpec | null) => {
+  const saveCharacter = async (spec: CharacterSpec) => {
+    if (!account) {
+      saveLocalCharacter(spec)
+      setLocalCharacter(spec)
+      toast.success('Personnage enregistré sur cet appareil.')
+      return true
+    }
     try {
       await update({ look: { character: spec } })
-      toast.success(spec ? 'Personnage enregistré.' : 'Ton emoji est de retour.')
+      toast.success('Personnage enregistré.')
       return true
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)
@@ -249,14 +271,21 @@ export default function ProfilePage() {
     }
   }
 
+  const myCharacter = (account ? account.look?.character : localCharacter) ?? fallback
+  const catalog = account ? progress?.character : guestCatalog
+
   return (
     <div className={styles.page}>
       <header className={styles.identity}>
         <PlayerAvatar
           className={styles.bigAvatar}
-          avatar={avatar}
-          name={account?.pseudo || name}
-          look={account?.look}
+          look={{
+            bg: account?.look?.bg ?? 'aucun',
+            frame: account?.look?.frame ?? 'aucun',
+            accessory: null,
+            title: null,
+            character: myCharacter,
+          }}
         />
         <div>
           <h1 className={styles.name}>{account?.pseudo || name.trim() || 'Joueur sans nom'}</h1>
@@ -279,27 +308,38 @@ export default function ProfilePage() {
         )}
       </header>
 
-      {account && progress?.character && (
+      {catalog && (
         <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-character">
           <SectionHeader
             title={<span id="profile-character">Ton personnage</span>}
             subtitle={
-              account.look?.character
-                ? 'Il te représente en partie : dans la liste, sur scène et sur le podium.'
-                : 'Habille-le, puis adopte-le : il remplacera ton emoji en partie.'
+              account
+                ? 'Il te représente en partie : dans la liste, sur scène et sur le podium. Joue pour débloquer le reste.'
+                : 'Il te représente en partie. Sans compte, les pièces libres ; un compte débloque le reste en jouant.'
             }
           />
           <CharacterWorkshop
-            progress={progress}
-            current={account.look?.character ?? null}
+            catalog={catalog}
+            level={progress?.level}
+            current={account ? (account.look?.character ?? null) : localCharacter}
+            fallback={fallback}
             onSave={saveCharacter}
+            decor={
+              account && progress ? (
+                <DecorWorkshop
+                  progress={progress}
+                  character={myCharacter}
+                  onPickLook={(slot, id) => void pickLook(slot, id)}
+                />
+              ) : undefined
+            }
           />
         </section>
       )}
 
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-me">
         <SectionHeader
-          title={<span id="profile-me">Ton nom et ton avatar</span>}
+          title={<span id="profile-me">Ton nom</span>}
           subtitle={
             account
               ? 'Ce que les autres voient en partie, enregistré sur ton compte.'
@@ -345,31 +385,11 @@ export default function ProfilePage() {
             </p>
           )}
         </form>
-        {account && progress ? (
-          <AvatarWorkshop
-            progress={progress}
-            avatar={avatar}
-            hasCharacter={Boolean(account.look?.character)}
-            onPickAvatar={(emoji) => void pickAvatar(emoji)}
-            onPickLook={(slot, id) => void pickLook(slot, id)}
-          />
-        ) : (
-          <div className={styles.field}>
-            <span id="profile-avatar" className={styles.label}>
-              Avatar
-            </span>
-            <AvatarPicker
-              value={avatar}
-              labelledBy="profile-avatar"
-              onPick={(emoji) => void pickAvatar(emoji)}
-            />
-          </div>
-        )}
       </section>
 
       {account && progress && <ProgressSection progress={progress} />}
 
-      {!account && <AccountForm avatar={avatar} />}
+      {!account && <AccountForm />}
 
       <EveningsPage embedded />
     </div>

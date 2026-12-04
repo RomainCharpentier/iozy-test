@@ -27,7 +27,9 @@ export const UNLOCKABLE_AVATARS: readonly string[] = ['🦄', '🐙', '🧙', '�
 
 /** Vrai si l'avatar est un des libres ou un de ceux qui se débloquent (le serveur vérifie) */
 export function isAvatarChoice(avatar: string): boolean {
-  return AVATAR_CHOICES.some((choice) => choice.emoji === avatar) || UNLOCKABLE_AVATARS.includes(avatar)
+  return (
+    AVATAR_CHOICES.some((choice) => choice.emoji === avatar) || UNLOCKABLE_AVATARS.includes(avatar)
+  )
 }
 
 /**

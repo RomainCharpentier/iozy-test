@@ -1,13 +1,23 @@
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { Crown } from 'lucide-react'
 import type { Evening } from '@/lib/game/recap'
-import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
+import type { PlayerLook } from '@/lib/game/types'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
 
 /**
  * Le classement de la soirée (N-07) : points cumulés sur les parties du salon, victoires.
  * Un joueur parti reste dans le classement, grisé.
  */
-export default function EveningPanel({ evening, selfId }: { evening: Evening; selfId: string }) {
+export default function EveningPanel({
+  evening,
+  selfId,
+  players = [],
+}: {
+  evening: Evening
+  selfId: string
+  /** Les joueurs encore là : leur personnage (un parti garde celui tiré de son id) */
+  players?: { id: string; look?: PlayerLook | null }[]
+}) {
   return (
     <section
       className={`iozy-verre ${styles.panel}`}
@@ -31,9 +41,11 @@ export default function EveningPanel({ evening, selfId }: { evening: Evening; se
               entry.wins > 0 ? `, ${entry.wins} victoire${entry.wins > 1 ? 's' : ''}` : ''
             }${entry.present ? '' : ', parti'}`}
           >
-            <span className={styles.eveningAvatar} aria-hidden="true">
-              {getPlayerAvatarLabel({ name: entry.name, avatar: entry.avatar })}
-            </span>
+            <PlayerAvatar
+              className={styles.eveningAvatar}
+              seed={entry.id}
+              look={players.find((p) => p.id === entry.id)?.look}
+            />
             <span className={styles.eveningName} aria-hidden="true">
               {entry.name}
               {entry.id === selfId && <span className={styles.self}> · toi</span>}

@@ -701,7 +701,7 @@ describe('Écran de fin : le podium', () => {
     ])
     // À zéro point, Léa reste dans la suite du classement
     const rest = screen.getByRole('list', { name: 'Suite du classement' })
-    expect(rest.textContent).toBe('4eLLéaLéa0 / 5')
+    expect(rest.textContent).toBe('4eLéaLéa0 / 5')
   })
 
   it('égalité en tête : une marche pour deux, le suivant est 3e', () => {

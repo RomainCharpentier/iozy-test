@@ -2,6 +2,7 @@ import { useId, useMemo } from 'react'
 import styles from '@/components/character/Character.module.scss'
 import {
   drawCharacter,
+  personalityOf,
   type CharacterSpec,
   type Crop,
   type Expression,
@@ -47,6 +48,8 @@ export default function Character({
       style={{ ['--blink-delay' as string]: delay }}
       data-crop={crop}
       data-expression={expression}
+      // Le caractère règle la façon de bouger au repos (Character.module.scss)
+      data-personality={personalityOf(spec)}
       aria-hidden="true"
       // Le SVG n'est fait que des tables de parts.ts : aucun texte reçu n'y entre
       dangerouslySetInnerHTML={{ __html: svg }}

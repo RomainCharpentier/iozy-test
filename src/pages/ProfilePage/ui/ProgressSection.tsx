@@ -7,7 +7,8 @@ import type { AccountProgress } from '@/services/accountService'
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
-const seconds = (ms: number) => `${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s`
+const seconds = (ms: number) =>
+  `${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s`
 
 /** Niveau (barre vers le suivant), quelques chiffres, et les succès débloqués ou non */
 export default function ProgressSection({ progress }: { progress: AccountProgress }) {
@@ -69,7 +70,10 @@ export default function ProgressSection({ progress }: { progress: AccountProgres
       </dl>
 
       <h3 className={styles.subTitle}>
-        Succès <span className={styles.count}>{unlocked} sur {progress.achievements.length}</span>
+        Succès{' '}
+        <span className={styles.count}>
+          {unlocked} sur {progress.achievements.length}
+        </span>
       </h3>
       <ul className={styles.achievements} data-testid="profile-achievements">
         {progress.achievements.map((a) => (

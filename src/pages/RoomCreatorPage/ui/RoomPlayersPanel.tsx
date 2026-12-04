@@ -4,7 +4,8 @@ import type { Player } from '@/lib/game/types'
 import SectionHeader from '@/components/common/SectionHeader'
 import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
-import { useAccount } from '@/lib/account/GameAccount'
+import { toast } from 'sonner'
+import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
 
@@ -32,6 +33,17 @@ export default function RoomPlayersPanel({
   teams = 0,
 }: RoomPlayersPanelProps) {
   const account = useAccount()
+  const rename = useAccountRename()
+
+  // Avec un compte, le pseudo change d'abord sur le compte (unicité vérifiée), puis au salon
+  const submitName = async () => {
+    const problem = await rename(playerName)
+    if (problem) {
+      toast.error(problem)
+      return
+    }
+    onSetName()
+  }
   const connected = players.filter((p) => p.connected !== false).length
 
   return (
@@ -54,52 +66,38 @@ export default function RoomPlayersPanel({
         checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
       />
 
-      {/* Avec un compte, le nom est son pseudo : rien à valider ici. */}
-      {account ? (
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="room-player-name">
-            Ton nom (le pseudo de ton compte)
-          </label>
+      {/* Avec un compte, le nom est son pseudo : le changer ici change le compte. */}
+      <div className={styles.field}>
+        <label className={styles.label} htmlFor="room-player-name">
+          {account ? 'Ton pseudo' : 'Votre nom'}
+          {currentPlayerName ? ` (actuellement ${currentPlayerName})` : ''}
+        </label>
+        <div className={styles.inputRow}>
           <input
             id="room-player-name"
             type="text"
             value={playerName}
-            readOnly
+            onChange={(e) => onPlayerNameChange(e.target.value)}
+            placeholder={currentPlayerName || 'Entrez votre nom'}
+            maxLength={20}
             className={ds.input}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && playerName.trim()) {
+                e.preventDefault()
+                void submitName()
+              }
+            }}
           />
+          <button
+            type="button"
+            className={`${ds.btn} ${ds.btnSecondary}`}
+            onClick={() => void submitName()}
+            disabled={!playerName.trim() || playerName.trim() === currentPlayerName}
+          >
+            {currentPlayerName ? 'Modifier' : 'Valider'}
+          </button>
         </div>
-      ) : (
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="room-player-name">
-            Votre nom{currentPlayerName ? ` (actuellement ${currentPlayerName})` : ''}
-          </label>
-          <div className={styles.inputRow}>
-            <input
-              id="room-player-name"
-              type="text"
-              value={playerName}
-              onChange={(e) => onPlayerNameChange(e.target.value)}
-              placeholder={currentPlayerName || 'Entrez votre nom'}
-              maxLength={20}
-              className={ds.input}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && playerName.trim()) {
-                  e.preventDefault()
-                  onSetName()
-                }
-              }}
-            />
-            <button
-              type="button"
-              className={`${ds.btn} ${ds.btnSecondary}`}
-              onClick={onSetName}
-              disabled={!playerName.trim() || playerName.trim() === currentPlayerName}
-            >
-              {currentPlayerName ? 'Modifier' : 'Valider'}
-            </button>
-          </div>
-        </div>
-      )}
+      </div>
     </section>
   )
 }

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight, RefreshCw } from 'lucide-react'
 import { useGameState } from '@/lib/game/GameContext'
-import { useAccount } from '@/lib/account/GameAccount'
+import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import { checkPlayerName, knownPlayerName, NAME_MAX } from '@/components/common/NameSheet'
 import { settingsService } from '@/services/settingsService'
 import { loadCategories } from '@/services/categoryService'
@@ -30,6 +30,7 @@ export default function InvitePage() {
   const code = normalizeRoomCode(rawCode)
   const { setGameState } = useGameState()
   const account = useAccount()
+  const rename = useAccountRename()
   const [result, setResult] = useState<PreviewResult | null>(null)
   const [name, setName] = useState(() => knownPlayerName(account?.pseudo))
   const [nameError, setNameError] = useState<string | null>(null)
@@ -67,10 +68,16 @@ export default function InvitePage() {
     }
   }, [])
 
-  const enter = () => {
+  const enter = async () => {
     const problem = checkPlayerName(name)
     if (problem) {
       setNameError(problem)
+      return
+    }
+    // Avec un compte, un pseudo modifié ici change celui du compte
+    const renameProblem = await rename(name)
+    if (renameProblem) {
+      setNameError(renameProblem)
       return
     }
     if (!account) settingsService.updateSetting('username', name.trim())
@@ -214,7 +221,7 @@ export default function InvitePage() {
           className={styles.nameForm}
           onSubmit={(e) => {
             e.preventDefault()
-            enter()
+            void enter()
           }}
         >
           <label className={styles.label} htmlFor="invite-name">
@@ -230,7 +237,6 @@ export default function InvitePage() {
             }}
             placeholder="Ton nom"
             maxLength={NAME_MAX}
-            readOnly={!!account}
             autoFocus={!name}
             autoComplete="nickname"
             aria-invalid={!!nameError}

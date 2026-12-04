@@ -116,6 +116,27 @@ export function useAccount(): GameAccount | null {
   return useContext(AccountContext)?.account ?? null
 }
 
+/**
+ * Changer de nom depuis une porte (salon, invitation) : avec un compte, son pseudo change
+ * aussi. Rend null quand c'est fait (ou sans compte), sinon le message d'erreur à montrer.
+ */
+export function useAccountRename(): (name: string) => Promise<string | null> {
+  const context = useContext(AccountContext)
+  return useCallback(
+    async (name: string) => {
+      const trimmed = name.trim()
+      if (!context?.account || trimmed === context.account.pseudo) return null
+      try {
+        await context.update({ pseudo: trimmed })
+        return null
+      } catch (caught) {
+        return accountService.accountErrorOf(caught).message
+      }
+    },
+    [context]
+  )
+}
+
 /** Inscription, connexion, déconnexion, profil ; hors fournisseur (tests), une erreur claire */
 export function useAccountActions(): Omit<AccountContextValue, 'account'> {
   const context = useContext(AccountContext)

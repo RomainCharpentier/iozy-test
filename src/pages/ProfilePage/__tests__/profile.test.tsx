@@ -1,9 +1,9 @@
 /**
- * Profil : avatar et nom sans compte (sur l'appareil), création d'un compte, erreurs
+ * Profil : personnage et nom sans compte (sur l'appareil), création d'un compte, erreurs
  * du serveur, déconnexion. Le serveur est simulé (fetch) : jamais de réseau.
  */
 import { vi, afterEach, beforeEach } from 'vitest'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
 vi.mock('@/utils/sounds', () => ({
@@ -19,7 +19,7 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 import ProfilePage from '@/pages/ProfilePage/ProfilePage'
 import { AccountProvider } from '@/lib/account/GameAccount'
 import { settingsService } from '@/services/settingsService'
-import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
+import { getLocalCharacter } from '@/utils/playerCharacter'
 
 function reply(status: number, body: unknown) {
   return {
@@ -57,6 +57,36 @@ const pseudoInput = (form: HTMLElement) =>
 const passwordInput = (form: HTMLElement) =>
   form.querySelector('input[type="password"]') as HTMLInputElement
 
+const item = (id: string, label: string, unlocked = true, extra: object = {}) => ({
+  id,
+  label,
+  unlocked,
+  ...(unlocked ? {} : { hint: 'Niveau 5' }),
+  ...extra,
+})
+const CHARACTER_CATALOG = {
+  skin: [item('peche', 'Pêche')],
+  hair: [
+    item('court', 'Courts'),
+    item('long', 'Longs'),
+    { ...item('pique', 'En pétard', false), hint: 'Succès « Éclair »' },
+  ],
+  hairColor: [item('chatain', 'Châtain'), { ...item('bleu', 'Bleu', false), hint: 'Niveau 3' }],
+  eyes: [item('grands', 'Anime')],
+  iris: [item('noisette', 'Noisette')],
+  marks: [item('aucun', 'Aucun')],
+  outfit: [item('sweat', 'Sweat à capuche')],
+  cloth: [item('rose', 'Rose vif')],
+  headwear: [item('aucun', 'Rien sur la tête')],
+  glasses: [item('aucun', 'Sans lunettes')],
+  companion: [item('aucun', 'Personne')],
+  personality: [item('enjoue', 'Enjoué')],
+  catchphrase: [item('trouve', 'Trouvé !'), item('yatta', 'Yatta !')],
+}
+
+const workshop = () => screen.getByTestId('character-workshop')
+const openTab = (name: string) => fireEvent.click(within(workshop()).getByRole('tab', { name }))
+
 describe('Profil', () => {
   beforeEach(() => settingsService.resetSettings())
   afterEach(() => {
@@ -64,21 +94,33 @@ describe('Profil', () => {
     settingsService.resetSettings()
   })
 
-  it('sans compte : l’avatar et le nom restent sur l’appareil', async () => {
-    mockServer((url) =>
-      url.endsWith('/api/account/me') ? reply(200, { account: null }) : undefined
-    )
+  it('sans compte : le personnage et le nom restent sur l’appareil', async () => {
+    mockServer((url) => {
+      if (url.endsWith('/api/account/me')) return reply(200, { account: null })
+      if (url.endsWith('/api/account/character-catalog'))
+        return reply(200, { character: CHARACTER_CATALOG })
+    })
     await renderProfile()
     expect(screen.getByTestId('profile-status').textContent).toMatch(/Sans compte/)
-    fireEvent.click(screen.getByRole('radio', { name: 'Renard' }))
-    expect(getLocalPlayerAvatar()).toBe('🦊')
+    // Plus d'emoji à choisir : seul le personnage représente le joueur
+    expect(screen.queryByRole('radio', { name: 'Renard' })).toBeNull()
+    await screen.findByTestId('character-workshop')
+    openTab('Style')
+    fireEvent.click(screen.getByRole('radio', { name: 'Yatta !' }))
+    expect(screen.getByTestId('character-catchphrase').textContent).toBe('Yatta !')
+    openTab('Cheveux')
+    fireEvent.click(screen.getByRole('radio', { name: 'Longs' }))
+    await act(async () => {
+      fireEvent.click(within(workshop()).getByRole('button', { name: 'Enregistrer' }))
+    })
+    expect(getLocalCharacter()).toMatchObject({ hair: 'long', catchphrase: 'yatta' })
     const name = screen.getByLabelText('Nom de joueur')
     fireEvent.change(name, { target: { value: 'Romain' } })
     fireEvent.blur(name)
     expect(settingsService.getSetting('username')).toBe('Romain')
   })
 
-  it('crée un compte avec l’avatar choisi, puis le pseudo devient le nom de joueur', async () => {
+  it('crée un compte, puis le pseudo devient le nom de joueur', async () => {
     const fetchMock = mockServer((url, init) => {
       if (url.endsWith('/api/account/me')) return reply(200, { account: null })
       if (url.endsWith('/api/account/signup')) {
@@ -87,7 +129,6 @@ describe('Profil', () => {
       }
     })
     await renderProfile()
-    fireEvent.click(screen.getByRole('radio', { name: 'Robot' }))
     const form = screen.getByTestId('account-form')
     fireEvent.change(pseudoInput(form), { target: { value: 'Léa' } })
     fireEvent.change(passwordInput(form), { target: { value: 'court' } })
@@ -102,10 +143,9 @@ describe('Profil', () => {
       expect(screen.getByTestId('profile-status').textContent).toMatch(/Connecté/)
     )
     const signup = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/signup'))!
-    expect(JSON.parse(String(signup[1]?.body))).toEqual({
+    expect(JSON.parse(String(signup[1]?.body))).toMatchObject({
       pseudo: 'Léa',
       password: 'motdepasse1',
-      avatar: '🤖',
     })
     expect(signup[1]?.credentials).toBe('include')
     expect(settingsService.getSetting('username')).toBe('Léa')
@@ -132,11 +172,11 @@ describe('Profil', () => {
     expect(passwordInput(form).value).toBe('')
   })
 
-  it('connecté : l’avatar part sur le compte ; se déconnecter retire le nom du compte', async () => {
+  it('connecté : le pseudo se modifie sur le compte ; se déconnecter retire le nom du compte', async () => {
     const fetchMock = mockServer((url, init) => {
       if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
         const body = JSON.parse(String(init.body))
-        return reply(200, { account: { pseudo: 'Léa', avatar: body.avatar, createdAt: 'x' } })
+        return reply(200, { account: { pseudo: body.pseudo, avatar: '🎸', createdAt: 'x' } })
       }
       if (url.endsWith('/api/account/me'))
         return reply(200, { account: { pseudo: 'Léa', avatar: '🎸', createdAt: 'x' } })
@@ -145,13 +185,13 @@ describe('Profil', () => {
     })
     await renderProfile()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Léa')
-    expect(getLocalPlayerAvatar()).toBe('🎸')
+    fireEvent.change(screen.getByLabelText('Pseudo'), { target: { value: 'Léa B' } })
     await act(async () => {
-      fireEvent.click(screen.getByRole('radio', { name: 'Casque' }))
+      fireEvent.submit(screen.getByLabelText('Pseudo').closest('form')!)
     })
     const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
-    expect(JSON.parse(String(patch[1]?.body))).toEqual({ avatar: '🎧' })
-    expect(getLocalPlayerAvatar()).toBe('🎧')
+    expect(JSON.parse(String(patch[1]?.body))).toEqual({ pseudo: 'Léa B' })
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Léa B'))
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Se déconnecter/ }))
@@ -164,13 +204,6 @@ describe('Profil', () => {
 })
 
 describe('Profil : progression et atelier', () => {
-  const item = (id: string, label: string, unlocked = true, extra: object = {}) => ({
-    id,
-    label,
-    unlocked,
-    ...(unlocked ? {} : { hint: 'Niveau 5' }),
-    ...extra,
-  })
   const PROGRESS = {
     level: 2,
     xp: 150,
@@ -178,27 +211,25 @@ describe('Profil : progression et atelier', () => {
     to: 300,
     stats: { games: 3, wins: 1, podiums: 2, found: 7, bestMs: 1900 },
     achievements: [
-      { id: 'premiere-partie', name: 'Première partie', description: 'Finir une partie.', unlockedAt: '2026-12-01T20:00:00Z' },
+      {
+        id: 'premiere-partie',
+        name: 'Première partie',
+        description: 'Finir une partie.',
+        unlockedAt: '2026-12-01T20:00:00Z',
+      },
       { id: 'champion', name: 'Champion', description: 'Gagner 10 parties.', unlockedAt: null },
     ],
     catalog: {
-      base: [item('🎸', 'Guitare', true, { emoji: '🎸' }), item('🐙', 'Pieuvre', false, { emoji: '🐙' })],
+      base: [
+        item('🎸', 'Guitare', true, { emoji: '🎸' }),
+        item('🐙', 'Pieuvre', false, { emoji: '🐙' }),
+      ],
       bg: [item('aucun', 'Aucun'), item('rose', 'Rose'), item('cyan', 'Cyan', false)],
       frame: [item('aucun', 'Aucun')],
       accessory: [item('aucun', 'Aucun', true, { emoji: null })],
       title: [item('aucun', 'Aucun'), item('premiere-partie', 'Première partie')],
     },
-    character: {
-      skin: [item('peche', 'Pêche')],
-      hair: [item('court', 'Courts'), item('long', 'Longs'), { ...item('pique', 'En pétard', false), hint: 'Succès « Éclair »' }],
-      hairColor: [item('chatain', 'Châtain'), { ...item('bleu', 'Bleu', false), hint: 'Niveau 3' }],
-      eyes: [item('grands', 'Grands')],
-      iris: [item('noisette', 'Noisette')],
-      outfit: [item('sweat', 'Sweat à capuche')],
-      cloth: [item('rose', 'Rose vif')],
-      headwear: [item('aucun', 'Rien sur la tête')],
-      glasses: [item('aucun', 'Sans lunettes')],
-    },
+    character: CHARACTER_CATALOG,
     look: { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun', character: null },
   }
 
@@ -213,7 +244,10 @@ describe('Profil : progression et atelier', () => {
       if (url.endsWith('/api/account/progress')) return reply(200, PROGRESS)
       if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
         return reply(200, {
-          account: { ...account, look: { bg: 'rose', frame: 'aucun', accessory: null, title: null } },
+          account: {
+            ...account,
+            look: { bg: 'rose', frame: 'aucun', accessory: null, title: null },
+          },
         })
       }
       if (url.endsWith('/api/account/me')) return reply(200, { account })
@@ -223,10 +257,12 @@ describe('Profil : progression et atelier', () => {
     expect(screen.getByText('50 / 200 XP vers le niveau 3')).toBeTruthy()
     expect(screen.getByText('1 sur 2')).toBeTruthy()
 
-    // Verrouillé : visible, avec l'indice, et un clic n'envoie rien
-    const octopus = screen.getByRole('radio', { name: 'Pieuvre — Niveau 5' })
-    expect(octopus.getAttribute('aria-disabled')).toBe('true')
-    fireEvent.click(octopus)
+    // Le décor est un onglet de l'atelier. Verrouillé : visible, avec l'indice, et un clic n'envoie rien
+    await screen.findByTestId('character-workshop')
+    openTab('Décor')
+    const cyan = screen.getByRole('radio', { name: 'Cyan — Niveau 5' })
+    expect(cyan.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(cyan)
     expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'PATCH')).toBe(false)
 
     await act(async () => {
@@ -236,17 +272,31 @@ describe('Profil : progression et atelier', () => {
     expect(JSON.parse(String(patch[1]?.body))).toEqual({ look: { bg: 'rose' } })
   })
 
-  it('personnage : pièces verrouillées bloquées, prochain palier, « Adopter » l’envoie au compte', async () => {
+  it('personnage : pièces verrouillées bloquées, prochain palier, « Enregistrer » l’envoie au compte', async () => {
     const account = { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 2, look: null }
     const character = {
-      skin: 'peche', hair: 'long', hairColor: 'chatain', eyes: 'grands', iris: 'noisette',
-      outfit: 'sweat', cloth: 'rose', headwear: 'aucun', glasses: 'aucun',
+      skin: 'peche',
+      hair: 'long',
+      hairColor: 'chatain',
+      eyes: 'grands',
+      iris: 'noisette',
+      marks: 'aucun',
+      outfit: 'sweat',
+      cloth: 'rose',
+      headwear: 'aucun',
+      glasses: 'aucun',
+      companion: 'aucun',
+      personality: 'enjoue',
+      catchphrase: 'trouve',
     }
     const fetchMock = mockServer((url, init) => {
       if (url.endsWith('/api/account/progress')) return reply(200, PROGRESS)
       if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
         return reply(200, {
-          account: { ...account, look: { bg: 'aucun', frame: 'aucun', accessory: null, title: null, character } },
+          account: {
+            ...account,
+            look: { bg: 'aucun', frame: 'aucun', accessory: null, title: null, character },
+          },
         })
       }
       if (url.endsWith('/api/account/me')) return reply(200, { account })
@@ -255,6 +305,7 @@ describe('Profil : progression et atelier', () => {
     await screen.findByTestId('character-workshop')
     expect(screen.getByTestId('character-next').textContent).toMatch(/niveau 3.*Bleu/)
 
+    openTab('Cheveux')
     const spiky = screen.getByRole('radio', { name: 'En pétard — Succès « Éclair »' })
     expect(spiky.getAttribute('aria-disabled')).toBe('true')
     fireEvent.click(spiky)
@@ -262,13 +313,16 @@ describe('Profil : progression et atelier', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: 'Longs' }))
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Adopter ce personnage' }))
+      fireEvent.click(within(workshop()).getByRole('button', { name: 'Enregistrer' }))
     })
     const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
     expect(JSON.parse(String(patch[1]?.body)).look.character.hair).toBe('long')
-    // Adopté : l'emoji disparaît, on peut y revenir
-    expect(await screen.findByRole('button', { name: 'Revenir à mon emoji' })).toBeTruthy()
-    expect(screen.queryByRole('radio', { name: /Pieuvre/ })).toBeNull()
+    // Enregistré : rien à enregistrer de plus tant qu'on ne change rien
+    await waitFor(() =>
+      expect(
+        within(workshop()).getByRole('button', { name: 'Enregistrer' }).hasAttribute('disabled')
+      ).toBe(true)
+    )
   })
 
   it('sans compte : l’invitation dit ce qu’un compte apporte', async () => {

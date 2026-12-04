@@ -63,7 +63,7 @@ export interface ProgressGain {
 export type AccountChange = {
   pseudo?: string
   avatar?: string
-  /** `character: null` revient à l'emoji */
+  /** Le personnage 2D, pièce par pièce */
   look?: Partial<LookChoice> & { character?: Partial<CharacterSpec> | null }
 }
 
@@ -82,4 +82,7 @@ export const accountApi = {
   update: (change: AccountChange): Promise<AccountReply> =>
     apiRequest('/api/account/me', { method: 'PATCH', body: JSON.stringify(change) }),
   progress: (): Promise<AccountProgress> => apiRequest('/api/account/progress'),
+  /** Le catalogue du personnage sans compte : les pièces libres, le reste à débloquer */
+  characterCatalog: (): Promise<{ character: Record<CharacterSlot, CatalogItem[]> }> =>
+    apiRequest('/api/account/character-catalog'),
 }

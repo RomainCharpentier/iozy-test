@@ -3,21 +3,19 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 import { Lock } from 'lucide-react'
 import type { ReactNode } from 'react'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import type { CharacterSpec } from '@/components/character/parts'
 import type { AccountProgress, CatalogItem, LookSlot } from '@/services/accountService'
 
 const SLOTS: { slot: LookSlot; label: string }[] = [
   { slot: 'bg', label: 'Fond' },
   { slot: 'frame', label: 'Cadre' },
-  { slot: 'accessory', label: 'Accessoire' },
   { slot: 'title', label: 'Titre' },
 ]
 
-interface AvatarWorkshopProps {
+interface DecorWorkshopProps {
   progress: AccountProgress
-  avatar: string
-  /** Avec un personnage 2D, l'emoji et son accessoire ne se voient plus : on les cache */
-  hasCharacter?: boolean
-  onPickAvatar: (emoji: string) => void
+  /** Le personnage montré dans les aperçus */
+  character: CharacterSpec
   onPickLook: (slot: LookSlot, id: string) => void
 }
 
@@ -33,7 +31,7 @@ function Choice({
   selected: boolean
   onPick: () => void
   wide?: boolean
-  /** Un aperçu à la place de l'emoji (fond, cadre) */
+  /** Un aperçu à la place du libellé (fond, cadre) */
   preview?: ReactNode
 }) {
   const locked = !item.unlocked
@@ -53,74 +51,43 @@ function Choice({
       }}
     >
       {preview}
-      <span aria-hidden="true">{item.emoji ?? item.label}</span>
+      <span aria-hidden="true">{item.label}</span>
       {locked && <Lock size={11} className={styles.lock} aria-hidden="true" />}
     </button>
   )
 }
 
 /**
- * L'atelier de l'avatar (avec un compte) : personnage, fond, cadre, accessoire, titre.
+ * Le décor du personnage (avec un compte) : le fond et le cadre de sa pastille, son titre.
  * Les pièces verrouillées restent visibles, avec le niveau ou le succès qui les débloque.
+ * Il s'affiche dans l'onglet « Décor » de l'atelier du personnage.
  */
-export default function AvatarWorkshop({
-  progress,
-  avatar,
-  hasCharacter = false,
-  onPickAvatar,
-  onPickLook,
-}: AvatarWorkshopProps) {
-  const rows: {
-    key: string
-    label: string
-    items: CatalogItem[]
-    current: string
-    pick: (id: string) => void
-    wide?: boolean
-  }[] = [
-    {
-      key: 'base',
-      label: 'Personnage',
-      items: progress.catalog.base,
-      current: avatar,
-      pick: onPickAvatar,
-    },
-    ...SLOTS.map(({ slot, label }) => ({
-      key: slot,
-      label,
-      items: progress.catalog[slot],
-      current: progress.look[slot],
-      pick: (id: string) => onPickLook(slot, id),
-      wide: slot !== 'accessory',
-    })),
-  ]
-  const shown = hasCharacter ? rows.filter((r) => r.key !== 'base' && r.key !== 'accessory') : rows
+export default function DecorWorkshop({ progress, character, onPickLook }: DecorWorkshopProps) {
   return (
-    <div className={styles.workshop} data-testid="avatar-workshop">
-      {shown.map((row) => (
-        <div key={row.key} className={styles.row}>
-          <span id={`workshop-${row.key}`} className={styles.rowLabel}>
-            {row.label}
+    <div className={styles.workshop} data-testid="decor-workshop">
+      {SLOTS.map(({ slot, label }) => (
+        <div key={slot} className={styles.row}>
+          <span id={`decor-${slot}`} className={styles.rowLabel}>
+            {label}
           </span>
-          <div role="radiogroup" aria-labelledby={`workshop-${row.key}`} className={styles.grid}>
-            {row.items.map((item) => (
+          <div role="radiogroup" aria-labelledby={`decor-${slot}`} className={styles.grid}>
+            {progress.catalog[slot].map((item) => (
               <Choice
                 key={item.id}
                 item={item}
-                selected={item.id === row.current}
-                onPick={() => row.pick(item.id)}
-                wide={row.wide || (row.key === 'accessory' && !item.emoji)}
+                selected={item.id === progress.look[slot]}
+                onPick={() => onPickLook(slot, item.id)}
+                wide
                 preview={
-                  (row.key === 'bg' || row.key === 'frame') && item.id !== 'aucun' ? (
+                  (slot === 'bg' || slot === 'frame') && item.id !== 'aucun' ? (
                     <PlayerAvatar
                       className={styles.preview}
-                      avatar={avatar}
                       look={{
-                        bg: row.key === 'bg' ? item.id : 'aucun',
-                        frame: row.key === 'frame' ? item.id : 'aucun',
+                        bg: slot === 'bg' ? item.id : 'aucun',
+                        frame: slot === 'frame' ? item.id : 'aucun',
                         accessory: null,
                         title: null,
-                        character: progress.look.character,
+                        character,
                       }}
                     />
                   ) : undefined

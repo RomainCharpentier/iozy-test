@@ -22,6 +22,10 @@ const SLOT_NAMES: Record<ProgressGain['unlocked'][number]['slot'], string> = {
   cloth: 'Couleur de tenue',
   headwear: 'Accessoire de tête',
   glasses: 'Lunettes',
+  marks: 'Visage',
+  companion: 'Compagnon',
+  personality: 'Caractère',
+  catchphrase: 'Cri de victoire',
 }
 
 /**

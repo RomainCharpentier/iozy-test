@@ -88,3 +88,8 @@ export async function updateAccount(change: AccountChange) {
 export function loadProgress() {
   return accountApi.progress()
 }
+
+/** Le catalogue du personnage pour qui n'a pas de compte (pièces libres) */
+export async function loadCharacterCatalog() {
+  return (await accountApi.characterCatalog()).character
+}

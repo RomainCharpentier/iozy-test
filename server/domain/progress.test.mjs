@@ -8,7 +8,7 @@ import {
   DEFAULT_LOOK, XP, applyGame, checkLook, emptyProgress, gameSummaryFor, isBaseAllowed, isGatedBase, levelOf,
   levelProgress, normalizeProgress, toPublicLook, toPublicProgress, xpForLevel,
 } from './progress.js'
-import { DEFAULT_CHARACTER } from './character.js'
+import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, freeCharacter } from './character.js'
 
 const summary = (over = {}) => ({
   extracts: 2, found: 0, fastFinds: 0, bestMs: null, foundByCategory: {},
@@ -55,7 +55,8 @@ describe('Une partie', () => {
     for (const id of ['premiere-partie', 'dans-le-mille', 'eclair', 'premiere-victoire']) assert.ok(ids.includes(id), id)
     assert.ok(!ids.includes('sans-faute'), 'deux extraits ne font pas un sans-faute')
     const unlocked = gained.unlocked.map(u => `${u.slot}:${u.id}`)
-    for (const key of ['accessory:couronne', 'frame:or', 'accessory:etoile', 'accessory:eclair']) assert.ok(unlocked.includes(key), key)
+    for (const key of ['frame:or', 'title:eclair', 'iris:amethyste', 'hair:pique', 'headwear:etoile']) assert.ok(unlocked.includes(key), key)
+    assert.ok(!unlocked.some(key => key.startsWith('accessory:') || key.startsWith('base:')), 'plus d’emoji annoncé')
     assert.strictEqual(progress.wins, 1)
     assert.strictEqual(progress.bestMs, 1500)
     assert.deepStrictEqual(progress.foundByCategory, { films: 2 })
@@ -73,7 +74,7 @@ describe('Une partie', () => {
     assert.ok(gained.achievements.some(a => a.id === 'sans-faute'))
     assert.strictEqual(gained.levelBefore, 2)
     assert.strictEqual(gained.level, 3)
-    assert.ok(gained.unlocked.some(u => u.slot === 'base' && u.emoji === '🦄'))
+    assert.ok(gained.unlocked.some(u => u.slot === 'hair' && u.id === 'tresse'))
   })
 
   test('bilan depuis le salon : trouvailles, temps, thèmes, rang, équipe', () => {
@@ -172,6 +173,24 @@ describe('Personnage 2D', () => {
     assert.strictEqual(pub.character.hair, 'pique');
     assert.strictEqual(pub.character.skin, DEFAULT_CHARACTER.skin);
     assert.strictEqual(toPublicLook({ character: 'x' }), null);
+  });
+
+  test('invité : seulement des pièces libres, le reste par défaut ; rien d’exploitable → null', () => {
+    const guest = freeCharacter({ hair: 'odango', headwear: 'couronne', companion: 'chat', catchphrase: 'prevu', eyes: 'inconnu' });
+    assert.strictEqual(guest.hair, 'odango');
+    assert.strictEqual(guest.companion, 'chat');
+    assert.strictEqual(guest.headwear, DEFAULT_CHARACTER.headwear);
+    assert.strictEqual(guest.catchphrase, DEFAULT_CHARACTER.catchphrase);
+    assert.strictEqual(guest.eyes, DEFAULT_CHARACTER.eyes);
+    assert.strictEqual(freeCharacter('x'), null);
+  });
+
+  test('chaque case a au moins une pièce libre, et sa valeur par défaut est libre', () => {
+    for (const slot of CHARACTER_SLOTS) {
+      const item = CHARACTER[slot].find(i => i.id === DEFAULT_CHARACTER[slot]);
+      assert.ok(item && !item.unlock, slot);
+      assert.strictEqual(new Set(CHARACTER[slot].map(i => i.id)).size, CHARACTER[slot].length, `${slot} : ids uniques`);
+    }
   });
 
   test('vue Profil : catalogue du personnage ; une montée de niveau annonce ses pièces', () => {

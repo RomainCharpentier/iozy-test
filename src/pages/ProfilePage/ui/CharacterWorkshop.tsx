@@ -1,12 +1,12 @@
 import styles from '@/pages/ProfilePage/ui/CharacterWorkshop.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Dices, Lock, Undo2 } from 'lucide-react'
 import Character from '@/components/character/Character'
 import {
   CLOTH,
-  DEFAULT_CHARACTER,
   HAIR,
+  catchphraseOf,
   IRIS,
   SKIN,
   type CharacterSlot,
@@ -14,9 +14,9 @@ import {
   type Crop,
   type Expression,
 } from '@/components/character/parts'
-import type { AccountProgress, CatalogItem } from '@/services/accountService'
+import type { CatalogItem } from '@/services/accountService'
 
-type RowKind = 'tile' | 'swatch'
+type RowKind = 'tile' | 'swatch' | 'phrase'
 
 interface Row {
   slot: CharacterSlot
@@ -26,7 +26,24 @@ interface Row {
 }
 
 const TABS: { id: string; label: string; rows: Row[] }[] = [
-  { id: 'peau', label: 'Peau', rows: [{ slot: 'skin', label: 'Teint', kind: 'swatch' }] },
+  {
+    id: 'style',
+    label: 'Style',
+    rows: [
+      { slot: 'eyes', label: 'Coup de crayon', kind: 'tile' },
+      { slot: 'personality', label: 'Caractère', kind: 'tile', crop: 'buste' },
+      { slot: 'catchphrase', label: 'Son cri quand il trouve', kind: 'phrase' },
+    ],
+  },
+  {
+    id: 'visage',
+    label: 'Visage',
+    rows: [
+      { slot: 'skin', label: 'Teint', kind: 'swatch' },
+      { slot: 'iris', label: 'Couleur des yeux', kind: 'swatch' },
+      { slot: 'marks', label: 'Signe particulier', kind: 'tile' },
+    ],
+  },
   {
     id: 'cheveux',
     label: 'Cheveux',
@@ -36,19 +53,11 @@ const TABS: { id: string; label: string; rows: Row[] }[] = [
     ],
   },
   {
-    id: 'yeux',
-    label: 'Yeux',
-    rows: [
-      { slot: 'eyes', label: 'Forme', kind: 'tile' },
-      { slot: 'iris', label: 'Couleur', kind: 'swatch' },
-    ],
-  },
-  {
     id: 'tenue',
     label: 'Tenue',
     rows: [
       { slot: 'outfit', label: 'Tenue', kind: 'tile', crop: 'buste' },
-      { slot: 'cloth', label: 'Couleur', kind: 'swatch' },
+      { slot: 'cloth', label: 'Couleur (tenues classiques)', kind: 'swatch' },
     ],
   },
   {
@@ -56,8 +65,13 @@ const TABS: { id: string; label: string; rows: Row[] }[] = [
     label: 'Accessoires',
     rows: [
       { slot: 'headwear', label: 'Sur la tête', kind: 'tile' },
-      { slot: 'glasses', label: 'Lunettes', kind: 'tile' },
+      { slot: 'glasses', label: 'Sur les yeux', kind: 'tile' },
     ],
+  },
+  {
+    id: 'compagnon',
+    label: 'Compagnon',
+    rows: [{ slot: 'companion', label: 'À ses pieds', kind: 'tile', crop: 'corps' }],
   },
 ]
 
@@ -81,56 +95,77 @@ const sameSpec = (a: CharacterSpec | null, b: CharacterSpec | null) =>
   JSON.stringify(a) === JSON.stringify(b)
 
 /** Le prochain palier de niveau qui débloque une pièce du personnage */
-export function nextCharacterUnlock(progress: AccountProgress): { level: number; labels: string[] } | null {
+export function nextCharacterUnlock(
+  catalog: Partial<Record<CharacterSlot, CatalogItem[]>>,
+  level: number
+): { level: number; labels: string[] } | null {
   let best: { level: number; labels: string[] } | null = null
-  for (const items of Object.values(progress.character)) {
-    for (const item of items) {
-      const level = Number(/^Niveau (\d+)$/.exec(item.hint ?? '')?.[1])
-      if (item.unlocked || !level || level <= progress.level) continue
-      if (!best || level < best.level) best = { level, labels: [item.label] }
-      else if (level === best.level) best.labels.push(item.label)
+  for (const items of Object.values(catalog)) {
+    for (const item of items ?? []) {
+      const at = Number(/^Niveau (\d+)$/.exec(item.hint ?? '')?.[1])
+      if (item.unlocked || !at || at <= level) continue
+      if (!best || at < best.level) best = { level: at, labels: [item.label] }
+      else if (at === best.level) best.labels.push(item.label)
     }
   }
   return best
 }
 
 interface CharacterWorkshopProps {
-  progress: AccountProgress
-  /** Le personnage enregistré ; null = le compte montre encore son emoji */
+  /** Le catalogue : chaque pièce, libre ou à débloquer (avec ce qu'il faut pour l'avoir) */
+  catalog: Partial<Record<CharacterSlot, CatalogItem[]>>
+  /** Niveau du compte, pour annoncer le prochain palier ; absent sans compte */
+  level?: number
+  /** Le personnage enregistré ; null = pas encore composé */
   current: CharacterSpec | null
-  onSave: (spec: CharacterSpec | null) => Promise<boolean>
+  /** Le point de départ sans personnage enregistré (celui qu'on voit déjà en partie) */
+  fallback: CharacterSpec
+  onSave: (spec: CharacterSpec) => Promise<boolean>
+  /** Onglet « Décor » (fond, cadre, titre gagnés en jouant), avec un compte */
+  decor?: ReactNode
 }
 
 /**
- * L'atelier du personnage 2D (Profil, avec un compte) : un aperçu vivant, une catégorie à
- * la fois. Les pièces verrouillées restent visibles avec ce qui les débloque ; seul
- * « Enregistrer » envoie le personnage au serveur, qui revérifie chaque pièce.
+ * L'atelier du personnage 2D (Profil) : un aperçu vivant, une catégorie à la fois. Les
+ * pièces verrouillées restent visibles avec ce qui les débloque ; seul « Enregistrer »
+ * garde le personnage (le serveur revérifie chaque pièce). `fallback` doit être stable.
  */
-export default function CharacterWorkshop({ progress, current, onSave }: CharacterWorkshopProps) {
-  const [draft, setDraft] = useState<CharacterSpec>(current ?? DEFAULT_CHARACTER)
-  const [tab, setTab] = useState(TABS[1].id)
+export default function CharacterWorkshop({
+  catalog,
+  level,
+  current,
+  fallback,
+  onSave,
+  decor,
+}: CharacterWorkshopProps) {
+  const [draft, setDraft] = useState<CharacterSpec>(current ?? fallback)
+  const [tab, setTab] = useState(TABS[0].id)
   const [expression, setExpression] = useState<Expression>('neutre')
   const [busy, setBusy] = useState(false)
 
   // Le compte change (enregistrement, autre appareil) : l'atelier repart de lui
   useEffect(() => {
-    setDraft(current ?? DEFAULT_CHARACTER)
-  }, [current])
+    setDraft(current ?? fallback)
+  }, [current, fallback])
 
   const dirty = !sameSpec(draft, current)
-  const next = useMemo(() => nextCharacterUnlock(progress), [progress])
-  const activeTab = TABS.find((t) => t.id === tab) ?? TABS[0]
+  const next = useMemo(
+    () => (typeof level === 'number' ? nextCharacterUnlock(catalog, level) : null),
+    [catalog, level]
+  )
+  const tabs = decor ? [...TABS, { id: 'decor', label: 'Décor', rows: [] }] : TABS
+  const activeTab = tabs.find((t) => t.id === tab) ?? TABS[0]
 
   const randomize = () => {
     const spec = { ...draft }
-    for (const slot of Object.keys(progress.character) as CharacterSlot[]) {
-      const free = progress.character[slot].filter((item) => item.unlocked)
+    for (const slot of Object.keys(catalog) as CharacterSlot[]) {
+      const free = (catalog[slot] ?? []).filter((item) => item.unlocked)
       if (free.length > 0) spec[slot] = free[Math.floor(Math.random() * free.length)].id
     }
     setDraft(spec)
   }
 
-  const save = async (spec: CharacterSpec | null) => {
+  const save = async (spec: CharacterSpec) => {
     setBusy(true)
     try {
       await onSave(spec)
@@ -148,6 +183,25 @@ export default function CharacterWorkshop({ progress, current, onSave }: Charact
     const label = blocked ? `${choice.label} — ${choice.hint ?? 'à débloquer'}` : choice.label
     const pick = () => {
       if (!blocked && !selected) setDraft({ ...draft, [row.slot]: choice.id })
+    }
+    if (row.kind === 'phrase') {
+      return (
+        <button
+          key={choice.id}
+          type="button"
+          role="radio"
+          aria-checked={selected}
+          aria-disabled={blocked || undefined}
+          aria-label={label}
+          title={label}
+          className={`${ds.chip} ${selected ? ds.chipActive : ''} ${styles.phrase}`}
+          data-locked={blocked ? 'true' : undefined}
+          onClick={pick}
+        >
+          {blocked && <Lock size={11} aria-hidden="true" />}
+          {blocked ? `${choice.label} · ${choice.hint}` : choice.label}
+        </button>
+      )
     }
     if (row.kind === 'swatch') {
       return (
@@ -198,7 +252,15 @@ export default function CharacterWorkshop({ progress, current, onSave }: Charact
     <div className={styles.workshop} data-testid="character-workshop">
       <div className={styles.stage}>
         <div className={styles.preview} data-testid="character-preview">
-          <Character spec={draft} expression={expression} pose="salut" className={styles.previewArt} />
+          <span className={styles.previewBubble} data-testid="character-catchphrase">
+            {catchphraseOf(draft)}
+          </span>
+          <Character
+            spec={draft}
+            expression={expression}
+            pose={expression === 'joie' ? 'victoire' : 'repos'}
+            className={styles.previewArt}
+          />
         </div>
         <div className={styles.expressions} role="group" aria-label="Essayer une expression">
           {EXPRESSIONS.map((e) => (
@@ -217,10 +279,10 @@ export default function CharacterWorkshop({ progress, current, onSave }: Charact
           <button
             type="button"
             className={`${ds.btn} ${ds.btnPrimary}`}
-            disabled={busy || !dirty}
+            disabled={busy || (!dirty && current !== null)}
             onClick={() => void save(draft)}
           >
-            {current ? 'Enregistrer' : 'Adopter ce personnage'}
+            Enregistrer
           </button>
           <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={randomize}>
             <Dices size={16} aria-hidden="true" />
@@ -237,21 +299,11 @@ export default function CharacterWorkshop({ progress, current, onSave }: Charact
             </button>
           )}
         </div>
-        {current && (
-          <button
-            type="button"
-            className={styles.backToEmoji}
-            disabled={busy}
-            onClick={() => void save(null)}
-          >
-            Revenir à mon emoji
-          </button>
-        )}
       </div>
 
       <div className={styles.panel}>
         <div className={styles.tabs} role="tablist" aria-label="Parties du personnage">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
@@ -272,6 +324,7 @@ export default function CharacterWorkshop({ progress, current, onSave }: Charact
           aria-labelledby={`character-tab-${activeTab.id}`}
           className={styles.rows}
         >
+          {activeTab.id === 'decor' && decor}
           {activeTab.rows.map((row) => (
             <div key={row.slot} className={styles.row}>
               <span id={`character-${row.slot}`} className={styles.rowLabel}>
@@ -282,7 +335,7 @@ export default function CharacterWorkshop({ progress, current, onSave }: Charact
                 aria-labelledby={`character-${row.slot}`}
                 className={row.kind === 'swatch' ? styles.swatches : styles.tiles}
               >
-                {(progress.character[row.slot] ?? []).map((choice) => item(row, choice))}
+                {(catalog[row.slot] ?? []).map((choice) => item(row, choice))}
               </div>
             </div>
           ))}

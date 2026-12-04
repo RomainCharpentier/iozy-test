@@ -10,13 +10,14 @@ import {
   type RecapRound,
 } from '@/lib/game/recap'
 import { formatFoundAt } from '@/lib/game/rules'
-import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
+import type { PlayerLook } from '@/lib/game/types'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { getYouTubeThumbnailFromUrl } from '@/utils/youtube'
 
 interface PlayerLike {
   id: string
   name: string
-  avatar?: string
+  look?: PlayerLook | null
 }
 
 const CONTEST_STATUS: Record<Contest['status'], string> = {
@@ -145,13 +146,12 @@ export default function RecapList({
                           aria-label={round.found.map((id) => playerOf(id).name).join(', ')}
                         >
                           {round.found.map((id) => (
-                            <span
-                              key={id}
-                              className={styles.finder}
-                              title={playerOf(id).name}
-                              aria-hidden="true"
-                            >
-                              {getPlayerAvatarLabel(playerOf(id))}
+                            <span key={id} title={playerOf(id).name} aria-hidden="true">
+                              <PlayerAvatar
+                                className={styles.finder}
+                                seed={id}
+                                look={playerOf(id).look}
+                              />
                             </span>
                           ))}
                         </span>

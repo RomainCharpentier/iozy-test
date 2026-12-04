@@ -1,12 +1,14 @@
 import styles from '@/components/common/NameSheet.module.scss'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { X } from 'lucide-react'
+import { Dices, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { settingsService } from '@/services/settingsService'
 import { useAccount } from '@/lib/account/GameAccount'
-import AvatarPicker from '@/components/common/AvatarPicker'
-import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
+import Character from '@/components/character/Character'
+import { characterFromSeed, randomFreeCharacter } from '@/components/character/parts'
+import { getLocalCharacter, saveLocalCharacter } from '@/utils/playerCharacter'
+import { getPlayerId } from '@/utils/playerId'
 
 export const NAME_MIN = 2
 export const NAME_MAX = 20
@@ -39,7 +41,11 @@ interface NameSheetProps {
 export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameSheetProps) {
   const [name, setName] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [avatar, setAvatar] = useState(getLocalPlayerAvatar)
+  // Le personnage qui le représentera : celui de l'appareil, sinon celui tiré de son id
+  const [character, setCharacter] = useState(
+    () => getLocalCharacter() ?? characterFromSeed(getPlayerId() || 'invite')
+  )
+  const [rerolled, setRerolled] = useState(false)
 
   const submit = () => {
     const problem = checkPlayerName(name)
@@ -47,7 +53,8 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
       setError(problem)
       return
     }
-    settingsService.saveSettings({ username: name.trim(), avatar })
+    settingsService.saveSettings({ username: name.trim() })
+    if (rerolled) saveLocalCharacter(character)
     onSubmit(name.trim())
   }
 
@@ -100,15 +107,26 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
                 {error}
               </p>
             )}
-            <span id="name-sheet-avatar" className={styles.avatarLabel}>
-              Ton avatar
-            </span>
-            <AvatarPicker
-              value={avatar}
-              onPick={setAvatar}
-              labelledBy="name-sheet-avatar"
-              compact
-            />
+            <div className={styles.character}>
+              <Character spec={character} crop="buste" className={styles.characterArt} />
+              <div className={styles.characterText}>
+                <span className={styles.avatarLabel}>Ton personnage</span>
+                <button
+                  type="button"
+                  className="iozy-btn iozy-btn--secondary"
+                  onClick={() => {
+                    setCharacter(randomFreeCharacter())
+                    setRerolled(true)
+                  }}
+                >
+                  <Dices size={16} aria-hidden="true" />
+                  Un autre
+                </button>
+                <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
+                  Le composer en détail
+                </Link>
+              </div>
+            </div>
             <button type="submit" className="iozy-btn iozy-btn--primary">
               C’est parti
             </button>

@@ -14,6 +14,7 @@
 }
 
 .preview {
+  position: relative;
   aspect-ratio: 4 / 5;
   border-radius: var(--iozy-radius-card-lg);
   background:
@@ -21,6 +22,21 @@
     linear-gradient(160deg, var(--iozy-surface2), var(--iozy-surface));
   border: 1px solid var(--iozy-line);
   padding: var(--space-2);
+}
+
+.previewBubble {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  max-width: 70%;
+  padding: 4px var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--success);
+  color: var(--success-ink);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  box-shadow: var(--iozy-shadow-md);
 }
 
 .previewArt {
@@ -35,15 +51,9 @@
   gap: var(--space-2);
 }
 
-.backToEmoji {
-  align-self: flex-start;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text-secondary);
-  font-size: var(--font-size-sm);
-  text-decoration: underline;
-  cursor: pointer;
+.phrase[data-locked] {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .panel {

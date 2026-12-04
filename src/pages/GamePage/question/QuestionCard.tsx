@@ -26,6 +26,7 @@ import {
 import type { AnswerSaveStatus } from '@/pages/GamePage/question/AnswerInput'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { CLASSIC_RULES, isHintVisible } from '@/lib/game/rules'
+import { useTypeToAnswer } from '@/pages/GamePage/question/useTypeToAnswer'
 
 interface QuestionCardProps {
   question: Question
@@ -278,6 +279,10 @@ export default function QuestionCard({
   const speedOn = !!speed?.isSpeed
   const rules = speed?.rules ?? CLASSIC_RULES
   const mainLocked = speedOn && (speed!.mainTarget.found || speed!.mainTarget.attemptsLeft <= 0)
+
+  // Sans souris : une lettre tapée n'importe où pendant la devinette va dans la réponse
+  const getMainInput = useCallback(() => inputRefs.current['online'] ?? null, [])
+  useTypeToAnswer(isGuessActive && !mainLocked, getMainInput)
 
   // Entrée ou suggestion choisie : envoi immédiat, le champ reste modifiable
   const handleSubmit = (answerValue?: string) => {

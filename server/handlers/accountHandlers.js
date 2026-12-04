@@ -7,6 +7,7 @@
  *   GET   /api/account/me                                    → { account } (null sans session)
  *   PATCH /api/account/me      { pseudo?, avatar?, look? }   → { account }
  *   GET   /api/account/progress                              → niveau, succès, catalogue
+ *   GET   /api/account/character-catalog                     → catalogue du personnage (invités)
  *
  * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
  * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
@@ -21,7 +22,7 @@ import {
   findSessionAccount, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
-import { checkLook, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress } from '../domain/progress.js';
+import { checkLook, emptyProgress, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress } from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -204,11 +205,17 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
     res.json(toPublicProgress(account.progress, account.look));
   }
 
+  /** Le catalogue du personnage pour qui n'a pas de compte : les pièces libres, le reste à débloquer */
+  async function characterCatalog(_req, res) {
+    res.set('Cache-Control', 'no-store');
+    res.json({ character: toPublicProgress(emptyProgress(), null).character });
+  }
+
   /** Une erreur inattendue devient un 500 lisible, jamais un crash */
   const safe = fn => (req, res) => fn(req, res).catch(error => {
     console.error('[compte]', error);
     if (!res.headersSent) res.status(500).json({ error: 'Erreur serveur.' });
   });
 
-  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update), progress: safe(progress) };
+  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update), progress: safe(progress), characterCatalog: safe(characterCatalog) };
 }

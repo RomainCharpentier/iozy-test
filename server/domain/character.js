@@ -3,7 +3,11 @@
  * coiffure, couleurs, yeux, tenue, couvre-chef, lunettes). Le serveur ne garde que des
  * ids de ce catalogue ; le dessin est fait par le client (`src/components/character`).
  *
- * Character = { skin, hair, hairColor, eyes, iris, outfit, cloth, headwear, glasses }
+ * Character = { skin, hair, hairColor, eyes, iris, marks, outfit, cloth, headwear, glasses,
+ *               companion, personality, catchphrase }
+ *
+ * Les clins d'œil aux séries et animés (chapeau de paille, bandeau de ninja, haori à
+ * damier…) restent des pièces génériques : un motif, jamais un logo ni un nom de licence.
  *
  * `unlock` : `{ level }` ou `{ achievement }` (mêmes règles que les pièces de l'avatar,
  * voir `progress.js`) ; sans `unlock`, libre. Toute pièce ajoutée ici doit aussi exister
@@ -18,33 +22,64 @@ export const CHARACTER = {
     ['Porcelaine', 'Pêche', 'Miel', 'Cannelle', 'Cacao', 'Ébène'],
   ),
   hair: [
-    ...free(['court', 'carre', 'long', 'couettes'], ['Courts', 'Carré', 'Longs', 'Couettes']),
+    ...free(
+      ['court', 'carre', 'long', 'couettes', 'odango', 'hime', 'afro'],
+      ['Courts', 'Carré', 'Longs', 'Couettes', 'Chignons de magical girl', 'Coupe princesse', 'Afro'],
+    ),
+    { id: 'tresse', label: 'Tresse', unlock: { level: 3 } },
     { id: 'queue', label: 'Queue de cheval', unlock: { level: 4 } },
+    { id: 'meche', label: 'Mèche sur l’œil', unlock: { level: 7 } },
     { id: 'pique', label: 'En pétard', unlock: { achievement: 'eclair' } },
   ],
   hairColor: [
     ...free(['nuit', 'chatain', 'blond', 'rouge'], ['Nuit', 'Châtain', 'Blond', 'Roux']),
     { id: 'rose', label: 'Rose', unlock: { level: 2 } },
     { id: 'bleu', label: 'Bleu', unlock: { level: 3 } },
+    { id: 'orange', label: 'Orange', unlock: { level: 5 } },
     { id: 'neige', label: 'Neige', unlock: { level: 6 } },
     { id: 'menthe', label: 'Menthe', unlock: { level: 8 } },
     { id: 'violet', label: 'Violet', unlock: { achievement: 'otaku' } },
   ],
+  // Le style du regard : c'est lui qui donne le « coup de crayon » du personnage
   eyes: [
-    ...free(['grands', 'ronds'], ['Grands', 'Ronds']),
-    { id: 'amandes', label: 'En amande', unlock: { level: 5 } },
+    ...free(
+      ['grands', 'ronds', 'percants', 'blases', 'chibi'],
+      ['Anime', 'Cartoon', 'Shōnen', 'Blasés', 'Chibi'],
+    ),
+    { id: 'idole', label: 'Idole (étoiles)', unlock: { level: 4 } },
+    { id: 'amandes', label: 'Élégants', unlock: { level: 5 } },
   ],
   iris: [
     ...free(['noisette', 'azur', 'jade'], ['Noisette', 'Azur', 'Jade']),
     { id: 'ambre', label: 'Ambre', unlock: { level: 2 } },
     { id: 'framboise', label: 'Framboise', unlock: { level: 4 } },
+    { id: 'rubis', label: 'Rubis', unlock: { level: 6 } },
     { id: 'amethyste', label: 'Améthyste', unlock: { achievement: 'premiere-victoire' } },
   ],
+  // Ce qui se lit sur la figure : un détail suffit à raconter quelqu'un
+  marks: [
+    ...free(
+      ['aucun', 'joues', 'rousseur', 'grain', 'pansement'],
+      ['Aucun', 'Joues roses', 'Taches de rousseur', 'Grain de beauté', 'Pansement sur le nez'],
+    ),
+    { id: 'cicatrice', label: 'Cicatrice de pirate', unlock: { level: 3 } },
+    { id: 'moustaches', label: 'Moustaches de renard', unlock: { level: 4 } },
+    { id: 'etoile', label: 'Étoile d’idole', unlock: { achievement: 'juke-box' } },
+  ],
   outfit: [
-    ...free(['sweat', 'tshirt'], ['Sweat à capuche', 'T-shirt']),
+    ...free(
+      ['sweat', 'tshirt', 'uniforme', 'maillot'],
+      ['Sweat à capuche', 'T-shirt', 'Uniforme scolaire', 'Maillot n°10'],
+    ),
     { id: 'raye', label: 'Marinière', unlock: { level: 2 } },
+    { id: 'damier', label: 'Haori à damier', unlock: { level: 3 } },
+    { id: 'ninja', label: 'Survêtement de ninja', unlock: { level: 4 } },
     { id: 'veste', label: 'Veste', unlock: { level: 5 } },
+    { id: 'pirate', label: 'Gilet de pirate', unlock: { level: 6 } },
+    { id: 'labo', label: 'Blouse de savant fou', unlock: { level: 8 } },
+    { id: 'cape', label: 'Cape d’éclaireur', unlock: { level: 10 } },
     { id: 'marin', label: 'Col marin', unlock: { achievement: 'habitue' } },
+    { id: 'detective', label: 'Costume de détective', unlock: { achievement: 'cinephile' } },
   ],
   cloth: [
     ...free(['rose', 'cyan', 'encre', 'blanc'], ['Rose', 'Cyan', 'Encre', 'Blanc']),
@@ -54,15 +89,53 @@ export const CHARACTER = {
     { id: 'rouge', label: 'Rouge', unlock: { level: 7 } },
   ],
   headwear: [
-    ...free(['aucun', 'meche'], ['Aucun', 'Mèche rebelle']),
-    { id: 'etoile', label: 'Barrette étoile', unlock: { achievement: 'dans-le-mille' } },
+    ...free(['aucun', 'meche', 'noeud'], ['Aucun', 'Mèche rebelle', 'Gros nœud']),
     { id: 'casque', label: 'Casque audio', unlock: { level: 3 } },
+    { id: 'bandeau', label: 'Bandeau de ninja', unlock: { level: 4 } },
+    { id: 'paille', label: 'Chapeau de paille', unlock: { level: 5 } },
     { id: 'chat', label: 'Oreilles de chat', unlock: { level: 6 } },
+    { id: 'aviateur', label: 'Lunettes d’aviateur', unlock: { level: 7 } },
+    { id: 'renard', label: 'Masque de renard', unlock: { level: 8 } },
     { id: 'casquette', label: 'Casquette', unlock: { level: 9 } },
+    { id: 'cornes', label: 'Petites cornes', unlock: { level: 11 } },
+    { id: 'etoile', label: 'Barrette étoile', unlock: { achievement: 'dans-le-mille' } },
+    { id: 'sorcier', label: 'Chapeau de sorcier', unlock: { achievement: 'seriephile' } },
     { id: 'couronne', label: 'Couronne', unlock: { achievement: 'champion' } },
     { id: 'aureole', label: 'Auréole', unlock: { achievement: 'sans-faute' } },
   ],
-  glasses: free(['aucun', 'lunettes'], ['Aucune', 'Lunettes rondes']),
+  glasses: [
+    ...free(['aucun', 'lunettes', 'soleil'], ['Aucune', 'Lunettes rondes', 'Lunettes de soleil']),
+    { id: 'monocle', label: 'Monocle', unlock: { level: 6 } },
+    { id: 'stratege', label: 'Lunettes de stratège', unlock: { level: 9 } },
+    { id: 'scouter', label: 'Détecteur de puissance', unlock: { achievement: 'reflexes' } },
+  ],
+  // Le compagnon se tient aux pieds du personnage
+  companion: [
+    ...free(['aucun', 'chat', 'slime'], ['Aucun', 'Chat noir', 'Slime']),
+    { id: 'suie', label: 'Boule de suie', unlock: { level: 2 } },
+    { id: 'fantome', label: 'Petit fantôme', unlock: { level: 3 } },
+    { id: 'renardeau', label: 'Renardeau', unlock: { level: 5 } },
+    { id: 'robot', label: 'Mini-robot', unlock: { achievement: 'manette-d-or' } },
+    { id: 'dragon', label: 'Bébé dragon', unlock: { achievement: 'champion' } },
+  ],
+  // Le caractère : son visage au repos et sa façon de bouger
+  personality: free(
+    ['enjoue', 'tenebreux', 'timide', 'frimeur', 'endormi'],
+    ['Enjoué', 'Ténébreux', 'Timide', 'Frimeur', 'Endormi'],
+  ),
+  // Ce qu'il crie quand il trouve (textes fixes : rien de tapé par un joueur)
+  catchphrase: [
+    ...free(
+      ['trouve', 'facile', 'savais', 'yatta'],
+      ['Trouvé !', 'Trop facile !', 'Je le savais !', 'Yatta !'],
+    ),
+    { id: 'eureka', label: 'Eurêka !', unlock: { level: 2 } },
+    { id: 'banzai', label: 'Banzaï !', unlock: { level: 3 } },
+    { id: 'sugoi', label: 'Sugoi !', unlock: { level: 4 } },
+    { id: 'ez', label: 'EZ.', unlock: { level: 6 } },
+    { id: 'oreille', label: 'Quelle oreille !', unlock: { achievement: 'oreille-affutee' } },
+    { id: 'prevu', label: 'Tout se passe comme prévu.', unlock: { achievement: 'champion' } },
+  ],
 };
 
 export const CHARACTER_SLOTS = Object.keys(CHARACTER);
@@ -70,11 +143,25 @@ export const CHARACTER_SLOTS = Object.keys(CHARACTER);
 /** Le personnage qu'on propose avant tout choix : uniquement des pièces libres */
 export const DEFAULT_CHARACTER = {
   skin: 'peche', hair: 'court', hairColor: 'chatain', eyes: 'grands', iris: 'noisette',
-  outfit: 'sweat', cloth: 'rose', headwear: 'aucun', glasses: 'aucun',
+  marks: 'aucun', outfit: 'sweat', cloth: 'rose', headwear: 'aucun', glasses: 'aucun',
+  companion: 'aucun', personality: 'enjoue', catchphrase: 'trouve',
 };
 
 export function findCharacterItem(slot, id) {
   return CHARACTER[slot]?.find(item => item.id === id) ?? null;
+}
+
+/**
+ * Le personnage d'un invité (sans compte) : seulement des pièces libres. Une pièce à
+ * débloquer ou inconnue reprend la valeur par défaut ; null si rien d'exploitable.
+ */
+export function freeCharacter(character) {
+  const normalized = normalizeCharacter(character);
+  if (!normalized) return null;
+  for (const slot of CHARACTER_SLOTS) {
+    if (findCharacterItem(slot, normalized[slot])?.unlock) normalized[slot] = DEFAULT_CHARACTER[slot];
+  }
+  return normalized;
 }
 
 /** Un personnage lu sur disque ou reçu : chaque case connue, sinon celle par défaut ; null si absent */

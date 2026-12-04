@@ -16,18 +16,34 @@ import type { PublicRoom } from '@/services/roomService'
 const room = (over: Partial<PublicRoom> = {}): PublicRoom => ({
   code: 'ABCDEF',
   phase: 'waiting',
-  host: { name: 'Romain', avatar: '🦊', look: { bg: 'rose', frame: 'aucun', accessory: '👑', title: null } },
+  host: {
+    name: 'Romain',
+    avatar: '🦊',
+    look: { bg: 'rose', frame: 'aucun', accessory: '👑', title: null },
+  },
   players: 3,
   maxPlayers: 12,
   full: false,
   questionIndex: null,
   totalQuestions: null,
-  settings: { categories: ['films', 'animes'], packs: [], mode: 'speed', questionCount: 10, teams: 0 },
+  settings: {
+    categories: ['films', 'animes'],
+    packs: [],
+    mode: 'speed',
+    questionCount: 10,
+    teams: 0,
+  },
   ...over,
 })
 
 function reply(body: unknown) {
-  return { ok: true, status: 200, statusText: '', headers: new Headers(), json: async () => body } as unknown as Response
+  return {
+    ok: true,
+    status: 200,
+    statusText: '',
+    headers: new Headers(),
+    json: async () => body,
+  } as unknown as Response
 }
 
 function Invite() {
@@ -51,7 +67,17 @@ describe('Parties publiques', () => {
   it('décrit la partie qui attend', () => {
     expect(describePublicRoom(room())).toBe('Rapidité · 10 extraits · 2 thèmes')
     expect(
-      describePublicRoom(room({ settings: { categories: [], packs: ['Disney'], mode: 'classic', questionCount: null, teams: 2 } }))
+      describePublicRoom(
+        room({
+          settings: {
+            categories: [],
+            packs: ['Disney'],
+            mode: 'classic',
+            questionCount: null,
+            teams: 2,
+          },
+        })
+      )
     ).toBe('Classique · Disney · 2 équipes')
   })
 
@@ -60,7 +86,15 @@ describe('Parties publiques', () => {
       reply({
         rooms: [
           room(),
-          room({ code: 'PLEINS', host: { name: 'Zoé', avatar: '🐼', look: null }, players: 12, full: true, phase: 'playing', questionIndex: 3, totalQuestions: 10 }),
+          room({
+            code: 'PLEINS',
+            host: { name: 'Zoé', avatar: '🐼', look: null },
+            players: 12,
+            full: true,
+            phase: 'playing',
+            questionIndex: 3,
+            totalQuestions: 10,
+          }),
         ],
       })
     )
@@ -68,7 +102,10 @@ describe('Parties publiques', () => {
     const rows = await screen.findAllByTestId('public-room')
     expect(rows).toHaveLength(2)
     expect(rows[1].textContent).toMatch(/En partie · extrait 4 sur 10/)
-    expect(screen.getByRole('button', { name: 'Salon de Zoé complet' })).toHaveProperty('disabled', true)
+    expect(screen.getByRole('button', { name: 'Salon de Zoé complet' })).toHaveProperty(
+      'disabled',
+      true
+    )
     expect(screen.getByText('2 salons ouverts à tous.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Rejoindre le salon de Romain' }))
     expect(await screen.findByText('invitation ABCDEF')).toBeTruthy()

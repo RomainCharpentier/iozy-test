@@ -12,7 +12,7 @@ import { settingsService } from '@/services/settingsService'
 import SectionHeader from '@/components/common/SectionHeader'
 import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
-import { useAccount } from '@/lib/account/GameAccount'
+import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
@@ -38,6 +38,7 @@ export default function RoomJoiner({
   const [hasJoined, setHasJoined] = useState(!!initialPlayerName)
   // Avec un compte, le nom est son pseudo : il se lit, il ne se retape pas.
   const account = useAccount()
+  const rename = useAccountRename()
 
   // Vrai entre le clic sur « Démarrer la partie » (invité devenu hôte) et la réponse du serveur
   const [isStarting, setIsStarting] = useState(false)
@@ -78,9 +79,15 @@ export default function RoomJoiner({
     }
   }, [])
 
-  const handleJoin = () => {
+  const handleJoin = async () => {
     if (!playerName.trim()) {
       toast.error('Entre ton nom pour rejoindre le salon.')
+      return
+    }
+    // Avec un compte, un pseudo modifié ici change celui du compte
+    const problem = await rename(playerName)
+    if (problem) {
+      toast.error(problem)
       return
     }
     setHasJoined(true)
@@ -146,7 +153,7 @@ export default function RoomJoiner({
           }
           subtitle={
             account
-              ? 'Tu rejoins sous le pseudo de ton compte.'
+              ? 'Tu rejoins sous le pseudo de ton compte ; le changer ici change ton compte.'
               : 'Le nom que les autres joueurs verront pendant la partie.'
           }
         />
@@ -154,7 +161,7 @@ export default function RoomJoiner({
           className={`${ds.card} ${styles.card}`}
           onSubmit={(e) => {
             e.preventDefault()
-            handleJoin()
+            void handleJoin()
           }}
         >
           <label className={styles.field}>
@@ -166,7 +173,6 @@ export default function RoomJoiner({
               placeholder="Entrez votre nom"
               maxLength={20}
               className={ds.input}
-              readOnly={!!account}
               autoFocus={!account}
             />
           </label>

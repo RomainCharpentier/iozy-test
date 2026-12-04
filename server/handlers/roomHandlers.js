@@ -48,7 +48,8 @@ import { normalizeCategoryList } from '../domain/bank.js';
 import { isValidDifficulty } from '../domain/difficulty.js';
 import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/identity.js';
 import { lookupAccount } from './accountHandlers.js';
-import { emptyProgress, isBaseAllowed, isGatedBase } from '../domain/progress.js';
+import { emptyProgress, isBaseAllowed, isGatedBase, toPublicLook } from '../domain/progress.js';
+import { freeCharacter } from '../domain/character.js';
 import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS } from '../domain/teams.js';
 
 /**
@@ -79,7 +80,7 @@ export function setupRoomHandlers(socket, io) {
   // Identité (phase 7) : le compte du jeu est résolu en arrière-plan à la connexion, jamais
   // attendu ; il est posé sur le joueur de ce socket dès qu'il est connu.
   // Le compte est relu à chaque entrée dans un salon : un avatar changé dans le Profil suit.
-  const identity = { accountKey: null, account: null, bound: null };
+  const identity = { accountKey: null, account: null, bound: null, guestCharacter: null };
   const cookie = socket.handshake?.headers?.cookie;
 
   /** Le compte sur le joueur : clés (jamais publiques), look et personnage débloqués */
@@ -89,6 +90,9 @@ export function setupRoomHandlers(socket, io) {
       player.accountKey = identity.accountKey;
       player.accountId = account.id;
       player.look = account.look ?? null;
+    } else if (identity.guestCharacter) {
+      // Sans compte : le personnage composé sur l'appareil, en pièces libres seulement
+      player.look = toPublicLook({ character: identity.guestCharacter });
     }
     // Un personnage à débloquer n'est porté que par un compte qui l'a
     if (!isBaseAllowed(player.avatar, account?.progress ?? emptyProgress()) && isGatedBase(player.avatar)) {
@@ -122,8 +126,9 @@ export function setupRoomHandlers(socket, io) {
   refreshAccount();
 
   /** Pose les empreintes d'appareil et de compte sur le joueur (jamais publiques) */
-  function bindIdentity(room, player, deviceSecret, requestedAvatar) {
+  function bindIdentity(room, player, deviceSecret, requestedAvatar, requestedCharacter) {
     if (!player) return;
+    if (requestedCharacter !== undefined) identity.guestCharacter = freeCharacter(requestedCharacter);
     const deviceKey = deviceKeyOf(deviceSecret);
     if (deviceKey) player.deviceKey = deviceKey;
     applyAccount(player);
@@ -131,7 +136,7 @@ export function setupRoomHandlers(socket, io) {
     refreshAccount();
   }
 
-  socket.on('room:create', withPayload(socket, 'room:create', async ({ playerId, playerName, playerAvatar, categories, defaultTimeLimit, deviceSecret }) => {
+  socket.on('room:create', withPayload(socket, 'room:create', async ({ playerId, playerName, playerAvatar, playerCharacter, categories, defaultTimeLimit, deviceSecret }) => {
     if (!playerId) {
       sendError(socket, 'INVALID_PLAYER_ID', 'playerId requis');
       return;
@@ -153,7 +158,7 @@ export function setupRoomHandlers(socket, io) {
       normalizeTimeLimit(defaultTimeLimit),
       normalizeAvatar(playerAvatar, DEFAULT_AVATAR)
     );
-    bindIdentity(room, room.players[0], deviceSecret, playerAvatar);
+    bindIdentity(room, room.players[0], deviceSecret, playerAvatar, playerCharacter);
     // Jeton secret renvoyé uniquement au créateur (protège l'identité de l'hôte)
     const sessionToken = issueSessionToken(room, playerId);
     
@@ -165,7 +170,7 @@ export function setupRoomHandlers(socket, io) {
     broadcastRoomState(io, roomCode, room);
   }));
 
-  socket.on('room:join', withPayload(socket, 'room:join', async ({ roomCode: typedCode, playerId, playerName, playerAvatar, sessionToken, deviceSecret }) => {
+  socket.on('room:join', withPayload(socket, 'room:join', async ({ roomCode: typedCode, playerId, playerName, playerAvatar, playerCharacter, sessionToken, deviceSecret }) => {
     // Le code se tape sans souci de casse (UX-01)
     const roomCode = normalizeRoomCodeInput(typedCode);
     if (!playerId) {
@@ -205,7 +210,7 @@ export function setupRoomHandlers(socket, io) {
       const explicitName = normalizePlayerName(playerName, null);
       if (explicitName) existingPlayer.name = explicitName;
       existingPlayer.avatar = normalizeAvatar(playerAvatar, existingPlayer.avatar || DEFAULT_AVATAR);
-      bindIdentity(room, existingPlayer, deviceSecret, playerAvatar);
+      bindIdentity(room, existingPlayer, deviceSecret, playerAvatar, playerCharacter);
       roomRepository.cancelGracePeriod(roomCode, playerId);
       roomRepository.update(roomCode, room);
       socket.join(roomCode);
@@ -230,7 +235,7 @@ export function setupRoomHandlers(socket, io) {
       // La partie a déjà commencé, permettre la reconnexion
       // Le joueur recevra l'état actuel de la partie
       addPlayer(room, playerId, socket.id, finalPlayerName, normalizeAvatar(playerAvatar, DEFAULT_AVATAR));
-      bindIdentity(room, findPlayer(room, playerId), deviceSecret, playerAvatar);
+      bindIdentity(room, findPlayer(room, playerId), deviceSecret, playerAvatar, playerCharacter);
       const newSessionToken = issueSessionToken(room, playerId);
       roomRepository.update(roomCode, room);
       socket.join(roomCode);
@@ -243,7 +248,7 @@ export function setupRoomHandlers(socket, io) {
     }
 
     addPlayer(room, playerId, socket.id, finalPlayerName, normalizeAvatar(playerAvatar, DEFAULT_AVATAR));
-    bindIdentity(room, findPlayer(room, playerId), deviceSecret, playerAvatar);
+    bindIdentity(room, findPlayer(room, playerId), deviceSecret, playerAvatar, playerCharacter);
     const newSessionToken = issueSessionToken(room, playerId);
     roomRepository.update(roomCode, room);
     

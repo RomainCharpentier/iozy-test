@@ -114,6 +114,7 @@ export function createExpressApp({
   api.get('/account/me', accountHandlers.me);
   api.patch('/account/me', accountHandlers.update);
   api.get('/account/progress', accountHandlers.progress);
+  api.get('/account/character-catalog', accountHandlers.characterCatalog);
 
   // Soirées enregistrées (N-02) : données des joueurs, protégées par leur secret
   // d'appareil, leur compte ou l'uuid de la soirée ; jamais par writeGuard
