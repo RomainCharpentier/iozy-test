@@ -4,6 +4,8 @@ import type { CharacterSlot, CharacterSpec } from '@/components/character/parts'
 
 /** Le compte du jeu tel que le serveur le montre (jamais d'id ni de mot de passe) */
 export interface GameAccount {
+  /** Admin : toutes les pièces, l'éditeur de la banque, la gestion des joueurs */
+  admin?: boolean
   pseudo: string
   avatar: string
   createdAt: string

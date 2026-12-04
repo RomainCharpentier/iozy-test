@@ -160,14 +160,11 @@ function AccountForm() {
 }
 
 /**
- * `/profil` : qui tu es dans le jeu. Ton personnage 2D (avec ou sans compte), ton nom,
- * le compte (créer, se connecter, se déconnecter) et « Mes parties ».
+ * `/profil` : qui tu es dans le jeu. Ton personnage 2D (avec ou sans compte), le compte (créer, se connecter, se déconnecter) et « Mes parties ».
  */
 export default function ProfilePage() {
   const account = useAccount()
   const { update, logout } = useAccountActions()
-  const [name, setName] = useState(() => account?.pseudo ?? settingsService.getSetting('username'))
-  const [nameError, setNameError] = useState<string | null>(null)
   const [progress, setProgress] = useState<AccountProgress | null>(null)
   // Sans compte : le catalogue (pièces libres) et le personnage gardé sur l'appareil
   const [guestCatalog, setGuestCatalog] = useState<Record<CharacterSlot, CatalogItem[]> | null>(
@@ -215,12 +212,6 @@ export default function ProfilePage() {
     document.title = 'Profil · IozyTest'
   }, [])
 
-  // Connexion ou déconnexion : la page reprend le nom qui vaut
-  useEffect(() => {
-    setName(account?.pseudo ?? settingsService.getSetting('username'))
-    setNameError(null)
-  }, [account])
-
   const pickLook = async (slot: LookSlot, id: string) => {
     try {
       await update({ look: { [slot]: id } })
@@ -243,22 +234,6 @@ export default function ProfilePage() {
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)
       return false
-    }
-  }
-
-  const saveName = async () => {
-    const trimmed = name.trim()
-    if (!account) {
-      settingsService.updateSetting('username', trimmed)
-      return
-    }
-    if (trimmed === account.pseudo) return
-    try {
-      await update({ pseudo: trimmed })
-      setNameError(null)
-      toast.success('Pseudo enregistré.')
-    } catch (caught) {
-      setNameError(accountErrorOf(caught).message)
     }
   }
 
@@ -288,7 +263,9 @@ export default function ProfilePage() {
           }}
         />
         <div>
-          <h1 className={styles.name}>{account?.pseudo || name.trim() || 'Joueur sans nom'}</h1>
+          <h1 className={styles.name}>
+            {account?.pseudo || settingsService.getSetting('username').trim() || 'Joueur sans nom'}
+          </h1>
           {account?.look?.title && <p className={styles.lookTitle}>{account.look.title}</p>}
           <p className={styles.status} data-testid="profile-status">
             {account
@@ -336,56 +313,6 @@ export default function ProfilePage() {
           />
         </section>
       )}
-
-      <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-me">
-        <SectionHeader
-          title={<span id="profile-me">Ton nom</span>}
-          subtitle={
-            account
-              ? 'Ce que les autres voient en partie, enregistré sur ton compte.'
-              : 'Ce que les autres voient en partie, gardé sur cet appareil.'
-          }
-        />
-        <form
-          className={styles.field}
-          onSubmit={(e) => {
-            e.preventDefault()
-            void saveName()
-          }}
-        >
-          <label className={styles.label} htmlFor="profile-name">
-            {account ? 'Pseudo' : 'Nom de joueur'}
-          </label>
-          <div className={styles.inline}>
-            <input
-              id="profile-name"
-              className={ds.input}
-              value={name}
-              maxLength={PSEUDO_MAX}
-              onChange={(e) => setName(e.target.value)}
-              onBlur={() => {
-                if (!account) void saveName()
-              }}
-              placeholder="Ton nom"
-              aria-invalid={nameError ? true : undefined}
-            />
-            {account && (
-              <button
-                type="submit"
-                className={`${ds.btn} ${ds.btnSecondary}`}
-                disabled={name.trim() === account.pseudo}
-              >
-                Enregistrer
-              </button>
-            )}
-          </div>
-          {nameError && (
-            <p className={styles.error} role="alert">
-              {nameError}
-            </p>
-          )}
-        </form>
-      </section>
 
       {account && progress && <ProgressSection progress={progress} />}
 

@@ -14,6 +14,7 @@ import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
 import { createEveningHandlers } from '../handlers/eveningHandlers.js';
 import { createAccountHandlers } from '../handlers/accountHandlers.js';
+import { createAdminHandlers } from '../handlers/adminHandlers.js';
 import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
 import { listPacks, getPack, createPackHandler, updatePackHandler, deletePackHandler } from '../handlers/packHandlers.js';
@@ -34,6 +35,7 @@ import { isValidRoomCode } from '../handlers/validation.js';
  * @param linkHandlers   le contrôle des liens (injectable en test : jamais YouTube)
  * @param eveningHandlers les soirées enregistrées (injectable en test : compte simulé)
  * @param accountHandlers les comptes du jeu (injectable en test : horloge)
+ * @param adminHandlers   la gestion des joueurs, pour les admins (injectable en test)
  */
 export function createExpressApp({
   basePath = '',
@@ -43,6 +45,7 @@ export function createExpressApp({
   linkHandlers = createLinkHandlers(),
   eveningHandlers = createEveningHandlers(),
   accountHandlers = createAccountHandlers({ basePath }),
+  adminHandlers = createAdminHandlers(),
 } = {}) {
   const app = express();
   // Derrière le nginx du NAS (réseau Docker privé) : la vraie adresse du joueur et le
@@ -115,6 +118,13 @@ export function createExpressApp({
   api.patch('/account/me', accountHandlers.update);
   api.get('/account/progress', accountHandlers.progress);
   api.get('/account/character-catalog', accountHandlers.characterCatalog);
+
+  // Gestion des joueurs : comptes admin seulement (adminHandlers vérifie la session)
+  api.get('/admin/accounts', adminHandlers.list);
+  api.patch('/admin/accounts/:id', adminHandlers.update);
+  api.post('/admin/accounts/:id/password', adminHandlers.setPassword);
+  api.post('/admin/accounts/:id/logout', adminHandlers.logoutEverywhere);
+  api.delete('/admin/accounts/:id', adminHandlers.remove);
 
   // Soirées enregistrées (N-02) : données des joueurs, protégées par leur secret
   // d'appareil, leur compte ou l'uuid de la soirée ; jamais par writeGuard

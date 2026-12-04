@@ -156,6 +156,8 @@ export const DEFAULT_LOOK = { bg: 'aucun', frame: 'aucun', accessory: 'aucun', t
 export function isUnlocked(item, progress) {
   const unlock = item?.unlock;
   if (!unlock) return true;
+  // Un admin a toutes les pièces (`progressFor`)
+  if (progress?.allUnlocked) return true;
   if (unlock.level) return levelOf(progress?.xp ?? 0) >= unlock.level;
   if (unlock.achievement) return Boolean(progress?.achievements?.[unlock.achievement]);
   return false;
@@ -332,9 +334,18 @@ export function applyGame(progressIn, summary, now = new Date().toISOString()) {
   };
 }
 
-/** La vue « Profil » de la progression : niveau, succès, catalogue avec ce qui est débloqué */
-export function toPublicProgress(progressIn, look) {
+/**
+ * La progression qui décide des pièces d'un compte : la sienne, et tout débloqué pour un
+ * admin (`allUnlocked`, jamais enregistré : niveau et succès restent les vrais).
+ */
+export function unlockProgressOf(progressIn, { allUnlocked = false } = {}) {
   const p = normalizeProgress(progressIn);
+  return allUnlocked ? { ...p, allUnlocked: true } : p;
+}
+
+/** La vue « Profil » de la progression : niveau, succès, catalogue avec ce qui est débloqué */
+export function toPublicProgress(progressIn, look, { allUnlocked = false } = {}) {
+  const p = unlockProgressOf(progressIn, { allUnlocked });
   const describe = items => items.map(item => ({
     id: item.id,
     label: item.label,

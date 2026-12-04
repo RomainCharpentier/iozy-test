@@ -7,7 +7,7 @@ import { NAV_ITEMS, destinationLabelFor, visibleNavItems } from '@/components/la
  */
 describe('les destinations de l’app', () => {
   it('ne sont que les siennes : jouer, le profil, et les packs pour l’éditeur', () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(['Jouer', 'Profil', 'Packs'])
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(['Jouer', 'Profil', 'Admin'])
     expect(NAV_ITEMS.every((item) => !item.to.startsWith('/core'))).toBe(true)
   })
 
@@ -18,7 +18,7 @@ describe('les destinations de l’app', () => {
   })
 
   it('nomment la destination d’un lien retour', () => {
-    expect(destinationLabelFor('/packs/importer')).toEqual({ to: '/packs', label: 'Packs' })
+    expect(destinationLabelFor('/packs/importer')).toEqual({ to: '/packs', label: 'Admin' })
     expect(destinationLabelFor('/reglages')).toEqual({ to: '/reglages', label: 'Réglages' })
     expect(destinationLabelFor('/soirees/abc')).toEqual({ to: '/profil', label: 'Profil' })
   })
@@ -29,6 +29,6 @@ describe('visibleNavItems', () => {
   it('montre Jouer et Profil à tous, le rayon des packs à l’éditeur seulement', () => {
     expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(['Jouer', 'Profil'])
     expect(visibleNavItems(false).map((i) => i.label)).toEqual(['Jouer', 'Profil'])
-    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Profil', 'Packs'])
+    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Profil', 'Admin'])
   })
 })

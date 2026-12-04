@@ -66,8 +66,17 @@ export function createAccount({ pseudo, passwordHash, avatar }, now = Date.now()
   });
 }
 
-/** Change le pseudo, l'avatar et/ou le look ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
-export function updateAccount(id, { pseudo, avatar, look }, now = Date.now()) {
+/** Tous les comptes, avec leur nombre de sessions ouvertes (gestion des joueurs) */
+export async function listAccounts(now = Date.now()) {
+  const data = await readAll();
+  return data.accounts.map(account => ({
+    account,
+    sessions: data.sessions.filter(s => s.accountId === account.id && s.expiresAt > now).length,
+  }));
+}
+
+/** Change le pseudo, l'avatar, le look, le rôle et/ou le mot de passe ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
+export function updateAccount(id, { pseudo, avatar, look, role, passwordHash }, now = Date.now()) {
   return withWriteLock(async () => {
     const data = await readAll();
     const index = data.accounts.findIndex(a => a.id === id);
@@ -81,6 +90,9 @@ export function updateAccount(id, { pseudo, avatar, look }, now = Date.now()) {
     }
     if (avatar !== undefined) next.avatar = avatar;
     if (look !== undefined) next.look = look;
+    if (role === 'admin') next.role = 'admin';
+    else if (role !== undefined) delete next.role;
+    if (passwordHash !== undefined) next.passwordHash = passwordHash;
     const accounts = [...data.accounts];
     accounts[index] = next;
     await writeAll({ ...data, accounts }, now);
@@ -123,6 +135,27 @@ export async function findSessionAccount(token, now = Date.now()) {
   const session = data.sessions.find(s => s.tokenHash === tokenHash && s.expiresAt > now);
   if (!session) return null;
   return data.accounts.find(a => a.id === session.accountId) ?? null;
+}
+
+/** Ferme toutes les sessions d'un compte (déconnecté partout) */
+export function deleteSessionsOf(accountId, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    await writeAll({ ...data, sessions: data.sessions.filter(s => s.accountId !== accountId) }, now);
+  });
+}
+
+/** Supprime un compte et ses sessions ; faux s'il n'existait pas */
+export function deleteAccount(id, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    if (!data.accounts.some(a => a.id === id)) return false;
+    await writeAll({
+      accounts: data.accounts.filter(a => a.id !== id),
+      sessions: data.sessions.filter(s => s.accountId !== id),
+    }, now);
+    return true;
+  });
 }
 
 export function deleteSession(token, now = Date.now()) {

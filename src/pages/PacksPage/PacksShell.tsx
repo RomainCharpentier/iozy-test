@@ -1,23 +1,26 @@
 import styles from '@/pages/PacksPage/PacksShell.module.scss'
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Library, ListMusic, ShieldAlert, Trash2 } from 'lucide-react'
+import { Library, ListMusic, ShieldAlert, Trash2, Users } from 'lucide-react'
+import { useAccount } from '@/lib/account/GameAccount'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import { loadBankSummary } from '@/services/bankService'
 import { loadLinkIssues, loadPacks, loadTrash } from '@/services/packService'
 
-export type PacksSection = 'packs' | 'bank' | 'health' | 'trash'
+export type PacksSection = 'packs' | 'bank' | 'health' | 'trash' | 'players'
 
 interface Counts {
   packs?: number
   bank?: number
   health?: number
   trash?: number
+  players?: number
 }
 
 /**
- * Le rayon « Packs » (N-01, UX-06) : la bibliothèque pour tous ; pour qui édite, la
- * banque entière, sa santé (A-08) et sa corbeille (A-09) dans une colonne à gauche.
+ * L'espace « Admin » (N-01, UX-06) : la bibliothèque des packs pour tous ; pour qui édite,
+ * la banque entière, sa santé (A-08) et sa corbeille (A-09) dans une colonne à gauche ;
+ * pour un compte admin, les joueurs en plus.
  */
 export default function PacksShell({
   section,
@@ -27,6 +30,7 @@ export default function PacksShell({
   children: ReactNode
 }) {
   const canEdit = useCanEdit()
+  const isAdmin = useAccount()?.admin === true
   const [counts, setCounts] = useState<Counts>({})
 
   useEffect(() => {
@@ -52,11 +56,14 @@ export default function PacksShell({
     { id: 'bank', to: '/packs/banque', label: 'Toute la banque', icon: ListMusic },
     { id: 'health', to: '/packs/a-verifier', label: 'À vérifier', icon: ShieldAlert },
     { id: 'trash', to: '/packs/corbeille', label: 'Corbeille', icon: Trash2 },
+    ...(isAdmin
+      ? [{ id: 'players' as const, to: '/packs/joueurs', label: 'Joueurs', icon: Users }]
+      : []),
   ]
 
   return (
     <div className={styles.shell}>
-      <nav className={styles.side} aria-label="Rayons des packs">
+      <nav className={styles.side} aria-label="Rayons de l’admin">
         {items.map(({ id, to, label, icon: Icon }) => (
           <NavLink
             key={id}

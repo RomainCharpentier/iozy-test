@@ -107,7 +107,7 @@ describe('Bibliothèque', () => {
     expect(screen.getByText(/12 extraits · ≈ \d+ min/)).toBeTruthy()
     await waitFor(() => expect(api.canEdit).toHaveBeenCalled())
     expect(screen.queryByRole('link', { name: /Créer un pack/ })).toBeNull()
-    expect(screen.queryByRole('navigation', { name: 'Rayons des packs' })).toBeNull()
+    expect(screen.queryByRole('navigation', { name: 'Rayons de l’admin' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Jouer le pack Années 80' }))
     expect((await screen.findByTestId('where')).textContent).toBe('/salon/nouveau')
     expect(lastState?.packs).toEqual([{ id: 'p1', name: 'Années 80' }])
@@ -117,7 +117,7 @@ describe('Bibliothèque', () => {
   it('qui édite a les rayons : banque, à vérifier, corbeille', async () => {
     api.canEdit.mockResolvedValue(true)
     renderAt('/packs')
-    expect(await screen.findByRole('navigation', { name: 'Rayons des packs' })).toBeTruthy()
+    expect(await screen.findByRole('navigation', { name: 'Rayons de l’admin' })).toBeTruthy()
     expect(await screen.findByRole('link', { name: /Créer un pack/ })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Corbeille/ })).toBeTruthy()
   })

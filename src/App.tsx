@@ -110,6 +110,7 @@ function App() {
                   <Route path="/packs/banque" element={<PacksPage section="bank" />} />
                   <Route path="/packs/a-verifier" element={<PacksPage section="health" />} />
                   <Route path="/packs/corbeille" element={<PacksPage section="trash" />} />
+                  <Route path="/packs/joueurs" element={<PacksPage section="players" />} />
                   <Route path="/packs/importer" element={<VideoImportPage />} />
                   <Route path="/packs/:id" element={<PackPage />} />
                   <Route path="/reglages" element={<SettingsPage />} />

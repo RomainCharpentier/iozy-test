@@ -5,7 +5,9 @@
  * de passe (seule son empreinte scrypt est gardée) et un avatar. La session est un jeton
  * aléatoire posé dans un cookie HttpOnly ; le serveur n'en garde que l'empreinte.
  *
- * Account = { id, pseudo, pseudoKey, passwordHash, avatar, createdAt, updatedAt }
+ * Account = { id, pseudo, pseudoKey, passwordHash, avatar, createdAt, updatedAt, role? }
+ * `role: 'admin'` (ou un pseudo de `IOZYTEST_ADMINS`) : toutes les pièces, l'éditeur de la
+ * banque et la gestion des joueurs.
  * Session = { tokenHash, accountId, expiresAt }
  */
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
@@ -86,9 +88,29 @@ export function sessionTokenFromCookie(cookieHeader) {
   return null;
 }
 
+/**
+ * Les pseudos administrateurs d'office (`IOZYTEST_ADMINS`, séparés par des virgules), en
+ * clés. Sans la variable : « admin » hors production, personne en production (un pseudo
+ * libre ne doit pas suffire à devenir admin d'un serveur public).
+ */
+export function adminPseudoKeys(env = process.env) {
+  const raw = env.IOZYTEST_ADMINS ?? (env.NODE_ENV === 'production' ? '' : 'admin');
+  return raw.split(',').map(p => p.trim()).filter(Boolean).map(pseudoKeyOf);
+}
+
+/** L'admin d'office (par la variable) : son rôle ne se retire pas depuis l'app */
+export function isAdminByEnv(account, env = process.env) {
+  return Boolean(account) && adminPseudoKeys(env).includes(account.pseudoKey);
+}
+
+export function isAdmin(account, env = process.env) {
+  return Boolean(account) && (account.role === 'admin' || isAdminByEnv(account, env));
+}
+
 /** Ce que le client voit d'un compte : jamais l'id, l'empreinte ni la clé */
 export function toPublicAccount(account) {
   return {
+    ...(isAdmin(account) ? { admin: true } : {}),
     pseudo: account.pseudo,
     avatar: account.avatar,
     createdAt: account.createdAt,

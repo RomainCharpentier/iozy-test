@@ -16,13 +16,16 @@
 import {
   SESSION_COOKIE, SESSION_DAYS, hashPassword, isValidPassword, normalizePseudo,
   sessionTokenFromCookie, toPublicAccount, verifyPassword, PASSWORD_MIN, PSEUDO_MIN, PSEUDO_MAX,
+  isAdmin, isAdminByEnv,
 } from '../domain/account.js';
 import {
   PseudoTakenError, createAccount, createSession, deleteSession, findAccountByPseudo,
   findSessionAccount, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
-import { checkLook, emptyProgress, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress } from '../domain/progress.js';
+import {
+  checkLook, emptyProgress, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress, unlockProgressOf,
+} from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -52,6 +55,22 @@ export async function lookupAccount(cookie) {
   } catch {
     return null;
   }
+}
+
+/** Le compte de la session d'une requête (cookie), ou null ; jamais d'erreur */
+export async function accountOfRequest(req) {
+  const token = sessionTokenFromCookie(req.get('cookie'));
+  if (!token) return null;
+  try {
+    return await findSessionAccount(token);
+  } catch {
+    return null;
+  }
+}
+
+/** Vrai si la requête vient d'un compte admin connecté */
+export async function isAdminRequest(req) {
+  return isAdmin(await accountOfRequest(req));
 }
 
 /**
@@ -174,8 +193,10 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
       const pseudo = normalizePseudo(body.pseudo);
       if (!pseudo) return res.status(400).json({ error: MESSAGES.pseudo, field: 'pseudo' });
       change.pseudo = pseudo;
+      // Un admin d'office qui change de pseudo garde son rôle (la variable ne le reconnaîtrait plus)
+      if (isAdminByEnv(account)) change.role = 'admin';
     }
-    const progress = normalizeProgress(account.progress);
+    const progress = unlockProgressOf(account.progress, { allUnlocked: isAdmin(account) });
     if (body.avatar !== undefined) {
       const avatar = normalizeAvatar(body.avatar, null);
       if (!avatar || !isBaseAllowed(avatar, progress)) {
@@ -202,7 +223,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
     const { account } = await currentAccount(req);
     if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
     res.set('Cache-Control', 'no-store');
-    res.json(toPublicProgress(account.progress, account.look));
+    res.json(toPublicProgress(account.progress, account.look, { allUnlocked: isAdmin(account) }));
   }
 
   /** Le catalogue du personnage pour qui n'a pas de compte : les pièces libres, le reste à débloquer */

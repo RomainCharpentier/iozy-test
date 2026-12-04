@@ -1,4 +1,4 @@
-import { CircleUserRound, Library, Play, type LucideIcon } from 'lucide-react'
+import { CircleUserRound, Play, ShieldCheck, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -17,9 +17,9 @@ export interface NavItem {
  * bureau et par la barre d'onglets mobile (même principe qu'IozyCore : deux
  * copies « tenues à jour à la main » finissent toujours par diverger).
  *
- * Deux entrées pour tout le monde : jouer, et qui tu es (Profil : nom, avatar,
- * compte, mes parties). Les packs se lancent depuis « Jouer » ; leur rayon
- * n'est une destination que pour l'éditeur. Les réglages et le thème sont des
+ * Deux entrées pour tout le monde : jouer, et qui tu es (Profil : personnage,
+ * compte, mes parties). Les packs se lancent depuis « Jouer » et le salon ;
+ * « Admin » (packs, banque, joueurs) n'est une destination que pour l'éditeur. Les réglages et le thème sont des
  * raccourcis de l'en-tête.
  */
 export const NAV_ITEMS: NavItem[] = [
@@ -37,8 +37,8 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     to: '/packs',
-    label: 'Packs',
-    icon: Library,
+    label: 'Admin',
+    icon: ShieldCheck,
     activeWhen: (p) => p.startsWith('/packs'),
     editorOnly: true,
   },

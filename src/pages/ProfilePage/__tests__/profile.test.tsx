@@ -94,7 +94,7 @@ describe('Profil', () => {
     settingsService.resetSettings()
   })
 
-  it('sans compte : le personnage et le nom restent sur l’appareil', async () => {
+  it('sans compte : le personnage reste sur l’appareil', async () => {
     mockServer((url) => {
       if (url.endsWith('/api/account/me')) return reply(200, { account: null })
       if (url.endsWith('/api/account/character-catalog'))
@@ -114,10 +114,8 @@ describe('Profil', () => {
       fireEvent.click(within(workshop()).getByRole('button', { name: 'Enregistrer' }))
     })
     expect(getLocalCharacter()).toMatchObject({ hair: 'long', catchphrase: 'yatta' })
-    const name = screen.getByLabelText('Nom de joueur')
-    fireEvent.change(name, { target: { value: 'Romain' } })
-    fireEvent.blur(name)
-    expect(settingsService.getSetting('username')).toBe('Romain')
+    // Plus de section « Ton nom » : le nom se donne en entrant dans un salon
+    expect(screen.queryByLabelText('Nom de joueur')).toBeNull()
   })
 
   it('crée un compte, puis le pseudo devient le nom de joueur', async () => {
@@ -172,12 +170,8 @@ describe('Profil', () => {
     expect(passwordInput(form).value).toBe('')
   })
 
-  it('connecté : le pseudo se modifie sur le compte ; se déconnecter retire le nom du compte', async () => {
-    const fetchMock = mockServer((url, init) => {
-      if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
-        const body = JSON.parse(String(init.body))
-        return reply(200, { account: { pseudo: body.pseudo, avatar: '🎸', createdAt: 'x' } })
-      }
+  it('connecté : le pseudo en titre ; se déconnecter retire le nom du compte', async () => {
+    mockServer((url) => {
       if (url.endsWith('/api/account/me'))
         return reply(200, { account: { pseudo: 'Léa', avatar: '🎸', createdAt: 'x' } })
       if (url.endsWith('/api/account/logout'))
@@ -185,13 +179,7 @@ describe('Profil', () => {
     })
     await renderProfile()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Léa')
-    fireEvent.change(screen.getByLabelText('Pseudo'), { target: { value: 'Léa B' } })
-    await act(async () => {
-      fireEvent.submit(screen.getByLabelText('Pseudo').closest('form')!)
-    })
-    const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
-    expect(JSON.parse(String(patch[1]?.body))).toEqual({ pseudo: 'Léa B' })
-    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Léa B'))
+    expect(screen.queryByLabelText('Pseudo')).toBeNull()
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Se déconnecter/ }))
