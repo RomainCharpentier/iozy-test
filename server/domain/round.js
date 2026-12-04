@@ -1,0 +1,213 @@
+/**
+ * Domaine métier pur - Règles d'une manche (A-01, A-11).
+ *
+ * Deux règles de salon :
+ * - « rapidité » (`speed`, par défaut côté client) : chaque réponse envoyée est jugée tout
+ *   de suite, trois essais par cible (le titre, chaque champ à deviner), des points qui
+ *   baissent avec le temps (100 au départ du chrono, 40 à la fin), +20 au premier qui
+ *   trouve le titre, 30 par champ à deviner ;
+ * - « classique » (`classic`) : la règle d'avant, une réponse modifiable jusqu'au reveal,
+ *   +1 par bonne réponse. C'est aussi la règle d'un client qui n'envoie pas de règles.
+ *
+ * Les points sont calculés au moment de la bonne réponse mais ne s'ajoutent au score
+ * qu'à la validation de fin de chrono : le classement ne bouge qu'à la révélation.
+ */
+
+import { matchesAnswer, compareAnswers } from './answerUtils.js';
+import { cleanFields, guessKeys } from './questionFields.js';
+
+export const MAX_ATTEMPTS = 3;
+export const POINTS_MAX = 100;
+export const POINTS_MIN = 40;
+export const FIRST_BONUS = 20;
+export const FIELD_POINTS = 30;
+/** Plafond d'une bonne réponse trouvée après l'apparition de l'indice, à mi-chrono */
+export const HINT_CAP = 60;
+
+export const RULE_MODES = ['speed', 'classic'];
+export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, typingHelp: true });
+
+/**
+ * Règles reçues d'un client : `mode`, `hintAtStart` (indice dès le début, sinon à
+ * mi-chrono), `typingHelp` (autocomplétion). Tout champ absent ou invalide prend la
+ * valeur de `fallback`. Renvoie null si `input` n'est pas un objet (payload invalide).
+ */
+export function normalizeRules(input, fallback = CLASSIC_RULES) {
+  if (input === undefined || input === null) return { ...fallback };
+  if (typeof input !== 'object' || Array.isArray(input)) return null;
+  return {
+    mode: RULE_MODES.includes(input.mode) ? input.mode : fallback.mode,
+    hintAtStart: typeof input.hintAtStart === 'boolean' ? input.hintAtStart : fallback.hintAtStart,
+    typingHelp: typeof input.typingHelp === 'boolean' ? input.typingHelp : fallback.typingHelp,
+  };
+}
+
+export function isSpeedRound(room) {
+  return room?.rules?.mode === 'speed';
+}
+
+/**
+ * Points d'une bonne réponse sur le titre, trouvée `atMs` après le départ du chrono :
+ * linéaire de 100 à 40 sur la durée, plafonnée à 60 si l'indice était déjà affiché.
+ */
+export function speedPoints(atMs, durationMs, { hintShown = false } = {}) {
+  const ratio = durationMs > 0 ? Math.min(1, Math.max(0, atMs / durationMs)) : 0;
+  const points = Math.round(POINTS_MAX - (POINTS_MAX - POINTS_MIN) * ratio);
+  return hintShown ? Math.min(points, HINT_CAP) : points;
+}
+
+/** L'indice de la question est-il affiché `atMs` après le départ (A-11) ? */
+export function isHintShown(room, question, atMs) {
+  if (!question?.hint) return false;
+  if (room.rules?.hintAtStart) return false; // affiché dès le début : pas de plafond
+  return atMs >= room.game.durationMs / 2;
+}
+
+function emptyTarget() {
+  return { attempts: 0, found: false };
+}
+
+function playerGuesses(game, playerId) {
+  game.guesses = game.guesses || {};
+  game.guesses[playerId] = game.guesses[playerId] || { main: emptyTarget(), fields: {} };
+  return game.guesses[playerId];
+}
+
+/** Vue d'une cible pour son joueur : essais restants, trouvée, quand, combien */
+function targetView(target) {
+  return {
+    attemptsLeft: Math.max(0, MAX_ATTEMPTS - target.attempts),
+    found: target.found,
+    ...(target.found ? { atMs: target.atMs, points: target.points } : {}),
+    ...(target.first ? { first: true } : {}),
+  };
+}
+
+/** État des essais d'un joueur sur la question en cours (renvoyé à lui seul) */
+export function guessStateOf(room, playerId) {
+  const game = room?.game;
+  if (!game) return null;
+  const guesses = game.guesses?.[playerId];
+  const question = room.questions?.[game.questionIndex];
+  const fields = {};
+  for (const key of guessKeys(question)) {
+    fields[key] = targetView(guesses?.fields?.[key] ?? emptyTarget());
+  }
+  return {
+    questionIndex: game.questionIndex,
+    main: targetView(guesses?.main ?? emptyTarget()),
+    fields,
+  };
+}
+
+/**
+ * Juge un essai (`field` absent : le titre). Renvoie `{ ok: false, reason }` si l'essai
+ * n'est pas recevable (pas de manche en cours, cible déjà trouvée, plus d'essai…),
+ * sinon `{ ok: true, correct, attemptsLeft, atMs?, points?, first? }`.
+ */
+export function submitGuess(room, playerId, text, field = null, now = Date.now()) {
+  const game = room?.game;
+  if (!game || room.gameState !== 'playing') return { ok: false, reason: 'NOT_PLAYING' };
+  if (!isSpeedRound(room)) return { ok: false, reason: 'CLASSIC_RULES' };
+  if (!game.startedAt || now < game.startedAt) return { ok: false, reason: 'NOT_STARTED' };
+  if (game.validatedAnswers?._validated) return { ok: false, reason: 'ROUND_OVER' };
+  if (!room.players.some(p => p.id === playerId)) return { ok: false, reason: 'UNKNOWN_PLAYER' };
+
+  const question = room.questions?.[game.questionIndex];
+  if (!question) return { ok: false, reason: 'NOT_PLAYING' };
+  const trimmed = typeof text === 'string' ? text.trim() : '';
+  if (!trimmed) return { ok: false, reason: 'EMPTY' };
+
+  let expected = null;
+  if (field) {
+    if (!guessKeys(question).includes(field)) return { ok: false, reason: 'UNKNOWN_FIELD' };
+    expected = cleanFields(question.fields)[field];
+  }
+
+  const guesses = playerGuesses(game, playerId);
+  const target = field ? (guesses.fields[field] = guesses.fields[field] || emptyTarget()) : guesses.main;
+  if (target.found) return { ok: false, reason: 'ALREADY_FOUND', ...targetView(target) };
+  if (target.attempts >= MAX_ATTEMPTS) return { ok: false, reason: 'NO_ATTEMPT_LEFT', ...targetView(target) };
+
+  target.attempts += 1;
+  // Dernier texte envoyé : montré à la révélation (« ta réponse »)
+  if (field) {
+    game.fieldAnswers = game.fieldAnswers || {};
+    game.fieldAnswers[playerId] = { ...game.fieldAnswers[playerId], [field]: trimmed };
+  } else {
+    game.answers[playerId] = trimmed;
+  }
+
+  const correct = field ? compareAnswers(trimmed, expected) : matchesAnswer(trimmed, question);
+  if (correct) {
+    const atMs = Math.max(0, Math.min(now - game.startedAt, game.durationMs));
+    target.found = true;
+    target.atMs = atMs;
+    if (field) {
+      target.points = FIELD_POINTS;
+    } else {
+      const someoneFound = Object.values(game.guesses).some(g => g !== guesses && g.main.found);
+      target.first = !someoneFound;
+      target.points = speedPoints(atMs, game.durationMs, { hintShown: isHintShown(room, question, atMs) })
+        + (target.first ? FIRST_BONUS : 0);
+    }
+  }
+  room.updatedAt = now;
+  return { ok: true, correct, ...targetView(target) };
+}
+
+/** Joueurs qui ont trouvé le titre de la question en cours (public : « Léa a trouvé ») */
+export function foundPlayerIds(room) {
+  const guesses = room?.game?.guesses || {};
+  return Object.keys(guesses).filter(id => guesses[id].main.found);
+}
+
+/**
+ * Tous les joueurs connectés en ont fini avec la question : titre et champs trouvés,
+ * ou plus d'essai. La manche peut alors s'arrêter sans attendre la fin du chrono.
+ */
+export function everyoneDone(room) {
+  const game = room?.game;
+  if (!game || !isSpeedRound(room)) return false;
+  const question = room.questions?.[game.questionIndex];
+  const keys = guessKeys(question);
+  const connected = room.players.filter(p => p.connected !== false);
+  if (connected.length === 0) return false;
+  const done = target => !!target && (target.found || target.attempts >= MAX_ATTEMPTS);
+  return connected.every(p => {
+    const g = game.guesses?.[p.id];
+    return done(g?.main) && keys.every(key => done(g?.fields?.[key]));
+  });
+}
+
+/**
+ * Fin de chrono en règle « rapidité » : totalise les points déjà calculés.
+ * Même forme de résultat que la validation classique, plus `roundPoints` et `foundAt`.
+ */
+export function totalizeSpeedRound(room) {
+  const game = room.game;
+  const validatedAnswers = {};
+  const validatedFields = {};
+  const correctPlayers = [];
+  const roundPoints = {};
+  const foundAt = {};
+  for (const [playerId, g] of Object.entries(game.guesses || {})) {
+    validatedAnswers[playerId] = g.main.found;
+    const fieldResults = {};
+    for (const [key, target] of Object.entries(g.fields)) fieldResults[key] = target.found;
+    if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
+    const gained = (g.main.found ? g.main.points : 0)
+      + Object.values(g.fields).reduce((sum, t) => sum + (t.found ? t.points : 0), 0);
+    roundPoints[playerId] = gained;
+    if (g.main.found) foundAt[playerId] = g.main.atMs;
+    const player = room.players.find(p => p.id === playerId);
+    if (player) {
+      player.score += gained;
+      if (g.main.found) correctPlayers.push(player);
+    }
+  }
+  // Instant de chaque bonne réponse, gardé pour toute la partie (récapitulatif, R-14)
+  room.roundHistory = room.roundHistory || [];
+  room.roundHistory.push({ questionIndex: game.questionIndex, foundAt, roundPoints });
+  return { validatedAnswers, validatedFields, correctPlayers, roundPoints, foundAt };
+}

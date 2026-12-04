@@ -13,6 +13,8 @@ export interface SkipButtonInput {
   hasVoted: boolean
   votes: number // votes reçus du serveur (skipVotes)
   total: number // joueurs connectés
+  /** Voix suffisantes quand ce n'est pas tout le monde (« Suivant » à la majorité, A-05) */
+  needed?: number
 }
 
 export interface SkipButtonState {
@@ -30,18 +32,21 @@ export function getSkipButtonState({
   hasVoted,
   votes,
   total,
+  needed,
 }: SkipButtonInput): SkipButtonState {
   const label = isReveal ? 'Suivant' : 'Passer'
 
   if (!solo && hasVoted) {
     // Le compteur ne peut pas dépasser le nombre de joueurs connectés (déconnexion en cours)
-    const safeTotal = Math.max(total, votes, 1)
+    const safeTotal = needed ?? Math.max(total, votes, 1)
     const count = `${votes}/${safeTotal}`
     return {
       icon: '✓',
       label: `Vote envoyé · ${count}`,
       shortLabel: count,
-      title: `Vote envoyé : en attente des autres joueurs (${count})`,
+      title: needed
+        ? `Vote envoyé : ${needed} voix suffisent (${count})`
+        : `Vote envoyé : en attente des autres joueurs (${count})`,
       disabled: true,
     }
   }
@@ -71,7 +76,9 @@ export function getSkipButtonState({
     label,
     shortLabel: label,
     title: isReveal
-      ? 'Vote pour passer à la suite : tous les joueurs doivent voter'
+      ? needed
+        ? `Vote pour passer à la suite : ${needed} voix suffisent`
+        : 'Vote pour passer à la suite : tous les joueurs doivent voter'
       : 'Vote pour passer : tous les joueurs doivent voter',
     disabled: false,
   }

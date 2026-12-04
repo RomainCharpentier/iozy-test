@@ -4,6 +4,7 @@ import { getPlayerId } from '@/utils/playerId'
 import { getSessionToken, setSessionToken } from '@/utils/sessionToken'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 import type { Player } from '@/lib/game/types'
+import type { GameRules } from '@/lib/game/rules'
 import { TIMING } from '@/services/gameService'
 
 export interface UseRoomSocketJoinParams {
@@ -21,6 +22,9 @@ export interface UseRoomSocketJoinParams {
 export interface RoomSettings {
   categories: string[]
   defaultTimeLimit?: number
+  /** Réglés par l'hôte dans le salon (room:settings) ; null avant */
+  questionCount?: number | null
+  rules?: GameRules | null
 }
 
 export interface UseRoomSocketJoinResult {

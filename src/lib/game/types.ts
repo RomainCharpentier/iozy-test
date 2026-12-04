@@ -11,6 +11,7 @@ export interface Player {
   socketId?: string // socket.id (peut changer à chaque reconnexion)
   connected?: boolean // état de connexion
   disconnectedAt?: number // timestamp de déconnexion
+  soundChecked?: boolean // « Tu entends ? » : son testé dans le salon (A-14)
 }
 
 export interface GameState {

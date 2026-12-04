@@ -41,6 +41,32 @@ class SoundManager {
     return true
   }
 
+  /**
+   * « Tu entends ? » (A-14) : deux secondes de notes, jouées même si les effets sont
+   * coupés (c'est un test). Appelé sur un geste : il débloque aussi l'audio du navigateur.
+   * Renvoie false si le navigateur n'a pas d'audio.
+   */
+  playSoundCheck(): boolean {
+    const ctx = this.getAudioContext()
+    if (!ctx) return false
+    void ctx.resume?.()
+    const notes = [392, 523.25, 659.25, 783.99, 659.25, 783.99, 1046.5, 1046.5]
+    notes.forEach((freq, index) => {
+      const oscillator = ctx.createOscillator()
+      const gainNode = ctx.createGain()
+      oscillator.connect(gainNode)
+      gainNode.connect(ctx.destination)
+      const start = ctx.currentTime + index * 0.25
+      oscillator.frequency.setValueAtTime(freq, start)
+      gainNode.gain.setValueAtTime(0.0001, ctx.currentTime)
+      gainNode.gain.setValueAtTime(0.22 * Math.max(this.volume, 0.4), start)
+      gainNode.gain.exponentialRampToValueAtTime(0.01, start + 0.24)
+      oscillator.start(start)
+      oscillator.stop(start + 0.25)
+    })
+    return true
+  }
+
   // Générer un son de succès (fréquence montante)
   playSuccess() {
     if (!this.enabled) return

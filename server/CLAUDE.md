@@ -4,23 +4,23 @@
 
 - `index.js` : HTTP + Express + Socket.IO, branche `setupRoomHandlers` et `setupGameHandlers` à chaque connexion.
 - `config/` : app Express (CORS, routes REST) et options Socket.IO (`connectionStateRecovery` 2 min).
-- `domain/` : logique pure (`room.js`, `game.js`, `answerUtils.js`). Les fonctions **mutent l'objet room** en place.
+- `domain/` : logique pure (`room.js`, `game.js`, `round.js` pour la règle « rapidité », `answerUtils.js`). Les fonctions **mutent l'objet room** en place.
 - `handlers/` : adaptateurs socket (`roomHandlers`, `gameHandlers`) et REST (questions, categories, profiles, youtube).
 - `infrastructure/` : `roomRepository` (singleton en mémoire : rooms, timers de grâce de 20 s par joueur, un timer de jeu par room) + repositories JSON sur `data/*.json`. `questionRepository` : écritures atomiques sérialisées, JSON corrompu → erreur (jamais d'écrasement) ; chemin surchargeable via `QUESTIONS_FILE` (tests). Modifier une question = `PUT /api/questions/:id` → `replaceQuestion` (retrait + rangement en une seule écriture, 404 si elle n'existe plus) : ne jamais revenir à « supprimer puis recréer » côté client.
 
 ## Événements Socket.IO
 
-- Client → serveur : `room:create|join|rejoin|leave`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|skip-vote|next`.
-- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|skip-vote-updated|answers-validated|reveal|next|end`.
+- Client → serveur : `room:create|join|rejoin|leave|settings|sound-check`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next`.
+- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end`.
 - Toute modification d'un nom ou d'un payload doit être répercutée côté client (`src/pages/GamePage/Game.tsx`, `src/hooks/useRoomSocket.ts`) : il n'y a pas de types partagés.
 
 ## Cycle d'une question
 
 1. `game:start` / `game:next` → chaque client émet `game:ready` quand son média est chargé.
 2. Tous les joueurs **connectés** prêts, ou `READY_WAIT_MS` (8 s, `IOZYTEST_READY_WAIT_MS`, 0 = attendre tout le monde) après le premier prêt (`armReadyWait`) → `goAt = max(now + 1000, transitionUntil)`, `game:go` émis 1 s avant `goAt` (différé pendant la transition de `QUESTION_TRANSITION_MS` = 3 s posée par `nextQuestion`, pas pour la 1re question), puis `startedAt = goAt` et timer de devinette. Les connectés pas encore prêts reçoivent `game:sync` avec l'échéance de la salle : ils rattrapent le chrono en cours.
-3. Fin du timer (ou skip unanime) → `validateAnswers` → `game:answers-validated` + `game:reveal` → second timer → `game:next` ou `game:end`.
+3. Fin du timer, skip unanime, ou (rapidité) tous les connectés ont fini (`everyoneDone` : trouvé ou plus d'essai, titre et champs) → `endGuessPhase` : `validateAnswers` → `game:answers-validated` + `game:reveal` (`durationMs` = `REVEAL_MS`, 8 s, `IOZYTEST_REVEAL_MS`) → second timer → `advanceQuestion` : `game:next` ou `game:end`.
 
-Il n'y a pas de champ « phase » : devinette vs reveal se déduit de `game.validatedAnswers._validated`. `setGameTimer` remplace le timer précédent de la room. La logique reveal → next est dupliquée à 3 endroits de `gameHandlers.js` : les modifier ensemble.
+Il n'y a pas de champ « phase » : devinette vs reveal se déduit de `game.validatedAnswers._validated`. `setGameTimer` remplace le timer précédent de la room. Un seul chemin (F-05) : toute fin de devinette passe par `endGuessPhase`, toute sortie de reveal par `advanceQuestion` (timer, vote, `game:next` de l'hôte). Vote « Passer » pendant la devinette : unanimité ; « Suivant » pendant le reveal : majorité des connectés, ou l'hôte seul (`voteSkip` renvoie `decided`).
 
 Départ des extraits : à chaque tirage (`setQuestionPool`, `restartGame`), chaque question reçoit une `startFraction` aléatoire (`domain/questionMedia.js`), convertie en secondes par les clients ; `duration` (secondes, facultatif) est validée comme `startTime`. `endTime` (fin de l'extrait, facultative) doit être un entier > `startTime` (`isValidEndTime`) : refusé à l'écriture, retiré de `game:start` s'il est invalide. `GET /api/youtube/duration/:videoId` lit la durée sur la page YouTube (pas de clé d'API).
 
@@ -28,12 +28,18 @@ Tirage : **le serveur lit la banque lui-même** (F-02). Le client n'envoie dans 
 
 Champs structurés (`domain/questionFields.js`) : `answer` reste le titre ; `fields` ({ clé: texte }, clés `/^[a-z][a-zA-Z0-9]{0,23}$/`, 8 max) porte artiste, année, studio… ; `guess` liste les clés que les joueurs doivent aussi trouver (+1 point chacune). `type` et `number` (opening/ending) sont publics : exposés en `publicFields`, jamais à deviner. Anti-triche : `toPublicQuestion` retire `answer` et `fields`, garde `guess`. Après validation, `room:state` rend aussi `playerAnswers` (déjà diffusées par `game:answers-validated`) pour qui recharge pendant le reveal. `game:answer` accepte `{ roomCode, answer?, fields? }` (fusion par clé, chaque champ part seul) ; `game:answers-validated` et `game:reveal` ajoutent `validatedFields`, `playerFields`, `correctFields`. Nettoyage au `game:start` et à l'écriture (`sanitizeQuestionsFields`, `questionRepository`).
 
-Score : +1 par bonne réponse (titre) + 1 par champ à deviner juste, validation en lot à la fin du timer. `compareAnswers` normalise (accents, casse, ponctuation) puis tolère une distance de Levenshtein ≤1 (≤5 caractères) ou ≤10 %.
+Règles (`room.rules = { mode, hintAtStart, typingHelp }`, `domain/round.js`) : réglées par l'hôte dans le salon (`room:settings`, hôte seul, hors partie ; diffusées dans `room:state.settings.rules`) et envoyées dans `game:start`. **Sans `rules`, le serveur applique `CLASSIC_RULES`** (anciens clients, anciens tests) ; le client envoie `speed` par défaut.
+
+- `classic` : +1 par bonne réponse (titre) + 1 par champ à deviner juste, validation en lot à la fin du timer (`game:answer`).
+- `speed` (A-01) : chaque `game:guess { roomCode, text, field? }` est jugé tout de suite (`submitGuess`), 3 essais par cible (titre, chaque champ). Réponse privée `game:guess-result` (`ok`, `correct`, `attemptsLeft`, `found`, `atMs`, `points`, `first`, ou `reason`) ; la salle reçoit `game:player-found` (sans la réponse). Points = `round(100 − 60 × t / durée)` au moment de la bonne réponse, +20 au premier, plafond 60 si l'indice est apparu (à mi-chrono, sauf `hintAtStart`), 30 par champ. Ajoutés au score à la validation (`totalizeSpeedRound`) ; `game:answers-validated` porte `roundPoints` et `foundAt` ; `room.roundHistory` garde le détail par question. `game:answer` est refusé dans ce mode. Le temps part de `startedAt` (serveur), pas de la lecture réelle. Rechargement : `game:guess-state` rend ses essais au joueur.
+
+Comparaison (`answerUtils.js`, `matchesAnswer` : réponse et `question.aliases`) : normalise (accents, casse, ponctuation), puis compare plusieurs formes : article de tête retiré (le, la, les, l', the, a, an), `&` / `and` → `et`, parenthèses et crochets retirés, `feat.` / `ft.` / `featuring` et la suite retirés ; tolère une distance de Levenshtein ≤1 (≤5 caractères) ou ≤10 %. Les alias ne se saisissent pas encore dans l'éditeur.
 
 ## Pièges
 
 - La plupart des handlers retrouvent le joueur par **socketId** ; après `disconnect` il vaut `null` jusqu'au `room:rejoin` du client.
-- `readyPlayers` et `skipVotes` sont des `Set` : convertir avant toute sérialisation (`getRoomState`).
+- `readyPlayers` et `skipVotes` sont des `Set` : convertir avant toute sérialisation (`getRoomState`). `game.guesses` (essais, réponses comprises) ne sort jamais : `getPublicGame` le retire et expose `foundPlayers`.
+- Test du son (A-14) : `room:sound-check` pose `player.soundChecked` (exposé par `toPublicPlayer`).
 - Payloads socket : tout handler est enveloppé par `withPayload` et valide ses champs via `handlers/validation.js` (erreur `INVALID_PAYLOAD`). Tout nouveau handler doit faire de même ; les callbacks de timers sont dans un try/catch.
 - `broadcastRoomState`, `syncPlayerToGame`, `sendError` sont dupliqués dans les deux fichiers de handlers.
 - Anti-triche : les questions envoyées aux clients n'ont **jamais** de champ `answer` ; la bonne réponse part seulement dans `game:reveal` / `game:answers-validated` (`correctAnswer`). Avant validation, `room:state` expose `answeredPlayers`, pas les réponses. Les joueurs sortent via `toPublicPlayer` (pas de `socketId`).

@@ -4,6 +4,8 @@ import type { Player } from '@/lib/game/types'
 import SectionHeader from '@/components/common/SectionHeader'
 import PlayerList from '@/components/common/PlayerList'
 import { useIozyAccount } from '@/lib/account/IozyAccount'
+import SoundCheckButton from '@/components/common/SoundCheckButton'
+import { getPlayerId } from '@/utils/playerId'
 
 interface RoomPlayersPanelProps {
   players: Player[]
@@ -14,6 +16,7 @@ interface RoomPlayersPanelProps {
   onSetName: () => void
   onCopyLink: () => void
   copied: boolean
+  roomCode?: string | null
 }
 
 export default function RoomPlayersPanel({
@@ -23,6 +26,7 @@ export default function RoomPlayersPanel({
   currentPlayerName,
   onPlayerNameChange,
   onSetName,
+  roomCode = null,
 }: RoomPlayersPanelProps) {
   const account = useIozyAccount()
   const connected = players.filter((p) => p.connected !== false).length
@@ -38,7 +42,11 @@ export default function RoomPlayersPanel({
         }
       />
 
-      <PlayerList players={players} />
+      <PlayerList players={players} showSoundCheck />
+      <SoundCheckButton
+        roomCode={roomCode}
+        checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
+      />
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor="room-share-link">

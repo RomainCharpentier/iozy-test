@@ -8,6 +8,7 @@ import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
 import { useState, useEffect } from 'react'
+import { type GameRules, describeGame, describeRules } from '@/lib/game/rules'
 
 interface RoomConfigPanelProps {
   /** Thèmes cochés. */
@@ -24,6 +25,9 @@ interface RoomConfigPanelProps {
   canStart: boolean
   startError: string | null
   isStarting?: boolean
+  /** Règles de la partie en ligne ; absentes en solo */
+  rules?: GameRules
+  onRulesChange?: (rules: GameRules) => void
 }
 
 export default function RoomConfigPanel({
@@ -39,6 +43,8 @@ export default function RoomConfigPanel({
   canStart,
   startError,
   isStarting = false,
+  rules,
+  onRulesChange,
 }: RoomConfigPanelProps) {
   const [categoryInfos, setCategoryInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
   // Nombre de questions par thème ; null tant qu'il n'est pas connu (ou si la banque ne
@@ -152,6 +158,21 @@ export default function RoomConfigPanel({
     Number.isFinite(currentCount) && !Number.isNaN(currentCount) ? currentCount : MIN_COUNT
   const safeMax = Number.isFinite(maxCount) && !Number.isNaN(maxCount) ? maxCount : MIN_COUNT
 
+  const setRules = (patch: Partial<GameRules>) => {
+    if (!rules || !onRulesChange) return
+    soundManager.playClick()
+    onRulesChange({ ...rules, ...patch })
+  }
+  // Ce que l'invité lira aussi (A-06) : « 10 extraits · Animes · environ 6 min »
+  const gameLine =
+    availableCount > 0
+      ? describeGame({
+          questionCount: safeCount,
+          themeNames: selectedCategories.map((id) => getCategoryInfo(id).name),
+          timeLimitSeconds: timeLimit,
+        })
+      : null
+
   return (
     <section className={`${ds.card} ${styles.panel}`} aria-labelledby="room-config">
       <SectionHeader
@@ -164,6 +185,59 @@ export default function RoomConfigPanel({
               : 'Aucune question disponible dans ces thèmes.'
         }
       />
+
+      {gameLine && (
+        <div className={styles.summary} data-testid="game-summary">
+          <p className={styles.summaryLine}>{gameLine}</p>
+          {rules && <p className={styles.summaryRule}>{describeRules(rules)}</p>}
+        </div>
+      )}
+
+      {rules && onRulesChange && (
+        <div className={styles.section}>
+          <span className={styles.label} id="room-rules-label">
+            Règle
+          </span>
+          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-rules-label">
+            {(
+              [
+                ['speed', 'Rapidité', '3 essais, plus tu trouves vite, plus tu marques'],
+                ['classic', 'Classique', 'Une réponse modifiable, 1 point'],
+              ] as const
+            ).map(([mode, label, hint]) => (
+              <button
+                key={mode}
+                type="button"
+                role="radio"
+                aria-checked={rules.mode === mode}
+                className={`${styles.segment} ${rules.mode === mode ? styles.segmentSelected : ''}`}
+                onClick={() => setRules({ mode })}
+                title={hint}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <label className={styles.toggle}>
+            <input
+              type="checkbox"
+              checked={rules.typingHelp}
+              onChange={(e) => setRules({ typingHelp: e.target.checked })}
+            />
+            Aide à la saisie (suggestions dès 3 lettres)
+          </label>
+          {rules.mode === 'speed' && (
+            <label className={styles.toggle}>
+              <input
+                type="checkbox"
+                checked={rules.hintAtStart}
+                onChange={(e) => setRules({ hintAtStart: e.target.checked })}
+              />
+              Indice dès le début (sinon à mi-chrono, et la réponse vaut 60 points au plus)
+            </label>
+          )}
+        </div>
+      )}
 
       <div className={styles.section}>
         <div className={styles.labelRow}>

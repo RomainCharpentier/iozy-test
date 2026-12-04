@@ -9,6 +9,8 @@ import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questi
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { buildPool, normalizeCategoryList, playableQuestions } from '../domain/bank.js';
+import { normalizeRules, isSpeedRound, submitGuess, guessStateOf, everyoneDone, CLASSIC_RULES } from '../domain/round.js';
+import { FIELD_KEY_RE } from '../domain/questionFields.js';
 import {
   withPayload,
   safeTimerCallback,
@@ -49,9 +51,11 @@ function syncPlayerToGame(socket, room) {
     questionIndex: room.game.questionIndex,
     players: toPublicPlayers(room.players),
     defaultTimeLimit: room.defaultTimeLimit,
-    durationMs: room.game.durationMs
+    durationMs: room.game.durationMs,
+    rules: room.rules ?? null
   };
   socket.emit('game:start', gameStartData);
+  emitGuessState(socket, room);
 
   // Si la partie a déjà démarré, synchroniser directement avec le temps restant
   if (room.game.startedAt && room.game.durationMs) {
@@ -110,134 +114,116 @@ function resolveQuestionPool(questions, categories, timeLimit) {
 }
 
 /**
- * Programme le timer automatique pour passer à la question suivante
+ * Durée de la révélation (A-05) : fixe, quel que soit le chrono de la devinette.
+ * Réglable par IOZYTEST_REVEAL_MS.
+ */
+export const REVEAL_MS = (() => {
+  const raw = Number(process.env.IOZYTEST_REVEAL_MS);
+  return Number.isFinite(raw) && raw > 0 ? raw : 8000;
+})();
+
+/**
+ * Règle « rapidité » : renvoie à ce joueur seul où il en est de ses essais
+ * (rejoint ou rechargé en pleine manche). Rien en règle classique.
+ */
+export function emitGuessState(socket, room) {
+  if (!isSpeedRound(room) || !room.game) return;
+  const player = findPlayerBySocketId(room, socket.id);
+  if (!player) return;
+  socket.emit('game:guess-state', guessStateOf(room, player.id));
+}
+
+/**
+ * Fin de la devinette (chrono écoulé, « Passer » unanime, tout le monde a fini, ou
+ * l'hôte) : validation, révélation, puis question suivante après REVEAL_MS.
+ * Le seul endroit qui écrit « révélation → suivante » (F-05).
+ */
+export function endGuessPhase(io, roomCode, room) {
+  if (!room?.game || room.gameState !== 'playing') return;
+  if (room.game.validatedAnswers?._validated) return;
+  roomRepository.clearGameTimer(roomCode);
+
+  const validationResult = validateAnswers(room);
+  if (validationResult.validated) {
+    io.to(roomCode).emit('game:answers-validated', {
+      validatedAnswers: validationResult.validatedAnswers,
+      correctPlayers: validationResult.correctPlayers.map(p => p.id),
+      players: toPublicPlayers(validationResult.players),
+      playerAnswers: { ...room.game.answers }, // Réponses des joueurs, publiques maintenant
+      validatedFields: validationResult.validatedFields, // Juste/faux par champ (artiste…)
+      playerFields: room.game.fieldAnswers || {},
+      correctFields: getCorrectFields(room),
+      questionIndex: room.game.questionIndex,
+      correctAnswer: getCorrectAnswer(room), // Révélée seulement maintenant
+      // Règle « rapidité » : points de la manche et instant de la bonne réponse
+      ...(validationResult.roundPoints ? { roundPoints: validationResult.roundPoints, foundAt: validationResult.foundAt } : {})
+    });
+  }
+
+  resetSkipVotes(room);
+  const game = room.game;
+  game.revealEndsAt = Date.now() + REVEAL_MS;
+  roomRepository.update(roomCode, room);
+
+  io.to(roomCode).emit('game:reveal', {
+    questionIndex: game.questionIndex,
+    durationMs: REVEAL_MS,
+    correctAnswer: getCorrectAnswer(room),
+    correctFields: getCorrectFields(room)
+  });
+
+  const revealTimer = setTimeout(safeTimerCallback('reveal', () => {
+    const current = roomRepository.get(roomCode);
+    // Partie relancée ou question déjà passée entre-temps : rien à faire
+    if (!current || current.gameState !== 'playing' || current.game !== game) return;
+    advanceQuestion(io, roomCode, current);
+  }), REVEAL_MS);
+  roomRepository.setGameTimer(roomCode, revealTimer);
+}
+
+/** Question suivante, ou fin de partie */
+export function advanceQuestion(io, roomCode, room) {
+  if (!room || room.gameState !== 'playing') return;
+  roomRepository.clearGameTimer(roomCode);
+  resetSkipVotes(room);
+
+  const result = nextQuestion(room);
+  if (!result) return;
+  roomRepository.update(roomCode, result.room);
+
+  if (result.isFinished) {
+    broadcastRoomState(io, roomCode, result.room);
+    io.to(roomCode).emit('game:end', {
+      players: toPublicPlayers(result.players)
+    });
+    return;
+  }
+
+  // La nouvelle question attend que les joueurs soient prêts (game:ready)
+  io.to(roomCode).emit('game:next', {
+    currentQuestion: toPublicQuestion(result.currentQuestion),
+    questions: toPublicQuestions(result.room.questions),
+    questionIndex: result.questionIndex,
+    durationMs: result.room.game.durationMs
+  });
+  broadcastRoomState(io, roomCode, result.room);
+}
+
+/**
+ * Programme la fin de la devinette de la question en cours (après le « go »)
  */
 function scheduleNextQuestionTimer(io, roomCode, room) {
   if (!room || !room.game || room.gameState !== 'playing') return;
-  
   // Ne programmer le timer que si startedAt est défini (après le "go")
   if (!room.game.startedAt) return;
 
-  // Calculer le temps restant à partir de startedAt
-  const now = Date.now();
-  const elapsed = now - room.game.startedAt;
-  const timeRemaining = Math.max(0, room.game.durationMs - elapsed);
-  
-  console.log('[scheduleNextQuestionTimer] Programmation du timer', {
-    roomCode,
-    startedAt: room.game.startedAt,
-    now,
-    elapsed,
-    durationMs: room.game.durationMs,
-    timeRemaining
-  });
-
-    const timer = setTimeout(safeTimerCallback('scheduleNextQuestionTimer:guess', () => {
-    const currentRoom = roomRepository.get(roomCode);
-    if (!currentRoom || currentRoom.gameState !== 'playing') return;
-    
-    console.log('[scheduleNextQuestionTimer] Phase guess terminée, validation des réponses et démarrage de la phase reveal', {
-      roomCode,
-      currentQuestionIndex: currentRoom.game.questionIndex
-    });
-    
-    // Valider toutes les réponses stockées
-    const validationResult = validateAnswers(currentRoom);
-    if (validationResult.validated) {
-      roomRepository.update(roomCode, currentRoom);
-      
-      // Envoyer les résultats de validation à tous les clients avec les réponses
-      const playerAnswers = {};
-      for (const [playerId, answer] of Object.entries(currentRoom.game.answers)) {
-        playerAnswers[playerId] = answer;
-      }
-      
-      io.to(roomCode).emit('game:answers-validated', {
-        validatedAnswers: validationResult.validatedAnswers,
-        correctPlayers: validationResult.correctPlayers.map(p => p.id),
-        players: toPublicPlayers(validationResult.players),
-        playerAnswers: playerAnswers, // Envoyer les réponses des joueurs
-        validatedFields: validationResult.validatedFields, // Juste/faux par champ (artiste…)
-        playerFields: currentRoom.game.fieldAnswers || {},
-        correctFields: getCorrectFields(currentRoom),
-        questionIndex: currentRoom.game.questionIndex,
-        correctAnswer: getCorrectAnswer(currentRoom) // Révélée seulement maintenant
-      });
-    }
-    
-    // Réinitialiser les votes skip pour la phase reveal
-    resetSkipVotes(currentRoom);
-    roomRepository.update(roomCode, currentRoom);
-    
-    // Envoyer un événement pour indiquer que la phase reveal commence
-    // Les clients démarrent immédiatement à la réception
-    io.to(roomCode).emit('game:reveal', {
-      questionIndex: currentRoom.game.questionIndex,
-      durationMs: currentRoom.game.durationMs,
-      correctAnswer: getCorrectAnswer(currentRoom),
-      correctFields: getCorrectFields(currentRoom)
-    });
-    
-    // Attendre la durée de la phase reveal (même durée que le guess) avant de passer à la question suivante
-    console.log('[scheduleNextQuestionTimer] Phase reveal - durée:', {
-      roomCode,
-      durationMs: currentRoom.game.durationMs,
-      durationSeconds: currentRoom.game.durationMs / 1000,
-      defaultTimeLimit: currentRoom.defaultTimeLimit
-    });
-    
-    const revealTimer = setTimeout(safeTimerCallback('scheduleNextQuestionTimer:reveal', () => {
-      const revealRoom = roomRepository.get(roomCode);
-      if (!revealRoom || revealRoom.gameState !== 'playing') return;
-      
-      console.log('[scheduleNextQuestionTimer] Phase reveal terminée, passage à la question suivante', {
-        roomCode,
-        currentQuestionIndex: revealRoom.game.questionIndex
-      });
-      
-      const result = nextQuestion(revealRoom);
-      if (!result) return;
-
-      roomRepository.update(roomCode, result.room);
-      roomRepository.clearGameTimer(roomCode);
-
-      if (result.isFinished) {
-        broadcastRoomState(io, roomCode, result.room);
-        io.to(roomCode).emit('game:end', {
-          players: toPublicPlayers(result.players)
-        });
-      } else {
-        // Réinitialiser readyPlayers et votes skip pour la nouvelle question
-        result.room.game.readyPlayers = new Set();
-        result.room.game.goAt = null;
-        result.room.game.startedAt = null;
-        resetSkipVotes(result.room);
-        
-        roomRepository.update(roomCode, result.room);
-        
-        // Pas de timeout de sécurité - on attend vraiment que tous soient prêts pour la nouvelle question
-        
-        // Envoyer d'abord game:next, puis room:state pour synchroniser tous les clients
-        io.to(roomCode).emit('game:next', {
-          currentQuestion: toPublicQuestion(result.currentQuestion),
-          questions: toPublicQuestions(result.room.questions),
-          questionIndex: result.questionIndex,
-          durationMs: result.room.game.durationMs
-          // startedAt sera défini au moment du "go"
-        });
-        
-        // Ensuite envoyer room:state pour forcer la synchronisation
-        broadcastRoomState(io, roomCode, result.room);
-        
-        // Ne pas programmer le timer maintenant, attendre que tous soient prêts
-      }
-    }), room.game.durationMs); // Durée de la phase reveal (même durée que le guess)
-    
-    // Sauvegarder le timer de reveal (remplace le timer initial qui vient de se terminer)
-    roomRepository.setGameTimer(roomCode, revealTimer);
+  const game = room.game;
+  const timeRemaining = Math.max(0, game.durationMs - (Date.now() - game.startedAt));
+  const timer = setTimeout(safeTimerCallback('scheduleNextQuestionTimer:guess', () => {
+    const current = roomRepository.get(roomCode);
+    if (!current || current.gameState !== 'playing' || current.game !== game) return;
+    endGuessPhase(io, roomCode, current);
   }), timeRemaining);
-  
-  // Sauvegarder le timer initial (pour la phase guess)
   roomRepository.setGameTimer(roomCode, timer);
 }
 
@@ -347,8 +333,8 @@ function armReadyWait(io, roomCode, room, readyWaitMs) {
 }
 
 export function setupGameHandlers(socket, io) {
-  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories }) => {
-    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories)) {
+  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories, rules }) => {
+    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null)) {
       sendInvalidPayload(socket);
       return;
     }
@@ -384,6 +370,9 @@ export function setupGameHandlers(socket, io) {
 
     // Le serveur tire `questionCount` questions au hasard dans le pool
     // startTime conservé tel quel s'il est valide (diffusé aux clients, comme mediaUrl)
+    // Règles du salon : celles envoyées, sinon celles réglées dans le salon, sinon la
+    // règle classique (un client d'avant n'envoie pas de règles)
+    room.rules = normalizeRules(rules, room.rules ?? CLASSIC_RULES);
     startGame(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), timeLimit, normalizeQuestionCount(questionCount));
     // Thèmes choisis dans le salon après sa création : ils remplacent ceux de room:create
     // (pré-remplissage de « Changer les thèmes » en fin de partie).
@@ -399,7 +388,8 @@ export function setupGameHandlers(socket, io) {
       questionIndex: 0,
       players: toPublicPlayers(room.players),
       defaultTimeLimit: room.defaultTimeLimit,
-      durationMs: room.game.durationMs
+      durationMs: room.game.durationMs,
+      rules: room.rules ?? null
     };
     
     broadcastRoomState(io, roomCode, room);
@@ -408,8 +398,8 @@ export function setupGameHandlers(socket, io) {
     // Pas de timeout de sécurité - on attend vraiment que tous les joueurs soient prêts
   }));
 
-  socket.on('game:restart-with-categories', withPayload(socket, 'game:restart-with-categories', async ({ roomCode, questions, categories, defaultTimeLimit, questionCount }) => {
-    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories)) {
+  socket.on('game:restart-with-categories', withPayload(socket, 'game:restart-with-categories', async ({ roomCode, questions, categories, defaultTimeLimit, questionCount, rules }) => {
+    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null)) {
       sendInvalidPayload(socket);
       return;
     }
@@ -441,6 +431,7 @@ export function setupGameHandlers(socket, io) {
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);
 
+    room.rules = normalizeRules(rules, room.rules ?? CLASSIC_RULES);
     restartGameWithCategories(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), chosenCategories ?? room.categories, timeLimit, normalizeQuestionCount(questionCount));
     roomRepository.update(roomCode, room);
     
@@ -453,7 +444,8 @@ export function setupGameHandlers(socket, io) {
       questionIndex: 0,
       players: toPublicPlayers(room.players),
       defaultTimeLimit: room.defaultTimeLimit,
-      durationMs: room.game.durationMs
+      durationMs: room.game.durationMs,
+      rules: room.rules ?? null
     };
     
     broadcastRoomState(io, roomCode, room);
@@ -499,7 +491,8 @@ export function setupGameHandlers(socket, io) {
       questionIndex: 0,
       players: toPublicPlayers(room.players),
       defaultTimeLimit: room.defaultTimeLimit,
-      durationMs: room.game.durationMs
+      durationMs: room.game.durationMs,
+      rules: room.rules ?? null
     };
     
     broadcastRoomState(io, roomCode, room);
@@ -609,6 +602,39 @@ export function setupGameHandlers(socket, io) {
     });
   }));
 
+  // Règle « rapidité » (A-01) : chaque essai est jugé tout de suite, par le serveur
+  socket.on('game:guess', withPayload(socket, 'game:guess', ({ roomCode, text, field }) => {
+    const safeText = normalizeAnswerInput(text);
+    if (
+      !isValidRoomCode(roomCode)
+      || safeText === null
+      || (field != null && (typeof field !== 'string' || !FIELD_KEY_RE.test(field)))
+    ) {
+      sendInvalidPayload(socket);
+      return;
+    }
+
+    const room = roomRepository.get(roomCode);
+    if (!room?.game) return;
+    const player = findPlayerBySocketId(room, socket.id);
+    if (!player) return;
+
+    const questionIndex = room.game.questionIndex;
+    const result = submitGuess(room, player.id, safeText, field ?? null);
+    roomRepository.update(roomCode, room);
+    socket.emit('game:guess-result', { questionIndex, field: field ?? null, ...result });
+    if (!result.ok) return;
+
+    if (result.correct) {
+      // Aux autres : qui a trouvé, jamais quoi
+      io.to(roomCode).emit('game:player-found', { playerId: player.id, field: field ?? null, questionIndex });
+    }
+    // Tout le monde a trouvé ou n'a plus d'essai : pas la peine d'attendre le chrono
+    if (everyoneDone(room)) {
+      endGuessPhase(io, roomCode, room);
+    }
+  }));
+
   socket.on('game:skip-vote', withPayload(socket, 'game:skip-vote', ({ roomCode }) => {
     if (!isValidRoomCode(roomCode)) {
       sendInvalidPayload(socket);
@@ -648,149 +674,13 @@ export function setupGameHandlers(socket, io) {
       allPlayersVoted: result.allPlayersVoted
     });
 
-      // Si tous les joueurs ont voté skip
-      if (result.allPlayersVoted) {
-        // Si on est en phase guess, valider les réponses et passer au reveal
-        // On est en phase guess si validatedAnswers n'existe pas ou n'a pas encore été validé
-        // (on utilise le flag _validated pour distinguer un objet vide non validé d'un objet vide validé)
-        const hasValidatedAnswers = !!room.game?.validatedAnswers;
-        const hasValidatedFlag = room.game?.validatedAnswers?._validated === true;
-        const isGuessPhase = !hasValidatedAnswers || !hasValidatedFlag;
-      
-      if (isGuessPhase) {
-        
-        // Annuler le timer de la phase guess avant de passer au reveal
-        roomRepository.clearGameTimer(roomCode);
-        
-        // Phase guess : valider les réponses
-        const validationResult = validateAnswers(room);
-        if (validationResult.validated) {
-          roomRepository.update(roomCode, room);
-          
-          
-          // Envoyer les réponses des joueurs avec la validation
-          const playerAnswers = {};
-          for (const [playerId, answer] of Object.entries(room.game.answers)) {
-            playerAnswers[playerId] = answer;
-          }
-          
-          io.to(roomCode).emit('game:answers-validated', {
-            validatedAnswers: validationResult.validatedAnswers,
-            correctPlayers: validationResult.correctPlayers.map(p => p.id),
-            players: toPublicPlayers(validationResult.players),
-            playerAnswers: playerAnswers, // Envoyer les réponses des joueurs
-            validatedFields: validationResult.validatedFields, // Juste/faux par champ (artiste…)
-            playerFields: room.game.fieldAnswers || {},
-            correctFields: getCorrectFields(room),
-            questionIndex: room.game.questionIndex,
-            correctAnswer: getCorrectAnswer(room) // Révélée seulement maintenant
-          });
-        }
-        
-        // Réinitialiser les votes skip pour la phase reveal
-        resetSkipVotes(room);
-        roomRepository.update(roomCode, room);
-        
-        // Passer à la phase reveal
-        io.to(roomCode).emit('game:reveal', {
-          questionIndex: room.game.questionIndex,
-          durationMs: room.game.durationMs,
-          correctAnswer: getCorrectAnswer(room),
-          correctFields: getCorrectFields(room)
-        });
-        
-        // Programmer directement le timer pour la phase reveal (sans passer par scheduleNextQuestionTimer)
-        // car on est déjà en phase reveal
-        const revealDurationMs = room.game.durationMs;
-        
-        const revealTimer = setTimeout(safeTimerCallback('game:skip-vote:reveal', () => {
-          const revealRoom = roomRepository.get(roomCode);
-          if (!revealRoom || revealRoom.gameState !== 'playing') return;
-          
-          
-          const result = nextQuestion(revealRoom);
-          if (!result) return;
-
-          roomRepository.update(roomCode, result.room);
-          roomRepository.clearGameTimer(roomCode);
-
-          if (result.isFinished) {
-            broadcastRoomState(io, roomCode, result.room);
-            io.to(roomCode).emit('game:end', {
-              players: toPublicPlayers(result.players)
-            });
-          } else {
-            // Réinitialiser readyPlayers et votes skip pour la nouvelle question
-            result.room.game.readyPlayers = new Set();
-            result.room.game.goAt = null;
-            result.room.game.startedAt = null;
-            resetSkipVotes(result.room);
-            
-            roomRepository.update(roomCode, result.room);
-            
-            // Envoyer d'abord game:next, puis room:state pour synchroniser tous les clients
-            io.to(roomCode).emit('game:next', {
-              currentQuestion: toPublicQuestion(result.currentQuestion),
-              questions: toPublicQuestions(result.room.questions),
-              questionIndex: result.questionIndex,
-              durationMs: result.room.game.durationMs
-            });
-            
-            // Ensuite envoyer room:state pour forcer la synchronisation
-            broadcastRoomState(io, roomCode, result.room);
-          }
-        }), revealDurationMs);
-        
-        roomRepository.setGameTimer(roomCode, revealTimer);
-      } else {
-        // Phase reveal : passer à la question suivante
-        
-        // Annuler le timer du reveal AVANT de passer à la question suivante
-        roomRepository.clearGameTimer(roomCode);
-        
-        // Réinitialiser les votes skip avant de passer à la question suivante
-        resetSkipVotes(room);
-        roomRepository.update(roomCode, room);
-        
-        // Vérifier que room.gameState est bien 'playing' avant d'appeler nextQuestion
-        if (room.gameState !== 'playing') {
-          console.error('[game:skip-vote] Room gameState is not playing:', room.gameState);
-          return;
-        }
-        
-
-        const nextResult = nextQuestion(room);
-        if (!nextResult) {
-          return;
-        }
-
-        roomRepository.update(roomCode, nextResult.room);
-
-        if (nextResult.isFinished) {
-          broadcastRoomState(io, roomCode, nextResult.room);
-          io.to(roomCode).emit('game:end', {
-            players: toPublicPlayers(nextResult.players)
-          });
-        } else {
-          // Réinitialiser readyPlayers et votes skip pour la nouvelle question
-          nextResult.room.game.readyPlayers = new Set();
-          nextResult.room.game.goAt = null;
-          nextResult.room.game.startedAt = null;
-          resetSkipVotes(nextResult.room);
-          
-          roomRepository.update(roomCode, nextResult.room);
-          
-          io.to(roomCode).emit('game:next', {
-            currentQuestion: toPublicQuestion(nextResult.currentQuestion),
-            questions: toPublicQuestions(nextResult.room.questions),
-            questionIndex: nextResult.questionIndex,
-            durationMs: nextResult.room.game.durationMs
-          });
-          
-          // Envoyer room:state pour forcer la synchronisation
-          broadcastRoomState(io, roomCode, nextResult.room);
-        }
-      }
+    if (!result.decided) return;
+    if (room.game?.validatedAnswers?._validated === true) {
+      // Révélation : « Suivant » à la majorité, ou décidé par l'hôte
+      advanceQuestion(io, roomCode, room);
+    } else {
+      // Devinette : tout le monde passe, on révèle
+      endGuessPhase(io, roomCode, room);
     }
   }));
 
@@ -807,32 +697,11 @@ export function setupGameHandlers(socket, io) {
       sendError(socket, 'UNAUTHORIZED', 'Seul l\'hôte peut passer à la question suivante');
       return;
     }
+    if (room.gameState !== 'playing' || !room.game) return;
 
-    // Nettoyer le timer automatique
-    roomRepository.clearGameTimer(roomCode);
-
-    const result = nextQuestion(room);
-    if (!result) return;
-
-    roomRepository.update(roomCode, result.room);
-
-    if (result.isFinished) {
-      broadcastRoomState(io, roomCode, result.room);
-      io.to(roomCode).emit('game:end', {
-        players: toPublicPlayers(result.players)
-      });
-    } else {
-      // Programmer le timer pour la nouvelle question
-      scheduleNextQuestionTimer(io, roomCode, result.room);
-      
-      broadcastRoomState(io, roomCode, result.room);
-      io.to(roomCode).emit('game:next', {
-        currentQuestion: toPublicQuestion(result.currentQuestion),
-        questionIndex: result.questionIndex,
-        startedAt: result.room.game.startedAt,
-        durationMs: result.room.game.durationMs
-      });
-    }
+    // Question suivante tout de suite (outil d'hôte ; à la révélation, le « Suivant » de
+    // l'hôte passe par game:skip-vote, où sa voix décide)
+    advanceQuestion(io, roomCode, room);
   }));
 }
 

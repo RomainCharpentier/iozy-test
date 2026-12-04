@@ -538,3 +538,91 @@
   justify-content: space-between;
   gap: 0.75rem;
 }
+
+/* ---- Règle « rapidité » : essais restants et résultat immédiat (A-01) ---- */
+
+/* Place réservée au badge d'essais (pastilles ou « 2,0 s · +114 ») */
+.inputWithAttempts {
+  padding-right: 9.5rem;
+}
+
+.attempts {
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.attemptsFound {
+  background: var(--success-alpha);
+  color: var(--success);
+}
+
+.attemptsOut {
+  background: var(--error-alpha);
+  color: var(--error-text);
+}
+
+.attemptDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-secondary);
+}
+
+.attemptDotLeft {
+  border-color: var(--accent-text);
+  background: var(--accent-text);
+}
+
+.inputFound {
+  border-color: var(--success);
+}
+
+/* Essai refusé : le champ tremble une fois */
+.inputShake {
+  animation: answerShake 0.36s ease;
+}
+
+@keyframes answerShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inputShake {
+    animation: none;
+  }
+}
+
+.revealPoints {
+  margin-left: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}

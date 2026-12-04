@@ -54,6 +54,16 @@
   color: var(--accent-text);
 }
 
+.tagSoundOk {
+  background: var(--success-alpha);
+  color: var(--success);
+}
+
+.tagSoundUnknown {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
 .tagOffline {
   background: var(--warning-alpha);
   color: var(--warning);

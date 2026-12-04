@@ -177,7 +177,9 @@ export function toPublicPlayer(player) {
     avatar: player.avatar || DEFAULT_AVATAR,
     score: player.score,
     isHost: player.isHost || false,
-    connected: player.connected || false
+    connected: player.connected || false,
+    // « Tu entends ? » (A-14) : le joueur a testé le son dans le salon
+    soundChecked: player.soundChecked === true
   };
 }
 
@@ -292,8 +294,10 @@ export function canDeleteRoom(room) {
  */
 function getPublicGame(room) {
   if (!room.game) return null;
-  const { answers, fieldAnswers, ...game } = room.game;
+  const { answers, fieldAnswers, guesses, ...game } = room.game;
   game.answeredPlayers = [...new Set([...Object.keys(answers || {}), ...Object.keys(fieldAnswers || {})])];
+  // Règle « rapidité » : qui a trouvé le titre (jamais quoi ni combien d'essais)
+  game.foundPlayers = Object.keys(guesses || {}).filter(id => guesses[id].main.found);
   if (room.game.validatedAnswers?._validated === true) {
     game.correctAnswer = room.questions?.[room.game.questionIndex]?.answer;
     game.correctFields = cleanFields(room.questions?.[room.game.questionIndex]?.fields);
@@ -318,7 +322,10 @@ export function getRoomState(room) {
     phase: room.gameState, // waiting, playing, finished
     settings: {
       categories: room.categories,
-      defaultTimeLimit: room.defaultTimeLimit
+      defaultTimeLimit: room.defaultTimeLimit,
+      // Réglés par l'hôte dans le salon (room:settings), lus par les invités (A-06)
+      questionCount: room.lobbyQuestionCount ?? null,
+      rules: room.rules ?? null
     },
     game: getPublicGame(room), // { questionIndex, startedAt, durationMs, answeredPlayers, ... }
     questions: toPublicQuestions(room.questions), // Questions sans les réponses

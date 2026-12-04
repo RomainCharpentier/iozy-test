@@ -1,6 +1,7 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import type { Player } from '@/lib/game/types'
 import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
+import { formatFoundAt } from '@/lib/game/rules'
 
 interface PlayersPanelProps {
   players: Player[]
@@ -12,6 +13,12 @@ interface PlayersPanelProps {
   skipVotes?: Set<string> // Joueurs qui ont voté skip
   isGameEnded?: boolean // Si la partie est terminée
   totalQuestions?: number // Nombre total de questions pour afficher le score final
+  /** Règle « rapidité » : qui a trouvé (devinette), points et instant de la manche (révélation) */
+  speedRound?: {
+    foundPlayerIds: string[]
+    roundPoints?: Record<string, number>
+    foundAt?: Record<string, number>
+  }
 }
 
 export default function PlayersPanel({
@@ -24,6 +31,7 @@ export default function PlayersPanel({
   skipVotes = new Set(),
   isGameEnded = false,
   totalQuestions = 0,
+  speedRound,
 }: PlayersPanelProps) {
   if (players.length === 0) return null
 
@@ -56,11 +64,15 @@ export default function PlayersPanel({
           const isValidated = validatedAnswers[player.id] !== undefined
           const isPlayerCorrect = validatedAnswers[player.id] === true
           const isRequestingSkip = skipVotes.has(player.id)
+          // « Léa a trouvé » pendant la devinette, sans la réponse (A-01)
+          const hasFound = !isRevealPhase && !!speedRound?.foundPlayerIds.includes(player.id)
+          const gained = isRevealPhase ? speedRound?.roundPoints?.[player.id] : undefined
+          const foundAt = isRevealPhase ? speedRound?.foundAt?.[player.id] : undefined
 
           return (
             <div
               key={player.id}
-              className={`${gameStyles.gameInterfacePlayer} ${index === 0 && isGameEnded && isUniqueWinner ? `${gameStyles.gameInterfacePlayerTop} ${gameStyles.gameInterfacePlayerWinner}` : index === 0 ? gameStyles.gameInterfacePlayerTop : ''} ${isCorrect ? gameStyles.gameInterfacePlayerCorrect : ''} ${isRevealPhase && isValidated && !isPlayerCorrect ? gameStyles.gameInterfacePlayerIncorrect : ''} ${isRequestingSkip ? gameStyles.gameInterfacePlayerSkipRequesting : ''}`}
+              className={`${gameStyles.gameInterfacePlayer} ${hasFound ? gameStyles.gameInterfacePlayerCorrect : ''} ${index === 0 && isGameEnded && isUniqueWinner ? `${gameStyles.gameInterfacePlayerTop} ${gameStyles.gameInterfacePlayerWinner}` : index === 0 ? gameStyles.gameInterfacePlayerTop : ''} ${isCorrect ? gameStyles.gameInterfacePlayerCorrect : ''} ${isRevealPhase && isValidated && !isPlayerCorrect ? gameStyles.gameInterfacePlayerIncorrect : ''} ${isRequestingSkip ? gameStyles.gameInterfacePlayerSkipRequesting : ''}`}
             >
               {/* Vainqueur : la couronne prend la place du rang (pas de chevauchement du nom).
                   Réservée à un score strictement positif et strictement supérieur au suivant :
@@ -88,10 +100,27 @@ export default function PlayersPanel({
                     "{playerAnswer}"
                   </div>
                 )}
-                {!isGameEnded && !isRevealPhase && isRequestingSkip && (
+                {!isGameEnded && isRevealPhase && typeof gained === 'number' && gained > 0 && (
+                  <div
+                    className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
+                    data-testid="player-round-points"
+                  >
+                    +{gained}
+                    {typeof foundAt === 'number' ? ` · ${formatFoundAt(foundAt)}` : ''}
+                  </div>
+                )}
+                {!isGameEnded && hasFound && (
+                  <div
+                    className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
+                    data-testid="player-found"
+                  >
+                    A trouvé
+                  </div>
+                )}
+                {!isGameEnded && !isRevealPhase && !hasFound && isRequestingSkip && (
                   <div className={gameStyles.gameInterfacePlayerAnswer}>Veut passer</div>
                 )}
-                {!isGameEnded && !isRevealPhase && !isRequestingSkip && hasAnswered && (
+                {!isGameEnded && !isRevealPhase && !speedRound && !isRequestingSkip && hasAnswered && (
                   <div className={gameStyles.gameInterfacePlayerAnswer}>Réponse envoyée</div>
                 )}
               </div>

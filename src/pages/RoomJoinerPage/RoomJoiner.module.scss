@@ -70,3 +70,18 @@
     align-self: stretch;
   }
 }
+
+.summaryLine,
+.summaryRule {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.summaryLine {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.summaryRule {
+  color: var(--text-secondary);
+}

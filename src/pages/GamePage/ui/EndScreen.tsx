@@ -7,6 +7,8 @@ import { getPlayerId } from '@/utils/playerId'
 
 interface EndScreenProps {
   score: number
+  /** Règle « rapidité » : le score est en points, pas « N / extraits » */
+  pointsMode?: boolean
   totalQuestions: number
   gameMode: GameMode
   players: Player[]
@@ -24,6 +26,7 @@ interface EndScreenProps {
  */
 export default function EndScreen({
   score,
+  pointsMode = false,
   totalQuestions,
   gameMode,
   players,
@@ -39,6 +42,7 @@ export default function EndScreen({
       <Podium
         players={players}
         totalQuestions={totalQuestions}
+        showTotal={!pointsMode}
         selfId={getPlayerId()}
         isHost={isHost}
         shouldPlaySound={shouldPlaySound}

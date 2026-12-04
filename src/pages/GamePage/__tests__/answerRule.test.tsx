@@ -228,7 +228,7 @@ describe('Réponse en ligne', () => {
 
   it('suggestion choisie à la souris ou au clavier : envoyée, puis toujours modifiable', () => {
     startOnlineGame()
-    type('Na')
+    type('Nan')
     fireEvent.click(screen.getByRole('option', { name: 'Nana' }))
     expect(input().value).toBe('Nana')
     expect(answersSent()).toEqual(['Nana'])
@@ -572,7 +572,7 @@ describe('Réponse en solo', () => {
 
   it('suggestion choisie puis modifiée : c’est la dernière saisie qui compte', () => {
     startSoloGame()
-    type('Bl')
+    type('Ble')
     fireEvent.click(screen.getByRole('option', { name: 'Bleach' }))
     expect(input().value).toBe('Bleach')
     type('Naruto')

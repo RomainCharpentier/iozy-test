@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import type { Category, Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import { isSolo } from '@/lib/game/gameMode'
+import { DEFAULT_RULES, type GameRules } from '@/lib/game/rules'
 import { getSocket, disconnectSocketIfConnected } from '@/utils/socket'
 import { soundManager } from '@/utils/sounds'
 import { useRoomSocketCreate } from '@/hooks/useRoomSocket'
@@ -62,6 +63,8 @@ export default function RoomCreator({
     }
   })
   const [timeLimit, setTimeLimit] = useState<number>(TIMING.DEFAULT_TIME_LIMIT)
+  // Règles de la partie (phase 2) : rapidité par défaut, classique en option
+  const [rules, setRules] = useState<GameRules>(DEFAULT_RULES)
 
   const [availableQuestionsCount, setAvailableQuestionsCount] = useState<number>(0)
   // 0 = pas encore réglé : le chargement des questions disponibles pose alors le défaut.
@@ -162,6 +165,22 @@ export default function RoomCreator({
 
     loadAvailableCount()
   }, [selectedCategories])
+
+  // Réglages envoyés au serveur à chaque changement : les invités lisent la partie
+  // qui les attend (nombre, thèmes, durée, règle) avant le premier extrait (A-06)
+  useEffect(() => {
+    if (isSoloMode || !roomCode) return
+    const timeoutId = window.setTimeout(() => {
+      getSocket()?.emit('room:settings', {
+        roomCode,
+        rules,
+        categories: selectedCategories,
+        defaultTimeLimit: timeLimit,
+        ...(questionCount > 0 ? { questionCount } : {}),
+      })
+    }, 150)
+    return () => window.clearTimeout(timeoutId)
+  }, [isSoloMode, roomCode, rules, selectedCategories, timeLimit, questionCount])
 
   const handleSetName = () => {
     if (!playerName.trim() || !roomCode) return
@@ -328,6 +347,7 @@ export default function RoomCreator({
         defaultTimeLimit: timeLimit,
         questionCount: questionCount,
         categories: selectedCategories,
+        rules,
       })
     } catch (error) {
       console.error('Erreur au démarrage de la partie :', error)
@@ -403,6 +423,7 @@ export default function RoomCreator({
             onSetName={handleSetName}
             onCopyLink={handleCopyLink}
             copied={copied}
+            roomCode={roomCode}
           />
         )}
 
@@ -440,6 +461,8 @@ export default function RoomCreator({
           }
           startError={getStartError()}
           isStarting={isStartingGame}
+          rules={isSoloMode ? undefined : rules}
+          onRulesChange={isSoloMode ? undefined : setRules}
         />
       </div>
     </div>

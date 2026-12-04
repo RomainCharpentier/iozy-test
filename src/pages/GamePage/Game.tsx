@@ -11,6 +11,7 @@ import type { PlayerResult } from '@/pages/GamePage/ui/GameAnnouncer'
 import { useRoomCategories } from '@/pages/GamePage/settings/useRoomCategories'
 import { useMediaMuted } from '@/hooks/useMediaMuted'
 import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggestions'
+import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
 import type { Category, Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
@@ -66,6 +67,16 @@ export default function Game({
   )
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
+  // Règle « rapidité » (A-01) : essais jugés, « a trouvé », points de la manche
+  const speed = useSpeedRound({
+    roomCode: roomCode ?? null,
+    enabled: isOnline(gameMode),
+    questionIndex: currentQuestionIndex,
+  })
+  // Durée du reveal annoncée par le serveur (A-05 : 8 s fixes)
+  const [revealSeconds, setRevealSeconds] = useState<number | undefined>(undefined)
+  // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
+  const revealMsRef = useRef<number | null>(null)
   const [score, setScore] = useState(0)
   const [gamePlayers, setGamePlayers] = useState<Player[]>(players)
   const [showScore, setShowScore] = useState(false)
@@ -667,7 +678,10 @@ export default function Game({
     revealStartTimeRef.current = now
 
     const currentQuestion = gameQuestions[currentQuestionIndex]
-    const revealDurationMs = GameService.validateTimeLimit(currentQuestion?.timeLimit) * 1000
+    // En ligne, la durée annoncée par le serveur (8 s) ; sinon le chrono de la question
+    const revealDurationMs =
+      (isOnline(gameMode) ? revealMsRef.current : null) ??
+      GameService.validateTimeLimit(currentQuestion?.timeLimit) * 1000
 
     // Mettre à jour la durée pour le timer reveal
     gameDurationMsRef.current = revealDurationMs
@@ -677,7 +691,7 @@ export default function Game({
 
     // S'assurer que isRevealPhase est true pour que le timer utilise la logique reveal
     setIsRevealPhase(true)
-  }, [gameQuestions, currentQuestionIndex])
+  }, [gameQuestions, currentQuestionIndex, gameMode])
 
   useEffect(() => {
     if (!isOnline(gameMode) || !roomCode) return
@@ -1145,6 +1159,10 @@ export default function Game({
       const revealDurationMs =
         durationMs || GameService.validateTimeLimit(currentQuestion?.timeLimit) * 1000
       gameDurationMsRef.current = revealDurationMs
+      if (durationMs) {
+        revealMsRef.current = durationMs
+        setRevealSeconds(durationMs / 1000)
+      }
 
       // Mettre à jour le temps restant pour le reveal
       setTimeRemaining(revealDurationMs / 1000)
@@ -1724,6 +1742,7 @@ export default function Game({
             {showScore ? (
               <EndScreen
                 score={displayScore}
+                pointsMode={speed.isSpeed}
                 totalQuestions={gameQuestions.length}
                 gameMode={gameMode}
                 players={gamePlayers}
@@ -1737,6 +1756,8 @@ export default function Game({
             ) : (
               <RoundScreen
                 question={currentQuestion}
+                speed={isOnline(gameMode) ? speed : undefined}
+                revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
                 totalQuestions={gameQuestions.length}

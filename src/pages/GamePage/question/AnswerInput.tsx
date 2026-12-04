@@ -9,6 +9,9 @@ import { isSolo } from '@/lib/game/gameMode'
 import { getPlayerId } from '@/utils/playerId'
 import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
 import { normalizeAnswer } from '@/utils/answerNormalization'
+import { SUGGESTION_MIN_CHARS, formatFoundAt } from '@/lib/game/rules'
+import AttemptsBadge from '@/pages/GamePage/question/AttemptsBadge'
+import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
 /**
  * État d'enregistrement de la réponse (envoi automatique, voir useAnswerAutoSend) :
@@ -30,6 +33,8 @@ export interface RevealRow {
   mine?: string
   /** Juste ou faux ; null : champ affiché seulement, sans point */
   ok: boolean | null
+  /** Règle « rapidité » : points gagnés sur cette ligne (sinon 1 par ligne juste) */
+  points?: number
 }
 
 const REVEAL_RESULT: Record<RevealResult, { icon: ReactNode; title: string }> = {
@@ -63,12 +68,20 @@ interface AnswerInputProps {
   waitingForGo?: boolean
   revealSecondsRemaining?: number // Temps restant pendant le reveal avant passage automatique
   revealDurationSeconds?: number // Durée totale du reveal, pour calculer la mini-barre de progression
+  /** Règle « rapidité » (A-01) : essais du titre, jugement en cours, secousse d'un essai raté */
+  attempts?: { target: TargetState; pending: boolean; shakeKey?: number }
+  /** Règle « rapidité » : points de la manche et instant de la bonne réponse, au reveal */
+  revealPoints?: { points: number; atMs?: number }
+  /** Libellé du vote à la révélation quand la majorité suffit (A-05) */
+  skipNeeded?: number
 }
 
 /** Titre du résultat et une ligne par champ : « Deux points sur trois », juste / faux, points */
 function RevealRows({ rows }: { rows: RevealRow[] }) {
   const scored = rows.filter((row) => row.ok !== null)
   const won = scored.filter((row) => row.ok).length
+  const withPoints = scored.some((row) => typeof row.points === 'number')
+  const totalPoints = scored.reduce((sum, row) => sum + (row.ok ? (row.points ?? 1) : 0), 0)
   const title =
     won === scored.length
       ? 'Bien joué !'
@@ -80,7 +93,7 @@ function RevealRows({ rows }: { rows: RevealRow[] }) {
       <div className={styles.overlayTitleRow}>
         <div className={styles.overlayTitle}>{title}</div>
         <span className={styles.overlayTotal} data-testid="reveal-total">
-          +{won} point{won > 1 ? 's' : ''}
+          +{withPoints ? totalPoints : won} point{(withPoints ? totalPoints : won) > 1 ? 's' : ''}
         </span>
       </div>
       <div className={styles.revealRows} data-testid="reveal-rows">
@@ -104,7 +117,7 @@ function RevealRows({ rows }: { rows: RevealRow[] }) {
                       : styles.revealRowKo
                 }`}
               >
-                {row.ok === null ? 'pas noté' : row.ok ? '✓ +1' : '✗ 0'}
+                {row.ok === null ? 'pas noté' : row.ok ? `✓ +${row.points ?? 1}` : '✗ 0'}
               </span>
             </div>
           )
@@ -140,6 +153,9 @@ export default function AnswerInput({
   waitingForGo = false,
   revealSecondsRemaining,
   revealDurationSeconds,
+  attempts,
+  revealPoints,
+  skipNeeded,
 }: AnswerInputProps) {
   const [suggestions, setSuggestions] = useState<string[]>([])
   const [selectedIndex, setSelectedIndex] = useState(-1)
@@ -154,7 +170,13 @@ export default function AnswerInput({
 
   // Suggestions : préfixe sur le pool, recalculées à chaque modification
   useEffect(() => {
-    if (disabled || !value.trim() || value.length < 2 || suggestionPool.length === 0) {
+    // Pas avant trois caractères (A-03) : deux lettres réduisaient le choix à une réponse
+    if (
+      disabled ||
+      !value.trim() ||
+      value.trim().length < SUGGESTION_MIN_CHARS ||
+      suggestionPool.length === 0
+    ) {
       setSuggestions([])
       setOpen(false)
       setSelectedIndex(-1)
@@ -243,6 +265,16 @@ export default function AnswerInput({
     }
   }
 
+  // Essai raté (règle « rapidité ») : le champ tremble, le texte reste sélectionné
+  const [shaking, setShaking] = useState(false)
+  const shakeKey = attempts?.shakeKey
+  useEffect(() => {
+    if (!shakeKey) return
+    setShaking(true)
+    const timeoutId = window.setTimeout(() => setShaking(false), 400)
+    return () => window.clearTimeout(timeoutId)
+  }, [shakeKey])
+
   // Jamais de suggestions pendant le reveal
   const shouldOpen = open && suggestions.length > 0 && !isReveal && !disabled
   const hasAnswer = value.trim().length > 0
@@ -276,6 +308,7 @@ export default function AnswerInput({
     // déconnecté reste dans skipVotes côté serveur mais ne fait plus partie du total)
     votes: [...skipVotes].filter((id) => connectedIds.has(id)).length,
     total: connectedIds.size,
+    needed: isReveal ? skipNeeded : undefined,
   })
   // Le bouton « Passer » devient « Suivant » au même endroit dès le passage en reveal :
   // un double-clic impatient sur « Passer » (très courant en fin de chrono) peut donc
@@ -340,7 +373,7 @@ export default function AnswerInput({
                 readOnly={disabled}
                 aria-disabled={disabled || undefined}
                 maxLength={200}
-                className={`${styles.input} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && saveStatus !== 'empty' ? styles.inputWithStatus : ''}`}
+                className={`${styles.input} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && !attempts && saveStatus !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && attempts ? styles.inputWithAttempts : ''} ${!isReveal && attempts?.target.found ? styles.inputFound : ''} ${shaking ? styles.inputShake : ''}`}
                 aria-label={label ?? 'Votre réponse'}
                 aria-describedby={hintId}
                 aria-autocomplete="list"
@@ -359,9 +392,14 @@ export default function AnswerInput({
                     : isCorrect === false
                       ? 'Réponse incorrecte.'
                       : ''
-                  : 'Votre réponse est enregistrée automatiquement et reste modifiable jusqu’à la fin du temps.'}
+                  : attempts
+                    ? 'Entrée ou une suggestion pour proposer ta réponse : elle est jugée tout de suite, trois essais.'
+                    : 'Votre réponse est enregistrée automatiquement et reste modifiable jusqu’à la fin du temps.'}
               </span>
-              {!isReveal && saveStatus === 'saved' && (
+              {!isReveal && attempts && (
+                <AttemptsBadge target={attempts.target} pending={attempts.pending} />
+              )}
+              {!isReveal && !attempts && saveStatus === 'saved' && (
                 <span
                   className={styles.checkIcon}
                   title="Réponse enregistrée (modifiable jusqu’à la fin du temps)"
@@ -371,7 +409,7 @@ export default function AnswerInput({
                   ✓
                 </span>
               )}
-              {!isReveal && saveStatus === 'pending' && (
+              {!isReveal && !attempts && saveStatus === 'pending' && (
                 <span
                   className={`${styles.checkIcon} ${styles.checkIconPending}`}
                   title="Enregistrement de la réponse…"
@@ -457,7 +495,17 @@ export default function AnswerInput({
                     <RevealRows rows={revealRows} />
                   ) : (
                     <>
-                      <div className={styles.overlayTitle}>{REVEAL_RESULT[revealResult].title}</div>
+                      <div className={styles.overlayTitle}>
+                        {REVEAL_RESULT[revealResult].title}
+                        {revealPoints && revealPoints.points > 0 && (
+                          <span className={styles.revealPoints} data-testid="reveal-points">
+                            +{revealPoints.points} point{revealPoints.points > 1 ? 's' : ''}
+                            {typeof revealPoints.atMs === 'number'
+                              ? ` · trouvé en ${formatFoundAt(revealPoints.atMs)}`
+                              : ''}
+                          </span>
+                        )}
+                      </div>
                       <div className={styles.overlayAnswerLine}>
                         <span className={styles.overlayLabel}>
                           {revealResult === 'correct' ? 'La réponse :' : 'La bonne réponse :'}

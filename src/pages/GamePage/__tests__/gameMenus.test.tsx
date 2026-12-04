@@ -538,7 +538,7 @@ describe('Bouton Passer', () => {
   })
 
   it('champ : combobox accessible, suggestions en listbox reliées au champ', () => {
-    renderInput({ value: 'Na', suggestionPool: ['Naruto', 'Nana'] })
+    renderInput({ value: 'Nar', suggestionPool: ['Naruto', 'Nana'] })
     const field = screen.getByRole('combobox', { name: 'Votre réponse' })
     const listbox = screen.getByRole('listbox')
     expect(field.getAttribute('aria-controls')).toBe(listbox.id)

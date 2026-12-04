@@ -59,31 +59,75 @@ function levenshteinDistance(str1, str2) {
     return matrix[len1][len2];
 }
 
-/**
- * Compare deux réponses en les normalisant
- * Accepte les réponses si elles sont identiques ou très similaires
- */
-export function compareAnswers(answer1, answer2) {
-    const normalized1 = normalizeAnswer(answer1);
-    const normalized2 = normalizeAnswer(answer2);
+/** Deux formes normalisées proches : égales, ou à une faute de frappe près */
+function isClose(normalized1, normalized2) {
+    if (!normalized1 || !normalized2) return false;
+    if (normalized1 === normalized2) return true;
 
-    // Une réponse vide (ou non-string) n'est jamais correcte
-    if (!normalized1 || !normalized2) {
-        return false;
-    }
-    
-    if (normalized1 === normalized2) {
-        return true;
-    }
-    
     const maxLength = Math.max(normalized1.length, normalized2.length);
-    
-    if (maxLength < 3) {
-        return false;
-    }
-    
+    if (maxLength < 3) return false;
+
     const distance = levenshteinDistance(normalized1, normalized2);
     const maxDistance = maxLength <= 5 ? 1 : Math.max(1, Math.floor(maxLength * 0.1));
-    
     return distance <= maxDistance;
+}
+
+// Article en tête, ignoré (A-02) : « Le Roi Lion » = « Roi Lion », « The Office » = « Office »
+const LEADING_ARTICLE = /^(?:(?:le|la|les|the|a|an) |l' ?)/;
+
+/** « & », « and » et « et » se valent ; l'article initial ne compte pas */
+function canonical(normalized) {
+    return normalized
+        .replace(/\s*&\s*/g, ' et ')
+        .replace(/\band\b/g, 'et')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(LEADING_ARTICLE, '')
+        .trim();
+}
+
+/**
+ * Ce qui accompagne un titre sans en faire partie : « (Remastered) », « [Live] »,
+ * « feat. X ». Retiré pour une seconde comparaison.
+ */
+function withoutExtras(text) {
+    return text
+        .replace(/\s*[([][^)\]]*[)\]]/g, ' ')
+        .replace(/\s+(?:feat\.?|ft\.|featuring)\s.*$/i, '')
+        .trim();
+}
+
+/** Les formes d'une réponse à comparer : entière, puis sans ses ajouts */
+function answerForms(answer) {
+    if (typeof answer !== 'string' || !answer) return [];
+    const forms = new Set();
+    for (const text of [answer, withoutExtras(answer)]) {
+        const normalized = normalizeAnswer(text);
+        if (!normalized) continue;
+        forms.add(normalized);
+        const canon = canonical(normalized);
+        if (canon) forms.add(canon);
+    }
+    return [...forms];
+}
+
+/**
+ * Compare deux réponses en les normalisant
+ * Accepte les réponses si elles sont identiques ou très similaires, aux articles,
+ * « & / et / and » et ajouts entre parenthèses près (A-02). Un début de titre seul
+ * (« Attack » pour « Attack on Titan ») reste refusé.
+ */
+export function compareAnswers(answer1, answer2) {
+    const forms1 = answerForms(answer1);
+    const forms2 = answerForms(answer2);
+    // Une réponse vide (ou non-string) n'est jamais correcte
+    if (forms1.length === 0 || forms2.length === 0) return false;
+    return forms1.some(a => forms2.some(b => isClose(a, b)));
+}
+
+/** Juste si la réponse vaut la réponse attendue ou l'une des autres réponses acceptées */
+export function matchesAnswer(answer, question) {
+    if (!question) return false;
+    const accepted = [question.answer, ...(Array.isArray(question.aliases) ? question.aliases : [])];
+    return accepted.some(expected => typeof expected === 'string' && compareAnswers(answer, expected));
 }

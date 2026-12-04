@@ -1,6 +1,8 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
 import { useEffect, useRef, useState } from 'react'
 import { useAnswerAutoSend } from '@/pages/GamePage/question/useAnswerAutoSend'
+import AttemptsBadge from '@/pages/GamePage/question/AttemptsBadge'
+import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
 interface ExtraAnswerFieldProps {
   fieldKey: string
@@ -17,6 +19,13 @@ interface ExtraAnswerFieldProps {
   isCorrect?: boolean
   /** Accusé du serveur en attente (voir QuestionCard) */
   ackPending?: boolean
+  /** Règle « rapidité » (A-01) : Entrée envoie un essai jugé, plus d'envoi automatique */
+  guess?: {
+    target: TargetState
+    pending: boolean
+    submit: (key: string, value: string) => void
+    shakeKey?: number
+  }
 }
 
 /**
@@ -35,10 +44,11 @@ export default function ExtraAnswerField({
   registerFlush,
   isCorrect,
   ackPending = false,
+  guess,
 }: ExtraAnswerFieldProps) {
   const [value, setValue] = useState('')
   const autoSend = useAnswerAutoSend({
-    active,
+    active: active && !guess,
     delayMs,
     send: (answer) => send(fieldKey, answer),
   })
@@ -59,38 +69,51 @@ export default function ExtraAnswerField({
         : 'saved'
   const hasAnswer = trimmed.length > 0
   const result = !isReveal || !hasAnswer ? '' : isCorrect ? styles.inputCorrect : styles.inputIncorrect
+  // Règle « rapidité » : figé une fois trouvé ou sans essai
+  const locked = isReveal || (!!guess && (guess.target.found || guess.target.attemptsLeft <= 0))
+
+  const [shaking, setShaking] = useState(false)
+  const shakeKey = guess?.shakeKey
+  useEffect(() => {
+    if (!shakeKey) return
+    setShaking(true)
+    const timeoutId = window.setTimeout(() => setShaking(false), 400)
+    return () => window.clearTimeout(timeoutId)
+  }, [shakeKey])
 
   return (
     <div className={`${styles.inputWrapper} ${styles.inputWrapperExtra}`}>
       <span className={styles.fieldLabel}>{label}</span>
       <input
         type="text"
-        className={`${styles.input} ${styles.inputLabelled} ${isReveal ? styles.inputDisabled : ''} ${result} ${!isReveal && status !== 'empty' ? styles.inputWithStatus : ''}`}
+        className={`${styles.input} ${styles.inputLabelled} ${locked ? styles.inputDisabled : ''} ${result} ${!isReveal && !guess && status !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && guess ? styles.inputWithAttempts : ''} ${!isReveal && guess?.target.found ? styles.inputFound : ''} ${shaking ? styles.inputShake : ''}`}
         value={value}
         maxLength={200}
         placeholder={isReveal ? 'Pas de réponse' : label}
         aria-label={label}
         autoComplete="off"
-        readOnly={isReveal}
-        aria-disabled={isReveal || undefined}
+        readOnly={locked}
+        aria-disabled={locked || undefined}
         onChange={(e) => {
-          if (isReveal) return
+          if (locked) return
           setValue(e.target.value)
-          autoSend.update(e.target.value)
+          if (!guess) autoSend.update(e.target.value)
         }}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && !isReveal) {
+          if (e.key === 'Enter' && !locked) {
             e.preventDefault()
-            autoSend.submit(value)
+            if (guess) guess.submit(fieldKey, value)
+            else autoSend.submit(value)
           }
         }}
       />
-      {!isReveal && status === 'saved' && (
+      {!isReveal && guess && <AttemptsBadge target={guess.target} pending={guess.pending} />}
+      {!isReveal && !guess && status === 'saved' && (
         <span className={styles.checkIcon} aria-hidden="true" title="Réponse enregistrée">
           ✓
         </span>
       )}
-      {!isReveal && status === 'pending' && (
+      {!isReveal && !guess && status === 'pending' && (
         <span
           className={`${styles.checkIcon} ${styles.checkIconPending}`}
           aria-hidden="true"

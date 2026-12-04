@@ -3,10 +3,11 @@
  * Aucune dépendance externe
  */
 
-import { compareAnswers, normalizeAnswer } from './answerUtils.js';
+import { compareAnswers, matchesAnswer, normalizeAnswer } from './answerUtils.js';
 import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
+import { isSpeedRound, totalizeSpeedRound } from './round.js';
 
 // Durée par défaut d'une question (secondes), alignée sur TIME_LIMIT.DEFAULT (handlers/validation.js)
 const DEFAULT_TIME_LIMIT = 20;
@@ -25,6 +26,7 @@ export const QUESTION_TRANSITION_MS = 3000;
 function setQuestionPool(room, questions, questionCount, previous = []) {
     const pool = dedupeQuestions(questions);
     room.questionPool = pool;
+    room.roundHistory = [];
     const selection = questionCount == null ? pool : drawQuestions(pool, questionCount, { previous });
     // Nouveau point de départ aléatoire pour chaque question, à chaque partie
     room.questions = withStartFractions(selection);
@@ -108,6 +110,7 @@ export function restartGameWithCategories(room, questions, categories, defaultTi
 export function restartGame(room) {
     if (!room) return null;
 
+    room.roundHistory = [];
     if (room.questions && room.questions.length > 0) {
         const pool = room.questionPool && room.questionPool.length > 0 ? room.questionPool : room.questions;
         const count = room.questionCount || room.questions.length;
@@ -156,6 +159,9 @@ export function storeAnswer(room, socketId, answer, fieldAnswers = null) {
     const currentQuestion = room.questions[room.currentQuestionIndex];
     if (!currentQuestion) return { isValid: false };
 
+    // Règle « rapidité » : les réponses passent par game:guess, jugées une à une
+    if (isSpeedRound(room)) return { isValid: false };
+
     // Pas de réponse avant le « go » (chrono non parti) ni après la validation (reveal)
     if (!room.game?.startedAt || room.game.validatedAnswers?._validated) return { isValid: false };
 
@@ -194,6 +200,15 @@ export function validateAnswers(room) {
     const currentQuestion = room.questions[room.currentQuestionIndex];
     if (!currentQuestion) return { validated: false };
 
+    if (isSpeedRound(room)) {
+        const result = totalizeSpeedRound(room);
+        result.validatedAnswers._validated = true;
+        room.game.validatedAnswers = result.validatedAnswers;
+        room.game.validatedFields = result.validatedFields;
+        room.updatedAt = Date.now();
+        return { validated: true, ...result, players: room.players };
+    }
+
     const validatedAnswers = {};
     const validatedFields = {};
     const correctPlayers = [];
@@ -204,7 +219,7 @@ export function validateAnswers(room) {
     for (const playerId of playerIds) {
         const answer = room.game.answers[playerId];
         // Utiliser la fonction de normalisation pour gérer les accents et caractères spéciaux
-        const isCorrect = answer !== undefined && compareAnswers(answer, currentQuestion.answer);
+        const isCorrect = answer !== undefined && matchesAnswer(answer, currentQuestion);
 
         // Log pour déboguer
         if (answer !== undefined && !isCorrect) {
@@ -322,10 +337,18 @@ export function voteSkip(room, socketId) {
     const connectedPlayers = room.players.filter(p => p.connected !== false);
     const allPlayersVoted = connectedPlayers.length > 0 &&
         connectedPlayers.every(p => room.game.skipVotes.has(p.id));
+    // Pendant la devinette, « Passer » demande tout le monde ; à la révélation, « Suivant »
+    // part à la majorité des connectés, ou tout de suite si c'est l'hôte (A-05)
+    const isReveal = room.game.validatedAnswers?._validated === true;
+    const votes = connectedPlayers.filter(p => room.game.skipVotes.has(p.id)).length;
+    const decided = isReveal
+        ? player.isHost === true || votes * 2 > connectedPlayers.length
+        : allPlayersVoted;
 
     return {
         voted: true,
         allPlayersVoted,
+        decided,
         skipVotes: Array.from(room.game.skipVotes)
     };
 }

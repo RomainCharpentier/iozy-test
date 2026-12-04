@@ -12,6 +12,10 @@ import { settingsService } from '@/services/settingsService'
 import SectionHeader from '@/components/common/SectionHeader'
 import PlayerList from '@/components/common/PlayerList'
 import { useIozyAccount } from '@/lib/account/IozyAccount'
+import SoundCheckButton from '@/components/common/SoundCheckButton'
+import { getPlayerId } from '@/utils/playerId'
+import { loadCategories } from '@/services/categoryService'
+import { describeGame, describeRules, readRules } from '@/lib/game/rules'
 
 interface RoomJoinerProps {
   roomCode: string
@@ -51,6 +55,18 @@ export default function RoomJoiner({
     onGameStart: () => soundManager.playStart(),
     onError: handleError,
   })
+
+  // Noms des thèmes, pour annoncer la partie (A-06)
+  const [themeNames, setThemeNames] = useState<Record<string, string>>({})
+  useEffect(() => {
+    let cancelled = false
+    loadCategories().then((cats) => {
+      if (!cancelled) setThemeNames(Object.fromEntries(cats.map((c) => [c.id, c.name])))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const handleJoin = () => {
     if (!playerName.trim()) {
@@ -93,7 +109,8 @@ export default function RoomJoiner({
         roomCode,
         categories: settings.categories,
         defaultTimeLimit: timeLimit,
-        questionCount: QUESTION_COUNT.DEFAULT,
+        questionCount: settings.questionCount ?? QUESTION_COUNT.DEFAULT,
+        ...(settings.rules ? { rules: settings.rules } : {}),
       })
     } catch (err) {
       console.error('Erreur au démarrage de la partie :', err)
@@ -185,9 +202,28 @@ export default function RoomJoiner({
         }
       />
 
+      {settings?.questionCount && (
+        <section className={`${ds.card} ${styles.card}`} aria-label="La partie" data-testid="joiner-game-summary">
+          <p className={styles.summaryLine}>
+            {describeGame({
+              questionCount: settings.questionCount,
+              themeNames: settings.categories.map((id) => themeNames[id] ?? id),
+              timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
+            })}
+          </p>
+          {settings.rules && (
+            <p className={styles.summaryRule}>{describeRules(readRules(settings.rules))}</p>
+          )}
+        </section>
+      )}
+
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="joiner-players">
         <SectionHeader title={<span id="joiner-players">Joueurs</span>} />
-        <PlayerList players={players} />
+        <PlayerList players={players} showSoundCheck />
+        <SoundCheckButton
+          roomCode={roomCode}
+          checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
+        />
       </section>
 
       {gameStarted ? (

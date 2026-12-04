@@ -26,7 +26,8 @@ import {
 } from '../domain/room.js';
 import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
-import { maybeStartQuestion } from './gameHandlers.js';
+import { maybeStartQuestion, emitGuessState } from './gameHandlers.js';
+import { normalizeRules, CLASSIC_RULES } from '../domain/round.js';
 import {
   withPayload,
   sendInvalidPayload,
@@ -35,8 +36,10 @@ import {
   isValidCategories,
   normalizePlayerName,
   normalizeAvatar,
-  normalizeTimeLimit
+  normalizeTimeLimit,
+  normalizeQuestionCount
 } from './validation.js';
+import { normalizeCategoryList } from '../domain/bank.js';
 
 /**
  * Envoie l'état de la room à tous les clients
@@ -70,9 +73,11 @@ function syncPlayerToGame(socket, room) {
     questionIndex: room.game.questionIndex,
     players: toPublicPlayers(room.players),
     defaultTimeLimit: room.defaultTimeLimit,
-    durationMs: room.game.durationMs
+    durationMs: room.game.durationMs,
+    rules: room.rules ?? null
   };
   socket.emit('game:start', gameStartData);
+  emitGuessState(socket, room);
 
   // Si la partie a déjà démarré, synchroniser directement avec le temps restant
   if (room.game.startedAt && room.game.durationMs) {
@@ -253,6 +258,50 @@ export function setupRoomHandlers(socket, io) {
     socket.emit('room:rejoined', { room: state });
     socket.emit('room:state', state);
     syncPlayerToGame(socket, room);
+    broadcastRoomState(io, roomCode, room);
+  }));
+
+  // Réglages du salon par l'hôte, avant la partie (A-06) : les invités lisent les
+  // règles, le nombre d'extraits et les thèmes avant le premier extrait
+  socket.on('room:settings', withPayload(socket, 'room:settings', ({ roomCode, rules, questionCount, categories, defaultTimeLimit }) => {
+    const safeRules = rules == null ? undefined : normalizeRules(rules, CLASSIC_RULES);
+    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) {
+      sendError(socket, 'ROOM_NOT_FOUND', 'Salon introuvable');
+      return;
+    }
+    if (!isHost(room, socket.id)) {
+      sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte règle le salon');
+      return;
+    }
+    if (room.gameState === 'playing') return;
+
+    if (safeRules) room.rules = safeRules;
+    const count = normalizeQuestionCount(questionCount);
+    if (count !== null) room.lobbyQuestionCount = count;
+    const chosen = normalizeCategoryList(categories);
+    if (chosen) room.categories = chosen;
+    if (defaultTimeLimit !== undefined) room.defaultTimeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
+    room.updatedAt = Date.now();
+    roomRepository.update(roomCode, room);
+    broadcastRoomState(io, roomCode, room);
+  }));
+
+  // « Tu entends ? » (A-14) : le joueur a joué le son de test dans le salon
+  socket.on('room:sound-check', withPayload(socket, 'room:sound-check', ({ roomCode }) => {
+    if (!isValidRoomCode(roomCode)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    const player = room && findPlayerBySocketId(room, socket.id);
+    if (!player || player.soundChecked) return;
+    player.soundChecked = true;
+    roomRepository.update(roomCode, room);
     broadcastRoomState(io, roomCode, room);
   }));
 

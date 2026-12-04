@@ -4,6 +4,7 @@ import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import type { Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
 import { isOnline } from '@/lib/game/gameMode'
+import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 
 interface RoundScreenProps {
   question: Question
@@ -37,6 +38,8 @@ interface RoundScreenProps {
   onMediaReady?: () => void
   onMediaStart?: () => void
   onRevealVideoStart?: () => void
+  speed?: SpeedRound
+  revealDurationSeconds?: number
 }
 
 export default function RoundScreen({
@@ -71,6 +74,8 @@ export default function RoundScreen({
   onMediaReady,
   onMediaStart,
   onRevealVideoStart,
+  speed,
+  revealDurationSeconds,
 }: RoundScreenProps) {
   return (
     <>
@@ -105,6 +110,8 @@ export default function RoundScreen({
         totalQuestions={totalQuestions}
         readyPlayerIds={readyPlayerIds}
         selfId={selfId}
+        speed={speed}
+        revealDurationSeconds={revealDurationSeconds}
       />
 
       {isOnline(gameMode) && (
@@ -118,6 +125,15 @@ export default function RoundScreen({
             validatedAnswers={validatedAnswers}
             skipVotes={skipVotes}
             isGameEnded={false}
+            speedRound={
+              speed?.isSpeed
+                ? {
+                    foundPlayerIds: speed.foundPlayerIds,
+                    roundPoints: speed.roundPoints?.points,
+                    foundAt: speed.roundPoints?.foundAt,
+                  }
+                : undefined
+            }
           />
         </div>
       )}

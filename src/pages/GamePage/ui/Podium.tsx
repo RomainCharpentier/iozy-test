@@ -9,6 +9,8 @@ import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
 interface PodiumProps {
   players: Player[]
   totalQuestions: number
+  /** « 7 / 10 » en règle classique ; faux en règle rapidité (le score est en points) */
+  showTotal?: boolean
   /** Le joueur de cet écran (marqué « toi »). */
   selfId: string
   isHost: boolean
@@ -37,6 +39,7 @@ export function podiumTitle(leaders: Player[], selfId: string): string {
 export default function Podium({
   players,
   totalQuestions,
+  showTotal = true,
   selfId,
   isHost,
   shouldPlaySound,
@@ -121,7 +124,7 @@ export default function Podium({
               <span className="iozy-sr-only">{spokenName(player)}</span>
               <span className={styles.restScore}>
                 {player.score}
-                {totalQuestions > 0 && (
+                {showTotal && totalQuestions > 0 && (
                   <span className={styles.restTotal}> / {totalQuestions}</span>
                 )}
               </span>

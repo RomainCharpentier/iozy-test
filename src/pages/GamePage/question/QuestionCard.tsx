@@ -25,6 +25,8 @@ import {
   AUTO_SEND_IMMEDIATE_THRESHOLD_S,
 } from '@/pages/GamePage/question/useAnswerAutoSend'
 import type { AnswerSaveStatus } from '@/pages/GamePage/question/AnswerInput'
+import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
+import { CLASSIC_RULES, isHintVisible } from '@/lib/game/rules'
 
 interface QuestionCardProps {
   question: Question
@@ -57,6 +59,10 @@ interface QuestionCardProps {
   selfId?: string // Joueur local, compté prêt dès que son média l'est
   onFieldAnswer?: (key: string, value: string) => void // En ligne : champ à deviner (artiste…) envoyé
   fieldsReveal?: FieldsReveal // Au reveal : champs de la question et résultat du joueur
+  /** En ligne : règles, essais et points de la manche (useSpeedRound) */
+  speed?: SpeedRound
+  /** Durée de la révélation annoncée par le serveur (8 s, A-05) */
+  revealDurationSeconds?: number
 }
 
 /** Ce que le serveur révèle des champs d'une question, et le résultat du joueur local */
@@ -96,6 +102,8 @@ export default function QuestionCard({
   totalQuestions,
   readyPlayerIds,
   selfId,
+  speed,
+  revealDurationSeconds: serverRevealSeconds,
 }: QuestionCardProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
 
@@ -276,19 +284,35 @@ export default function QuestionCard({
     else delete fieldFlushersRef.current[key]
   }, [])
 
+  // Règle « rapidité » (A-01) : Entrée ou une suggestion = un essai jugé tout de suite
+  const speedOn = isOnline(gameMode) && !!speed?.isSpeed
+  const rules = speed?.rules ?? CLASSIC_RULES
+  const mainLocked = speedOn && (speed!.mainTarget.found || speed!.mainTarget.attemptsLeft <= 0)
+
   // Entrée ou suggestion choisie : envoi immédiat, le champ reste modifiable
   const handleSubmit = (answerValue?: string) => {
     if (isRevealPhase) return
     const answer = answerValue !== undefined ? answerValue : userAnswer
     if (answerValue !== undefined) setUserAnswer(answerValue)
+    if (speedOn) {
+      if (!mainLocked) speed!.submitGuess(answer)
+      return
+    }
     autoSend.submit(answer)
   }
 
   const handleAnswerChange = (value: string) => {
-    if (isRevealPhase) return
+    if (isRevealPhase || mainLocked) return
     setUserAnswer(value)
-    autoSend.update(value)
+    if (!speedOn) autoSend.update(value)
   }
+
+  // Essai raté sur le titre : le texte reste, sélectionné, pour retaper par-dessus
+  const lastGuess = speed?.lastGuess
+  useEffect(() => {
+    if (!lastGuess || lastGuess.field || lastGuess.correct) return
+    inputRefs.current['online']?.select()
+  }, [lastGuess])
 
   // La saisie en attente part AVANT le vote : le serveur valide dès que le vote est
   // unanime, et traite les messages d'un même socket dans l'ordre d'émission.
@@ -362,6 +386,7 @@ export default function QuestionCard({
             correct: revealedAnswer,
             mine: trimmedAnswer,
             ok: isCurrentPlayerCorrect === true,
+            ...(speedOn ? { points: speed!.mainTarget.points ?? 0 } : {}),
           },
           ...extraFields.map(({ key, label }) => ({
             key,
@@ -369,6 +394,7 @@ export default function QuestionCard({
             correct: correctFields?.[key] ?? '',
             mine: fieldValuesRef.current[key],
             ok: fieldsReveal?.validated?.[key] === true,
+            ...(speedOn ? { points: speed!.fieldTarget(key).points ?? 0 } : {}),
           })),
           ...shownKeys.map((key) => ({
             key,
@@ -495,13 +521,37 @@ export default function QuestionCard({
               value={userAnswer}
               onChange={handleAnswerChange}
               onSubmit={handleSubmit}
-              // Modifiable pendant tout le guess (même après envoi), figé seulement au reveal
-              disabled={isRevealPhase}
+              // Classique : modifiable pendant tout le guess, figé au reveal. Rapidité :
+              // figé aussi une fois trouvé ou sans essai
+              disabled={isRevealPhase || mainLocked}
               inputRef={(el) => {
                 inputRefs.current['online'] = el
               }}
               saveStatus={saveStatus}
-              suggestionPool={answerSuggestions}
+              suggestionPool={rules.typingHelp ? answerSuggestions : []}
+              attempts={
+                speedOn
+                  ? {
+                      target: speed!.mainTarget,
+                      pending: !!speed!.pending.main,
+                      shakeKey:
+                        lastGuess && !lastGuess.field && !lastGuess.correct ? lastGuess.seq : 0,
+                    }
+                  : undefined
+              }
+              revealPoints={
+                speedOn && isRevealPhase && speed!.roundPoints && selfId
+                  ? {
+                      points: speed!.roundPoints.points[selfId] ?? 0,
+                      atMs: speed!.roundPoints.foundAt[selfId],
+                    }
+                  : undefined
+              }
+              skipNeeded={
+                speedOn
+                  ? Math.floor(players.filter((p) => p.connected !== false).length / 2) + 1
+                  : undefined
+              }
               isReveal={isRevealPhase}
               isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
               correctAnswer={isRevealPhase ? revealedAnswer : undefined}
@@ -525,6 +575,20 @@ export default function QuestionCard({
                         registerFlush={registerFieldFlush}
                         isCorrect={fieldsReveal?.validated?.[key]}
                         ackPending={answerAckPending}
+                        guess={
+                          speedOn
+                            ? {
+                                target: speed!.fieldTarget(key),
+                                pending: !!speed!.pending[key],
+                                submit: (fieldKey, value) => {
+                                  fieldValuesRef.current[fieldKey] = value
+                                  speed!.submitGuess(value, fieldKey)
+                                },
+                                shakeKey:
+                                  lastGuess?.field === key && !lastGuess.correct ? lastGuess.seq : 0,
+                              }
+                            : undefined
+                        }
                       />
                     ))
                   : undefined
@@ -538,14 +602,27 @@ export default function QuestionCard({
               waitingForGo={waitingForGo}
               revealSecondsRemaining={isRevealPhase ? timeRemaining : undefined}
               revealDurationSeconds={
-                isRevealPhase ? question.timeLimit || TIMING.DEFAULT_TIME_LIMIT : undefined
+                isRevealPhase
+                  ? serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
+                  : undefined
               }
             />
           </>
         )}
       </div>
 
-      {question.hint && (
+      {/* Indice à mi-chrono en règle « rapidité » (A-11) : absent du DOM avant */}
+      {question.hint &&
+        isHintVisible({
+          rules: speedOn ? rules : CLASSIC_RULES,
+          isReveal: isRevealPhase,
+          // Chrono pas encore parti (transition, chargement) : l'indice attend
+          secondsRemaining:
+            waitingForGo || timeRemaining <= 0
+              ? question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
+              : timeRemaining,
+          totalSeconds: question.timeLimit || TIMING.DEFAULT_TIME_LIMIT,
+        }) && (
         <p className={gameStyles.hint} role="note">
           <span className={gameStyles.hintIcon} aria-hidden="true">
             💡
