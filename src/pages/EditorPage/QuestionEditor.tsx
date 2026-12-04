@@ -178,7 +178,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
               setLocalQuestions((list) => [...list, restored])
               toast.success(`« ${question.answer} » est revenu.`)
             } catch {
-              toast.error('Impossible de le remettre : ouvre la corbeille.')
+              toast.error('Impossible de le remettre : il a peut-être déjà été restauré.')
             }
           },
         },

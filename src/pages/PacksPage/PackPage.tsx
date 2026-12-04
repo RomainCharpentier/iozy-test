@@ -68,7 +68,7 @@ export default function PackPage() {
 function NotFound() {
   return (
     <>
-      <BackLink to="/packs" label="Packs" />
+      <BackLink to="/packs" label="Éditeur" />
       <EmptyState
         icon={Library}
         title="Pack introuvable"
@@ -107,7 +107,7 @@ function PackGuestView({ id }: { id: string }) {
 
   return (
     <>
-      <BackLink to="/packs" label="Packs" />
+      <BackLink to="/packs" label="Éditeur" />
       <section className={styles.hero}>
         <PackCover cover={pack.cover} name={pack.name} size="lg" />
         <div className={styles.heroText}>
@@ -240,7 +240,7 @@ function PackForm() {
 
   return (
     <>
-      <BackLink to="/packs" label="Packs" />
+      <BackLink to="/packs" label="Éditeur" />
       <form className={styles.form} onSubmit={submit}>
         <h1 className={styles.title}>Nouveau pack</h1>
         <CoverFields
@@ -421,7 +421,7 @@ function PackEditor({ id }: { id: string }) {
 
   return (
     <>
-      <BackLink to="/packs" label="Packs" />
+      <BackLink to="/packs" label="Éditeur" />
       <div className={styles.columns}>
         <section className={styles.side} aria-label="Le pack">
           {editing ? (

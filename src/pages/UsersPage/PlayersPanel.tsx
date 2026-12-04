@@ -1,4 +1,4 @@
-import styles from '@/pages/PacksPage/PlayersPanel.module.scss'
+import styles from '@/pages/UsersPage/PlayersPanel.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
@@ -116,7 +116,7 @@ export default function PlayersPanel() {
     <>
       <SectionHeader
         level={1}
-        title="Joueurs"
+        title="Utilisateurs"
         subtitle={
           accounts
             ? `${total} compte${total > 1 ? 's' : ''} : ${admins} admin${admins > 1 ? 's' : ''}, ${editors} éditeur${editors > 1 ? 's' : ''}. Un éditeur gère la banque de sons ; un admin aussi, plus les joueurs, avec toutes les pièces du personnage.`

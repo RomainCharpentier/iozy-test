@@ -918,7 +918,7 @@ export default function VideoImportPage() {
   return (
     <div className={styles.videoImportPage}>
       <header className={styles.videoImportHeader}>
-        <BackLink to="/packs" label="Admin" />
+        <BackLink to="/packs" label="Éditeur" />
         <h1 className={styles.headerTitle}>
           {isEditing ? 'Modifier la question' : 'Importer depuis YouTube'}
         </h1>

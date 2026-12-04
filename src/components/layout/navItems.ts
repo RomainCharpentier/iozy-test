@@ -1,4 +1,4 @@
-import { CircleUserRound, Play, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { CircleUserRound, ListMusic, Play, Users, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -10,6 +10,8 @@ export interface NavItem {
   /** Montrée seulement à qui peut éditer la banque (A-12) : un invité ne
    *  tombe pas sur la liste des réponses. */
   editorOnly?: boolean
+  /** Montrée seulement à un compte admin (la gestion des utilisateurs) */
+  adminOnly?: boolean
 }
 
 /**
@@ -18,8 +20,9 @@ export interface NavItem {
  * copies « tenues à jour à la main » finissent toujours par diverger).
  *
  * Deux entrées pour tout le monde : jouer, et qui tu es (Profil : personnage,
- * compte, mes parties). Les packs se lancent depuis « Jouer » et le salon ;
- * « Admin » (packs, banque, joueurs) n'est une destination que pour l'éditeur. Les réglages et le thème sont des
+ * compte, mes parties). Les packs se lancent depuis le salon. « Éditeur » (la
+ * bibliothèque : packs et extraits) pour qui gère la banque de sons,
+ * « Utilisateurs » pour un admin. Les réglages et le thème sont des
  * raccourcis de l'en-tête.
  */
 export const NAV_ITEMS: NavItem[] = [
@@ -37,16 +40,25 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     to: '/packs',
-    label: 'Admin',
-    icon: ShieldCheck,
+    label: 'Éditeur',
+    icon: ListMusic,
     activeWhen: (p) => p.startsWith('/packs'),
     editorOnly: true,
   },
+  {
+    to: '/utilisateurs',
+    label: 'Utilisateurs',
+    icon: Users,
+    activeWhen: (p) => p.startsWith('/utilisateurs'),
+    adminOnly: true,
+  },
 ]
 
-/** Les destinations à montrer : l'éditeur seulement si `canEdit` vaut vrai. */
-export function visibleNavItems(canEdit: boolean | undefined): NavItem[] {
-  return NAV_ITEMS.filter((item) => !item.editorOnly || canEdit === true)
+/** Les destinations à montrer : l'éditeur si `canEdit`, les utilisateurs si `isAdmin`. */
+export function visibleNavItems(canEdit: boolean | undefined, isAdmin = false): NavItem[] {
+  return NAV_ITEMS.filter(
+    (item) => (!item.editorOnly || canEdit === true) && (!item.adminOnly || isAdmin)
+  )
 }
 
 /** Le libellé de la destination qui contient `pathname` — pour un lien retour

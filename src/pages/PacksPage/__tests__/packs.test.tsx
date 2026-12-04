@@ -1,6 +1,6 @@
 /**
- * Les packs (phase 5) : la bibliothèque pour tous (sans réponse), le contenu et la
- * corbeille pour qui édite ; les réponses proposées en lot préfèrent les références à l'IA.
+ * Les packs (phase 5) : la bibliothèque pour tous (sans réponse), le contenu pour
+ * qui édite ; les réponses proposées en lot préfèrent les références à l'IA.
  */
 import { vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
@@ -80,7 +80,6 @@ function renderAt(path: string) {
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/packs" element={<PacksPage section="packs" />} />
-          <Route path="/packs/corbeille" element={<PacksPage section="trash" />} />
           <Route path="/packs/:id" element={<PackPage />} />
           <Route path="/salon/:code" element={<Probe />} />
         </Routes>
@@ -107,19 +106,20 @@ describe('Bibliothèque', () => {
     expect(screen.getByText(/12 extraits · ≈ \d+ min/)).toBeTruthy()
     await waitFor(() => expect(api.canEdit).toHaveBeenCalled())
     expect(screen.queryByRole('link', { name: /Créer un pack/ })).toBeNull()
-    expect(screen.queryByRole('navigation', { name: 'Rayons de l’admin' })).toBeNull()
+    expect(screen.queryByRole('navigation', { name: 'Rayons de l’éditeur' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Jouer le pack Années 80' }))
     expect((await screen.findByTestId('where')).textContent).toBe('/salon/nouveau')
     expect(lastState?.packs).toEqual([{ id: 'p1', name: 'Années 80' }])
     expect(lastState?.role).toBe('host')
   })
 
-  it('qui édite a les rayons : banque, à vérifier, corbeille', async () => {
+  it('qui édite a les rayons : les packs et tous les extraits, sans corbeille', async () => {
     api.canEdit.mockResolvedValue(true)
     renderAt('/packs')
-    expect(await screen.findByRole('navigation', { name: 'Rayons de l’admin' })).toBeTruthy()
+    expect(await screen.findByRole('navigation', { name: 'Rayons de l’éditeur' })).toBeTruthy()
     expect(await screen.findByRole('link', { name: /Créer un pack/ })).toBeTruthy()
-    expect(screen.getByRole('link', { name: /Corbeille/ })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /Tous les extraits/ })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: /Corbeille|À vérifier/ })).toBeNull()
   })
 
   it('la page d’un pack, vue invité : ni titres ni réponses', async () => {
@@ -172,30 +172,6 @@ describe('Page d’un pack (éditeur)', () => {
     renderAt('/packs/p1')
     fireEvent.click(await screen.findByRole('button', { name: /Supprimer le pack/ }))
     expect(await screen.findByText(/Ses 1 extraits restent dans la banque/)).toBeTruthy()
-  })
-})
-
-describe('Corbeille', () => {
-  it('restaurer remet l’extrait et le retire de la liste', async () => {
-    api.canEdit.mockResolvedValue(true)
-    api.trashList.mockResolvedValue([
-      {
-        id: 'q9',
-        deletedAt: new Date().toISOString(),
-        question: {
-          id: 'q9',
-          category: 'animes',
-          type: 'video',
-          mediaUrl: 'x',
-          answer: 'Goldorak',
-        },
-      },
-    ])
-    api.restore.mockResolvedValue({ id: 'q9' })
-    renderAt('/packs/corbeille')
-    fireEvent.click(await screen.findByRole('button', { name: 'Restaurer « Goldorak »' }))
-    await waitFor(() => expect(api.restore).toHaveBeenCalledWith('q9'))
-    await waitFor(() => expect(screen.queryByText('Goldorak')).toBeNull())
   })
 })
 

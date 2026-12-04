@@ -4,7 +4,7 @@ import type { Contest } from '@/lib/game/recap'
 
 /**
  * Pour l'hôte : les réponses que des joueurs proposent (A-02). Acceptée, l'écriture compte
- * pour le reste de la soirée et part dans « À vérifier » pour l'éditeur de la banque.
+ * pour le reste de la soirée.
  */
 export default function ContestsPanel({
   contests,
@@ -28,8 +28,7 @@ export default function ContestsPanel({
         <span className={styles.panelBadge}>{pending.length}</span>
       </header>
       <p className={styles.panelHint}>
-        Acceptée, l’écriture compte pour le reste de la soirée (pas les points déjà joués) et part
-        dans « À vérifier » pour l’éditeur de la banque.
+        Acceptée, l’écriture compte pour le reste de la soirée (pas les points déjà joués).
       </p>
       <ul className={styles.contestList}>
         {pending.map((contest) => (

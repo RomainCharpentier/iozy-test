@@ -16,7 +16,7 @@ vi.mock('@/utils/sounds', () => ({
 }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 
-import PlayersPanel from '@/pages/PacksPage/PlayersPanel'
+import PlayersPanel from '@/pages/UsersPage/PlayersPanel'
 import { AccountProvider } from '@/lib/account/GameAccount'
 
 function reply(status: number, body: unknown) {

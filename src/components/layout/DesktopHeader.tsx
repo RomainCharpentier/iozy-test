@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { visibleNavItems } from '@/components/layout/navItems'
+import { useAccount } from '@/lib/account/GameAccount'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import AppSwitcher from '@/components/layout/AppSwitcher'
 import HeaderShortcuts from '@/components/layout/HeaderShortcuts'
@@ -18,7 +19,7 @@ import styles from '@/components/layout/AppShell.module.scss'
  */
 export default function DesktopHeader() {
   const { pathname } = useLocation()
-  const navItems = visibleNavItems(useCanEdit())
+  const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
   return (
     <header className={`iozy-barre iozy-barre--eclatee ${styles.header}`}>
       <div className="iozy-verre iozy-barre__pilule">

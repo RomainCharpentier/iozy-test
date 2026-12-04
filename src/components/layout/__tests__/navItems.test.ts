@@ -6,8 +6,13 @@ import { NAV_ITEMS, destinationLabelFor, visibleNavItems } from '@/components/la
  * ses destinations, jamais celles de la collection, qu'on rejoint par la marque.
  */
 describe('les destinations de l’app', () => {
-  it('ne sont que les siennes : jouer, le profil, et les packs pour l’éditeur', () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(['Jouer', 'Profil', 'Admin'])
+  it('ne sont que les siennes : jouer, le profil, l’éditeur et les utilisateurs', () => {
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual([
+      'Jouer',
+      'Profil',
+      'Éditeur',
+      'Utilisateurs',
+    ])
     expect(NAV_ITEMS.every((item) => !item.to.startsWith('/core'))).toBe(true)
   })
 
@@ -18,7 +23,7 @@ describe('les destinations de l’app', () => {
   })
 
   it('nomment la destination d’un lien retour', () => {
-    expect(destinationLabelFor('/packs/importer')).toEqual({ to: '/packs', label: 'Admin' })
+    expect(destinationLabelFor('/packs/importer')).toEqual({ to: '/packs', label: 'Éditeur' })
     expect(destinationLabelFor('/reglages')).toEqual({ to: '/reglages', label: 'Réglages' })
     expect(destinationLabelFor('/soirees/abc')).toEqual({ to: '/profil', label: 'Profil' })
   })
@@ -26,9 +31,15 @@ describe('les destinations de l’app', () => {
 
 /** A-12 : l'entrée « Éditeur » n'apparaît que pour qui peut éditer la banque. */
 describe('visibleNavItems', () => {
-  it('montre Jouer et Profil à tous, le rayon des packs à l’éditeur seulement', () => {
+  it('montre Jouer et Profil à tous, l’éditeur à qui gère la banque, les utilisateurs à l’admin', () => {
     expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(['Jouer', 'Profil'])
     expect(visibleNavItems(false).map((i) => i.label)).toEqual(['Jouer', 'Profil'])
-    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Profil', 'Admin'])
+    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Profil', 'Éditeur'])
+    expect(visibleNavItems(true, true).map((i) => i.label)).toEqual([
+      'Jouer',
+      'Profil',
+      'Éditeur',
+      'Utilisateurs',
+    ])
   })
 })

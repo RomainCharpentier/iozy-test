@@ -14,6 +14,7 @@ type ContentWidth = 'wide' | 'medium' | 'narrow'
 
 function contentWidthFor(pathname: string): ContentWidth {
   if (pathname.startsWith('/packs') || pathname.startsWith('/salon/')) return 'wide'
+  if (pathname.startsWith('/utilisateurs')) return 'wide'
   if (pathname.startsWith('/soirees')) return 'narrow'
   if (pathname.startsWith('/reglages')) return 'narrow'
   return 'medium'
