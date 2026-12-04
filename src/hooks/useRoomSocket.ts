@@ -26,6 +26,8 @@ export interface RoomSettings {
   /** Réglés par l'hôte dans le salon (room:settings) ; null avant */
   questionCount?: number | null
   rules?: GameRules | null
+  /** Packs choisis (N-01) ; vide = tirage par thèmes */
+  packs?: { id: string; name: string }[]
 }
 
 export interface UseRoomSocketJoinResult {

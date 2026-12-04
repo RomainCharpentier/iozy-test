@@ -16,7 +16,12 @@ import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
 import type { Category, Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
-import { leaveRoom as leaveRoomOnServer, submitAnswer, submitFields } from '@/lib/game/roomActions'
+import {
+  leaveRoom as leaveRoomOnServer,
+  reportMediaError,
+  submitAnswer,
+  submitFields,
+} from '@/lib/game/roomActions'
 import { getSocket, connectSocket, setCurrentRoom, clearCurrentRoom } from '@/utils/socket'
 import { saveResume } from '@/lib/game/resume'
 import { getPlayerId } from '@/utils/playerId'
@@ -1497,6 +1502,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
+                onMediaError={() => reportMediaError(roomCode ?? null, currentQuestionIndex)}
                 totalQuestions={gameQuestions.length}
                 players={gamePlayers}
                 timeRemaining={timeRemaining}

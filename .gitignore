@@ -38,3 +38,5 @@ dist-ssr
 
 # « À vérifier » (A-02) : propositions acceptées en soirée, propres à chaque installation
 data/contests.json
+data/trash.json
+data/link-checks.json

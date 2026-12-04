@@ -323,3 +323,48 @@
     align-items: stretch;
   }
 }
+
+/* Import en lot (A-10) : le pack et les réponses proposées */
+.batchBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface);
+}
+
+.packNameInput {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+}
+
+.batchCounts {
+  margin-left: auto;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.proposal {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--iozy-radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.proposalSure {
+  background: var(--iozy-ok-tint);
+  color: var(--text-primary);
+}
+
+.proposalConfirm {
+  background: var(--iozy-warn-tint);
+  color: var(--text-primary);
+}

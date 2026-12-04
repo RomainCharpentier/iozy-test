@@ -207,7 +207,9 @@ export default function RoomJoiner({
           <p className={styles.summaryLine}>
             {describeGame({
               questionCount: settings.questionCount,
-              themeNames: settings.categories.map((id) => themeNames[id] ?? id),
+              themeNames: settings.packs?.length
+                ? settings.packs.map((p) => p.name)
+                : settings.categories.map((id) => themeNames[id] ?? id),
               timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
             })}
           </p>

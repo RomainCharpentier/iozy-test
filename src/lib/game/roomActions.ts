@@ -17,6 +17,12 @@ export function submitFields(roomCode: string | null, fields: Record<string, str
   getSocket()?.emit('game:answer', { roomCode, fields })
 }
 
+/** L'extrait courant ne se lit pas chez ce joueur : « À vérifier » le saura (A-08) */
+export function reportMediaError(roomCode: string | null, questionIndex: number): void {
+  if (!roomCode) return
+  getSocket()?.emit('game:media-error', { roomCode, questionIndex })
+}
+
 /** Quitter le salon côté serveur, puis oublier la room (plus de room:rejoin automatique) */
 export function leaveRoom(roomCode: string | null): void {
   if (!roomCode) return

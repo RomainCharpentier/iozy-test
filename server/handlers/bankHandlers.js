@@ -4,6 +4,7 @@
  * La banque entière (`GET /api/questions`) est réservée à qui peut l'éditer.
  */
 import { loadQuestions } from '../infrastructure/questionRepository.js';
+import { loadDeadKeys } from '../infrastructure/linkCheckRepository.js';
 import { bankSummary, normalizeCategoryList, playableQuestions, suggestionsFor } from '../domain/bank.js';
 
 const CATEGORIES_MAX = 100;
@@ -14,10 +15,14 @@ function categoriesFromQuery(value) {
   return normalizeCategoryList(value.split(',').slice(0, CATEGORIES_MAX));
 }
 
-/** GET /api/bank/summary - nombre d'extraits jouables, par thème et par combinaison de thèmes */
+/**
+ * GET /api/bank/summary - nombre d'extraits jouables, par thème et par combinaison de
+ * thèmes ; les liens morts (A-08) ne comptent pas
+ */
 export async function getBankSummary(req, res) {
   try {
-    res.json(bankSummary(playableQuestions(await loadQuestions())));
+    const [data, dead] = await Promise.all([loadQuestions(), loadDeadKeys()]);
+    res.json(bankSummary(playableQuestions(data, dead)));
   } catch (error) {
     console.error('Erreur lors du résumé de la banque:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });

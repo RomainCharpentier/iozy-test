@@ -8,4 +8,15 @@ export type { BankSummary } from '@/api/bank'
 export { reviewApi } from '@/api/review'
 export type { ReviewItem } from '@/api/review'
 export { roomsApi } from '@/api/rooms'
+export { packsApi, trashApi, linksApi } from '@/api/packs'
+export type {
+  Pack,
+  PackCover,
+  PackDetail,
+  PackInput,
+  PackSummary,
+  PackTone,
+  TrashEntry,
+  LinkIssue,
+} from '@/api/packs'
 export type { RoomPreview } from '@/api/rooms'

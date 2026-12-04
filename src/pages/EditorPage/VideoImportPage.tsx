@@ -38,6 +38,13 @@ import {
 import type { Category, CategoryInfo, Question } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { QuestionService } from '@/services/questionService'
+import {
+  checkPackName,
+  createPack,
+  isConfidentProposal,
+  proposeAnswers,
+  questionKey,
+} from '@/services/packService'
 
 interface VideoWithAnswer {
   videoId: string
@@ -53,6 +60,8 @@ interface VideoWithAnswer {
   endTimeText: string // Fin de l'extrait, même format ; vide = jusqu'à la fin de la vidéo
   duration?: number // Durée lue par le lecteur de l'éditeur (secondes)
   selected: boolean
+  /** Réponse proposée par l'aide en lot (A-10) : d'où elle vient, et si elle est sûre */
+  proposal?: { source: string; sure: boolean }
 }
 
 /**
@@ -88,6 +97,11 @@ export default function VideoImportPage() {
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([])
   const [isPlaylist, setIsPlaylist] = useState(false)
   const [isImporting, setIsImporting] = useState(false)
+  // Import en lot (A-10) : réponses proposées d'un coup, et la playlist rangée dans un pack
+  const [intoPack, setIntoPack] = useState(true)
+  const [packName, setPackName] = useState('')
+  const [isProposing, setIsProposing] = useState(false)
+  const [proposedFor, setProposedFor] = useState<string | null>(null)
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0 })
 
   // États pour les confirmations
@@ -121,13 +135,13 @@ export default function VideoImportPage() {
         const question = all.find((q) => (q.id || q.mediaUrl) === editId || q.mediaUrl === editId)
         if (!question) {
           toast.error('Question introuvable')
-          navigate('/packs', { replace: true })
+          navigate('/packs/banque', { replace: true })
           return
         }
         const videoId = extractYouTubeId(question.mediaUrl)
         if (!isYouTubeUrl(question.mediaUrl) || !videoId) {
           toast.error('Seules les questions YouTube se modifient ici')
-          navigate('/packs', { replace: true })
+          navigate('/packs/banque', { replace: true })
           return
         }
         // Le titre et la vignette ne servent qu'à reconnaître la vidéo : sans eux, on se débrouille
@@ -158,7 +172,7 @@ export default function VideoImportPage() {
       } catch (error) {
         console.error('Erreur lors du chargement de la question:', error)
         toast.error('Erreur lors du chargement de la question')
-        navigate('/packs', { replace: true })
+        navigate('/packs/banque', { replace: true })
       }
     }
     load()
@@ -340,6 +354,48 @@ export default function VideoImportPage() {
     setVideos((prev) => prev.map((video, i) => (i === index ? { ...video, ...patch } : video)))
   }
 
+  // Toute la playlist nommée d'un coup (A-10) : seules les réponses vides sont remplies,
+  // jamais une saisie ; les références publiques sont « sûres », l'IA « à confirmer » (Q-07)
+  const proposeAll = useCallback(async () => {
+    if (videos.length === 0 || selectedCategories.length === 0) return
+    setIsProposing(true)
+    try {
+      const proposals = await proposeAnswers(
+        videos.map((v) => v.title),
+        selectedCategories
+      )
+      let filled = 0
+      setVideos((prev) =>
+        prev.map((video, i) => {
+          const proposal = proposals[i]
+          if (!proposal || video.answer.trim()) return video
+          filled += 1
+          return {
+            ...video,
+            answer: proposal.answer,
+            hint: video.hint || proposal.hint,
+            proposal: { source: proposal.source, sure: isConfidentProposal(proposal) },
+          }
+        })
+      )
+      toast.success(
+        filled > 0
+          ? `Réponses proposées : relis celles « à confirmer ».`
+          : 'Aucune réponse à proposer de plus.'
+      )
+    } finally {
+      setIsProposing(false)
+    }
+  }, [videos, selectedCategories])
+
+  useEffect(() => {
+    if (!isPlaylist || isEditing || videos.length === 0 || selectedCategories.length === 0) return
+    const key = `${videos[0].videoId}:${videos.length}:${selectedCategories.join(',')}`
+    if (proposedFor === key) return
+    setProposedFor(key)
+    void proposeAll()
+  }, [isPlaylist, isEditing, videos, selectedCategories, proposedFor, proposeAll])
+
   const handleRemoveVideo = (index: number) => {
     const video = videos[index]
     setConfirmState({
@@ -357,6 +413,13 @@ export default function VideoImportPage() {
     if (selectedCategories.length === 0) {
       toast.error('Veuillez sélectionner au moins une catégorie')
       return
+    }
+    if (isPlaylist && intoPack) {
+      const problem = checkPackName(packName)
+      if (problem) {
+        toast.error(problem)
+        return
+      }
     }
 
     const videosToImport = selectedVideos
@@ -406,10 +469,7 @@ export default function VideoImportPage() {
 
   // Genre des champs d'après les catégories cochées (catégories créées par l'utilisateur comprises)
   const fieldKind = useMemo(
-    () =>
-      fieldKindFor(
-        selectedCategories.map((id) => categories.find((c) => c.id === id) ?? id)
-      ),
+    () => fieldKindFor(selectedCategories.map((id) => categories.find((c) => c.id === id) ?? id)),
     [selectedCategories, categories]
   )
 
@@ -446,7 +506,9 @@ export default function VideoImportPage() {
           Object.fromEntries(
             Object.entries(counts).map(([key, map]) => [
               key,
-              [...map].map(([value, count]) => ({ value, count })).sort((a, b) => b.count - a.count),
+              [...map]
+                .map(([value, count]) => ({ value, count }))
+                .sort((a, b) => b.count - a.count),
             ])
           )
         )
@@ -511,7 +573,7 @@ export default function VideoImportPage() {
           : {}),
       }
       await QuestionService.updateQuestion(original.id || original.mediaUrl, updated)
-      navigate('/packs', { state: { updated: true } })
+      navigate('/packs/banque', { state: { updated: true } })
     } catch (error) {
       console.error('Error updating question:', error)
       // Modifiée ailleurs (autre onglet, autre éditeur) depuis l'ouverture : on ne l'écrase
@@ -549,9 +611,8 @@ export default function VideoImportPage() {
         setImportProgress({ current: i + 1, total: videosToImport.length })
 
         try {
-          const questionId = await QuestionService.generateId(video.videoUrl, selectedCategories[0])
+          // Le serveur donne l'identifiant (A-09) : deux plages d'une vidéo sont deux extraits
           const newQuestion: Question = {
-            id: questionId,
             category: selectedCategories.length === 1 ? selectedCategories[0] : selectedCategories,
             type: 'video' as const,
             mediaUrl: video.videoUrl,
@@ -565,16 +626,31 @@ export default function VideoImportPage() {
             ...(parseEndTime(video) ? { endTime: parseEndTime(video) as number } : {}),
             ...(video.duration ? { duration: video.duration } : {}),
           }
-          await QuestionService.addQuestion(newQuestion)
-          newQuestions.push(newQuestion)
+          newQuestions.push(await QuestionService.addQuestion(newQuestion))
         } catch (error) {
           console.error(`Error importing video ${video.title}:`, error)
           toast.error(`Erreur lors de l'import de "${video.title}"`)
         }
       }
 
+      // Une playlist devient un pack jouable (A-10, N-01)
+      if (isPlaylist && intoPack && newQuestions.length > 0) {
+        try {
+          const pack = await createPack({
+            name: packName.trim(),
+            questionIds: newQuestions.map(questionKey),
+          })
+          toast.success(`Pack « ${pack.name} » créé avec ${newQuestions.length} extrait(s).`)
+          navigate(`/packs/${encodeURIComponent(pack.id)}`)
+          return
+        } catch (error) {
+          toast.error(
+            `Extraits importés, mais le pack n’a pas pu être créé : ${error instanceof Error ? error.message : 'erreur inconnue'}`
+          )
+        }
+      }
       toast.success(`${newQuestions.length} question(s) importée(s)`)
-      navigate('/packs', { state: { imported: newQuestions.length } })
+      navigate('/packs/banque', { state: { imported: newQuestions.length } })
     } catch (error) {
       console.error('Error importing videos:', error)
       const errorMessage =
@@ -591,7 +667,7 @@ export default function VideoImportPage() {
   }
 
   const handleCancel = () => {
-    navigate('/packs')
+    navigate('/packs/banque')
   }
 
   const handleClearVideos = () => {
@@ -618,6 +694,13 @@ export default function VideoImportPage() {
   }
 
   // Optimisations avec useMemo
+  const proposalCounts = useMemo(
+    () => ({
+      sure: videos.filter((v) => v.answer.trim() && v.proposal?.sure).length,
+      confirm: videos.filter((v) => v.answer.trim() && v.proposal && !v.proposal.sure).length,
+    }),
+    [videos]
+  )
   const selectedVideosCount = useMemo(() => videos.filter((v) => v.selected).length, [videos])
 
   const selectedVideos = useMemo(
@@ -677,14 +760,18 @@ export default function VideoImportPage() {
       <div className={styles.fields}>
         <div className={styles.field}>
           <label htmlFor={`${fieldId}-answer`} className={styles.fieldLabel}>
-            {fieldKind === 'song' ? 'Titre' : fieldKind === 'other' ? 'Réponse' : 'Titre de l’œuvre'}
+            {fieldKind === 'song'
+              ? 'Titre'
+              : fieldKind === 'other'
+                ? 'Réponse'
+                : 'Titre de l’œuvre'}
           </label>
           <input
             id={`${fieldId}-answer`}
             type="text"
             className={ds.input}
             value={video.answer}
-            onChange={(e) => updateVideo(index, { answer: e.target.value })}
+            onChange={(e) => updateVideo(index, { answer: e.target.value, proposal: undefined })}
             placeholder="Ce que les joueurs doivent taper"
           />
           <AnswerSuggestions
@@ -798,6 +885,15 @@ export default function VideoImportPage() {
     <div className={styles.videoSummary}>
       <img src={video.thumbnailUrl} alt="" className={styles.videoThumbnail} />
       {renderVideoTitle(video)}
+      {video.proposal && video.answer.trim() && (
+        <span
+          className={`${styles.proposal} ${video.proposal.sure ? styles.proposalSure : styles.proposalConfirm}`}
+        >
+          {video.proposal.sure
+            ? `proposée par ${video.proposal.source}`
+            : `à confirmer (${video.proposal.source})`}
+        </span>
+      )}
     </div>
   )
 
@@ -912,6 +1008,47 @@ export default function VideoImportPage() {
           <>
             {categoriesField}
             <section className={styles.videosList}>
+              <div className={styles.batchBar}>
+                <label className={styles.videoCheckbox}>
+                  <input
+                    type="checkbox"
+                    checked={intoPack}
+                    onChange={(e) => setIntoPack(e.target.checked)}
+                  />
+                  Ranger dans un nouveau pack
+                </label>
+                {intoPack && (
+                  <input
+                    className={`iozy-field ${styles.packNameInput}`}
+                    value={packName}
+                    maxLength={60}
+                    onChange={(e) => setPackName(e.target.value)}
+                    placeholder="Nom du pack"
+                    aria-label="Nom du pack"
+                  />
+                )}
+                <span className={styles.batchCounts} role="status">
+                  {isProposing
+                    ? 'Recherche des réponses…'
+                    : proposalCounts.sure + proposalCounts.confirm > 0
+                      ? `${proposalCounts.sure} sûre${proposalCounts.sure > 1 ? 's' : ''} · ${proposalCounts.confirm} à confirmer`
+                      : ''}
+                </span>
+                <button
+                  type="button"
+                  className={`${ds.btn} ${ds.btnSecondary}`}
+                  onClick={() => void proposeAll()}
+                  disabled={isProposing || selectedCategories.length === 0}
+                  title={
+                    selectedCategories.length === 0 ? 'Choisis d’abord la catégorie' : undefined
+                  }
+                >
+                  {isProposing ? (
+                    <Loader2 size={16} className={styles.spinner} aria-hidden="true" />
+                  ) : null}
+                  Proposer les réponses
+                </button>
+              </div>
               <div className={styles.videosListHeader}>
                 <h2 className={styles.sectionTitle}>
                   {`${selectedVideosCount}/${videos.length} vidéos sélectionnées`}
@@ -1010,7 +1147,9 @@ export default function VideoImportPage() {
               {isEditing
                 ? 'Enregistrer'
                 : isPlaylist
-                  ? `Importer ${selectedVideos.length} vidéo${selectedVideos.length > 1 ? 's' : ''}`
+                  ? intoPack
+                    ? `Créer le pack (${selectedVideos.length} extrait${selectedVideos.length > 1 ? 's' : ''})`
+                    : `Importer ${selectedVideos.length} vidéo${selectedVideos.length > 1 ? 's' : ''}`
                   : 'Importer la vidéo'}
             </button>
           </div>

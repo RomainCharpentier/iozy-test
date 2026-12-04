@@ -1,0 +1,51 @@
+.cover {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--iozy-radius-card);
+  color: var(--tone-ink);
+  background: var(--pack-tone);
+  line-height: 1;
+  font-weight: var(--font-weight-bold);
+  box-shadow: inset 0 0 0 1px var(--iozy-line);
+}
+
+.sm {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.25rem;
+  border-radius: var(--iozy-radius-control);
+}
+
+.md {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.25rem;
+}
+
+.lg {
+  width: 7rem;
+  height: 7rem;
+  font-size: 3.5rem;
+  border-radius: var(--iozy-radius-card-lg);
+}
+
+.rose {
+  --pack-tone: var(--tone-pink);
+}
+
+.violet {
+  --pack-tone: var(--tone-violet);
+}
+
+.cyan {
+  --pack-tone: var(--tone-cyan);
+}
+
+.ambre {
+  --pack-tone: var(--tone-amber);
+}
+
+.vert {
+  --pack-tone: var(--tone-green);
+}

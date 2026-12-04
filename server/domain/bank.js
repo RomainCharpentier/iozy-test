@@ -17,10 +17,26 @@ export function categoriesOf(question) {
   return [...new Set(raw.filter(cat => typeof cat === 'string' && cat.trim() !== ''))];
 }
 
-/** Toutes les questions jouables de la banque `{ thème: Question[] }` : sans doublon, avec un thème. */
-export function playableQuestions(questionsData) {
+/**
+ * La clé d'une question hors de la banque (packs, contrôle des liens, corbeille) :
+ * son id, sinon son mediaUrl (anciennes questions sans id). null si aucune.
+ */
+export function questionKey(question) {
+  if (question?.id != null && question.id !== '') return String(question.id);
+  if (typeof question?.mediaUrl === 'string' && question.mediaUrl !== '') return question.mediaUrl;
+  return null;
+}
+
+/**
+ * Toutes les questions jouables de la banque `{ thème: Question[] }` : sans doublon,
+ * avec un thème, et dont le lien n'est pas mort (`deadKeys`, ensemble de clés venues
+ * du contrôle des liens, A-08 ; facultatif).
+ */
+export function playableQuestions(questionsData, deadKeys = null) {
   const all = Object.values(questionsData || {}).flatMap(list => (Array.isArray(list) ? list : []));
-  return dedupeQuestions(all).filter(question => categoriesOf(question).length > 0);
+  return dedupeQuestions(all).filter(
+    question => categoriesOf(question).length > 0 && !(deadKeys && deadKeys.has(questionKey(question)))
+  );
 }
 
 /** Les thèmes demandés, réduits aux chaînes non vides ; `null` si aucun. */
@@ -76,8 +92,12 @@ export function suggestionsFor(questions, categories) {
  * salon. Le tirage lui-même (nombre, ordre, départs) reste dans game.js.
  */
 export function buildPool(questions, categories, timeLimit) {
-  // Mélangé avant d'être borné : au-delà de POOL_MAX, chaque extrait garde sa chance
-  return shuffle(questionsForCategories(questions, categories))
+  return boundPool(questionsForCategories(questions, categories), timeLimit);
+}
+
+/** Mélangé avant d'être borné : au-delà de POOL_MAX, chaque extrait garde sa chance. */
+export function boundPool(questions, timeLimit) {
+  return shuffle(questions)
     .slice(0, POOL_MAX)
     .map(question => (timeLimit ? { ...question, timeLimit } : { ...question }));
 }

@@ -21,4 +21,11 @@ export interface SuggestResponse {
 export const suggestApi = {
   suggest: (body: { title: string; categories: string[]; ai?: boolean }) =>
     apiRequest<SuggestResponse>('/api/suggest', { method: 'POST', body: JSON.stringify(body) }),
+
+  /** Toute une playlist d'un coup (A-10) : un résultat par vidéo, dans l'ordre */
+  batch: (items: { title: string; categories: string[] }[]) =>
+    apiRequest<{ results: { suggestions: AnswerSuggestion[] }[] }>('/api/suggest/batch', {
+      method: 'POST',
+      body: JSON.stringify({ items }),
+    }),
 }

@@ -9,6 +9,8 @@
  * les référentiels ; `ai` vaut 'used', 'off' (non réglée ou non demandée) ou
  * 'failed' (erreur de l'API : les référentiels restent).
  * GET /api/suggest/status → { ai: boolean } (l'éditeur l'affiche).
+ * POST /api/suggest/batch { items: [{ title, categories }] } (1 à 50) → { results },
+ * une réponse de la forme ci-dessus par item, `{ suggestions: [] }` pour un item en échec.
  *
  * La route POST passe par writeGuard : elle peut coûter (appel à l'IA), elle est
  * réservée à qui peut modifier la banque.
@@ -23,6 +25,7 @@ import { loadQuestions } from '../infrastructure/questionRepository.js';
 const MAX_TITLE = 300;
 const MAX_CATEGORIES = 10;
 const MAX_EXAMPLES = 8;
+const MAX_BATCH = 50;
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const CACHE_MAX = 200;
 
@@ -68,10 +71,10 @@ export function createSuggestHandlers({
     return value;
   }
 
-  async function suggest(req, res) {
-    const { title, categories = [], ai = true } = req.body || {};
+  /** Les propositions pour un titre ; null si le titre ou les catégories sont invalides. */
+  async function suggestOne({ title, categories = [], ai = true } = {}) {
     if (typeof title !== 'string' || !title.trim() || title.length > MAX_TITLE || !isCategoryList(categories)) {
-      return res.status(400).json({ error: 'Titre ou catégories invalides' });
+      return null;
     }
 
     let categoryNames = categories;
@@ -106,12 +109,41 @@ export function createSuggestHandlers({
       }
     }
 
-    res.json({ query, kind, suggestions: finalizeSuggestions([...fromAi, ...candidates]), ai: aiStatus });
+    return { query, kind, suggestions: finalizeSuggestions([...fromAi, ...candidates]), ai: aiStatus };
+  }
+
+  async function suggest(req, res) {
+    const result = await suggestOne(req.body || {});
+    if (!result) return res.status(400).json({ error: 'Titre ou catégories invalides' });
+    res.json(result);
+  }
+
+  /**
+   * POST /api/suggest/batch { items: [{ title, categories }] } (1 à 50) → { results },
+   * dans le même ordre, traités l'un après l'autre (A-10). Chaque résultat a la forme
+   * d'une réponse de POST /api/suggest ; un item en échec rend `{ suggestions: [] }`.
+   */
+  async function suggestBatch(req, res) {
+    const items = req.body?.items;
+    if (!Array.isArray(items) || items.length < 1 || items.length > MAX_BATCH) {
+      return res.status(400).json({ error: `items doit être une liste de 1 à ${MAX_BATCH} vidéos` });
+    }
+    const results = [];
+    for (const item of items) {
+      try {
+        const result = item && typeof item === 'object' ? await suggestOne({ title: item.title, categories: item.categories ?? [] }) : null;
+        results.push(result ?? { suggestions: [] });
+      } catch (error) {
+        log('Aide au nommage (lot) : échec d’un item :', error?.message || error);
+        results.push({ suggestions: [] });
+      }
+    }
+    res.json({ results });
   }
 
   function status(req, res) {
     res.json({ ai: aiAvailable() });
   }
 
-  return { suggest, status };
+  return { suggest, suggestBatch, status };
 }

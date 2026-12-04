@@ -26,6 +26,8 @@ interface YouTubePlayerProps {
   shouldPause?: boolean
   onMediaReady?: () => void
   onMediaStart?: () => void
+  /** L'extrait ne se lit pas (vidéo retirée, privée, intégration refusée) : A-08 */
+  onMediaError?: (code: number) => void
   onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   startTime?: number // Timestamp serveur pour synchroniser le démarrage
   startSeconds?: number // Point de départ de l'extrait dans la vidéo (secondes)
@@ -56,6 +58,7 @@ export default function YouTubePlayer({
   shouldPause = false,
   onMediaReady,
   onMediaStart,
+  onMediaError,
   onRevealVideoStart,
   timeLimit,
   startSeconds = 0,
@@ -112,8 +115,8 @@ export default function YouTubePlayer({
   }
   const mutedRef = useRef(muted)
   mutedRef.current = muted
-  const callbacksRef = useRef({ onMediaReady, onMediaStart, onRevealVideoStart })
-  callbacksRef.current = { onMediaReady, onMediaStart, onRevealVideoStart }
+  const callbacksRef = useRef({ onMediaReady, onMediaStart, onRevealVideoStart, onMediaError })
+  callbacksRef.current = { onMediaReady, onMediaStart, onRevealVideoStart, onMediaError }
 
   // Signale le début de la vidéo en phase reveal (une seule fois par reveal)
   const notifyRevealVideoStart = () => {
@@ -185,6 +188,7 @@ export default function YouTubePlayer({
         onError: (event: YT.OnErrorEvent) => {
           console.error('YouTube Player Error:', event.data)
           setPlaybackError(true)
+          callbacksRef.current.onMediaError?.(Number(event.data))
           // Même en cas d'erreur, signaler que le média est "prêt" pour ne pas bloquer
           callbacksRef.current.onMediaReady?.()
         },

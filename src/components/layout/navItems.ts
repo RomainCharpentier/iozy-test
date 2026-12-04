@@ -33,7 +33,6 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Packs',
     icon: Library,
     activeWhen: (p) => p.startsWith('/packs'),
-    editorOnly: true,
   },
 ]
 

@@ -114,6 +114,8 @@ export default function SalonPage() {
         }}
         onRoomCreated={(startedCode) => updateGameState({ roomCode: startedCode, stage: 'game' })}
         onCategoriesChange={(next) => updateGameState({ categories: next })}
+        initialPacks={gameState.packs}
+        onPacksChange={(next) => updateGameState({ packs: next })}
         onBack={leave}
       />
     )

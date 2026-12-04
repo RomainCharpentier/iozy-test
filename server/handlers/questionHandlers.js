@@ -7,12 +7,15 @@ import {
   addQuestion,
   replaceQuestion,
   deleteQuestion,
+  takeQuestion,
   saveQuestions,
   CorruptedQuestionsFileError,
   InvalidQuestionsDataError,
   QuestionNotFoundError,
   QuestionConflictError
 } from '../infrastructure/questionRepository.js';
+import { addToTrash, removeFromTrash } from '../infrastructure/trashRepository.js';
+import { questionKey } from '../domain/bank.js';
 
 /**
  * Réponse d'erreur commune : 400 pour des données invalides,
@@ -152,7 +155,9 @@ export async function updateQuestion(req, res) {
 }
 
 /**
- * DELETE /api/questions/:id - Supprime une question
+ * DELETE /api/questions/:id - Supprime une question.
+ * Avec `?category` : la retire de ce thème seulement. Sans : la retire de tous ses thèmes
+ * et la met à la corbeille (A-09.3), écrite avant la banque ; `trashed` le dit.
  */
 export async function removeQuestion(req, res) {
   try {
@@ -163,9 +168,15 @@ export async function removeQuestion(req, res) {
       return res.status(400).json({ error: 'ID de question requis' });
     }
     
-    // category est optionnel maintenant (suppression complète si non fourni)
-    await deleteQuestion(id, category);
-    res.json({ success: true });
+    if (category) {
+      await deleteQuestion(id, category);
+      return res.json({ success: true });
+    }
+    const taken = await takeQuestion(id, {
+      beforeWrite: question => addToTrash(questionKey(question), question),
+      onWriteError: question => removeFromTrash(questionKey(question))
+    });
+    res.json({ success: true, trashed: taken !== null });
   } catch (error) {
     console.error('Erreur lors de la suppression de la question:', error);
     if (error instanceof CorruptedQuestionsFileError) {

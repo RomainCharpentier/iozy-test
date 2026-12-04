@@ -35,6 +35,7 @@ interface QuestionCardProps {
   shouldPause?: boolean
   onMediaReady?: () => void
   onMediaStart?: () => void // Appelé quand le média commence vraiment à jouer
+  onMediaError?: () => void // L'extrait ne se lit pas : signalé au serveur (A-08)
   onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   waitingForGo?: boolean
   gameStep?: string // loading, ready, starting, playing
@@ -76,6 +77,7 @@ export default function QuestionCard({
   shouldPause = false,
   onMediaReady,
   onMediaStart,
+  onMediaError,
   onRevealVideoStart,
   waitingForGo = false,
   gameStep = 'loading',
@@ -427,6 +429,7 @@ export default function QuestionCard({
                       onMediaStart()
                     }
                   }}
+                  onMediaError={onMediaError}
                   startTime={startTime}
                   startSeconds={getQuestionStartTime(question)}
                   startFraction={question.startFraction}

@@ -340,7 +340,9 @@ export function getRoomPreview(room) {
       categories: room.categories,
       defaultTimeLimit: room.defaultTimeLimit,
       questionCount: room.lobbyQuestionCount ?? null,
-      rules: room.rules ?? null
+      rules: room.rules ?? null,
+      // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
+      packs: room.packs ?? []
     }
   };
 }
@@ -389,7 +391,9 @@ export function getRoomState(room) {
       defaultTimeLimit: room.defaultTimeLimit,
       // Réglés par l'hôte dans le salon (room:settings), lus par les invités (A-06)
       questionCount: room.lobbyQuestionCount ?? null,
-      rules: room.rules ?? null
+      rules: room.rules ?? null,
+      // Packs choisis (N-01) : noms lus au moment du réglage ; [] = les thèmes
+      packs: room.packs ?? []
     },
     game: getPublicGame(room), // { questionIndex, startedAt, durationMs, answeredPlayers, ... }
     // Classement de la soirée (N-07), cumulé sur les parties du salon

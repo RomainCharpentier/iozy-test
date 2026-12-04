@@ -7,6 +7,7 @@ import { createExpressApp } from './config/server.js';
 import { createSocketServer } from './config/socket.js';
 import { setupRoomHandlers } from './handlers/roomHandlers.js';
 import { setupGameHandlers } from './handlers/gameHandlers.js';
+import { startLinkChecks } from './infrastructure/linkCheckRunner.js';
 
 /** '' pour la racine ; sinon un seul `/` devant, aucun derrière : `test`, `/test/` et `/test` valent `/test`. */
 function normaliserPrefixe(valeur) {
@@ -41,3 +42,6 @@ httpServer.listen(PORT, () => {
     console.log(`🚀 Serveur démarré sur le port ${PORT}${basePath ? ` sous ${basePath}` : ''}`);
     console.log(`📡 Socket.io prêt pour les connexions`);
 });
+
+// Contrôle des liens YouTube (A-08) : LINK_CHECK_INTERVAL_HOURS (24 ; 0 = coupé)
+startLinkChecks();

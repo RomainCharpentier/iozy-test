@@ -19,6 +19,8 @@ interface GameState {
   role?: 'host' | 'guest'
   /** Au salon ou en partie, sous la même adresse `/salon/:code` (la coquille s'efface en partie) */
   stage?: 'lobby' | 'game'
+  /** Packs joués (N-01) : quand il y en a, le serveur tire dans les packs, pas par thèmes */
+  packs?: { id: string; name: string }[]
 }
 
 interface GameContextType {

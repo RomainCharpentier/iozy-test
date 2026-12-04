@@ -35,6 +35,7 @@ interface RoundScreenProps {
   onSkipVote: () => void
   onMediaReady?: () => void
   onMediaStart?: () => void
+  onMediaError?: () => void
   onRevealVideoStart?: () => void
   speed?: SpeedRound
   revealDurationSeconds?: number
@@ -70,6 +71,7 @@ export default function RoundScreen({
   onSkipVote,
   onMediaReady,
   onMediaStart,
+  onMediaError,
   onRevealVideoStart,
   speed,
   revealDurationSeconds,
@@ -86,6 +88,7 @@ export default function RoundScreen({
         players={players}
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
+        onMediaError={onMediaError}
         onRevealVideoStart={onRevealVideoStart}
         waitingForGo={waitingForGo}
         gameStep={gameStep}

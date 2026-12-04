@@ -25,12 +25,9 @@ describe('les destinations de l’app', () => {
 
 /** A-12 : l'entrée « Éditeur » n'apparaît que pour qui peut éditer la banque. */
 describe('visibleNavItems', () => {
-  it('cache l’éditeur tant que le serveur n’a pas dit oui', () => {
-    expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(['Jouer'])
-    expect(visibleNavItems(false).map((i) => i.label)).toEqual(['Jouer'])
-  })
-
-  it('montre l’éditeur à qui peut éditer', () => {
+  it('montre les packs à tous (la bibliothèque ne donne aucune réponse, phase 5)', () => {
+    expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(['Jouer', 'Packs'])
+    expect(visibleNavItems(false).map((i) => i.label)).toEqual(['Jouer', 'Packs'])
     expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Packs'])
   })
 })

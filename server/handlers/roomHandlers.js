@@ -31,6 +31,8 @@ import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { maybeStartQuestion, emitGuessState } from './gameHandlers.js';
 import { normalizeRules, CLASSIC_RULES } from '../domain/round.js';
+import { isValidPackIds, normalizePackIds, packLabels } from '../domain/pack.js';
+import { loadPacks } from '../infrastructure/packRepository.js';
 import {
   withPayload,
   sendInvalidPayload,
@@ -273,11 +275,24 @@ export function setupRoomHandlers(socket, io) {
 
   // Réglages du salon par l'hôte, avant la partie (A-06) : les invités lisent les
   // règles, le nombre d'extraits et les thèmes avant le premier extrait
-  socket.on('room:settings', withPayload(socket, 'room:settings', ({ roomCode, rules, questionCount, categories, defaultTimeLimit }) => {
+  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, packIds }) => {
     const safeRules = rules == null ? undefined : normalizeRules(rules, CLASSIC_RULES);
-    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories)) {
+    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || !isValidPackIds(packIds)) {
       sendInvalidPayload(socket);
       return;
+    }
+    // Packs choisis (N-01) : leurs noms sont lus maintenant et retenus dans le salon
+    let packLabelList = null;
+    if (Array.isArray(packIds) && packIds.length > 0) {
+      try {
+        packLabelList = packLabels(await loadPacks(), normalizePackIds(packIds));
+      } catch (error) {
+        console.error('[room:settings] Packs illisibles', error);
+        sendError(socket, 'PACKS_UNAVAILABLE', 'Les packs sont illisibles pour le moment');
+        return;
+      }
+    } else if (Array.isArray(packIds)) {
+      packLabelList = [];
     }
     const room = roomRepository.get(roomCode);
     if (!room) {
@@ -296,6 +311,10 @@ export function setupRoomHandlers(socket, io) {
     const chosen = normalizeCategoryList(categories);
     if (chosen) room.categories = chosen;
     if (defaultTimeLimit !== undefined) room.defaultTimeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
+    if (packLabelList) {
+      room.packs = packLabelList;
+      room.packIds = packLabelList.map(pack => pack.id);
+    }
     room.updatedAt = Date.now();
     roomRepository.update(roomCode, room);
     broadcastRoomState(io, roomCode, room);

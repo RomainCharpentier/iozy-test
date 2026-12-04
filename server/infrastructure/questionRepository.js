@@ -10,6 +10,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { randomUUID } from 'node:crypto';
 import { isValidDuration, isValidEndTime, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
 import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
 import { ALIASES_MAX, ALIAS_MAX_LENGTH, isValidAliases } from '../domain/questionAliases.js';
@@ -200,9 +201,12 @@ export async function loadQuestions() {
 }
 
 /**
- * Écrit le fichier de manière atomique (tmp + rename)
+ * Écrit le fichier de manière atomique (tmp + rename), après avoir donné un id
+ * aux questions qui n'en ont pas
  */
 async function writeQuestionsFile(questionsData) {
+  // Toute question écrite a un identifiant (A-09.2)
+  assignMissingIds(questionsData);
   const file = getQuestionsFile();
   await fs.mkdir(path.dirname(file), { recursive: true });
   const tmpFile = `${file}.${process.pid}.${Date.now()}.tmp`;
@@ -231,8 +235,63 @@ export async function saveQuestions(questionsData) {
 }
 
 /**
- * Range une question dans chacune de ses catégories (en mémoire) : remplace celle qui a le
- * même mediaUrl (ou le même id s'il est défini), sinon l'ajoute. Crée les catégories absentes.
+ * Erreur levée quand on restaure une question dont l'identifiant est déjà dans la banque
+ */
+export class QuestionExistsError extends Error {
+  constructor(questionId) {
+    super(`Une question porte déjà cet identifiant : ${questionId}`);
+    this.name = 'QuestionExistsError';
+  }
+}
+
+function hasId(question) {
+  return question?.id != null && question.id !== '';
+}
+
+/** La plage d'un extrait : même vidéo, même début, même fin = même question (A-09.2). */
+function rangeKey(question) {
+  return `${question?.mediaUrl ?? ''}\u0000${question?.startTime ?? ''}\u0000${question?.endTime ?? ''}`;
+}
+
+/**
+ * Donne un identifiant aux questions qui n'en ont pas (anciens fichiers), en mémoire :
+ * le même dans toutes leurs catégories (même plage = même question). Appelée à chaque
+ * écriture ; aucune migration au démarrage.
+ */
+function assignMissingIds(questionsData) {
+  const idsByRange = new Map();
+  for (const list of Object.values(questionsData)) {
+    if (!Array.isArray(list)) continue;
+    for (let i = 0; i < list.length; i++) {
+      const question = list[i];
+      if (hasId(question)) continue;
+      const key = rangeKey(question);
+      if (!idsByRange.has(key)) idsByRange.set(key, randomUUID());
+      list[i] = { ...question, id: idsByRange.get(key) };
+    }
+  }
+  return questionsData;
+}
+
+/**
+ * Le prédicat qui reconnaît une question à partir d'un identifiant donné par le client :
+ * par id si une question porte cet id ; sinon le mediaUrl reste un alias (anciennes
+ * questions sans id). null si rien ne correspond.
+ */
+function matcherFor(questionsData, questionId) {
+  const all = Object.values(questionsData).flatMap(list => (Array.isArray(list) ? list : []));
+  if (all.some(q => q.id === questionId)) return q => q.id === questionId;
+  const byUrl = all.find(q => q.mediaUrl === questionId);
+  if (!byUrl) return null;
+  // Alias : on vise la première question de cette vidéo (pas toutes ses plages)
+  if (hasId(byUrl)) return q => q.id === byUrl.id;
+  const key = rangeKey(byUrl);
+  return q => !hasId(q) && rangeKey(q) === key;
+}
+
+/**
+ * Range une question (qui a un id) dans chacune de ses catégories (en mémoire) : remplace
+ * celle qui a le même id, sinon l'ajoute. Crée les catégories absentes.
  */
 function putQuestion(questionsData, question, categories) {
   for (const category of categories) {
@@ -240,9 +299,7 @@ function putQuestion(questionsData, question, categories) {
       questionsData[category] = [];
     }
     const list = questionsData[category];
-    const existingIndex = list.findIndex(
-      q => q.mediaUrl === question.mediaUrl || (question.id != null && q.id === question.id)
-    );
+    const existingIndex = list.findIndex(q => q.id === question.id);
 
     if (existingIndex >= 0) {
       list[existingIndex] = question;
@@ -253,45 +310,56 @@ function putQuestion(questionsData, question, categories) {
 }
 
 /**
- * Retire une question (par id ou mediaUrl) des catégories données, en mémoire.
- * Retourne true si au moins une occurrence a été retirée.
+ * Retire les questions reconnues par `matches` des catégories données, en mémoire.
+ * Retourne la liste des catégories d'où une occurrence a été retirée.
  */
-function removeQuestion(questionsData, questionId, categories) {
-  const matches = q => q.id === questionId || q.mediaUrl === questionId;
-  let removed = false;
+function removeMatching(questionsData, matches, categories) {
+  const removedFrom = [];
   for (const cat of categories) {
     const list = questionsData[cat];
     if (!Array.isArray(list)) continue;
     const filtered = list.filter(q => !matches(q));
     if (filtered.length !== list.length) {
       questionsData[cat] = filtered;
-      removed = true;
+      removedFrom.push(cat);
     }
   }
-  return removed;
+  return removedFrom;
 }
 
 /**
  * Ajoute (ou met à jour) une question dans chacune de ses catégories.
- * Crée les catégories absentes du fichier.
+ * Sans id, elle en reçoit un, sauf si une question de même plage (mediaUrl, startTime,
+ * endTime) existe : elle la remplace et garde son id. Plusieurs plages d'une même vidéo
+ * sont donc des questions distinctes. Crée les catégories absentes du fichier.
  */
 export async function addQuestion(question) {
   const categories = toCategoryList(question.category);
   assertValidStartTime(question);
 
   return withWriteLock(async () => {
-    const questionsData = await loadQuestions();
-    const saved = stamp(question);
+    const questionsData = assignMissingIds(await loadQuestions());
+    let id = hasId(question) ? question.id : null;
+    if (id === null) {
+      const key = rangeKey(question);
+      const sameRange = Object.values(questionsData)
+        .flatMap(list => (Array.isArray(list) ? list : []))
+        .find(q => rangeKey(q) === key);
+      id = sameRange?.id ?? randomUUID();
+    }
+    const saved = stamp({ ...question, id });
     putQuestion(questionsData, saved, categories);
     await writeQuestionsFile(questionsData);
     return saved;
   });
 }
 
-/** La version enregistrée d'une question (par id ou mediaUrl), ou null. */
+/** La version enregistrée d'une question (par id, ou mediaUrl pour une ancienne), ou null. */
 function findQuestion(questionsData, questionId) {
+  const matches = matcherFor(questionsData, questionId);
+  if (!matches) return null;
   for (const list of Object.values(questionsData)) {
-    const found = Array.isArray(list) ? list.find(q => q.id === questionId || q.mediaUrl === questionId) : null;
+    const found = Array.isArray(list) ? list.find(matches) : null;
     if (found) return found;
   }
   return null;
@@ -301,7 +369,8 @@ function findQuestion(questionsData, questionId) {
  * Remplace une question existante par sa nouvelle version, en une seule écriture :
  * retirée de toutes ses catégories puis rangée dans les nouvelles. Rien n'est écrit si
  * la question n'existe pas (QuestionNotFoundError) ou si la nouvelle version est invalide,
- * donc une modification ne peut jamais perdre la question.
+ * donc une modification ne peut jamais perdre la question. Sans id, la nouvelle version
+ * garde celui de la question remplacée.
  */
 export async function replaceQuestion(questionId, question) {
   const categories = toCategoryList(question.category);
@@ -316,8 +385,10 @@ export async function replaceQuestion(questionId, question) {
     if (current.updatedAt && question.updatedAt !== current.updatedAt) {
       throw new QuestionConflictError(questionId, current);
     }
-    removeQuestion(questionsData, questionId, Object.keys(questionsData));
-    const saved = stamp(question);
+    assignMissingIds(questionsData);
+    const currentId = findQuestion(questionsData, questionId).id;
+    removeMatching(questionsData, q => q.id === currentId, Object.keys(questionsData));
+    const saved = stamp({ ...question, id: hasId(question) ? question.id : currentId });
     putQuestion(questionsData, saved, categories);
     await writeQuestionsFile(questionsData);
     return saved;
@@ -333,14 +404,64 @@ export async function replaceQuestion(questionId, question) {
 export async function deleteQuestion(questionId, category) {
   return withWriteLock(async () => {
     const questionsData = await loadQuestions();
+    const matches = matcherFor(questionsData, questionId);
+    if (!matches) return false;
     const targetCategories = category
       ? (Array.isArray(category) ? category : [category])
       : Object.keys(questionsData);
-    const removed = removeQuestion(questionsData, questionId, targetCategories);
+    const removed = removeMatching(questionsData, matches, targetCategories).length > 0;
 
     if (removed) {
-      await writeQuestionsFile(questionsData);
+      await writeQuestionsFile(assignMissingIds(questionsData));
     }
     return removed;
+  });
+}
+
+/**
+ * Retire une question de tous ses thèmes (A-09.3, corbeille) et la rend, avec
+ * `category` = l'union de ses thèmes ; null si elle n'existe pas. `beforeWrite(question)`
+ * est attendu avant l'écriture de la banque : la corbeille est écrite d'abord, une
+ * suppression ne peut donc pas perdre la question. Si l'écriture de la banque échoue,
+ * `onWriteError(question)` est appelé (retirer l'entrée de la corbeille).
+ */
+export async function takeQuestion(questionId, { beforeWrite = async () => {}, onWriteError = async () => {} } = {}) {
+  return withWriteLock(async () => {
+    const questionsData = assignMissingIds(await loadQuestions());
+    const found = findQuestion(questionsData, questionId);
+    if (!found) return null;
+    const removedFrom = removeMatching(questionsData, q => q.id === found.id, Object.keys(questionsData));
+    const taken = { ...found, category: removedFrom };
+    await beforeWrite(taken);
+    try {
+      await writeQuestionsFile(questionsData);
+    } catch (error) {
+      await onWriteError(taken).catch(() => {});
+      throw error;
+    }
+    return taken;
+  });
+}
+
+/**
+ * Remet une question (sortie de la corbeille) dans ses thèmes, sans changer son id.
+ * QuestionExistsError si une question de même id est déjà dans la banque.
+ */
+export async function restoreQuestion(question) {
+  const categories = toCategoryList(question.category);
+  assertValidStartTime(question);
+
+  return withWriteLock(async () => {
+    const questionsData = assignMissingIds(await loadQuestions());
+    const id = hasId(question) ? question.id : null;
+    const all = Object.values(questionsData).flatMap(list => (Array.isArray(list) ? list : []));
+    // Ancienne entrée sans id (gardée par son mediaUrl) : même plage = déjà là
+    if (all.some(q => (id !== null ? q.id === id : rangeKey(q) === rangeKey(question)))) {
+      throw new QuestionExistsError(id ?? question.mediaUrl);
+    }
+    const saved = stamp({ ...question, id: id ?? randomUUID() });
+    putQuestion(questionsData, saved, categories);
+    await writeQuestionsFile(questionsData);
+    return saved;
   });
 }

@@ -13,7 +13,8 @@ import { IozyAccountProvider } from '@/lib/account/IozyAccount'
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
 const InvitePage = lazy(() => import('@/pages/InvitePage/InvitePage'))
 const SalonPage = lazy(() => import('@/pages/SalonPage/SalonPage'))
-const EditorPage = lazy(() => import('@/pages/EditorPage/EditorPage'))
+const PacksPage = lazy(() => import('@/pages/PacksPage/PacksPage'))
+const PackPage = lazy(() => import('@/pages/PacksPage/PackPage'))
 const VideoImportPage = lazy(() => import('@/pages/EditorPage/VideoImportPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage/SettingsPage'))
 
@@ -95,8 +96,12 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/rejoindre/:code" element={<InvitePage />} />
                 <Route path="/salon/:code" element={<SalonPage />} />
-                <Route path="/packs" element={<EditorPage />} />
+                <Route path="/packs" element={<PacksPage section="packs" />} />
+                <Route path="/packs/banque" element={<PacksPage section="bank" />} />
+                <Route path="/packs/a-verifier" element={<PacksPage section="health" />} />
+                <Route path="/packs/corbeille" element={<PacksPage section="trash" />} />
                 <Route path="/packs/importer" element={<VideoImportPage />} />
+                <Route path="/packs/:id" element={<PackPage />} />
                 <Route path="/reglages" element={<SettingsPage />} />
                 {/* Anciennes adresses */}
                 <Route path="/username" element={<Navigate to="/" replace />} />
@@ -104,7 +109,7 @@ function App() {
                 <Route path="/room/create" element={<Navigate to="/" replace />} />
                 <Route path="/room/join" element={<LegacyJoinRedirect />} />
                 <Route path="/game" element={<LegacyGameRedirect />} />
-                <Route path="/editor" element={<Navigate to="/packs" replace />} />
+                <Route path="/editor" element={<Navigate to="/packs/banque" replace />} />
                 <Route
                   path="/editor/import-video"
                   element={<LegacyEditorImportRedirect />}

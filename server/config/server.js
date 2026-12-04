@@ -13,6 +13,9 @@ import { createWriteGuard } from './writeGuard.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions } from '../handlers/bankHandlers.js';
 import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
+import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
+import { listPacks, getPack, createPackHandler, updatePackHandler, deletePackHandler } from '../handlers/packHandlers.js';
+import { createLinkHandlers } from '../handlers/linkHandlers.js';
 import { appVersion } from './version.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { getRoomPreview, normalizeRoomCodeInput } from '../domain/room.js';
@@ -26,12 +29,14 @@ import { isValidRoomCode } from '../handlers/validation.js';
  * @param writeGuard le middleware qui garde les écritures de la banque de
  *                  questions (injectable en test)
  * @param suggestHandlers l'aide au nommage des réponses (injectable en test)
+ * @param linkHandlers   le contrôle des liens (injectable en test : jamais YouTube)
  */
 export function createExpressApp({
   basePath = '',
   staticDir = null,
   writeGuard = createWriteGuard(),
   suggestHandlers = createSuggestHandlers(),
+  linkHandlers = createLinkHandlers(),
 } = {}) {
   const app = express();
 
@@ -70,6 +75,23 @@ export function createExpressApp({
   api.get('/review', writeGuard, getReview);
   api.delete('/review/:id', writeGuard, removeReviewItem);
 
+  // Corbeille des extraits (A-09.3) : DELETE /questions/:id sans ?category y met l'extrait
+  api.get('/trash', writeGuard, getTrash);
+  api.post('/trash/:id/restore', writeGuard, restoreTrashItem);
+  api.delete('/trash/:id', writeGuard, deleteTrashItem);
+
+  // Packs (N-01) : la liste est publique (nombres et thèmes), le reste réservé
+  api.get('/packs', listPacks);
+  api.get('/packs/:id', writeGuard, getPack);
+  api.post('/packs', writeGuard, createPackHandler);
+  api.put('/packs/:id', writeGuard, updatePackHandler);
+  api.delete('/packs/:id', writeGuard, deletePackHandler);
+
+  // Contrôle des liens (A-08)
+  api.get('/links', writeGuard, linkHandlers.list);
+  api.post('/links/check', writeGuard, linkHandlers.check);
+  api.delete('/links/:key', writeGuard, linkHandlers.remove);
+
   // Ce que le jeu peut lire sans voir une réponse
   api.get('/bank/summary', getBankSummary);
   api.get('/bank/suggestions', getBankSuggestions);
@@ -105,6 +127,8 @@ export function createExpressApp({
   // Aide au nommage (éditeur) : gardée comme une écriture, l'IA peut coûter
   api.get('/suggest/status', suggestHandlers.status);
   api.post('/suggest', writeGuard, suggestHandlers.suggest);
+  // Import en lot (A-10) : les vidéos d'une playlist, l'une après l'autre
+  if (suggestHandlers.suggestBatch) api.post('/suggest/batch', writeGuard, suggestHandlers.suggestBatch);
 
   // Profils
   api.get('/profile/:playerId', getProfileHandler);

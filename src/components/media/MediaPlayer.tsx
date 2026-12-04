@@ -17,6 +17,7 @@ interface MediaPlayerProps {
   shouldPause?: boolean
   onMediaReady?: () => void
   onMediaStart?: () => void // Appelé quand le média commence vraiment à jouer
+  onMediaError?: (code: number) => void // L'extrait YouTube ne se lit pas (A-08)
   onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   startTime?: number // Timestamp serveur pour synchroniser le démarrage
   startSeconds?: number // Point de départ de l'extrait dans le média (secondes), voir getQuestionStartTime
@@ -36,6 +37,7 @@ export default function MediaPlayer({
   shouldPause = false,
   onMediaReady,
   onMediaStart,
+  onMediaError,
   onRevealVideoStart,
   startTime,
   startSeconds = 0,
@@ -82,6 +84,7 @@ export default function MediaPlayer({
         shouldPause={shouldPause}
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
+        onMediaError={onMediaError}
         onRevealVideoStart={onRevealVideoStart}
         startTime={startTime}
         startSeconds={startSeconds}

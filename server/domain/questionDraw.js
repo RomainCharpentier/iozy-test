@@ -7,17 +7,17 @@
 const MAX_RESHUFFLE_ATTEMPTS = 20;
 
 /**
- * Clés d'identité d'une question : son id et son mediaUrl (si présents).
- * Deux questions partageant l'une de ces clés sont considérées comme identiques
- * (cas d'une question rangée dans plusieurs catégories).
+ * Clé d'identité d'une question (A-09.2) : son id s'il existe, sinon son mediaUrl
+ * (anciennes questions). Deux plages d'une même vidéo ont des ids différents et restent
+ * deux questions ; une question rangée dans plusieurs thèmes garde le même id et ne
+ * sort qu'une fois.
  */
 function questionKeys(question) {
-  const keys = [];
-  if (question && question.id != null && question.id !== '') keys.push(`id:${question.id}`);
+  if (question && question.id != null && question.id !== '') return [`id:${question.id}`];
   if (question && typeof question.mediaUrl === 'string' && question.mediaUrl !== '') {
-    keys.push(`url:${question.mediaUrl}`);
+    return [`url:${question.mediaUrl}`];
   }
-  return keys;
+  return [];
 }
 
 /**
@@ -34,7 +34,7 @@ export function shuffle(items, random = Math.random) {
 }
 
 /**
- * Retire les doublons (même id ou même mediaUrl), en gardant la première occurrence.
+ * Retire les doublons (même id, ou même mediaUrl sans id), en gardant la première occurrence.
  * Les entrées qui ne sont pas des objets sont ignorées.
  */
 export function dedupeQuestions(questions) {

@@ -34,13 +34,20 @@ describe('shuffle', () => {
 })
 
 describe('dedupeQuestions', () => {
-  test('retire les doublons par id ou par mediaUrl, garde la première occurrence', () => {
+  test('retire les doublons par id (ou mediaUrl sans id), garde la première occurrence', () => {
     const a = q('a', { category: 'animes' })
     const aBis = q('a', { category: 'jeux' })
-    const sameUrl = { id: 'autre', mediaUrl: a.mediaUrl, answer: 'x' }
     const b = q('b')
-    const result = dedupeQuestions([a, aBis, sameUrl, b, null, 42])
-    assert.deepStrictEqual(result, [a, b])
+    const legacy = { mediaUrl: 'https://youtu.be/legacy', answer: 'x' }
+    const legacyBis = { mediaUrl: 'https://youtu.be/legacy', answer: 'x', category: 'jeux' }
+    const result = dedupeQuestions([a, aBis, b, legacy, legacyBis, null, 42])
+    assert.deepStrictEqual(result, [a, b, legacy])
+  })
+
+  test('deux plages d’une même vidéo (ids différents) restent deux questions', () => {
+    const debut = { id: 'p1', mediaUrl: 'https://youtu.be/same', startTime: 0, endTime: 30 }
+    const fin = { id: 'p2', mediaUrl: 'https://youtu.be/same', startTime: 60, endTime: 90 }
+    assert.deepStrictEqual(dedupeQuestions([debut, fin, { ...debut }]), [debut, fin])
   })
 
   test('ne mute pas l’entrée', () => {

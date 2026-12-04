@@ -84,8 +84,6 @@ export default function EditorPage() {
 
   return (
     <>
-      <BackLink to="/" label="Jouer" />
-
       <div className={styles.editorContainer}>
         <div className={styles.editorTabs} role="tablist" aria-label="Sections de l'éditeur">
           <button

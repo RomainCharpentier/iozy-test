@@ -1,0 +1,91 @@
+/**
+ * Infrastructure - État des liens des extraits (A-08) :
+ * `{ [clé]: { status: 'ok'|'dead'|'reported', checkedAt, reports? } }`,
+ * clé = id de la question (ou son mediaUrl pour une ancienne). Rien de personnel :
+ * le nombre de signalements, pas qui les a faits.
+ * Fichier : `LINK_CHECKS_FILE` (tests), sinon `data/link-checks.json`.
+ */
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
+import { deadKeysOf } from '../domain/linkCheck.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_LINK_CHECKS_FILE = path.join(__dirname, '../../data/link-checks.json');
+
+export function getLinkChecksFile() {
+  return process.env.LINK_CHECKS_FILE || DEFAULT_LINK_CHECKS_FILE;
+}
+
+const withWriteLock = createWriteLock();
+
+function isChecks(data) {
+  return data !== null && typeof data === 'object' && !Array.isArray(data);
+}
+
+export async function loadLinkChecks() {
+  return readJsonFile(getLinkChecksFile(), {
+    empty: () => ({}),
+    isValid: isChecks,
+    label: 'Fichier du contrôle des liens illisible'
+  });
+}
+
+/**
+ * Enregistre les résultats d'une vérification : `{ [clé]: 'ok' | 'dead' }`.
+ * 'dead' remplace tout ; 'ok' ne retire pas un signalement de joueur (l'éditeur
+ * tranche), il remet seulement en état un extrait qui était mort.
+ */
+export function applyCheckResults(results, now = Date.now()) {
+  return withWriteLock(async () => {
+    const checks = await loadLinkChecks();
+    const checkedAt = new Date(now).toISOString();
+    for (const [key, status] of Object.entries(results)) {
+      const current = checks[key];
+      if (status === 'dead') {
+        checks[key] = { ...current, status: 'dead', checkedAt };
+      } else if (status === 'ok') {
+        checks[key] = current?.status === 'reported'
+          ? { ...current, checkedAt }
+          : { status: 'ok', checkedAt, ...(current?.reports ? { reports: current.reports } : {}) };
+      }
+    }
+    await writeJsonFile(getLinkChecksFile(), checks);
+    return checks;
+  });
+}
+
+/** Un joueur n'a pas pu lire l'extrait : 'reported' (+1), sans jamais rétrograder un 'dead'. */
+export function recordMediaReport(key, now = Date.now()) {
+  return withWriteLock(async () => {
+    const checks = await loadLinkChecks();
+    const current = checks[key];
+    const reports = (current?.reports ?? 0) + 1;
+    checks[key] = current?.status === 'dead'
+      ? { ...current, reports }
+      : { status: 'reported', checkedAt: new Date(now).toISOString(), reports };
+    await writeJsonFile(getLinkChecksFile(), checks);
+    return checks[key];
+  });
+}
+
+/** Retire une entrée (l'éditeur a réparé ou gardé l'extrait) ; false si absente. */
+export function deleteLinkCheck(key) {
+  return withWriteLock(async () => {
+    const checks = await loadLinkChecks();
+    if (!Object.hasOwn(checks, key)) return false;
+    delete checks[key];
+    await writeJsonFile(getLinkChecksFile(), checks);
+    return true;
+  });
+}
+
+/** Les clés mortes ; un fichier illisible ne bloque jamais le jeu (aucune exclusion). */
+export async function loadDeadKeys() {
+  try {
+    return deadKeysOf(await loadLinkChecks());
+  } catch (error) {
+    console.error('Contrôle des liens : fichier illisible, aucun extrait exclu', error.message);
+    return new Set();
+  }
+}

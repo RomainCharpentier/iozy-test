@@ -15,6 +15,8 @@ export interface RoomPreview {
     defaultTimeLimit?: number
     questionCount?: number | null
     rules?: GameRules | null
+    /** Packs choisis par l'hôte (N-01) */
+    packs?: { id: string; name: string }[]
   }
 }
 

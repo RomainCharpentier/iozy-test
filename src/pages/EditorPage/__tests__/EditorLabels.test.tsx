@@ -134,12 +134,12 @@ describe("Libellés de l'éditeur", () => {
             path="/"
             element={<QuestionEditor questions={[question]} onSave={vi.fn()} onClose={vi.fn()} />}
           />
-          <Route path="/editor/import-video" element={<LocationProbe />} />
+          <Route path="/packs/importer" element={<LocationProbe />} />
         </Routes>
       </MemoryRouter>
     )
     fireEvent.click(await screen.findByTitle('Modifier'))
-    expect((await screen.findByTestId('probe')).textContent).toBe('/editor/import-video?edit=a')
+    expect((await screen.findByTestId('probe')).textContent).toBe('/packs/importer?edit=a')
   })
 })
 

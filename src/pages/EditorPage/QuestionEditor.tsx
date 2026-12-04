@@ -8,8 +8,7 @@ import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/
 import { formatTimecode, isValidStartTime } from '@/utils/timecode'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
-import ConfirmDialog from '@/components/common/ConfirmDialog'
-import ReviewQueue from '@/components/editor/ReviewQueue'
+import { questionKey, restoreFromTrash } from '@/services/packService'
 
 interface QuestionEditorProps {
   questions: Question[]
@@ -30,15 +29,6 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
   const [currentPage, setCurrentPage] = useState<number>(1)
   const questionsPerPage = 20
   const [categories, setCategories] = useState<CategoryInfo[]>([])
-  const [confirmDialog, setConfirmDialog] = useState<{
-    isOpen: boolean
-    message: string
-    onConfirm: () => void
-  }>({
-    isOpen: false,
-    message: '',
-    onConfirm: () => {},
-  })
 
   // Chaque écriture part question par question (suppression, modification sur la page
   // d'ajout) : la liste n'écrit jamais la banque entière (A-09), un autre onglet ne
@@ -164,7 +154,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
       toast.error('Question introuvable')
       return
     }
-    navigate(`/editor/import-video?edit=${encodeURIComponent(question.id || question.mediaUrl)}`)
+    navigate(`/packs/importer?edit=${encodeURIComponent(question.id || question.mediaUrl)}`)
   }
 
   const handleDelete = async (index: number) => {
@@ -174,36 +164,35 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
       return
     }
 
-    const handleConfirm = async () => {
-      try {
-        const questionId = question.id || question.mediaUrl
-        // Suppression de toutes les catégories, comme dans la liste locale
-        await QuestionService.deleteQuestion(questionId)
-
-        const newQuestions = localQuestions.filter(
-          (q) => (q.id && question.id && q.id !== question.id) || q.mediaUrl !== question.mediaUrl
-        )
-        setLocalQuestions(newQuestions)
-        toast.success('Question supprimée avec succès')
-      } catch (error) {
-        console.error('Erreur lors de la suppression:', error)
-        const errorMessage =
-          error instanceof Error
-            ? error.message.includes('Failed to fetch')
-              ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
-              : error.message
-            : 'Erreur inconnue lors de la suppression'
-        toast.error(`Erreur lors de la suppression: ${errorMessage}`)
-      } finally {
-        setConfirmDialog({ isOpen: false, message: '', onConfirm: () => {} })
-      }
+    // Sans « Êtes-vous sûr ? » : l'extrait part à la corbeille, « Annuler » le remet (A-09)
+    const key = questionKey(question)
+    try {
+      await QuestionService.deleteQuestion(key)
+      setLocalQuestions((list) => list.filter((q) => questionKey(q) !== key))
+      toast(`« ${question.answer} » est dans la corbeille (30 jours).`, {
+        action: {
+          label: 'Annuler',
+          onClick: async () => {
+            try {
+              const restored = await restoreFromTrash(key)
+              setLocalQuestions((list) => [...list, restored])
+              toast.success(`« ${question.answer} » est revenu.`)
+            } catch {
+              toast.error('Impossible de le remettre : ouvre la corbeille.')
+            }
+          },
+        },
+      })
+    } catch (error) {
+      console.error('Erreur lors de la suppression:', error)
+      const errorMessage =
+        error instanceof Error
+          ? error.message.includes('Failed to fetch')
+            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
+            : error.message
+          : 'Erreur inconnue lors de la suppression'
+      toast.error(`Erreur lors de la suppression: ${errorMessage}`)
     }
-
-    setConfirmDialog({
-      isOpen: true,
-      message: `Êtes-vous sûr de vouloir supprimer la question "${question.answer}" ?`,
-      onConfirm: handleConfirm,
-    })
   }
 
   const getCategoryLabel = (category: Category | Category[]) => {
@@ -239,24 +228,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
 
   return (
     <>
-      <ConfirmDialog
-        isOpen={confirmDialog.isOpen}
-        message={confirmDialog.message}
-        confirmText="Supprimer"
-        cancelText="Annuler"
-        onConfirm={confirmDialog.onConfirm}
-        onCancel={() => setConfirmDialog({ isOpen: false, message: '', onConfirm: () => {} })}
-        variant="danger"
-      />
       <div className={styles.editorPanel}>
-        <ReviewQueue
-          questions={localQuestions}
-          onQuestionSaved={(saved) =>
-            setLocalQuestions((list) =>
-              list.map((q) => ((q.id ?? q.mediaUrl) === (saved.id ?? saved.mediaUrl) ? saved : q))
-            )
-          }
-        />
         <div className={styles.panelHeader}>
           <h2>Questions</h2>
           {/* Le filtre par catégorie : une pastille par catégorie non vide, avec son nombre de
