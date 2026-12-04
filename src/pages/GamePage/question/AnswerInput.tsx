@@ -2,13 +2,14 @@ import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
 import { useState, useEffect, useId, useRef } from 'react'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { Check, SkipForward, Timer, X } from 'lucide-react'
+import { Check, CornerDownLeft, SkipForward, Timer, X } from 'lucide-react'
 import * as Popover from '@radix-ui/react-popover'
 import type { Player } from '@/lib/game/types'
 import { getPlayerId } from '@/utils/playerId'
 import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
-import { normalizeAnswer } from '@/utils/answerNormalization'
 import { SUGGESTION_MIN_CHARS, formatFoundAt } from '@/lib/game/rules'
+import { normalizeAnswer } from '@/utils/answerNormalization'
+import { matchRange, rankSuggestions } from '@/pages/GamePage/question/suggestionMatch'
 import AttemptsBadge from '@/pages/GamePage/question/AttemptsBadge'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
@@ -125,6 +126,72 @@ function RevealRows({ rows }: { rows: RevealRow[] }) {
   )
 }
 
+/** La suggestion, avec la partie qui correspond à la saisie en gras */
+function Highlighted({ text, typed }: { text: string; typed: string }) {
+  const range = matchRange(text, typed)
+  if (!range) return <>{text}</>
+  const [from, to] = range
+  return (
+    <>
+      {text.slice(0, from)}
+      <mark className={styles.suggestionMatch}>{text.slice(from, to)}</mark>
+      {text.slice(to)}
+    </>
+  )
+}
+
+type StatusTone = 'info' | 'pending' | 'miss' | 'found' | 'out' | 'saved'
+
+const essais = (n: number) => `${n} essai${n > 1 ? 's' : ''}`
+
+/**
+ * La ligne sous le champ pendant la devinette : comment répondre, ce que l'essai a donné,
+ * et ce qui se passe ensuite. Lue par les lecteurs d'écran à chaque changement.
+ */
+function guessStatus({
+  attempts,
+  saveStatus,
+  missed,
+  listOpen,
+}: {
+  attempts?: AnswerInputProps['attempts']
+  saveStatus: AnswerSaveStatus
+  missed: boolean
+  listOpen: boolean
+}): { tone: StatusTone; text: string } {
+  const locked = !!attempts && (attempts.target.found || attempts.target.attemptsLeft <= 0)
+  if (listOpen && !locked) {
+    return { tone: 'info', text: 'Entrée complète avec la suggestion · Échap garde ta saisie' }
+  }
+  if (attempts) {
+    const { target, pending } = attempts
+    if (target.found) {
+      const at = typeof target.atMs === 'number' ? ` en ${formatFoundAt(target.atMs)}` : ''
+      const pts =
+        typeof target.points === 'number'
+          ? ` · +${target.points} point${target.points > 1 ? 's' : ''}`
+          : ''
+      return { tone: 'found', text: `Trouvé${at}${pts}. Les autres cherchent encore.` }
+    }
+    if (pending) return { tone: 'pending', text: 'On vérifie…' }
+    const left = target.attemptsLeft
+    if (left <= 0) {
+      return { tone: 'out', text: 'Plus d’essai : la réponse arrive à la fin du chrono.' }
+    }
+    if (missed) return { tone: 'miss', text: `Pas ça. Encore ${essais(left)}.` }
+    return { tone: 'info', text: `Entrée pour proposer · ${essais(left)}` }
+  }
+  if (saveStatus === 'saved') {
+    return { tone: 'saved', text: 'Réponse enregistrée, modifiable jusqu’à la fin du chrono.' }
+  }
+  if (saveStatus === 'pending') return { tone: 'pending', text: 'Enregistrement…' }
+  return { tone: 'info', text: 'Ta réponse s’enregistre toute seule.' }
+}
+
+// Constante : un `[]` par défaut, neuf à chaque rendu, relancerait l'effet des suggestions
+// sans fin (il remet la liste à zéro, ce qui refait un rendu)
+const NO_SUGGESTIONS: string[] = []
+
 const POINT_WORDS: Record<number, string> = {
   1: 'Un',
   2: 'Deux',
@@ -138,10 +205,10 @@ export default function AnswerInput({
   onChange,
   onSubmit,
   disabled,
-  placeholder = 'Tapez votre réponse…',
+  placeholder = 'Ta réponse…',
   inputRef,
   saveStatus = 'empty',
-  suggestionPool = [],
+  suggestionPool = NO_SUGGESTIONS,
   isReveal = false,
   isCorrect,
   correctAnswer,
@@ -186,29 +253,14 @@ export default function AnswerInput({
       return
     }
 
-    // Même normalisation que la validation : sans accents, majuscules ni ponctuation
-    // (« pokemon » propose « Pokémon »). La saisie peut être n'importe où dans la réponse
-    // (« aruto » → « Naruto », « titans » → « L'Attaque des Titans ») ; classement :
-    // début de la réponse, puis début d'un mot, puis milieu d'un mot.
-    const searchTerm = normalizeAnswer(value)
-    const rank = (answer: string) => {
-      const normalized = normalizeAnswer(answer)
-      if (normalized.startsWith(searchTerm)) return 0
-      if (normalized.split(/[\s'-]+/).some((word) => word.startsWith(searchTerm))) return 1
-      return normalized.includes(searchTerm) ? 2 : -1
-    }
-    const matching = searchTerm
-      ? suggestionPool
-          .map((answer) => ({ answer, rank: rank(answer) }))
-          .filter(({ rank }) => rank >= 0)
-          .sort((a, b) => a.rank - b.rank)
-          .slice(0, 5)
-          .map(({ answer }) => answer)
-      : []
+    // « pokemon » propose « Pokémon », « aruto » → « Naruto » (suggestionMatch)
+    const matching = rankSuggestions(suggestionPool, value)
 
     setSuggestions(matching)
     setOpen(matching.length > 0 && value !== dismissedValue)
-    setSelectedIndex(-1)
+    // La première est présélectionnée : Entrée sur « Supe » propose « Super Mario Bros. »
+    // au lieu de gâcher un essai sur un mot coupé. Échap ferme la liste pour envoyer la saisie.
+    setSelectedIndex(matching.length > 0 ? 0 : -1)
   }, [value, suggestionPool, disabled, dismissedValue])
 
   // Scroll automatique vers la suggestion sélectionnée
@@ -229,20 +281,27 @@ export default function AnswerInput({
     setSelectedIndex(-1)
   }
 
-  // Choix d'une suggestion (clavier ou souris) : remplit le champ et l'envoie tout de
-  // suite ; le champ garde le focus et reste modifiable.
+  // Choix d'une suggestion (clavier ou souris) : complète le champ, SANS l'envoyer.
+  // On relit, puis Entrée (ou « Proposer ») envoie : en règle « rapidité », un essai
+  // ne part jamais d'un choix dans la liste fait trop vite.
   const chooseSuggestion = (suggestion: string) => {
     closeSuggestions(suggestion)
     onChange(suggestion)
-    onSubmit(suggestion)
   }
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (disabled) return
     if (e.key === 'Enter') {
       e.preventDefault()
-      if (open && selectedIndex >= 0 && suggestions[selectedIndex]) {
-        chooseSuggestion(suggestions[selectedIndex])
+      const picked = open && selectedIndex >= 0 ? suggestions[selectedIndex] : undefined
+      // La suggestion est déjà ce qui est tapé (« bleach » → « Bleach ») : rien à
+      // compléter, Entrée envoie
+      if (picked && normalizeAnswer(picked) !== normalizeAnswer(value)) {
+        chooseSuggestion(picked)
+      } else if (picked) {
+        closeSuggestions(picked)
+        onChange(picked)
+        onSubmit(picked)
       } else {
         closeSuggestions(value)
         onSubmit()
@@ -278,8 +337,15 @@ export default function AnswerInput({
     return () => window.clearTimeout(timeoutId)
   }, [shakeKey])
 
+  // Règle « rapidité » : trouvé, plus d'essai, dernier essai raté
+  const found = !isReveal && !!attempts?.target.found
+  const out = !isReveal && !!attempts && !attempts.target.found && attempts.target.attemptsLeft <= 0
+  const missed = !!attempts?.shakeKey && !attempts.target.found
   // Jamais de suggestions pendant le reveal
   const shouldOpen = open && suggestions.length > 0 && !isReveal && !disabled
+  const status = guessStatus({ attempts, saveStatus, missed, listOpen: shouldOpen })
+  // « Proposer » (règle rapidité) : visible tant qu'on peut encore essayer
+  const showPropose = !!attempts && !isReveal && !found && !out
   const hasAnswer = value.trim().length > 0
   // Résultat affiché au reveal : champ vide = pas de réponse, sinon juste ou faux
   const revealResult: RevealResult = !hasAnswer
@@ -351,7 +417,7 @@ export default function AnswerInput({
                 ? { marginBottom: `${3.4 + revealRows.length * 1.75}rem` }
                 : undefined
             }
-            className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''}`}
+            className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? styles.answerActionsMiss : ''}`}
             {...revealAnimation}
           >
             <div className={styles.inputWrapper}>
@@ -385,18 +451,17 @@ export default function AnswerInput({
                 }
                 autoComplete="off"
               />
-              {/* Indication permanente (lue avec le champ), pas d'annonce à chaque frappe */}
-              <span id={hintId} className={styles.visuallyHidden}>
-                {isReveal
-                  ? isCorrect === true
+              {/* Au reveal, le résultat est lu avec le champ ; pendant la devinette, la ligne
+                  d'état visible sous le champ porte cet identifiant */}
+              {isReveal && (
+                <span id={hintId} className={styles.visuallyHidden}>
+                  {isCorrect === true
                     ? 'Réponse correcte.'
                     : isCorrect === false
                       ? 'Réponse incorrecte.'
-                      : ''
-                  : attempts
-                    ? 'Entrée ou une suggestion pour proposer ta réponse : elle est jugée tout de suite, trois essais.'
-                    : 'Votre réponse est enregistrée automatiquement et reste modifiable jusqu’à la fin du temps.'}
-              </span>
+                      : ''}
+                </span>
+              )}
               {!isReveal && attempts && (
                 <AttemptsBadge target={attempts.target} pending={attempts.pending} />
               )}
@@ -422,6 +487,24 @@ export default function AnswerInput({
               )}
             </div>
             {extra}
+            {showPropose && (
+              <button
+                type="button"
+                className={styles.proposeBtn}
+                onClick={() => {
+                  closeSuggestions(value)
+                  onSubmit()
+                }}
+                // Le focus reste dans le champ : on retape tout de suite après un raté
+                onMouseDown={(e) => e.preventDefault()}
+                disabled={disabled || !hasAnswer || attempts?.pending}
+                data-testid="propose-button"
+              >
+                <CornerDownLeft size={16} aria-hidden="true" />
+                <span className={styles.proposeLabel}>Proposer</span>
+                <span className={styles.visuallyHidden}>ma réponse</span>
+              </button>
+            )}
             {showSkip && (
               <button
                 type="button"
@@ -457,6 +540,8 @@ export default function AnswerInput({
                     key={suggestion}
                     id={optionId(index)}
                     role="option"
+                    // Le surlignage coupe le texte en morceaux : le nom reste entier
+                    aria-label={suggestion}
                     aria-selected={index === selectedIndex}
                     className={`${styles.suggestion} ${index === selectedIndex ? styles.suggestionActive : ''}`}
                     onClick={() => chooseSuggestion(suggestion)}
@@ -466,7 +551,7 @@ export default function AnswerInput({
                       e.preventDefault()
                     }}
                   >
-                    {suggestion}
+                    <Highlighted text={suggestion} typed={value} />
                   </div>
                 ))}
               </div>
@@ -541,6 +626,17 @@ export default function AnswerInput({
             )}
           </motion.div>
         </Popover.Anchor>
+        {!isReveal && (
+          <p
+            id={hintId}
+            className={`${styles.status} ${styles[`status_${status.tone}`]}`}
+            aria-live="polite"
+            data-testid="answer-status"
+            data-tone={status.tone}
+          >
+            {status.text}
+          </p>
+        )}
       </div>
     </Popover.Root>
   )

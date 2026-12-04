@@ -217,18 +217,20 @@ describe('Réponse en ligne', () => {
     expect(screen.getByTestId('answer-status-saved')).toBeTruthy()
   })
 
-  it('suggestion choisie à la souris ou au clavier : envoyée, puis toujours modifiable', () => {
+  it('suggestion choisie à la souris ou au clavier : complète le champ, Entrée envoie', () => {
     startOnlineGame()
     type('Nan')
     fireEvent.click(screen.getByRole('option', { name: 'Nana' }))
     expect(input().value).toBe('Nana')
-    expect(answersSent()).toEqual(['Nana'])
     expect(input().readOnly).toBe(false)
+    fireEvent.keyDown(input(), { key: 'Enter' })
+    expect(answersSent()).toEqual(['Nana'])
 
     type('Nar')
-    fireEvent.keyDown(input(), { key: 'ArrowDown' })
     fireEvent.keyDown(input(), { key: 'Enter' })
     expect(input().value).toBe('Naruto')
+    expect(answersSent()).toEqual(['Nana'])
+    fireEvent.keyDown(input(), { key: 'Enter' })
     expect(answersSent()).toEqual(['Nana', 'Naruto'])
 
     type('Naruto Shippuden')

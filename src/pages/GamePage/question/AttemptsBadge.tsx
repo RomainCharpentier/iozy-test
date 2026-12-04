@@ -1,10 +1,10 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
-import { formatFoundAt, MAX_ATTEMPTS } from '@/lib/game/rules'
+import { MAX_ATTEMPTS } from '@/lib/game/rules'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
 /**
  * Règle « rapidité » (A-01) : où en est une cible (titre ou champ). Trois pastilles pour
- * les essais restants, « … » pendant le jugement, « 2,0 s · +114 » une fois trouvée.
+ * les essais restants, « … » pendant le jugement, « ✓ +114 » une fois trouvée.
  */
 export default function AttemptsBadge({
   target,
@@ -16,8 +16,8 @@ export default function AttemptsBadge({
   if (target.found) {
     return (
       <span className={`${styles.attempts} ${styles.attemptsFound}`} data-testid="attempts-found">
-        ✓ {typeof target.atMs === 'number' ? formatFoundAt(target.atMs) : ''}
-        {typeof target.points === 'number' ? ` · +${target.points}` : ''}
+        {/* Le détail (temps, points) est dans la ligne d'état sous le champ */}✓
+        {typeof target.points === 'number' ? ` +${target.points}` : ''}
       </span>
     )
   }

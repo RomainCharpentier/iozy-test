@@ -182,6 +182,44 @@
   color: var(--color-text-secondary);
 }
 
+/* « Proposer » : l'action principale de la manche, donc la seule en rose */
+.proposeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  margin: 0.375rem;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--iozy-accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    filter var(--transition-base),
+    opacity var(--transition-base);
+}
+
+.proposeBtn:hover:not(:disabled) {
+  filter: brightness(var(--hover-brightness));
+}
+
+.proposeBtn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Champ vide ou essai en cours de jugement */
+.proposeBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
 .skipIcon {
   display: inline-flex;
   line-height: 1;
@@ -199,6 +237,14 @@
   }
 
   .skipLabel {
+    display: none;
+  }
+
+  .proposeBtn {
+    padding: 0 var(--space-3);
+  }
+
+  .proposeLabel {
     display: none;
   }
 
@@ -262,6 +308,12 @@
 /* Suggestion choisie au clavier : surface plus marquée et trait rose à gauche. */
 .suggestionActive {
   background: var(--iozy-surface2);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.suggestion .suggestionMatch {
+  background: none;
   color: var(--text-primary);
   font-weight: 700;
 }
@@ -543,7 +595,7 @@
 
 /* Place réservée au badge d'essais (pastilles ou « 2,0 s · +114 ») */
 .inputWithAttempts {
-  padding-right: 9.5rem;
+  padding-right: 6rem;
 }
 
 .attempts {
@@ -590,6 +642,63 @@
 
 .inputFound {
   border-color: var(--success);
+}
+
+/* ---- États du champ pendant la devinette ---- */
+
+/* Trouvé : le champ passe au vert et se fige (les autres cherchent encore).
+   Sélecteurs doublés : ils passent devant le contour rose du focus. */
+.answerActions.answerActionsFound,
+.answerActions.answerActionsFound:has(.input:focus-visible) {
+  border-color: var(--success);
+  background: var(--success-alpha);
+
+  .input {
+    color: var(--text-primary);
+  }
+}
+
+/* Plus d'essai : le champ s'éteint */
+.answerActions.answerActionsOut,
+.answerActions.answerActionsOut:has(.input:focus-visible) {
+  border-color: var(--iozy-line);
+
+  .input {
+    color: var(--text-secondary);
+  }
+}
+
+/* Essai raté : le contour rougit le temps de la secousse */
+.answerActions.answerActionsMiss,
+.answerActions.answerActionsMiss:has(.input:focus-visible) {
+  border-color: var(--error);
+}
+
+/* Ligne d'état sous le champ : comment répondre, ce que l'essai a donné */
+.status {
+  min-height: 1.25rem;
+  margin: 0.375rem 0 0;
+  padding: 0 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status_miss {
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+.status_found {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.status_out {
+  color: var(--text-secondary);
 }
 
 /* Essai refusé : le champ tremble une fois */

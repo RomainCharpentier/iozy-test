@@ -20,7 +20,7 @@ describe('AttemptsBadge (règle rapidité)', () => {
     expect(screen.getByTestId('attempts-left').textContent).toContain('Plus d’essai')
   })
 
-  it('trouvé : le temps et les points', () => {
+  it('trouvé : les points (le temps est dans la ligne d’état)', () => {
     render(
       <AttemptsBadge
         target={{ attemptsLeft: 2, found: true, atMs: 2000, points: 114 }}
@@ -28,7 +28,7 @@ describe('AttemptsBadge (règle rapidité)', () => {
       />
     )
     const text = screen.getByTestId('attempts-found').textContent?.replace(/\s/g, ' ')
-    expect(text).toContain('2,0 s')
+    expect(text).toContain('✓')
     expect(text).toContain('+114')
   })
 })
