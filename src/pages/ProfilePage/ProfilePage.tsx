@@ -11,12 +11,18 @@ import { settingsService } from '@/services/settingsService'
 import {
   accountErrorOf,
   checkSignup,
+  loadProgress,
   PASSWORD_MIN,
   PSEUDO_MAX,
   type AccountError,
+  type AccountProgress,
+  type LookSlot,
 } from '@/services/accountService'
 import { DEFAULT_AVATAR, isAvatarChoice } from '@/utils/playerAvatar'
 import AvatarPicker from '@/components/common/AvatarPicker'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
+import ProgressSection from '@/pages/ProfilePage/ui/ProgressSection'
+import AvatarWorkshop from '@/pages/ProfilePage/ui/AvatarWorkshop'
 
 type Mode = 'login' | 'signup'
 
@@ -65,6 +71,10 @@ function AccountForm({ avatar }: { avatar: string }) {
         title={<span id="profile-account">Ton compte</span>}
         subtitle="Facultatif : ton pseudo, ton avatar et tes parties te suivent sur tous tes appareils."
       />
+      <p className={styles.pitch} data-testid="account-pitch">
+        Avec un compte, chaque partie rapporte de l’expérience : monte de niveau, décroche des
+        succès et débloque des personnages, des fonds, des cadres et des titres pour ton avatar.
+      </p>
       <div className={styles.modes} role="tablist" aria-label="Compte">
         <button
           type="button"
@@ -145,6 +155,26 @@ export default function ProfilePage() {
     return isAvatarChoice(current) ? current : DEFAULT_AVATAR
   })
   const [nameError, setNameError] = useState<string | null>(null)
+  const [progress, setProgress] = useState<AccountProgress | null>(null)
+
+  // La progression du compte : relue à chaque changement du compte (look, avatar, partie)
+  useEffect(() => {
+    if (!account) {
+      setProgress(null)
+      return
+    }
+    let alive = true
+    loadProgress()
+      .then((next) => {
+        if (alive) setProgress(next)
+      })
+      .catch(() => {
+        if (alive) setProgress(null)
+      })
+    return () => {
+      alive = false
+    }
+  }, [account])
 
   useEffect(() => {
     document.title = 'Profil · IozyTest'
@@ -169,6 +199,14 @@ export default function ProfilePage() {
       await update({ avatar: emoji })
     } catch (caught) {
       setAvatar(previous)
+      toast.error(accountErrorOf(caught).message)
+    }
+  }
+
+  const pickLook = async (slot: LookSlot, id: string) => {
+    try {
+      await update({ look: { [slot]: id } })
+    } catch (caught) {
       toast.error(accountErrorOf(caught).message)
     }
   }
@@ -201,11 +239,15 @@ export default function ProfilePage() {
   return (
     <div className={styles.page}>
       <header className={styles.identity}>
-        <span className={styles.bigAvatar} aria-hidden="true">
-          {avatar}
-        </span>
+        <PlayerAvatar
+          className={styles.bigAvatar}
+          avatar={avatar}
+          name={account?.pseudo || name}
+          look={account?.look}
+        />
         <div>
           <h1 className={styles.name}>{account?.pseudo || name.trim() || 'Joueur sans nom'}</h1>
+          {account?.look?.title && <p className={styles.lookTitle}>{account.look.title}</p>}
           <p className={styles.status} data-testid="profile-status">
             {account
               ? 'Connecté à ton compte IozyTest'
@@ -272,17 +314,28 @@ export default function ProfilePage() {
             </p>
           )}
         </form>
-        <div className={styles.field}>
-          <span id="profile-avatar" className={styles.label}>
-            Avatar
-          </span>
-          <AvatarPicker
-            value={avatar}
-            labelledBy="profile-avatar"
-            onPick={(emoji) => void pickAvatar(emoji)}
+        {account && progress ? (
+          <AvatarWorkshop
+            progress={progress}
+            avatar={avatar}
+            onPickAvatar={(emoji) => void pickAvatar(emoji)}
+            onPickLook={(slot, id) => void pickLook(slot, id)}
           />
-        </div>
+        ) : (
+          <div className={styles.field}>
+            <span id="profile-avatar" className={styles.label}>
+              Avatar
+            </span>
+            <AvatarPicker
+              value={avatar}
+              labelledBy="profile-avatar"
+              onPick={(emoji) => void pickAvatar(emoji)}
+            />
+          </div>
+        )}
       </section>
+
+      {account && progress && <ProgressSection progress={progress} />}
 
       {!account && <AccountForm avatar={avatar} />}
 

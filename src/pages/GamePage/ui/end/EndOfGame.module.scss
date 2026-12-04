@@ -612,3 +612,45 @@
     animation: none;
   }
 }
+
+/* ---- Progression du compte ---- */
+
+.progressXp {
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--iozy-accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressLevel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.progressText {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.progressLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  align-self: flex-start;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.progressInline {
+  color: var(--accent-text);
+  font-weight: 600;
+}

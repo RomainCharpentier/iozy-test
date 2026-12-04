@@ -3,6 +3,14 @@ import type { Question } from '@/types'
 /** Toujours 'online' : le solo a été retiré (F-06) */
 export type GameMode = 'online'
 
+/** Ce que le compte d'un joueur a débloqué et porte (null : rien, ou pas de compte) */
+export interface PlayerLook {
+  bg: string // id du fond (aucun, rose, violet, cyan, ambre, vert, aurore)
+  frame: string // id du cadre (aucun, neon, pointille, double, or, arc-en-ciel)
+  accessory: string | null // emoji posé sur l'avatar
+  title: string | null // titre affiché sous le nom
+}
+
 export interface Player {
   id: string // playerId (UUID persistant)
   name: string
@@ -15,6 +23,7 @@ export interface Player {
   soundChecked?: boolean // « Tu entends ? » : son testé dans le salon (A-14)
   isAnimator?: boolean // l'hôte qui anime ne joue pas (DR-10)
   team?: string | null // équipe choisie dans le salon (N-04)
+  look?: PlayerLook | null // avatar composé du compte
 }
 
 export interface GameState {

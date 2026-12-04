@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Pause, TvMinimal } from 'lucide-react'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { LogoMark } from '@/components/common/Logo'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
@@ -30,7 +31,7 @@ function PlayerChips({ players, foundIds }: { players: ScreenPlayer[]; foundIds?
           data-found={foundIds?.includes(p.id) ? 'true' : undefined}
           data-away={p.connected === false ? 'true' : undefined}
         >
-          <span aria-hidden="true">{p.avatar}</span>
+          <PlayerAvatar avatar={p.avatar} name={p.name} look={p.look} />
           {teamById(p.team) && (
             <span
               className={styles.teamDot}
@@ -146,9 +147,12 @@ export default function ScreenPage() {
             {podium.map((p, i) => (
               <li key={p.id} className={styles.podiumStep} data-rank={i + 1}>
                 <span className={styles.podiumRank}>{i + 1}</span>
-                <span className={styles.podiumAvatar} aria-hidden="true">
-                  {p.avatar}
-                </span>
+                <PlayerAvatar
+                  className={styles.podiumAvatar}
+                  avatar={p.avatar}
+                  name={p.name}
+                  look={p.look}
+                />
                 <span className={styles.podiumName}>{p.name}</span>
                 <span className={styles.playerScore}>{p.score}</span>
               </li>

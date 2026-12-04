@@ -10,6 +10,7 @@
  */
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
+import { levelOf, normalizeProgress, toPublicLook } from './progress.js';
 
 const scryptAsync = promisify(scrypt);
 
@@ -87,5 +88,11 @@ export function sessionTokenFromCookie(cookieHeader) {
 
 /** Ce que le client voit d'un compte : jamais l'id, l'empreinte ni la clé */
 export function toPublicAccount(account) {
-  return { pseudo: account.pseudo, avatar: account.avatar, createdAt: account.createdAt };
+  return {
+    pseudo: account.pseudo,
+    avatar: account.avatar,
+    createdAt: account.createdAt,
+    level: levelOf(normalizeProgress(account.progress).xp),
+    look: toPublicLook(account.look),
+  };
 }

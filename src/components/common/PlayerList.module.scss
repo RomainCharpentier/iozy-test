@@ -112,3 +112,11 @@
     outline-offset: 2px;
   }
 }
+
+// Le titre que le compte porte (débloqué par un succès), à côté du nom
+.title {
+  margin-left: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}

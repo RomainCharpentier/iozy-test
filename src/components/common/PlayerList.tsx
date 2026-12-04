@@ -1,6 +1,6 @@
 import { Crown, UserMinus, Volume2, WifiOff } from 'lucide-react'
 import type { Player } from '@/lib/game/types'
-import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { teamById } from '@/lib/game/teams'
 import styles from '@/components/common/PlayerList.module.scss'
 
@@ -32,10 +32,16 @@ export default function PlayerList({
             key={player.id}
             className={`${styles.row} ${player.isHost ? styles.host : ''} ${offline ? styles.offline : ''}`.trim()}
           >
-            <span className={styles.avatar} aria-hidden="true">
-              {getPlayerAvatarLabel(player)}
+            <PlayerAvatar
+              className={styles.avatar}
+              avatar={player.avatar}
+              name={player.name}
+              look={player.look}
+            />
+            <span className={styles.name}>
+              {player.name}
+              {player.look?.title && <span className={styles.title}>{player.look.title}</span>}
             </span>
-            <span className={styles.name}>{player.name}</span>
             {teamById(player.team) && (
               <span
                 className={`${styles.tag} ${styles.tagTeam}`}

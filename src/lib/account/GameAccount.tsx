@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react'
 import { settingsService } from '@/services/settingsService'
 import * as accountService from '@/services/accountService'
-import type { GameAccount } from '@/services/accountService'
+import type { AccountChange, GameAccount } from '@/services/accountService'
 import { isAvatarChoice } from '@/utils/playerAvatar'
 
 /**
@@ -43,7 +43,9 @@ interface AccountContextValue {
   signup: (pseudo: string, password: string, avatar: string) => Promise<GameAccount>
   login: (pseudo: string, password: string) => Promise<GameAccount>
   logout: () => Promise<void>
-  update: (change: { pseudo?: string; avatar?: string }) => Promise<GameAccount>
+  update: (change: AccountChange) => Promise<GameAccount>
+  /** Relit le compte (niveau et look après une partie) */
+  refresh: () => Promise<void>
 }
 
 const AccountContext = createContext<AccountContextValue | null>(null)
@@ -90,12 +92,23 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         setAccount(null)
       },
       update: async (change) => enter(await accountService.updateAccount(change)),
+      refresh: async () => {
+        const lookup = await accountService.lookupAccount()
+        if (lookup.status === 'account') enter(lookup.account)
+      },
     }),
     [account, enter]
   )
 
   if (account === undefined) return null
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>
+}
+
+const noRefresh = async () => {}
+
+/** Relire le compte (après une partie) ; ne fait rien hors fournisseur (tests) */
+export function useAccountRefresh(): () => Promise<void> {
+  return useContext(AccountContext)?.refresh ?? noRefresh
 }
 
 /** Le compte connecté, ou null */

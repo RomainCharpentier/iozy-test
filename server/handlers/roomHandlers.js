@@ -47,6 +47,7 @@ import { normalizeCategoryList } from '../domain/bank.js';
 import { isValidDifficulty } from '../domain/difficulty.js';
 import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/identity.js';
 import { lookupAccount } from './accountHandlers.js';
+import { emptyProgress, isBaseAllowed, isGatedBase } from '../domain/progress.js';
 import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS } from '../domain/teams.js';
 
 /**
@@ -76,27 +77,57 @@ export function setAccountLookup(fn) {
 export function setupRoomHandlers(socket, io) {
   // Identité (phase 7) : le compte du jeu est résolu en arrière-plan à la connexion, jamais
   // attendu ; il est posé sur le joueur de ce socket dès qu'il est connu.
-  const identity = { accountKey: null, bound: null };
+  // Le compte est relu à chaque entrée dans un salon : un avatar changé dans le Profil suit.
+  const identity = { accountKey: null, account: null, bound: null };
   const cookie = socket.handshake?.headers?.cookie;
-  if (cookie) {
+
+  /** Le compte sur le joueur : clés (jamais publiques), look et personnage débloqués */
+  function applyAccount(player) {
+    const account = identity.account;
+    if (account) {
+      player.accountKey = identity.accountKey;
+      player.accountId = account.id;
+      player.look = account.look ?? null;
+    }
+    // Un personnage à débloquer n'est porté que par un compte qui l'a
+    if (!isBaseAllowed(player.avatar, account?.progress ?? emptyProgress()) && isGatedBase(player.avatar)) {
+      player.avatar = account && isBaseAllowed(account.avatar, account.progress) ? account.avatar : DEFAULT_AVATAR;
+    }
+  }
+
+  function refreshAccount() {
+    if (!cookie) return;
     Promise.resolve()
       .then(() => accountLookup(cookie))
       .then(account => {
+        identity.account = account;
         identity.accountKey = account ? accountKeyOf(account.id) : null;
-        if (!identity.accountKey || !identity.bound) return;
+        if (!account || !identity.bound) return;
         const room = roomRepository.get(identity.bound.roomCode);
         const player = room && findPlayer(room, identity.bound.playerId);
-        if (player) player.accountKey = identity.accountKey;
+        if (!player) return;
+        const before = JSON.stringify([player.avatar, player.look]);
+        // Personnage à débloquer demandé : le sien s'il l'a, sinon celui du compte
+        const requested = identity.bound.requestedAvatar;
+        if (isGatedBase(requested)) {
+          if (isBaseAllowed(requested, account.progress)) player.avatar = requested;
+          else if (isBaseAllowed(account.avatar, account.progress)) player.avatar = account.avatar;
+        }
+        applyAccount(player);
+        if (JSON.stringify([player.avatar, player.look]) !== before) broadcastRoomState(io, room.code, room);
       })
       .catch(error => console.error('[compte] Résolution impossible', error));
   }
+  refreshAccount();
+
   /** Pose les empreintes d'appareil et de compte sur le joueur (jamais publiques) */
-  function bindIdentity(room, player, deviceSecret) {
+  function bindIdentity(room, player, deviceSecret, requestedAvatar) {
     if (!player) return;
     const deviceKey = deviceKeyOf(deviceSecret);
     if (deviceKey) player.deviceKey = deviceKey;
-    if (identity.accountKey) player.accountKey = identity.accountKey;
-    identity.bound = { roomCode: room.code, playerId: player.id };
+    applyAccount(player);
+    identity.bound = { roomCode: room.code, playerId: player.id, requestedAvatar };
+    refreshAccount();
   }
 
   socket.on('room:create', withPayload(socket, 'room:create', async ({ playerId, playerName, playerAvatar, categories, defaultTimeLimit, deviceSecret }) => {
@@ -121,7 +152,7 @@ export function setupRoomHandlers(socket, io) {
       normalizeTimeLimit(defaultTimeLimit),
       normalizeAvatar(playerAvatar, DEFAULT_AVATAR)
     );
-    bindIdentity(room, room.players[0], deviceSecret);
+    bindIdentity(room, room.players[0], deviceSecret, playerAvatar);
     // Jeton secret renvoyé uniquement au créateur (protège l'identité de l'hôte)
     const sessionToken = issueSessionToken(room, playerId);
     
@@ -173,7 +204,7 @@ export function setupRoomHandlers(socket, io) {
       const explicitName = normalizePlayerName(playerName, null);
       if (explicitName) existingPlayer.name = explicitName;
       existingPlayer.avatar = normalizeAvatar(playerAvatar, existingPlayer.avatar || DEFAULT_AVATAR);
-      bindIdentity(room, existingPlayer, deviceSecret);
+      bindIdentity(room, existingPlayer, deviceSecret, playerAvatar);
       roomRepository.cancelGracePeriod(roomCode, playerId);
       roomRepository.update(roomCode, room);
       socket.join(roomCode);
@@ -192,7 +223,7 @@ export function setupRoomHandlers(socket, io) {
       // La partie a déjà commencé, permettre la reconnexion
       // Le joueur recevra l'état actuel de la partie
       addPlayer(room, playerId, socket.id, finalPlayerName, normalizeAvatar(playerAvatar, DEFAULT_AVATAR));
-      bindIdentity(room, findPlayer(room, playerId), deviceSecret);
+      bindIdentity(room, findPlayer(room, playerId), deviceSecret, playerAvatar);
       const newSessionToken = issueSessionToken(room, playerId);
       roomRepository.update(roomCode, room);
       socket.join(roomCode);
@@ -205,7 +236,7 @@ export function setupRoomHandlers(socket, io) {
     }
 
     addPlayer(room, playerId, socket.id, finalPlayerName, normalizeAvatar(playerAvatar, DEFAULT_AVATAR));
-    bindIdentity(room, findPlayer(room, playerId), deviceSecret);
+    bindIdentity(room, findPlayer(room, playerId), deviceSecret, playerAvatar);
     const newSessionToken = issueSessionToken(room, playerId);
     roomRepository.update(roomCode, room);
     
@@ -255,7 +286,7 @@ export function setupRoomHandlers(socket, io) {
 
     // Reconnecter le joueur
     reconnectPlayer(room, playerId, socket.id);
-    bindIdentity(room, existingPlayer, deviceSecret);
+    bindIdentity(room, existingPlayer, deviceSecret, existingPlayer.avatar);
     roomRepository.cancelGracePeriod(roomCode, playerId);
     roomRepository.update(roomCode, room);
     socket.join(roomCode);

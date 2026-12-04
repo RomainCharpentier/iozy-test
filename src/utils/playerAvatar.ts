@@ -22,9 +22,12 @@ export const AVATAR_CHOICES: readonly { emoji: string; label: string }[] = [
   { emoji: '🐉', label: 'Dragon' },
 ]
 
-/** Vrai si l'avatar fait partie de ceux proposés dans les réglages */
+/** Les personnages qui se débloquent en jouant (même liste que `server/domain/progress.js`) */
+export const UNLOCKABLE_AVATARS: readonly string[] = ['🦄', '🐙', '🧙', '🛸', '🦖', '🦁', '🥷']
+
+/** Vrai si l'avatar est un des libres ou un de ceux qui se débloquent (le serveur vérifie) */
 export function isAvatarChoice(avatar: string): boolean {
-  return AVATAR_CHOICES.some((choice) => choice.emoji === avatar)
+  return AVATAR_CHOICES.some((choice) => choice.emoji === avatar) || UNLOCKABLE_AVATARS.includes(avatar)
 }
 
 /**

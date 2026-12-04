@@ -102,3 +102,16 @@
     margin-left: 0;
   }
 }
+
+.lookTitle {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.pitch {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  max-width: 40rem;
+}

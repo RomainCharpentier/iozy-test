@@ -130,11 +130,17 @@ describe('Avatars des joueurs', () => {
   test('un joueur qui rejoint en cours de partie garde son avatar', () => {
     host._trigger('game:start', { roomCode, questions: QUESTIONS.map(q => ({ ...q })), defaultTimeLimit: 5 });
     const late = newClient(io, 'socket-late');
-    late._trigger('room:join', { roomCode, playerId: 'late-id', playerName: 'Late', playerAvatar: '🐙' });
+    late._trigger('room:join', { roomCode, playerId: 'late-id', playerName: 'Late', playerAvatar: '🐼' });
 
-    assert.strictEqual(avatarOf(late._last('room:joined').data.room.players, 'late-id'), '🐙');
-    assert.strictEqual(avatarOf(late._last('game:start').data.players, 'late-id'), '🐙');
-    assert.strictEqual(avatarOf(io._last(roomCode, 'room:state').data.players, 'late-id'), '🐙');
+    assert.strictEqual(avatarOf(late._last('room:joined').data.room.players, 'late-id'), '🐼');
+    assert.strictEqual(avatarOf(late._last('game:start').data.players, 'late-id'), '🐼');
+    assert.strictEqual(avatarOf(io._last(roomCode, 'room:state').data.players, 'late-id'), '🐼');
+  });
+
+  test('un personnage à débloquer (🐙) sans compte qui l’a : l’avatar par défaut', () => {
+    const guest = newClient(io, 'socket-guest');
+    guest._trigger('room:join', { roomCode, playerId: 'guest-id', playerName: 'Invité', playerAvatar: '🐙' });
+    assert.strictEqual(avatarOf(guest._last('room:joined').data.room.players, 'guest-id'), DEFAULT_AVATAR);
   });
 
   test('un avatar invalide ou absent est remplacé par l\'avatar par défaut', async () => {

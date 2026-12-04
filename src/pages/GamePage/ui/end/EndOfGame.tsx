@@ -4,6 +4,7 @@ import { CalendarHeart, ChevronDown } from 'lucide-react'
 import Podium from '@/pages/GamePage/ui/Podium'
 import EveningPanel from '@/pages/GamePage/ui/end/EveningPanel'
 import MomentsPanel from '@/pages/GamePage/ui/end/MomentsPanel'
+import ProgressPanel from '@/pages/GamePage/ui/end/ProgressPanel'
 import RecapList from '@/pages/GamePage/ui/end/RecapList'
 import ContestsPanel from '@/pages/GamePage/ui/end/ContestsPanel'
 import ReplayPlayer from '@/pages/GamePage/ui/end/ReplayPlayer'
@@ -46,7 +47,10 @@ export default function EndOfGame({
   const moments = useMemo(() => (recap ? momentsOf(recap, people) : []), [recap, people])
   // Une seule partie : la soirée répète le podium
   const showEvening = !!evening && evening.games >= 2
-  const showAside = showEvening || moments.length > 0
+  // La progression n'a de sens que pour un joueur classé (pas l'animateur, pas un écran)
+  const self = podium.players.find((p) => p.id === podium.selfId)
+  const showProgress = !!end && !!self && !self.isAnimator
+  const showAside = showEvening || moments.length > 0 || showProgress
 
   return (
     <div className={styles.layout} data-testid="end-of-game">
@@ -57,6 +61,7 @@ export default function EndOfGame({
         <Podium {...podium} gameNumber={evening?.games} />
         {showAside && (
           <div className={styles.aside}>
+            {showProgress && <ProgressPanel gain={end?.gain ?? null} />}
             {showEvening && <EveningPanel evening={evening} selfId={podium.selfId} />}
             {moments.length > 0 && <MomentsPanel moments={moments} />}
           </div>

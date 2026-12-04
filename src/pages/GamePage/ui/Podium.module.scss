@@ -357,3 +357,13 @@
     animation: none;
   }
 }
+
+// Le titre que le compte porte, sous le nom
+.stepTitle {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}

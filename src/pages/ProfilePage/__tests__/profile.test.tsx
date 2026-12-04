@@ -162,3 +162,75 @@ describe('Profil', () => {
     expect(settingsService.getSetting('username')).toBe('')
   })
 })
+
+describe('Profil : progression et atelier', () => {
+  const item = (id: string, label: string, unlocked = true, extra: object = {}) => ({
+    id,
+    label,
+    unlocked,
+    ...(unlocked ? {} : { hint: 'Niveau 5' }),
+    ...extra,
+  })
+  const PROGRESS = {
+    level: 2,
+    xp: 150,
+    from: 100,
+    to: 300,
+    stats: { games: 3, wins: 1, podiums: 2, found: 7, bestMs: 1900 },
+    achievements: [
+      { id: 'premiere-partie', name: 'Première partie', description: 'Finir une partie.', unlockedAt: '2026-12-01T20:00:00Z' },
+      { id: 'champion', name: 'Champion', description: 'Gagner 10 parties.', unlockedAt: null },
+    ],
+    catalog: {
+      base: [item('🎸', 'Guitare', true, { emoji: '🎸' }), item('🐙', 'Pieuvre', false, { emoji: '🐙' })],
+      bg: [item('aucun', 'Aucun'), item('rose', 'Rose'), item('cyan', 'Cyan', false)],
+      frame: [item('aucun', 'Aucun')],
+      accessory: [item('aucun', 'Aucun', true, { emoji: null })],
+      title: [item('aucun', 'Aucun'), item('premiere-partie', 'Première partie')],
+    },
+    look: { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun' },
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    settingsService.resetSettings()
+  })
+
+  it('niveau, succès, pièces verrouillées avec leur indice ; un fond part sur le compte', async () => {
+    const account = { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 2, look: null }
+    const fetchMock = mockServer((url, init) => {
+      if (url.endsWith('/api/account/progress')) return reply(200, PROGRESS)
+      if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
+        return reply(200, {
+          account: { ...account, look: { bg: 'rose', frame: 'aucun', accessory: null, title: null } },
+        })
+      }
+      if (url.endsWith('/api/account/me')) return reply(200, { account })
+    })
+    await renderProfile()
+    expect((await screen.findByTestId('profile-level')).textContent).toBe('Niveau 2')
+    expect(screen.getByText('50 / 200 XP vers le niveau 3')).toBeTruthy()
+    expect(screen.getByText('1 sur 2')).toBeTruthy()
+
+    // Verrouillé : visible, avec l'indice, et un clic n'envoie rien
+    const octopus = screen.getByRole('radio', { name: 'Pieuvre — Niveau 5' })
+    expect(octopus.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(octopus)
+    expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'PATCH')).toBe(false)
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('radio', { name: 'Rose' }))
+    })
+    const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
+    expect(JSON.parse(String(patch[1]?.body))).toEqual({ look: { bg: 'rose' } })
+  })
+
+  it('sans compte : l’invitation dit ce qu’un compte apporte', async () => {
+    mockServer((url) =>
+      url.endsWith('/api/account/me') ? reply(200, { account: null }) : undefined
+    )
+    await renderProfile()
+    expect(screen.getByTestId('account-pitch').textContent).toMatch(/succès/)
+    expect(screen.queryByTestId('profile-progress')).toBeNull()
+  })
+})

@@ -17,7 +17,7 @@ import { FIELD_KEY_RE, cleanFields, guessKeys } from '../domain/questionFields.j
 import { submitContest, resolveContest, getPublicContests } from '../domain/contest.js';
 import { getPublicEvening } from '../domain/recap.js';
 import { addContest } from '../infrastructure/contestRepository.js';
-import { rememberFinishedGame } from './eveningRecorder.js';
+import { rememberFinishedGame, awardProgress } from './eveningRecorder.js';
 import { isValidDifficulty, difficultyRanks } from '../domain/difficulty.js';
 import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
 import { assignTeams, teamsReady } from '../domain/teams.js';
@@ -328,6 +328,7 @@ export function advanceQuestion(io, roomCode, room) {
   if (result.isFinished) {
     // Mémoire (phase 7) : l'id de la soirée existe avant game:end, l'écriture suit
     rememberFinishedGame(result.room);
+    awardProgress(io, result.room, result.teams || []);
     broadcastRoomState(io, roomCode, result.room);
     io.to(roomCode).emit('game:end', {
       players: toPublicPlayers(result.players),

@@ -1,6 +1,6 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import type { Player } from '@/lib/game/types'
-import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { formatFoundAt } from '@/lib/game/rules'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
 import type { TeamStanding } from '@/lib/game/teams'
@@ -101,9 +101,12 @@ export default function PlayersPanel({
               ) : (
                 <div className={gameStyles.gameInterfacePlayerRank}>#{index + 1}</div>
               )}
-              <div className={gameStyles.gameInterfacePlayerAvatar}>
-                {getPlayerAvatarLabel(player)}
-              </div>
+              <PlayerAvatar
+                className={gameStyles.gameInterfacePlayerAvatar}
+                avatar={player.avatar}
+                name={player.name}
+                look={player.look}
+              />
               <div className={gameStyles.gameInterfacePlayerInfo}>
                 <div className={gameStyles.gameInterfacePlayerName}>{player.name}</div>
                 {!isGameEnded && isRevealPhase && playerAnswer && (

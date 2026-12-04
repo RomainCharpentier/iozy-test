@@ -4,7 +4,7 @@ import { LayoutGrid, LogOut, RotateCcw } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 import type { Player } from '@/lib/game/types'
 import { buildPodium, rankLabel, type PodiumStep } from '@/lib/game/podium'
-import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
 
 interface PodiumProps {
   players: Player[]
@@ -84,8 +84,14 @@ export default function Podium({
       <div className={styles.stepPlayers} aria-hidden="true">
         {step.players.map((player) => (
           <div key={player.id} className={styles.stepPlayer}>
-            <span className={styles.avatar}>{getPlayerAvatarLabel(player)}</span>
+            <PlayerAvatar
+              className={styles.avatar}
+              avatar={player.avatar}
+              name={player.name}
+              look={player.look}
+            />
             <span className={styles.stepName}>{nameOf(player)}</span>
+            {player.look?.title && <span className={styles.stepTitle}>{player.look.title}</span>}
           </div>
         ))}
       </div>
@@ -119,9 +125,12 @@ export default function Podium({
           {rest.map(({ player, rank }) => (
             <li key={player.id} className={styles.restRow}>
               <span className={styles.restRank}>{rankLabel(rank)}</span>
-              <span className={styles.restAvatar} aria-hidden="true">
-                {getPlayerAvatarLabel(player)}
-              </span>
+              <PlayerAvatar
+                className={styles.restAvatar}
+                avatar={player.avatar}
+                name={player.name}
+                look={player.look}
+              />
               <span className={styles.restName} aria-hidden="true">
                 {nameOf(player)}
               </span>

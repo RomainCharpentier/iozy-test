@@ -218,7 +218,9 @@ export function toPublicPlayer(player) {
     // Animateur (DR-10) : l'hôte qui ne joue pas
     isAnimator: player.isAnimator === true,
     // Équipe (N-04) : rose, violet, cyan, ambre, ou null
-    team: typeof player.team === 'string' ? player.team : null
+    team: typeof player.team === 'string' ? player.team : null,
+    // Avatar composé d'un compte (fond, cadre, accessoire, titre), ou null
+    look: player.look ?? null
   };
 }
 

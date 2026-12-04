@@ -1,0 +1,74 @@
+// L'avatar composé : les attributs gagnent sur la classe de la pastille hôte
+// (sélecteur classe + attribut), quel que soit l'ordre des feuilles.
+
+.look {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+
+.look[data-bg],
+.look[data-frame] {
+  min-width: 1.9em;
+  min-height: 1.9em;
+  color: var(--tone-ink);
+}
+
+.look[data-bg='rose'] {
+  background: var(--tone-pink);
+}
+.look[data-bg='violet'] {
+  background: var(--tone-violet);
+}
+.look[data-bg='cyan'] {
+  background: var(--tone-cyan);
+}
+.look[data-bg='ambre'] {
+  background: var(--tone-amber);
+}
+.look[data-bg='vert'] {
+  background: var(--tone-green);
+}
+.look[data-bg='aurore'] {
+  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+}
+
+.look[data-frame='neon'] {
+  box-shadow:
+    0 0 0 2px var(--tone-cyan),
+    0 0 12px var(--tone-cyan);
+}
+.look[data-frame='pointille'] {
+  box-shadow: none;
+  outline: 2px dashed var(--tone-violet);
+  outline-offset: 2px;
+}
+.look[data-frame='double'] {
+  box-shadow:
+    0 0 0 2px var(--tone-pink),
+    0 0 0 4px var(--iozy-surface),
+    0 0 0 6px var(--tone-pink);
+}
+.look[data-frame='or'] {
+  box-shadow:
+    0 0 0 2px var(--tone-amber),
+    0 0 14px var(--tone-amber);
+}
+.look[data-frame='arc-en-ciel'] {
+  box-shadow:
+    0 0 0 2px var(--tone-pink),
+    0 0 0 4px var(--tone-amber),
+    0 0 0 6px var(--tone-cyan),
+    0 0 0 8px var(--tone-violet);
+}
+
+.accessory {
+  position: absolute;
+  top: -0.4em;
+  right: -0.5em;
+  font-size: 0.62em;
+  line-height: 1;
+  pointer-events: none;
+}

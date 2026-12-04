@@ -3,9 +3,19 @@
  * pseudo et avatar. Les pages passent par ici (ou par `lib/account`), jamais par `api/`.
  */
 import { ApiError } from '@/api/client'
-import { accountApi, type GameAccount } from '@/api/account'
+import { accountApi } from '@/api/account'
+import type { AccountChange, GameAccount } from '@/api/account'
 
-export type { GameAccount }
+export type {
+  AccountChange,
+  AccountProgress,
+  Achievement,
+  CatalogItem,
+  GameAccount,
+  LookChoice,
+  LookSlot,
+  ProgressGain,
+} from '@/api/account'
 
 export const PSEUDO_MIN = 2
 export const PSEUDO_MAX = 20
@@ -70,6 +80,11 @@ export function logout(): Promise<void> {
   return accountApi.logout()
 }
 
-export async function updateAccount(change: { pseudo?: string; avatar?: string }) {
+export async function updateAccount(change: AccountChange) {
   return (await accountApi.update(change)).account
+}
+
+/** Niveau, succès et catalogue de l'avatar du compte connecté */
+export function loadProgress() {
+  return accountApi.progress()
 }

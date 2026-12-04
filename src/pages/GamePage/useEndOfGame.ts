@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getSocket } from '@/utils/socket'
 import type { Contest, Evening, GameRecap } from '@/lib/game/recap'
+import type { ProgressGain } from '@/services/accountService'
 
 interface EndPayload {
   recap?: GameRecap | null
@@ -17,6 +18,8 @@ export function useEndOfGame({ roomCode, enabled }: { roomCode: string | null; e
   const [recap, setRecap] = useState<GameRecap | null>(null)
   const [evening, setEvening] = useState<Evening | null>(null)
   const [contests, setContests] = useState<Contest[]>([])
+  // Ce que la partie a rapporté au compte du joueur (rien sans compte)
+  const [gain, setGain] = useState<ProgressGain | null>(null)
 
   useEffect(() => {
     if (!enabled) return
@@ -40,6 +43,10 @@ export function useEndOfGame({ roomCode, enabled }: { roomCode: string | null; e
     const handleStart = () => {
       setRecap(null)
       setContests([])
+      setGain(null)
+    }
+    const handleProgress = (data?: ProgressGain) => {
+      if (data && typeof data.xp === 'number') setGain(data)
     }
     const handleContests = (list?: Contest[]) => {
       if (Array.isArray(list)) setContests(list)
@@ -49,7 +56,9 @@ export function useEndOfGame({ roomCode, enabled }: { roomCode: string | null; e
     socket.on('room:state', handleRoomState)
     socket.on('game:start', handleStart)
     socket.on('game:contests', handleContests)
+    socket.on('account:progress', handleProgress)
     return () => {
+      socket.off('account:progress', handleProgress)
       socket.off('game:end', handleEnd)
       socket.off('room:state', handleRoomState)
       socket.off('game:start', handleStart)
@@ -77,7 +86,7 @@ export function useEndOfGame({ roomCode, enabled }: { roomCode: string | null; e
     [roomCode]
   )
 
-  return { recap, evening, contests, contest, resolve }
+  return { recap, evening, contests, gain, contest, resolve }
 }
 
 export type EndOfGame = ReturnType<typeof useEndOfGame>

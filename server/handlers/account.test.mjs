@@ -77,7 +77,7 @@ describe('Comptes du jeu', () => {
 
     const created = await me.call('POST', '/test/api/account/signup', { pseudo: 'Léa', password: 'motdepasse1', avatar: '🎸' })
     assert.strictEqual(created.status, 201)
-    assert.deepStrictEqual({ ...created.body.account, createdAt: 'x' }, { pseudo: 'Léa', avatar: '🎸', createdAt: 'x' })
+    assert.deepStrictEqual({ ...created.body.account, createdAt: 'x' }, { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 1, look: null })
     assert.match(created.setCookie, /^iozytest_session=[\w-]{43}; Max-Age=2592000; Path=\/test; HttpOnly; SameSite=Lax$/)
     assert.strictEqual((await me.call('GET', '/test/api/account/me')).body.account.pseudo, 'Léa')
 

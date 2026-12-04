@@ -4,6 +4,7 @@
  * (room:state, game:*), joue l'extrait et dit au serveur quand il l'a chargé.
  * Son jeton reste en mémoire : un rechargement de la page redemande un code.
  */
+import type { PlayerLook } from '@/lib/game/types'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { connectSocket } from '@/utils/socket'
 import type { Question } from '@/types'
@@ -18,6 +19,8 @@ export interface ScreenPlayer {
   isAnimator?: boolean
   /** Équipe (N-04), null sans équipes */
   team?: string | null
+  /** Avatar composé du compte */
+  look?: PlayerLook | null
 }
 
 export type ScreenStage = 'code' | 'lobby' | 'game' | 'end'

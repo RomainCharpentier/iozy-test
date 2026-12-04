@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
 import { dataFilePath } from './dataFile.js';
 import { SESSION_DAYS, newSessionToken, pseudoKeyOf, sessionTokenHash } from '../domain/account.js';
+import { applyGame } from '../domain/progress.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -65,8 +66,8 @@ export function createAccount({ pseudo, passwordHash, avatar }, now = Date.now()
   });
 }
 
-/** Change le pseudo et/ou l'avatar ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
-export function updateAccount(id, { pseudo, avatar }, now = Date.now()) {
+/** Change le pseudo, l'avatar et/ou le look ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
+export function updateAccount(id, { pseudo, avatar, look }, now = Date.now()) {
   return withWriteLock(async () => {
     const data = await readAll();
     const index = data.accounts.findIndex(a => a.id === id);
@@ -79,10 +80,28 @@ export function updateAccount(id, { pseudo, avatar }, now = Date.now()) {
       next.pseudoKey = pseudoKey;
     }
     if (avatar !== undefined) next.avatar = avatar;
+    if (look !== undefined) next.look = look;
     const accounts = [...data.accounts];
     accounts[index] = next;
     await writeAll({ ...data, accounts }, now);
     return next;
+  });
+}
+
+/**
+ * Ajoute une partie terminée à la progression du compte (`domain/progress.js`).
+ * Renvoie `gained` (expérience, niveau, succès, objets débloqués), ou null sans compte.
+ */
+export function recordGameForAccount(id, summary, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    const index = data.accounts.findIndex(a => a.id === id);
+    if (index < 0) return null;
+    const { progress, gained } = applyGame(data.accounts[index].progress, summary, new Date(now).toISOString());
+    const accounts = [...data.accounts];
+    accounts[index] = { ...accounts[index], progress };
+    await writeAll({ ...data, accounts }, now);
+    return gained;
   });
 }
 

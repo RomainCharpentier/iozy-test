@@ -5,7 +5,8 @@
  *   POST  /api/account/login   { pseudo, password }          → { account }, pose le cookie
  *   POST  /api/account/logout                                → 204, retire le cookie
  *   GET   /api/account/me                                    → { account } (null sans session)
- *   PATCH /api/account/me      { pseudo?, avatar? }          → { account }
+ *   PATCH /api/account/me      { pseudo?, avatar?, look? }   → { account }
+ *   GET   /api/account/progress                              → niveau, succès, catalogue
  *
  * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
  * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
@@ -20,6 +21,7 @@ import {
   findSessionAccount, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
+import { checkLook, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress } from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -34,13 +36,18 @@ const MESSAGES = {
   json: 'Le corps de la requête doit être du JSON.',
 };
 
-/** Le compte d'un en-tête Cookie : `{ id }`, sinon null (jamais d'erreur) */
+/**
+ * Le compte d'un en-tête Cookie : `{ id, avatar, look, progress }` (look public, prêt à
+ * diffuser), sinon null (jamais d'erreur)
+ */
 export async function lookupAccount(cookie) {
   const token = sessionTokenFromCookie(cookie);
   if (!token) return null;
   try {
     const account = await findSessionAccount(token);
-    return account ? { id: account.id } : null;
+    return account
+      ? { id: account.id, avatar: account.avatar, look: toPublicLook(account.look), progress: normalizeProgress(account.progress) }
+      : null;
   } catch {
     return null;
   }
@@ -105,7 +112,10 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
       const account = await createAccount({
         pseudo,
         passwordHash: await hashPassword(body.password),
-        avatar: normalizeAvatar(body.avatar, DEFAULT_AVATAR),
+        // Un nouveau compte n'a que les personnages libres
+        avatar: isBaseAllowed(normalizeAvatar(body.avatar, DEFAULT_AVATAR), normalizeProgress(null))
+          ? normalizeAvatar(body.avatar, DEFAULT_AVATAR)
+          : DEFAULT_AVATAR,
       }, now());
       const { token } = await createSession(account.id, now());
       setSessionCookie(req, res, token);
@@ -164,10 +174,18 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
       if (!pseudo) return res.status(400).json({ error: MESSAGES.pseudo, field: 'pseudo' });
       change.pseudo = pseudo;
     }
+    const progress = normalizeProgress(account.progress);
     if (body.avatar !== undefined) {
       const avatar = normalizeAvatar(body.avatar, null);
-      if (!avatar) return res.status(400).json({ error: 'Avatar invalide.', field: 'avatar' });
+      if (!avatar || !isBaseAllowed(avatar, progress)) {
+        return res.status(400).json({ error: avatar ? 'Ce personnage n’est pas encore débloqué.' : 'Avatar invalide.', field: 'avatar' });
+      }
       change.avatar = avatar;
+    }
+    if (body.look !== undefined) {
+      const checked = checkLook(body.look, account.look, progress);
+      if (checked.error) return res.status(400).json({ error: checked.error, field: 'look' });
+      change.look = checked.look;
     }
     try {
       const next = await updateAccount(account.id, change, now());
@@ -178,11 +196,19 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
     }
   }
 
+  /** La progression du compte : niveau, statistiques, succès, catalogue de l'avatar */
+  async function progress(req, res) {
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    res.set('Cache-Control', 'no-store');
+    res.json(toPublicProgress(account.progress, account.look));
+  }
+
   /** Une erreur inattendue devient un 500 lisible, jamais un crash */
   const safe = fn => (req, res) => fn(req, res).catch(error => {
     console.error('[compte]', error);
     if (!res.headersSent) res.status(500).json({ error: 'Erreur serveur.' });
   });
 
-  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update) };
+  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update), progress: safe(progress) };
 }
