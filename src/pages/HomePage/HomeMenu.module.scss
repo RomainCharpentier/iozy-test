@@ -425,20 +425,3 @@
     transition: none;
   }
 }
-
-/* Les packs : une autre façon de lancer une partie, sous la partie rapide */
-.packLink {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-decoration: none;
-
-  &:hover {
-    color: var(--accent-text);
-  }
-}
