@@ -44,3 +44,5 @@ data/link-checks.json
 # Phase 7 « La mémoire » : soirées des joueurs et difficulté des extraits, propres à chaque installation
 data/evenings.json
 data/extract-stats.json
+# Comptes du jeu : empreintes de mots de passe et de sessions, jamais dans le dépôt
+data/accounts.json
