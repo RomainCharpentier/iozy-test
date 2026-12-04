@@ -20,8 +20,7 @@ import { AccountProvider } from '@/lib/account/GameAccount'
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
 const InvitePage = lazy(() => import('@/pages/InvitePage/InvitePage'))
 const SalonPage = lazy(() => import('@/pages/SalonPage/SalonPage'))
-const PacksPage = lazy(() => import('@/pages/PacksPage/PacksPage'))
-const PackPage = lazy(() => import('@/pages/PacksPage/PackPage'))
+const EditorPage = lazy(() => import('@/pages/EditorPage/EditorPage'))
 const VideoImportPage = lazy(() => import('@/pages/EditorPage/VideoImportPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage/SettingsPage'))
 const ScreenPage = lazy(() => import('@/pages/ScreenPage/ScreenPage'))
@@ -50,7 +49,7 @@ function LegacyGameRedirect() {
 
 function LegacyEditorImportRedirect() {
   const { search } = useLocation()
-  return <Navigate to={`/packs/importer${search}`} replace />
+  return <Navigate to={`/editeur/importer${search}`} replace />
 }
 
 function GameOverlay() {
@@ -107,20 +106,9 @@ function App() {
                   <Route path="/" element={<HomePage />} />
                   <Route path="/rejoindre/:code" element={<InvitePage />} />
                   <Route path="/salon/:code" element={<SalonPage />} />
-                  <Route path="/packs" element={<PacksPage section="packs" />} />
-                  <Route path="/packs/banque" element={<PacksPage section="bank" />} />
-                  <Route
-                    path="/packs/a-verifier"
-                    element={<Navigate to="/packs/banque" replace />}
-                  />
-                  <Route
-                    path="/packs/corbeille"
-                    element={<Navigate to="/packs/banque" replace />}
-                  />
-                  <Route path="/packs/joueurs" element={<Navigate to="/utilisateurs" replace />} />
+                  <Route path="/editeur" element={<EditorPage />} />
+                  <Route path="/editeur/importer" element={<VideoImportPage />} />
                   <Route path="/utilisateurs" element={<UsersPage />} />
-                  <Route path="/packs/importer" element={<VideoImportPage />} />
-                  <Route path="/packs/:id" element={<PackPage />} />
                   <Route path="/reglages" element={<SettingsPage />} />
                   <Route path="/ecran" element={<ScreenPage />} />
                   <Route path="/profil" element={<ProfilePage />} />
@@ -132,7 +120,10 @@ function App() {
                   <Route path="/room/create" element={<Navigate to="/" replace />} />
                   <Route path="/room/join" element={<LegacyJoinRedirect />} />
                   <Route path="/game" element={<LegacyGameRedirect />} />
-                  <Route path="/editor" element={<Navigate to="/packs/banque" replace />} />
+                  <Route path="/editor" element={<Navigate to="/editeur" replace />} />
+                  <Route path="/packs/importer" element={<LegacyEditorImportRedirect />} />
+                  <Route path="/packs/joueurs" element={<Navigate to="/utilisateurs" replace />} />
+                  <Route path="/packs/*" element={<Navigate to="/editeur" replace />} />
                   <Route path="/editor/import-video" element={<LegacyEditorImportRedirect />} />
                   <Route path="/settings" element={<Navigate to="/reglages" replace />} />
                   <Route path="*" element={<Navigate to="/" replace />} />

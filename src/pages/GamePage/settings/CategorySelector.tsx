@@ -119,7 +119,7 @@ export default function CategorySelector({ onStartGame }: CategorySelectorProps)
           title="Aucun thème jouable"
           detail="Ajoute des questions dans l'éditeur pour pouvoir jouer."
           action={
-            <Link to="/packs" className={`${ds.btn} ${ds.btnSecondary}`}>
+            <Link to="/editeur" className={`${ds.btn} ${ds.btnSecondary}`}>
               Ouvrir l'éditeur
             </Link>
           }

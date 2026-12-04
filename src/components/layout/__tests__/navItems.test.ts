@@ -19,11 +19,11 @@ describe('les destinations de l’app', () => {
   it('allument « Jouer » sur l’invitation et le salon', () => {
     const jouer = NAV_ITEMS.find((item) => item.label === 'Jouer')!
     expect(['/', '/rejoindre/K7QF2M', '/salon/K7QF2M'].every((p) => jouer.activeWhen(p))).toBe(true)
-    expect(jouer.activeWhen('/packs')).toBe(false)
+    expect(jouer.activeWhen('/editeur')).toBe(false)
   })
 
   it('nomment la destination d’un lien retour', () => {
-    expect(destinationLabelFor('/packs/importer')).toEqual({ to: '/packs', label: 'Éditeur' })
+    expect(destinationLabelFor('/editeur/importer')).toEqual({ to: '/editeur', label: 'Éditeur' })
     expect(destinationLabelFor('/reglages')).toEqual({ to: '/reglages', label: 'Réglages' })
     expect(destinationLabelFor('/soirees/abc')).toEqual({ to: '/profil', label: 'Profil' })
   })

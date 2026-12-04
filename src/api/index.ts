@@ -6,15 +6,5 @@ export type { AnswerSuggestion, SuggestResponse } from '@/api/suggest'
 export { bankApi } from '@/api/bank'
 export type { BankSummary } from '@/api/bank'
 export { roomsApi } from '@/api/rooms'
-export { packsApi, trashApi, linksApi } from '@/api/packs'
-export type {
-  Pack,
-  PackCover,
-  PackDetail,
-  PackInput,
-  PackSummary,
-  PackTone,
-  TrashEntry,
-  LinkIssue,
-} from '@/api/packs'
+export { trashApi } from '@/api/trash'
 export type { RoomPreview } from '@/api/rooms'

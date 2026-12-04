@@ -116,12 +116,12 @@ describe('On joue ?', () => {
     getAll.mockResolvedValue({})
     renderHome()
     expect(
-      await screen.findByText(/La banque est vide : ajoute des extraits dans les packs./)
+      await screen.findByText(/La banque est vide : ajoute des extraits dans l’éditeur./)
     ).toBeTruthy()
     expect(
       (screen.getByRole('button', { name: /Partie rapide/ }) as HTMLButtonElement).disabled
     ).toBe(true)
-    expect(screen.getByRole('link', { name: 'Ouvrir les packs' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ouvrir l’éditeur' })).toBeTruthy()
   })
 
   it('banque injoignable : le clic retente puis prévient, sans ouvrir de salon', async () => {

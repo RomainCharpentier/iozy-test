@@ -38,13 +38,7 @@ import {
 import type { Category, CategoryInfo, Question } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { QuestionService } from '@/services/questionService'
-import {
-  checkPackName,
-  createPack,
-  isConfidentProposal,
-  proposeAnswers,
-  questionKey,
-} from '@/services/packService'
+import { isConfidentProposal, proposeAnswers } from '@/services/extractService'
 
 interface VideoWithAnswer {
   videoId: string
@@ -97,9 +91,7 @@ export default function VideoImportPage() {
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([])
   const [isPlaylist, setIsPlaylist] = useState(false)
   const [isImporting, setIsImporting] = useState(false)
-  // Import en lot (A-10) : réponses proposées d'un coup, et la playlist rangée dans un pack
-  const [intoPack, setIntoPack] = useState(true)
-  const [packName, setPackName] = useState('')
+  // Import en lot (A-10) : réponses proposées d'un coup
   const [isProposing, setIsProposing] = useState(false)
   const [proposedFor, setProposedFor] = useState<string | null>(null)
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0 })
@@ -135,13 +127,13 @@ export default function VideoImportPage() {
         const question = all.find((q) => (q.id || q.mediaUrl) === editId || q.mediaUrl === editId)
         if (!question) {
           toast.error('Question introuvable')
-          navigate('/packs/banque', { replace: true })
+          navigate('/editeur', { replace: true })
           return
         }
         const videoId = extractYouTubeId(question.mediaUrl)
         if (!isYouTubeUrl(question.mediaUrl) || !videoId) {
           toast.error('Seules les questions YouTube se modifient ici')
-          navigate('/packs/banque', { replace: true })
+          navigate('/editeur', { replace: true })
           return
         }
         // Le titre et la vignette ne servent qu'à reconnaître la vidéo : sans eux, on se débrouille
@@ -172,7 +164,7 @@ export default function VideoImportPage() {
       } catch (error) {
         console.error('Erreur lors du chargement de la question:', error)
         toast.error('Erreur lors du chargement de la question')
-        navigate('/packs/banque', { replace: true })
+        navigate('/editeur', { replace: true })
       }
     }
     load()
@@ -414,13 +406,6 @@ export default function VideoImportPage() {
       toast.error('Veuillez sélectionner au moins une catégorie')
       return
     }
-    if (isPlaylist && intoPack) {
-      const problem = checkPackName(packName)
-      if (problem) {
-        toast.error(problem)
-        return
-      }
-    }
 
     const videosToImport = selectedVideos
 
@@ -573,7 +558,7 @@ export default function VideoImportPage() {
           : {}),
       }
       await QuestionService.updateQuestion(original.id || original.mediaUrl, updated)
-      navigate('/packs/banque', { state: { updated: true } })
+      navigate('/editeur', { state: { updated: true } })
     } catch (error) {
       console.error('Error updating question:', error)
       // Modifiée ailleurs (autre onglet, autre éditeur) depuis l'ouverture : on ne l'écrase
@@ -633,24 +618,8 @@ export default function VideoImportPage() {
         }
       }
 
-      // Une playlist devient un pack jouable (A-10, N-01)
-      if (isPlaylist && intoPack && newQuestions.length > 0) {
-        try {
-          const pack = await createPack({
-            name: packName.trim(),
-            questionIds: newQuestions.map(questionKey),
-          })
-          toast.success(`Pack « ${pack.name} » créé avec ${newQuestions.length} extrait(s).`)
-          navigate(`/packs/${encodeURIComponent(pack.id)}`)
-          return
-        } catch (error) {
-          toast.error(
-            `Extraits importés, mais le pack n’a pas pu être créé : ${error instanceof Error ? error.message : 'erreur inconnue'}`
-          )
-        }
-      }
       toast.success(`${newQuestions.length} question(s) importée(s)`)
-      navigate('/packs/banque', { state: { imported: newQuestions.length } })
+      navigate('/editeur', { state: { imported: newQuestions.length } })
     } catch (error) {
       console.error('Error importing videos:', error)
       const errorMessage =
@@ -667,7 +636,7 @@ export default function VideoImportPage() {
   }
 
   const handleCancel = () => {
-    navigate('/packs/banque')
+    navigate('/editeur')
   }
 
   const handleClearVideos = () => {
@@ -918,7 +887,7 @@ export default function VideoImportPage() {
   return (
     <div className={styles.videoImportPage}>
       <header className={styles.videoImportHeader}>
-        <BackLink to="/packs" label="Éditeur" />
+        <BackLink to="/editeur" label="Éditeur" />
         <h1 className={styles.headerTitle}>
           {isEditing ? 'Modifier la question' : 'Importer depuis YouTube'}
         </h1>
@@ -1009,24 +978,6 @@ export default function VideoImportPage() {
             {categoriesField}
             <section className={styles.videosList}>
               <div className={styles.batchBar}>
-                <label className={styles.videoCheckbox}>
-                  <input
-                    type="checkbox"
-                    checked={intoPack}
-                    onChange={(e) => setIntoPack(e.target.checked)}
-                  />
-                  Ranger dans un nouveau pack
-                </label>
-                {intoPack && (
-                  <input
-                    className={`iozy-field ${styles.packNameInput}`}
-                    value={packName}
-                    maxLength={60}
-                    onChange={(e) => setPackName(e.target.value)}
-                    placeholder="Nom du pack"
-                    aria-label="Nom du pack"
-                  />
-                )}
                 <span className={styles.batchCounts} role="status">
                   {isProposing
                     ? 'Recherche des réponses…'
@@ -1147,9 +1098,7 @@ export default function VideoImportPage() {
               {isEditing
                 ? 'Enregistrer'
                 : isPlaylist
-                  ? intoPack
-                    ? `Créer le pack (${selectedVideos.length} extrait${selectedVideos.length > 1 ? 's' : ''})`
-                    : `Importer ${selectedVideos.length} vidéo${selectedVideos.length > 1 ? 's' : ''}`
+                  ? `Importer ${selectedVideos.length} vidéo${selectedVideos.length > 1 ? 's' : ''}`
                   : 'Importer la vidéo'}
             </button>
           </div>

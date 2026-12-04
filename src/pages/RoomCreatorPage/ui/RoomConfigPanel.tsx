@@ -11,7 +11,6 @@ import { useState, useEffect } from 'react'
 import { type GameRules, describeGame, describeRules } from '@/lib/game/rules'
 import { DIFFICULTY_CHOICES, type GameDifficulty } from '@/services/eveningService'
 import { TEAM_COUNTS } from '@/lib/game/teams'
-import type { PackSummary } from '@/services/packService'
 
 interface RoomConfigPanelProps {
   /** Thèmes cochés. */
@@ -33,11 +32,6 @@ interface RoomConfigPanelProps {
   /** Règles de la partie en ligne ; absentes en solo */
   rules?: GameRules
   onRulesChange?: (rules: GameRules) => void
-  /** Les packs de la bibliothèque (N-01) : la partie peut se tirer dans des packs */
-  packs?: PackSummary[]
-  /** Packs choisis ; vide = tirage par thèmes */
-  selectedPackIds?: string[]
-  onPacksChange?: (packIds: string[]) => void
   /** L'hôte joue (défaut) ou anime : il voit la réponse et pilote la manche (DR-10) */
   hostPlays?: boolean
   onHostPlaysChange?: (hostPlays: boolean) => void
@@ -71,9 +65,6 @@ export default function RoomConfigPanel({
   isStarting = false,
   rules,
   onRulesChange,
-  packs = [],
-  selectedPackIds = [],
-  onPacksChange,
   hostPlays = true,
   onHostPlaysChange,
   difficulty = 'mixed',
@@ -83,30 +74,6 @@ export default function RoomConfigPanel({
   isPublic = false,
   onPublicChange,
 }: RoomConfigPanelProps) {
-  // D'où se tirent les extraits : les thèmes cochés, ou des packs
-  const [source, setSource] = useState<'themes' | 'packs'>(
-    selectedPackIds.length > 0 ? 'packs' : 'themes'
-  )
-  useEffect(() => {
-    if (selectedPackIds.length > 0) setSource('packs')
-  }, [selectedPackIds.length])
-  const canChoosePacks = !!onPacksChange && packs.some((p) => p.count > 0)
-  const usePacks = source === 'packs' && (canChoosePacks || selectedPackIds.length > 0)
-  const chosenPacks = packs.filter((p) => selectedPackIds.includes(p.id))
-  const togglePack = (id: string) => {
-    if (!onPacksChange) return
-    soundManager.playClick()
-    onPacksChange(
-      selectedPackIds.includes(id)
-        ? selectedPackIds.filter((p) => p !== id)
-        : [...selectedPackIds, id]
-    )
-  }
-  const chooseSource = (next: 'themes' | 'packs') => {
-    soundManager.playClick()
-    setSource(next)
-    if (next === 'themes' && selectedPackIds.length > 0) onPacksChange?.([])
-  }
   const [categoryInfos, setCategoryInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
   // Nombre de questions par thème ; null tant qu'il n'est pas connu (ou si la banque ne
   // répond pas) : on ne montre alors que les thèmes cochés.
@@ -229,9 +196,7 @@ export default function RoomConfigPanel({
     availableCount > 0
       ? describeGame({
           questionCount: safeCount,
-          themeNames: usePacks
-            ? chosenPacks.map((p) => p.name)
-            : selectedCategories.map((id) => getCategoryInfo(id).name),
+          themeNames: selectedCategories.map((id) => getCategoryInfo(id).name),
           timeLimitSeconds: timeLimit,
         })
       : null
@@ -241,17 +206,11 @@ export default function RoomConfigPanel({
       <SectionHeader
         title={<span id="room-config">La partie</span>}
         subtitle={
-          usePacks
-            ? selectedPackIds.length === 0
-              ? 'Choisis les packs de la partie.'
-              : availableCount > 0
-                ? `${availableCount} extrait${availableCount > 1 ? 's' : ''} dans ${selectedPackIds.length > 1 ? 'ces packs' : 'ce pack'}.`
-                : 'Aucun extrait jouable dans ces packs.'
-            : availableCount > 0
-              ? `${availableCount} question${availableCount > 1 ? 's' : ''} disponible${availableCount > 1 ? 's' : ''} dans ces thèmes.`
-              : selectedCategories.length === 0
-                ? 'Coche les thèmes de la partie.'
-                : 'Aucune question disponible dans ces thèmes.'
+          availableCount > 0
+            ? `${availableCount} question${availableCount > 1 ? 's' : ''} disponible${availableCount > 1 ? 's' : ''} dans ces thèmes.`
+            : selectedCategories.length === 0
+              ? 'Coche les thèmes de la partie.'
+              : 'Aucune question disponible dans ces thèmes.'
         }
       />
 
@@ -450,121 +409,58 @@ export default function RoomConfigPanel({
         </div>
       )}
 
-      {(canChoosePacks || usePacks) && (
-        <div className={styles.section}>
-          <span className={styles.label} id="room-source-label">
-            Les extraits
+      <div className={styles.section}>
+        <div className={styles.labelRow}>
+          <span className={styles.label} id="room-themes-label">
+            Thèmes
           </span>
-          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-source-label">
-            {(
-              [
-                ['themes', 'Par thèmes'],
-                ['packs', 'Des packs'],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                role="radio"
-                aria-checked={(id === 'packs') === usePacks}
-                className={`${styles.segment} ${(id === 'packs') === usePacks ? styles.segmentSelected : ''}`}
-                onClick={() => chooseSource(id)}
-                disabled={!onPacksChange}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {usePacks ? (
-        <div className={styles.section}>
-          <span className={styles.label} id="room-packs-label">
-            Packs
-          </span>
-          <div className={styles.chips} role="group" aria-labelledby="room-packs-label">
-            {packs
-              .filter((p) => p.count > 0 || selectedPackIds.includes(p.id))
-              .map((pack) => {
-                const selected = selectedPackIds.includes(pack.id)
-                return (
-                  <button
-                    key={pack.id}
-                    type="button"
-                    className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
-                    aria-pressed={selected}
-                    onClick={() => togglePack(pack.id)}
-                    disabled={!onPacksChange}
-                  >
-                    <span className={styles.themeMark} aria-hidden="true">
-                      {selected ? <Check size={14} strokeWidth={3} /> : pack.cover.emoji || '♪'}
-                    </span>
-                    {pack.name}
-                    <span className={styles.themeCount}>
-                      <span className="iozy-sr-only">, </span>
-                      {pack.count}
-                      <span className="iozy-sr-only"> extrait{pack.count > 1 ? 's' : ''}</span>
-                    </span>
-                  </button>
-                )
-              })}
-          </div>
-        </div>
-      ) : (
-        <div className={styles.section}>
-          <div className={styles.labelRow}>
-            <span className={styles.label} id="room-themes-label">
-              Thèmes
-            </span>
-            {canEditThemes && playableIds.length > 1 && (
-              <button type="button" className={styles.linkButton} onClick={toggleAll}>
-                {allSelected ? 'Tout décocher' : 'Tout cocher'}
-              </button>
-            )}
-          </div>
-          {canEditThemes ? (
-            <div className={styles.chips} role="group" aria-labelledby="room-themes-label">
-              {themeIds.map((id) => {
-                const info = getCategoryInfo(id)
-                const selected = selectedCategories.includes(id)
-                const count = countsByCategory?.get(id) ?? 0
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
-                    aria-pressed={selected}
-                    onClick={() => toggleTheme(id)}
-                  >
-                    <span className={styles.themeMark} aria-hidden="true">
-                      {selected ? <Check size={14} strokeWidth={3} /> : info.emoji}
-                    </span>
-                    {info.name}
-                    <span className={styles.themeCount}>
-                      <span className="iozy-sr-only">, </span>
-                      {count}
-                      <span className="iozy-sr-only"> question{count > 1 ? 's' : ''}</span>
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          ) : (
-            <div className={styles.chips}>
-              {selectedCategories.map((category) => {
-                const catInfo = getCategoryInfo(category)
-                return (
-                  <span key={category} className={ds.chip}>
-                    <span aria-hidden="true">{catInfo.emoji}</span>
-                    {catInfo.name}
-                  </span>
-                )
-              })}
-            </div>
+          {canEditThemes && playableIds.length > 1 && (
+            <button type="button" className={styles.linkButton} onClick={toggleAll}>
+              {allSelected ? 'Tout décocher' : 'Tout cocher'}
+            </button>
           )}
         </div>
-      )}
+        {canEditThemes ? (
+          <div className={styles.chips} role="group" aria-labelledby="room-themes-label">
+            {themeIds.map((id) => {
+              const info = getCategoryInfo(id)
+              const selected = selectedCategories.includes(id)
+              const count = countsByCategory?.get(id) ?? 0
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
+                  aria-pressed={selected}
+                  onClick={() => toggleTheme(id)}
+                >
+                  <span className={styles.themeMark} aria-hidden="true">
+                    {selected ? <Check size={14} strokeWidth={3} /> : info.emoji}
+                  </span>
+                  {info.name}
+                  <span className={styles.themeCount}>
+                    <span className="iozy-sr-only">, </span>
+                    {count}
+                    <span className="iozy-sr-only"> question{count > 1 ? 's' : ''}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        ) : (
+          <div className={styles.chips}>
+            {selectedCategories.map((category) => {
+              const catInfo = getCategoryInfo(category)
+              return (
+                <span key={category} className={ds.chip}>
+                  <span aria-hidden="true">{catInfo.emoji}</span>
+                  {catInfo.name}
+                </span>
+              )
+            })}
+          </div>
+        )}
+      </div>
 
       <div className={styles.section}>
         <label className={styles.label} htmlFor="room-time-limit">

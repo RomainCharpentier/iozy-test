@@ -136,12 +136,12 @@ describe("Libellés de l'éditeur", () => {
             path="/"
             element={<QuestionEditor questions={[question]} onSave={vi.fn()} onClose={vi.fn()} />}
           />
-          <Route path="/packs/importer" element={<LocationProbe />} />
+          <Route path="/editeur/importer" element={<LocationProbe />} />
         </Routes>
       </MemoryRouter>
     )
     fireEvent.click(await screen.findByTitle('Modifier'))
-    expect((await screen.findByTestId('probe')).textContent).toBe('/packs/importer?edit=a')
+    expect((await screen.findByTestId('probe')).textContent).toBe('/editeur/importer?edit=a')
   })
 })
 

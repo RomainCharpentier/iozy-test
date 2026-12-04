@@ -25,7 +25,7 @@ interface HomeMenuProps {
 export function quickGameSubtitle(bankSize: BankSize, questionCount = 10): string {
   if (bankSize === undefined) return 'Chargement de la banque de questions…'
   if (bankSize === null) return 'La banque de questions ne répond pas pour l’instant.'
-  if (bankSize === 0) return 'La banque est vide : ajoute des extraits dans les packs.'
+  if (bankSize === 0) return 'La banque est vide : ajoute des extraits dans l’éditeur.'
   const count = Math.min(questionCount, bankSize)
   return `${count} extrait${count > 1 ? 's' : ''} tiré${count > 1 ? 's' : ''} parmi ${bankSize}, tous thèmes, rien à régler.`
 }
@@ -84,7 +84,7 @@ export default function HomeMenu({
           {bankEmpty && (
             <>
               {' '}
-              <Link to="/packs">Ouvrir les packs</Link>
+              <Link to="/editeur">Ouvrir l’éditeur</Link>
             </>
           )}
         </p>

@@ -9,7 +9,6 @@ import { soundManager } from '@/utils/sounds'
 import { useRoomSocketCreate } from '@/hooks/useRoomSocket'
 import { TIMING, QUESTION_COUNT } from '@/services/gameService'
 import { countAvailable } from '@/services/bankService'
-import { loadPacks, type PackSummary } from '@/services/packService'
 import RoomConnectingState from '@/pages/RoomCreatorPage/ui/RoomConnectingState'
 import RoomPlayersPanel from '@/pages/RoomCreatorPage/ui/RoomPlayersPanel'
 import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
@@ -39,9 +38,6 @@ interface RoomCreatorProps {
   onBack: () => void
   /** Place pour « Ouvrir l'écran de salon » (phase 6), dans la colonne « Inviter » */
   inviteExtra?: (roomCode: string) => ReactNode
-  /** Packs choisis au départ (« Jouer ce pack ») : le serveur tire dans ces packs */
-  initialPacks?: { id: string; name: string }[]
-  onPacksChange?: (packs: { id: string; name: string }[]) => void
 }
 
 /**
@@ -59,26 +55,7 @@ export default function RoomCreator({
   onCategoriesChange,
   onBack,
   inviteExtra,
-  initialPacks = [],
-  onPacksChange,
 }: RoomCreatorProps) {
-  // Packs de la partie (N-01) : quand il y en a, le serveur ignore les thèmes
-  const [packs, setPacks] = useState<PackSummary[]>([])
-  const [selectedPackIds, setSelectedPackIds] = useState<string[]>(() =>
-    initialPacks.map((p) => p.id)
-  )
-  useEffect(() => {
-    let cancelled = false
-    loadPacks().then((list) => !cancelled && setPacks(list))
-    return () => {
-      cancelled = true
-    }
-  }, [])
-  const handlePacksChange = (ids: string[]) => {
-    setSelectedPackIds(ids)
-    onPacksChange?.(ids.map((id) => ({ id, name: packs.find((p) => p.id === id)?.name ?? id })))
-  }
-  const usesPacks = selectedPackIds.length > 0
   // Les thèmes de la partie : ceux de départ (partie rapide = toute la banque), puis ceux
   // que l'hôte coche dans le salon. Ils partent au serveur avec game:start.
   const [selectedCategories, setSelectedCategories] = useState<Category[]>(categories)
@@ -137,7 +114,6 @@ export default function RoomCreator({
         if (saved.difficulty) setDifficulty(saved.difficulty)
         if (typeof saved.teams === 'number') setTeams(saved.teams)
         if (saved.isPublic === true) setIsPublic(true)
-        if (Array.isArray(saved.packs)) setSelectedPackIds(saved.packs.map((p) => p.id))
       }
       onRoomReady?.(code)
     },
@@ -155,10 +131,8 @@ export default function RoomCreator({
     let cancelled = false
     const loadAvailableCount = async () => {
       try {
-        // Le résumé public suffit (F-02) ; des packs : la somme de leurs extraits jouables
-        const availableCount = usesPacks
-          ? packs.filter((p) => selectedPackIds.includes(p.id)).reduce((sum, p) => sum + p.count, 0)
-          : await countAvailable(selectedCategories)
+        // Le résumé public suffit (F-02)
+        const availableCount = await countAvailable(selectedCategories)
         if (cancelled) return
         if (isNaN(availableCount) || availableCount < 0) {
           setAvailableQuestionsCount(0)
@@ -194,7 +168,7 @@ export default function RoomCreator({
     return () => {
       cancelled = true
     }
-  }, [selectedCategories, initialQuestionCount, usesPacks, packs, selectedPackIds])
+  }, [selectedCategories, initialQuestionCount])
 
   // Réglages envoyés au serveur à chaque changement : les invités lisent la partie
   // qui les attend (nombre, thèmes, durée, règle) avant le premier extrait (A-06)
@@ -205,7 +179,8 @@ export default function RoomCreator({
         roomCode,
         rules,
         categories: selectedCategories,
-        packIds: selectedPackIds,
+        // Plus de packs côté client : un salon d'avant revient au tirage par thèmes
+        packIds: [],
         defaultTimeLimit: timeLimit,
         hostPlays,
         difficulty,
@@ -219,7 +194,6 @@ export default function RoomCreator({
     roomCode,
     rules,
     selectedCategories,
-    selectedPackIds,
     timeLimit,
     questionCount,
     hostPlays,
@@ -343,7 +317,7 @@ export default function RoomCreator({
         defaultTimeLimit: timeLimit,
         questionCount: questionCount,
         categories: selectedCategories,
-        packIds: selectedPackIds,
+        packIds: [],
         rules,
         hostPlays,
         difficulty,
@@ -360,7 +334,7 @@ export default function RoomCreator({
   }
 
   const getStartError = (): string | null => {
-    if (!usesPacks && selectedCategories.length === 0) return 'Choisis au moins un thème'
+    if (selectedCategories.length === 0) return 'Choisis au moins un thème'
     if (!currentPlayerName) return 'Vous devez définir votre nom pour démarrer'
     if (players.length === 0) return "Attendez qu'au moins un joueur rejoigne"
     if (!hostPlays && players.filter((p) => !p.isHost).length === 0)
@@ -430,11 +404,8 @@ export default function RoomCreator({
             leaveRoom()
             onBack()
           }}
-          packs={packs}
-          selectedPackIds={selectedPackIds}
-          onPacksChange={handlePacksChange}
           canStart={
-            (usesPacks || selectedCategories.length > 0) &&
+            selectedCategories.length > 0 &&
             !!currentPlayerName &&
             players.length > 0 &&
             (hostPlays || players.some((p) => !p.isHost)) &&

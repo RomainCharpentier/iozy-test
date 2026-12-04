@@ -8,7 +8,7 @@ import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/
 import { formatTimecode, isValidStartTime } from '@/utils/timecode'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
-import { questionKey, restoreFromTrash } from '@/services/packService'
+import { questionKey, restoreFromTrash } from '@/services/extractService'
 
 interface QuestionEditorProps {
   questions: Question[]
@@ -154,7 +154,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
       toast.error('Question introuvable')
       return
     }
-    navigate(`/packs/importer?edit=${encodeURIComponent(question.id || question.mediaUrl)}`)
+    navigate(`/editeur/importer?edit=${encodeURIComponent(question.id || question.mediaUrl)}`)
   }
 
   const handleDelete = async (index: number) => {
@@ -303,7 +303,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
           <div className={styles.panelSection}>
             <div className={styles.sectionHeader}>
               <h3>Liste des questions</h3>
-              <button className={styles.addButton} onClick={() => navigate('/packs/importer')}>
+              <button className={styles.addButton} onClick={() => navigate('/editeur/importer')}>
                 <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>➕</span> Importer une
                 vidéo
               </button>

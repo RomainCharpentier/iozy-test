@@ -64,7 +64,7 @@ export default function HomePage() {
       const format = getFormat(formatId)
       const setup = buildQuickGame(summary, format.questionCount)
       if (!setup) {
-        toast.error('Aucune question dans la banque : ajoute des extraits dans les packs.')
+        toast.error('Aucune question dans la banque : ajoute des extraits dans l’éditeur.')
         return
       }
       setGameState({

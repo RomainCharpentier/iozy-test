@@ -20,8 +20,7 @@ export interface NavItem {
  * copies « tenues à jour à la main » finissent toujours par diverger).
  *
  * Deux entrées pour tout le monde : jouer, et qui tu es (Profil : personnage,
- * compte, mes parties). Les packs se lancent depuis le salon. « Éditeur » (la
- * bibliothèque : packs et extraits) pour qui gère la banque de sons,
+ * compte, mes parties). « Éditeur » (tous les extraits) pour qui gère la banque de sons,
  * « Utilisateurs » pour un admin. Les réglages et le thème sont des
  * raccourcis de l'en-tête.
  */
@@ -39,10 +38,10 @@ export const NAV_ITEMS: NavItem[] = [
     activeWhen: (p) => p.startsWith('/profil') || p.startsWith('/soirees'),
   },
   {
-    to: '/packs',
+    to: '/editeur',
     label: 'Éditeur',
     icon: ListMusic,
-    activeWhen: (p) => p.startsWith('/packs'),
+    activeWhen: (p) => p.startsWith('/editeur'),
     editorOnly: true,
   },
   {

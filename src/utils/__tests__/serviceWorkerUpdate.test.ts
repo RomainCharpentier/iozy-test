@@ -32,7 +32,7 @@ describe('mise à jour du service worker', () => {
     applyPendingUpdate('/test/salon/K7QF2M', reload)
     expect(reload).not.toHaveBeenCalled()
 
-    applyPendingUpdate('/packs', reload)
+    applyPendingUpdate('/editeur', reload)
     expect(reload).toHaveBeenCalledTimes(1)
     expect(hasPendingUpdate()).toBe(false)
   })
