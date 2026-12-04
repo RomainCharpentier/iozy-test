@@ -9,7 +9,7 @@ import assert from 'node:assert'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { startServer, createRoom, joinRoom, startGame, sleep, CLASSIC } from './socketTestKit.mjs'
+import { startServer, createRoom, joinRoom, startGame, sleep, CLASSIC, SPEED } from './socketTestKit.mjs'
 import { flushMemoryWrites } from './eveningRecorder.js'
 import { loadEvenings } from '../infrastructure/eveningRepository.js'
 import { getRoomPreview } from '../domain/room.js'
@@ -198,5 +198,38 @@ describe('Équipes (N-04) : salon et partie', () => {
     assert.deepStrictEqual(replay.teamScores, { rose: 0, violet: 0 })
     paul.emit('room:team', { roomCode, team: 'rose' })
     assert.strictEqual((await paul.waitFor('error')).code, 'GAME_IN_PROGRESS')
+  })
+
+  test('règle Rapidité : une équipe marque les points de son plus rapide, pas la somme', async () => {
+    const { host, roomCode, players } = await lobby(['Paul', 'Lea', 'Max'])
+    const { Paul: paul, Lea: lea, Max: max } = players
+    host.emit('room:settings', { roomCode, teams: 2 })
+    await paul.waitFor('room:state', s => s.settings.teams === 2)
+    // rose : Hugo, Lea ; violet : Paul, Max
+
+    await startGame(host, roomCode, SPEED)
+    for (const client of [host, paul, lea, max]) client.emit('game:ready', { roomCode })
+    const signal = await paul.waitFor('game:go', () => true, 5000)
+    await sleep(Math.max(0, signal.goAt - Date.now()) + 20)
+
+    const guess = async (client, text) => {
+      client.emit('game:guess', { roomCode, text })
+      return client.waitFor('game:guess-result')
+    }
+    const leaResult = await guess(lea, 'Le Roi Lion')
+    await sleep(400)
+    const hugoResult = await guess(host, 'roi lion')
+    const paulResult = await guess(paul, 'Lion King')
+    const maxResult = await guess(max, 'Zorglub')
+    assert.ok(leaResult.correct && hugoResult.correct && paulResult.correct)
+    assert.ok(!maxResult.correct)
+    assert.ok(leaResult.points > 0 && hugoResult.points > 0 && paulResult.points > 0)
+
+    host.emit('game:reveal-now', { roomCode })
+    const validated = await paul.waitFor('game:answers-validated')
+    const rose = Math.max(leaResult.points, hugoResult.points)
+    assert.deepStrictEqual(validated.teamPoints, { rose, violet: paulResult.points })
+    assert.deepStrictEqual(validated.teamScores, { rose, violet: paulResult.points })
+    assert.ok(rose < leaResult.points + hugoResult.points, 'pas la somme')
   })
 })

@@ -40,6 +40,8 @@ export interface EveningGame {
   source: { packs: string[] } | { categories: string[] }
   questionCount: number
   ranking: { participant: string; score: number; rank: number }[]
+  /** Partie en équipes (N-04) : membres en clés de participant */
+  teams?: { id: string; score: number; rank: number; members: string[] }[]
   extracts: EveningExtract[]
 }
 

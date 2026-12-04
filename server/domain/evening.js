@@ -214,6 +214,8 @@ export function toPublicEvening(evening) {
       source: game.source,
       questionCount: game.questionCount,
       ranking: game.ranking,
+      // Partie en équipes (N-04) : membres en clés de participant, comme `ranking`
+      ...(Array.isArray(game.teams) && game.teams.length > 0 ? { teams: game.teams } : {}),
       extracts: (game.extracts || []).map(({ answer, category, foundBy, fastest }) => ({ answer, category, foundBy, fastest })),
     })),
   };

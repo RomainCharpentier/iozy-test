@@ -7,6 +7,7 @@ import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
 import type { ScreenPlayer } from '@/pages/ScreenPage/useScreenSession'
+import { teamById, teamStandings, type TeamStanding } from '@/lib/game/teams'
 
 /** Horloge de l'écran : un rendu par quart de seconde suffit à un chrono en secondes */
 function useNow(active: boolean) {
@@ -30,11 +31,38 @@ function PlayerChips({ players, foundIds }: { players: ScreenPlayer[]; foundIds?
           data-away={p.connected === false ? 'true' : undefined}
         >
           <span aria-hidden="true">{p.avatar}</span>
+          {teamById(p.team) && (
+            <span
+              className={styles.teamDot}
+              style={{ '--team-tone': teamById(p.team)!.tone } as React.CSSProperties}
+              aria-label={`équipe ${teamById(p.team)!.name}`}
+            />
+          )}
           <span className={styles.playerName}>{p.name}</span>
           <span className={styles.playerScore}>{p.score}</span>
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Les équipes (N-04) à l'échelle télé : une ligne par équipe, son ton en repère */
+function TeamBoard({ standings }: { standings: TeamStanding[] }) {
+  if (standings.length === 0) return null
+  return (
+    <ol className={styles.teams} data-testid="screen-teams">
+      {standings.map((s) => (
+        <li
+          key={s.team.id}
+          className={styles.team}
+          style={{ '--team-tone': s.team.tone } as React.CSSProperties}
+        >
+          <span className={styles.teamRank}>{s.rank}</span>
+          <span className={styles.teamName}>{s.team.name}</span>
+          <span className={styles.playerScore}>{s.score}</span>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -44,7 +72,20 @@ function PlayerChips({ players, foundIds }: { players: ScreenPlayer[]; foundIds?
  * la réponse, le podium.
  */
 export default function ScreenPage() {
-  const { code, roomCode, stage, players, round, paused, error, mediaReady } = useScreenSession()
+  const {
+    code,
+    roomCode,
+    stage,
+    players,
+    teams,
+    teamScores,
+    round,
+    paused,
+    error,
+    notice,
+    mediaReady,
+  } = useScreenSession()
+  const standings = teamStandings(players, teams, teamScores)
   const now = useNow(stage === 'game' || stage === 'code')
 
   useEffect(() => {
@@ -63,6 +104,11 @@ export default function ScreenPage() {
         </div>
         <div className={styles.center}>
           <TvMinimal size={64} aria-hidden="true" className={styles.icon} />
+          {notice && (
+            <p className={styles.notice} role="status" data-testid="screen-notice">
+              {notice}
+            </p>
+          )}
           <p className={styles.lead}>
             Dans le salon, sur le téléphone de l’hôte : « Écran de salon »
           </p>
@@ -86,6 +132,16 @@ export default function ScreenPage() {
       <main className={`dark-theme ${styles.screen}`} data-testid="screen-page">
         <div className={styles.center}>
           <p className={styles.kicker}>Fin de la partie</p>
+          {standings.length > 0 && (
+            <>
+              <p className={styles.lead} data-testid="screen-team-winner">
+                {standings.filter((s) => s.rank === 1).length === 1 && standings[0].score > 0
+                  ? `L’équipe ${standings[0].team.name} gagne`
+                  : 'Égalité entre les équipes'}
+              </p>
+              <TeamBoard standings={standings} />
+            </>
+          )}
           <ol className={styles.podium}>
             {podium.map((p, i) => (
               <li key={p.id} className={styles.podiumStep} data-rank={i + 1}>
@@ -168,6 +224,7 @@ export default function ScreenPage() {
             {round.foundIds.length} sur {playing.length} ont trouvé
           </p>
         )}
+        <TeamBoard standings={standings} />
         <PlayerChips players={players} foundIds={round.foundIds} />
       </footer>
 

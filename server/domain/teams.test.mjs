@@ -20,7 +20,7 @@ import {
 } from './teams.js'
 import { createRoom, addPlayer, toPublicPlayer, refreshAnimators, getRoomState, getRoomPreview } from './room.js'
 import { startGame, validateAnswers, nextQuestion, storeAnswer } from './game.js'
-import { buildGameRecord } from './evening.js'
+import { buildGameRecord, applyGameToEvening, toPublicEvening } from './evening.js'
 
 function roomWith(names, teams = 0) {
   const room = createRoom('ABCDEF', `id-${names[0]}`, `s-${names[0]}`, names[0], ['pop'])
@@ -153,12 +153,15 @@ describe('Équipes (N-04) : calcul pur', () => {
       { id: 'rose', score: 1, rank: 1, members: ['id-A', 'id-C'] },
       { id: 'violet', score: 0, rank: 2, members: ['id-B'] },
     ])
-    const { game } = buildGameRecord(room, new Date().toISOString())
+    const record = buildGameRecord(room, new Date().toISOString())
     const keys = room.eveningParticipantKeys
-    assert.deepStrictEqual(game.teams, [
+    assert.deepStrictEqual(record.game.teams, [
       { id: 'rose', score: 1, rank: 1, members: [keys['id-A'], keys['id-C']] },
       { id: 'violet', score: 0, rank: 2, members: [keys['id-B']] },
     ])
+    // La fiche publique de la soirée montre les équipes
+    const evening = applyGameToEvening(null, { id: 'e1', roomCode: room.code, startedAt: new Date().toISOString(), ...record })
+    assert.deepStrictEqual(toPublicEvening(evening).games[0].teams, record.game.teams)
   })
 
   test('sans équipes : rien de plus dans la validation, la fin ni la soirée', () => {

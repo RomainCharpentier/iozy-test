@@ -62,6 +62,18 @@
   color: var(--text-secondary);
 }
 
+.notice {
+  margin: 0;
+  max-width: 40ch;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface);
+  font-size: 1.75rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
 .code {
   margin: 0;
   font-family: var(--font-family-display);
@@ -101,6 +113,45 @@
   &[data-away='true'] {
     opacity: 0.5;
   }
+}
+
+/* Équipes (N-04) : le ton ne colore que le repère, le texte reste en encre */
+.teamDot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--team-tone);
+}
+
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid var(--iozy-line);
+  border-left: 8px solid var(--team-tone);
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-surface);
+  font-size: 2.25rem;
+}
+
+.teamRank {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.teamName {
+  font-weight: var(--font-weight-bold);
 }
 
 .playerName {

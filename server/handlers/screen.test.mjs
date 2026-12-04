@@ -95,7 +95,7 @@ describe('Écran de salon (N-03)', () => {
     await pairScreen(host, tv1, roomCode)
     await pairScreen(host, tv2, roomCode)
 
-    assert.deepStrictEqual(await tv1.waitFor('screen:released'), { roomCode })
+    assert.deepStrictEqual(await tv1.waitFor('screen:released'), { roomCode, reason: 'unpaired' })
     host.emit('room:settings', { roomCode, questionCount: 5 })
     await tv2.waitFor('room:state', s => s.settings.questionCount === 5)
     await sleep(50)
@@ -135,10 +135,22 @@ describe('Écran de salon (N-03)', () => {
     assert.strictEqual((await paul.waitFor('error')).code, 'UNAUTHORIZED')
 
     host.emit('screen:unpair', { roomCode })
-    assert.deepStrictEqual(await tv.waitFor('screen:released'), { roomCode })
+    assert.deepStrictEqual(await tv.waitFor('screen:released'), { roomCode, reason: 'unpaired' })
     await sleep(50)
     assert.strictEqual(host.received('room:state').at(-1).screen, null)
     assert.strictEqual(server.roomRepository.get(roomCode).screen, null)
+  })
+
+  test('le salon se vide : la télé est prévenue (room-closed) et sort du canal', async () => {
+    const host = await server.connect()
+    const tv = await server.connect()
+    const roomCode = await createRoom(host)
+    await pairScreen(host, tv, roomCode)
+
+    host.emit('room:leave', { roomCode })
+    assert.deepStrictEqual(await tv.waitFor('screen:released'), { roomCode, reason: 'room-closed' })
+    await sleep(50)
+    assert.strictEqual(server.roomRepository.get(roomCode), undefined, 'le salon est supprimé')
   })
 
   test('l’écran n’est pas un joueur : ni réponse, ni essai, ni vote', async () => {

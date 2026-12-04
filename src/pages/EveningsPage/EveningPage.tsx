@@ -23,6 +23,7 @@ import {
   type Evening,
 } from '@/services/eveningService'
 import type { CategoryInfo } from '@/types'
+import { teamById } from '@/lib/game/teams'
 
 /** Le classement cumulé : barres (une série, une couleur) ou tableau */
 function Standings({ evening }: { evening: Evening }) {
@@ -264,6 +265,23 @@ export default function EveningPage() {
                 </li>
               ))}
             </ol>
+            {game.teams && game.teams.length > 0 && (
+              <ol className={styles.teamLine} aria-label="Les équipes" data-testid="evening-teams">
+                {game.teams.map((t) => {
+                  const def = teamById(t.id)
+                  return (
+                    <li
+                      key={t.id}
+                      style={{ '--team-tone': def?.tone } as React.CSSProperties}
+                      className={styles.teamEntry}
+                    >
+                      <strong>{t.rank}</strong> {def?.name ?? t.id} · {t.score}
+                      <span className={styles.teamMembers}>{t.members.map(nameOf).join(', ')}</span>
+                    </li>
+                  )
+                })}
+              </ol>
+            )}
             {(fastest || nobody.length > 0) && (
               <p className={styles.moments}>
                 {fastest && (

@@ -28,6 +28,7 @@ import {
 import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { maybeStartQuestion, syncPlayerToGame } from './gameHandlers.js';
+import { releaseScreenOfClosedRoom } from './screenHandlers.js';
 import { normalizeRules, CLASSIC_RULES } from '../domain/round.js';
 import { isValidPackIds, normalizePackIds, packLabels } from '../domain/pack.js';
 import { loadPacks } from '../infrastructure/packRepository.js';
@@ -452,6 +453,7 @@ export function setupRoomHandlers(socket, io) {
     }
 
     if (canDeleteRoom(room)) {
+      releaseScreenOfClosedRoom(io, room);
       roomRepository.delete(roomCode);
     } else {
       roomRepository.update(roomCode, room);
@@ -493,6 +495,7 @@ export function setupRoomHandlers(socket, io) {
           }
           
           if (canDeleteRoom(currentRoom)) {
+            releaseScreenOfClosedRoom(io, currentRoom);
             roomRepository.delete(roomCode);
           } else {
             roomRepository.update(roomCode, currentRoom);

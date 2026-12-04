@@ -24,10 +24,21 @@ function broadcastRoomState(io, roomCode, room) {
 }
 
 /** Sort un ancien écran du salon : prévenu, puis retiré du canal */
-function releaseScreenSocket(io, roomCode, socketId) {
+function releaseScreenSocket(io, roomCode, socketId, reason = 'unpaired') {
   if (!socketId) return;
-  io.to(socketId).emit('screen:released', { roomCode });
+  io.to(socketId).emit('screen:released', { roomCode, reason });
   io.sockets.sockets.get(socketId)?.leave(roomCode);
+}
+
+/**
+ * Le salon va disparaître (plus aucun joueur) : sa télé est prévenue
+ * (`screen:released`, `reason: 'room-closed'`) et revient à un code, au lieu de
+ * rester sur un salon mort.
+ */
+export function releaseScreenOfClosedRoom(io, room) {
+  if (!room?.screen?.connected) return;
+  releaseScreenSocket(io, room.code, room.screen.socketId, 'room-closed');
+  room.screen = null;
 }
 
 /**

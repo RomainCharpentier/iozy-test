@@ -235,6 +235,30 @@
   }
 }
 
+.teamLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teamEntry {
+  padding-left: var(--space-2);
+  border-left: 4px solid var(--team-tone, var(--border-color));
+
+  strong {
+    color: var(--accent-text);
+  }
+}
+
+.teamMembers {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
 .moments {
   display: flex;
   flex-direction: column;

@@ -16,6 +16,8 @@ export interface ScreenPlayer {
   isHost?: boolean
   connected?: boolean
   isAnimator?: boolean
+  /** Équipe (N-04), null sans équipes */
+  team?: string | null
 }
 
 export type ScreenStage = 'code' | 'lobby' | 'game' | 'end'
@@ -66,9 +68,15 @@ export function useScreenSession() {
   const [roomCode, setRoomCode] = useState<string | null>(null)
   const [stage, setStage] = useState<ScreenStage>('code')
   const [players, setPlayers] = useState<ScreenPlayer[]>([])
+  // Équipes (N-04) : nombre réglé dans le salon, cumul calculé par le serveur
+  const [teams, setTeams] = useState(0)
+  const [teamScores, setTeamScores] = useState<Record<string, number> | null>(null)
   const [round, setRound] = useState<ScreenRound>(EMPTY_ROUND)
   const [paused, setPaused] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  // Pourquoi la télé est revenue au code (salon fermé, écran détaché) : reste affiché
+  // jusqu'au prochain jumelage, alors qu'un nouveau code efface `error`
+  const [notice, setNotice] = useState<string | null>(null)
   const pairing = useRef<{ roomCode: string; token: string } | null>(null)
   const readySentFor = useRef<number | null>(null)
   const roundRef = useRef(round)
@@ -85,8 +93,12 @@ export function useScreenSession() {
       players?: ScreenPlayer[]
       phase?: string
       pause?: { reason: string } | null
+      settings?: { teams?: number }
+      teamScores?: Record<string, number> | null
     }) => {
       if (state.players) setPlayers(state.players)
+      if (state.settings) setTeams(state.settings.teams ?? 0)
+      if (state.teamScores !== undefined) setTeamScores(state.teamScores ?? null)
       if (state.pause !== undefined) setPaused(state.pause?.reason ?? null)
       if (state.phase === 'waiting') setStage((s) => (s === 'end' ? s : 'lobby'))
     }
@@ -106,12 +118,20 @@ export function useScreenSession() {
       state?: Parameters<typeof applyRoomState>[0]
     }) => {
       pairing.current = { roomCode: payload.roomCode, token: payload.screenToken }
+      setNotice(null)
       setRoomCode(payload.roomCode)
       setCode(null)
       setStage(payload.state?.phase === 'playing' ? 'game' : 'lobby')
       if (payload.state) applyRoomState(payload.state)
     }
-    const onReleased = () => {
+    const onReleased = (payload?: { reason?: string }) => {
+      if (pairing.current) {
+        setNotice(
+          payload?.reason === 'room-closed'
+            ? 'Le salon est fermé. Pour la prochaine partie, l’hôte saisit ce nouveau code.'
+            : 'L’écran a été détaché du salon.'
+        )
+      }
       pairing.current = null
       setRoomCode(null)
       setStage('code')
@@ -120,7 +140,7 @@ export function useScreenSession() {
       socket.emit('screen:hello', {})
     }
     const onError = (payload: { code?: string; message?: string }) => {
-      if (payload?.code === 'SCREEN_TOKEN_INVALID') onReleased()
+      if (payload?.code === 'SCREEN_TOKEN_INVALID') onReleased({ reason: 'room-closed' })
       else if (payload?.message) setError(payload.message)
     }
 
@@ -174,8 +194,13 @@ export function useScreenSession() {
       )
     }
     // Règle « classique » : qui a trouvé n'est connu qu'à la validation
-    const onValidated = (payload: { correctPlayers?: string[]; players?: ScreenPlayer[] }) => {
+    const onValidated = (payload: {
+      correctPlayers?: string[]
+      players?: ScreenPlayer[]
+      teamScores?: Record<string, number>
+    }) => {
       if (payload.players) setPlayers(payload.players)
+      if (payload.teamScores) setTeamScores(payload.teamScores)
       const ids = payload.correctPlayers ?? []
       if (ids.length) setRound((r) => ({ ...r, foundIds: [...new Set([...r.foundIds, ...ids])] }))
     }
@@ -201,8 +226,14 @@ export function useScreenSession() {
               : r.deadline,
       }))
     }
-    const onEnd = (payload: { players?: ScreenPlayer[] }) => {
+    const onEnd = (payload: {
+      players?: ScreenPlayer[]
+      teams?: { id: string; score: number }[]
+    }) => {
       if (payload.players) setPlayers(payload.players)
+      if (Array.isArray(payload.teams)) {
+        setTeamScores(Object.fromEntries(payload.teams.map((t) => [t.id, t.score])))
+      }
       setStage('end')
     }
 
@@ -260,5 +291,17 @@ export function useScreenSession() {
     connectSocket().emit('game:ready', { roomCode })
   }, [roomCode])
 
-  return { code, roomCode, stage, players, round, paused, error, mediaReady }
+  return {
+    code,
+    roomCode,
+    stage,
+    players,
+    teams,
+    teamScores,
+    round,
+    paused,
+    error,
+    notice,
+    mediaReady,
+  }
 }

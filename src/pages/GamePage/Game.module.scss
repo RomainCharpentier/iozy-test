@@ -1378,7 +1378,11 @@
     min-height: 40px;
   }
 
-  /* Libellés des actions masqués : icône seule (aria-label et infobulle conservés) */
+}
+
+/* Sous 1024 px, quatre boutons libellés mangeaient « Question 1 sur 5 » :
+   icône seule (aria-label et infobulle conservés) */
+@media (max-width: #{bp.$bp-lg - 1px}) {
   .gameInterfaceActionBtn {
     width: 38px;
     padding: 0;
