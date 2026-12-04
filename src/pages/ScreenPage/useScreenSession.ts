@@ -37,6 +37,11 @@ export interface ScreenRound {
   frozenMs: number | null
   revealedAnswer: string | null
   foundIds: string[]
+  /** Au reveal (`game:answers-validated`) : ce que chacun a tapé, juste ou faux, ses points */
+  playerAnswers: Record<string, string>
+  validatedAnswers: Record<string, boolean>
+  roundPoints?: Record<string, number>
+  foundAt?: Record<string, number>
 }
 
 const EMPTY_ROUND: ScreenRound = {
@@ -49,6 +54,8 @@ const EMPTY_ROUND: ScreenRound = {
   frozenMs: null,
   revealedAnswer: null,
   foundIds: [],
+  playerAnswers: {},
+  validatedAnswers: {},
 }
 
 /** Temps restant affiché (secondes entières, arrondi au-dessus) */
@@ -201,11 +208,22 @@ export function useScreenSession() {
       correctPlayers?: string[]
       players?: ScreenPlayer[]
       teamScores?: Record<string, number>
+      playerAnswers?: Record<string, string>
+      validatedAnswers?: Record<string, boolean>
+      roundPoints?: Record<string, number>
+      foundAt?: Record<string, number>
     }) => {
       if (payload.players) setPlayers(payload.players)
       if (payload.teamScores) setTeamScores(payload.teamScores)
       const ids = payload.correctPlayers ?? []
-      if (ids.length) setRound((r) => ({ ...r, foundIds: [...new Set([...r.foundIds, ...ids])] }))
+      setRound((r) => ({
+        ...r,
+        foundIds: ids.length ? [...new Set([...r.foundIds, ...ids])] : r.foundIds,
+        playerAnswers: payload.playerAnswers ?? r.playerAnswers,
+        validatedAnswers: payload.validatedAnswers ?? r.validatedAnswers,
+        roundPoints: payload.roundPoints ?? r.roundPoints,
+        foundAt: payload.foundAt ?? r.foundAt,
+      }))
     }
     const onPausedEvt = (payload: { reason: string; remainingMs?: number }) => {
       setPaused(payload.reason)

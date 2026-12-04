@@ -3,6 +3,11 @@ import type { Player } from '@/lib/game/types'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { formatFoundAt } from '@/lib/game/rules'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
+import { characterOf } from '@/pages/GamePage/ui/Troupe'
+import type { PlayerLook } from '@/lib/game/types'
+
+/** En partie, la même tête que sur scène : le personnage du compte, sinon celui tiré de l'id */
+const NO_LOOK: PlayerLook = { bg: 'aucun', frame: 'aucun', accessory: null, title: null }
 import type { TeamStanding } from '@/lib/game/teams'
 
 interface PlayersPanelProps {
@@ -105,7 +110,7 @@ export default function PlayersPanel({
                 className={gameStyles.gameInterfacePlayerAvatar}
                 avatar={player.avatar}
                 name={player.name}
-                look={player.look}
+                look={{ ...NO_LOOK, ...player.look, character: characterOf(player) }}
                 expression={
                   hasFound || isCorrect || (isRevealPhase && isPlayerCorrect)
                     ? 'joie'

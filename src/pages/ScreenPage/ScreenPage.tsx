@@ -4,6 +4,8 @@ import { Pause, TvMinimal } from 'lucide-react'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { LogoMark } from '@/components/common/Logo'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import Character from '@/components/character/Character'
+import Troupe, { characterOf } from '@/pages/GamePage/ui/Troupe'
 import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
@@ -147,11 +149,11 @@ export default function ScreenPage() {
             {podium.map((p, i) => (
               <li key={p.id} className={styles.podiumStep} data-rank={i + 1}>
                 <span className={styles.podiumRank}>{i + 1}</span>
-                <PlayerAvatar
-                  className={styles.podiumAvatar}
-                  avatar={p.avatar}
-                  name={p.name}
-                  look={p.look}
+                <Character
+                  spec={characterOf(p)}
+                  expression={i === 0 ? 'joie' : i === 1 ? 'malice' : 'neutre'}
+                  pose={i === 0 ? 'victoire' : i === 1 ? 'salut' : 'repos'}
+                  className={styles.podiumFigure}
                 />
                 <span className={styles.podiumName}>{p.name}</span>
                 <span className={styles.playerScore}>{p.score}</span>
@@ -229,7 +231,19 @@ export default function ScreenPage() {
           </p>
         )}
         <TeamBoard standings={standings} />
-        <PlayerChips players={players} foundIds={round.foundIds} />
+        {/* La troupe : les personnages des joueurs, en grand sur la télé */}
+        <Troupe
+          players={players}
+          size="large"
+          questionIndex={round.questionIndex}
+          isRevealPhase={round.isReveal}
+          foundPlayerIds={round.foundIds}
+          answeredPlayers={new Set()}
+          playerAnswers={round.playerAnswers}
+          validatedAnswers={round.validatedAnswers}
+          roundPoints={round.roundPoints}
+          foundAt={round.foundAt}
+        />
       </footer>
 
       {paused && (

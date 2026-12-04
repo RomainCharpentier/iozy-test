@@ -68,7 +68,7 @@ export function actorStateOf(playerId: string, round: TroupeRound): ActorState {
 }
 
 /** Le personnage d'un joueur : celui de son compte, sinon un personnage stable tiré de son id */
-export function characterOf(player: Player): CharacterSpec {
+export function characterOf(player: Pick<Player, 'id' | 'look'>): CharacterSpec {
   return player.look?.character ?? characterFromSeed(player.id)
 }
 
@@ -76,6 +76,8 @@ interface TroupeProps extends TroupeRound {
   players: Player[]
   selfId?: string
   questionIndex: number
+  /** large : l'écran du salon, vu de loin */
+  size?: 'normal' | 'large'
 }
 
 /**
@@ -83,7 +85,13 @@ interface TroupeProps extends TroupeRound {
  * trouve et réagit au reveal. Décorative pour les lecteurs d'écran : le classement à
  * côté dit la même chose en texte.
  */
-export default function Troupe({ players, selfId, questionIndex, ...round }: TroupeProps) {
+export default function Troupe({
+  players,
+  selfId,
+  questionIndex,
+  size = 'normal',
+  ...round
+}: TroupeProps) {
   const actors = players.filter((p) => !p.isAnimator)
   if (actors.length === 0) return null
   const headsOnly = actors.length > TROUPE_FULL_BODY_MAX
@@ -91,6 +99,7 @@ export default function Troupe({ players, selfId, questionIndex, ...round }: Tro
     <div
       className={styles.troupe}
       data-heads={headsOnly ? 'true' : undefined}
+      data-size={size}
       data-testid="troupe"
       aria-hidden="true"
     >

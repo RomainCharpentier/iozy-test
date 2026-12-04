@@ -135,3 +135,34 @@
     max-width: 6rem;
   }
 }
+
+/* Écran du salon : la scène se lit depuis le canapé */
+.troupe[data-size='large'] {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 13rem));
+  padding-top: 3.5rem;
+  gap: 1rem 2rem;
+
+  .body {
+    max-height: 15rem;
+  }
+
+  .name,
+  .points {
+    font-size: 1.75rem;
+  }
+
+  .bubble {
+    max-width: 18rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 1.6rem;
+  }
+}
+
+.troupe[data-size='large']:not([data-heads]) .bubble {
+  bottom: calc(100% - 2.5rem);
+}
+
+.troupe[data-size='large'][data-heads] .body {
+  max-height: 8rem;
+}

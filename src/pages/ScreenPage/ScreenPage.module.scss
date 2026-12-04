@@ -279,8 +279,13 @@
   color: var(--accent-text);
 }
 
-.podiumAvatar {
-  font-size: 4rem;
+.podiumFigure {
+  width: 11rem;
+  aspect-ratio: 240 / 300;
+}
+
+.podiumStep[data-rank='1'] .podiumFigure {
+  width: 14rem;
 }
 
 .podiumName {
