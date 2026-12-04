@@ -1,0 +1,19 @@
+// Le QR reste sombre sur clair dans les deux thèmes : en sombre, la tuile prend la
+// couleur du texte (claire) et les modules celle du fond (sombre).
+.tile {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  background: var(--iozy-surface);
+  color: var(--iozy-text);
+  border: 1px solid var(--iozy-line);
+
+  :global(.dark-theme) & {
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+
+  svg {
+    display: block;
+  }
+}

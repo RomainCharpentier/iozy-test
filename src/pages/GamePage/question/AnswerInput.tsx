@@ -4,8 +4,7 @@ import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Check, SkipForward, Timer, X } from 'lucide-react'
 import * as Popover from '@radix-ui/react-popover'
-import type { GameMode, Player } from '@/lib/game/types'
-import { isSolo } from '@/lib/game/gameMode'
+import type { Player } from '@/lib/game/types'
 import { getPlayerId } from '@/utils/playerId'
 import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
 import { normalizeAnswer } from '@/utils/answerNormalization'
@@ -61,7 +60,6 @@ interface AnswerInputProps {
   revealRows?: RevealRow[] // Résultat par champ au reveal, à la place de la seule bonne réponse
   onSkipVote?: () => void
   skipVotes?: Set<string>
-  gameMode?: GameMode
   players?: Player[]
   isGameEnded?: boolean
   isMediaReady?: boolean
@@ -127,7 +125,13 @@ function RevealRows({ rows }: { rows: RevealRow[] }) {
   )
 }
 
-const POINT_WORDS: Record<number, string> = { 1: 'Un', 2: 'Deux', 3: 'Trois', 4: 'Quatre', 5: 'Cinq' }
+const POINT_WORDS: Record<number, string> = {
+  1: 'Un',
+  2: 'Deux',
+  3: 'Trois',
+  4: 'Quatre',
+  5: 'Cinq',
+}
 
 export default function AnswerInput({
   value,
@@ -146,7 +150,6 @@ export default function AnswerInput({
   revealRows,
   onSkipVote,
   skipVotes = new Set(),
-  gameMode = 'solo',
   players = [],
   isGameEnded = false,
   isMediaReady = false,
@@ -295,15 +298,13 @@ export default function AnswerInput({
       }
     : {}
 
-  // Bouton « Passer » / « Suivant » : vote en ligne (tous les joueurs connectés), direct en solo
-  const solo = isSolo(gameMode)
-  const playerId = solo ? 'solo' : getPlayerId() || ''
+  // Bouton « Passer » / « Suivant » : un vote (tous les joueurs connectés, ou la majorité)
+  const playerId = getPlayerId() || ''
   const connectedIds = new Set(players.filter((p) => p.connected !== false).map((p) => p.id))
   const baseSkip = getSkipButtonState({
-    solo,
     isReveal,
     ready: !isGameEnded && isMediaReady && !waitingForGo,
-    hasVoted: !solo && skipVotes.has(playerId),
+    hasVoted: skipVotes.has(playerId),
     // Seuls les votes des joueurs encore connectés comptent (un joueur parti ou
     // déconnecté reste dans skipVotes côté serveur mais ne fait plus partie du total)
     votes: [...skipVotes].filter((id) => connectedIds.has(id)).length,

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useGameState } from '@/lib/game/GameContext'
 import DesktopHeader from '@/components/layout/DesktopHeader'
 import MobileHeader from '@/components/layout/MobileHeader'
 import TabBar from '@/components/layout/TabBar'
@@ -12,16 +13,9 @@ import appStyles from '@/App.module.scss'
 type ContentWidth = 'wide' | 'medium' | 'narrow'
 
 function contentWidthFor(pathname: string): ContentWidth {
-  if (pathname.startsWith('/editor')) return 'wide'
-  if (pathname.startsWith('/settings')) return 'narrow'
+  if (pathname.startsWith('/packs') || pathname.startsWith('/salon/')) return 'wide'
+  if (pathname.startsWith('/reglages')) return 'narrow'
   return 'medium'
-}
-
-/** Les écrans qui vivent HORS de la coquille : la partie (plein écran, son
- *  propre bandeau et sa propre barre) et la porte d'entrée (le nom du joueur),
- *  comme la page de connexion d'IozyCore. */
-function isBare(pathname: string): boolean {
-  return pathname === '/game' || pathname === '/username'
 }
 
 const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
@@ -35,12 +29,11 @@ const COMMIT = typeof __APP_COMMIT__ !== 'undefined' ? __APP_COMMIT__ : ''
  */
 export default function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
+  const { gameState } = useGameState()
 
-  // La porte (le nom du joueur) porte la barre du site en haut et sur toute
-  // la largeur : pas de conteneur avec marges autour d'elle. La partie garde
-  // le sien.
-  if (pathname === '/username') return <>{children}</>
-  if (isBare(pathname)) {
+  // La partie (plein écran, son propre bandeau et sa propre barre) vit HORS de la
+  // coquille, sous la même adresse que son salon (`/salon/:code`).
+  if (pathname.startsWith('/salon/') && gameState?.stage === 'game') {
     return <div className={appStyles.app}>{children}</div>
   }
 

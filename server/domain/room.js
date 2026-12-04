@@ -3,7 +3,7 @@
  * Aucune dépendance externe (pas de Socket.io, Express, etc.)
  */
 
-import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { cleanFields, PUBLIC_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
 import { getPublicContests } from './contest.js';
@@ -12,10 +12,29 @@ import { getPublicContests } from './contest.js';
 export const DEFAULT_AVATAR = '🎮';
 
 /**
- * Génère un code de salon unique
+ * Alphabet des codes de salon : lisible de loin et dicté sans ambiguïté
+ * (ni 0 ni O, ni 1 ni I ; UX-01).
  */
-export function generateRoomCode() {
-  return Math.random().toString(36).substring(2, 8).toUpperCase();
+export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const ROOM_CODE_LENGTH = 6;
+
+/**
+ * Génère un code de salon ; `exists(code)` écarte un code déjà pris.
+ */
+export function generateRoomCode(exists = () => false) {
+  for (let attempt = 0; attempt < 50; attempt++) {
+    let code = '';
+    for (let i = 0; i < ROOM_CODE_LENGTH; i++) {
+      code += ROOM_CODE_ALPHABET[randomInt(ROOM_CODE_ALPHABET.length)];
+    }
+    if (!exists(code)) return code;
+  }
+  throw new Error('Aucun code de salon libre');
+}
+
+/** Code tapé par un joueur : majuscules, sans espaces */
+export function normalizeRoomCodeInput(code) {
+  return typeof code === 'string' ? code.trim().toUpperCase() : code;
 }
 
 /**
@@ -282,6 +301,48 @@ export function transferHost(room) {
 
   room.updatedAt = Date.now();
   return room;
+}
+
+/**
+ * Retire un joueur à la demande de l'hôte (UX-02) : son jeton est révoqué et son
+ * identifiant refusé ensuite, il ne revient pas avec le même jeton.
+ */
+export function kickPlayer(room, playerId) {
+  if (!room) return null;
+  const player = findPlayer(room, playerId);
+  if (!player) return null;
+  removePlayer(room, playerId);
+  if (!Array.isArray(room.kickedPlayerIds)) room.kickedPlayerIds = [];
+  if (!room.kickedPlayerIds.includes(playerId)) room.kickedPlayerIds.push(playerId);
+  return player;
+}
+
+/** Un joueur retiré par l'hôte ne rentre plus dans ce salon */
+export function isKicked(room, playerId) {
+  return Array.isArray(room?.kickedPlayerIds) && room.kickedPlayerIds.includes(playerId);
+}
+
+/**
+ * Ce que la page d'invitation montre avant de demander quoi que ce soit (UX-01) :
+ * qui invite, qui est là, où en est la partie, ce qui attend. Ni identifiant ni jeton.
+ */
+export function getRoomPreview(room) {
+  if (!room) return null;
+  const host = room.players.find(p => p.isHost) || null;
+  return {
+    code: room.code,
+    phase: room.gameState,
+    host: host ? { name: host.name, avatar: host.avatar || DEFAULT_AVATAR } : null,
+    players: room.players.map(p => ({ name: p.name, avatar: p.avatar || DEFAULT_AVATAR, isHost: !!p.isHost })),
+    questionIndex: room.gameState === 'playing' ? room.game?.questionIndex ?? 0 : null,
+    totalQuestions: room.gameState === 'playing' ? room.questions?.length ?? 0 : null,
+    settings: {
+      categories: room.categories,
+      defaultTimeLimit: room.defaultTimeLimit,
+      questionCount: room.lobbyQuestionCount ?? null,
+      rules: room.rules ?? null
+    }
+  };
 }
 
 /**

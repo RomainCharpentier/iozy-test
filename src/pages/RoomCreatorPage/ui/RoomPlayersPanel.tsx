@@ -9,24 +9,23 @@ import { getPlayerId } from '@/utils/playerId'
 
 interface RoomPlayersPanelProps {
   players: Player[]
-  shareLink: string
   playerName: string
   currentPlayerName: string | null
   onPlayerNameChange: (name: string) => void
   onSetName: () => void
-  onCopyLink: () => void
-  copied: boolean
   roomCode?: string | null
+  /** L'hôte retire un joueur (UX-02) */
+  onRemovePlayer?: (player: Player) => void
 }
 
 export default function RoomPlayersPanel({
   players,
-  shareLink,
   playerName,
   currentPlayerName,
   onPlayerNameChange,
   onSetName,
   roomCode = null,
+  onRemovePlayer,
 }: RoomPlayersPanelProps) {
   const account = useIozyAccount()
   const connected = players.filter((p) => p.connected !== false).length
@@ -36,31 +35,17 @@ export default function RoomPlayersPanel({
       <SectionHeader
         title={<span id="room-players">Joueurs</span>}
         subtitle={
-          players.length === 0
-            ? 'Partage le lien pour que les autres rejoignent.'
+          players.length <= 1
+            ? 'Tu es seul pour l’instant : montre le QR ou envoie le lien.'
             : `${connected} connecté${connected > 1 ? 's' : ''} sur ${players.length}.`
         }
       />
 
-      <PlayerList players={players} showSoundCheck />
+      <PlayerList players={players} showSoundCheck onRemove={onRemovePlayer} />
       <SoundCheckButton
         roomCode={roomCode}
         checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
       />
-
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="room-share-link">
-          Lien d'invitation
-        </label>
-        <input
-          id="room-share-link"
-          type="text"
-          value={shareLink}
-          readOnly
-          className={`${ds.input} ${styles.linkInput}`}
-          onFocus={(e) => e.currentTarget.select()}
-        />
-      </div>
 
       {/* Avec un compte Iozy, le nom est son pseudo : rien à valider ici. */}
       {account ? (

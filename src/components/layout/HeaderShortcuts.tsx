@@ -14,13 +14,13 @@ export default function HeaderShortcuts() {
       <div className={`iozy-verre ${styles.shortcutGroup}`}>
         <ThemeButton />
         <Link
-          to="/settings"
+          to="/reglages"
           // L'origine, pour que le lien retour des réglages NOMME d'où l'on vient.
           state={{ from: pathname }}
           className={styles.iconBtn}
           title="Réglages"
           aria-label="Réglages"
-          aria-current={pathname.startsWith('/settings') ? 'page' : undefined}
+          aria-current={pathname.startsWith('/reglages') ? 'page' : undefined}
         >
           <Settings size={17} />
         </Link>

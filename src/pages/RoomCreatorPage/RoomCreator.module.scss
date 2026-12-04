@@ -16,3 +16,24 @@
 .mainGrid {
   align-items: start;
 }
+
+/* Trois colonnes dans l'ordre du temps (UX-02) : inviter, les joueurs, la partie.
+   Deux colonnes sur tablette (la partie dessous), une sur téléphone. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(260px, 1fr) minmax(300px, 1.3fr);
+  gap: 1.25rem;
+  align-items: start;
+
+  @media (max-width: 1180px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

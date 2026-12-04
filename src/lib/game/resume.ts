@@ -9,16 +9,40 @@ const RESUME_KEY = 'iozytest-partie-en-cours'
 /** Au-delà, le salon a toutes les chances d'avoir disparu : on ne tente rien. */
 export const RESUME_MAX_AGE_MS = 30 * 60 * 1000
 
+export type ResumeRole = 'host' | 'guest'
+export type ResumeStage = 'lobby' | 'game'
+
 export interface ResumeInfo {
   roomCode: string
   playerName: string
   savedAt: number
+  /** Hôte ou invité : au salon, l'hôte retrouve ses réglages (phase 4) */
+  role: ResumeRole
+  /** Au salon ou en partie : `/salon/:code` rouvre la bonne phase */
+  stage: ResumeStage
 }
 
-/** Retient le salon de cet onglet (appelé à chaque entrée dans une partie en ligne). */
-export function saveResume(roomCode: string, playerName: string | undefined): void {
+/**
+ * Retient le salon de cet onglet. La partie l'appelle à chaque entrée (stage « game »),
+ * le salon dès qu'il est ouvert (stage « lobby »). Le rôle déjà retenu pour ce salon
+ * est gardé quand il n'est pas donné.
+ */
+export function saveResume(
+  roomCode: string,
+  playerName: string | undefined,
+  options: { role?: ResumeRole; stage?: ResumeStage } = {}
+): void {
   try {
-    const info: ResumeInfo = { roomCode, playerName: playerName ?? '', savedAt: Date.now() }
+    const previous = loadResume()
+    const role =
+      options.role ?? (previous?.roomCode === roomCode ? previous.role : undefined) ?? 'guest'
+    const info: ResumeInfo = {
+      roomCode,
+      playerName: playerName ?? '',
+      savedAt: Date.now(),
+      role,
+      stage: options.stage ?? 'game',
+    }
     sessionStorage.setItem(RESUME_KEY, JSON.stringify(info))
   } catch {
     // sessionStorage indisponible : un rechargement ramènera à l'accueil, comme avant
@@ -40,6 +64,9 @@ export function loadResume(now: number = Date.now()): ResumeInfo | null {
       roomCode: info.roomCode,
       playerName: typeof info.playerName === 'string' ? info.playerName : '',
       savedAt: info.savedAt,
+      role: info.role === 'host' ? 'host' : 'guest',
+      // Ancienne reprise (avant la phase 4) : elle ne venait que de la partie
+      stage: info.stage === 'lobby' ? 'lobby' : 'game',
     }
   } catch {
     return null

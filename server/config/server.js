@@ -14,6 +14,9 @@ import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions } from '../handlers/bankHandlers.js';
 import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
 import { appVersion } from './version.js';
+import { roomRepository } from '../infrastructure/roomRepository.js';
+import { getRoomPreview, normalizeRoomCodeInput } from '../domain/room.js';
+import { isValidRoomCode } from '../handlers/validation.js';
 
 /**
  * @param basePath  le préfixe sous lequel tout est servi : '' à la racine,
@@ -75,6 +78,18 @@ export function createExpressApp({
   api.get('/editor/status', async (req, res) => {
     const canEdit = typeof writeGuard.canEdit === 'function' ? await writeGuard.canEdit(req) : false;
     res.json({ canEdit });
+  });
+
+  // La page d'invitation (UX-01) : qui invite, qui est là, où en est la partie.
+  // Rien de secret : ce que voit déjà quiconque est dans le salon.
+  api.get('/rooms/:code', (req, res) => {
+    const code = normalizeRoomCodeInput(req.params.code);
+    const room = isValidRoomCode(code) ? roomRepository.get(code) : null;
+    if (!room) {
+      res.status(404).json({ error: 'Aucun salon avec ce code.' });
+      return;
+    }
+    res.json(getRoomPreview(room));
   });
 
   // Catégories

@@ -1,13 +1,11 @@
 /**
  * État du bouton « Passer » / « Suivant » placé à côté du champ de réponse.
  *
- * - Solo : passe directement (question suivante, ou fin du reveal).
- * - En ligne : c'est un vote ; la question (ou le reveal) n'est passée que lorsque
- *   tous les joueurs connectés ont voté. Après le vote, le bouton reste visible,
- *   désactivé, avec le compteur « Vote envoyé · X/Y ».
+ * C'est un vote ; la question (ou le reveal) n'est passée que lorsque tous les joueurs
+ * connectés ont voté (ou la majorité, voir `needed`). Après le vote, le bouton reste
+ * visible, désactivé, avec le compteur « Vote envoyé · X/Y ».
  */
 export interface SkipButtonInput {
-  solo: boolean
   isReveal: boolean
   ready: boolean // média lancé, partie en cours
   hasVoted: boolean
@@ -26,7 +24,6 @@ export interface SkipButtonState {
 }
 
 export function getSkipButtonState({
-  solo,
   isReveal,
   ready,
   hasVoted,
@@ -36,7 +33,7 @@ export function getSkipButtonState({
 }: SkipButtonInput): SkipButtonState {
   const label = isReveal ? 'Suivant' : 'Passer'
 
-  if (!solo && hasVoted) {
+  if (hasVoted) {
     // Le compteur ne peut pas dépasser le nombre de joueurs connectés (déconnexion en cours)
     const safeTotal = needed ?? Math.max(total, votes, 1)
     const count = `${votes}/${safeTotal}`
@@ -58,16 +55,6 @@ export function getSkipButtonState({
       shortLabel: label,
       title: 'Attendez que le média démarre',
       disabled: true,
-    }
-  }
-
-  if (solo) {
-    return {
-      icon: '⏭',
-      label,
-      shortLabel: label,
-      title: isReveal ? 'Passer à la question suivante' : 'Passer cette question',
-      disabled: false,
     }
   }
 

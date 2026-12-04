@@ -121,13 +121,13 @@ export default function VideoImportPage() {
         const question = all.find((q) => (q.id || q.mediaUrl) === editId || q.mediaUrl === editId)
         if (!question) {
           toast.error('Question introuvable')
-          navigate('/editor', { replace: true })
+          navigate('/packs', { replace: true })
           return
         }
         const videoId = extractYouTubeId(question.mediaUrl)
         if (!isYouTubeUrl(question.mediaUrl) || !videoId) {
           toast.error('Seules les questions YouTube se modifient ici')
-          navigate('/editor', { replace: true })
+          navigate('/packs', { replace: true })
           return
         }
         // Le titre et la vignette ne servent qu'à reconnaître la vidéo : sans eux, on se débrouille
@@ -158,7 +158,7 @@ export default function VideoImportPage() {
       } catch (error) {
         console.error('Erreur lors du chargement de la question:', error)
         toast.error('Erreur lors du chargement de la question')
-        navigate('/editor', { replace: true })
+        navigate('/packs', { replace: true })
       }
     }
     load()
@@ -511,7 +511,7 @@ export default function VideoImportPage() {
           : {}),
       }
       await QuestionService.updateQuestion(original.id || original.mediaUrl, updated)
-      navigate('/editor', { state: { updated: true } })
+      navigate('/packs', { state: { updated: true } })
     } catch (error) {
       console.error('Error updating question:', error)
       // Modifiée ailleurs (autre onglet, autre éditeur) depuis l'ouverture : on ne l'écrase
@@ -574,7 +574,7 @@ export default function VideoImportPage() {
       }
 
       toast.success(`${newQuestions.length} question(s) importée(s)`)
-      navigate('/editor', { state: { imported: newQuestions.length } })
+      navigate('/packs', { state: { imported: newQuestions.length } })
     } catch (error) {
       console.error('Error importing videos:', error)
       const errorMessage =
@@ -591,7 +591,7 @@ export default function VideoImportPage() {
   }
 
   const handleCancel = () => {
-    navigate('/editor')
+    navigate('/packs')
   }
 
   const handleClearVideos = () => {
@@ -822,7 +822,7 @@ export default function VideoImportPage() {
   return (
     <div className={styles.videoImportPage}>
       <header className={styles.videoImportHeader}>
-        <BackLink to="/editor" label="Éditeur" />
+        <BackLink to="/packs" label="Packs" />
         <h1 className={styles.headerTitle}>
           {isEditing ? 'Modifier la question' : 'Importer depuis YouTube'}
         </h1>

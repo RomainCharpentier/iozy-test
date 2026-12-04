@@ -22,7 +22,10 @@ import {
   toPublicPlayers,
   toPublicQuestion,
   toPublicQuestions,
-  DEFAULT_AVATAR
+  DEFAULT_AVATAR,
+  kickPlayer,
+  isKicked,
+  normalizeRoomCodeInput
 } from '../domain/room.js';
 import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
@@ -117,7 +120,7 @@ export function setupRoomHandlers(socket, io) {
       return;
     }
 
-    const roomCode = generateRoomCode();
+    const roomCode = generateRoomCode((code) => !!roomRepository.get(code));
     const room = createRoom(
       roomCode,
       playerId,
@@ -138,7 +141,9 @@ export function setupRoomHandlers(socket, io) {
     broadcastRoomState(io, roomCode, room);
   }));
 
-  socket.on('room:join', withPayload(socket, 'room:join', async ({ roomCode, playerId, playerName, playerAvatar, sessionToken }) => {
+  socket.on('room:join', withPayload(socket, 'room:join', async ({ roomCode: typedCode, playerId, playerName, playerAvatar, sessionToken }) => {
+    // Le code se tape sans souci de casse (UX-01)
+    const roomCode = normalizeRoomCodeInput(typedCode);
     if (!playerId) {
       sendError(socket, 'INVALID_PLAYER_ID', 'playerId requis');
       return;
@@ -154,6 +159,11 @@ export function setupRoomHandlers(socket, io) {
     
     if (!room) {
       sendError(socket, 'ROOM_NOT_FOUND', 'Salon introuvable');
+      return;
+    }
+
+    if (isKicked(room, playerId)) {
+      sendError(socket, 'KICKED', 'L’hôte t’a retiré de ce salon.');
       return;
     }
 
@@ -289,6 +299,37 @@ export function setupRoomHandlers(socket, io) {
     room.updatedAt = Date.now();
     roomRepository.update(roomCode, room);
     broadcastRoomState(io, roomCode, room);
+  }));
+
+  // Retirer un joueur (UX-02) : l'hôte seul, jamais lui-même. Le joueur retiré reçoit
+  // un message neutre et ne revient pas avec le même jeton.
+  socket.on('room:kick', withPayload(socket, 'room:kick', ({ roomCode, playerId }) => {
+    if (!isValidRoomCode(roomCode) || !isValidPlayerId(playerId)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) {
+      sendError(socket, 'ROOM_NOT_FOUND', 'Salon introuvable');
+      return;
+    }
+    if (!isHost(room, socket.id)) {
+      sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte retire un joueur');
+      return;
+    }
+    const target = findPlayer(room, playerId);
+    if (!target || target.isHost) return;
+    const targetSocketId = target.socketId;
+    kickPlayer(room, playerId);
+    roomRepository.cancelGracePeriod(roomCode, playerId);
+    roomRepository.update(roomCode, room);
+    if (targetSocketId) {
+      io.to(targetSocketId).emit('room:kicked', { roomCode });
+      io.sockets.sockets.get(targetSocketId)?.leave(roomCode);
+    }
+    broadcastRoomState(io, roomCode, room);
+    // Les autres attendaient peut-être seulement celui-ci pour démarrer
+    maybeStartQuestion(io, roomCode, room);
   }));
 
   // « Tu entends ? » (A-14) : le joueur a joué le son de test dans le salon

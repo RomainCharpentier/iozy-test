@@ -331,7 +331,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
           <div className={styles.panelSection}>
             <div className={styles.sectionHeader}>
               <h3>Liste des questions</h3>
-              <button className={styles.addButton} onClick={() => navigate('/editor/import-video')}>
+              <button className={styles.addButton} onClick={() => navigate('/packs/importer')}>
                 <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>➕</span> Importer une
                 vidéo
               </button>

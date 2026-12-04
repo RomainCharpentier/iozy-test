@@ -24,6 +24,8 @@ interface RoomConfigPanelProps {
   onBack: () => void
   canStart: boolean
   startError: string | null
+  /** Une ligne qui informe sans bloquer, sous le bouton (UX-02 : qui n'a pas testé son son) */
+  startNote?: string | null
   isStarting?: boolean
   /** Règles de la partie en ligne ; absentes en solo */
   rules?: GameRules
@@ -42,6 +44,7 @@ export default function RoomConfigPanel({
   onBack,
   canStart,
   startError,
+  startNote = null,
   isStarting = false,
   rules,
   onRulesChange,
@@ -176,7 +179,7 @@ export default function RoomConfigPanel({
   return (
     <section className={`${ds.card} ${styles.panel}`} aria-labelledby="room-config">
       <SectionHeader
-        title={<span id="room-config">Configuration</span>}
+        title={<span id="room-config">La partie</span>}
         subtitle={
           availableCount > 0
             ? `${availableCount} question${availableCount > 1 ? 's' : ''} disponible${availableCount > 1 ? 's' : ''} dans ces thèmes.`
@@ -356,9 +359,10 @@ export default function RoomConfigPanel({
           disabled={!canStart || isStarting}
         >
           <Play size={16} />
-          {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
+          {isStarting ? 'Démarrage…' : 'Lancer la partie'}
         </button>
       </div>
+      {startNote && <p className={styles.startNote}>{startNote}</p>}
     </section>
   )
 }

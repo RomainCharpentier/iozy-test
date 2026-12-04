@@ -1,8 +1,9 @@
 import styles from '@/App.module.scss'
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { Toaster } from 'sonner'
-import { GameProvider } from '@/lib/game/GameContext'
+import { GameProvider, useGameState } from '@/lib/game/GameContext'
+import { loadResume } from '@/lib/game/resume'
 import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
@@ -10,18 +11,38 @@ import { LogoMark } from '@/components/common/Logo'
 import { IozyAccountProvider } from '@/lib/account/IozyAccount'
 
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
-const UsernamePage = lazy(() => import('@/pages/UsernamePage/UsernamePage'))
-const CategorySelectorPage = lazy(() => import('@/pages/CategorySelectorPage/CategorySelectorPage'))
-const GamePage = lazy(() => import('@/pages/GamePage/GamePage'))
+const InvitePage = lazy(() => import('@/pages/InvitePage/InvitePage'))
+const SalonPage = lazy(() => import('@/pages/SalonPage/SalonPage'))
 const EditorPage = lazy(() => import('@/pages/EditorPage/EditorPage'))
 const VideoImportPage = lazy(() => import('@/pages/EditorPage/VideoImportPage'))
-const RoomCreatorPage = lazy(() => import('@/pages/RoomCreatorPage/RoomCreatorPage'))
-const RoomJoinerPage = lazy(() => import('@/pages/RoomJoinerPage/RoomJoinerPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage/SettingsPage'))
 
+/** En partie, la coquille s'efface : l'écran de jeu occupe tout (phase 4 : `/salon/:code`). */
+export function useInGame(): boolean {
+  const { pathname } = useLocation()
+  const { gameState } = useGameState()
+  return pathname.startsWith('/salon/') && gameState?.stage === 'game'
+}
+
+/** Anciennes adresses (avant la phase 4), gardées un an : elles mènent au même endroit. */
+function LegacyJoinRedirect() {
+  const [params] = useSearchParams()
+  const room = params.get('room')
+  return <Navigate to={room ? `/rejoindre/${room.toUpperCase()}` : '/'} replace />
+}
+
+function LegacyGameRedirect() {
+  const resume = loadResume()
+  return <Navigate to={resume ? `/salon/${resume.roomCode}` : '/'} replace />
+}
+
+function LegacyEditorImportRedirect() {
+  const { search } = useLocation()
+  return <Navigate to={`/packs/importer${search}`} replace />
+}
+
 function GameOverlay() {
-  const location = useLocation()
-  const isGamePage = location.pathname === '/game'
+  const isGamePage = useInGame()
 
   if (!isGamePage) return null
 
@@ -72,14 +93,23 @@ function App() {
             >
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/username" element={<UsernamePage />} />
-                <Route path="/categories" element={<CategorySelectorPage />} />
-                <Route path="/game" element={<GamePage />} />
-                <Route path="/editor" element={<EditorPage />} />
-                <Route path="/editor/import-video" element={<VideoImportPage />} />
-                <Route path="/room/create" element={<RoomCreatorPage />} />
-                <Route path="/room/join" element={<RoomJoinerPage />} />
-                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/rejoindre/:code" element={<InvitePage />} />
+                <Route path="/salon/:code" element={<SalonPage />} />
+                <Route path="/packs" element={<EditorPage />} />
+                <Route path="/packs/importer" element={<VideoImportPage />} />
+                <Route path="/reglages" element={<SettingsPage />} />
+                {/* Anciennes adresses */}
+                <Route path="/username" element={<Navigate to="/" replace />} />
+                <Route path="/categories" element={<Navigate to="/" replace />} />
+                <Route path="/room/create" element={<Navigate to="/" replace />} />
+                <Route path="/room/join" element={<LegacyJoinRedirect />} />
+                <Route path="/game" element={<LegacyGameRedirect />} />
+                <Route path="/editor" element={<Navigate to="/packs" replace />} />
+                <Route
+                  path="/editor/import-video"
+                  element={<LegacyEditorImportRedirect />}
+                />
+                <Route path="/settings" element={<Navigate to="/reglages" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>

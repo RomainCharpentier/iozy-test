@@ -354,3 +354,72 @@
     transform: scale(1.04);
   }
 }
+
+/* ---- Les formats (DR-14) : trois cartes, une seule cochée ---- */
+.formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.format {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--iozy-line);
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.format:hover {
+  border-color: var(--accent-alpha-4);
+}
+
+.format:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.formatSelected {
+  border-color: var(--iozy-accent);
+  background: var(--accent-alpha-1);
+}
+
+.formatLabel {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.formatMeta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.formatPitch {
+  font-size: 0.75rem;
+  color: var(--iozy-text-faint);
+}
+
+@media (max-width: 480px) {
+  .format {
+    padding: 0.625rem;
+  }
+
+  .formatPitch {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .format {
+    transition: none;
+  }
+}

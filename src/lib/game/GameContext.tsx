@@ -9,10 +9,16 @@ interface GameState {
   players: Player[]
   playerName: string
   roomCode?: string | null
-  /** Nombre d'extraits proposé par défaut dans le salon (partie rapide : 10). */
+  /** Nombre d'extraits proposé par défaut dans le salon (le format choisi sur l'accueil). */
   questionCount?: number
+  /** Chrono proposé par défaut dans le salon (le format choisi), en secondes */
+  timeLimit?: number
   /** D'où vient la partie : « Retour » du salon y ramène (partie rapide : accueil). */
   origin?: 'quick' | 'themes'
+  /** Hôte (il a créé le salon) ou invité : `/salon/:code` choisit l'écran du salon */
+  role?: 'host' | 'guest'
+  /** Au salon ou en partie, sous la même adresse `/salon/:code` (la coquille s'efface en partie) */
+  stage?: 'lobby' | 'game'
 }
 
 interface GameContextType {

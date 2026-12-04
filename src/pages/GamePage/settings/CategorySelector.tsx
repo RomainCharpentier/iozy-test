@@ -1,42 +1,30 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import styles from '@/pages/CategorySelectorPage/CategorySelector.module.scss'
+import styles from '@/pages/GamePage/settings/CategorySelector.module.scss'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { ArrowRight, Check, FolderOpen } from 'lucide-react'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
-import type { Player } from '@/lib/game/types'
 import { soundManager } from '@/utils/sounds'
 import CategoryIcon from '@/components/common/CategoryIcon'
 import SectionHeader from '@/components/common/SectionHeader'
 import EmptyState from '@/components/common/EmptyState'
 import { loadBankSummary } from '@/services/bankService'
-import { settingsService } from '@/services/settingsService'
+/** « Changer les thèmes » en fin de partie : les thèmes cochés relancent la partie */
 interface CategorySelectorProps {
-  onStartGame: (
-    categories: Category[],
-    mode: 'solo' | 'online',
-    players: Player[],
-    playerName: string
-  ) => void | Promise<void>
+  onStartGame: (categories: Category[]) => void | Promise<void>
 }
 
 const SKELETON_TILES = 5
 
 export default function CategorySelector({ onStartGame }: CategorySelectorProps) {
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([])
-  const [playerName, setPlayerName] = useState<string>('')
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [isLoadingCategories, setIsLoadingCategories] = useState(true)
 
   useEffect(() => {
     loadCategoriesList()
-    // Récupérer le nom de l'utilisateur défini sur la page Username
-    const settings = settingsService.getSettings()
-    if (settings.username && settings.username.trim()) {
-      setPlayerName(settings.username.trim())
-    }
   }, [])
 
   const loadCategoriesList = async () => {
@@ -79,13 +67,8 @@ export default function CategorySelector({ onStartGame }: CategorySelectorProps)
       return
     }
 
-    const name = playerName && playerName.trim() ? playerName.trim() : 'Joueur'
-    // On laisse le mode de jeu se décider plus tard via le lobby.
-    // Ici, on prépare juste la configuration et on passe par le flux salon.
-    const players: Player[] = []
-
     soundManager.playStart()
-    await onStartGame(selectedCategories, 'online', players, name)
+    await onStartGame(selectedCategories)
   }
 
   const count = selectedCategories.length
@@ -136,7 +119,7 @@ export default function CategorySelector({ onStartGame }: CategorySelectorProps)
           title="Aucun thème jouable"
           detail="Ajoute des questions dans l'éditeur pour pouvoir jouer."
           action={
-            <Link to="/editor" className={`${ds.btn} ${ds.btnSecondary}`}>
+            <Link to="/packs" className={`${ds.btn} ${ds.btnSecondary}`}>
               Ouvrir l'éditeur
             </Link>
           }

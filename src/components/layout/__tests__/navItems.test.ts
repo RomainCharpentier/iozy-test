@@ -6,20 +6,20 @@ import { NAV_ITEMS, destinationLabelFor, visibleNavItems } from '@/components/la
  * ses destinations, jamais celles de la collection, qu'on rejoint par la marque.
  */
 describe('les destinations de l’app', () => {
-  it('ne sont que les siennes : jouer, et l’éditeur qui nourrit le jeu', () => {
-    expect(NAV_ITEMS.map((item) => item.label)).toEqual(['Jouer', 'Éditeur'])
+  it('ne sont que les siennes : jouer, et les packs qui nourrissent le jeu', () => {
+    expect(NAV_ITEMS.map((item) => item.label)).toEqual(['Jouer', 'Packs'])
     expect(NAV_ITEMS.every((item) => !item.to.startsWith('/core'))).toBe(true)
   })
 
-  it('allument « Jouer » sur les thèmes et le salon', () => {
+  it('allument « Jouer » sur l’invitation et le salon', () => {
     const jouer = NAV_ITEMS.find((item) => item.label === 'Jouer')!
-    expect(['/', '/categories', '/room/create'].every((p) => jouer.activeWhen(p))).toBe(true)
-    expect(jouer.activeWhen('/editor')).toBe(false)
+    expect(['/', '/rejoindre/K7QF2M', '/salon/K7QF2M'].every((p) => jouer.activeWhen(p))).toBe(true)
+    expect(jouer.activeWhen('/packs')).toBe(false)
   })
 
   it('nomment la destination d’un lien retour', () => {
-    expect(destinationLabelFor('/editor/import-video')).toEqual({ to: '/editor', label: 'Éditeur' })
-    expect(destinationLabelFor('/settings')).toEqual({ to: '/settings', label: 'Réglages' })
+    expect(destinationLabelFor('/packs/importer')).toEqual({ to: '/packs', label: 'Packs' })
+    expect(destinationLabelFor('/reglages')).toEqual({ to: '/reglages', label: 'Réglages' })
   })
 })
 
@@ -31,6 +31,6 @@ describe('visibleNavItems', () => {
   })
 
   it('montre l’éditeur à qui peut éditer', () => {
-    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Éditeur'])
+    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Packs'])
   })
 })

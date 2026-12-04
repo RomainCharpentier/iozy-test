@@ -6,6 +6,7 @@ import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 import type { Player } from '@/lib/game/types'
 import type { GameRules } from '@/lib/game/rules'
 import { TIMING } from '@/services/gameService'
+import { inviteLink } from '@/services/roomService'
 
 export interface UseRoomSocketJoinParams {
   mode: 'join'
@@ -45,8 +46,15 @@ export interface UseRoomSocketCreateParams {
   /** Si true, ne pas émettre room:leave au démontage (ex: démarrage de partie) */
   skipLeaveOnUnmountRef?: MutableRefObject<boolean>
   /** Appelé quand le salon est créé (son, sync playerName, etc.) */
-  onRoomCreated?: (roomCode: string, room: { players?: Player[] }) => void
+  onRoomCreated?: (roomCode: string, room: { players?: Player[]; settings?: RoomSettings }) => void
   onError?: (code: string, message: string) => void
+  /**
+   * Rechargement du salon (phase 4) : l'hôte se raccroche à ce salon avec son jeton
+   * (room:join) au lieu d'en créer un autre.
+   */
+  existingRoomCode?: string | null
+  /** Le salon raccroché est déjà en partie : la page passe à la partie */
+  onGameInProgress?: (roomCode: string) => void
 }
 
 export interface UseRoomSocketCreateResult {
@@ -208,8 +216,10 @@ export function useRoomSocketCreate(
     skipLeaveOnUnmountRef,
     onRoomCreated,
     onError,
+    existingRoomCode = null,
+    onGameInProgress,
   } = params
-  const callbacksRef = useLatestRef({ onRoomCreated, onError })
+  const callbacksRef = useLatestRef({ onRoomCreated, onError, onGameInProgress })
   const [roomCode, setRoomCode] = useState<string | null>(null)
   const [shareLink, setShareLink] = useState('')
   const [players, setPlayers] = useState<Player[]>([])
@@ -241,6 +251,16 @@ export function useRoomSocketCreate(
         if (roomCodeRef.current) return
         setIsConnecting(false)
         setError(null)
+        if (existingRoomCode) {
+          socket.emit('room:join', {
+            roomCode: existingRoomCode,
+            playerId,
+            playerName: playerName || 'Hôte',
+            playerAvatar: getLocalPlayerAvatar(),
+            sessionToken: getSessionToken(existingRoomCode),
+          })
+          return
+        }
         socket.emit('room:create', {
           playerId,
           playerName: playerName || 'Hôte',
@@ -263,7 +283,7 @@ export function useRoomSocketCreate(
         sessionToken,
       }: {
         roomCode: string
-        room: { players?: Player[] }
+        room: { players?: Player[]; settings?: RoomSettings }
         sessionToken?: string
       }) => {
         setSessionToken(code, sessionToken)
@@ -281,10 +301,23 @@ export function useRoomSocketCreate(
         }
         // L'app peut vivre sous un préfixe (/test, à côté d'IozyCore) : le lien
         // le porte, sinon l'invité tombe sur la page d'accueil du site.
-        setShareLink(`${window.location.origin}${import.meta.env.BASE_URL}?room=${code}`)
+        setShareLink(inviteLink(code))
         setIsConnecting(false)
         setError(null)
         callbacksRef.current.onRoomCreated?.(code, room)
+      }
+
+      // Raccroché à un salon existant (rechargement) : même traitement qu'une création
+      const handleRoomJoined = ({
+        room,
+        sessionToken,
+      }: {
+        room: { players?: Player[]; phase?: string; code?: string; settings?: RoomSettings }
+        sessionToken?: string
+      }) => {
+        if (!existingRoomCode) return
+        handleRoomCreated({ roomCode: existingRoomCode, room, sessionToken })
+        if (room.phase === 'playing') callbacksRef.current.onGameInProgress?.(existingRoomCode)
       }
 
       const handleRoomState = (state: { players?: Player[] }) => {
@@ -298,7 +331,9 @@ export function useRoomSocketCreate(
 
       const handleError = ({ code, message }: { code: string; message: string }) => {
         // En mode création : ROOM_NOT_FOUND peut arriver après une reconnexion (ex: serveur redémarré)
-        if (code === 'ROOM_NOT_FOUND' && roomCodeRef.current) {
+        if (code === 'ROOM_NOT_FOUND' && existingRoomCode && !roomCodeRef.current) {
+          setError('Ce salon n’existe plus. Retourne à l’accueil pour en ouvrir un autre.')
+        } else if (code === 'ROOM_NOT_FOUND' && roomCodeRef.current) {
           setError(
             'Le salon a été perdu (connexion interrompue). Cliquez sur Retour et recréez un salon.'
           )
@@ -315,6 +350,7 @@ export function useRoomSocketCreate(
       socket.on('connect', handleConnect)
       socket.on('connect_error', handleConnectError)
       socket.on('room:created', handleRoomCreated)
+      socket.on('room:joined', handleRoomJoined)
       socket.on('room:state', handleRoomState)
       socket.on('error', handleError)
 
@@ -341,6 +377,7 @@ export function useRoomSocketCreate(
         socket.off('connect', handleConnect)
         socket.off('connect_error', handleConnectError)
         socket.off('room:created', handleRoomCreated)
+        socket.off('room:joined', handleRoomJoined)
         socket.off('room:state', handleRoomState)
         socket.off('error', handleError)
         // Ne pas quitter ici : l'effet se ré-exécute quand playerName/categories/etc. changent.
@@ -350,7 +387,7 @@ export function useRoomSocketCreate(
       setError('Erreur lors de la connexion au serveur.')
       setIsConnecting(false)
     }
-  }, [enabled, categories, playerName, timeLimit, callbacksRef])
+  }, [enabled, categories, playerName, timeLimit, callbacksRef, existingRoomCode])
 
   // Quitter le salon uniquement au démontage du composant (pas à chaque re-run de l'effet ci-dessus)
   useEffect(() => {

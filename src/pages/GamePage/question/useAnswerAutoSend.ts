@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * - avant un vote « Passer » (`flush`, à appeler par l'appelant avant d'émettre le vote) ;
  * - à la fin du guess (`active` passe à false) : la saisie en attente part avant le gel.
  *
- * Champ vidé : la réponse vide est transmise (le serveur et le solo la comptent comme
+ * Champ vidé : la réponse vide est transmise (le serveur la compte comme
  * « pas de réponse »), puisque c'est le contenu du champ qui compte. Rien n'est envoyé
  * tant que le joueur n'a rien saisi.
  *

@@ -1,5 +1,5 @@
 /**
- * Règle métier de la réponse (solo ET en ligne), testée sur le composant Game complet :
+ * Règle métier de la réponse, testée sur le composant Game complet :
  * - une seule réponse par question, modifiable pendant tout le guess (même après envoi,
  *   même après choix d'une suggestion) ;
  * - le contenu du champ compte, sans Entrée (envoi automatique) ;
@@ -165,9 +165,7 @@ afterEach(() => {
 function startOnlineGame() {
   render(
     <Game
-      questions={[]}
       categories={['animes']}
-      gameMode="online"
       players={players}
       roomCode={ROOM}
       onEndGame={() => {}}
@@ -281,10 +279,8 @@ describe('Réponse en ligne', () => {
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
     render(
       <Game
-        questions={[]}
         categories={['animes']}
-        gameMode="online"
-        players={players}
+          players={players}
         roomCode={ROOM}
         onEndGame={() => {}}
       />
@@ -326,10 +322,8 @@ describe('Réponse en ligne', () => {
   it('média lent qui démarre après le reveal serveur : le champ reste figé', () => {
     render(
       <Game
-        questions={[]}
         categories={['animes']}
-        gameMode="online"
-        players={players}
+          players={players}
         roomCode={ROOM}
         onEndGame={() => {}}
       />
@@ -502,120 +496,6 @@ describe('Réponse en ligne', () => {
     expect(input().value).toBe('')
     expect(input().readOnly).toBe(false)
     expect(emittedEvents().filter((e) => e === 'game:answer')).toHaveLength(0)
-  })
-})
-
-describe('Réponse en solo', () => {
-  function startSoloGame() {
-    render(
-      <Game
-        questions={questions}
-        categories={['animes']}
-        gameMode="solo"
-        players={[]}
-        onEndGame={() => {}}
-      />
-    )
-    act(() => {
-      mediaProps.current.onMediaStart()
-    })
-    advance(150)
-  }
-
-  const scoreText = () => screen.getByTestId('game-topbar').textContent ?? ''
-
-  it('une bonne réponse validée par Entrée ne déclenche pas de reveal anticipé', () => {
-    startSoloGame()
-    type('Naruto')
-    pressEnter()
-    expect(input().readOnly).toBe(false)
-    expect(input().value).toBe('Naruto')
-    expectNoCorrectnessFeedback()
-    expect(scoreText()).toContain('Score0')
-  })
-
-  it('une mauvaise réponse n’est pas effacée et reste modifiable', () => {
-    startSoloGame()
-    type('Bleach')
-    pressEnter()
-    expect(input().value).toBe('Bleach')
-    expect(input().readOnly).toBe(false)
-    expectNoCorrectnessFeedback()
-  })
-
-  it('fin du chrono : la saisie non revalidée est celle retenue (et comparée au reveal)', () => {
-    startSoloGame()
-    type('Bleach')
-    pressEnter()
-    type('Naruto') // remplacée sans Entrée
-    advance(DURATION_MS)
-    expect(input().readOnly).toBe(true)
-    expect(scoreText()).toContain('Score1')
-    expect(screen.getByTestId('reveal-result').getAttribute('data-result')).toBe('correct')
-    expect(screen.getByTestId('game-announcer').textContent).toContain(
-      'Votre réponse est correcte.'
-    )
-  })
-
-  it('une bonne réponse remplacée par une mauvaise ne rapporte rien', () => {
-    startSoloGame()
-    type('Naruto')
-    pressEnter()
-    type('Bleach')
-    fireEvent.click(skipButton())
-    expect(input().readOnly).toBe(true)
-    expect(scoreText()).toContain('Score0')
-    expect(screen.getByTestId('game-announcer').textContent).toContain(
-      'Votre réponse est incorrecte.'
-    )
-  })
-
-  it('suggestion choisie puis modifiée : c’est la dernière saisie qui compte', () => {
-    startSoloGame()
-    type('Ble')
-    fireEvent.click(screen.getByRole('option', { name: 'Bleach' }))
-    expect(input().value).toBe('Bleach')
-    type('Naruto')
-    fireEvent.click(skipButton())
-    expect(scoreText()).toContain('Score1')
-  })
-
-  it('chaque partie solo tire un départ aléatoire par question, transmis au lecteur', () => {
-    startSoloGame()
-    const fraction = mediaProps.current.startFraction
-    expect(typeof fraction).toBe('number')
-    expect(fraction).toBeGreaterThanOrEqual(0)
-    expect(fraction).toBeLessThan(1)
-  })
-
-  it('solo : transition entre questions, extrait chargé en pause puis lancé', () => {
-    startSoloGame()
-    fireEvent.click(skipButton()) // fin du guess → reveal
-    advance(DURATION_MS) // fin du reveal
-    const intro = screen.getByTestId('question-intro')
-    expect(intro.textContent).toContain('Question 2')
-    expect(intro.textContent).toContain('Préparez-vous')
-    expect(mediaProps.current.shouldPause).toBe(true)
-    expect(mediaProps.current.autoPlay).toBe(false)
-    // « Passer » inactif pendant la transition
-    expect(skipButton().disabled).toBe(true)
-
-    advance(3000)
-    expect(screen.queryByTestId('question-intro')).toBeNull()
-    expect(mediaProps.current.autoPlay).toBe(true)
-    expect(mediaProps.current.shouldPause).toBe(false)
-    expect(input().readOnly).toBe(false)
-  })
-
-  it('champ vidé avant la fin : pas de réponse', () => {
-    startSoloGame()
-    type('Naruto')
-    type('')
-    fireEvent.click(skipButton())
-    expect(scoreText()).toContain('Score0')
-    expect(screen.getByTestId('reveal-result').getAttribute('data-result')).toBe('none')
-    expect(screen.getByTestId('reveal-result').textContent).toContain('Pas de réponse')
-    expect(screen.getByTestId('game-announcer').textContent).toContain('Vous n’avez pas répondu.')
   })
 })
 

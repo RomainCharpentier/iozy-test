@@ -142,9 +142,7 @@ afterEach(() => {
 function startLoading() {
   const view = render(
     <Game
-      questions={[]}
       categories={['animes']}
-      gameMode="online"
       players={players}
       roomCode={ROOM}
       onEndGame={() => {}}

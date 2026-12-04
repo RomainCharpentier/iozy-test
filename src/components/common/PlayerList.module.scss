@@ -74,3 +74,27 @@
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
+
+/* « Retirer » (salon de l'hôte, UX-02) : discret, à droite de la ligne */
+.remove {
+  margin-left: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-bg-tertiary);
+    color: var(--color-error);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}

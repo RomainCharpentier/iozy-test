@@ -1,6 +1,6 @@
 /**
- * « On joue ? » : la partie rapide ouvre le salon en un clic, avec les
- * réglages par défaut ; choisir les thèmes reste à côté.
+ * « On joue ? » (UX-01) : le format, puis la partie rapide ouvre le salon ; le nom se
+ * demande au premier geste qui en a besoin, jamais avant l'accueil.
  */
 import { vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
@@ -46,15 +46,14 @@ function Where() {
   return <p data-testid="where">{useLocation().pathname}</p>
 }
 
-function renderHome() {
+function renderHome(entry = '/') {
   return render(
     <GameProvider>
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={[entry]}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/room/create" element={<Lobby />} />
-          <Route path="/categories" element={<Where />} />
-          <Route path="/username" element={<Where />} />
+          <Route path="/salon/nouveau" element={<Lobby />} />
+          <Route path="/rejoindre/:code" element={<Where />} />
         </Routes>
       </MemoryRouter>
     </GameProvider>
@@ -66,6 +65,7 @@ beforeEach(() => {
   lastState = null
   vi.spyOn(console, 'error').mockImplementation(() => {})
   settingsService.updateSetting('username', 'Romain')
+  settingsService.updateSetting('gameFormat', 'soiree')
 })
 
 describe('On joue ?', () => {
@@ -87,11 +87,13 @@ describe('On joue ?', () => {
     })
     renderHome()
     await screen.findByText(/parmi 13/)
-    fireEvent.click(screen.getByRole('button', { name: 'Partie rapide' }))
+    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
 
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.gameMode).toBe('online')
     expect(lastState?.questionCount).toBe(10)
+    expect(lastState?.timeLimit).toBe(20)
+    expect(lastState?.role).toBe('host')
     // Aucune question ne passe par le client : le serveur tire dans la banque (F-02)
     expect(lastState?.questions).toHaveLength(0)
     expect([...(lastState?.categories ?? [])].sort()).toEqual(['animes', 'films'])
@@ -114,19 +116,19 @@ describe('On joue ?', () => {
     getAll.mockResolvedValue({})
     renderHome()
     expect(
-      await screen.findByText(/La banque est vide : ajoute des extraits dans l’éditeur./)
+      await screen.findByText(/La banque est vide : ajoute des extraits dans les packs./)
     ).toBeTruthy()
     expect(
-      (screen.getByRole('button', { name: 'Partie rapide' }) as HTMLButtonElement).disabled
+      (screen.getByRole('button', { name: /Partie rapide/ }) as HTMLButtonElement).disabled
     ).toBe(true)
-    expect(screen.getByRole('link', { name: 'Ouvrir l’éditeur' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ouvrir les packs' })).toBeTruthy()
   })
 
   it('banque injoignable : le clic retente puis prévient, sans ouvrir de salon', async () => {
     getAll.mockRejectedValue(new Error('réseau'))
     renderHome()
     await screen.findByText('La banque de questions ne répond pas pour l’instant.')
-    fireEvent.click(screen.getByRole('button', { name: 'Partie rapide' }))
+    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
     await waitFor(() =>
       expect(toastError).toHaveBeenCalledWith(
         'La banque de questions ne répond pas. Réessaie dans un instant.'
@@ -134,6 +136,52 @@ describe('On joue ?', () => {
     )
     expect(getAll).toHaveBeenCalledTimes(2)
     expect(screen.queryByText('Salon ouvert')).toBeNull()
+  })
+
+  it('format Express : 5 extraits de 15 s, retenu sur l’appareil', async () => {
+    getAll.mockResolvedValue({
+      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
+    })
+    renderHome()
+    await screen.findByText(/parmi 12/)
+    fireEvent.click(screen.getByRole('radio', { name: /Express/ }))
+    expect(settingsService.getSetting('gameFormat')).toBe('express')
+    expect(screen.getByText('5 extraits tirés parmi 12, tous thèmes, rien à régler.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
+    await screen.findByText('Salon ouvert')
+    expect(lastState?.questionCount).toBe(5)
+    expect(lastState?.timeLimit).toBe(15)
+  })
+
+  it('sans nom : la feuille le demande au clic, puis le salon s’ouvre', async () => {
+    settingsService.updateSetting('username', '')
+    getAll.mockResolvedValue({ films: [q('f1', 'films'), q('f2', 'films')] })
+    renderHome()
+    // L'accueil s'affiche d'abord : aucune page avant lui
+    await screen.findByText(/parmi 2/)
+    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
+    const field = await screen.findByRole('textbox', { name: 'Ton nom de joueur' })
+    fireEvent.change(field, { target: { value: 'Léa' } })
+    fireEvent.click(screen.getByRole('button', { name: 'C’est parti' }))
+    expect(await screen.findByText('Salon ouvert')).toBeTruthy()
+    expect(lastState?.playerName).toBe('Léa')
+    expect(settingsService.getSetting('username')).toBe('Léa')
+  })
+
+  it('rejoindre par code, sans souci de casse, mène à l’invitation', async () => {
+    getAll.mockResolvedValue({ films: [q('f1', 'films')] })
+    renderHome()
+    fireEvent.change(screen.getByRole('textbox', { name: 'Code du salon' }), {
+      target: { value: 'k7qf2m' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Rejoindre' }))
+    expect((await screen.findByTestId('where')).textContent).toBe('/rejoindre/K7QF2M')
+  })
+
+  it('ancien lien d’invitation (/?room=) : la page d’invitation', async () => {
+    getAll.mockResolvedValue({})
+    renderHome('/?room=abc234')
+    expect((await screen.findByTestId('where')).textContent).toBe('/rejoindre/ABC234')
   })
 
   it('n’offre pas le choix des thèmes : il se fait à la création d’une partie', async () => {

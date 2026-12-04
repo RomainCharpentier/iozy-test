@@ -1,6 +1,6 @@
 /**
- * Lobby de l'hôte : le bouton « Démarrer la partie » ne reste jamais bloqué sur « Démarrage… »,
- * et « Partager le lien » prévient quand le presse-papiers est indisponible.
+ * Lobby de l'hôte : le bouton « Lancer la partie » ne reste jamais bloqué sur « Démarrage… »,
+ * et « Copier le lien » prévient quand le presse-papiers est indisponible.
  */
 import { vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react'
@@ -92,7 +92,6 @@ function renderCreator() {
   return render(
     <RoomCreator
       categories={['anime']}
-      questions={[]}
       playerName="Hôte"
       onRoomCreated={vi.fn()}
       onBack={vi.fn()}
@@ -116,7 +115,7 @@ afterEach(() => {
 describe('RoomCreator', () => {
   it('rend le bouton de démarrage après une erreur du serveur sur game:start', async () => {
     renderCreator()
-    const start = await screen.findByRole('button', { name: /Démarrer la partie/ })
+    const start = await screen.findByRole('button', { name: /Lancer la partie/ })
     await waitFor(() => expect((start as HTMLButtonElement).disabled).toBe(false))
 
     await act(async () => {
@@ -138,14 +137,14 @@ describe('RoomCreator', () => {
       expect.anything()
     )
     expect(
-      (screen.getByRole('button', { name: /Démarrer la partie/ }) as HTMLButtonElement).disabled
+      (screen.getByRole('button', { name: /Lancer la partie/ }) as HTMLButtonElement).disabled
     ).toBe(false)
   })
 
   it('aucune question dans les thèmes : impossible de lancer', async () => {
     getQuestionsForCategories.mockResolvedValue([])
     renderCreator()
-    const start = await screen.findByRole('button', { name: /Démarrer la partie/ })
+    const start = await screen.findByRole('button', { name: /Lancer la partie/ })
     await waitFor(() => expect(screen.getByText('Aucune question disponible')).toBeTruthy())
     expect((start as HTMLButtonElement).disabled).toBe(true)
 
@@ -161,14 +160,14 @@ describe('RoomCreator', () => {
     renderCreator()
 
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Partager le lien' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Copier le lien' }))
     })
 
     expect(toastError).toHaveBeenCalledWith(
       "Copie impossible : sélectionne le lien d'invitation",
       expect.objectContaining({ description: 'http://192.168.1.10/test/?room=ABC123' })
     )
-    expect(document.activeElement).toBe(screen.getByLabelText("Lien d'invitation"))
+    expect(document.activeElement).toBe(screen.getByLabelText('Lien d’invitation'))
   })
 
   it('copie le lien quand le presse-papiers est disponible', async () => {
@@ -177,7 +176,7 @@ describe('RoomCreator', () => {
     renderCreator()
 
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Partager le lien' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Copier le lien' }))
     })
 
     expect(writeText).toHaveBeenCalledWith('http://192.168.1.10/test/?room=ABC123')
@@ -194,14 +193,13 @@ describe('RoomCreator : nombre d’extraits proposé', () => {
     render(
       <RoomCreator
         categories={['anime']}
-        questions={[]}
         playerName="Hôte"
         initialQuestionCount={initialQuestionCount}
         onRoomCreated={vi.fn()}
         onBack={vi.fn()}
       />
     )
-    const start = await screen.findByRole('button', { name: /Démarrer la partie/ })
+    const start = await screen.findByRole('button', { name: /Lancer la partie/ })
     await waitFor(() => expect((start as HTMLButtonElement).disabled).toBe(false))
     await act(async () => {
       fireEvent.click(start)
@@ -238,7 +236,6 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     render(
       <RoomCreator
         categories={['animes', 'films']}
-        questions={[]}
         playerName="Hôte"
         onRoomCreated={vi.fn()}
         onCategoriesChange={onCategoriesChange}
@@ -254,7 +251,7 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     expect(onCategoriesChange).toHaveBeenLastCalledWith(['animes'])
     expect(films.getAttribute('aria-pressed')).toBe('false')
 
-    const start = screen.getByRole('button', { name: /Démarrer la partie/ })
+    const start = screen.getByRole('button', { name: /Lancer la partie/ })
     await waitFor(() => expect(screen.getByText(/2 questions disponibles/)).toBeTruthy())
     await act(async () => {
       fireEvent.click(start)
@@ -270,7 +267,6 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     render(
       <RoomCreator
         categories={['animes']}
-        questions={[]}
         playerName="Hôte"
         onRoomCreated={vi.fn()}
         onBack={vi.fn()}
@@ -279,8 +275,34 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     )
     fireEvent.click(await screen.findByRole('button', { name: /Animes/ }))
     expect(
-      (screen.getByRole('button', { name: /Démarrer la partie/ }) as HTMLButtonElement).disabled
+      (screen.getByRole('button', { name: /Lancer la partie/ }) as HTMLButtonElement).disabled
     ).toBe(true)
     expect(screen.getByText('Choisis au moins un thème')).toBeTruthy()
+  })
+})
+
+describe('RoomCreator : salon en trois colonnes (UX-02)', () => {
+  it('montre le code, le QR et le lien d’invitation', async () => {
+    renderCreator()
+    expect(await screen.findByRole('heading', { name: 'Inviter' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /QR code/ })).toBeTruthy()
+    expect(screen.getByLabelText(/Code du salon : A B C 1 2 3/)).toBeTruthy()
+  })
+
+  it('retirer un joueur : confirmation puis room:kick', async () => {
+    renderCreator()
+    fireEvent.click(await screen.findByRole('button', { name: 'Retirer Invité du salon' }))
+    // Pas de « Retirer » sur l'hôte lui-même
+    expect(screen.queryByRole('button', { name: 'Retirer Hôte du salon' })).toBeNull()
+    fireEvent.click(await screen.findByRole('button', { name: 'Retirer' }))
+    expect(fakeSocket.emit).toHaveBeenCalledWith('room:kick', {
+      roomCode: 'ABC123',
+      playerId: 'other',
+    })
+  })
+
+  it('le son pas testé ne bloque pas « Lancer » : une ligne le dit', async () => {
+    renderCreator()
+    expect(await screen.findByText('Hôte, Invité n’ont pas testé le son.')).toBeTruthy()
   })
 })

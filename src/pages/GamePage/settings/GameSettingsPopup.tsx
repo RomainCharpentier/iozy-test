@@ -1,11 +1,10 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
-import { type Category, type Question, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
+import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
-import CategorySelector from '@/pages/CategorySelectorPage/CategorySelector'
+import CategorySelector from '@/pages/GamePage/settings/CategorySelector'
 import { soundManager } from '@/utils/sounds'
-import { QuestionService } from '@/services/questionService'
 import { countAvailable } from '@/services/bankService'
 import { GameService, TIMING, QUESTION_COUNT } from '@/services/gameService'
 import CategoryIcon from '@/components/common/CategoryIcon'
@@ -15,14 +14,9 @@ interface GameSettingsPopupProps {
   currentCategories: Category[]
   currentTimeLimit?: number
   currentQuestionCount?: number
-  onSave: (
-    categories: Category[],
-    questions: Question[],
-    timeLimit: number,
-    questionCount: number
-  ) => void
+  /** Le serveur tire lui-même les extraits des nouveaux thèmes (F-02) */
+  onSave: (categories: Category[], timeLimit: number, questionCount: number) => void
   onClose: () => void
-  gameMode: 'solo' | 'online'
 }
 
 export default function GameSettingsPopup({
@@ -32,7 +26,6 @@ export default function GameSettingsPopup({
   currentQuestionCount = QUESTION_COUNT.DEFAULT,
   onSave,
   onClose,
-  gameMode,
 }: GameSettingsPopupProps) {
   const [selectedCategories, setSelectedCategories] = useState<Category[]>(currentCategories)
   const [showCategorySelector, setShowCategorySelector] = useState(false)
@@ -120,19 +113,10 @@ export default function GameSettingsPopup({
     }
     const actualCount = Math.min(questionCount, available)
 
-    // En ligne, le serveur tire lui-même les extraits dans la banque (F-02) :
-    // aucune question ne passe par le client. Le solo joue un pool mélangé dont
-    // Game prend les `actualCount` premières.
-    let questionsWithTimer: Question[] = []
-    if (gameMode === 'solo') {
-      const pool = QuestionService.buildQuestionPool(
-        await QuestionService.getQuestionsForCategories(selectedCategories)
-      )
-      questionsWithTimer = QuestionService.applyDefaultTimeLimit(pool, timeLimit)
-    }
-
+    // Le serveur tire lui-même les extraits dans la banque (F-02) : aucune question ne
+    // passe par le client
     soundManager.playStart()
-    onSave(selectedCategories, questionsWithTimer, timeLimit, actualCount)
+    onSave(selectedCategories, timeLimit, actualCount)
   }
 
   return (
@@ -195,7 +179,7 @@ export default function GameSettingsPopup({
             </button>
           </div>
           <CategorySelector
-            onStartGame={(categories, _mode, _players, _name) => handleCategorySelected(categories)}
+            onStartGame={handleCategorySelected}
           />
         </div>
       )}

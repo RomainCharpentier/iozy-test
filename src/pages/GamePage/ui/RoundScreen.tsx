@@ -2,8 +2,7 @@ import gameStyles from '@/pages/GamePage/Game.module.scss'
 import QuestionCard, { type FieldsReveal } from '@/pages/GamePage/question/QuestionCard'
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import type { Question } from '@/types'
-import type { GameMode, Player } from '@/lib/game/types'
-import { isOnline } from '@/lib/game/gameMode'
+import type { Player } from '@/lib/game/types'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 
 interface RoundScreenProps {
@@ -11,7 +10,6 @@ interface RoundScreenProps {
   instanceKey: number
   currentQuestionIndex: number
   totalQuestions: number
-  gameMode: GameMode
   players: Player[]
   timeRemaining: number
   isRevealPhase: boolean
@@ -47,7 +45,6 @@ export default function RoundScreen({
   instanceKey,
   currentQuestionIndex,
   totalQuestions,
-  gameMode,
   players,
   timeRemaining,
   isRevealPhase,
@@ -86,7 +83,6 @@ export default function RoundScreen({
         onFieldAnswer={onFieldAnswer}
         fieldsReveal={fieldsReveal}
         onSkipVote={onSkipVote}
-        gameMode={gameMode}
         players={players}
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
@@ -96,14 +92,13 @@ export default function RoundScreen({
         externalTimeRemaining={timeRemaining}
         externalIsRevealPhase={isRevealPhase}
         skipVotes={skipVotes}
-        correctPlayers={correctPlayers}
         startTime={revealStartTime}
         isGameEnded={isGameEnded}
         isMediaReady={isMediaReady}
         answerSuggestions={answerSuggestions}
         revealedAnswer={revealedAnswer}
-        validatedAnswers={isOnline(gameMode) ? validatedAnswers : undefined}
-        myRevealedAnswer={isOnline(gameMode) && selfId ? playerAnswers[selfId] : undefined}
+        validatedAnswers={validatedAnswers}
+        myRevealedAnswer={selfId ? playerAnswers[selfId] : undefined}
         muted={muted}
         answerAckPending={answerAckPending}
         questionNumber={currentQuestionIndex + 1}
@@ -114,29 +109,27 @@ export default function RoundScreen({
         revealDurationSeconds={revealDurationSeconds}
       />
 
-      {isOnline(gameMode) && (
-        <div className={gameStyles.gamePlayersPanel}>
-          <PlayersPanel
-            players={players}
-            correctPlayers={correctPlayers}
-            answeredPlayers={answeredPlayers}
-            isRevealPhase={isRevealPhase}
-            playerAnswers={playerAnswers}
-            validatedAnswers={validatedAnswers}
-            skipVotes={skipVotes}
-            isGameEnded={false}
-            speedRound={
-              speed?.isSpeed
-                ? {
-                    foundPlayerIds: speed.foundPlayerIds,
-                    roundPoints: speed.roundPoints?.points,
-                    foundAt: speed.roundPoints?.foundAt,
-                  }
-                : undefined
-            }
-          />
-        </div>
-      )}
+      <div className={gameStyles.gamePlayersPanel}>
+        <PlayersPanel
+          players={players}
+          correctPlayers={correctPlayers}
+          answeredPlayers={answeredPlayers}
+          isRevealPhase={isRevealPhase}
+          playerAnswers={playerAnswers}
+          validatedAnswers={validatedAnswers}
+          skipVotes={skipVotes}
+          isGameEnded={false}
+          speedRound={
+            speed?.isSpeed
+              ? {
+                  foundPlayerIds: speed.foundPlayerIds,
+                  roundPoints: speed.roundPoints?.points,
+                  foundAt: speed.roundPoints?.foundAt,
+                }
+              : undefined
+          }
+        />
+      </div>
     </>
   )
 }

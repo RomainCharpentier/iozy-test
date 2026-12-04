@@ -30,7 +30,8 @@ let refreshing = false
 let pendingReload = false
 
 function isGamePath(pathname: string): boolean {
-  return /\/game\/?$/.test(pathname)
+  // `/salon/:code` porte le salon et la partie (phase 4) ; `/game` est l'ancienne adresse
+  return /\/(game|salon\/[^/]+)\/?$/.test(pathname)
 }
 
 function reloadOnce(reload: () => void) {

@@ -63,7 +63,7 @@ describe('règles de partie (phase 2)', () => {
 })
 
 describe('bouton « Suivant » à la majorité (A-05)', () => {
-  const base = { solo: false, isReveal: true, ready: true, votes: 1, total: 3 }
+  const base = { isReveal: true, ready: true, votes: 1, total: 3 }
 
   it('après le vote, le compteur se rapporte aux voix suffisantes', () => {
     const state = getSkipButtonState({ ...base, hasVoted: true, needed: 2 })

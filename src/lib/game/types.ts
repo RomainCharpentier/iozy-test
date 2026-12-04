@@ -1,6 +1,7 @@
 import type { Question } from '@/types'
 
-export type GameMode = 'solo' | 'online'
+/** Toujours 'online' : le solo a été retiré (F-06) */
+export type GameMode = 'online'
 
 export interface Player {
   id: string // playerId (UUID persistant)

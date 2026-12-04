@@ -96,4 +96,10 @@ Les décisions qui te reviennent. Chaque question dit ce qu'elle change, les opt
 
 ## Décisions prises
 
-*(Aucune pour l'instant. Format : `2026-12-xx — Q-03 : essais limités à 3, barème 100 → 40.`)*
+- 2026-12-04 — Q-08 : le solo est supprimé (F-06, phase 4).
+- 2026-12-04 — Q-13 : navigation Jouer · Packs · Soirées (Soirées arrive avec N-02).
+- 2026-12-04 — Q-05 : le mot est « pack ».
+- 2026-12-04 — Q-07 : les références publiques d'abord, l'IA en complément (A-10).
+- 2026-12-04 — Q-09 : on garde scores et juste/faux, jamais le texte des réponses fausses ; noms gardés un an, effaçables par « Effacer mon nom ».
+- 2026-12-04 — Q-02 : on construit l'écran de salon (N-03), en option.
+- 2026-12-04 — Q-06 : **pas de SQLite pour l'instant**. Les fichiers JSON restent, derrière des dépôts (écriture atomique, par élément) ; la migration touche les données du NAS et sera décidée à part.

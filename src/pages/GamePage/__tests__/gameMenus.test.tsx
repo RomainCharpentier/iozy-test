@@ -38,7 +38,7 @@ import EndScreen from '@/pages/GamePage/ui/EndScreen'
 import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
 import { useState } from 'react'
 
-const INVITE = 'http://localhost/?room=ABC123'
+const INVITE = 'http://localhost/rejoindre/ABC123'
 // Référence stable : un tableau recréé à chaque rendu relancerait l'effet de suggestions en boucle
 const NO_SUGGESTIONS: string[] = []
 
@@ -76,7 +76,6 @@ function TopBarWithQuit({
       />
       <QuitGameDialog
         isOpen={open}
-        isOnline
         isHost={isHost}
         isGameEnded={false}
         onLeaveRoom={onLeaveRoom}
@@ -345,10 +344,10 @@ describe('Confirmation de sortie', () => {
   })
 
   it('texte du message selon le rôle', () => {
-    expect(getQuitConfirmMessage(true, false)).toBe(
+    expect(getQuitConfirmMessage(false)).toBe(
       "Vous ne pourrez revenir qu'avec le lien du salon."
     )
-    expect(getQuitConfirmMessage(true, true)).toBe(
+    expect(getQuitConfirmMessage(true)).toBe(
       "Vous ne pourrez revenir qu'avec le lien du salon. L'hôte sera transmis à un autre joueur."
     )
   })
@@ -363,7 +362,6 @@ describe('Bouton Passer', () => {
         onSubmit={() => {}}
         disabled={false}
         onSkipVote={() => {}}
-        gameMode="online"
         players={players}
         isMediaReady
         suggestionPool={NO_SUGGESTIONS}
@@ -397,7 +395,6 @@ describe('Bouton Passer', () => {
         onSubmit={() => {}}
         disabled={false}
         onSkipVote={() => {}}
-        gameMode="online"
         players={withOffline}
         isMediaReady
         suggestionPool={NO_SUGGESTIONS}
@@ -439,7 +436,6 @@ describe('Bouton Passer', () => {
             onSubmit={() => {}}
             disabled={false}
             onSkipVote={() => {}}
-            gameMode="online"
             players={players}
             isMediaReady
             suggestionPool={NO_SUGGESTIONS}
@@ -463,14 +459,6 @@ describe('Bouton Passer', () => {
     }
   )
 
-  it('solo : « Passer » sans vote ni compteur', () => {
-    renderInput({ gameMode: 'solo', players: [] })
-    const button = screen.getByTestId('skip-button') as HTMLButtonElement
-    expect(button.textContent).toContain('Passer')
-    expect(button.title).toBe('Passer cette question')
-    expect(button.textContent).not.toContain('/')
-  })
-
   it('média pas encore lancé : visible mais désactivé', () => {
     renderInput({ isMediaReady: false })
     const button = screen.getByTestId('skip-button') as HTMLButtonElement
@@ -480,7 +468,6 @@ describe('Bouton Passer', () => {
 
   it('getSkipButtonState : le total ne descend jamais sous le nombre de votes', () => {
     const state = getSkipButtonState({
-      solo: false,
       isReveal: false,
       ready: true,
       hasVoted: true,
@@ -513,7 +500,6 @@ describe('Bouton Passer', () => {
         onSubmit={() => {}}
         disabled
         onSkipVote={() => {}}
-        gameMode="online"
         players={players}
         isMediaReady
         suggestionPool={NO_SUGGESTIONS}
@@ -562,7 +548,6 @@ describe('Bouton Passer', () => {
         onSubmit={() => {}}
         disabled={false}
         onSkipVote={() => {}}
-        gameMode="online"
         players={players}
         isMediaReady
         suggestionPool={pool}
@@ -587,7 +572,6 @@ describe('Bouton Passer', () => {
         onSubmit={() => {}}
         disabled={false}
         onSkipVote={() => {}}
-        gameMode="online"
         players={players}
         isMediaReady
         suggestionPool={pool}
@@ -619,7 +603,6 @@ describe('Bouton Passer', () => {
         onSubmit={() => {}}
         disabled={false}
         onSkipVote={() => {}}
-        gameMode="online"
         players={players}
         isMediaReady
         suggestionPool={NO_SUGGESTIONS}
@@ -662,9 +645,7 @@ describe('Écran de fin : le podium', () => {
     const handlers = { onRestart: vi.fn(), onChangeThemes: vi.fn(), onQuit: vi.fn() }
     render(
       <EndScreen
-        score={0}
         totalQuestions={5}
-        gameMode="online"
         players={endPlayers}
         isHost={isHost}
         shouldPlaySound={false}

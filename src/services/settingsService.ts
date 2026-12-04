@@ -17,6 +17,9 @@ export interface UserSettings {
 
   // Interface
   theme: 'dark' | 'light'
+
+  // Partie : le format choisi sur l'accueil (DR-14), retenu sur l'appareil
+  gameFormat: string
 }
 
 const DEFAULT_SETTINGS: UserSettings = {
@@ -27,6 +30,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   soundVolume: 70,
   mediaMuted: false,
   theme: 'dark',
+  gameFormat: 'soiree',
 }
 
 const SETTINGS_KEY = 'blindtest-settings'

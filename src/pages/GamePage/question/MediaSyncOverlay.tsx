@@ -9,7 +9,6 @@ interface MediaSyncOverlayProps {
   questionNumber?: number
   totalQuestions?: number
   categoryLabel?: string
-  solo?: boolean
   readyStatus?: ReadyStatus // En ligne : qui la salle attend pendant le chargement
 }
 
@@ -23,11 +22,9 @@ export default function MediaSyncOverlay({
   questionNumber,
   totalQuestions,
   categoryLabel,
-  solo = false,
   readyStatus,
 }: MediaSyncOverlayProps) {
   const getMessage = () => {
-    if (solo) return 'Préparez-vous…'
     if (gameStep === 'loading' && !mediaReady) return 'Chargement de l’extrait…'
     if (gameStep === 'loading' && mediaReady) {
       if (!readyStatus || readyStatus.totalPlayers === 0) return 'En attente des autres joueurs…'
@@ -39,11 +36,7 @@ export default function MediaSyncOverlay({
   }
 
   const showWaitingFor =
-    !solo &&
-    gameStep === 'loading' &&
-    mediaReady &&
-    !!readyStatus &&
-    readyStatus.waitingFor.length > 0
+    gameStep === 'loading' && mediaReady && !!readyStatus && readyStatus.waitingFor.length > 0
 
   return (
     <div className={styles.overlay} data-testid="question-intro">

@@ -1,0 +1,133 @@
+import { useEffect, useState } from 'react'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'sonner'
+import { useGameState } from '@/lib/game/GameContext'
+import { clearResume, loadResume, saveResume } from '@/lib/game/resume'
+import { connectSocket, clearCurrentRoom } from '@/utils/socket'
+import { normalizeRoomCode } from '@/services/roomService'
+import RoomCreator from '@/pages/RoomCreatorPage/RoomCreator'
+import RoomJoiner from '@/pages/RoomJoinerPage/RoomJoiner'
+import Game from '@/pages/GamePage/Game'
+
+/**
+ * Une partie a une adresse (phase 4) : `/salon/:code` porte le salon, la manche et la
+ * fin. `/salon/nouveau` ouvre un salon (l'hôte) puis prend son code sans recharger.
+ * Après un rechargement, la reprise de l'onglet (`lib/game/resume`) dit qui l'on était
+ * (hôte ou invité) et où (salon ou partie) ; sans elle, l'adresse mène à l'invitation.
+ */
+export default function SalonPage() {
+  const { code: param = '' } = useParams()
+  const isNew = param === 'nouveau'
+  const code = isNew ? null : normalizeRoomCode(param)
+  const navigate = useNavigate()
+  const { gameState, setGameState, updateGameState, clearGameState } = useGameState()
+  // Salon ouvert par un rechargement de cette adresse : l'hôte s'y raccroche au lieu
+  // d'en créer un autre. Calculé une fois : `/salon/nouveau` → `/salon/K7QF2M` garde la page.
+  const [attachCode] = useState<string | null>(() => {
+    if (isNew || !code) return null
+    return gameState?.roomCode === code ? null : code
+  })
+
+  // Rechargement : reconstruire le contexte depuis la reprise de l'onglet
+  const resume = !gameState && code ? loadResume() : null
+  const resumable = resume && resume.roomCode === code ? resume : null
+  useEffect(() => {
+    if (gameState || !resumable || !code) return
+    setGameState({
+      categories: [],
+      questions: [],
+      gameMode: 'online',
+      players: [],
+      playerName: resumable.playerName,
+      roomCode: code,
+      role: resumable.role,
+      stage: resumable.stage,
+    })
+  }, [gameState, resumable, code, setGameState])
+
+  // Le salon retenu pour une reprise, dès le salon (et plus seulement en partie)
+  const role = gameState?.role ?? 'guest'
+  const stage = gameState?.stage ?? 'lobby'
+  const roomCode = gameState?.roomCode ?? null
+  useEffect(() => {
+    if (roomCode && stage === 'lobby') saveResume(roomCode, gameState?.playerName, { role, stage })
+  }, [roomCode, stage, role, gameState?.playerName])
+
+  // Retiré par l'hôte (UX-02) : un message neutre, retour à l'accueil
+  useEffect(() => {
+    const socket = connectSocket()
+    const handleKicked = ({ roomCode: kickedFrom }: { roomCode: string }) => {
+      clearCurrentRoom(kickedFrom)
+      clearResume()
+      clearGameState()
+      toast('L’hôte t’a retiré du salon.')
+      navigate('/', { replace: true })
+    }
+    socket.on('room:kicked', handleKicked)
+    return () => {
+      socket.off('room:kicked', handleKicked)
+    }
+  }, [clearGameState, navigate])
+
+  if (!gameState) {
+    if (resumable) return null
+    // Pas de contexte ni de reprise : l'adresse d'un salon mène à son invitation
+    return <Navigate to={code ? `/rejoindre/${code}` : '/'} replace />
+  }
+
+  // Une autre partie en mémoire que celle de cette adresse : l'invitation de celle-ci
+  if (!isNew && code && roomCode && roomCode !== code) {
+    return <Navigate to={`/rejoindre/${code}`} replace />
+  }
+
+  const leave = () => {
+    clearResume()
+    clearGameState()
+    navigate('/')
+  }
+
+  if (stage === 'game' && roomCode) {
+    return (
+      <Game
+        categories={gameState.categories || []}
+        players={gameState.players || []}
+        roomCode={roomCode}
+        playerName={gameState.playerName}
+        onEndGame={leave}
+      />
+    )
+  }
+
+  if (role === 'host') {
+    // `/salon/nouveau` sans partie préparée (lien direct) : rien à créer
+    if (isNew && gameState.categories.length === 0) return <Navigate to="/" replace />
+    return (
+      <RoomCreator
+        categories={gameState.categories}
+        playerName={gameState.playerName}
+        initialQuestionCount={gameState.questionCount}
+        initialTimeLimit={gameState.timeLimit}
+        existingRoomCode={attachCode}
+        onRoomReady={(readyCode) => {
+          updateGameState({ roomCode: readyCode })
+          if (readyCode !== code) navigate(`/salon/${readyCode}`, { replace: true })
+        }}
+        onRoomCreated={(startedCode) => updateGameState({ roomCode: startedCode, stage: 'game' })}
+        onCategoriesChange={(next) => updateGameState({ categories: next })}
+        onBack={leave}
+      />
+    )
+  }
+
+  if (!code) return <Navigate to="/" replace />
+  return (
+    <RoomJoiner
+      roomCode={code}
+      playerName={gameState.playerName}
+      onJoined={(joinedCode, playerName) =>
+        updateGameState({ roomCode: joinedCode, playerName, stage: 'game' })
+      }
+      onBack={leave}
+    />
+  )
+}

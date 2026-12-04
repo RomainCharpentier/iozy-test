@@ -1,8 +1,7 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import type { Question } from '@/types'
-import type { GameMode, Player } from '@/lib/game/types'
-import { isSolo, isOnline } from '@/lib/game/gameMode'
+import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
@@ -32,7 +31,6 @@ interface QuestionCardProps {
   question: Question
   onAnswer: (answer: string, timeRemaining: number, playerId?: string) => void // Contenu du champ (envoi automatique)
   onSkipVote?: () => void // Fonction pour voter skip
-  gameMode?: GameMode
   players?: Player[]
   shouldPause?: boolean
   onMediaReady?: () => void
@@ -40,10 +38,9 @@ interface QuestionCardProps {
   onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   waitingForGo?: boolean
   gameStep?: string // loading, ready, starting, playing
-  externalTimeRemaining?: number // Temps restant depuis le parent (pour mode multijoueur)
+  externalTimeRemaining?: number // Temps restant, calculé par Game
   externalIsRevealPhase?: boolean
   skipVotes?: Set<string> // Joueurs qui ont voté skip
-  correctPlayers?: Set<string> // Joueurs qui ont répondu correctement (pour surlignage vert)
   startTime?: number // Timestamp serveur pour synchroniser le démarrage (pour mode multijoueur)
   isGameEnded?: boolean // Indique si la partie est terminée
   isMediaReady?: boolean // Indique si le média est prêt et lancé
@@ -75,7 +72,6 @@ export default function QuestionCard({
   question,
   onAnswer,
   onSkipVote,
-  gameMode = 'solo',
   players = [],
   shouldPause = false,
   onMediaReady,
@@ -88,7 +84,6 @@ export default function QuestionCard({
   onFieldAnswer,
   fieldsReveal,
   skipVotes = new Set(),
-  correctPlayers = new Set(),
   startTime,
   isGameEnded = false,
   isMediaReady = false,
@@ -123,21 +118,17 @@ export default function QuestionCard({
 
   // Contenu du champ = réponse du joueur (une seule par question, modifiable jusqu'au reveal)
   const [userAnswer, setUserAnswer] = useState<string>('')
-  // En mode multijoueur, utiliser directement les valeurs externes (pas d'état local)
-  // En mode solo, utiliser l'état local
-  const [localTimeRemaining, setLocalTimeRemaining] = useState<number>(
-    question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
-  )
-  const [localIsRevealPhase, setLocalIsRevealPhase] = useState<boolean>(false)
   const [mediaReady, setMediaReady] = useState<boolean>(false)
   const [shouldStartMedia, setShouldStartMedia] = useState<boolean>(false)
   const inputRefs = useRef<Record<string, HTMLInputElement | null>>({})
   const focusTimeoutRef = useRef<number | null>(null)
 
+  // Chrono et phase tenus par Game (valeurs par défaut si le parent ne les donne pas)
   const timeRemaining =
-    externalTimeRemaining !== undefined ? externalTimeRemaining : localTimeRemaining
-  const isRevealPhase =
-    externalIsRevealPhase !== undefined ? externalIsRevealPhase : localIsRevealPhase
+    externalTimeRemaining !== undefined
+      ? externalTimeRemaining
+      : question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
+  const isRevealPhase = externalIsRevealPhase ?? false
 
   // Rechargement pendant le reveal : le champ est vide, le serveur rend la réponse validée
   useEffect(() => {
@@ -145,25 +136,9 @@ export default function QuestionCard({
   }, [isRevealPhase, myRevealedAnswer, userAnswer])
 
   // Résultat du joueur, connu seulement après la validation de fin de guess (aucun retour
-  // juste/faux avant le reveal) : serveur en ligne, validateAnswers du solo sinon.
-  const currentPlayerId = isOnline(gameMode) ? getPlayerId() : 'solo'
-  const isCurrentPlayerCorrect = isOnline(gameMode)
-    ? currentPlayerId
-      ? validatedAnswers[currentPlayerId]
-      : undefined
-    : correctPlayers.has('solo')
-
-  // Fonctions pour mettre à jour le temps (utilisées seulement en mode solo)
-  const setTimeRemaining = (value: number | ((prev: number) => number)) => {
-    if (isSolo(gameMode)) {
-      setLocalTimeRemaining(value)
-    }
-  }
-  const setIsRevealPhase = (value: boolean) => {
-    if (isSolo(gameMode)) {
-      setLocalIsRevealPhase(value)
-    }
-  }
+  // juste/faux avant le reveal) : validé par le serveur.
+  const currentPlayerId = getPlayerId()
+  const isCurrentPlayerCorrect = currentPlayerId ? validatedAnswers[currentPlayerId] : undefined
 
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const mediaReadySentRef = useRef<boolean>(false)
@@ -182,30 +157,20 @@ export default function QuestionCard({
       timeoutRef.current = null
     }
 
-    if (isOnline(gameMode)) {
-      // En mode multijoueur, permettre le chargement du média même si on attend le "go"
-      // Le média doit charger pour que onMediaReady soit appelé et que game:ready soit envoyé
-      setShouldStartMedia(true)
+    // Permettre le chargement du média même si on attend le "go" : le média doit charger
+    // pour que onMediaReady soit appelé et que game:ready soit envoyé
+    setShouldStartMedia(true)
 
-      // Fallback : si le média ne charge pas après 3 secondes, envoyer quand même game:ready
-      // pour éviter que le joueur reste bloqué
-      timeoutRef.current = setTimeout(() => {
-        if (!mediaReadySentRef.current && onMediaReady) {
-          mediaReadySentRef.current = true
-          setMediaReady(true)
-          onMediaReady()
-        }
-        timeoutRef.current = null
-      }, 3000)
-    } else {
-      timeoutRef.current = setTimeout(() => {
-        if (!mediaReadySentRef.current) {
-          mediaReadySentRef.current = true
-          setMediaReady(true)
-        }
-        timeoutRef.current = null
-      }, 3000)
-    }
+    // Fallback : si le média ne charge pas après 3 secondes, envoyer quand même game:ready
+    // pour éviter que le joueur reste bloqué
+    timeoutRef.current = setTimeout(() => {
+      if (!mediaReadySentRef.current && onMediaReady) {
+        mediaReadySentRef.current = true
+        setMediaReady(true)
+        onMediaReady()
+      }
+      timeoutRef.current = null
+    }, 3000)
 
     if (previousQuestionIdRef.current !== question.id) {
       previousQuestionIdRef.current = question.id
@@ -217,13 +182,9 @@ export default function QuestionCard({
       clearTimeout(focusTimeoutRef.current)
     }
     focusTimeoutRef.current = window.setTimeout(() => {
-      const inputKey = isSolo(gameMode) ? 'solo' : 'online'
-      inputRefs.current[inputKey]?.focus()
+      inputRefs.current['online']?.focus()
       focusTimeoutRef.current = null
     }, 100)
-
-    setTimeRemaining(question.timeLimit || TIMING.DEFAULT_TIME_LIMIT)
-    setIsRevealPhase(false)
 
     return () => {
       if (timeoutRef.current) {
@@ -235,17 +196,15 @@ export default function QuestionCard({
         focusTimeoutRef.current = null
       }
     }
-  }, [question.id, question.timeLimit, gameMode])
+  }, [question.id, question.timeLimit])
 
   useEffect(() => {
-    if (isOnline(gameMode)) {
-      // En mode multijoueur, permettre le chargement du média même si on attend le "go"
-      // Le média doit charger pour que onMediaReady soit appelé et que game:ready soit envoyé
-      if (!shouldStartMedia) {
-        setShouldStartMedia(true)
-      }
+    // Permettre le chargement du média même si on attend le "go" : le média doit charger
+    // pour que onMediaReady soit appelé et que game:ready soit envoyé
+    if (!shouldStartMedia) {
+      setShouldStartMedia(true)
     }
-  }, [waitingForGo, gameMode, shouldStartMedia])
+  }, [waitingForGo, shouldStartMedia])
 
   // Timer géré par Game - QuestionCard affiche les valeurs reçues en props
 
@@ -257,25 +216,23 @@ export default function QuestionCard({
     }
     setMediaReady(true)
     mediaReadySentRef.current = true
-    if (isOnline(gameMode) && onMediaReady) {
+    if (onMediaReady) {
       setTimeout(() => onMediaReady(), 100)
     }
-  }, [gameMode, onMediaReady])
+  }, [onMediaReady])
 
-  // Envoi automatique : en ligne avec un court délai (immédiat près de la fin du chrono),
-  // en solo à chaque modification (stockage local, synchrone, lu par validateAnswers).
+  // Envoi automatique avec un court délai (immédiat près de la fin du chrono)
   const isGuessActive = !isRevealPhase && !isGameEnded
-  const sendImmediately =
-    isSolo(gameMode) || (timeRemaining > 0 && timeRemaining <= AUTO_SEND_IMMEDIATE_THRESHOLD_S)
+  const sendImmediately = timeRemaining > 0 && timeRemaining <= AUTO_SEND_IMMEDIATE_THRESHOLD_S
   const autoSend = useAnswerAutoSend({
     active: isGuessActive,
     delayMs: sendImmediately ? 0 : AUTO_SEND_DELAY_MS,
     send: (answer) => onAnswer(answer, timeRemaining),
   })
 
-  // Champs à deviner en plus du titre (artiste, chanson…) : en ligne seulement. Chacun a son
-  // propre envoi automatique ; la carte garde de quoi les vider avant un vote « Passer ».
-  const extraFields = isOnline(gameMode) && onFieldAnswer ? guessFieldsOf(question) : []
+  // Champs à deviner en plus du titre (artiste, chanson…). Chacun a son propre envoi
+  // automatique ; la carte garde de quoi les vider avant un vote « Passer ».
+  const extraFields = onFieldAnswer ? guessFieldsOf(question) : []
   const fieldFlushersRef = useRef<Record<string, () => void>>({})
   // Dernières valeurs envoyées par champ : rappelées dans le résultat
   const fieldValuesRef = useRef<Record<string, string>>({})
@@ -285,7 +242,7 @@ export default function QuestionCard({
   }, [])
 
   // Règle « rapidité » (A-01) : Entrée ou une suggestion = un essai jugé tout de suite
-  const speedOn = isOnline(gameMode) && !!speed?.isSpeed
+  const speedOn = !!speed?.isSpeed
   const rules = speed?.rules ?? CLASSIC_RULES
   const mainLocked = speedOn && (speed!.mainTarget.found || speed!.mainTarget.attemptsLeft <= 0)
 
@@ -378,7 +335,7 @@ export default function QuestionCard({
     (key) => !PUBLIC_FIELD_KEYS.includes(key) && !guessKeys.includes(key)
   )
   const revealRows: RevealRow[] | undefined =
-    isRevealPhase && isOnline(gameMode) && revealedAnswer && (extraFields.length > 0 || shownKeys.length > 0)
+    isRevealPhase && revealedAnswer && (extraFields.length > 0 || shownKeys.length > 0)
       ? [
           {
             key: 'answer',
@@ -433,12 +390,11 @@ export default function QuestionCard({
       >
         {question.mediaUrl && (
           <>
-            {/* Transition entre questions (en ligne : jusqu'au « go » ; solo : délai fixe) */}
-            {waitingForGo && (isSolo(gameMode) || gameStep !== 'playing') && (
+            {/* Transition entre questions : jusqu'au « go » du serveur */}
+            {waitingForGo && gameStep !== 'playing' && (
               <MediaSyncOverlay
                 gameStep={gameStep}
                 mediaReady={mediaReady}
-                solo={isSolo(gameMode)}
                 questionNumber={questionNumber}
                 totalQuestions={totalQuestions}
                 categoryLabel={getCategoryLabel(question.category)}
@@ -457,15 +413,12 @@ export default function QuestionCard({
                 <MediaPlayer
                   type={question.type}
                   mediaUrl={question.mediaUrl}
-                  autoPlay={
-                    (isSolo(gameMode) && !waitingForGo) ||
-                    (isOnline(gameMode) && shouldStartMedia && !waitingForGo && mediaReady)
-                  }
+                  autoPlay={shouldStartMedia && !waitingForGo && mediaReady}
                   showVideo={isRevealPhase}
                   restartVideo={false}
                   timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
                   onVideoRestarted={() => {}}
-                  // Pendant la transition, l'extrait se charge mais ne joue pas (solo et en ligne)
+                  // Pendant la transition, l'extrait se charge mais ne joue pas
                   shouldPause={shouldPause || waitingForGo}
                   onRevealVideoStart={onRevealVideoStart}
                   onMediaReady={handleMediaReady}
@@ -487,128 +440,94 @@ export default function QuestionCard({
       </div>
 
       <div className={gameStyles.gameInterfaceAnswer}>
-        {isSolo(gameMode) ? (
-          <>
-            <AnswerInput
-              value={userAnswer}
-              onChange={handleAnswerChange}
-              onSubmit={handleSubmit}
-              disabled={isRevealPhase}
-              inputRef={(el) => {
-                inputRefs.current['solo'] = el
-              }}
-              saveStatus={saveStatus}
-              suggestionPool={answerSuggestions}
-              isReveal={isRevealPhase}
-              isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
-              correctAnswer={isRevealPhase ? question.answer : undefined}
-              onSkipVote={handleSkipVote}
-              skipVotes={skipVotes}
-              gameMode={gameMode}
-              players={players}
-              isGameEnded={isGameEnded}
-              isMediaReady={isMediaReady}
-              waitingForGo={waitingForGo}
-              revealSecondsRemaining={isRevealPhase ? timeRemaining : undefined}
-              revealDurationSeconds={
-                isRevealPhase ? question.timeLimit || TIMING.DEFAULT_TIME_LIMIT : undefined
-              }
-            />
-          </>
-        ) : (
-          <>
-            <AnswerInput
-              value={userAnswer}
-              onChange={handleAnswerChange}
-              onSubmit={handleSubmit}
-              // Classique : modifiable pendant tout le guess, figé au reveal. Rapidité :
-              // figé aussi une fois trouvé ou sans essai
-              disabled={isRevealPhase || mainLocked}
-              inputRef={(el) => {
-                inputRefs.current['online'] = el
-              }}
-              saveStatus={saveStatus}
-              suggestionPool={rules.typingHelp ? answerSuggestions : []}
-              attempts={
-                speedOn
-                  ? {
-                      target: speed!.mainTarget,
-                      pending: !!speed!.pending.main,
-                      shakeKey:
-                        lastGuess && !lastGuess.field && !lastGuess.correct ? lastGuess.seq : 0,
+        <AnswerInput
+          value={userAnswer}
+          onChange={handleAnswerChange}
+          onSubmit={handleSubmit}
+          // Classique : modifiable pendant tout le guess, figé au reveal. Rapidité :
+          // figé aussi une fois trouvé ou sans essai
+          disabled={isRevealPhase || mainLocked}
+          inputRef={(el) => {
+            inputRefs.current['online'] = el
+          }}
+          saveStatus={saveStatus}
+          suggestionPool={rules.typingHelp ? answerSuggestions : []}
+          attempts={
+            speedOn
+              ? {
+                  target: speed!.mainTarget,
+                  pending: !!speed!.pending.main,
+                  shakeKey: lastGuess && !lastGuess.field && !lastGuess.correct ? lastGuess.seq : 0,
+                }
+              : undefined
+          }
+          revealPoints={
+            speedOn && isRevealPhase && speed!.roundPoints && selfId
+              ? {
+                  points: speed!.roundPoints.points[selfId] ?? 0,
+                  atMs: speed!.roundPoints.foundAt[selfId],
+                }
+              : undefined
+          }
+          skipNeeded={
+            speedOn
+              ? Math.floor(players.filter((p) => p.connected !== false).length / 2) + 1
+              : undefined
+          }
+          isReveal={isRevealPhase}
+          isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
+          correctAnswer={isRevealPhase ? revealedAnswer : undefined}
+          label={extraFields.length > 0 ? 'Titre' : undefined}
+          placeholder={extraFields.length > 0 ? 'Titre' : undefined}
+          revealRows={revealRows}
+          extra={
+            extraFields.length > 0
+              ? extraFields.map(({ key, label }) => (
+                  <ExtraAnswerField
+                    key={key}
+                    fieldKey={key}
+                    label={label}
+                    active={isGuessActive}
+                    isReveal={isRevealPhase}
+                    delayMs={sendImmediately ? 0 : AUTO_SEND_DELAY_MS}
+                    send={(fieldKey, value) => {
+                      fieldValuesRef.current[fieldKey] = value
+                      onFieldAnswer?.(fieldKey, value)
+                    }}
+                    registerFlush={registerFieldFlush}
+                    isCorrect={fieldsReveal?.validated?.[key]}
+                    ackPending={answerAckPending}
+                    guess={
+                      speedOn
+                        ? {
+                            target: speed!.fieldTarget(key),
+                            pending: !!speed!.pending[key],
+                            submit: (fieldKey, value) => {
+                              fieldValuesRef.current[fieldKey] = value
+                              speed!.submitGuess(value, fieldKey)
+                            },
+                            shakeKey:
+                              lastGuess?.field === key && !lastGuess.correct ? lastGuess.seq : 0,
+                          }
+                        : undefined
                     }
-                  : undefined
-              }
-              revealPoints={
-                speedOn && isRevealPhase && speed!.roundPoints && selfId
-                  ? {
-                      points: speed!.roundPoints.points[selfId] ?? 0,
-                      atMs: speed!.roundPoints.foundAt[selfId],
-                    }
-                  : undefined
-              }
-              skipNeeded={
-                speedOn
-                  ? Math.floor(players.filter((p) => p.connected !== false).length / 2) + 1
-                  : undefined
-              }
-              isReveal={isRevealPhase}
-              isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
-              correctAnswer={isRevealPhase ? revealedAnswer : undefined}
-              label={extraFields.length > 0 ? 'Titre' : undefined}
-              placeholder={extraFields.length > 0 ? 'Titre' : undefined}
-              revealRows={revealRows}
-              extra={
-                extraFields.length > 0
-                  ? extraFields.map(({ key, label }) => (
-                      <ExtraAnswerField
-                        key={key}
-                        fieldKey={key}
-                        label={label}
-                        active={isGuessActive}
-                        isReveal={isRevealPhase}
-                        delayMs={sendImmediately ? 0 : AUTO_SEND_DELAY_MS}
-                        send={(fieldKey, value) => {
-                          fieldValuesRef.current[fieldKey] = value
-                          onFieldAnswer?.(fieldKey, value)
-                        }}
-                        registerFlush={registerFieldFlush}
-                        isCorrect={fieldsReveal?.validated?.[key]}
-                        ackPending={answerAckPending}
-                        guess={
-                          speedOn
-                            ? {
-                                target: speed!.fieldTarget(key),
-                                pending: !!speed!.pending[key],
-                                submit: (fieldKey, value) => {
-                                  fieldValuesRef.current[fieldKey] = value
-                                  speed!.submitGuess(value, fieldKey)
-                                },
-                                shakeKey:
-                                  lastGuess?.field === key && !lastGuess.correct ? lastGuess.seq : 0,
-                              }
-                            : undefined
-                        }
-                      />
-                    ))
-                  : undefined
-              }
-              onSkipVote={handleSkipVote}
-              skipVotes={skipVotes}
-              gameMode={gameMode}
-              players={players}
-              isGameEnded={isGameEnded}
-              isMediaReady={isMediaReady}
-              waitingForGo={waitingForGo}
-              revealSecondsRemaining={isRevealPhase ? timeRemaining : undefined}
-              revealDurationSeconds={
-                isRevealPhase
-                  ? serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
-                  : undefined
-              }
-            />
-          </>
-        )}
+                  />
+                ))
+              : undefined
+          }
+          onSkipVote={handleSkipVote}
+          skipVotes={skipVotes}
+          players={players}
+          isGameEnded={isGameEnded}
+          isMediaReady={isMediaReady}
+          waitingForGo={waitingForGo}
+          revealSecondsRemaining={isRevealPhase ? timeRemaining : undefined}
+          revealDurationSeconds={
+            isRevealPhase
+              ? serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
+              : undefined
+          }
+        />
       </div>
 
       {/* Indice à mi-chrono en règle « rapidité » (A-11) : absent du DOM avant */}
@@ -623,13 +542,13 @@ export default function QuestionCard({
               : timeRemaining,
           totalSeconds: question.timeLimit || TIMING.DEFAULT_TIME_LIMIT,
         }) && (
-        <p className={gameStyles.hint} role="note">
-          <span className={gameStyles.hintIcon} aria-hidden="true">
-            💡
-          </span>
-          <span className={gameStyles.hintLabel}>Indice :</span> {question.hint}
-        </p>
-      )}
+          <p className={gameStyles.hint} role="note">
+            <span className={gameStyles.hintIcon} aria-hidden="true">
+              💡
+            </span>
+            <span className={gameStyles.hintLabel}>Indice :</span> {question.hint}
+          </p>
+        )}
     </div>
   )
 }

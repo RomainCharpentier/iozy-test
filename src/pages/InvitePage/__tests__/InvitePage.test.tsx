@@ -1,0 +1,115 @@
+/**
+ * L'invitation (UX-01) : qui invite, avec qui, à quoi ; le nom au même endroit ; un
+ * code inconnu garde la saisie et propose de réessayer.
+ */
+import { vi, beforeEach } from 'vitest'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+
+const { loadRoomPreview } = vi.hoisted(() => ({ loadRoomPreview: vi.fn() }))
+
+vi.mock('@/services/roomService', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/services/roomService')>()
+  return { ...actual, loadRoomPreview }
+})
+vi.mock('@/services/categoryService', () => ({
+  loadCategories: () => Promise.resolve([{ id: 'animes', name: 'Animes' }]),
+}))
+vi.mock('@/utils/sounds', () => ({
+  soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
+}))
+
+import InvitePage from '@/pages/InvitePage/InvitePage'
+import { GameProvider, useGameState } from '@/lib/game/GameContext'
+import { settingsService } from '@/services/settingsService'
+
+let lastState: ReturnType<typeof useGameState>['gameState'] = null
+
+function Salon() {
+  const { gameState } = useGameState()
+  lastState = gameState
+  return <p data-testid="where">{useLocation().pathname}</p>
+}
+
+function renderInvite(code = 'K7QF2M') {
+  return render(
+    <GameProvider>
+      <MemoryRouter initialEntries={[`/rejoindre/${code}`]}>
+        <Routes>
+          <Route path="/rejoindre/:code" element={<InvitePage />} />
+          <Route path="/salon/:code" element={<Salon />} />
+        </Routes>
+      </MemoryRouter>
+    </GameProvider>
+  )
+}
+
+const preview = (over = {}) => ({
+  status: 'ok',
+  preview: {
+    code: 'K7QF2M',
+    phase: 'waiting',
+    host: { name: 'Romain', avatar: '🎸' },
+    players: [
+      { name: 'Romain', avatar: '🎸', isHost: true },
+      { name: 'Léa', avatar: '🎧', isHost: false },
+      { name: 'Hugo', avatar: '🎮', isHost: false },
+      { name: 'Inès', avatar: '🎤', isHost: false },
+    ],
+    questionIndex: null,
+    totalQuestions: null,
+    settings: { categories: ['animes'], defaultTimeLimit: 20, questionCount: 10, rules: null },
+    ...over,
+  },
+})
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  lastState = null
+  settingsService.updateSetting('username', '')
+})
+
+describe('Invitation', () => {
+  it('dit qui invite, avec qui (trois noms au plus) et à quoi', async () => {
+    loadRoomPreview.mockResolvedValue(preview())
+    renderInvite()
+    expect(await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })).toBeTruthy()
+    expect(screen.getByText(/avec Romain, Léa, Hugo et 1 autre/)).toBeTruthy()
+    expect(await screen.findByText(/10 extraits/)).toBeTruthy()
+  })
+
+  it('le nom au même endroit, puis le salon en invité', async () => {
+    loadRoomPreview.mockResolvedValue(preview())
+    renderInvite()
+    const field = await screen.findByRole('textbox', { name: 'Ton nom de joueur' })
+    fireEvent.click(screen.getByRole('button', { name: /Entrer dans le salon/ }))
+    expect(await screen.findByRole('alert')).toBeTruthy()
+    fireEvent.change(field, { target: { value: 'Zoé' } })
+    fireEvent.click(screen.getByRole('button', { name: /Entrer dans le salon/ }))
+    expect((await screen.findByTestId('where')).textContent).toBe('/salon/K7QF2M')
+    expect(lastState?.role).toBe('guest')
+    expect(lastState?.playerName).toBe('Zoé')
+  })
+
+  it('partie commencée : on entre, sans les points des extraits passés', async () => {
+    loadRoomPreview.mockResolvedValue(
+      preview({ phase: 'playing', questionIndex: 3, totalQuestions: 10 })
+    )
+    renderInvite()
+    expect(await screen.findByText(/La partie a commencé \(extrait 4 sur 10\)/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Entrer dans la partie/ })).toBeTruthy()
+  })
+
+  it('code inconnu : la saisie reste, on réessaie', async () => {
+    loadRoomPreview.mockResolvedValue({ status: 'not-found' })
+    renderInvite('K7QF2N')
+    expect(await screen.findByRole('heading', { name: 'Aucun salon avec le code K7QF2N' })).toBeTruthy()
+    const field = screen.getByRole('textbox', { name: 'Code du salon' }) as HTMLInputElement
+    expect(field.value).toBe('K7QF2N')
+    loadRoomPreview.mockResolvedValue(preview())
+    fireEvent.change(field, { target: { value: 'k7qf2m' } })
+    fireEvent.click(screen.getByRole('button', { name: /Réessayer/ }))
+    expect(await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })).toBeTruthy()
+    expect(loadRoomPreview).toHaveBeenLastCalledWith('K7QF2M')
+  })
+})

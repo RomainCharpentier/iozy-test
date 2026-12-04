@@ -1,4 +1,4 @@
-import { PenLine, Play, type LucideIcon } from 'lucide-react'
+import { Library, Play, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -26,13 +26,13 @@ export const NAV_ITEMS: NavItem[] = [
     to: '/',
     label: 'Jouer',
     icon: Play,
-    activeWhen: (p) => p === '/' || p.startsWith('/categories') || p.startsWith('/room'),
+    activeWhen: (p) => p === '/' || p.startsWith('/salon') || p.startsWith('/rejoindre'),
   },
   {
-    to: '/editor',
-    label: 'Éditeur',
-    icon: PenLine,
-    activeWhen: (p) => p.startsWith('/editor'),
+    to: '/packs',
+    label: 'Packs',
+    icon: Library,
+    activeWhen: (p) => p.startsWith('/packs'),
     editorOnly: true,
   },
 ]
@@ -45,7 +45,7 @@ export function visibleNavItems(canEdit: boolean | undefined): NavItem[] {
 /** Le libellé de la destination qui contient `pathname` — pour un lien retour
  *  qui NOMME où il mène, jamais « Retour » tout court. */
 export function destinationLabelFor(pathname: string | undefined): { to: string; label: string } {
-  if (pathname?.startsWith('/settings')) return { to: '/settings', label: 'Réglages' }
+  if (pathname?.startsWith('/reglages')) return { to: '/reglages', label: 'Réglages' }
   const item = pathname ? NAV_ITEMS.find((i) => i.activeWhen(pathname)) : undefined
   return item ? { to: item.to, label: item.label } : { to: '/', label: 'Jouer' }
 }

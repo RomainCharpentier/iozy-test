@@ -2,7 +2,6 @@ import ConfirmDialog from '@/components/common/ConfirmDialog'
 
 interface QuitGameDialogProps {
   isOpen: boolean
-  isOnline: boolean
   isHost: boolean
   isGameEnded: boolean
   onLeaveRoom: () => void
@@ -11,8 +10,7 @@ interface QuitGameDialogProps {
 }
 
 /** Texte de la confirmation de sortie (exporté pour les tests) */
-export function getQuitConfirmMessage(isOnline: boolean, isHost: boolean): string {
-  if (!isOnline) return 'Votre progression sera perdue.'
+export function getQuitConfirmMessage(isHost: boolean): string {
   const base = "Vous ne pourrez revenir qu'avec le lien du salon."
   return isHost ? `${base} L'hôte sera transmis à un autre joueur.` : base
 }
@@ -23,7 +21,6 @@ export function getQuitConfirmMessage(isOnline: boolean, isHost: boolean): strin
  */
 export default function QuitGameDialog({
   isOpen,
-  isOnline,
   isHost,
   isGameEnded,
   onLeaveRoom,
@@ -33,8 +30,8 @@ export default function QuitGameDialog({
   return (
     <ConfirmDialog
       isOpen={isOpen}
-      title={isOnline && isGameEnded ? 'Quitter le salon ?' : 'Quitter la partie ?'}
-      message={getQuitConfirmMessage(isOnline, isHost)}
+      title={isGameEnded ? 'Quitter le salon ?' : 'Quitter la partie ?'}
+      message={getQuitConfirmMessage(isHost)}
       confirmText="Quitter"
       cancelText="Rester"
       variant="danger"

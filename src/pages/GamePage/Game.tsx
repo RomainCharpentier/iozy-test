@@ -1,5 +1,5 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import GameSettingsPopup from '@/pages/GamePage/settings/GameSettingsPopup'
 import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
 import RoundScreen from '@/pages/GamePage/ui/RoundScreen'
@@ -16,8 +16,7 @@ import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
 import type { Category, Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
-import { isSolo, isOnline } from '@/lib/game/gameMode'
-import { getGameModeStrategy } from '@/lib/game/strategies'
+import { leaveRoom as leaveRoomOnServer, submitAnswer, submitFields } from '@/lib/game/roomActions'
 import { getSocket, connectSocket, setCurrentRoom, clearCurrentRoom } from '@/utils/socket'
 import { saveResume } from '@/lib/game/resume'
 import { getPlayerId } from '@/utils/playerId'
@@ -35,64 +34,39 @@ import { MotionConfig } from 'motion/react'
 const SYNC_DEADLINE_MARGIN_MS = 300
 
 interface GameProps {
-  questions: Question[]
   categories: Category[]
-  gameMode: GameMode
   players: Player[]
   roomCode?: string | null
-  /** Nom choisi avant /game (lobby) : repli si le serveur ne connaît plus le joueur */
+  /** Nom choisi au salon : repli si le serveur ne connaît plus le joueur */
   playerName?: string
   onEndGame: () => void
-  onRestartWithNewCategories?: (categories: Category[], questions: Question[]) => void
 }
 
-export default function Game({
-  questions,
-  categories,
-  gameMode,
-  players,
-  roomCode,
-  playerName,
-  onEndGame,
-  onRestartWithNewCategories,
-}: GameProps) {
-  const soloAnswersRef = useRef<string[]>([])
-
-  const strategy = useMemo(
-    () =>
-      getGameModeStrategy(
-        gameMode,
-        isSolo(gameMode) ? { soloAnswersRef } : { roomCode: roomCode ?? null }
-      ),
-    [gameMode, roomCode]
-  )
-
+export default function Game({ categories, players, roomCode, playerName, onEndGame }: GameProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   // Règle « rapidité » (A-01) : essais jugés, « a trouvé », points de la manche
   const speed = useSpeedRound({
     roomCode: roomCode ?? null,
-    enabled: isOnline(gameMode),
+    enabled: true,
     questionIndex: currentQuestionIndex,
   })
   // Fin de partie (phase 3) : récapitulatif, soirée, contestations
-  const endOfGame = useEndOfGame({ roomCode: roomCode ?? null, enabled: isOnline(gameMode) })
+  const endOfGame = useEndOfGame({ roomCode: roomCode ?? null, enabled: true })
   // Durée du reveal annoncée par le serveur (A-05 : 8 s fixes)
   const [revealSeconds, setRevealSeconds] = useState<number | undefined>(undefined)
   // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
   const revealMsRef = useRef<number | null>(null)
-  const [score, setScore] = useState(0)
   const [gamePlayers, setGamePlayers] = useState<Player[]>(players)
   const [showScore, setShowScore] = useState(false)
   const [isHost, setIsHost] = useState(true)
-  const [gameStarted, setGameStarted] = useState(strategy.getInitialGameStarted())
+  const [gameStarted, setGameStarted] = useState(false)
   const [showSettingsPopup, setShowSettingsPopup] = useState(false)
   const [showQuitConfirm, setShowQuitConfirm] = useState(false)
   const [mediaMuted, toggleMediaMuted] = useMediaMuted()
   // Thèmes du salon (suivis via room:state) pour pré-remplir « Changer les thèmes »
-  const settingsCategories = useRoomCategories(isOnline(gameMode) ? roomCode : null, categories)
-  const [gameQuestions, setGameQuestions] = useState<Question[]>(() =>
-    strategy.getInitialQuestions(questions)
-  )
+  const settingsCategories = useRoomCategories(roomCode, categories)
+  // Questions de la partie : envoyées par le serveur (game:start, game:next, room:state)
+  const [gameQuestions, setGameQuestions] = useState<Question[]>([])
   const [timeRemaining, setTimeRemaining] = useState<number>(0)
   const [phase, setPhase] = useState<'guess' | 'reveal'>('guess')
   const phaseRef = useRef<'guess' | 'reveal'>('guess')
@@ -121,7 +95,7 @@ export default function Game({
     setPhase(p)
     phaseRef.current = p
   }
-  const questionsRef = useRef<Question[]>(strategy.getInitialQuestions(questions))
+  const questionsRef = useRef<Question[]>([])
   const timeoutRefs = useRef<number[]>([])
   const revealTimerStartedRef = useRef<boolean>(false) // Éviter double démarrage du timer reveal
   const mediaStartTimeRef = useRef<number | null>(null) // Timestamp quand le média commence vraiment à jouer
@@ -148,7 +122,7 @@ export default function Game({
   const gameEndedRef = useRef<boolean>(false)
   const successSoundPlayedRef = useRef<boolean>(false) // Pour éviter que le son de fin joue plusieurs fois
   const lastSkipVoteTimeRef = useRef<number>(0) // Pour le debounce
-  const [waitingForGo, setWaitingForGo] = useState<boolean>(strategy.getInitialWaitingForGo())
+  const [waitingForGo, setWaitingForGo] = useState<boolean>(true)
   const mediaReadyRef = useRef<boolean>(false) // Indique si le média est préchargé
   // Index de la question dont le média est chargé ici, même si game:ready n'a pas pu partir
   // (coupure) ; survit à resetQuestionState pour la même question
@@ -158,7 +132,6 @@ export default function Game({
   const [gameStep, setGameStep] = useState<string>('loading') // Étape actuelle: loading, ready, starting, playing
   const gameStepRef = useRef('loading')
   gameStepRef.current = gameStep
-  const handlePhaseEndRef = useRef<(() => void) | null>(null) // Référence à handlePhaseEnd pour l'utiliser dans startTimerCalculation
   const [skipVotes, setSkipVotes] = useState<Set<string>>(new Set()) // Joueurs qui ont voté skip
   const [correctPlayers, setCorrectPlayers] = useState<Set<string>>(new Set()) // Joueurs qui ont répondu correctement (pour surlignage vert)
   const [answeredPlayers, setAnsweredPlayers] = useState<Set<string>>(new Set()) // Joueurs ayant soumis pendant la phase guess
@@ -206,10 +179,6 @@ export default function Game({
     if (!myNameRef.current) myNameRef.current = pickPlayerName(playerName)
   }, [playerName])
 
-  useEffect(() => {
-    strategy.onMount?.()
-  }, [strategy])
-
   // Suivi de la réponse : à remettre à zéro à chaque nouvelle question (refs + setter stables,
   // utilisable depuis les handlers socket)
   const resetAnswerTracking = () => {
@@ -224,12 +193,11 @@ export default function Game({
     validatedQuestionIndexRef.current = null
     syncedDeadlineRef.current = null
     resetAnswerTracking()
-    setScore(0)
     setShowScore(false)
     setPhase('guess')
     phaseRef.current = 'guess'
     setTimeRemaining(0)
-    setWaitingForGo(strategy.getInitialWaitingForGo())
+    setWaitingForGo(true)
     setGameStep('loading')
     setSkipVotes(new Set())
     setCorrectPlayers(new Set())
@@ -253,7 +221,6 @@ export default function Game({
     gameDurationMsRef.current = null
     revealStartTimeRef.current = null
     lastSkipVoteTimeRef.current = 0
-    strategy.clearAnswersForNextQuestion?.()
 
     clearTimerInterval()
     timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
@@ -261,7 +228,7 @@ export default function Game({
     clearGoFallback()
 
     setGamePlayers(players.map((p) => ({ ...p, score: 0 })))
-  }, [strategy, players])
+  }, [players])
   // Version courante pour les handlers socket (leur effet n'est pas relancé à chaque rendu)
   const resetGameStateRef = useRef(resetGameState)
   resetGameStateRef.current = resetGameState
@@ -291,29 +258,7 @@ export default function Game({
   }, [gameQuestions, resetGameState])
 
   useEffect(() => {
-    // En mode solo, utiliser les questions des props
-    if (isSolo(gameMode) && questions.length > 0) {
-      const questionsKey = JSON.stringify(questions.map((q) => q.id || q.mediaUrl))
-      if (gameQuestions.length === 0 || previousQuestionsRef.current !== questionsKey) {
-        setGameQuestions(strategy.getInitialQuestions(questions))
-        // Réinitialiser l'état pour une nouvelle partie
-        resetGameState()
-      }
-    }
-    // En mode multijoueur, les questions viennent uniquement du serveur via game:start
-    // Ne pas utiliser les questions des props pour éviter les conflits
-  }, [questions, gameMode, gameQuestions, resetGameState])
-
-  useEffect(() => {
-    if (gameQuestions.length === 0) {
-      if (isSolo(gameMode)) {
-        toast.error(
-          'Aucune question disponible. Veuillez sélectionner des catégories avec des questions.'
-        )
-        onEndGame()
-      }
-      return
-    }
+    if (gameQuestions.length === 0) return
     if (showScore) return
     if (isTransitioningRef.current) return
     if (gameEndedRef.current) return // Ne pas continuer si la partie est déjà terminée
@@ -321,7 +266,7 @@ export default function Game({
     const isBeyondLastQuestion = currentQuestionIndex >= gameQuestions.length
 
     if (isBeyondLastQuestion) {
-      // Partie terminée en mode solo
+      // Index au-delà de la dernière question : partie terminée
       gameEndedRef.current = true
       clearTimerInterval() // Arrêter le timer
       const timeoutId = window.setTimeout(() => {
@@ -332,9 +277,9 @@ export default function Game({
 
       return () => clearTimeout(timeoutId)
     }
-  }, [currentQuestionIndex, gameQuestions.length, showScore, gameMode, onEndGame])
+  }, [currentQuestionIndex, gameQuestions.length, showScore])
 
-  // Initialiser timeRemaining avant le démarrage du média (solo + multi)
+  // Initialiser timeRemaining avant le démarrage du média
   useEffect(() => {
     const q = gameQuestions[currentQuestionIndex]
     if (q && phaseStartTimeRef.current === null && !showScore) {
@@ -344,11 +289,11 @@ export default function Game({
   }, [currentQuestionIndex, gameQuestions, showScore])
 
   const leaveRoom = () => {
-    strategy.leaveRoom()
+    leaveRoomOnServer(roomCode ?? null)
   }
 
   const handleMediaReady = useCallback(() => {
-    if (!gameMode || !isOnline(gameMode) || !roomCode) {
+    if (!roomCode) {
       return
     }
 
@@ -391,29 +336,16 @@ export default function Game({
 
     // Si le signal "go" a déjà été reçu, programmer le démarrage du média au bon moment
     // (cela sera géré dans handleGameGo)
-  }, [gameMode, roomCode])
+  }, [roomCode])
 
   const handleMediaStart = () => {
     // Le média commence vraiment à jouer maintenant
-    // C'est le bon moment pour démarrer le timer
-    // Cette fonction est appelée pour les deux modes (solo et multi)
-    const currentQuestion = gameQuestions[currentQuestionIndex]
-    let durationMs: number
-
-    if (isOnline(gameMode)) {
-      if (!gameDurationMsRef.current) {
-        console.warn('[Game] handleMediaStart: gameDurationMsRef non disponible en mode online')
-        return
-      }
-      durationMs = gameDurationMsRef.current
-    } else {
-      // Mode solo : utiliser la durée de la question
-      if (!currentQuestion) {
-        console.warn('[Game] handleMediaStart: currentQuestion non disponible en mode solo')
-        return
-      }
-      durationMs = GameService.validateTimeLimit(currentQuestion.timeLimit) * 1000
+    // C'est le bon moment pour démarrer le timer (durée annoncée par le serveur)
+    if (!gameDurationMsRef.current) {
+      console.warn('[Game] handleMediaStart: gameDurationMsRef non disponible')
+      return
     }
+    const durationMs = gameDurationMsRef.current
 
     const now = Date.now()
     mediaStartTimeRef.current = now
@@ -423,7 +355,7 @@ export default function Game({
     // restant annoncé par game:sync, pas de la durée complète
     let startedAt = now
     const synced = syncedDeadlineRef.current
-    if (isOnline(gameMode) && synced && synced.questionIndex === currentQuestionIndexRef.current) {
+    if (synced && synced.questionIndex === currentQuestionIndexRef.current) {
       startedAt = synced.deadline - durationMs
     }
 
@@ -437,7 +369,6 @@ export default function Game({
     setTimeRemaining(initialRemaining)
 
     // Démarrer le timer maintenant que le média joue vraiment
-    // Utiliser la même logique pour les deux modes
     startTimerCalculation(startedAt, durationMs, now, undefined, undefined)
   }
 
@@ -544,7 +475,7 @@ export default function Game({
       return
     }
 
-    // Calculer depuis startedAt (mode solo uniquement)
+    // Calculer depuis startedAt (chrono lancé par le média, ou repli du « go »)
     const updateTimer = () => {
       if (gameEndedRef.current) {
         return
@@ -558,55 +489,13 @@ export default function Game({
 
       // Si on est en phase reveal, calculer le temps restant (utiliser phaseRef pour éviter closure stale)
       if (phaseRef.current === 'reveal') {
-        // Si revealStartTimeRef est défini (timestamp serveur), l'utiliser pour synchroniser précisément
-        if (phaseStartTimeRef.current !== null) {
-          // phaseStartTimeRef.current est le timestamp client du début du chrono (chrono à la durée complète)
-          // Le chrono compte depuis ce moment jusqu'à 0
-          const elapsed = Math.max(0, clientNow - phaseStartTimeRef.current)
-          const revealRemaining = Math.max(0, (gameDurationMsRef.current - elapsed) / 1000)
-
-          setTimeRemaining(revealRemaining)
-          setIsRevealPhase(true)
-
-          // Si le reveal est terminé, appeler handlePhaseEnd pour le mode solo
-          if (
-            revealRemaining <= 0.5 &&
-            isSolo(gameMode) &&
-            handlePhaseEndRef.current &&
-            !gameEndedRef.current
-          ) {
-            handlePhaseEndRef.current()
-          }
-          return
-        }
-
-        // Si phaseStartTimeRef n'est pas encore défini, initialiser le chrono immédiatement
-        // (fallback pour le mode solo ou si onRevealVideoStart n'a pas été appelé)
-        if (phaseStartTimeRef.current === null) {
-          phaseStartTimeRef.current = clientNow
-          // S'assurer que gameDurationMsRef contient la durée de reveal
-          const currentQuestion = gameQuestions[currentQuestionIndex]
-          if (currentQuestion) {
-            gameDurationMsRef.current =
-              GameService.validateTimeLimit(currentQuestion.timeLimit) * 1000
-          }
-        }
-
-        // Calculer le temps restant en utilisant phaseStartTimeRef
+        // phaseStartTimeRef.current est le timestamp client du début du chrono (chrono à la durée complète)
+        // Le chrono compte depuis ce moment jusqu'à 0 ; le serveur décide de la suite (game:next)
         const elapsed = Math.max(0, clientNow - phaseStartTimeRef.current)
         const revealRemaining = Math.max(0, (gameDurationMsRef.current - elapsed) / 1000)
+
         setTimeRemaining(revealRemaining)
         setIsRevealPhase(true)
-
-        // Si le reveal est terminé, appeler handlePhaseEnd pour le mode solo
-        if (
-          revealRemaining <= 0.5 &&
-          isSolo(gameMode) &&
-          handlePhaseEndRef.current &&
-          !gameEndedRef.current
-        ) {
-          handlePhaseEndRef.current()
-        }
         return
       }
 
@@ -624,9 +513,8 @@ export default function Game({
         countdownWarningPlayedRef.current = true
         soundManager.playClick()
       }
-      // Son de fin de chrono : seul effet de bord ici (pas de transition de phase),
-      // donc sans risque à jouer aussi en ligne. Le passage de phase lui-même reste
-      // piloté par le serveur en ligne (cf. le `isSolo` plus haut sur handlePhaseEndRef).
+      // Son de fin de chrono : seul effet de bord ici (pas de transition de phase). Le
+      // passage de phase lui-même reste piloté par le serveur (game:answers-validated, game:reveal).
       if (remaining <= 0.5 && !countdownEndPlayedRef.current) {
         countdownEndPlayedRef.current = true
         soundManager.playCountdownEnd()
@@ -640,17 +528,6 @@ export default function Game({
       const hasFullyElapsed = elapsed >= gameDurationMsRef.current || remaining <= 0.5
       const newIsRevealPhase =
         hasFullyElapsed && phaseStartTimeRef.current !== null && gameDurationMsRef.current !== null
-
-      // Solo : fin du chrono = fin du guess. handlePhaseEnd valide la réponse (contenu du
-      // champ) PUIS passe au reveal. Il doit être appelé tant que la phase est encore
-      // « guess » : basculer la phase avant (comme auparavant) lui faisait sauter la
-      // validation et le reveal.
-      if (newIsRevealPhase && phaseRef.current === 'guess' && isSolo(gameMode)) {
-        if (handlePhaseEndRef.current && !gameEndedRef.current) {
-          handlePhaseEndRef.current()
-        }
-        return
-      }
 
       setIsRevealPhase(newIsRevealPhase)
     }
@@ -666,25 +543,15 @@ export default function Game({
     }
   }
 
-  // Initialiser waitingForGo en mode multijoueur
-  useEffect(() => {
-    if (isOnline(gameMode)) {
-      setWaitingForGo(true)
-    } else {
-      setWaitingForGo(false)
-    }
-  }, [gameMode])
-
   const handleRevealVideoStart = useCallback(() => {
     const now = Date.now()
     phaseStartTimeRef.current = now
     revealStartTimeRef.current = now
 
     const currentQuestion = gameQuestions[currentQuestionIndex]
-    // En ligne, la durée annoncée par le serveur (8 s) ; sinon le chrono de la question
+    // La durée annoncée par le serveur (8 s) ; à défaut, le chrono de la question
     const revealDurationMs =
-      (isOnline(gameMode) ? revealMsRef.current : null) ??
-      GameService.validateTimeLimit(currentQuestion?.timeLimit) * 1000
+      revealMsRef.current ?? GameService.validateTimeLimit(currentQuestion?.timeLimit) * 1000
 
     // Mettre à jour la durée pour le timer reveal
     gameDurationMsRef.current = revealDurationMs
@@ -694,10 +561,10 @@ export default function Game({
 
     // S'assurer que isRevealPhase est true pour que le timer utilise la logique reveal
     setIsRevealPhase(true)
-  }, [gameQuestions, currentQuestionIndex, gameMode])
+  }, [gameQuestions, currentQuestionIndex])
 
   useEffect(() => {
-    if (!isOnline(gameMode) || !roomCode) return
+    if (!roomCode) return
 
     // connectSocket est idempotent : réutilise le singleton (connecté ou en cours de connexion)
     const socket = connectSocket()
@@ -745,7 +612,6 @@ export default function Game({
       setSkipVotes(new Set())
       setCorrectPlayers(new Set())
       setAnsweredPlayers(new Set())
-      strategy.clearAnswersForNextQuestion?.()
       resetAnswerTracking()
       // Réinitialiser le debounce pour permettre le skip sur la nouvelle question
       lastSkipVoteTimeRef.current = 0
@@ -1304,8 +1170,8 @@ export default function Game({
         acked: 0,
       }
       setAnswerAckPending(true)
-      if (lastAnswerRef.current !== null) strategy.submitAnswer(lastAnswerRef.current)
-      if (hasFields) strategy.submitFields?.(lastFieldsRef.current)
+      if (lastAnswerRef.current !== null) submitAnswer(roomCode, lastAnswerRef.current)
+      if (hasFields) submitFields(roomCode, lastFieldsRef.current)
     }
     socket.on('room:rejoined', handleRejoined)
 
@@ -1382,11 +1248,11 @@ export default function Game({
       timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
       timeoutRefs.current = []
     }
-  }, [gameMode, roomCode])
+  }, [roomCode])
 
   // Onglet en arrière-plan : les intervalles sont ralentis (jusqu'à 1/min). Le chrono est
-  // calculé depuis Date.now() (pas de dérive), mais l'affichage et la fin de phase solo
-  // attendraient le tick suivant : on recalcule dès le retour au premier plan.
+  // calculé depuis Date.now() (pas de dérive), mais l'affichage attendrait le tick
+  // suivant : on recalcule dès le retour au premier plan.
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') timerTickRef.current?.()
@@ -1413,11 +1279,9 @@ export default function Game({
 
     const trimmed = answer.trim()
     lastAnswerRef.current = trimmed
-    if (isOnline(gameMode)) {
-      answerSyncRef.current.sent += 1
-      setAnswerAckPending(true)
-    }
-    strategy.submitAnswer(trimmed)
+    answerSyncRef.current.sent += 1
+    setAnswerAckPending(true)
+    submitAnswer(roomCode ?? null, trimmed)
   }
 
   // Champ à deviner en plus du titre (artiste…) : même envoi automatique et mêmes accusés
@@ -1427,124 +1291,32 @@ export default function Game({
 
     const trimmed = value.trim()
     lastFieldsRef.current = { ...lastFieldsRef.current, [key]: trimmed }
-    if (isOnline(gameMode)) {
-      answerSyncRef.current.sent += 1
-      setAnswerAckPending(true)
-    }
-    strategy.submitFields?.({ [key]: trimmed })
+    answerSyncRef.current.sent += 1
+    setAnswerAckPending(true)
+    submitFields(roomCode ?? null, { [key]: trimmed })
   }
-
-  const validateAnswers = useCallback(() => {
-    strategy.validateAnswers({
-      gameQuestions,
-      currentQuestionIndex,
-      soloAnswersRef,
-      setScore,
-      setCorrectPlayers,
-    })
-  }, [strategy, gameQuestions, currentQuestionIndex])
 
   const handleSkipVote = useCallback(() => {
     const now = Date.now()
 
     if (now - lastSkipVoteTimeRef.current < 500) return
     if (gameEndedRef.current) return
-    if (!isSolo(gameMode) && (!mediaReadyRef.current || waitingForGo)) return
-    // Solo : pas de « Passer » pendant la transition entre deux questions
-    if (isSolo(gameMode) && waitingForGo) return
+    if (!mediaReadyRef.current || waitingForGo) return
 
-    const playerId = strategy.getPlayerId()
+    const playerId = getPlayerId() ?? ''
     if (skipVotes.has(playerId)) return
 
     // Mettre à jour le timestamp du dernier clic
     lastSkipVoteTimeRef.current = now
 
-    if (isOnline(gameMode) && roomCode) {
+    // Vote : le serveur passe la question (ou le reveal) quand assez de joueurs ont voté
+    if (roomCode) {
       const socket = getSocket()
       if (socket) {
         socket.emit('game:skip-vote', { roomCode })
       }
-    } else {
-      // En mode solo, skip = handlePhaseEnd (même logique que timer à 0)
-      if (handlePhaseEndRef.current) {
-        handlePhaseEndRef.current()
-      }
-      setSkipVotes(new Set())
     }
-  }, [strategy, roomCode, waitingForGo, skipVotes])
-
-  const handlePhaseEnd = () => {
-    if (showScore) return
-    if (isTransitioningRef.current) return
-    if (gameEndedRef.current) return // Ne pas continuer si la partie est terminée
-
-    // Jouer le son de transition guess → reveal
-    if (phaseRef.current === 'guess') {
-      soundManager.playReveal()
-    }
-
-    if (isSolo(gameMode)) {
-      // En mode solo, valider les réponses à la fin du guess
-      if (phaseRef.current === 'guess') {
-        // Phase guess : valider les réponses avant de passer en phase reveal
-        validateAnswers()
-        // Initialiser les refs du timer reveal pour que updateTimer puisse continuer
-        const revealNow = Date.now()
-        phaseStartTimeRef.current = revealNow
-        revealStartTimeRef.current = revealNow
-        const currentQuestion = gameQuestions[currentQuestionIndex]
-        if (currentQuestion) {
-          gameDurationMsRef.current =
-            GameService.validateTimeLimit(currentQuestion.timeLimit) * 1000
-        }
-        setTimeRemaining((gameDurationMsRef.current ?? 0) / 1000)
-        setPhase('reveal')
-        phaseRef.current = 'reveal'
-        countdownWarningPlayedRef.current = false
-        countdownEndPlayedRef.current = false
-        return // Ne pas passer à la question suivante, juste passer au reveal
-      }
-
-      // Phase reveal terminée : transition vers la question suivante. L'écran « Question N
-      // sur M » s'affiche pendant QUESTION_TRANSITION_DELAY et l'extrait se charge derrière
-      // (lecteur en pause tant que waitingForGo), comme en ligne.
-      isTransitioningRef.current = true
-      setPlayerAnswers({}) // Réinitialiser les réponses pour la nouvelle question
-      resetAnswerTracking()
-      clearTimerInterval()
-      phaseStartTimeRef.current = null
-      gameDurationMsRef.current = null
-      revealStartTimeRef.current = null
-
-      const current = currentQuestionIndexRef.current
-      if (GameService.canGoToNextQuestion(current, questionsRef.current.length)) {
-        setWaitingForGo(true)
-        setIsRevealPhase(false)
-        setQuestionIndex(current + 1)
-        isTransitioningRef.current = false
-        const goTimeoutId = window.setTimeout(
-          () => setWaitingForGo(false),
-          TIMING.QUESTION_TRANSITION_DELAY
-        )
-        timeoutRefs.current.push(goTimeoutId)
-      } else {
-        // Partie terminée en mode solo
-        gameEndedRef.current = true
-        isTransitioningRef.current = false
-        const showScoreTimeoutId = window.setTimeout(
-          () => setShowScore(true),
-          TIMING.QUESTION_TRANSITION_DELAY
-        )
-        timeoutRefs.current.push(showScoreTimeoutId)
-      }
-    }
-    // En ligne, le serveur gère le timer et décide quand passer à la question suivante
-  }
-
-  // Mettre à jour la ref pour que startTimerCalculation puisse l'utiliser
-  useEffect(() => {
-    handlePhaseEndRef.current = handlePhaseEnd
-  }, [handlePhaseEnd])
+  }, [roomCode, waitingForGo, skipVotes])
 
   const handleScoreSoundPlayed = useCallback(() => {
     successSoundPlayedRef.current = true
@@ -1553,14 +1325,8 @@ export default function Game({
   const handleRestart = () => {
     resetGameState()
     gameInstanceKeyRef.current += 1
-    // Solo : nouveaux départs aléatoires pour la nouvelle partie (en ligne : tirés par le serveur)
-    if (isSolo(gameMode)) {
-      const replayed = strategy.getInitialQuestions(gameQuestions)
-      questionsRef.current = replayed
-      setGameQuestions(replayed)
-    }
 
-    if (isOnline(gameMode) && roomCode) {
+    if (roomCode) {
       const socket = getSocket()
       if (socket) {
         socket.emit('game:restart', { roomCode })
@@ -1576,7 +1342,6 @@ export default function Game({
 
   const handleSettingsSaved = (
     newCategories: Category[],
-    newQuestions: Question[],
     timeLimit: number,
     questionCount: number
   ) => {
@@ -1586,7 +1351,7 @@ export default function Game({
     resetGameState()
     gameInstanceKeyRef.current += 1
 
-    if (isOnline(gameMode) && roomCode) {
+    if (roomCode) {
       const socket = getSocket()
       if (socket) {
         // Le serveur tire les extraits des nouveaux thèmes dans la banque (F-02)
@@ -1597,13 +1362,6 @@ export default function Game({
           questionCount: questionCount,
         })
         setGameStarted(false)
-      }
-    } else {
-      if (onRestartWithNewCategories) {
-        // newQuestions est le pool mélangé : en solo, on garde les questionCount premières
-        onRestartWithNewCategories(newCategories, newQuestions.slice(0, questionCount))
-      } else {
-        window.location.reload()
       }
     }
   }
@@ -1625,41 +1383,27 @@ export default function Game({
     return <LoadingScreen message={fatalError} showSpinner={false} onBack={leaveAndExit} />
   }
 
-  // En mode multijoueur, gérer différemment l'absence de questions
-  if (isOnline(gameMode)) {
-    if (!gameStarted) {
-      return (
-        <LoadingScreen
-          message="En attente du démarrage..."
-          subMessage="L'hôte va démarrer la partie."
-          showSpinner={true}
-          onBack={leaveAndExit}
-        />
-      )
-    }
+  if (!gameStarted) {
+    return (
+      <LoadingScreen
+        message="En attente du démarrage..."
+        subMessage="L'hôte va démarrer la partie."
+        showSpinner={true}
+        onBack={leaveAndExit}
+      />
+    )
+  }
 
-    // Si la partie a démarré mais pas encore de questions, attendre
-    if (gameQuestions.length === 0) {
-      return (
-        <LoadingScreen
-          message="Chargement de la partie..."
-          subMessage="Récupération des questions depuis le serveur."
-          showSpinner={true}
-          onBack={leaveAndExit}
-        />
-      )
-    }
-  } else {
-    // En mode solo, vérifier les questions normalement
-    if (gameQuestions.length === 0) {
-      return (
-        <LoadingScreen
-          message="Aucune question disponible pour les catégories sélectionnées."
-          showSpinner={false}
-          onBack={onEndGame}
-        />
-      )
-    }
+  // Si la partie a démarré mais pas encore de questions, attendre
+  if (gameQuestions.length === 0) {
+    return (
+      <LoadingScreen
+        message="Chargement de la partie..."
+        subMessage="Récupération des questions depuis le serveur."
+        showSpinner={true}
+        onBack={leaveAndExit}
+      />
+    )
   }
 
   if (currentQuestionIndex < 0 || currentQuestionIndex >= gameQuestions.length) {
@@ -1685,23 +1429,16 @@ export default function Game({
   }
 
   const inviteLink =
-    typeof window !== 'undefined' && isOnline(gameMode) && roomCode
-      ? `${window.location.origin}${import.meta.env.BASE_URL}?room=${roomCode}`
+    typeof window !== 'undefined' && roomCode
+      ? `${window.location.origin}${import.meta.env.BASE_URL}rejoindre/${roomCode}`
       : null
 
-  const displayScore = strategy.getDisplayScore(score, gamePlayers)
-  const currentRevealedAnswer = isOnline(gameMode)
-    ? revealedAnswer?.questionIndex === currentQuestionIndex
-      ? revealedAnswer.answer
-      : undefined
-    : currentQuestion.answer
+  const myId = getPlayerId() ?? ''
+  const displayScore = gamePlayers.find((p) => p.id === myId)?.score ?? 0
+  const currentRevealedAnswer =
+    revealedAnswer?.questionIndex === currentQuestionIndex ? revealedAnswer.answer : undefined
   // Résultat du joueur pour les annonces (n'existe qu'au reveal)
-  const myId = strategy.getPlayerId()
-  const myValidation = isOnline(gameMode)
-    ? validatedAnswers[myId]
-    : isRevealPhase
-      ? correctPlayers.has('solo')
-      : undefined
+  const myValidation = validatedAnswers[myId]
   const playerResult: PlayerResult =
     myValidation === true ? 'correct' : lastAnswerRef.current ? 'incorrect' : 'none'
 
@@ -1715,11 +1452,11 @@ export default function Game({
           isReveal={isRevealPhase}
           timeRemaining={timeRemaining}
           correctAnswer={currentRevealedAnswer}
-          result={myValidation === undefined && isOnline(gameMode) ? 'none' : playerResult}
+          result={myValidation === undefined ? 'none' : playerResult}
           score={displayScore}
           isGameEnded={showScore}
         />
-        {connectionLost && isOnline(gameMode) && !showScore && (
+        {connectionLost && !showScore && (
           <div className={gameStyles.connectionBanner} role="status" data-testid="connection-lost">
             Connexion perdue — reconnexion en cours… Votre réponse sera renvoyée automatiquement.
           </div>
@@ -1738,18 +1475,13 @@ export default function Game({
 
         {/* Main: Zone media/waveform centrée */}
         <div className={gameStyles.gameMain} data-testid="game-main">
-          <div
-            className={`${gameStyles.gameInterfaceBody} ${!isOnline(gameMode) ? gameStyles.gameInterfaceBodyNoSidebar : ''} ${showScore && isSolo(gameMode) ? gameStyles.gameInterfaceBodySoloEnd : ''}`}
-            id="game-interface-body"
-          >
+          <div className={gameStyles.gameInterfaceBody} id="game-interface-body">
             {showScore ? (
               <EndScreen
-                score={displayScore}
                 pointsMode={speed.isSpeed}
-                end={isOnline(gameMode) ? endOfGame : undefined}
+                end={endOfGame}
                 defaultTimeLimit={getCurrentTimeLimit()}
                 totalQuestions={gameQuestions.length}
-                gameMode={gameMode}
                 players={gamePlayers}
                 isHost={isHost}
                 shouldPlaySound={!successSoundPlayedRef.current}
@@ -1761,12 +1493,11 @@ export default function Game({
             ) : (
               <RoundScreen
                 question={currentQuestion}
-                speed={isOnline(gameMode) ? speed : undefined}
+                speed={speed}
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
                 totalQuestions={gameQuestions.length}
-                gameMode={gameMode}
                 players={gamePlayers}
                 timeRemaining={timeRemaining}
                 isRevealPhase={isRevealPhase}
@@ -1776,26 +1507,24 @@ export default function Game({
                 playerAnswers={playerAnswers}
                 validatedAnswers={validatedAnswers}
                 answerSuggestions={answerSuggestions}
-                revealedAnswer={isOnline(gameMode) ? currentRevealedAnswer : undefined}
+                revealedAnswer={currentRevealedAnswer}
                 waitingForGo={waitingForGo}
                 gameStep={gameStep}
                 muted={mediaMuted}
                 isGameEnded={gameEndedRef.current}
-                isMediaReady={isSolo(gameMode) || (mediaReadyRef.current && !waitingForGo)}
-                revealStartTime={
-                  isOnline(gameMode) ? revealStartTimeRef.current || undefined : undefined
-                }
+                isMediaReady={mediaReadyRef.current && !waitingForGo}
+                revealStartTime={revealStartTimeRef.current || undefined}
                 answerAckPending={answerAckPending}
                 readyPlayerIds={
                   readyPlayers?.questionIndex === currentQuestionIndex
                     ? readyPlayers.playerIds
                     : undefined
                 }
-                selfId={isOnline(gameMode) ? getPlayerId() : undefined}
+                selfId={getPlayerId()}
                 onAnswer={handleAnswer}
-                onFieldAnswer={isOnline(gameMode) ? handleFieldAnswer : undefined}
+                onFieldAnswer={handleFieldAnswer}
                 fieldsReveal={
-                  isOnline(gameMode) && revealFields?.questionIndex === currentQuestionIndex
+                  revealFields?.questionIndex === currentQuestionIndex
                     ? {
                         correct: revealFields.correct,
                         validated: revealFields.validated?.[myId],
@@ -1803,7 +1532,7 @@ export default function Game({
                     : undefined
                 }
                 onSkipVote={handleSkipVote}
-                onMediaReady={isOnline(gameMode) ? handleMediaReady : undefined}
+                onMediaReady={handleMediaReady}
                 onMediaStart={handleMediaStart}
                 onRevealVideoStart={handleRevealVideoStart}
               />
@@ -1814,7 +1543,6 @@ export default function Game({
         {/* Sortie confirmée : room:leave puis retour à l'accueil (barre du haut et écran de fin) */}
         <QuitGameDialog
           isOpen={showQuitConfirm}
-          isOnline={isOnline(gameMode)}
           isHost={isHost}
           isGameEnded={showScore}
           onLeaveRoom={leaveRoom}
@@ -1852,7 +1580,6 @@ export default function Game({
                 onClose={() => {
                   setShowSettingsPopup(false)
                 }}
-                gameMode={gameMode}
               />
             </Dialog.Content>
           </Dialog.Portal>

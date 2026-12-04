@@ -1,4 +1,4 @@
-import { Crown, Volume2, WifiOff } from 'lucide-react'
+import { Crown, UserMinus, Volume2, WifiOff } from 'lucide-react'
 import type { Player } from '@/lib/game/types'
 import { getPlayerAvatarLabel } from '@/utils/playerAvatar'
 import styles from '@/components/common/PlayerList.module.scss'
@@ -10,11 +10,14 @@ export default function PlayerList({
   players,
   emptyLabel = "Personne pour l'instant.",
   showSoundCheck = false,
+  onRemove,
 }: {
   players: Player[]
   emptyLabel?: string
   /** Salon : pastille « son testé » ou « son pas testé » par joueur (A-14) */
   showSoundCheck?: boolean
+  /** Salon de l'hôte : « Retirer » sur chaque joueur sauf l'hôte (UX-02) */
+  onRemove?: (player: Player) => void
 }) {
   if (players.length === 0) {
     return <p className={styles.empty}>{emptyLabel}</p>
@@ -52,6 +55,17 @@ export default function PlayerList({
                 <WifiOff size={13} aria-hidden="true" />
                 Déconnecté
               </span>
+            )}
+            {onRemove && !player.isHost && (
+              <button
+                type="button"
+                className={styles.remove}
+                onClick={() => onRemove(player)}
+                aria-label={`Retirer ${player.name} du salon`}
+                title="Retirer du salon"
+              >
+                <UserMinus size={15} aria-hidden="true" />
+              </button>
             )}
           </li>
         )

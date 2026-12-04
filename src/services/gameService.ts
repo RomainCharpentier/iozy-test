@@ -4,7 +4,6 @@
 import type { Player } from '@/lib/game/types'
 
 export const TIMING = {
-  QUESTION_TRANSITION_DELAY: 3000,
   REVEAL_DELAY: 5000,
   COUNTDOWN_WARNING_THRESHOLD: 3,
   TIMER_INTERVAL: 1000,

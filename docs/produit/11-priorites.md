@@ -1,6 +1,6 @@
 # 11 - Priorités
 
-**Le seul endroit où vit le statut des propositions.** Quand une proposition est acceptée, commencée, livrée, reportée ou refusée, c'est cette ligne qui change (voir [README](README.md), « Faire vivre ce dossier »). Statuts possibles : `proposée`, `acceptée`, `en cours`, `livrée`, `reportée`, `refusée`. Au 2026-12-04, la phase 1 est livrée dans le code (F-02, F-03, A-09 (1 et 4), A-12, A-13, Q-15) ; F-01 l'est en partie (version et commit affichés, pas encore le workflow ghcr). La phase 2 l'est aussi : A-01, A-05, A-06, A-11, A-14 ; A-02, A-03 et F-05 en partie. La phase 3 l'est aussi : A-02, A-04, N-07. Le reste est `proposée`.
+**Le seul endroit où vit le statut des propositions.** Quand une proposition est acceptée, commencée, livrée, reportée ou refusée, c'est cette ligne qui change (voir [README](README.md), « Faire vivre ce dossier »). Statuts possibles : `proposée`, `acceptée`, `en cours`, `livrée`, `reportée`, `refusée`. Au 2026-12-04, la phase 1 est livrée dans le code (F-02, F-03, A-09 (1 et 4), A-12, A-13, Q-15) ; F-01 l'est en partie (version et commit affichés, pas encore le workflow ghcr). La phase 2 l'est aussi : A-01, A-05, A-06, A-11, A-14 ; A-02, A-03 et F-05 en partie. La phase 3 l'est aussi : A-02, A-04, N-07. La phase 4 l'est aussi : A-07, F-06, DR-14, DR-11 (formats sur l'accueil, nom au premier geste, invitation, salon à son adresse, QR, retirer un joueur, solo supprimé). Le reste est `proposée`.
 
 Priorités : **P0** critique, **P1** essentielle, **P2** forte valeur, **P3** différenciante, **P4** exploratoire. Effort : **S** moins d'une journée, **M** deux à quatre jours, **L** une à deux semaines, **XL** plus de deux semaines. La colonne « Phase » renvoie à [12 - Feuille de route](12-feuille-de-route.md) ; « UX » aux [fiches de conception](conception/07-fiches-de-conception.md).
 
@@ -27,14 +27,14 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 | F-03 | Ne jamais bloquer une salle | ensemble | P1 | S | haute | — | 1 | UX-03 | `manche-m-retard`, `manche-m-coupure` | livrée |
 | F-04 | Une vraie base pour la banque et les résultats | socle | P2 | M | moyenne | Q-06 | 5 | — | — | proposée |
 | F-05 | Une manche décrite une fois, des deux côtés | socle | P2 | L (étalé) | haute | — | 2 à 6 | — | états dans [conception/02](conception/02-architecture-information.md) | en cours (un seul chemin reveal → suivante côté serveur, `endGuessPhase` / `advanceQuestion` ; pas encore la machine à états) |
-| F-06 | Retirer ce qui ne sert plus | socle | P2 | S à M | haute | Q-08 | 4 | — | — | proposée |
+| F-06 | Retirer ce qui ne sert plus | socle | P2 | S à M | haute | Q-08 | 4 | — | — | livrée (solo, Strategy, pages nom et thèmes ; restent des classes mortes dans `Game.module.scss`) |
 | A-01 | Le score à la rapidité | jouer juste | P1 | M | haute ; barème moyen | F-02, A-03 | 2 | UX-03 | `manche-*`, prototype | livrée (règle « Rapidité » par défaut, « Classique » en option ; temps mesuré depuis le départ serveur, pas la lecture réelle) |
 | A-02 | Les autres façons de dire la bonne réponse | jouer juste | P1 | S + M | haute | — | 2 (normalisation), 3 (alias) | UX-04, UX-06 | `fin-m-extrait`, `packs-extrait` | livrée (normalisation ; alias saisis dans l'éditeur ; contestation en fin de partie, valable pour la soirée, puis file « À vérifier » de l'éditeur ; pas de préremplissage AniList / Wikidata) |
 | A-03 | Une autocomplétion qui aide sans souffler | jouer juste | P1 | S puis M | haute | F-02, A-02 | 2 | UX-03 | `manche-m-suggestions` | en cours (S livrée : suggestions dès 3 lettres, « Aide à la saisie » ; M à faire : dictionnaire élargi) |
 | A-04 | Le récapitulatif de fin de partie | se souvenir | P1 | M | haute | A-01 conseillé | 3 | UX-04 | `fin-recap`, `fin-podium` | livrée (extraits, plus rapide, ta réponse, « Réécouter » au départ joué, moments ; pas de « Partager » ni de vue téléphone) |
 | A-05 | Un rythme de soirée | jouer juste | P1 | S | moyenne | — | 2 | UX-03 | `manche-revelation` | livrée |
-| A-06 | Annoncer les règles et tenir les promesses | lancer | P2 | S | haute | A-01 | 2 | UX-01, UX-02 | `salon-hote` | livrée (résumé et règle dans le salon et sur l'écran « Rejoindre » ; formats nommés sur l'accueil à faire) |
-| A-07 | Un salon fait pour inviter | lancer | P2 | S à M | haute | — | 4 | UX-01, UX-02 | `salon-hote`, `lancement-m-invitation`, `salon-m-retire`, `lancement-m-en-cours` | proposée |
+| A-06 | Annoncer les règles et tenir les promesses | lancer | P2 | S | haute | A-01 | 2 | UX-01, UX-02 | `salon-hote` | livrée (résumé et règle dans le salon et sur l'écran « Rejoindre » ; formats nommés sur l'accueil : phase 4) |
+| A-07 | Un salon fait pour inviter | lancer | P2 | S à M | haute | — | 4 | UX-01, UX-02 | `salon-hote`, `lancement-m-invitation`, `salon-m-retire`, `lancement-m-en-cours` | livrée (invitation qui dit qui, avec qui et à quoi ; QR ; retirer ; arrivée en pleine partie ; pas de mode spectateur) |
 | A-08 | Une banque qui se surveille | nourrir | P2 | M | moyenne | F-03, F-04 | 5 | UX-06 | `packs-a-verifier`, `manche-m-illisible` | proposée |
 | A-09 (1, 4) | Éditer sans risque : écritures par extrait, refus d'écraser | nourrir | P1 | S à M | haute | — | 1 | UX-06 | `packs-conflit` | livrée (conflit : message et rechargement, pas encore le choix champ par champ) |
 | A-09 (2, 3) | Éditer sans risque : identifiant propre, corbeille | nourrir | P2 | M | haute | F-04 conseillé | 5 | UX-06 | `packs-corbeille` | proposée |
@@ -73,12 +73,12 @@ Elles n'ont pas de priorité propre : elles suivent la proposition qui les tranc
 | DR-06 | L'hôte envoie les questions | Tirage par le serveur | F-02 | livrée |
 | DR-07 | Une vidéo = une question | Identifiant propre ; plusieurs plages par vidéo | A-09 | proposée |
 | DR-08 | Catégorie seul axe | Packs | N-01 | proposée |
-| DR-09 | Éditeur pour tous | Jouer · Packs · Soirées | A-12, Q-13 | proposée |
+| DR-09 | Éditeur pour tous | Jouer · Packs · Soirées | A-12, Q-13 | en cours (Jouer et Packs ; Soirées avec N-02) |
 | DR-10 | L'hôte connaît la banque *(conception)* | Animateur, apports | N-03, D-03 | proposée |
-| DR-11 | Solo dans le code, pas dans l'app | Supprimer | F-06 | proposée |
+| DR-11 | Solo dans le code, pas dans l'app | Supprimer | F-06 | livrée |
 | DR-12 | JSON réécrit | SQLite | F-04 | proposée |
 | DR-13 | Réglages sur l'appareil | Profil Iozy pour les comptes | N-02 | proposée |
-| DR-14 | Deux curseurs | Formats nommés, sur l'accueil | A-06, UX-01 | proposée |
+| DR-14 | Deux curseurs | Formats nommés, sur l'accueil | A-06, UX-01 | livrée (Express, Soirée, Marathon) |
 
 ## 4. Les questions et ce qu'elles débloquent
 

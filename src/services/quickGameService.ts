@@ -18,14 +18,20 @@ export interface QuickGameSetup {
   questionCount: number
 }
 
-/** Prépare une partie rapide : tous les thèmes, dix extraits au plus. `null` quand rien n'est jouable. */
-export function buildQuickGame(summary: BankSummary): QuickGameSetup | null {
+/**
+ * Prépare une partie rapide : tous les thèmes, le nombre d'extraits du format choisi
+ * (dix par défaut), borné par la banque. `null` quand rien n'est jouable.
+ */
+export function buildQuickGame(
+  summary: BankSummary,
+  questionCount: number = QUICK_GAME_QUESTION_COUNT
+): QuickGameSetup | null {
   if (summary.total === 0) return null
   const categories = categoriesWithQuestions(summary)
   if (categories.length === 0) return null
   return {
     categories,
-    questionCount: Math.min(QUICK_GAME_QUESTION_COUNT, summary.total),
+    questionCount: Math.min(questionCount, summary.total),
   }
 }
 
