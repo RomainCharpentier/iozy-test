@@ -50,20 +50,8 @@ describe('QuestionService', () => {
     })
   })
 
-  describe('saveQuestions', () => {
-    it('conserve les catégories personnalisées', async () => {
-      await QuestionService.saveQuestions([q('a', 'chansons'), q('b', 'ma-categorie')])
-      expect(saveAll).toHaveBeenCalledWith({
-        chansons: [q('a', 'chansons')],
-        'ma-categorie': [q('b', 'ma-categorie')],
-      })
-    })
-
-    it('range une question multi-catégories dans chacune, sans doublon', async () => {
-      const multi = q('a', ['films', 'perso'])
-      await QuestionService.saveQuestions([multi, multi])
-      expect(saveAll).toHaveBeenCalledWith({ films: [multi], perso: [multi] })
-    })
+  it('n’écrit jamais la banque entière (A-09) : plus de saveQuestions', () => {
+    expect((QuestionService as unknown as Record<string, unknown>).saveQuestions).toBeUndefined()
   })
 
   describe('loadQuestions', () => {

@@ -28,6 +28,11 @@ export interface Question {
    */
   endTime?: number
   /**
+   * Version posée par le serveur à chaque écriture (ISO 8601). Renvoyée telle quelle à la
+   * modification : si elle a changé entre-temps, le serveur refuse (409, A-09).
+   */
+  updatedAt?: string
+  /**
    * Champs structurés (artiste, chanson, année, studio…) : { clé: valeur }, `answer` restant
    * le titre. Catalogue et libellés : lib/questionFields.ts. Côté jeu, le serveur ne les envoie
    * pas avant le reveal.

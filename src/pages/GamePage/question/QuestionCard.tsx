@@ -48,6 +48,7 @@ interface QuestionCardProps {
   answerSuggestions?: string[] // Réponses proposées en autocomplétion
   revealedAnswer?: string // Bonne réponse reçue du serveur au reveal (mode multijoueur)
   validatedAnswers?: Record<string, boolean> // Réponses validées par le serveur (mode multijoueur)
+  myRevealedAnswer?: string // En ligne : sa propre réponse telle que validée (rechargement pendant le reveal)
   muted?: boolean // Son du média coupé localement (bouton « Son » de la barre du haut)
   answerAckPending?: boolean // En ligne : une réponse envoyée attend l'accusé du serveur
   questionNumber?: number // Pour l'écran de transition entre questions
@@ -88,6 +89,7 @@ export default function QuestionCard({
   answerSuggestions = [],
   revealedAnswer,
   validatedAnswers = {},
+  myRevealedAnswer,
   muted = false,
   answerAckPending = false,
   questionNumber,
@@ -128,6 +130,11 @@ export default function QuestionCard({
     externalTimeRemaining !== undefined ? externalTimeRemaining : localTimeRemaining
   const isRevealPhase =
     externalIsRevealPhase !== undefined ? externalIsRevealPhase : localIsRevealPhase
+
+  // Rechargement pendant le reveal : le champ est vide, le serveur rend la réponse validée
+  useEffect(() => {
+    if (isRevealPhase && myRevealedAnswer && userAnswer === '') setUserAnswer(myRevealedAnswer)
+  }, [isRevealPhase, myRevealedAnswer, userAnswer])
 
   // Résultat du joueur, connu seulement après la validation de fin de guess (aucun retour
   // juste/faux avant le reveal) : serveur en ligne, validateAnswers du solo sinon.

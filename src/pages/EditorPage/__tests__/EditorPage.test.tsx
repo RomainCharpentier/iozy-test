@@ -13,8 +13,15 @@ const { getAllQuestions, saveQuestions, toastError } = vi.hoisted(() => ({
 }))
 
 vi.mock('@/services/questionService', () => ({
-  QuestionService: { getAllQuestions, saveQuestions },
+  QuestionService: {
+    getAllQuestions,
+    saveQuestions,
+    isUnauthorized: (e: unknown) => (e as { status?: number })?.status === 401,
+  },
 }))
+
+const { canEditBank } = vi.hoisted(() => ({ canEditBank: vi.fn() }))
+vi.mock('@/services/bankService', () => ({ canEditBank }))
 
 vi.mock('@/services/categoryService', () => ({
   loadCategories: vi.fn().mockResolvedValue([]),
@@ -53,6 +60,7 @@ const renderEditor = () =>
 describe('EditorPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    canEditBank.mockResolvedValue(true)
     vi.useFakeTimers({ shouldAdvanceTime: true })
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })
@@ -85,5 +93,22 @@ describe('EditorPage', () => {
       await vi.advanceTimersByTimeAsync(5000)
     })
     expect(saveQuestions).not.toHaveBeenCalled()
+  })
+
+  it('réservée à l’éditeur (401) : ni liste ni réponses, la raison est dite', async () => {
+    getAllQuestions.mockRejectedValue(Object.assign(new Error('Réservé'), { status: 401 }))
+    renderEditor()
+
+    expect(await screen.findByText('Réservé à l’éditeur de la banque')).toBeTruthy()
+    expect(screen.queryByRole('tab', { name: /Questions/ })).toBeNull()
+    expect(toastError).not.toHaveBeenCalled()
+  })
+
+  it('sans droit d’édition, la banque n’est même pas demandée', async () => {
+    canEditBank.mockResolvedValue(false)
+    renderEditor()
+
+    expect(await screen.findByText('Réservé à l’éditeur de la banque')).toBeTruthy()
+    expect(getAllQuestions).not.toHaveBeenCalled()
   })
 })

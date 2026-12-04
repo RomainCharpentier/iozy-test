@@ -29,11 +29,4 @@ export const questionsApi = {
       method: 'DELETE',
     })
   },
-
-  saveAll: async (questionsData: QuestionsData): Promise<void> => {
-    return apiRequest<void>('/api/questions', {
-      method: 'PUT',
-      body: JSON.stringify(questionsData),
-    })
-  },
 }

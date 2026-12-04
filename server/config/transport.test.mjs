@@ -37,7 +37,11 @@ describe('Transport HTTP et socket sous /test', () => {
   test('la route de santé répond, avec une chaîne de requête', async () => {
     const res = await fetch(`${baseUrl}${basePath}/api/health?a[b]=1&c=2,3`)
     assert.strictEqual(res.status, 200)
-    assert.deepStrictEqual(await res.json(), { status: 'ok' })
+    const body = await res.json()
+    assert.strictEqual(body.status, 'ok')
+    // F-01 : la version servie, et le commit quand il est connu
+    assert.match(body.version, /^\d+\.\d+\.\d+/)
+    assert.ok(body.commit === null || typeof body.commit === 'string')
   })
 
   test('une route inconnue répond 404', async () => {

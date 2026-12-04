@@ -6,6 +6,7 @@ import { loadCategories } from '@/services/categoryService'
 import CategorySelector from '@/pages/CategorySelectorPage/CategorySelector'
 import { soundManager } from '@/utils/sounds'
 import { QuestionService } from '@/services/questionService'
+import { countAvailable } from '@/services/bankService'
 import { GameService, TIMING, QUESTION_COUNT } from '@/services/gameService'
 import CategoryIcon from '@/components/common/CategoryIcon'
 
@@ -59,17 +60,17 @@ export default function GameSettingsPopup({
     setCategories(cats.length > 0 ? cats : DEFAULT_CATEGORIES)
   }
 
+  // Le résumé public de la banque suffit à compter (F-02)
   const loadAvailableQuestions = async () => {
-    const available = await QuestionService.getQuestionsForCategories(currentCategories)
-    setAvailableQuestionsCount(available.length)
+    setAvailableQuestionsCount(await countAvailable(currentCategories))
   }
 
   useEffect(() => {
     const updateAvailableQuestions = async () => {
-      const available = await QuestionService.getQuestionsForCategories(selectedCategories)
-      setAvailableQuestionsCount(available.length)
-      if (available.length > 0) {
-        const maxCount = Math.min(QUESTION_COUNT.MAX, available.length)
+      const available = await countAvailable(selectedCategories)
+      setAvailableQuestionsCount(available)
+      if (available > 0) {
+        const maxCount = Math.min(QUESTION_COUNT.MAX, available)
         if (questionCount > maxCount) {
           setQuestionCount(Math.max(QUESTION_COUNT.MIN, maxCount))
         } else if (questionCount < QUESTION_COUNT.MIN) {
@@ -90,9 +91,7 @@ export default function GameSettingsPopup({
       return
     }
 
-    const allQuestions = await QuestionService.getQuestionsForCategories(categories)
-
-    if (allQuestions.length === 0) {
+    if ((await countAvailable(categories)) === 0) {
       toast.error('Aucune question disponible pour les catégories sélectionnées !', {
         icon: '❌',
       })
@@ -112,20 +111,25 @@ export default function GameSettingsPopup({
       return
     }
 
-    const allQuestions = await QuestionService.getQuestionsForCategories(selectedCategories)
-
-    if (allQuestions.length === 0) {
+    const available = await countAvailable(selectedCategories)
+    if (available === 0) {
       toast.error('Aucune question disponible pour les catégories sélectionnées !', {
         icon: '❌',
       })
       return
     }
+    const actualCount = Math.min(questionCount, available)
 
-    // Pool complet mélangé : en ligne, le serveur y tire `actualCount` questions ;
-    // en solo, Game prend les `actualCount` premières
-    const pool = QuestionService.buildQuestionPool(allQuestions)
-    const actualCount = Math.min(questionCount, pool.length)
-    const questionsWithTimer = QuestionService.applyDefaultTimeLimit(pool, timeLimit)
+    // En ligne, le serveur tire lui-même les extraits dans la banque (F-02) :
+    // aucune question ne passe par le client. Le solo joue un pool mélangé dont
+    // Game prend les `actualCount` premières.
+    let questionsWithTimer: Question[] = []
+    if (gameMode === 'solo') {
+      const pool = QuestionService.buildQuestionPool(
+        await QuestionService.getQuestionsForCategories(selectedCategories)
+      )
+      questionsWithTimer = QuestionService.applyDefaultTimeLimit(pool, timeLimit)
+    }
 
     soundManager.playStart()
     onSave(selectedCategories, questionsWithTimer, timeLimit, actualCount)

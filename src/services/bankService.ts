@@ -1,0 +1,61 @@
+/**
+ * Ce que le jeu sait de la banque sans la lire (F-02) : combien d'extraits par
+ * thème, les réponses possibles pour l'autocomplétion, et si cet appareil peut
+ * éditer. La banque entière (`GET /api/questions`) est réservée à l'éditeur ;
+ * le serveur tire lui-même les extraits d'une partie.
+ */
+import type { Category } from '@/types'
+import { bankApi, type BankSummary } from '@/api'
+
+export type { BankSummary }
+
+/** Le résumé public ; `null` quand le serveur ne répond pas. */
+export async function loadBankSummary(): Promise<BankSummary | null> {
+  try {
+    return await bankApi.summary()
+  } catch {
+    return null
+  }
+}
+
+/** Les thèmes qui ont des extraits, du plus fourni au moins fourni. */
+export function categoriesWithQuestions(summary: BankSummary): Category[] {
+  return Object.entries(summary.categories)
+    .filter(([, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([id]) => id)
+}
+
+/** Extraits distincts d'une sélection de thèmes (une question à deux thèmes compte une fois). */
+export function countForCategories(summary: BankSummary, categories: Category[]): number {
+  const wanted = new Set(categories)
+  return summary.groups
+    .filter((group) => group.categories.some((cat) => wanted.has(cat)))
+    .reduce((sum, group) => sum + group.count, 0)
+}
+
+/** Extraits disponibles pour ces thèmes ; 0 si le serveur ne répond pas. */
+export async function countAvailable(categories: Category[]): Promise<number> {
+  if (categories.length === 0) return 0
+  const summary = await loadBankSummary()
+  return summary ? countForCategories(summary, categories) : 0
+}
+
+/** Réponses possibles des thèmes, triées ; vide si le serveur ne répond pas. */
+export async function loadSuggestions(categories: Category[]): Promise<string[]> {
+  if (categories.length === 0) return []
+  try {
+    return (await bankApi.suggestions(categories)).suggestions
+  } catch {
+    return []
+  }
+}
+
+/** Vrai si cet appareil peut ouvrir l'éditeur (A-12) ; faux si le serveur ne répond pas. */
+export async function canEditBank(): Promise<boolean> {
+  try {
+    return (await bankApi.editorStatus()).canEdit === true
+  } catch {
+    return false
+  }
+}

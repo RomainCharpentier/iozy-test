@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
 import { ArrowLeft, ArrowRight, Crown, Hourglass, Play } from 'lucide-react'
 import { useRoomSocketJoin } from '@/hooks/useRoomSocket'
-import { QuestionService } from '@/services/questionService'
+import { countAvailable } from '@/services/bankService'
 import { QUESTION_COUNT, TIMING } from '@/services/gameService'
 import { getSocket } from '@/utils/socket'
 import { soundManager } from '@/utils/sounds'
@@ -76,8 +76,7 @@ export default function RoomJoiner({
     if (isStarting || !settings) return
     setIsStarting(true)
     try {
-      const allQuestions = await QuestionService.getQuestionsForCategories(settings.categories)
-      if (allQuestions.length === 0) {
+      if ((await countAvailable(settings.categories)) === 0) {
         toast.error('Erreur : Aucune question disponible.')
         setIsStarting(false)
         return
@@ -89,10 +88,10 @@ export default function RoomJoiner({
         return
       }
       const timeLimit = settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT
-      const pool = QuestionService.buildQuestionPool(allQuestions)
+      // Le serveur tire les extraits dans la banque, avec les thèmes du salon (F-02)
       socket.emit('game:start', {
         roomCode,
-        questions: QuestionService.applyDefaultTimeLimit(pool, timeLimit),
+        categories: settings.categories,
         defaultTimeLimit: timeLimit,
         questionCount: QUESTION_COUNT.DEFAULT,
       })

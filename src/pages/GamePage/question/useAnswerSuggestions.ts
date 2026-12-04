@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Category, Question } from '@/types'
-import { QuestionService } from '@/services/questionService'
+import { loadSuggestions } from '@/services/bankService'
 
 /**
  * Construit une liste de suggestions dédoublonnée et triée (l'ordre ne trahit aucune question).
@@ -15,7 +15,8 @@ export function buildSuggestionPool(answers: unknown[]): string[] {
 
 /**
  * Suggestions d'autocomplétion : réponses de TOUTES les questions des catégories
- * de la partie, récupérées via l'API REST. Les questions reçues du serveur de jeu
+ * de la partie, triées, via la route publique `/api/bank/suggestions` (la banque
+ * entière est réservée à l'éditeur, F-02). Les questions reçues du serveur de jeu
  * n'ont plus de champ `answer` avant le reveal, et la liste ne permet pas de savoir
  * quelle réponse correspond à la question en cours.
  */
@@ -38,14 +39,10 @@ export function useAnswerSuggestions(questions: Question[]): string[] {
     }
     let cancelled = false
     const categories = categoriesKey.split('|') as Category[]
-    QuestionService.getQuestionsForCategories(categories)
-      .then((categoryQuestions) => {
-        if (!cancelled) setPool(buildSuggestionPool(categoryQuestions.map((q) => q.answer)))
-      })
-      .catch(() => {
-        // Suggestions désactivées si l'API est indisponible
-        if (!cancelled) setPool([])
-      })
+    // Vide si l'API est indisponible : suggestions désactivées
+    loadSuggestions(categories).then((answers) => {
+      if (!cancelled) setPool(buildSuggestionPool(answers))
+    })
     return () => {
       cancelled = true
     }

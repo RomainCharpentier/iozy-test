@@ -9,13 +9,21 @@ export default function RoomCreatorPage() {
   const navigate = useNavigate()
   const { gameState, setRoomCode, startGame, updateGameState } = useGameState()
 
+  // En ligne, le salon n'a besoin que des thèmes : le serveur tire les extraits
+  // (F-02). Le solo, lui, joue les questions qu'on lui donne.
+  const isReady =
+    !!gameState &&
+    (isSolo(gameState.gameMode)
+      ? gameState.questions?.length > 0
+      : gameState.categories?.length > 0)
+
   useEffect(() => {
-    if (!gameState || !gameState.questions || gameState.questions.length === 0) {
+    if (!isReady) {
       navigate('/categories')
     }
-  }, [gameState, navigate])
+  }, [isReady, navigate])
 
-  if (!gameState || !gameState.questions || gameState.questions.length === 0) {
+  if (!gameState || !isReady) {
     return null
   }
 

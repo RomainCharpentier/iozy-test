@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
-import { NAV_ITEMS } from '@/components/layout/navItems'
+import { visibleNavItems } from '@/components/layout/navItems'
+import { useCanEdit } from '@/hooks/useCanEdit'
 import styles from '@/components/layout/AppShell.module.scss'
 
 /** Barre au pouce (< 1024 px) : la capsule de verre d'IozyKit
@@ -7,9 +8,10 @@ import styles from '@/components/layout/AppShell.module.scss'
  *  haut. Les autres apps Iozy s'ouvrent par la marque, en haut de l'écran. */
 export default function TabBar() {
   const { pathname } = useLocation()
+  const navItems = visibleNavItems(useCanEdit())
   return (
     <nav className={`iozy-verre iozy-onglets ${styles.tabBar}`} aria-label="Navigation principale">
-      {NAV_ITEMS.map(({ to, label, icon: Icone, activeWhen }) => {
+      {navItems.map(({ to, label, icon: Icone, activeWhen }) => {
         const actif = activeWhen(pathname)
         return (
           <Link key={to} to={to} aria-current={actif ? 'page' : undefined} className="iozy-onglets__onglet">

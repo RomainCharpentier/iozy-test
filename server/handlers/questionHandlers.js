@@ -10,7 +10,8 @@ import {
   saveQuestions,
   CorruptedQuestionsFileError,
   InvalidQuestionsDataError,
-  QuestionNotFoundError
+  QuestionNotFoundError,
+  QuestionConflictError
 } from '../infrastructure/questionRepository.js';
 
 /**
@@ -139,6 +140,12 @@ export async function updateQuestion(req, res) {
     console.error('Erreur lors de la modification de la question:', error);
     if (error instanceof QuestionNotFoundError) {
       return res.status(404).json({ error: 'Question introuvable : elle a peut-être été supprimée entre-temps' });
+    }
+    if (error instanceof QuestionConflictError) {
+      return res.status(409).json({
+        error: 'Cette question a été modifiée ailleurs entre-temps.',
+        current: error.current
+      });
     }
     sendRepositoryError(res, error, 'Erreur serveur lors de la modification de la question');
   }

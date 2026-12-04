@@ -55,6 +55,23 @@ export class QuestionNotFoundError extends Error {
   }
 }
 
+/**
+ * Erreur levée quand la question a été modifiée ailleurs depuis que le client l'a lue
+ * (A-09) : son `updatedAt` ne correspond plus. `current` est la version enregistrée.
+ */
+export class QuestionConflictError extends Error {
+  constructor(questionId, current) {
+    super(`Question modifiée ailleurs : ${questionId}`);
+    this.name = 'QuestionConflictError';
+    this.current = current;
+  }
+}
+
+/** La version d'une question : posée à chaque écriture, comparée à chaque modification. */
+function stamp(question) {
+  return { ...question, updatedAt: new Date().toISOString() };
+}
+
 function isPlainObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -257,10 +274,20 @@ export async function addQuestion(question) {
 
   return withWriteLock(async () => {
     const questionsData = await loadQuestions();
-    putQuestion(questionsData, question, categories);
+    const saved = stamp(question);
+    putQuestion(questionsData, saved, categories);
     await writeQuestionsFile(questionsData);
-    return question;
+    return saved;
   });
+}
+
+/** La version enregistrée d'une question (par id ou mediaUrl), ou null. */
+function findQuestion(questionsData, questionId) {
+  for (const list of Object.values(questionsData)) {
+    const found = Array.isArray(list) ? list.find(q => q.id === questionId || q.mediaUrl === questionId) : null;
+    if (found) return found;
+  }
+  return null;
 }
 
 /**
@@ -275,12 +302,18 @@ export async function replaceQuestion(questionId, question) {
 
   return withWriteLock(async () => {
     const questionsData = await loadQuestions();
-    if (!removeQuestion(questionsData, questionId, Object.keys(questionsData))) {
-      throw new QuestionNotFoundError(questionId);
+    const current = findQuestion(questionsData, questionId);
+    if (!current) throw new QuestionNotFoundError(questionId);
+    // Refus d'écraser une version plus récente (A-09) : le client renvoie la version
+    // qu'il a lue. Une question jamais versionnée (ancien fichier) passe une fois.
+    if (current.updatedAt && question.updatedAt !== current.updatedAt) {
+      throw new QuestionConflictError(questionId, current);
     }
-    putQuestion(questionsData, question, categories);
+    removeQuestion(questionsData, questionId, Object.keys(questionsData));
+    const saved = stamp(question);
+    putQuestion(questionsData, saved, categories);
     await writeQuestionsFile(questionsData);
-    return question;
+    return saved;
   });
 }
 

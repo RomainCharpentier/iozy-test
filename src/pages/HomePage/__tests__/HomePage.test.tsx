@@ -9,10 +9,14 @@ import type { Question } from '@/types'
 
 const { getAll, toastError } = vi.hoisted(() => ({ getAll: vi.fn(), toastError: vi.fn() }))
 
-vi.mock('@/api', () => ({
-  questionsApi: { getAll },
-  ApiError: class ApiError extends Error {},
-}))
+// Le client ne lit plus que le résumé public (F-02) : calculé ici depuis la banque factice
+vi.mock('@/api', async () => {
+  const { summaryOf } = await import('@/test/bankSummary')
+  return {
+    bankApi: { summary: () => getAll().then(summaryOf) },
+    ApiError: class ApiError extends Error {},
+  }
+})
 vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(), { error: toastError }) }))
 vi.mock('@/utils/sounds', () => ({
   soundManager: { playClick: vi.fn(), playStart: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
@@ -88,7 +92,8 @@ describe('On joue ?', () => {
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.gameMode).toBe('online')
     expect(lastState?.questionCount).toBe(10)
-    expect(lastState?.questions).toHaveLength(13)
+    // Aucune question ne passe par le client : le serveur tire dans la banque (F-02)
+    expect(lastState?.questions).toHaveLength(0)
     expect([...(lastState?.categories ?? [])].sort()).toEqual(['animes', 'films'])
     expect(lastState?.playerName).toBe('Romain')
     expect(lastState?.origin).toBe('quick')

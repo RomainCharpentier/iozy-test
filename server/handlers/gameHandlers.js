@@ -7,6 +7,8 @@ import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAn
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
+import { loadQuestions } from '../infrastructure/questionRepository.js';
+import { buildPool, normalizeCategoryList, playableQuestions } from '../domain/bank.js';
 import {
   withPayload,
   safeTimerCallback,
@@ -81,6 +83,30 @@ function syncPlayerToGame(socket, room) {
  */
 function sendError(socket, code, message) {
   socket.emit('error', { code, message });
+}
+
+/**
+ * Le pool d'une partie (F-02) : les questions envoyées par l'hôte s'il en
+ * envoie (ancien contrat, gardé pour les tests et les salons maison), sinon
+ * celles que le serveur lit lui-même dans la banque pour les thèmes choisis.
+ * Le client n'a donc plus besoin de lire la banque, ni ses réponses.
+ * Renvoie `{ pool }`, `{ error: [code, message] }`, ou une promesse de l'un
+ * des deux quand il faut lire la banque (les cas sans lecture restent
+ * synchrones, l'ordre des événements ne change pas).
+ */
+function resolveQuestionPool(questions, categories, timeLimit) {
+  if (Array.isArray(questions) && questions.length > 0) return { pool: questions };
+  if (!categories) return { error: ['NO_QUESTIONS', 'Aucune question disponible'] };
+  return loadQuestions().then(
+    data => {
+      const pool = buildPool(playableQuestions(data), categories, timeLimit);
+      return pool.length > 0 ? { pool } : { error: ['NO_QUESTIONS', 'Aucune question dans ces thèmes'] };
+    },
+    error => {
+      console.error('[game:start] Banque de questions illisible', error);
+      return { error: ['BANK_UNAVAILABLE', 'La banque de questions est illisible pour le moment'] };
+    }
+  );
 }
 
 /**
@@ -216,19 +242,35 @@ function scheduleNextQuestionTimer(io, roomCode, room) {
 }
 
 /**
- * Planifie le « go » de la question courante quand tous les joueurs connectés sont prêts.
+ * Attente plafonnée (F-03) : la manche part quand tous les joueurs connectés
+ * sont prêts, ou READY_WAIT_MS après le premier prêt. Un téléphone lent ou une
+ * vidéo qui ne charge pas sur un appareil ne fige plus toute la salle.
+ * Réglable par IOZYTEST_READY_WAIT_MS (0 = attendre tout le monde, comme avant).
+ */
+export const READY_WAIT_MS = (() => {
+  const raw = Number(process.env.IOZYTEST_READY_WAIT_MS);
+  return Number.isFinite(raw) && raw >= 0 ? raw : 8000;
+})();
+
+/**
+ * Planifie le « go » de la question courante quand tous les joueurs connectés sont prêts,
+ * ou quand l'attente plafonnée expire (`force`).
  * Appelé sur game:ready, et quand un joueur part ou se déconnecte (sinon les autres
- * attendraient pour toujours un joueur qui ne répondra plus).
+ * attendraient un joueur qui ne répondra plus).
  * Renvoie true si le « go » vient d'être planifié.
  */
-export function maybeStartQuestion(io, roomCode, room) {
+export function maybeStartQuestion(io, roomCode, room, { force = false, readyWaitMs = READY_WAIT_MS } = {}) {
   if (!room?.game || room.gameState !== 'playing' || room.game.goAt) return false;
   if (!(room.game.readyPlayers instanceof Set)) return false;
 
   const connectedPlayers = room.players.filter(p => p.connected);
   const allReady = connectedPlayers.length > 0 &&
                    connectedPlayers.every(p => room.game.readyPlayers.has(p.id));
-  if (!allReady) return false;
+  const someoneReady = connectedPlayers.some(p => room.game.readyPlayers.has(p.id));
+  if (!allReady && !(force && someoneReady)) {
+    armReadyWait(io, roomCode, room, readyWaitMs);
+    return false;
+  }
 
   // Départ 1 s après le « go », et jamais avant la fin de la transition entre questions
   // (les clients chargent l'extrait pendant ce temps)
@@ -245,7 +287,7 @@ export function maybeStartQuestion(io, roomCode, room) {
     if (current.game.validatedAnswers?._validated) return;
     // Le chrono serveur part maintenant (startedAt), pas pendant la transition
     current.game.startedAt = goAt;
-    console.log('[game:ready] ✅ Tous les joueurs sont prêts, envoi de game:go', { roomCode, goAt });
+    console.log('[game:ready] ✅ Départ de la manche, envoi de game:go', { roomCode, goAt, force });
     roomRepository.update(roomCode, current);
     scheduleNextQuestionTimer(io, roomCode, current);
     broadcastRoomState(io, roomCode, current);
@@ -255,6 +297,19 @@ export function maybeStartQuestion(io, roomCode, room) {
       durationMs: current.game.durationMs,
       serverTime: Date.now()
     });
+    // Les retardataires (extrait pas encore chargé) partent avec le même chrono que les
+    // autres : leur échéance est celle de la salle, pas « maintenant + durée » (F-03)
+    const now = Date.now();
+    for (const player of current.players) {
+      if (!player.connected || !player.socketId || current.game.readyPlayers.has(player.id)) continue;
+      io.to(player.socketId).emit('game:sync', {
+        startedAt: goAt,
+        durationMs: current.game.durationMs,
+        timeRemainingMs: Math.max(0, goAt + current.game.durationMs - now),
+        serverTime: now,
+        questionIndex: current.game.questionIndex
+      });
+    }
   };
 
   const delay = goAt - GO_LEAD_MS - now;
@@ -265,6 +320,30 @@ export function maybeStartQuestion(io, roomCode, room) {
     emitGo();
   }
   return true;
+}
+
+/**
+ * Pose, une fois par question, le minuteur de l'attente plafonnée : il part au
+ * premier joueur prêt. À l'échéance, si la question attend toujours, la manche part.
+ */
+function armReadyWait(io, roomCode, room, readyWaitMs) {
+  const game = room.game;
+  if (!readyWaitMs || game.readyWaitIndex === game.questionIndex) return;
+  if (!room.players.some(p => p.connected && game.readyPlayers.has(p.id))) return;
+  const questionIndex = game.questionIndex;
+  game.readyWaitIndex = questionIndex;
+  game.readyDeadlineAt = Date.now() + readyWaitMs;
+  roomRepository.update(roomCode, room);
+  const timer = setTimeout(safeTimerCallback('game:ready:wait', () => {
+    const current = roomRepository.get(roomCode);
+    // Même partie, même question, toujours en attente : on part sans les retardataires
+    if (current?.game !== game || game.questionIndex !== questionIndex || game.goAt) return;
+    if (game.validatedAnswers?._validated) return;
+    console.log('[game:ready] ⏱️ Attente plafonnée écoulée, départ sans les retardataires', { roomCode, questionIndex });
+    maybeStartQuestion(io, roomCode, current, { force: true, readyWaitMs });
+  }), readyWaitMs);
+  // Ne retient pas le processus (arrêt du serveur, fin des tests)
+  timer.unref?.();
 }
 
 export function setupGameHandlers(socket, io) {
@@ -286,21 +365,30 @@ export function setupGameHandlers(socket, io) {
       return;
     }
 
-    if (!questions || questions.length === 0) {
-      sendError(socket, 'NO_QUESTIONS', 'Aucune question disponible');
+    // Thèmes cochés dans le salon, sinon ceux de room:create (invité devenu hôte)
+    const chosenCategories = normalizeCategoryList(categories) ?? normalizeCategoryList(room.categories);
+    const timeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
+    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit);
+    if (resolved instanceof Promise) {
+      resolved = await resolved;
+      // La banque a été lue pendant que le salon pouvait changer : revérifier
+      if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
+    }
+    if (resolved.error) {
+      sendError(socket, ...resolved.error);
       return;
     }
 
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);
 
-    // `questions` = pool des catégories choisies ; le serveur tire `questionCount` questions au hasard
+    // Le serveur tire `questionCount` questions au hasard dans le pool
     // startTime conservé tel quel s'il est valide (diffusé aux clients, comme mediaUrl)
-    startGame(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(questions)), normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit), normalizeQuestionCount(questionCount));
+    startGame(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), timeLimit, normalizeQuestionCount(questionCount));
     // Thèmes choisis dans le salon après sa création : ils remplacent ceux de room:create
     // (pré-remplissage de « Changer les thèmes » en fin de partie).
-    if (Array.isArray(categories) && categories.length > 0) {
-      room.categories = categories;
+    if (chosenCategories) {
+      room.categories = chosenCategories;
     }
     roomRepository.update(roomCode, room);
     
@@ -338,15 +426,22 @@ export function setupGameHandlers(socket, io) {
       return;
     }
     
-    if (!questions || questions.length === 0) {
-      sendError(socket, 'NO_QUESTIONS', 'Aucune question disponible');
+    const chosenCategories = normalizeCategoryList(categories);
+    const timeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
+    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit);
+    if (resolved instanceof Promise) {
+      resolved = await resolved;
+      if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
+    }
+    if (resolved.error) {
+      sendError(socket, ...resolved.error);
       return;
     }
 
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);
-    
-    restartGameWithCategories(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(questions)), categories, normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit), normalizeQuestionCount(questionCount));
+
+    restartGameWithCategories(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), chosenCategories ?? room.categories, timeLimit, normalizeQuestionCount(questionCount));
     roomRepository.update(roomCode, room);
     
     // Programmer le timer

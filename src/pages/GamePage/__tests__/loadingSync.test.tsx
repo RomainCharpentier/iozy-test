@@ -265,22 +265,21 @@ describe('Quitter la page en pleine partie', () => {
     expect(leaveEmits()).toBe(0)
   })
 
-  it('le salon est quitté quand la page part vraiment (pagehide)', () => {
+  it('recharger ou fermer la page ne quitte pas le salon : la grâce du serveur garde la place (A-13)', () => {
     startLoading()
     act(() => {
       window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false }))
-    })
-    expect(fakeSocket.emitted.filter((e) => e.event === 'room:leave')).toEqual([
-      { event: 'room:leave', payload: { roomCode: ROOM } },
-    ])
-  })
-
-  it('page mise en cache (bfcache) : le salon n’est pas quitté', () => {
-    startLoading()
-    act(() => {
       window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))
     })
     expect(leaveEmits()).toBe(0)
+  })
+
+  it('l’onglet retient son salon pour s’y raccrocher après un rechargement', () => {
+    sessionStorage.clear()
+    startLoading()
+    expect(JSON.parse(sessionStorage.getItem('iozytest-partie-en-cours') ?? '{}').roomCode).toBe(
+      ROOM
+    )
   })
 })
 

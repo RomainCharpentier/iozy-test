@@ -3,7 +3,7 @@ import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
 import { ArrowLeft, Check, Play } from 'lucide-react'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
-import { QuestionService } from '@/services/questionService'
+import { loadBankSummary } from '@/services/bankService'
 import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
@@ -99,16 +99,10 @@ export default function RoomConfigPanel({
       const cats = await loadCategories()
       if (cancelled) return
       setCategoryInfos(cats.length > 0 ? cats : DEFAULT_CATEGORIES)
-      try {
-        const counts = new Map<string, number>()
-        for (const question of await QuestionService.getAllQuestions()) {
-          const ids = Array.isArray(question.category) ? question.category : [question.category]
-          for (const id of new Set(ids)) counts.set(id, (counts.get(id) ?? 0) + 1)
-        }
-        if (!cancelled) setCountsByCategory(counts)
-      } catch {
-        // Banque injoignable : les thèmes cochés restent affichés, sans choix possible
-      }
+      // Le résumé public de la banque (F-02) : des nombres par thème, aucune réponse
+      const summary = await loadBankSummary()
+      // Banque injoignable : les thèmes cochés restent affichés, sans choix possible
+      if (summary && !cancelled) setCountsByCategory(new Map(Object.entries(summary.categories)))
     }
     loadThemes()
     return () => {

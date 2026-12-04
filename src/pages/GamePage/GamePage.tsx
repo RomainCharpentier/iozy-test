@@ -2,16 +2,31 @@ import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useGameState } from '@/lib/game/GameContext'
 import { isOnline } from '@/lib/game/gameMode'
+import { clearResume, loadResume } from '@/lib/game/resume'
 import type { Category, Question } from '@/types'
 import Game from '@/pages/GamePage/Game'
 
 export default function GamePage() {
   const navigate = useNavigate()
-  const { gameState, updateGameState, clearGameState } = useGameState()
+  const { gameState, setGameState, updateGameState, clearGameState } = useGameState()
   const isMultiplayer = isOnline(gameState?.gameMode)
 
   useEffect(() => {
     if (!gameState) {
+      // Rechargement en pleine partie (A-13) : l'onglet sait dans quel salon il jouait.
+      // La partie s'y raccroche avec son jeton ; un salon disparu affiche l'écran d'erreur.
+      const resume = loadResume()
+      if (resume) {
+        setGameState({
+          categories: [],
+          questions: [],
+          gameMode: 'online',
+          players: [],
+          playerName: resume.playerName,
+          roomCode: resume.roomCode,
+        })
+        return
+      }
       navigate('/')
       return
     }
@@ -19,7 +34,7 @@ export default function GamePage() {
     if (!isMultiplayer && (!gameState.questions || gameState.questions.length === 0)) {
       navigate('/')
     }
-  }, [gameState, isMultiplayer, navigate])
+  }, [gameState, isMultiplayer, navigate, setGameState])
 
   if (!gameState) {
     return null
@@ -30,6 +45,7 @@ export default function GamePage() {
   }
 
   const handleEndGame = () => {
+    clearResume()
     clearGameState()
     navigate('/')
   }

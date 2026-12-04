@@ -5,17 +5,17 @@ import HomeMenu, { type BankSize } from '@/pages/HomePage/HomeMenu'
 import UsernameGuard from '@/components/common/UsernameGuard'
 import { useGameState } from '@/lib/game/GameContext'
 import { settingsService } from '@/services/settingsService'
-import { buildQuickGame, loadQuestionBank, playableQuestions } from '@/services/quickGameService'
-import type { Question } from '@/types'
+import { buildQuickGame, loadQuestionBank } from '@/services/quickGameService'
+import type { BankSummary } from '@/services/bankService'
 
 export default function HomePage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const roomParam = searchParams.get('room')
   const { setGameState } = useGameState()
-  // La banque est lue dès l'arrivée : la phrase dit combien d'extraits il y a,
-  // et le clic sur « Partie rapide » n'attend plus le réseau.
-  const [bank, setBank] = useState<Question[] | null | undefined>(undefined)
+  // Le résumé de la banque est lu dès l'arrivée : la phrase dit combien d'extraits
+  // il y a, et le clic sur « Partie rapide » n'attend plus le réseau.
+  const [bank, setBank] = useState<BankSummary | null | undefined>(undefined)
   const [isPreparing, setIsPreparing] = useState(false)
 
   useEffect(() => {
@@ -27,8 +27,8 @@ export default function HomePage() {
   useEffect(() => {
     if (roomParam) return
     let cancelled = false
-    loadQuestionBank().then((questions) => {
-      if (!cancelled) setBank(questions)
+    loadQuestionBank().then((summary) => {
+      if (!cancelled) setBank(summary)
     })
     return () => {
       cancelled = true
@@ -44,13 +44,13 @@ export default function HomePage() {
     setIsPreparing(true)
     try {
       // Banque injoignable à l'arrivée : on retente au clic.
-      const questions = bank ?? (await loadQuestionBank())
-      if (questions === null) {
+      const summary = bank ?? (await loadQuestionBank())
+      if (summary === null) {
         toast.error('La banque de questions ne répond pas. Réessaie dans un instant.')
         return
       }
-      setBank(questions)
-      const setup = buildQuickGame(questions)
+      setBank(summary)
+      const setup = buildQuickGame(summary)
       if (!setup) {
         toast.error('Aucune question dans la banque : ajoute des extraits dans l’éditeur.')
         return
@@ -58,7 +58,8 @@ export default function HomePage() {
       const name = settingsService.getSettings().username?.trim() || 'Joueur'
       setGameState({
         categories: setup.categories,
-        questions: setup.questions,
+        // Le serveur tire les extraits : le client n'en a plus aucun (F-02)
+        questions: [],
         gameMode: 'online',
         players: [],
         playerName: name,
@@ -71,8 +72,7 @@ export default function HomePage() {
     }
   }
 
-  const bankSize: BankSize =
-    bank === undefined ? undefined : bank === null ? null : playableQuestions(bank).length
+  const bankSize: BankSize = bank === undefined ? undefined : bank === null ? null : bank.total
 
   return (
     <UsernameGuard>

@@ -9,6 +9,8 @@ import BackLink from '@/components/common/BackLink'
 import type { Category } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
 import { QuestionService } from '@/services/questionService'
+import { countAvailable } from '@/services/bankService'
+import { isSolo } from '@/lib/game/gameMode'
 
 export default function CategorySelectorPage() {
   const navigate = useNavigate()
@@ -30,20 +32,26 @@ export default function CategorySelectorPage() {
 
     setIsLoadingQuestions(true)
     try {
-      const allQuestions = await QuestionService.getQuestionsForCategories(categories)
+      // En ligne, le serveur tire les extraits (F-02) : seul le solo a besoin des
+      // questions elles-mêmes.
+      const isSoloGame = isSolo(mode)
+      const available = await countAvailable(categories)
+      const questions = isSoloGame
+        ? QuestionService.shuffleQuestions(
+            await QuestionService.getQuestionsForCategories(categories)
+          )
+        : []
 
-      if (allQuestions.length === 0) {
+      if (available === 0 || (isSoloGame && questions.length === 0)) {
         toast.error('Aucune question disponible pour les catégories sélectionnées !', {
           icon: '❌',
         })
         return
       }
 
-      const shuffledQuestions = QuestionService.shuffleQuestions(allQuestions)
-
       setGameState({
         categories,
-        questions: shuffledQuestions,
+        questions,
         gameMode: mode,
         players: configuredPlayers.map((p) => ({ ...p, score: 0 })),
         playerName: name,

@@ -13,6 +13,10 @@ FROM node:22-alpine AS build
 WORKDIR /build
 ARG IOZYTEST_BASE_PATH=/test
 ENV IOZYTEST_BASE_PATH=$IOZYTEST_BASE_PATH
+# Le commit construit (--build-arg IOZYTEST_COMMIT=$(git rev-parse --short HEAD)) :
+# pied de page et /api/health ; .git n'est pas copié dans l'image.
+ARG IOZYTEST_COMMIT=
+ENV IOZYTEST_COMMIT=$IOZYTEST_COMMIT
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . ./
@@ -29,6 +33,8 @@ COPY server ./server
 # premier démarrage puis garde les questions ajoutées.
 COPY data ./data
 COPY --from=build /build/dist ./dist
+ARG IOZYTEST_COMMIT=
+ENV IOZYTEST_COMMIT=$IOZYTEST_COMMIT
 ARG IOZYTEST_BASE_PATH=/test
 ENV IOZYTEST_BASE_PATH=$IOZYTEST_BASE_PATH     IOZYTEST_STATIC_DIR=/app/dist     PORT=3001
 EXPOSE 3001

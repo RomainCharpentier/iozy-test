@@ -25,6 +25,8 @@ function isBare(pathname: string): boolean {
 }
 
 const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
+// Le commit construit, pour savoir si une correction est en ligne (F-01)
+const COMMIT = typeof __APP_COMMIT__ !== 'undefined' ? __APP_COMMIT__ : ''
 
 /**
  * La coquille : en-tête (bureau) ou en-tête compact + barre au pouce (mobile),
@@ -58,6 +60,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           </>
         )}
         IozyTest · version {VERSION}
+        {COMMIT && <> · {COMMIT}</>}
       </footer>
       <TabBar />
     </div>

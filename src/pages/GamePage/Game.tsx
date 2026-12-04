@@ -17,6 +17,7 @@ import type { GameMode, Player } from '@/lib/game/types'
 import { isSolo, isOnline } from '@/lib/game/gameMode'
 import { getGameModeStrategy } from '@/lib/game/strategies'
 import { getSocket, connectSocket, setCurrentRoom, clearCurrentRoom } from '@/utils/socket'
+import { saveResume } from '@/lib/game/resume'
 import { getPlayerId } from '@/utils/playerId'
 import { getSessionToken, setSessionToken } from '@/utils/sessionToken'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
@@ -687,23 +688,20 @@ export default function Game({
     const playerId = getPlayerId()
     // Room active : room:rejoin sera émis automatiquement à chaque reconnexion (utils/socket.ts)
     setCurrentRoom(roomCode)
+    // L'onglet retient son salon : un rechargement y ramène (A-13, GamePage)
+    saveResume(roomCode, myNameRef.current)
 
     // Fermer ou recharger l'onglet : beforeunload ne fait que demander confirmation
-    // (le joueur peut encore choisir « Rester ») ; le salon n'est quitté qu'au départ
-    // effectif de la page, sur pagehide. Quitter dès beforeunload retirait le joueur
-    // côté serveur même s'il restait, et son écran se figeait.
+    // (le joueur peut encore choisir « Rester »). Ni l'un ni l'autre ne quitte le salon :
+    // le socket se ferme avec la page, le serveur garde la place et le score pendant sa
+    // période de grâce (20 s), et un rechargement s'y raccroche (A-13). Un onglet fermé
+    // pour de bon libère la place à la fin de la grâce. Quitter se fait par « Quitter ».
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       // Note: Les navigateurs modernes ignorent le message personnalisé
       e.preventDefault()
       e.returnValue = ''
     }
-    const handlePageHide = (e: PageTransitionEvent) => {
-      // Page mise en cache (bfcache) : elle peut revenir, la déconnexion du socket
-      // laisse alors au serveur sa période de grâce
-      if (!e.persisted) leaveRoom()
-    }
     window.addEventListener('beforeunload', handleBeforeUnload)
-    window.addEventListener('pagehide', handlePageHide)
 
     // Les handlers sont branchés même si le socket n'est pas encore connecté :
     // les emits ci-dessous sont mis en tampon par socket.io jusqu'à la connexion
@@ -824,6 +822,7 @@ export default function Game({
           const { _validated, ...validated } = state.game.validatedAnswers
           if (questionIndex === currentQuestionIndexRef.current) {
             setValidatedAnswers(validated)
+            if (state.game.playerAnswers) setPlayerAnswers(state.game.playerAnswers)
           }
           markQuestionValidated(questionIndex)
         }
@@ -1357,7 +1356,6 @@ export default function Game({
       clearTimeout(joinTimeout)
       clearCurrentRoom(roomCode)
       window.removeEventListener('beforeunload', handleBeforeUnload)
-      window.removeEventListener('pagehide', handlePageHide)
       clearGoFallback()
       clearTimerInterval()
       timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
@@ -1570,9 +1568,9 @@ export default function Game({
     if (isOnline(gameMode) && roomCode) {
       const socket = getSocket()
       if (socket) {
+        // Le serveur tire les extraits des nouveaux thèmes dans la banque (F-02)
         socket.emit('game:restart-with-categories', {
           roomCode,
-          questions: newQuestions,
           categories: newCategories,
           defaultTimeLimit: timeLimit,
           questionCount: questionCount,

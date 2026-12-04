@@ -1,6 +1,6 @@
 # 11 - Priorités
 
-**Le seul endroit où vit le statut des propositions.** Quand une proposition est acceptée, commencée, livrée, reportée ou refusée, c'est cette ligne qui change (voir [README](README.md), « Faire vivre ce dossier »). Statuts possibles : `proposée`, `acceptée`, `en cours`, `livrée`, `reportée`, `refusée`. Au 2026-12-04, tout est `proposée`.
+**Le seul endroit où vit le statut des propositions.** Quand une proposition est acceptée, commencée, livrée, reportée ou refusée, c'est cette ligne qui change (voir [README](README.md), « Faire vivre ce dossier »). Statuts possibles : `proposée`, `acceptée`, `en cours`, `livrée`, `reportée`, `refusée`. Au 2026-12-04, la phase 1 est livrée dans le code (F-02, F-03, A-09 (1 et 4), A-12, A-13, Q-15) ; F-01 l'est en partie (version et commit affichés, pas encore le workflow ghcr). Le reste est `proposée`.
 
 Priorités : **P0** critique, **P1** essentielle, **P2** forte valeur, **P3** différenciante, **P4** exploratoire. Effort : **S** moins d'une journée, **M** deux à quatre jours, **L** une à deux semaines, **XL** plus de deux semaines. La colonne « Phase » renvoie à [12 - Feuille de route](12-feuille-de-route.md) ; « UX » aux [fiches de conception](conception/07-fiches-de-conception.md).
 
@@ -22,9 +22,9 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 
 | ID | Proposition | Pilier | Prio. | Effort | Confiance | Dépend de | Phase | UX | Maquettes | Statut |
 |---|---|---|---|---|---|---|---|---|---|---|
-| F-01 | Livrer ce qui est testé | socle | **P0** | S | haute | droits ghcr | 1 | — | — | proposée |
-| F-02 | Fermer les fuites de réponses | jouer juste | **P0** | M | haute | — | 1 | UX-03, UX-06 | `packs-m-lecture-seule` | proposée |
-| F-03 | Ne jamais bloquer une salle | ensemble | P1 | S | haute | — | 1 | UX-03 | `manche-m-retard`, `manche-m-coupure` | proposée |
+| F-01 | Livrer ce qui est testé | socle | **P0** | S | haute | droits ghcr | 1 | — | — | en cours (F-01.2 livrée, F-01.1 à faire) |
+| F-02 | Fermer les fuites de réponses | jouer juste | **P0** | M | haute | — | 1 | UX-03, UX-06 | `packs-m-lecture-seule` | livrée |
+| F-03 | Ne jamais bloquer une salle | ensemble | P1 | S | haute | — | 1 | UX-03 | `manche-m-retard`, `manche-m-coupure` | livrée |
 | F-04 | Une vraie base pour la banque et les résultats | socle | P2 | M | moyenne | Q-06 | 5 | — | — | proposée |
 | F-05 | Une manche décrite une fois, des deux côtés | socle | P2 | L (étalé) | haute | — | 2 à 6 | — | états dans [conception/02](conception/02-architecture-information.md) | proposée |
 | F-06 | Retirer ce qui ne sert plus | socle | P2 | S à M | haute | Q-08 | 4 | — | — | proposée |
@@ -36,12 +36,12 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 | A-06 | Annoncer les règles et tenir les promesses | lancer | P2 | S | haute | A-01 | 2 | UX-01, UX-02 | `salon-hote` | proposée |
 | A-07 | Un salon fait pour inviter | lancer | P2 | S à M | haute | — | 4 | UX-01, UX-02 | `salon-hote`, `lancement-m-invitation`, `salon-m-retire`, `lancement-m-en-cours` | proposée |
 | A-08 | Une banque qui se surveille | nourrir | P2 | M | moyenne | F-03, F-04 | 5 | UX-06 | `packs-a-verifier`, `manche-m-illisible` | proposée |
-| A-09 (1, 4) | Éditer sans risque : écritures par extrait, refus d'écraser | nourrir | P1 | S à M | haute | — | 1 | UX-06 | `packs-conflit` | proposée |
+| A-09 (1, 4) | Éditer sans risque : écritures par extrait, refus d'écraser | nourrir | P1 | S à M | haute | — | 1 | UX-06 | `packs-conflit` | livrée (conflit : message et rechargement, pas encore le choix champ par champ) |
 | A-09 (2, 3) | Éditer sans risque : identifiant propre, corbeille | nourrir | P2 | M | haute | F-04 conseillé | 5 | UX-06 | `packs-corbeille` | proposée |
 | A-10 | Compléter la banque en lot | nourrir | P2 | M | moyenne | Q-07 | 5 | UX-06 | `packs-import` | proposée |
 | A-11 | Un indice qui se mérite | jouer juste | P2 | S | moyenne | A-01 | 2 | UX-03 | `manche-m-indice` | proposée |
-| A-12 | L'éditeur à ceux qui éditent | nourrir | P1 | S | haute | F-02, Q-04 | 1 | UX-06 | `packs-m-lecture-seule` | proposée |
-| A-13 | Revenir dans sa partie après un rechargement | lancer | P1 | S | haute | — | 1 | UX-01 | `lancement-m-reprise` | proposée |
+| A-12 | L'éditeur à ceux qui éditent | nourrir | P1 | S | haute | F-02, Q-04 | 1 | UX-06 | `packs-m-lecture-seule` | livrée |
+| A-13 | Revenir dans sa partie après un rechargement | lancer | P1 | S | haute | — | 1 | UX-01 | `lancement-m-reprise` | livrée (sans le bandeau de reprise sur l'accueil) |
 | A-14 | « Tu entends ? » avant le premier extrait *(conception)* | lancer | P2 (P1 si confirmé sur iPhone) | S | basse | — | 2 | UX-02 | `salon-m-son`, `salon-m-son-aide` | proposée |
 | N-01 | Les packs | nourrir | P1 | L | haute ; le mot moyen | F-02, F-04, Q-05 | 5 | UX-06 | `packs-*` | proposée |
 | N-02 | La mémoire des soirées | se souvenir | P2 | L | moyenne | F-04, A-04, Q-09 | 7 | UX-07 | `soirees-*` | proposée |
@@ -57,7 +57,7 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 | X-02 | Des manches qui changent la règle | jouer juste | P4 | M par variante | — | F-05 | 8 | — | — | proposée |
 | X-03 | Un pack à partir d'une idée | nourrir | P4 | M | — | Q-07 | 8 | — | — | proposée |
 | X-04 | Sortir du cercle | — | P4 | L | — | Q-01 | — | — | — | proposée |
-| Q-15 | Contraste du cyan des thèmes en mode clair *(conception)* | socle | P2 | S | haute (calculé) | — | 1 | — | `ds-composants-clair` | proposée |
+| Q-15 | Contraste du cyan des thèmes en mode clair *(conception)* | socle | P2 | S | haute (calculé) | — | 1 | — | `ds-composants-clair` | livrée |
 
 ## 3. Les décisions à revoir
 
@@ -68,9 +68,9 @@ Elles n'ont pas de priorité propre : elles suivent la proposition qui les tranc
 | DR-01 | Score sans temps | Rapidité, essais limités | A-01 | proposée |
 | DR-02 | Autocomplétion = banque | Dictionnaire élargi | A-03 | proposée |
 | DR-03 | Révélation = chrono | 8 s | A-05 | proposée |
-| DR-04 | Attente sans limite | 8 s puis départ | F-03 | proposée |
+| DR-04 | Attente sans limite | 8 s puis départ | F-03 | livrée |
 | DR-05 | Son sur chaque appareil | Rôle « écran » en option | N-03 | proposée |
-| DR-06 | L'hôte envoie les questions | Tirage par le serveur | F-02 | proposée |
+| DR-06 | L'hôte envoie les questions | Tirage par le serveur | F-02 | livrée |
 | DR-07 | Une vidéo = une question | Identifiant propre ; plusieurs plages par vidéo | A-09 | proposée |
 | DR-08 | Catégorie seul axe | Packs | N-01 | proposée |
 | DR-09 | Éditeur pour tous | Jouer · Packs · Soirées | A-12, Q-13 | proposée |

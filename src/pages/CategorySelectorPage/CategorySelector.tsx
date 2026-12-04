@@ -11,7 +11,7 @@ import { soundManager } from '@/utils/sounds'
 import CategoryIcon from '@/components/common/CategoryIcon'
 import SectionHeader from '@/components/common/SectionHeader'
 import EmptyState from '@/components/common/EmptyState'
-import { QuestionService } from '@/services/questionService'
+import { loadBankSummary } from '@/services/bankService'
 import { settingsService } from '@/services/settingsService'
 interface CategorySelectorProps {
   onStartGame: (
@@ -45,18 +45,11 @@ export default function CategorySelector({ onStartGame }: CategorySelectorProps)
       const allCats = await loadCategories()
       const cats = allCats.length > 0 ? allCats : DEFAULT_CATEGORIES
 
-      // Filtrer les catégories qui n'ont pas de questions
-      const categoriesWithQuestions = await Promise.all(
-        cats.map(async (cat) => {
-          const questions = await QuestionService.getQuestionsForCategories([cat.id])
-          return { category: cat, hasQuestions: questions.length > 0 }
-        })
-      )
-
-      // Ne garder que les catégories avec des questions
-      const filteredCategories = categoriesWithQuestions
-        .filter(({ hasQuestions }) => hasQuestions)
-        .map(({ category }) => category)
+      // Ne garder que les thèmes qui ont des extraits (résumé public, F-02)
+      const summary = await loadBankSummary()
+      const filteredCategories = summary
+        ? cats.filter((cat) => (summary.categories[cat.id] ?? 0) > 0)
+        : []
 
       setCategories(filteredCategories.length > 0 ? filteredCategories : [])
     } catch (error) {

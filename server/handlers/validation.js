@@ -142,7 +142,8 @@ export function withPayload(socket, eventName, handler) {
     try {
       const result = handler(payload, ...rest);
       if (result && typeof result.catch === 'function') {
-        result.catch((error) => {
+        // Rendue (jamais rejetée) pour qu'un test puisse attendre un handler asynchrone
+        return result.catch((error) => {
           console.error(`[${eventName}] Erreur dans le handler :`, error);
         });
       }

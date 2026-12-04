@@ -98,6 +98,7 @@ export default function RoundScreen({
         answerSuggestions={answerSuggestions}
         revealedAnswer={revealedAnswer}
         validatedAnswers={isOnline(gameMode) ? validatedAnswers : undefined}
+        myRevealedAnswer={isOnline(gameMode) && selfId ? playerAnswers[selfId] : undefined}
         muted={muted}
         answerAckPending={answerAckPending}
         questionNumber={currentQuestionIndex + 1}

@@ -21,7 +21,7 @@ Avant de considérer une tâche finie : `npm run typecheck && npm run lint && np
 ## Architecture en bref
 
 - Le serveur est la **source de vérité** du déroulement d'une partie online (timers, validation des réponses, scores). Le client réagit aux événements `game:*`.
-- Les questions d'une partie sont envoyées par **le client hôte** dans `game:start` (le serveur ne lit pas `data/` pour jouer).
+- Les questions d'une partie sont **tirées par le serveur** dans `data/questions.json` : l'hôte n'envoie dans `game:start` que les thèmes, le nombre d'extraits et le chrono. Le client ne voit jamais les réponses avant le reveal ; il lit le résumé public `/api/bank/summary`, et l'éditeur (réponses comprises) est réservé.
 - Rooms en mémoire (perdues au redémarrage) ; questions/catégories/profils dans `data/*.json` via l'API REST `/api/*`.
 - Identité joueur = `playerId` UUID stocké en localStorage (partagé entre onglets → tester le multi avec des profils navigateur différents). Le `socketId` change à chaque reconnexion.
 - Nom de joueur = le pseudo du compte Iozy (celui d'IozyCore, même cookie, `/api/auth/me`) quand quelqu'un est connecté, adopté une fois au démarrage par `lib/account` ; sinon le nom libre des réglages. Seule à la racine, l'app n'a pas de compte.

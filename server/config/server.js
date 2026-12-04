@@ -11,6 +11,8 @@ import { getPlaylistVideos, getVideoDuration } from '../handlers/youtubeHandlers
 import { getProfileHandler, createOrUpdateProfileHandler, deleteProfileHandler } from '../handlers/profileHandlers.js';
 import { createWriteGuard } from './writeGuard.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
+import { getBankSummary, getBankSuggestions } from '../handlers/bankHandlers.js';
+import { appVersion } from './version.js';
 
 /**
  * @param basePath  le préfixe sous lequel tout est servi : '' à la racine,
@@ -49,15 +51,26 @@ export function createExpressApp({
   // Les routes API, montées sous le préfixe : le front les appelle en relatif.
   const api = express.Router();
   api.get('/health', (req, res) => {
-    res.json({ status: 'ok' });
+    res.json({ status: 'ok', ...appVersion() });
   });
 
-  // Questions (écritures gardées, voir writeGuard.js)
-  api.get('/questions', getAllQuestions);
+  // La banque entière (avec les réponses) : réservée à qui peut l'éditer (F-02).
+  // Le jeu ne lit que les routes publiques /bank/*.
+  api.get('/questions', writeGuard, getAllQuestions);
   api.post('/questions', writeGuard, createQuestion);
   api.put('/questions/:id', writeGuard, updateQuestion);
   api.delete('/questions/:id', writeGuard, removeQuestion);
   api.put('/questions', writeGuard, updateAllQuestions);
+
+  // Ce que le jeu peut lire sans voir une réponse
+  api.get('/bank/summary', getBankSummary);
+  api.get('/bank/suggestions', getBankSuggestions);
+
+  // L'éditeur est-il ouvert à cette requête ? (A-12 : la navigation le cache sinon)
+  api.get('/editor/status', async (req, res) => {
+    const canEdit = typeof writeGuard.canEdit === 'function' ? await writeGuard.canEdit(req) : false;
+    res.json({ canEdit });
+  });
 
   // Catégories
   api.get('/categories', getAllCategories);

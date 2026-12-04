@@ -10,6 +10,7 @@ import { soundManager } from '@/utils/sounds'
 import { useRoomSocketCreate } from '@/hooks/useRoomSocket'
 import { TIMING, QUESTION_COUNT } from '@/services/gameService'
 import { QuestionService } from '@/services/questionService'
+import { countAvailable } from '@/services/bankService'
 import RoomConnectingState from '@/pages/RoomCreatorPage/ui/RoomConnectingState'
 import RoomPlayersPanel from '@/pages/RoomCreatorPage/ui/RoomPlayersPanel'
 import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
@@ -107,8 +108,10 @@ export default function RoomCreator({
   useEffect(() => {
     const loadAvailableCount = async () => {
       try {
-        const available = await QuestionService.getQuestionsForCategories(selectedCategories)
-        const availableCount = Array.isArray(available) ? available.length : 0
+        // En ligne, le résumé public suffit (F-02) ; le solo lit ses propres questions
+        const availableCount = isSoloMode
+          ? (await QuestionService.getQuestionsForCategories(selectedCategories)).length
+          : await countAvailable(selectedCategories)
 
         if (isNaN(availableCount) || availableCount < 0) {
           setAvailableQuestionsCount(0)
@@ -258,19 +261,15 @@ export default function RoomCreator({
         return
       }
 
-      const allQuestions = await QuestionService.getQuestionsForCategories(selectedCategories)
-      if (allQuestions.length === 0) {
+      // Le serveur tire lui-même les extraits dans la banque (F-02) : le salon
+      // n'envoie que les thèmes, le nombre et le chrono.
+      if (availableQuestionsCount === 0) {
         toast.error('Erreur : Aucune question disponible.', {
           icon: '❌',
         })
         resetStarting()
         return
       }
-
-      // On envoie tout le pool : le serveur tire `questionCount` questions au hasard,
-      // et refait un tirage à chaque « Rejouer » sans redemander les questions
-      const pool = QuestionService.buildQuestionPool(allQuestions)
-      const questionsWithTimer = QuestionService.applyDefaultTimeLimit(pool, timeLimit)
 
       soundManager.playStart()
       isStartingGameRef.current = true
@@ -324,22 +323,8 @@ export default function RoomCreator({
       socket.on('game:start', handleGameStarted)
       socket.on('error', handleError)
 
-      if (!questionsWithTimer || questionsWithTimer.length === 0) {
-        if (timeoutId) {
-          clearTimeout(timeoutId)
-        }
-        socket.off('game:start', handleGameStarted)
-        socket.off('error', handleError)
-        toast.error('Erreur : Aucune question disponible après traitement.', {
-          icon: '❌',
-        })
-        resetStarting()
-        return
-      }
-
       socket.emit('game:start', {
         roomCode,
-        questions: questionsWithTimer,
         defaultTimeLimit: timeLimit,
         questionCount: questionCount,
         categories: selectedCategories,

@@ -298,6 +298,9 @@ function getPublicGame(room) {
     game.correctAnswer = room.questions?.[room.game.questionIndex]?.answer;
     game.correctFields = cleanFields(room.questions?.[room.game.questionIndex]?.fields);
     game.playerFields = fieldAnswers || {};
+    // Déjà publiques après la validation (game:answers-validated) : un joueur qui recharge
+    // pendant le reveal retrouve sa réponse
+    game.playerAnswers = answers || {};
   }
   return game;
 }

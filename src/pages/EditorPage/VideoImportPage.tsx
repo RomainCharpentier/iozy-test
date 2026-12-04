@@ -501,6 +501,17 @@ export default function VideoImportPage() {
       navigate('/editor', { state: { updated: true } })
     } catch (error) {
       console.error('Error updating question:', error)
+      // Modifiée ailleurs (autre onglet, autre éditeur) depuis l'ouverture : on ne l'écrase
+      // pas (A-09). La saisie reste dans le formulaire, à recopier après rechargement.
+      if (QuestionService.isConflict(error)) {
+        toast.error('Cette question a été modifiée ailleurs entre-temps.', {
+          description:
+            'Rien n’a été écrasé. Recharge pour partir de la dernière version (copie ta saisie avant).',
+          duration: 20000,
+          action: { label: 'Recharger', onClick: () => window.location.reload() },
+        })
+        return
+      }
       toast.error(
         error instanceof Error
           ? error.message.includes('Failed to fetch')

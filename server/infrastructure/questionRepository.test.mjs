@@ -12,7 +12,8 @@ import {
   getQuestionsFile,
   CorruptedQuestionsFileError,
   InvalidQuestionsDataError,
-  QuestionNotFoundError
+  QuestionNotFoundError,
+  QuestionConflictError
 } from './questionRepository.js';
 
 // Isoler les écritures dans un dossier temporaire (ne jamais toucher data/questions.json)
@@ -264,5 +265,37 @@ describe('questionRepository', () => {
       await assert.rejects(replaceQuestion('a', q('a', 'films')), CorruptedQuestionsFileError);
       assert.strictEqual(await fs.readFile(testFile, 'utf-8'), '{ "films": [ ');
     });
+
+    // A-09 : deux onglets sur la même question, le second ne peut plus écraser le premier
+    test('version périmée : 409 (QuestionConflictError), la version récente reste', async () => {
+      await writeRaw(JSON.stringify({ films: [q('a', 'films')] }));
+      const first = await replaceQuestion('a', { ...q('a', 'films'), answer: 'Onglet 1' });
+      assert.ok(first.updatedAt, 'la modification pose une version');
+
+      // L'onglet 2 avait lu la question avant (sans version) puis enregistre
+      const error = await replaceQuestion('a', { ...q('a', 'films'), answer: 'Onglet 2' }).catch(e => e);
+      assert.ok(error instanceof QuestionConflictError);
+      assert.strictEqual(error.current.answer, 'Onglet 1');
+      assert.strictEqual((await readJson()).films[0].answer, 'Onglet 1');
+
+      // Avec la bonne version, la modification passe et en pose une nouvelle
+      const second = await replaceQuestion('a', { ...first, answer: 'Onglet 2, rechargé' });
+      assert.strictEqual((await readJson()).films[0].answer, 'Onglet 2, rechargé');
+      assert.notStrictEqual(second.updatedAt, undefined);
+    });
+
+    test('deux questions différentes modifiées depuis deux onglets : rien ne se perd', async () => {
+      await writeRaw(JSON.stringify({ films: [q('a', 'films'), q('b', 'films')] }));
+      await replaceQuestion('a', { ...q('a', 'films'), answer: 'A modifiée' });
+      await replaceQuestion('b', { ...q('b', 'films'), answer: 'B modifiée' });
+      assert.deepStrictEqual((await readJson()).films.map(x => x.answer), ['A modifiée', 'B modifiée']);
+    });
+  });
+
+  test('addQuestion pose une version', async () => {
+    await writeRaw('{}');
+    const saved = await addQuestion(q('n', 'films'));
+    assert.match(saved.updatedAt, /^\d{4}-\d{2}-\d{2}T/);
+    assert.strictEqual((await readJson()).films[0].updatedAt, saved.updatedAt);
   });
 });

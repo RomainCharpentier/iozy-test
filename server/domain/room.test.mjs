@@ -159,11 +159,13 @@ describe('Room Domain - sécurité', () => {
       questionIndex: 0,
       startedAt: Date.now(),
       durationMs: 5000,
-      answers: {},
+      answers: { player1: 'Secrett' },
       readyPlayers: new Set(),
-      validatedAnswers: { _validated: true }
+      validatedAnswers: { _validated: true, player1: true }
     }
     assert.strictEqual(getRoomState(room).game.correctAnswer, 'Secret')
+    // Les réponses, déjà diffusées par game:answers-validated, reviennent à qui recharge
+    assert.deepStrictEqual(getRoomState(room).game.playerAnswers, { player1: 'Secrett' })
   })
 
   test('toPublicQuestion ne mute pas la question', () => {

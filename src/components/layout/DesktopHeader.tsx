@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
-import { NAV_ITEMS } from '@/components/layout/navItems'
+import { visibleNavItems } from '@/components/layout/navItems'
+import { useCanEdit } from '@/hooks/useCanEdit'
 import AppSwitcher from '@/components/layout/AppSwitcher'
 import HeaderShortcuts from '@/components/layout/HeaderShortcuts'
 import styles from '@/components/layout/AppShell.module.scss'
@@ -17,6 +18,7 @@ import styles from '@/components/layout/AppShell.module.scss'
  */
 export default function DesktopHeader() {
   const { pathname } = useLocation()
+  const navItems = visibleNavItems(useCanEdit())
   return (
     <header className={`iozy-barre iozy-barre--eclatee ${styles.header}`}>
       <div className="iozy-verre iozy-barre__pilule">
@@ -24,7 +26,7 @@ export default function DesktopHeader() {
           <AppSwitcher />
         </div>
         <nav className="iozy-barre__nav" aria-label="Navigation principale">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}

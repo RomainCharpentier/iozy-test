@@ -1,3 +1,5 @@
+import os from 'os'
+import path from 'path'
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
 import { setupGameHandlers } from './gameHandlers.js'
@@ -219,7 +221,15 @@ describe('Handlers - payloads invalides', () => {
     await hostSocket._trigger('game:start', { roomCode: ROOM, questions: [1, 2, 3] })
     assert.strictEqual(invalidPayloadErrors(hostSocket).length, 2)
 
-    await hostSocket._trigger('game:start', { roomCode: ROOM, questions: [] })
+    // Liste vide : le serveur tire dans la banque (F-02) ; une banque vide → NO_QUESTIONS
+    const previousFile = process.env.QUESTIONS_FILE
+    process.env.QUESTIONS_FILE = path.join(os.tmpdir(), `iozytest-absent-${process.pid}.json`)
+    try {
+      await hostSocket._trigger('game:start', { roomCode: ROOM, questions: [] })
+    } finally {
+      if (previousFile === undefined) delete process.env.QUESTIONS_FILE
+      else process.env.QUESTIONS_FILE = previousFile
+    }
     const noQuestions = hostSocket._getEmitted().filter(e => e.event === 'error' && e.data.code === 'NO_QUESTIONS')
     assert.strictEqual(noQuestions.length, 1)
     assert.strictEqual(roomRepository.get(ROOM).gameState, 'waiting')

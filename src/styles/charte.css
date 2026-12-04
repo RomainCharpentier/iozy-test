@@ -78,7 +78,7 @@
   /* Couleurs des thèmes de questions et des états (texte lisible sur fond et
      surfaces). Le dégradé de la marque va du rose au violet. */
   --tone-pink: #c21a5e;
-  --tone-cyan: #0a7c8a;
+  --tone-cyan: #0a6f7b; /* = --iozy-info : 4,98:1 sur la surface 2 (#0a7c8a n’y tenait que 4,17:1, Q-15) */
   --tone-violet: #6a4fe0;
   --tone-amber: #8a5f00;
   --tone-green: #2b7a36;

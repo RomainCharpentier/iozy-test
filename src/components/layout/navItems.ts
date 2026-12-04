@@ -7,6 +7,9 @@ export interface NavItem {
   /** Les routes qui allument aussi cette entrée (la page des thèmes et le
    *  salon restent sous « Jouer ») : `NavLink` seul ne compare qu'un préfixe. */
   activeWhen: (pathname: string) => boolean
+  /** Montrée seulement à qui peut éditer la banque (A-12) : un invité ne
+   *  tombe pas sur la liste des réponses. */
+  editorOnly?: boolean
 }
 
 /**
@@ -30,8 +33,14 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Éditeur',
     icon: PenLine,
     activeWhen: (p) => p.startsWith('/editor'),
+    editorOnly: true,
   },
 ]
+
+/** Les destinations à montrer : l'éditeur seulement si `canEdit` vaut vrai. */
+export function visibleNavItems(canEdit: boolean | undefined): NavItem[] {
+  return NAV_ITEMS.filter((item) => !item.editorOnly || canEdit === true)
+}
 
 /** Le libellé de la destination qui contient `pathname` — pour un lien retour
  *  qui NOMME où il mène, jamais « Retour » tout court. */

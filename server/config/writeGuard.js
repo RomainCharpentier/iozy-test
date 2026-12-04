@@ -8,8 +8,12 @@
  *     avertissement dans le journal (dev local) ;
  *  3. le cookie de la requête ouvre un compte Iozy non invité : on le relaie à
  *     `${IOZYCORE_API_URL}/api/auth/me` (même site, le cookie suit sous /test).
- * Sinon : 401 avec un message en français. Les lectures (GET) ne sont pas
- * gardées ici.
+ * Sinon : 401 avec un message en français.
+ *
+ * La même règle garde la lecture de la banque entière (`GET /api/questions`,
+ * F-02) : qui peut l'éditer peut la lire, les autres jouent sans voir les
+ * réponses. `writeGuard.canEdit(req)` la répond sans rien envoyer
+ * (`GET /api/editor/status`, A-12).
  */
 
 import { timingSafeEqual } from 'crypto';
@@ -20,6 +24,10 @@ const ME_TIMEOUT_MS = 3000;
 
 export const UNAUTHORIZED_MESSAGE =
   'Connecte-toi à ton compte Iozy pour modifier les questions et les catégories.';
+export const READ_UNAUTHORIZED_MESSAGE =
+  'Réservé à l’éditeur de la banque : connecte-toi à ton compte Iozy.';
+
+const BODYLESS_METHODS = new Set(['GET', 'HEAD', 'DELETE']);
 
 function sameToken(given, expected) {
   if (typeof given !== 'string' || !given) return false;
@@ -55,24 +63,32 @@ export function createWriteGuard({ env = process.env, fetchImpl = globalThis.fet
   const openInDev = env.NODE_ENV !== 'production' && !token;
   let warned = false;
 
-  return async function writeGuard(req, res, next) {
-    // Une écriture avec un corps doit être du JSON : un formulaire d'un autre
-    // site (requête « simple », sans pré-vol CORS) ne passe pas.
-    if (req.method !== 'DELETE' && !req.is('application/json')) {
-      return res.status(415).json({ error: 'Le corps de la requête doit être du JSON.' });
-    }
-    if (token && sameToken(req.get(TOKEN_HEADER), token)) return next();
+  /** Vrai si la requête peut lire et modifier la banque. */
+  async function canEdit(req) {
+    if (token && sameToken(req.get(TOKEN_HEADER), token)) return true;
     // Le mode ouvert avant IozyCore : en dev, IozyCore est souvent injoignable
     // et l'interroger retarderait chaque écriture (un cookie de localhost part
     // vers tous les ports).
     if (openInDev) {
       if (!warned) {
         warned = true;
-        log('⚠️  Écritures de la banque de questions ouvertes à tous (hors production, IOZYTEST_ADMIN_TOKEN absent).');
+        log('⚠️  Banque de questions ouverte à tous (hors production, IOZYTEST_ADMIN_TOKEN absent).');
       }
-      return next();
+      return true;
     }
-    if (await hasIozyAccount(req.get('cookie'), apiUrl, fetchImpl)) return next();
-    return res.status(401).json({ error: UNAUTHORIZED_MESSAGE });
-  };
+    return hasIozyAccount(req.get('cookie'), apiUrl, fetchImpl);
+  }
+
+  async function writeGuard(req, res, next) {
+    // Une écriture avec un corps doit être du JSON : un formulaire d'un autre
+    // site (requête « simple », sans pré-vol CORS) ne passe pas.
+    if (!BODYLESS_METHODS.has(req.method) && !req.is('application/json')) {
+      return res.status(415).json({ error: 'Le corps de la requête doit être du JSON.' });
+    }
+    if (await canEdit(req)) return next();
+    const message = req.method === 'GET' || req.method === 'HEAD' ? READ_UNAUTHORIZED_MESSAGE : UNAUTHORIZED_MESSAGE;
+    return res.status(401).json({ error: message });
+  }
+  writeGuard.canEdit = canEdit;
+  return writeGuard;
 }

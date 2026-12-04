@@ -29,12 +29,9 @@ vi.mock('@/utils/socket', () => ({
   getSocket: () => fakeSocket,
 }))
 
-vi.mock('@/services/questionService', () => ({
-  QuestionService: {
-    getQuestionsForCategories,
-    buildQuestionPool: (q: unknown[]) => q,
-    applyDefaultTimeLimit: (q: object[], timeLimit: number) => q.map((x) => ({ ...x, timeLimit })),
-  },
+// Le compte vient du résumé public de la banque (F-02)
+vi.mock('@/services/bankService', () => ({
+  countAvailable: async (cats: string[]) => (await getQuestionsForCategories(cats)).length,
 }))
 
 vi.mock('@/hooks/useRoomSocket', () => ({
@@ -77,9 +74,10 @@ describe('RoomJoiner', () => {
     })
 
     expect(getQuestionsForCategories).toHaveBeenCalledWith(['anime'])
+    // Le serveur tire les extraits avec les thèmes du salon : aucune question ne part du client
     expect(fakeSocket.emit).toHaveBeenCalledWith('game:start', {
       roomCode: 'ABC123',
-      questions: [{ id: 'q1', answer: 'A', timeLimit: 15 }],
+      categories: ['anime'],
       defaultTimeLimit: 15,
       questionCount: 20,
     })

@@ -60,6 +60,15 @@ vi.mock('@/services/questionService', () => ({
   },
 }))
 
+// Le salon ne lit que le résumé public de la banque (F-02) : calculé ici depuis les mêmes questions
+vi.mock('@/services/bankService', async () => {
+  const { summaryOf } = await import('@/test/bankSummary')
+  return {
+    countAvailable: async (cats: string[]) => (await getQuestionsForCategories(cats)).length,
+    loadBankSummary: () => getAllQuestions().then(summaryOf, () => null),
+  }
+})
+
 vi.mock('@/hooks/useRoomSocket', () => ({
   useRoomSocketCreate: () => ({
     roomCode: 'ABC123',
@@ -133,21 +142,17 @@ describe('RoomCreator', () => {
     ).toBe(false)
   })
 
-  it('rend le bouton de démarrage quand aucune question ne charge', async () => {
-    // Le compte affiché au chargement voit des questions, le chargement au clic n'en trouve plus
-    getQuestionsForCategories.mockResolvedValueOnce(QUESTIONS).mockResolvedValue([])
+  it('aucune question dans les thèmes : impossible de lancer', async () => {
+    getQuestionsForCategories.mockResolvedValue([])
     renderCreator()
     const start = await screen.findByRole('button', { name: /Démarrer la partie/ })
-    await waitFor(() => expect((start as HTMLButtonElement).disabled).toBe(false))
+    await waitFor(() => expect(screen.getByText('Aucune question disponible')).toBeTruthy())
+    expect((start as HTMLButtonElement).disabled).toBe(true)
 
     await act(async () => {
       fireEvent.click(start)
     })
-
     expect(fakeSocket.emit).not.toHaveBeenCalledWith('game:start', expect.anything())
-    expect(
-      (screen.getByRole('button', { name: /Démarrer la partie/ }) as HTMLButtonElement).disabled
-    ).toBe(false)
   })
 
   it('prévient et sélectionne le lien quand le presse-papiers est indisponible', async () => {
@@ -255,9 +260,10 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
       fireEvent.click(start)
     })
     const call = fakeSocket.emit.mock.calls.find(([event]) => event === 'game:start')
-    const payload = call?.[1] as { categories: string[]; questions: { id: string }[] }
+    const payload = call?.[1] as { categories: string[]; questions?: unknown }
     expect(payload.categories).toEqual(['animes'])
-    expect(payload.questions.map((q) => q.id)).toEqual(['a1', 'a2'])
+    // Le serveur tire lui-même dans la banque : aucune question ne part du client (F-02)
+    expect(payload.questions).toBeUndefined()
   })
 
   it('sans thème coché, impossible de lancer', async () => {

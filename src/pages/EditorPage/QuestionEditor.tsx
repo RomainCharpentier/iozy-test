@@ -1,5 +1,5 @@
 import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Search, X } from 'lucide-react'
@@ -12,11 +12,10 @@ import ConfirmDialog from '@/components/common/ConfirmDialog'
 
 interface QuestionEditorProps {
   questions: Question[]
-  onSave: (questions: Question[]) => Promise<void> | void
   onClose: () => void
 }
 
-export default function QuestionEditor({ questions, onSave, onClose }: QuestionEditorProps) {
+export default function QuestionEditor({ questions, onClose }: QuestionEditorProps) {
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -40,16 +39,10 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
     onConfirm: () => {},
   })
 
-  // Compteur de modifications réelles faites par l'utilisateur : la sauvegarde automatique
-  // ne se déclenche que s'il reste des modifications non sauvegardées
-  const [changeCount, setChangeCount] = useState(0)
-  const savedChangeCountRef = useRef(0)
-  // Dernière liste envoyée à onSave : évite d'écraser l'état local quand le parent la renvoie
-  const lastSavedQuestionsRef = useRef<Question[] | null>(null)
-  const markAsModified = () => setChangeCount((count) => count + 1)
-
+  // Chaque écriture part question par question (suppression, modification sur la page
+  // d'ajout) : la liste n'écrit jamais la banque entière (A-09), un autre onglet ne
+  // peut plus être écrasé.
   useEffect(() => {
-    if (questions === lastSavedQuestionsRef.current) return
     setLocalQuestions(questions)
   }, [questions])
 
@@ -163,29 +156,6 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
     loadMetadata()
   }, [filteredQuestions, questionMetadata])
 
-  // Sauvegarde automatique, uniquement après une modification réelle par l'utilisateur
-  useEffect(() => {
-    if (changeCount === savedChangeCountRef.current) return
-
-    const saveTimeout = setTimeout(async () => {
-      try {
-        lastSavedQuestionsRef.current = localQuestions
-        await onSave(localQuestions)
-        savedChangeCountRef.current = changeCount
-      } catch (error) {
-        console.error('Erreur lors de la sauvegarde automatique:', error)
-        // Sans ce message, une sauvegarde refusée (compte non connecté) passait inaperçue
-        toast.error(
-          error instanceof Error && (error as { status?: number }).status === 401
-            ? error.message
-            : 'Les modifications ne sont pas enregistrées.'
-        )
-      }
-    }, 1000) // Debounce de 1 seconde
-
-    return () => clearTimeout(saveTimeout)
-  }, [localQuestions, changeCount, onSave])
-
   // La modification se fait sur la même page que l'ajout (VideoImportPage, mode `edit`)
   const handleEdit = (index: number) => {
     const question = filteredQuestions[index]
@@ -213,7 +183,6 @@ export default function QuestionEditor({ questions, onSave, onClose }: QuestionE
           (q) => (q.id && question.id && q.id !== question.id) || q.mediaUrl !== question.mediaUrl
         )
         setLocalQuestions(newQuestions)
-        markAsModified()
         toast.success('Question supprimée avec succès')
       } catch (error) {
         console.error('Erreur lors de la suppression:', error)

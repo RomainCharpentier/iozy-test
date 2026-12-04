@@ -28,7 +28,7 @@ Valeurs dans `src/styles/charte.css`. Texte vérifié en WCAG AA (≥ 4,5:1) sur
 | Texte | `#EEF0FF` | `#16172E` | |
 | Texte discret | `#A9ADCF` | `#55587A` | sous-titres, libellés |
 | **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#C21A5E` (encre blanche) | la seule couleur d'action : « Partie rapide », score, focus |
-| Cyan | `#4FD8E8` | `#0A7C8A` | minuteur, question en cours |
+| Cyan | `#4FD8E8` | `#0A6F7B` | minuteur, question en cours |
 | Violet | `#A993FF` | `#6A4FE0` | thèmes, avatars |
 | Ambre | `#FFCF5C` | `#8A5F00` | avertissement |
 | Vert (juste) | `#8FE388` | `#2B7A36` | bonne réponse |

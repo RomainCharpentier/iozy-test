@@ -139,21 +139,6 @@ export class QuestionService {
   }
 
   /**
-   * Sauvegarde toutes les questions sur le serveur (pour compatibilité)
-   * Supporte les catégories multiples : une question peut apparaître dans plusieurs catégories
-   */
-  static async saveQuestions(questions: Question[]): Promise<void> {
-    const organized = this.organizeByCategory(questions)
-
-    try {
-      await questionsApi.saveAll(organized)
-    } catch (error) {
-      console.error('Erreur lors de la sauvegarde des questions:', error)
-      throw error
-    }
-  }
-
-  /**
    * Ajoute une question sur le serveur
    */
   static async addQuestion(question: Question): Promise<Question> {
@@ -186,6 +171,19 @@ export class QuestionService {
   }
 
   /**
+   * Vrai si une modification a été refusée parce que la question a changé ailleurs
+   * depuis qu'on l'a lue (409, A-09) : rien n'a été écrasé.
+   */
+  static isConflict(error: unknown): boolean {
+    return error instanceof ApiError && error.status === 409
+  }
+
+  /** Vrai si le serveur réserve la banque à son éditeur et que cet appareil n'en est pas (401, A-12). */
+  static isUnauthorized(error: unknown): boolean {
+    return error instanceof ApiError && error.status === 401
+  }
+
+  /**
    * Met à jour une question sur le serveur, en une seule opération : le serveur retire
    * l'ancienne version de toutes ses catégories et range la nouvelle dans le même
    * enregistrement. Si la mise à jour échoue, l'ancienne version reste intacte.
@@ -197,30 +195,6 @@ export class QuestionService {
       console.error('Erreur lors de la mise à jour de la question:', error)
       throw error
     }
-  }
-
-  /**
-   * Regroupe les questions par catégorie, en conservant toutes les catégories rencontrées
-   * (y compris les catégories personnalisées)
-   */
-  static organizeByCategory(questions: Question[]): QuestionsData {
-    const organized: QuestionsData = {}
-
-    questions.forEach((q) => {
-      const categories = Array.isArray(q.category) ? q.category : [q.category]
-      categories.forEach((cat) => {
-        if (!cat) return
-        const list = (organized[cat] ??= [])
-        const exists = list.some(
-          (existing) => (q.id && existing.id === q.id) || existing.mediaUrl === q.mediaUrl
-        )
-        if (!exists) {
-          list.push(q)
-        }
-      })
-    })
-
-    return organized
   }
 
   /**
