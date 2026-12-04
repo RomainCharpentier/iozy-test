@@ -7,6 +7,7 @@ import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { cleanFields, PUBLIC_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
 import { getPublicContests } from './contest.js';
+import { assignTeams, publicTeamScores } from './teams.js';
 
 // Avatar attribué quand le client n'en fournit pas (ou en fournit un invalide)
 export const DEFAULT_AVATAR = '🎮';
@@ -51,7 +52,8 @@ export function createRoom(roomCode, hostPlayerId, hostSocketId, hostName, categ
       avatar: hostAvatar || DEFAULT_AVATAR,
       score: 0,
       isHost: true,
-      connected: true
+      connected: true,
+      team: null
     }],
     categories,
     questions: [],
@@ -68,6 +70,9 @@ export function createRoom(roomCode, hostPlayerId, hostSocketId, hostName, categ
     screen: null,
     // Pause (F-05) : { reason: 'host' | 'screen-lost', since, phase, remainingMs }
     pause: null,
+    // Équipes (N-04) : 0 = chacun pour soi, 2 à 4 ; cumul de la partie par équipe
+    teams: 0,
+    teamScores: null,
     // État du jeu pour synchronisation
     game: null // { questionIndex, startedAt, durationMs, answers: { playerId: answer } }
   };
@@ -141,10 +146,13 @@ export function addPlayer(room, playerId, socketId, playerName, playerAvatar) {
     avatar: playerAvatar || DEFAULT_AVATAR,
     score: 0,
     isHost: false,
-    connected: true
+    connected: true,
+    team: null
   };
 
   room.players.push(player);
+  // Équipes (N-04) : le nouveau venu rejoint la plus petite équipe
+  assignTeams(room);
   room.updatedAt = Date.now();
   return room;
 }
@@ -208,7 +216,9 @@ export function toPublicPlayer(player) {
     // « Tu entends ? » (A-14) : le joueur a testé le son dans le salon
     soundChecked: player.soundChecked === true,
     // Animateur (DR-10) : l'hôte qui ne joue pas
-    isAnimator: player.isAnimator === true
+    isAnimator: player.isAnimator === true,
+    // Équipe (N-04) : rose, violet, cyan, ambre, ou null
+    team: typeof player.team === 'string' ? player.team : null
   };
 }
 
@@ -324,6 +334,8 @@ export function refreshAnimators(room) {
   for (const player of room.players) {
     player.isAnimator = animates && player.isHost === true;
   }
+  // L'animateur quitte son équipe ; l'hôte qui rejoue en retrouve une (N-04)
+  assignTeams(room);
 }
 
 export function isAnimator(player) {
@@ -423,7 +435,9 @@ export function getRoomPreview(room) {
       packs: room.packs ?? [],
       hostPlays: room.hostPlays !== false,
       // Difficulté du tirage (D-02)
-      difficulty: room.difficulty ?? 'mixed'
+      difficulty: room.difficulty ?? 'mixed',
+      // Équipes (N-04) : 0 = chacun pour soi
+      teams: room.teams ?? 0
     }
   };
 }
@@ -478,8 +492,12 @@ export function getRoomState(room) {
       // L'hôte joue ou anime (DR-10)
       hostPlays: room.hostPlays !== false,
       // Difficulté du tirage (D-02) : mixed, easy, expert
-      difficulty: room.difficulty ?? 'mixed'
+      difficulty: room.difficulty ?? 'mixed',
+      // Équipes (N-04) : 0 = chacun pour soi, 2 à 4
+      teams: room.teams ?? 0
     },
+    // Cumul de la partie par équipe (N-04), null sans équipes
+    teamScores: publicTeamScores(room),
     // Écran de salon (N-03) : jamais son socket ni son jeton
     screen: room.screen ? { connected: room.screen.connected === true } : null,
     // Pause (F-05)

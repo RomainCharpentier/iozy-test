@@ -12,6 +12,7 @@
 import { randomUUID } from 'node:crypto';
 import { questionKey } from './bank.js';
 import { DEFAULT_AVATAR } from './room.js';
+import { teamStandings } from './teams.js';
 
 export const ERASED_NAME = 'Joueur invité';
 export const TITLE_MAX = 60;
@@ -126,6 +127,9 @@ export function buildGameRecord(room, endedAt) {
     ranking,
     extracts,
   };
+  // Équipes (N-04) : leur classement, membres en clés de participant
+  const teams = teamStandings(room, player => keys[player.id]);
+  if (teams.length > 0) game.teams = teams;
   return { participants, game, stats };
 }
 

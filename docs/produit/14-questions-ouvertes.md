@@ -103,3 +103,4 @@ Les décisions qui te reviennent. Chaque question dit ce qu'elle change, les opt
 - 2026-12-04 — Q-09 : on garde scores et juste/faux, jamais le texte des réponses fausses ; noms gardés un an, effaçables par « Effacer mon nom ».
 - 2026-12-04 — Q-02 : on construit l'écran de salon (N-03), en option.
 - 2026-12-04 — Q-06 : **pas de SQLite pour l'instant**. Les fichiers JSON restent, derrière des dépôts (écriture atomique, par élément) ; la migration touche les données du NAS et sera décidée à part.
+- 2026-12-04 — Q-14 : pas encore de salon contributif (D-03). L'essai « à la main » se fait avec les packs : chacun prépare un pack, l'hôte joue « Des packs ». D-03 sera construite si cet essai plaît.

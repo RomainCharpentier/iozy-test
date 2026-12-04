@@ -46,6 +46,7 @@ import { normalizeCategoryList } from '../domain/bank.js';
 import { isValidDifficulty } from '../domain/difficulty.js';
 import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/identity.js';
 import { lookupAccount } from '../infrastructure/iozyAccount.js';
+import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS } from '../domain/teams.js';
 
 /**
  * Envoie l'état de la room à tous les clients
@@ -267,7 +268,7 @@ export function setupRoomHandlers(socket, io) {
 
   // Réglages du salon par l'hôte, avant la partie (A-06) : les invités lisent les
   // règles, le nombre d'extraits et les thèmes avant le premier extrait
-  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, packIds, hostPlays, difficulty }) => {
+  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, packIds, hostPlays, difficulty, teams }) => {
     const safeRules = rules == null ? undefined : normalizeRules(rules, CLASSIC_RULES);
     if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || !isValidPackIds(packIds) || (hostPlays !== undefined && typeof hostPlays !== 'boolean') || (difficulty !== undefined && !isValidDifficulty(difficulty))) {
       sendInvalidPayload(socket);
@@ -314,7 +315,52 @@ export function setupRoomHandlers(socket, io) {
     }
     // Difficulté du tirage (D-02) : mixed, easy ou expert
     if (difficulty !== undefined) room.difficulty = difficulty;
+    // Équipes (N-04) : 0, 2, 3 ou 4 ; une autre valeur est ignorée. Chaque joueur sans
+    // équipe active rejoint la plus petite, 0 retire les équipes.
+    if (isValidTeamCount(teams) && teams !== (room.teams ?? 0)) {
+      room.teams = teams;
+      assignTeams(room);
+      resetTeamScores(room);
+    }
     room.updatedAt = Date.now();
+    roomRepository.update(roomCode, room);
+    broadcastRoomState(io, roomCode, room);
+  }));
+
+  // Équipes (N-04) : un joueur choisit son équipe ; l'hôte peut placer un autre joueur
+  // (`playerId`). Hors partie seulement, jamais pour l'animateur.
+  socket.on('room:team', withPayload(socket, 'room:team', ({ roomCode, team, playerId }) => {
+    if (!isValidRoomCode(roomCode) || !TEAM_IDS.includes(team) || (playerId !== undefined && !isValidPlayerId(playerId))) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) {
+      sendError(socket, 'ROOM_NOT_FOUND', 'Salon introuvable');
+      return;
+    }
+    const me = findPlayerBySocketId(room, socket.id);
+    if (!me) {
+      sendError(socket, 'PLAYER_NOT_FOUND', 'Joueur introuvable dans ce salon');
+      return;
+    }
+    const targetId = playerId ?? me.id;
+    if (targetId !== me.id && !me.isHost) {
+      sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte place un autre joueur');
+      return;
+    }
+    const result = setPlayerTeam(room, targetId, team);
+    if (!result.ok) {
+      const messages = {
+        PLAYING: ['GAME_IN_PROGRESS', 'Les équipes se changent avant la partie'],
+        NO_TEAMS: ['TEAM_INVALID', 'Ce salon joue sans équipes'],
+        INVALID_TEAM: ['TEAM_INVALID', 'Cette équipe n’est pas en jeu'],
+        PLAYER_NOT_FOUND: ['PLAYER_NOT_FOUND', 'Joueur introuvable dans ce salon'],
+        ANIMATOR: ['ANIMATOR_NO_TEAM', 'L’animateur n’a pas d’équipe']
+      };
+      sendError(socket, ...(messages[result.reason] || ['TEAM_INVALID', 'Équipe refusée']));
+      return;
+    }
     roomRepository.update(roomCode, room);
     broadcastRoomState(io, roomCode, room);
   }));

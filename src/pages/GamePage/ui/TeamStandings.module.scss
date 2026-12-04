@@ -53,7 +53,8 @@
   background: var(--iozy-surface);
 
   .final & {
-    grid-template-columns: 1.5rem minmax(0, 10rem) minmax(0, 1fr) auto;
+    grid-template-columns: 1.5rem max-content minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
   }
 }
 
@@ -81,6 +82,7 @@
 }
 
 .self {
+  white-space: nowrap;
   font-weight: var(--font-weight-normal, 400);
   color: var(--text-secondary);
 }

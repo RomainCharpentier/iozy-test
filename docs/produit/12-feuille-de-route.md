@@ -126,6 +126,8 @@ flowchart LR
 | D-01 Le blindtest de ta collection | Si Q-11 le confirme et qu'assez d'extraits correspondent |
 | X-01 à X-04 | Après un essai court de chacune |
 
+**Décision du 2026-12-04** : N-04 (les équipes) est construite, parce qu'elle ne dépend d'aucune question ouverte et sert les soirées familiales que l'écran de salon (phase 6) vise déjà. Les autres restent reportées faute de leur signal ; D-03 en particulier se teste d'abord « à la main » avec les packs (un pack par joueur), comme le demande Q-14. Statuts et raisons : [11-priorites](11-priorites.md).
+
 ---
 
 ## Ce que la feuille de route ne fait pas

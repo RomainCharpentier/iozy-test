@@ -20,6 +20,7 @@ import { addContest } from '../infrastructure/contestRepository.js';
 import { rememberFinishedGame } from './eveningRecorder.js';
 import { isValidDifficulty, difficultyRanks } from '../domain/difficulty.js';
 import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
+import { assignTeams, teamsReady } from '../domain/teams.js';
 import {
   withPayload,
   safeTimerCallback,
@@ -162,6 +163,17 @@ function sendError(socket, code, message) {
 }
 
 /**
+ * Équipes (N-04) : avec des équipes, il en faut au moins deux qui ont des joueurs.
+ * Renvoie true (et prévient l'hôte) si le lancement est refusé.
+ */
+function refuseUnbalancedTeams(socket, room) {
+  assignTeams(room);
+  if (teamsReady(room)) return false;
+  sendError(socket, 'TEAMS_UNBALANCED', 'Il faut au moins deux équipes avec des joueurs');
+  return true;
+}
+
+/**
  * Le pool d'une partie (F-02) : les questions envoyées par l'hôte s'il en
  * envoie (ancien contrat, gardé pour les tests et les salons maison), sinon
  * celles que le serveur lit lui-même dans la banque : celles des packs choisis
@@ -269,7 +281,9 @@ export function endGuessPhase(io, roomCode, room) {
       questionIndex: room.game.questionIndex,
       correctAnswer: getCorrectAnswer(room), // Révélée seulement maintenant
       // Règle « rapidité » : points de la manche et instant de la bonne réponse
-      ...(validationResult.roundPoints ? { roundPoints: validationResult.roundPoints, foundAt: validationResult.foundAt } : {})
+      ...(validationResult.roundPoints ? { roundPoints: validationResult.roundPoints, foundAt: validationResult.foundAt } : {}),
+      // Équipes (N-04) : points de l'extrait par équipe et cumul de la partie
+      ...(validationResult.teamPoints ? { teamPoints: validationResult.teamPoints, teamScores: validationResult.teamScores } : {})
     });
   }
 
@@ -319,7 +333,9 @@ export function advanceQuestion(io, roomCode, room) {
       players: toPublicPlayers(result.players),
       // Ce que la partie laisse : les extraits (A-04) et la soirée (N-07)
       recap: result.room.lastRecap,
-      evening: getPublicEvening(result.room)
+      evening: getPublicEvening(result.room),
+      // Équipes (N-04) : classement des équipes qui ont des membres
+      ...(result.teams?.length > 0 ? { teams: result.teams } : {})
     });
     return;
   }
@@ -584,6 +600,8 @@ export function setupGameHandlers(socket, io) {
       if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
     }
     room.difficultyRanks = ranks;
+    // Équipes (N-04) : au moins deux équipes avec des joueurs
+    if (refuseUnbalancedTeams(socket, room)) return;
 
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);
@@ -657,6 +675,8 @@ export function setupGameHandlers(socket, io) {
       if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
     }
     room.difficultyRanks = ranks;
+    // Équipes (N-04) : au moins deux équipes avec des joueurs
+    if (refuseUnbalancedTeams(socket, room)) return;
 
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);
@@ -705,6 +725,8 @@ export function setupGameHandlers(socket, io) {
       sendError(socket, 'NO_QUESTIONS', 'Aucune question disponible');
       return;
     }
+    // Équipes (N-04) : au moins deux équipes avec des joueurs
+    if (refuseUnbalancedTeams(socket, room)) return;
 
     // Nettoyer les timers précédents
     roomRepository.clearGameTimer(roomCode);

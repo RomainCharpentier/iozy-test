@@ -13,6 +13,7 @@ import { applyEveningAliases } from './contest.js';
 import { refreshAnimators, isAnimator, playingPlayers } from './room.js';
 import { questionKey } from './bank.js';
 import { rankOf } from './difficulty.js';
+import { resetTeamScores, scoreTeamRound, teamStandings } from './teams.js';
 
 // Durée par défaut d'une question (secondes), alignée sur TIME_LIMIT.DEFAULT (handlers/validation.js)
 const DEFAULT_TIME_LIMIT = 20;
@@ -36,6 +37,8 @@ function resetGameMemory(room) {
     // Nouvelle partie : plus de pause (F-05), rôle de l'hôte fixé pour la partie (DR-10)
     room.pause = null;
     refreshAnimators(room);
+    // Équipes (N-04) : le cumul repart de zéro à chaque partie
+    resetTeamScores(room);
 }
 
 /**
@@ -235,8 +238,10 @@ export function validateAnswers(room) {
             roundPoints: result.roundPoints,
             answers: room.game.answers,
         });
+        // Équipes (N-04) : chaque équipe marque la meilleure réponse de ses membres
+        const teams = scoreTeamRound(room, result.roundPoints);
         room.updatedAt = Date.now();
-        return { validated: true, ...result, players: room.players };
+        return { validated: true, ...result, ...(teams || {}), players: room.players };
     }
 
     const validatedAnswers = {};
@@ -297,6 +302,8 @@ export function validateAnswers(room) {
         roundPoints,
         answers: room.game.answers,
     });
+    // Équipes (N-04) : chaque équipe marque la meilleure réponse de ses membres
+    const teams = scoreTeamRound(room, roundPoints);
     room.updatedAt = Date.now();
 
     return {
@@ -304,6 +311,7 @@ export function validateAnswers(room) {
         validatedAnswers,
         validatedFields,
         correctPlayers,
+        ...(teams || {}),
         players: room.players
     };
 }
@@ -420,7 +428,9 @@ export function nextQuestion(room) {
             room,
             isFinished: true,
             // L'animateur n'est pas classé (DR-10)
-            players: playingPlayers(room.players).sort((a, b) => b.score - a.score)
+            players: playingPlayers(room.players).sort((a, b) => b.score - a.score),
+            // Classement des équipes qui ont des membres (N-04) ; [] sans équipes
+            teams: teamStandings(room)
         };
     }
 
