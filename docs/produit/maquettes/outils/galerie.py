@@ -36,6 +36,9 @@ DOMAINES = [
     ('prototype.html', 'Prototype jouable', 'proto-bureau-saisie',
      "Une partie complète contre trois robots, règle actuelle ou proposée, au bureau ou en manette.",
      'Mesure la durée et l’écart des scores'),
+    ('personnage.html', 'Personnage 2D', 'pz-reveal',
+     "Un personnage à habiller : quatre solutions, trois rendus, atelier, troupe en manche, podium.",
+     '1 · poupée SVG en calques, rendu anime'),
 ]
 
 PARCOURS = [

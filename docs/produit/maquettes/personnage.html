@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Personnage 2D — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .pz { display:block; width:100%; height:100%; overflow:hidden; }
+  .pz-pixel { width:auto; height:100%; margin:0 auto; image-rendering:pixelated; }
+  .pz-box { position:relative; }
+  .styles3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; height:100%; }
+  .styles3 .card { display:flex; flex-direction:column; gap:10px; padding:18px; }
+  .styles3 .stage { height:420px; border-radius:22px; background:radial-gradient(circle at 50% 20%, #2b2350, #11122a 70%); display:grid; place-items:center; padding:10px; }
+  .styles3 .stage > div { height:400px; width:320px; display:grid; place-items:center; }
+  .pill-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { font-size:12px; padding:3px 9px; border-radius:99px; background:var(--surface2); color:var(--dim); }
+  .pill.ok { color:#9be7a8; } .pill.ko { color:#ff9aa8; }
+
+  /* Atelier */
+  .atelier { display:grid; grid-template-columns: 430px 1fr; gap:22px; height:100%; }
+  .atelier .preview { border-radius:28px; overflow:hidden; position:relative; }
+  .atelier .preview .big { height:560px; }
+  .tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); padding-bottom:10px; }
+  .tabs span { padding:7px 13px; border-radius:11px; font-size:14px; color:var(--dim); }
+  .tabs span.on { background:var(--accent-tint, rgba(255,92,154,.15)); color:var(--text); font-weight:600; box-shadow: inset 0 -2px 0 var(--accent); }
+  .grid-items { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; }
+  .item { position:relative; aspect-ratio:1; border-radius:16px; background:var(--surface2); border:1px solid var(--line); overflow:hidden; }
+  .item.on { border:2px solid var(--accent); box-shadow:0 0 0 4px rgba(255,92,154,.18); }
+  .item.locked > div { filter:grayscale(1) brightness(.45); }
+  .item .lock { position:absolute; inset:auto 6px 6px 6px; font-size:10.5px; line-height:1.2; text-align:center; color:#e8e6ff; background:rgba(14,15,31,.82); border-radius:8px; padding:3px 4px; }
+  .item .new { position:absolute; top:6px; right:6px; font-size:10px; font-weight:700; padding:2px 6px; border-radius:99px; background:var(--accent); color:#fff; }
+  .swatches { display:flex; gap:10px; flex-wrap:wrap; }
+  .sw { width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,255,255,.15); }
+  .sw.on { outline:3px solid #fff; outline-offset:2px; }
+  .sw.locked { position:relative; opacity:.4; }
+  .sw.locked::after { content:'🔒'; position:absolute; inset:0; display:grid; place-items:center; font-size:13px; }
+
+  /* Scène en manche */
+  .scene { position:relative; height:100%; display:flex; flex-direction:column; }
+  .video { height:330px; border-radius:20px; background:linear-gradient(135deg,#1b1d3c,#0e2a3a); display:grid; place-items:center; color:var(--dim); position:relative; overflow:hidden; }
+  .floor { flex:1; position:relative; margin-top:18px; border-radius:22px; background:linear-gradient(180deg, rgba(169,147,255,.08), rgba(14,15,31,0) 60%), radial-gradient(ellipse at 50% 100%, rgba(79,216,232,.12), transparent 60%); }
+  .troupe { position:absolute; left:20px; right:20px; bottom:10px; display:flex; justify-content:space-around; align-items:flex-end; }
+  .actor { width:190px; display:flex; flex-direction:column; align-items:center; position:relative; }
+  .actor .body { width:190px; height:238px; }
+  .actor .name { font-size:13px; font-weight:600; margin-top:-4px; padding:2px 10px; border-radius:99px; background:rgba(14,15,31,.75); }
+  .actor .pts { font-size:12px; color:var(--dim); }
+  .actor.ok .body { filter: drop-shadow(0 0 14px rgba(111,214,122,.65)); }
+  .actor.ko .body { filter: saturate(.55) brightness(.85); }
+  .bubble { position:absolute; bottom:258px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:13px; padding:6px 11px; border-radius:12px; background:#fff; color:#1b1530; font-weight:600; max-width:190px; overflow:hidden; text-overflow:ellipsis; }
+  .bubble::after { content:''; position:absolute; left:50%; bottom:-6px; margin-left:-6px; border:6px solid transparent; border-bottom:0; border-top-color:#fff; }
+  .bubble.ok { background:#d8f7dc; } .bubble.ok::after { border-top-color:#d8f7dc; }
+  .bubble.ko { background:#ffe0e4; text-decoration:line-through; text-decoration-color:#e5484d; } .bubble.ko::after { border-top-color:#ffe0e4; }
+  .bubble.found { background:var(--ok, #6fd67a); color:#0d2a12; }
+  .bubble.found::after { border-top-color:var(--ok, #6fd67a); }
+  .bubble.think { background:rgba(255,255,255,.12); color:var(--text); font-weight:400; }
+  .bubble.think::after { border-top-color:rgba(255,255,255,.12); }
+
+  /* Podium */
+  .podium3 { display:flex; justify-content:center; align-items:flex-end; gap:18px; }
+  .podium3 .col1 { display:flex; flex-direction:column; align-items:center; }
+  .podium3 .who { width:220px; height:275px; }
+  .podium3 .block { width:210px; border-radius:20px 20px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--surface); border:1px solid var(--line); border-bottom:0; }
+  .podium3 .block b { font-size:38px; line-height:1; } .podium3 .block span { font-size:13px; color:var(--dim); }
+  .podium3 .first .block { background:linear-gradient(180deg, rgba(255,92,154,.22), rgba(255,92,154,.04)); border-color:var(--accent); }
+
+  /* États / expressions */
+  .faces { display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
+  .faces figure { margin:0; text-align:center; }
+  .faces .f { height:190px; border-radius:20px; background:#14162b; padding:8px; }
+  .faces figcaption { font-size:13px; margin-top:6px; color:#cfd2ef; }
+  .sizes { display:flex; gap:22px; align-items:flex-end; }
+  .sizes .s { border-radius:50%; overflow:hidden; background:#2b2350; flex:none; }
+  .sizes .s > div { width:100%; height:100%; }
+
+  /* Mobile */
+  .m-preview { height:330px; border-radius:24px; overflow:hidden; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Un vrai personnage 2D</h1>
+<p>Aujourd'hui l'avatar est un emoji posé sur un fond et un cadre ; on le « débloque » en jouant (niveau, succès), mais il reste un pictogramme. La demande : un <b>personnage dessiné</b>, qu'on habille petit à petit, qui vit pendant la partie (il réagit, il a une bulle) et qui monte sur le podium. L'idée de la « troupe » de joueurs alignés sous l'extrait vient des quiz musicaux d'anime en ligne ; ni leur dessin, ni leurs personnages, ni leur mise en page ne sont repris : tout ce qui suit est dessiné pour IozyTest, dans la charte « Néon maîtrisé ». Propositions liées : <span class="tag ids">X-04 avatar</span><span class="tag ids">Q-01 salons publics</span>.</p>
+
+<h2><span class="tag avant">Avant</span> Ce qui existe (2026-12-04)</h2>
+<div class="row">
+  <div class="note"><b>Atelier actuel (Profil).</b> Une pastille emoji (🦊, 🎮…) : fond (rose, cyan, aurore…), cadre (néon, pointillé, or…), un accessoire emoji en surimpression, un titre sous le nom. Lisible à 32 px, mais pas un personnage : rien ne s'habille, rien ne réagit. Le système de déblocage (niveaux, 16 succès, vérification par le serveur) est bon et se garde tel quel : seul ce qu'on habille change.</div>
+</div>
+
+<h2><span class="tag wf">Solutions</span> Quatre façons d'avoir un personnage</h2>
+<div class="compare">
+  <div class="reco-box"><h4>1 · Poupée SVG en calques, dessinée en code (recommandé)</h4><p>Un squelette unique (tête, corps, bras) ; cheveux, yeux, bouche, tenue, accessoires sont des calques SVG interchangeables, recolorés par code. C'est ce que montrent les maquettes ci-dessous (dessin fait main pour la maquette).<br>+ À nous, dans la charte, aucune licence.<br>+ Couleurs infinies sans nouveau dessin ; une pièce = un calque de quelques lignes.<br>+ Expressions pilotées par la partie (juste, faux, trouvé, victoire).<br>+ Net à 32 px comme à 600 px, quelques Ko, aucune image à charger.<br>+ Se branche sur les déblocages existants (niveau, succès, vérif serveur).<br>− Le rendu plafonne à ce qu'on sait dessiner en vecteur : « mignon chibi », pas illustration d'anime.<br>Effort : M pour le moteur et 6 coiffures, 5 tenues, 8 accessoires ; puis S par pièce.</p></div>
+  <div><h4>2 · Bibliothèque libre (générateur d'avatars open source)</h4><p>Des collections vectorielles prêtes (styles aventurier, croquis, « peeps »), sous licence CC0 ou CC BY.<br>+ Très rapide : une journée pour brancher.<br>+ Beaucoup de pièces d'emblée.<br>− Générique : on reconnaît le style d'autres sites ; pas « anime », pas Néon.<br>− Attribution parfois obligatoire ; on dépend de leurs pièces pour débloquer.<br>− Expressions limitées à ce que la collection prévoit.<br>Effort : S, mais identité faible.</p></div>
+  <div><h4>3 · Illustrations commandées (calques PNG/SVG)</h4><p>Un·e illustrateur·rice dessine le corps de base et chaque pièce, en calques alignés.<br>+ Le plus beau, le plus « anime » ; vraie identité.<br>− Coût (comptez plusieurs centaines d'euros pour une base et quelques dizaines de pièces) et délais.<br>− Chaque nouvelle pièce ou expression repasse par l'artiste ; recolorer exige des calques prévus pour.<br>Effort : L, et une dépendance durable.</p></div>
+  <div><h4>4 · Pixel art (sprite 16 × 22)</h4><p>Une grille de pixels par calque, palette restreinte.<br>+ Très simple à étendre et à animer (2 images suffisent pour un saut).<br>+ Style rétro assumé, très lisible petit.<br>− Moins « anime », moins d'expressions ; détonne avec le verre et le néon de la charte.<br>Effort : S–M.</p></div>
+</div>
+<p class="small muted">Les solutions 1 et 3 se combinent : on démarre en 1 (moteur, déblocages, expressions), et une illustration commandée peut plus tard remplacer un calque sans toucher au reste.</p>
+
+<h2><span class="tag hf">Haute fidélité</span> Trois rendus du même personnage</h2>
+<div class="row">
+<figure class="shot" id="pz-rendus">
+  <div class="device desktop"><div class="screen"><div class="glow g1"></div><div class="pad col g20" style="height:100%">
+    <div><div class="kicker">Même spec, trois rendus</div><div class="h2">Lequel ressemble à IozyTest ?</div></div>
+    <div class="styles3">
+      <div class="card glass"><div class="stage"><div data-pz='{"hair":"long","hairColor":"rose","iris":"amethyste","outfit":"sweat","cloth":"violet","acc":["casque"],"accColor":"cyan","expr":"joie","pose":"salut"}' data-render="plat"></div></div>
+        <div class="h3">A · Néon plat</div><div class="small muted">Aplats, pas de contour : se marie au verre de la charte, très lisible en petit.</div></div>
+      <div class="card glass" style="border-color:var(--accent)"><div class="stage"><div data-pz='{"hair":"long","hairColor":"rose","iris":"amethyste","outfit":"sweat","cloth":"violet","acc":["casque"],"accColor":"cyan","expr":"joie","pose":"salut"}' data-render="anime"></div></div>
+        <div class="h3">B · Anime à contour <span class="tag reco">Recommandé</span></div><div class="small muted">Contour encre, ombre en aplat sous la frange, grands yeux à reflets : l'esprit anime, sans copier personne.</div></div>
+      <div class="card glass"><div class="stage"><div data-pz='{"hairColor":"rose","iris":"amethyste","cloth":"violet","acc":["casque"],"accColor":"cyan"}' data-render="pixel" data-size="17"></div></div>
+        <div class="h3">C · Pixel</div><div class="small muted">Rétro et animable, mais peu d'expressions et loin du néon.</div></div>
+    </div>
+  </div></div></div>
+  <figcaption><b>Le même personnage en trois rendus</b> (Léa : cheveux longs roses, sweat violet, casque cyan, joie). Le moteur 1 fait A et B avec le même code (un drapeau « contour ») : le choix de style n'engage pas l'architecture.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> L'atelier (Profil, bureau)</h2>
+<div class="row">
+<figure class="shot" id="pz-atelier">
+  <div class="device desktop"><div class="screen"><div class="glow g2"></div>
+    <div class="topnav"><b>IozyTest</b><span class="grow"></span><span class="capsule">Niveau 7 · 1 840 XP</span></div>
+    <div class="pad" style="height:calc(100% - 60px)"><div class="atelier">
+      <div class="col g12">
+        <div class="preview"><div class="big" data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["casque","etoile"],"accColor":"rose","expr":"neutre","bg":"aurore"}' data-render="anime"></div></div>
+        <div class="flex g8"><span class="btn primary">Enregistrer</span><span class="btn">🎲 Aléatoire</span><span class="btn">Annuler</span></div>
+        <div class="small muted">« Mélomane » · titre débloqué au succès « 50 extraits trouvés »</div>
+      </div>
+      <div class="col g16">
+        <div class="tabs"><span>Peau</span><span class="on">Cheveux</span><span>Yeux</span><span>Visage</span><span>Tenue</span><span>Accessoires</span><span>Fond</span></div>
+        <div class="h3">Coiffure</div>
+        <div class="grid-items">
+          <div class="item"><div data-pz='{"hair":"court","hairColor":"bleu","iris":"jade"}' data-crop="tete"></div></div>
+          <div class="item"><div data-pz='{"hair":"carre","hairColor":"bleu","iris":"jade"}' data-crop="tete"></div></div>
+          <div class="item"><div data-pz='{"hair":"long","hairColor":"bleu","iris":"jade"}' data-crop="tete"></div></div>
+          <div class="item on"><div data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","accColor":"rose"}' data-crop="tete"></div><span class="new">Nouveau</span></div>
+          <div class="item locked"><div data-pz='{"hair":"queue","hairColor":"bleu","iris":"jade","accColor":"rose"}' data-crop="tete"></div><span class="lock">🔒 Niveau 10</span></div>
+          <div class="item locked"><div data-pz='{"hair":"pique","hairColor":"bleu","iris":"jade"}' data-crop="tete"></div><span class="lock">🔒 Éclair : 10 en moins de 3 s</span></div>
+        </div>
+        <div class="h3">Couleur</div>
+        <div class="swatches">
+          <span class="sw" style="background:#2c2442"></span><span class="sw" style="background:#6e4229"></span><span class="sw" style="background:#f0cd6a"></span><span class="sw" style="background:#ff7ab8"></span><span class="sw on" style="background:#5aa6ff"></span><span class="sw" style="background:#ebe8f7"></span><span class="sw" style="background:#d8473c"></span><span class="sw locked" style="background:#5fd39a" title="Niveau 12"></span><span class="sw locked" style="background:#9d7bff" title="Succès Marathon"></span>
+        </div>
+        <div class="card" style="padding:12px 14px"><div class="flex g12" style="align-items:center"><span style="font-size:22px">🎯</span><div><b>Prochain déblocage</b><div class="small muted">Queue de cheval au niveau 10 · encore 360 XP (environ 3 parties)</div></div></div></div>
+        <div class="h3">Aperçu en jeu</div>
+        <div class="flex g16" style="align-items:flex-end">
+          <div style="width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2b2350"><div data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["casque"],"accColor":"rose"}' data-crop="tete"></div></div>
+          <div style="width:72px;height:72px;border-radius:50%;overflow:hidden;background:#2b2350"><div data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["casque"],"accColor":"rose","expr":"joie"}' data-crop="tete"></div></div>
+          <div style="width:90px;height:112px"><div data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["casque"],"accColor":"rose","expr":"surpris"}'></div></div>
+          <span class="small muted">liste des joueurs · bulle trouvé · scène</span>
+        </div>
+      </div>
+    </div></div>
+  </div></div>
+  <figcaption><b>L'atelier.</b> Grand aperçu vivant à gauche, une catégorie à la fois à droite. Les pièces verrouillées restent visibles, grisées, avec la condition (« Niveau 10 », « Éclair ») : c'est ce qui donne envie de jouer. « Prochain déblocage » dit combien il manque. L'aperçu en jeu montre le personnage aux trois tailles où il vivra.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> La troupe pendant la manche</h2>
+<div class="row">
+<figure class="shot" id="pz-manche">
+  <div class="device desktop"><div class="screen"><div class="glow g3"></div>
+    <div class="pad col" style="height:100%">
+      <div class="flex g12" style="align-items:center;margin-bottom:12px"><span class="capsule">Extrait 4 / 10</span><span class="capsule">⏱ 0:12</span><span class="grow"></span><span class="small muted">Rapidité · Animes</span></div>
+      <div class="scene">
+        <div class="video"><div class="col g8 center"><div style="font-size:42px">♪</div><div>L'extrait joue (vidéo masquée)</div></div></div>
+        <div class="floor">
+          <div class="troupe">
+            <div class="actor ok"><span class="bubble found">✓ Trouvé · 2,1 s</span><div class="body" data-pz='{"hair":"long","hairColor":"rose","iris":"amethyste","outfit":"sweat","cloth":"violet","acc":["casque"],"accColor":"cyan","expr":"joie","pose":"victoire"}'></div><span class="name">Léa</span><span class="pts">812 pts</span></div>
+            <div class="actor"><span class="bubble think">✎ 2 essais restants</span><div class="body" data-pz='{"hair":"court","hairColor":"nuit","skin":"miel","iris":"noisette","outfit":"veste","cloth":"encre","acc":["lunettes"],"expr":"neutre"}'></div><span class="name">Romain</span><span class="pts">640 pts</span></div>
+            <div class="actor ok"><span class="bubble found">✓ Trouvé · 6,8 s</span><div class="body" data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["etoile"],"accColor":"rose","expr":"malice"}'></div><span class="name">Inès</span><span class="pts">598 pts</span></div>
+            <div class="actor"><span class="bubble think">…</span><div class="body" data-pz='{"hair":"pique","hairColor":"rouge","skin":"cacao","iris":"ambre","outfit":"raye","cloth":"cyan","acc":["casquette"],"accColor":"ambre","expr":"surpris"}'></div><span class="name">Malik</span><span class="pts">455 pts</span></div>
+            <div class="actor"><span class="bubble think">✎ 1 essai restant</span><div class="body" data-pz='{"hair":"carre","hairColor":"blond","skin":"porcelaine","iris":"azur","outfit":"tshirt","cloth":"ambre","acc":["chat"],"expr":"neutre"}'></div><span class="name">Zoé</span><span class="pts">390 pts</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Pendant la devinette (règle Rapidité).</b> Chaque joueur est un personnage debout sous l'extrait. Pas de réponse visible avant la fin : la bulle dit seulement « Trouvé · 2,1 s » ou les essais restants (même règle anti-triche qu'aujourd'hui). Qui trouve saute de joie, halo vert. Jusqu'à 6 sur une ligne en bureau ; au-delà (salon public de 12), deux rangées décalées.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="pz-reveal">
+  <div class="device desktop"><div class="screen"><div class="glow g1"></div>
+    <div class="pad col" style="height:100%">
+      <div class="flex g12" style="align-items:center;margin-bottom:12px"><span class="capsule">Extrait 4 / 10</span><span class="capsule" style="color:#9be7a8">Réponse</span><span class="grow"></span><span class="small muted">Rapidité · Animes</span></div>
+      <div class="scene">
+        <div class="video" style="background:linear-gradient(135deg,#3a1c4f,#13344a)"><div class="col g8 center"><div class="kicker">C'était</div><div class="h2">Cowboy Bebop — Tank!</div><div class="small muted">Opening 1 · Yoko Kanno · 1998</div></div></div>
+        <div class="floor">
+          <div class="troupe">
+            <div class="actor ok"><span class="bubble ok">Cowboy Bebop</span><div class="body" data-pz='{"hair":"long","hairColor":"rose","iris":"amethyste","outfit":"sweat","cloth":"violet","acc":["casque"],"accColor":"cyan","expr":"joie","pose":"victoire"}'></div><span class="name">Léa</span><span class="pts">+ 92</span></div>
+            <div class="actor ko"><span class="bubble ko">Samurai Champloo</span><div class="body" data-pz='{"hair":"court","hairColor":"nuit","skin":"miel","iris":"noisette","outfit":"veste","cloth":"encre","acc":["lunettes"],"expr":"triste"}'></div><span class="name">Romain</span><span class="pts">+ 0</span></div>
+            <div class="actor ok"><span class="bubble ok">cowboy bebop</span><div class="body" data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["etoile"],"accColor":"rose","expr":"joie","pose":"salut"}'></div><span class="name">Inès</span><span class="pts">+ 59</span></div>
+            <div class="actor ko"><span class="bubble think">(pas de réponse)</span><div class="body" data-pz='{"hair":"pique","hairColor":"rouge","skin":"cacao","iris":"ambre","outfit":"raye","cloth":"cyan","acc":["casquette"],"accColor":"ambre","expr":"triste"}'></div><span class="name">Malik</span><span class="pts">+ 0</span></div>
+            <div class="actor ok"><span class="bubble ok">Bebop</span><div class="body" data-pz='{"hair":"carre","hairColor":"blond","skin":"porcelaine","iris":"azur","outfit":"tshirt","cloth":"ambre","acc":["chat"],"expr":"joie"}'></div><span class="name">Zoé</span><span class="pts">+ 41</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Au reveal.</b> Les bulles montrent enfin ce que chacun a tapé : verte si juste, barrée en rose si fausse. Le visage suit (joie, tristesse) et les points du tour s'affichent sous le nom. C'est le moment qu'on commente à voix haute ; il ne coûte que les données déjà envoyées par <code>game:answers-validated</code>. Une réponse fausse s'affiche le temps du reveal et n'est jamais gardée (Q-09).</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Le podium</h2>
+<div class="row">
+<figure class="shot" id="pz-podium">
+  <div class="device desktop"><div class="screen"><div class="glow g2"></div>
+    <div class="pad col g16 center" style="height:100%;justify-content:flex-end">
+      <div class="h2" style="margin-bottom:auto;margin-top:24px">Léa l'emporte !</div>
+      <div class="podium3">
+        <div class="col1"><div class="who" data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["etoile"],"accColor":"rose","expr":"malice","pose":"salut"}'></div><div class="block" style="height:150px"><b>2</b><span>Inès · 1 704 pts</span></div></div>
+        <div class="col1 first"><div class="who" style="width:250px;height:310px" data-pz='{"hair":"long","hairColor":"rose","iris":"amethyste","outfit":"sweat","cloth":"violet","acc":["casque","couronne"],"accColor":"cyan","expr":"joie","pose":"victoire"}'></div><div class="block" style="height:210px;width:240px"><b>1</b><span>Léa · 2 210 pts</span><span class="pill" style="margin-top:6px">Mélomane</span></div></div>
+        <div class="col1"><div class="who" data-pz='{"hair":"court","hairColor":"nuit","skin":"miel","iris":"noisette","outfit":"veste","cloth":"encre","acc":["lunettes"],"expr":"neutre"}'></div><div class="block" style="height:110px"><b>3</b><span>Romain · 1 480 pts</span></div></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>Le podium.</b> Les trois premiers en pied ; le premier sous un projecteur, avec une couronne de victoire prêtée le temps du podium (pas une pièce de sa garde-robe). Le titre choisi s'affiche sous le score. Le panneau de progression actuel (XP, succès, pièces débloquées) reste à droite, inchangé.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag etat">États</span> Expressions, tailles, mobile</h2>
+<div class="row">
+<figure class="shot" id="pz-expressions" style="width:980px">
+  <div style="background:#0e0f1f;padding:20px;border-radius:18px">
+    <div class="faces">
+      <figure><div class="f" data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose","expr":"neutre"}' data-crop="buste"></div><figcaption>Neutre · écoute</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose","expr":"joie"}' data-crop="buste"></div><figcaption>Joie · trouvé, juste</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose","expr":"surpris"}' data-crop="buste"></div><figcaption>Surpris · indice, dernier essai</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose","expr":"triste"}' data-crop="buste"></div><figcaption>Triste · raté</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose","expr":"malice"}' data-crop="buste"></div><figcaption>Malice · premier à trouver</figcaption></figure>
+    </div>
+    <div class="sizes" style="margin-top:22px">
+      <div class="s" style="width:32px;height:32px"><div data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose"}' data-crop="tete"></div></div>
+      <div class="s" style="width:48px;height:48px"><div data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose"}' data-crop="tete"></div></div>
+      <div class="s" style="width:72px;height:72px"><div data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose"}' data-crop="tete"></div></div>
+      <div class="s" style="width:110px;height:110px"><div data-pz='{"hair":"carre","hairColor":"chatain","iris":"framboise","outfit":"veste","cloth":"rose"}' data-crop="tete"></div></div>
+      <span class="small muted" style="color:#cfd2ef">32 · 48 · 72 · 110 px : la tête recadrée remplace la pastille emoji partout (liste, invitation, salons publics).</span>
+    </div>
+    <div class="faces" style="margin-top:22px">
+      <figure><div class="f" data-pz='{"hair":"pique","hairColor":"neige","skin":"ebene","iris":"ambre","outfit":"sweat","cloth":"vert","acc":["aureole"]}' data-crop="buste"></div><figcaption>Peau ébène · auréole</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"queue","hairColor":"menthe","skin":"cannelle","iris":"azur","outfit":"raye","cloth":"rouge","acc":["chat"],"accColor":"ambre"}' data-crop="buste"></div><figcaption>Queue · oreilles de chat</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"long","hairColor":"violet","skin":"porcelaine","iris":"amethyste","eyes":"amandes","outfit":"marin","cloth":"violet","acc":["couronne"]}' data-crop="buste"></div><figcaption>Yeux en amande · couronne</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"court","hairColor":"blond","skin":"peche","eyes":"ronds","outfit":"tshirt","cloth":"cyan","acc":["casquette"],"accColor":"rose"}' data-crop="buste"></div><figcaption>Yeux ronds · casquette</figcaption></figure>
+      <figure><div class="f" data-pz='{"hair":"carre","hairColor":"nuit","skin":"cacao","iris":"jade","outfit":"veste","cloth":"ambre","acc":["casque","meche"],"accColor":"violet"}' data-crop="buste"></div><figcaption>Casque · mèche rebelle</figcaption></figure>
+    </div>
+  </div>
+  <figcaption><b>Les expressions sont dans la spec du moteur, pas des dessins à part.</b> Cinq états suffisent pour la partie. Et la variété vient des combinaisons : 6 peaux × 9 couleurs × 6 coiffures × 3 yeux × 5 tenues × 8 couleurs × accessoires, dès la première version.</figcaption>
+</figure>
+
+<figure class="shot" id="pz-mobile">
+  <div class="device mobile"><div class="screen"><div class="pad col g12" style="height:100%">
+    <div class="h3">Mon personnage</div>
+    <div class="m-preview" data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","outfit":"marin","cloth":"encre","acc":["casque","etoile"],"accColor":"rose","bg":"aurore"}'></div>
+    <div class="tabs" style="overflow:hidden"><span>Peau</span><span class="on">Cheveux</span><span>Yeux</span><span>Tenue</span><span>…</span></div>
+    <div class="grid-items" style="grid-template-columns:repeat(4,1fr)">
+      <div class="item"><div data-pz='{"hair":"court","hairColor":"bleu","iris":"jade"}' data-crop="tete"></div></div>
+      <div class="item on"><div data-pz='{"hair":"couettes","hairColor":"bleu","iris":"jade","accColor":"rose"}' data-crop="tete"></div></div>
+      <div class="item"><div data-pz='{"hair":"long","hairColor":"bleu","iris":"jade"}' data-crop="tete"></div></div>
+      <div class="item locked"><div data-pz='{"hair":"queue","hairColor":"bleu","iris":"jade"}' data-crop="tete"></div><span class="lock">🔒 Niv. 10</span></div>
+    </div>
+    <div class="swatches"><span class="sw" style="background:#2c2442"></span><span class="sw" style="background:#f0cd6a"></span><span class="sw" style="background:#ff7ab8"></span><span class="sw on" style="background:#5aa6ff"></span><span class="sw locked" style="background:#5fd39a"></span></div>
+    <span class="btn primary" style="margin-top:auto">Enregistrer</span>
+  </div></div></div>
+  <figcaption><b>Mobile.</b> L'aperçu en haut, une catégorie à la fois. En manche sur téléphone, la troupe devient une rangée de têtes (48 px) qui réagissent, au-dessus du champ de réponse.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag reco">Technique</span> Comment ça se branche (solution 1)</h2>
+<div class="compare">
+  <div><h4>Donnée</h4><p>Sur le compte, <code>look</code> devient une spec : <code>{ skin, hair: { style, color }, eyes: { style, color }, outfit: { style, color }, accessories: [], bg, frame, title }</code>, des identifiants seulement. Le serveur valide chaque id et son déblocage (<code>checkLook</code>, comme aujourd'hui) et diffuse la spec publique sur <code>player.look</code>. Un invité reçoit une spec tirée au hasard, stable par appareil.</p></div>
+  <div><h4>Rendu</h4><p>Un composant <code>&lt;Character spec expression crop /&gt;</code> qui assemble les calques SVG (un module par catégorie, comme <code>assets/personnage.js</code> ici). Couleurs de la tenue et des cheveux dans une palette fermée côté serveur. Clignement et petit saut en CSS, coupés sous <code>prefers-reduced-motion</code> (règle de la charte).</p></div>
+  <div><h4>Expressions</h4><p>Dérivées des événements déjà reçus : <code>game:player-found</code> → joie (malice pour le premier), <code>game:guess-result</code> raté → surpris, <code>game:answers-validated</code> → joie ou tristesse, podium → victoire. Rien de nouveau côté serveur.</p></div>
+  <div><h4>Migration</h4><p>Les déblocages restent les mêmes ids de succès et de niveaux ; on change ce qu'ils donnent (une coiffure au lieu d'un emoji). Un compte existant reçoit une spec par défaut dérivée de son fond et de son emoji (🦊 → cheveux roux, etc.). La pastille emoji reste le repli tant que <code>look</code> n'a pas de spec.</p></div>
+</div>
+
+<div class="note"><b>Ce que la maquette a révélé.</b> (1) Le personnage n'a de sens que s'il <i>vit</i> pendant la partie : la scène de reveal (bulles + visages) est le vrai gain, l'atelier n'est que le moyen. (2) La bulle pendant la devinette ne doit rien montrer de la réponse : on garde « Trouvé · 2,1 s » et les essais, comme la liste actuelle. (3) À 12 joueurs (salon public) la troupe tient en deux rangées en bureau, mais pas sur téléphone : là, des têtes seules. (4) Un même moteur donne le rendu plat et le rendu anime : on peut trancher le style plus tard, en regardant de vrais joueurs.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+<script src="assets/personnage.js"></script>
+</body>
+</html>

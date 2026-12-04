@@ -37,9 +37,9 @@
 <h1>Maquettes et prototypes</h1>
 <p class="lead">L'expérience cible d'IozyTest, dessinée écran par écran : ce qui existe, les concepts comparés, la proposition retenue et tous ses états. Version 1 du 2026-12-03. Rien ici ne touche à l'application : ce sont des pages HTML autonomes, avec des données fictives.</p>
 <div class="kpis">
-  <div><b>63</b><span>écrans dessinés</span></div>
-  <div><b>27 · 30 · 6</b><span>bureau · téléphone · télé</span></div>
-  <div><b>28</b><span>écrans d'état (erreur, vide, coupure…)</span></div>
+  <div><b>69</b><span>écrans dessinés</span></div>
+  <div><b>32 · 31 · 6</b><span>bureau · téléphone · télé</span></div>
+  <div><b>29</b><span>écrans d'état (erreur, vide, coupure…)</span></div>
   <div><b>7</b><span>parcours en images</span></div>
   <div><b>1</b><span>prototype jouable (8 captures)</span></div>
 </div>
@@ -57,6 +57,7 @@
 <a class="tile" href="soirees.html"><img loading="lazy" src="rendus/soirees-fiche.png" alt=""><b>Soirées</b><span>La mémoire des parties : liste, fiche d&#x27;une soirée, chiffres d&#x27;un joueur, invité sans compte.</span><span class="meta">6 écrans · <em>B · la soirée comme unité</em></span></a>
 <a class="tile" href="design-system.html"><img loading="lazy" src="rendus/ds-jeu.png" alt=""><b>Design system</b><span>Principes, contrastes mesurés, typographie, composants, états, mouvement, appareils.</span><span class="meta">3 écrans · <em>Charte « Néon maîtrisé » prolongée</em></span></a>
 <a class="tile" href="prototype.html"><img loading="lazy" src="rendus/proto-bureau-saisie.png" alt=""><b>Prototype jouable</b><span>Une partie complète contre trois robots, règle actuelle ou proposée, au bureau ou en manette.</span><span class="meta">interactif · 8 captures · <em>Mesure la durée et l’écart des scores</em></span></a>
+<a class="tile" href="personnage.html"><img loading="lazy" src="rendus/pz-reveal.png" alt=""><b>Personnage 2D</b><span>Un personnage à habiller : quatre solutions, trois rendus, atelier, troupe en manche, podium.</span><span class="meta">6 écrans · <em>1 · poupée SVG en calques, rendu anime</em></span></a>
 </div>
 
 <h2>Parcours en images</h2>
@@ -159,6 +160,12 @@
 <tr><td>Design system</td><td><a href="design-system.html#ds-composants-sombre"><code>ds-composants-sombre</code></a></td><td>Bureau 1280 × 800</td><td>Référence</td><td>Composants de base, sombre.</td></tr>
 <tr><td>Design system</td><td><a href="design-system.html#ds-composants-clair"><code>ds-composants-clair</code></a></td><td>Bureau 1280 × 800</td><td>Référence</td><td>Les mêmes, en mode clair.</td></tr>
 <tr><td>Design system</td><td><a href="design-system.html#ds-jeu"><code>ds-jeu</code></a></td><td>Bureau 1280 × 800</td><td>Référence</td><td>Composants propres au jeu.</td></tr>
+<tr><td>Personnage 2D</td><td><a href="personnage.html#pz-rendus"><code>pz-rendus</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Le même personnage en trois rendus</td></tr>
+<tr><td>Personnage 2D</td><td><a href="personnage.html#pz-atelier"><code>pz-atelier</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>L&#x27;atelier.</td></tr>
+<tr><td>Personnage 2D</td><td><a href="personnage.html#pz-manche"><code>pz-manche</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Pendant la devinette (règle Rapidité).</td></tr>
+<tr><td>Personnage 2D</td><td><a href="personnage.html#pz-reveal"><code>pz-reveal</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Au reveal.</td></tr>
+<tr><td>Personnage 2D</td><td><a href="personnage.html#pz-podium"><code>pz-podium</code></a></td><td>Bureau 1280 × 800</td><td>Parcours principal</td><td>Le podium.</td></tr>
+<tr><td>Personnage 2D</td><td><a href="personnage.html#pz-mobile"><code>pz-mobile</code></a></td><td>Téléphone 375 × 780</td><td>État</td><td>Mobile.</td></tr>
 <tr><td>Prototype jouable</td><td><a href="rendus/proto-bureau-saisie.png"><code>proto-bureau-saisie</code></a></td><td>Bureau</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
 <tr><td>Prototype jouable</td><td><a href="rendus/proto-bureau-trouve.png"><code>proto-bureau-trouve</code></a></td><td>Bureau</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
 <tr><td>Prototype jouable</td><td><a href="rendus/proto-bureau-revelation.png"><code>proto-bureau-revelation</code></a></td><td>Bureau</td><td>Capture d'une partie jouée</td><td>Capture automatique du prototype (règle proposée).</td></tr>
@@ -175,7 +182,7 @@
 <table class="inv">
 <thead><tr><th>Version</th><th>Date</th><th>Contenu</th><th>Statut</th></tr></thead>
 <tbody>
-<tr><td>v1</td><td>2026-12-03</td><td>Huit domaines, 63 écrans, sept parcours, design system, prototype jouable. Issue de la relecture de l'audit (<a href="../conception/01-revision-de-l-audit.md">conception/01</a>).</td><td>Proposée, à valider</td></tr>
+<tr><td>v1</td><td>2026-12-03</td><td>Huit domaines, 69 écrans, sept parcours, design system, prototype jouable. Issue de la relecture de l'audit (<a href="../conception/01-revision-de-l-audit.md">conception/01</a>).</td><td>Proposée, à valider</td></tr>
 </tbody>
 </table>
 

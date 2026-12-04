@@ -12,6 +12,7 @@
     ['soirees.html', 'Soirées'],
     ['design-system.html', 'Design system'],
     ['prototype.html', 'Prototype jouable'],
+    ['personnage.html', 'Personnage 2D'],
   ]
   const params = new URLSearchParams(location.search)
   if (params.has('render')) document.body.classList.add('render')
