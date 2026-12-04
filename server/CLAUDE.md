@@ -10,8 +10,8 @@
 
 ## Événements Socket.IO
 
-- Client → serveur : `room:create|join|rejoin|leave|settings|sound-check`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next`.
-- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end`.
+- Client → serveur : `room:create|join|rejoin|leave|settings|sound-check`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next|contest|contest-resolve`.
+- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|contests`.
 - Toute modification d'un nom ou d'un payload doit être répercutée côté client (`src/pages/GamePage/Game.tsx`, `src/hooks/useRoomSocket.ts`) : il n'y a pas de types partagés.
 
 ## Cycle d'une question
@@ -33,7 +33,11 @@ Règles (`room.rules = { mode, hintAtStart, typingHelp }`, `domain/round.js`) : 
 - `classic` : +1 par bonne réponse (titre) + 1 par champ à deviner juste, validation en lot à la fin du timer (`game:answer`).
 - `speed` (A-01) : chaque `game:guess { roomCode, text, field? }` est jugé tout de suite (`submitGuess`), 3 essais par cible (titre, chaque champ). Réponse privée `game:guess-result` (`ok`, `correct`, `attemptsLeft`, `found`, `atMs`, `points`, `first`, ou `reason`) ; la salle reçoit `game:player-found` (sans la réponse). Points = `round(100 − 60 × t / durée)` au moment de la bonne réponse, +20 au premier, plafond 60 si l'indice est apparu (à mi-chrono, sauf `hintAtStart`), 30 par champ. Ajoutés au score à la validation (`totalizeSpeedRound`) ; `game:answers-validated` porte `roundPoints` et `foundAt` ; `room.roundHistory` garde le détail par question. `game:answer` est refusé dans ce mode. Le temps part de `startedAt` (serveur), pas de la lecture réelle. Rechargement : `game:guess-state` rend ses essais au joueur.
 
-Comparaison (`answerUtils.js`, `matchesAnswer` : réponse et `question.aliases`) : normalise (accents, casse, ponctuation), puis compare plusieurs formes : article de tête retiré (le, la, les, l', the, a, an), `&` / `and` → `et`, parenthèses et crochets retirés, `feat.` / `ft.` / `featuring` et la suite retirés ; tolère une distance de Levenshtein ≤1 (≤5 caractères) ou ≤10 %. Les alias ne se saisissent pas encore dans l'éditeur.
+Comparaison (`answerUtils.js`, `matchesAnswer` : réponse et `question.aliases`) : normalise (accents, casse, ponctuation), puis compare plusieurs formes : article de tête retiré (le, la, les, l', the, a, an), `&` / `and` → `et`, parenthèses et crochets retirés, `feat.` / `ft.` / `featuring` et la suite retirés ; tolère une distance de Levenshtein ≤1 (≤5 caractères) ou ≤10 %. Alias (`domain/questionAliases.js`) : 10 au plus, 100 caractères, validés par `questionRepository` ; `toPublicQuestion` les retire, `suggestionsFor` les propose.
+
+Fin de partie (phase 3) : `recordRound` (`domain/recap.js`) remplit `room.roundHistory` à chaque validation, dans les deux règles. À la fin, `room.lastRecap = buildRecap(room)` et `recordEvening(room)` (classement de la soirée, en mémoire, perdu avec le salon ; un score de 0 n'est jamais une victoire). `game:end` porte `{ players, recap, evening }` ; `room:state` ajoute `evening`, et en phase `finished` `recap` et `contests`. `resetGameMemory` vide historique, récap et contestations à chaque nouvelle partie.
+
+Contestations (A-02, `domain/contest.js`) : `game:contest { roomCode, questionIndex }` (tout joueur, partie finie ; le texte est celui que le serveur a gardé ; codes NOT_FINISHED, UNKNOWN_QUESTION, ALREADY_FOUND, NO_ANSWER, DUPLICATE, TOO_MANY), `game:contest-resolve { roomCode, contestId, accept }` (hôte seul). Acceptée : l'alias vaut **pour la soirée seulement** (`room.eveningAliases`, réappliqué par `setQuestionPool`) et part dans la file « À vérifier » (`infrastructure/contestRepository.js`, `CONTESTS_FILE` ou `data/contests.json`, gitignoré, sans nom de joueur). Seul l'éditeur l'ajoute à la banque : `GET /api/review`, `DELETE /api/review/:id`, gardés par `writeGuard`. N'importe qui ouvre un salon : un hôte ne doit jamais écrire dans la banque.
 
 ## Pièges
 

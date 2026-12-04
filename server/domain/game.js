@@ -8,6 +8,8 @@ import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.j
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
 import { isSpeedRound, totalizeSpeedRound } from './round.js';
+import { buildRecap, recordEvening, recordRound } from './recap.js';
+import { applyEveningAliases } from './contest.js';
 
 // Durée par défaut d'une question (secondes), alignée sur TIME_LIMIT.DEFAULT (handlers/validation.js)
 const DEFAULT_TIME_LIMIT = 20;
@@ -23,10 +25,17 @@ export const QUESTION_TRANSITION_MS = 3000;
  * - Sinon : tirage aléatoire de `questionCount` questions dans le pool (dédupliqué).
  * Le pool complet (avec les réponses) reste côté serveur pour les « Rejouer ».
  */
-function setQuestionPool(room, questions, questionCount, previous = []) {
-    const pool = dedupeQuestions(questions);
-    room.questionPool = pool;
+/** Nouvelle partie : l'historique, le récapitulatif et les contestations repartent de zéro */
+function resetGameMemory(room) {
     room.roundHistory = [];
+    room.lastRecap = null;
+    room.contests = [];
+}
+
+function setQuestionPool(room, questions, questionCount, previous = []) {
+    const pool = applyEveningAliases(room, dedupeQuestions(questions));
+    room.questionPool = pool;
+    resetGameMemory(room);
     const selection = questionCount == null ? pool : drawQuestions(pool, questionCount, { previous });
     // Nouveau point de départ aléatoire pour chaque question, à chaque partie
     room.questions = withStartFractions(selection);
@@ -110,7 +119,7 @@ export function restartGameWithCategories(room, questions, categories, defaultTi
 export function restartGame(room) {
     if (!room) return null;
 
-    room.roundHistory = [];
+    resetGameMemory(room);
     if (room.questions && room.questions.length > 0) {
         const pool = room.questionPool && room.questionPool.length > 0 ? room.questionPool : room.questions;
         const count = room.questionCount || room.questions.length;
@@ -205,6 +214,12 @@ export function validateAnswers(room) {
         result.validatedAnswers._validated = true;
         room.game.validatedAnswers = result.validatedAnswers;
         room.game.validatedFields = result.validatedFields;
+        recordRound(room, {
+            found: result.correctPlayers.map(p => p.id),
+            foundAt: result.foundAt,
+            roundPoints: result.roundPoints,
+            answers: room.game.answers,
+        });
         room.updatedAt = Date.now();
         return { validated: true, ...result, players: room.players };
     }
@@ -212,6 +227,7 @@ export function validateAnswers(room) {
     const validatedAnswers = {};
     const validatedFields = {};
     const correctPlayers = [];
+    const roundPoints = {};
     const fieldAnswers = room.game.fieldAnswers || {};
 
     // Joueurs ayant répondu, sur la réponse principale ou sur un champ
@@ -248,6 +264,7 @@ export function validateAnswers(room) {
         const fieldResults = validateFieldAnswers(currentQuestion, fieldAnswers[playerId]);
         if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
         const gained = (isCorrect ? 1 : 0) + Object.values(fieldResults).filter(Boolean).length;
+        roundPoints[playerId] = gained;
 
         const player = room.players.find(p => p.id === playerId);
         if (player) {
@@ -260,6 +277,11 @@ export function validateAnswers(room) {
     validatedAnswers._validated = true;
     room.game.validatedAnswers = validatedAnswers;
     room.game.validatedFields = validatedFields;
+    recordRound(room, {
+        found: correctPlayers.map(p => p.id),
+        roundPoints,
+        answers: room.game.answers,
+    });
     room.updatedAt = Date.now();
 
     return {
@@ -372,9 +394,11 @@ export function nextQuestion(room) {
     room.updatedAt = Date.now();
 
     if (room.currentQuestionIndex >= room.questions.length) {
-        // Fin de la partie
+        // Fin de la partie : récapitulatif (A-04) et classement de la soirée (N-07)
         room.gameState = 'finished';
         room.game = null; // Nettoyer l'état de jeu
+        room.lastRecap = buildRecap(room);
+        recordEvening(room);
         return {
             room,
             isFinished: true,

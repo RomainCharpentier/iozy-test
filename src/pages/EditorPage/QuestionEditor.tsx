@@ -9,6 +9,7 @@ import { formatTimecode, isValidStartTime } from '@/utils/timecode'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
+import ReviewQueue from '@/components/editor/ReviewQueue'
 
 interface QuestionEditorProps {
   questions: Question[]
@@ -248,6 +249,14 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
         variant="danger"
       />
       <div className={styles.editorPanel}>
+        <ReviewQueue
+          questions={localQuestions}
+          onQuestionSaved={(saved) =>
+            setLocalQuestions((list) =>
+              list.map((q) => ((q.id ?? q.mediaUrl) === (saved.id ?? saved.mediaUrl) ? saved : q))
+            )
+          }
+        />
         <div className={styles.panelHeader}>
           <h2>Questions</h2>
           {/* Le filtre par catégorie : une pastille par catégorie non vide, avec son nombre de

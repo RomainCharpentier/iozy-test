@@ -35,3 +35,6 @@ dist-ssr
 # Claude Code: agent worktrees and local review snapshots stay on the machine
 .claude/worktrees/
 .claude/*.tar.gz
+
+# « À vérifier » (A-02) : propositions acceptées en soirée, propres à chaque installation
+data/contests.json

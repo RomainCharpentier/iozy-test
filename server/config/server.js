@@ -12,6 +12,7 @@ import { getProfileHandler, createOrUpdateProfileHandler, deleteProfileHandler }
 import { createWriteGuard } from './writeGuard.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions } from '../handlers/bankHandlers.js';
+import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
 import { appVersion } from './version.js';
 
 /**
@@ -61,6 +62,10 @@ export function createExpressApp({
   api.put('/questions/:id', writeGuard, updateQuestion);
   api.delete('/questions/:id', writeGuard, removeQuestion);
   api.put('/questions', writeGuard, updateAllQuestions);
+
+  // « À vérifier » : écritures acceptées par un hôte en soirée (A-02), pour l'éditeur
+  api.get('/review', writeGuard, getReview);
+  api.delete('/review/:id', writeGuard, removeReviewItem);
 
   // Ce que le jeu peut lire sans voir une réponse
   api.get('/bank/summary', getBankSummary);

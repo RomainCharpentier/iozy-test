@@ -12,6 +12,7 @@ import { useRoomCategories } from '@/pages/GamePage/settings/useRoomCategories'
 import { useMediaMuted } from '@/hooks/useMediaMuted'
 import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggestions'
 import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
+import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
 import type { Category, Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
@@ -73,6 +74,8 @@ export default function Game({
     enabled: isOnline(gameMode),
     questionIndex: currentQuestionIndex,
   })
+  // Fin de partie (phase 3) : récapitulatif, soirée, contestations
+  const endOfGame = useEndOfGame({ roomCode: roomCode ?? null, enabled: isOnline(gameMode) })
   // Durée du reveal annoncée par le serveur (A-05 : 8 s fixes)
   const [revealSeconds, setRevealSeconds] = useState<number | undefined>(undefined)
   // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
@@ -1743,6 +1746,8 @@ export default function Game({
               <EndScreen
                 score={displayScore}
                 pointsMode={speed.isSpeed}
+                end={isOnline(gameMode) ? endOfGame : undefined}
+                defaultTimeLimit={getCurrentTimeLimit()}
                 totalQuestions={gameQuestions.length}
                 gameMode={gameMode}
                 players={gamePlayers}

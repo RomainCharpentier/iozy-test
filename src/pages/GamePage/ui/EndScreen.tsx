@@ -1,6 +1,7 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import Score from '@/pages/GamePage/ui/Score'
-import Podium from '@/pages/GamePage/ui/Podium'
+import EndOfGame from '@/pages/GamePage/ui/end/EndOfGame'
+import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
 import type { GameMode, Player } from '@/lib/game/types'
 import { isOnline } from '@/lib/game/gameMode'
 import { getPlayerId } from '@/utils/playerId'
@@ -9,6 +10,10 @@ interface EndScreenProps {
   score: number
   /** Règle « rapidité » : le score est en points, pas « N / extraits » */
   pointsMode?: boolean
+  /** En ligne : récapitulatif, soirée, contestations (phase 3) */
+  end?: EndOfGameData
+  /** Chrono de la partie : sert à retrouver le départ joué de chaque extrait */
+  defaultTimeLimit?: number
   totalQuestions: number
   gameMode: GameMode
   players: Player[]
@@ -27,6 +32,8 @@ interface EndScreenProps {
 export default function EndScreen({
   score,
   pointsMode = false,
+  end,
+  defaultTimeLimit,
   totalQuestions,
   gameMode,
   players,
@@ -39,7 +46,9 @@ export default function EndScreen({
 }: EndScreenProps) {
   if (isOnline(gameMode)) {
     return (
-      <Podium
+      <EndOfGame
+        end={end}
+        defaultTimeLimit={defaultTimeLimit}
         players={players}
         totalQuestions={totalQuestions}
         showTotal={!pointsMode}

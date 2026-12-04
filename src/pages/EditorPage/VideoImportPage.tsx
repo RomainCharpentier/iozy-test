@@ -1,4 +1,5 @@
 import styles from '@/pages/EditorPage/VideoImportPage.module.scss'
+import { parseAliases } from '@/lib/questionAliases'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -45,6 +46,7 @@ interface VideoWithAnswer {
   thumbnailUrl: string
   answer: string
   hint?: string
+  aliasesText: string // Autres réponses acceptées (A-02), une par ligne
   fields: Record<string, string> // Artiste, chanson, année… (lib/questionFields)
   guess: string[] // Clés de `fields` à deviner en partie
   startTimeText: string // Début de l'extrait saisi en « mm:ss » ou en secondes
@@ -144,6 +146,7 @@ export default function VideoImportPage() {
             thumbnailUrl: metadata?.thumbnailUrl || '',
             answer: question.answer,
             hint: question.hint,
+            aliasesText: (question.aliases ?? []).join('\n'),
             fields: { ...question.fields },
             guess: [...(question.guess ?? [])],
             startTimeText: formatTimecode(getQuestionStartTime(question)),
@@ -223,6 +226,7 @@ export default function VideoImportPage() {
             guess: [],
             startTimeText: defaultStartTimeText(video.videoUrl),
             endTimeText: '',
+            aliasesText: '',
           }))
 
           setVideos(videosWithAnswers)
@@ -272,6 +276,7 @@ export default function VideoImportPage() {
             guess: [],
             startTimeText: defaultStartTimeText(url),
             endTimeText: '',
+            aliasesText: '',
           }
 
           setVideos([singleVideo])
@@ -484,12 +489,20 @@ export default function VideoImportPage() {
     try {
       const endTime = parseEndTime(video)
       // Champs et fin de l'extrait : repartent du formulaire (retirés s'ils sont vidés)
-      const { endTime: _oldEnd, fields: _oldFields, guess: _oldGuess, ...rest } = original
+      const {
+        endTime: _oldEnd,
+        fields: _oldFields,
+        guess: _oldGuess,
+        aliases: _oldAliases,
+        ...rest
+      } = original
+      const aliases = parseAliases(video.aliasesText, video.answer)
       const updated: Question = {
         ...rest,
         category: selectedCategories.length === 1 ? selectedCategories[0] : selectedCategories,
         answer: video.answer,
         hint: finalHint(video),
+        ...(aliases.length > 0 ? { aliases } : {}),
         ...fieldsToSave(video),
         startTime: parseTimecode(video.startTimeText) ?? 0,
         ...(endTime ? { endTime } : {}),
@@ -544,6 +557,9 @@ export default function VideoImportPage() {
             mediaUrl: video.videoUrl,
             answer: video.answer,
             hint: finalHint(video),
+            ...(parseAliases(video.aliasesText, video.answer).length > 0
+              ? { aliases: parseAliases(video.aliasesText, video.answer) }
+              : {}),
             ...fieldsToSave(video),
             startTime: parseTimecode(video.startTimeText) ?? 0,
             ...(parseEndTime(video) ? { endTime: parseEndTime(video) as number } : {}),
@@ -679,6 +695,22 @@ export default function VideoImportPage() {
             onPick={(answer, hint, fields) => pickSuggestion(index, answer, hint, fields)}
           />
         </div>
+
+        {!isPlaylist && (
+          <div className={styles.field}>
+            <label htmlFor={`${fieldId}-aliases`} className={styles.fieldLabel}>
+              Autres réponses acceptées <span className={styles.optional}>(une par ligne)</span>
+            </label>
+            <textarea
+              id={`${fieldId}-aliases`}
+              className={ds.input}
+              rows={2}
+              value={video.aliasesText}
+              onChange={(e) => updateVideo(index, { aliasesText: e.target.value })}
+              placeholder={'Ex. Attack on Titan\nL’Attaque des Titans'}
+            />
+          </div>
+        )}
 
         {!isPlaylist && (
           <QuestionFieldsEditor

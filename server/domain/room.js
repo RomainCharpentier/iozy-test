@@ -5,6 +5,8 @@
 
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { cleanFields, PUBLIC_FIELD_KEYS } from './questionFields.js';
+import { getPublicEvening } from './recap.js';
+import { getPublicContests } from './contest.js';
 
 // Avatar attribué quand le client n'en fournit pas (ou en fournit un invalide)
 export const DEFAULT_AVATAR = '🎮';
@@ -194,7 +196,8 @@ export function toPublicPlayers(players) {
 export function toPublicQuestion(question) {
   if (!question) return question;
   // `fields` (valeurs) reste secret jusqu'au reveal ; `guess` (les clés à deviner) est public
-  const { answer, fields, ...publicQuestion } = question;
+  // `aliases` (autres réponses acceptées, A-02) : aussi secrets que la réponse
+  const { answer, fields, aliases, ...publicQuestion } = question;
   // Type de morceau (« Opening 1 ») : montré dès la devinette, jamais à deviner
   const shown = {};
   for (const key of PUBLIC_FIELD_KEYS) {
@@ -328,6 +331,11 @@ export function getRoomState(room) {
       rules: room.rules ?? null
     },
     game: getPublicGame(room), // { questionIndex, startedAt, durationMs, answeredPlayers, ... }
+    // Classement de la soirée (N-07), cumulé sur les parties du salon
+    evening: getPublicEvening(room),
+    // Après la partie : récapitulatif (A-04) et contestations (A-02), pour qui recharge
+    recap: room.gameState === 'finished' ? room.lastRecap ?? null : null,
+    contests: room.gameState === 'finished' ? getPublicContests(room) : [],
     questions: toPublicQuestions(room.questions), // Questions sans les réponses
     updatedAt: room.updatedAt
   };

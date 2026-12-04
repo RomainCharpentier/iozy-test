@@ -11,6 +11,8 @@ interface PodiumProps {
   totalQuestions: number
   /** « 7 / 10 » en règle classique ; faux en règle rapidité (le score est en points) */
   showTotal?: boolean
+  /** Rang de la partie dans la soirée (N-07) : « Partie 2 de la soirée » à partir de la 2e */
+  gameNumber?: number
   /** Le joueur de cet écran (marqué « toi »). */
   selfId: string
   isHost: boolean
@@ -40,6 +42,7 @@ export default function Podium({
   players,
   totalQuestions,
   showTotal = true,
+  gameNumber,
   selfId,
   isHost,
   shouldPlaySound,
@@ -98,7 +101,8 @@ export default function Podium({
     <section className={styles.podium} aria-labelledby="podium-title" data-testid="end-summary">
       <div className={styles.backdrop} aria-hidden="true" />
       <span className={styles.kicker}>
-        Partie terminée · {totalQuestions} extrait{totalQuestions > 1 ? 's' : ''}
+        {gameNumber && gameNumber >= 2 ? `Partie ${gameNumber} de la soirée` : 'Partie terminée'} ·{' '}
+        {totalQuestions} extrait{totalQuestions > 1 ? 's' : ''}
       </span>
       <h2 id="podium-title" className={styles.title}>
         {podiumTitle(leaders, selfId)}

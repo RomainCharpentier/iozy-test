@@ -8,6 +8,8 @@ export interface Question {
   type: MediaType
   mediaUrl: string // URL du média (clé primaire pour les questions YouTube)
   answer: string // La réponse à deviner
+  /** Autres réponses acceptées (A-02) : « Attack on Titan » pour « Shingeki no Kyojin » */
+  aliases?: string[]
   options?: string[] // Options de réponse (optionnel, non utilisé en mode texte)
   hint?: string // Indice optionnel
   timeLimit?: number // Temps imparti en secondes (par défaut: 5)

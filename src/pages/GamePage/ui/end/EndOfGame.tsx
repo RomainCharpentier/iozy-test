@@ -1,0 +1,91 @@
+import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
+import { useMemo, useState, type ComponentProps } from 'react'
+import { ChevronDown } from 'lucide-react'
+import Podium from '@/pages/GamePage/ui/Podium'
+import EveningPanel from '@/pages/GamePage/ui/end/EveningPanel'
+import MomentsPanel from '@/pages/GamePage/ui/end/MomentsPanel'
+import RecapList from '@/pages/GamePage/ui/end/RecapList'
+import ContestsPanel from '@/pages/GamePage/ui/end/ContestsPanel'
+import ReplayPlayer from '@/pages/GamePage/ui/end/ReplayPlayer'
+import { momentsOf, replayStartOf, type RecapRound } from '@/lib/game/recap'
+import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
+
+type PodiumProps = ComponentProps<typeof Podium>
+
+/**
+ * Fin de partie en ligne (UX-04) : le podium d'abord, la soirée et les moments à côté,
+ * dessous le récapitulatif de chaque extrait avec « Réécouter » au même départ.
+ */
+export default function EndOfGame({
+  end,
+  defaultTimeLimit,
+  ...podium
+}: PodiumProps & { end?: EndOfGameData; defaultTimeLimit?: number }) {
+  const recap = end?.recap ?? null
+  const evening = end?.evening ?? null
+  const contests = end?.contests ?? []
+  const [replaying, setReplaying] = useState<RecapRound | null>(null)
+
+  // Les joueurs partis restent nommés grâce au classement de la soirée
+  const people = useMemo(() => {
+    const list = podium.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar }))
+    for (const entry of evening?.players ?? []) {
+      if (!list.some((p) => p.id === entry.id))
+        list.push({ id: entry.id, name: entry.name, avatar: entry.avatar })
+    }
+    return list
+  }, [podium.players, evening])
+  const moments = useMemo(() => (recap ? momentsOf(recap, people) : []), [recap, people])
+  // Une seule partie : la soirée répète le podium
+  const showEvening = !!evening && evening.games >= 2
+  const showAside = showEvening || moments.length > 0
+
+  return (
+    <div className={styles.layout} data-testid="end-of-game">
+      <div className={`${styles.top} ${showAside ? styles.topWithAside : ''}`}>
+        <Podium {...podium} gameNumber={evening?.games} />
+        {showAside && (
+          <div className={styles.aside}>
+            {showEvening && <EveningPanel evening={evening} selfId={podium.selfId} />}
+            {moments.length > 0 && <MomentsPanel moments={moments} />}
+          </div>
+        )}
+      </div>
+
+      {recap && recap.rounds.length > 0 && (
+        <button
+          type="button"
+          className={styles.scrollHint}
+          onClick={() => document.getElementById('recap')?.scrollIntoView({ block: 'start' })}
+        >
+          <ChevronDown size={16} aria-hidden="true" />
+          Les {recap.rounds.length} extraits, en dessous
+        </button>
+      )}
+
+      {podium.isHost && end && <ContestsPanel contests={contests} onResolve={end.resolve} />}
+
+      {recap && recap.rounds.length > 0 && (
+        <RecapList
+          recap={recap}
+          players={people}
+          selfId={podium.selfId}
+          contests={contests}
+          replayingIndex={replaying?.index ?? null}
+          replayPlayer={
+            replaying && (
+              <ReplayPlayer
+                key={replaying.index}
+                round={replaying}
+                start={replayStartOf(replaying, defaultTimeLimit)}
+                onClose={() => setReplaying(null)}
+              />
+            )
+          }
+          onReplay={setReplaying}
+          onContest={end?.contest ?? (() => {})}
+        />
+      )}
+    </div>
+  )
+}

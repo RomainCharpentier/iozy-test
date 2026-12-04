@@ -11,6 +11,9 @@ import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { buildPool, normalizeCategoryList, playableQuestions } from '../domain/bank.js';
 import { normalizeRules, isSpeedRound, submitGuess, guessStateOf, everyoneDone, CLASSIC_RULES } from '../domain/round.js';
 import { FIELD_KEY_RE } from '../domain/questionFields.js';
+import { submitContest, resolveContest, getPublicContests } from '../domain/contest.js';
+import { getPublicEvening } from '../domain/recap.js';
+import { addContest } from '../infrastructure/contestRepository.js';
 import {
   withPayload,
   safeTimerCallback,
@@ -194,7 +197,10 @@ export function advanceQuestion(io, roomCode, room) {
   if (result.isFinished) {
     broadcastRoomState(io, roomCode, result.room);
     io.to(roomCode).emit('game:end', {
-      players: toPublicPlayers(result.players)
+      players: toPublicPlayers(result.players),
+      // Ce que la partie laisse : les extraits (A-04) et la soirée (N-07)
+      recap: result.room.lastRecap,
+      evening: getPublicEvening(result.room)
     });
     return;
   }
@@ -632,6 +638,53 @@ export function setupGameHandlers(socket, io) {
     // Tout le monde a trouvé ou n'a plus d'essai : pas la peine d'attendre le chrono
     if (everyoneDone(room)) {
       endGuessPhase(io, roomCode, room);
+    }
+  }));
+
+  // Contester une réponse refusée, après la partie (A-02) : le texte est celui gardé par le serveur
+  socket.on('game:contest', withPayload(socket, 'game:contest', ({ roomCode, questionIndex }) => {
+    if (!isValidRoomCode(roomCode) || !Number.isInteger(questionIndex) || questionIndex < 0) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) return;
+    const player = findPlayerBySocketId(room, socket.id);
+    if (!player) return;
+    const result = submitContest(room, player.id, questionIndex);
+    if (result.error) {
+      sendError(socket, result.error, 'Cette réponse ne peut pas être proposée');
+      return;
+    }
+    roomRepository.update(roomCode, room);
+    io.to(roomCode).emit('game:contests', getPublicContests(room));
+  }));
+
+  // L'hôte tranche : acceptée, l'écriture vaut pour la soirée et part dans « À vérifier »
+  socket.on('game:contest-resolve', withPayload(socket, 'game:contest-resolve', ({ roomCode, contestId, accept }) => {
+    if (!isValidRoomCode(roomCode) || typeof contestId !== 'string' || contestId.length > 64 || typeof accept !== 'boolean') {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (!room) return;
+    if (!isHost(room, socket.id)) {
+      sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte tranche les réponses proposées');
+      return;
+    }
+    const result = resolveContest(room, contestId, accept);
+    if (result.error) {
+      sendError(socket, result.error, 'Cette proposition est déjà tranchée');
+      return;
+    }
+    roomRepository.update(roomCode, room);
+    io.to(roomCode).emit('game:contests', getPublicContests(room));
+    broadcastRoomState(io, roomCode, room);
+    if (accept) {
+      const { questionId, answer, text } = result.contest;
+      return addContest({ questionId, answer, text }).catch(error => {
+        console.error('À vérifier : proposition non enregistrée', error.message);
+      });
     }
   }));
 

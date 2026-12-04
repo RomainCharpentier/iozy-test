@@ -63,6 +63,10 @@ export function suggestionsFor(questions, categories) {
   const unique = new Set();
   for (const question of questionsForCategories(questions, categories)) {
     if (typeof question.answer === 'string' && question.answer.trim()) unique.add(question.answer.trim());
+    // Les autres réponses acceptées entrent dans le dictionnaire (A-03)
+    for (const alias of Array.isArray(question.aliases) ? question.aliases : []) {
+      if (typeof alias === 'string' && alias.trim()) unique.add(alias.trim());
+    }
   }
   return [...unique].sort((a, b) => a.localeCompare(b, 'fr'));
 }

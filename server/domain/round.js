@@ -206,8 +206,6 @@ export function totalizeSpeedRound(room) {
       if (g.main.found) correctPlayers.push(player);
     }
   }
-  // Instant de chaque bonne réponse, gardé pour toute la partie (récapitulatif, R-14)
-  room.roundHistory = room.roundHistory || [];
-  room.roundHistory.push({ questionIndex: game.questionIndex, foundAt, roundPoints });
+  // L'instant de chaque bonne réponse est gardé par validateAnswers (recordRound, R-14)
   return { validatedAnswers, validatedFields, correctPlayers, roundPoints, foundAt };
 }

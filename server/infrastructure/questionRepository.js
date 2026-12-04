@@ -12,6 +12,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { isValidDuration, isValidEndTime, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
 import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
+import { ALIASES_MAX, ALIAS_MAX_LENGTH, isValidAliases } from '../domain/questionAliases.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -124,6 +125,12 @@ function assertValidStartTime(question) {
         `fields doit être un objet de ${FIELDS_MAX} textes au plus (${FIELD_VALUE_MAX} caractères), et guess une liste de ses clés`
       );
     }
+  }
+  // Autres réponses acceptées (A-02)
+  if (question.aliases !== undefined && !isValidAliases(question.aliases)) {
+    throw new InvalidQuestionsDataError(
+      `aliases doit être une liste de ${ALIASES_MAX} textes au plus (${ALIAS_MAX_LENGTH} caractères)`
+    );
   }
   // Fin de l'extrait (choisie dans l'éditeur) : après le début, dans les mêmes bornes
   if (question.endTime !== undefined && !isValidEndTime(question.endTime, question.startTime)) {

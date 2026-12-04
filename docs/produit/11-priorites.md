@@ -1,6 +1,6 @@
 # 11 - Priorités
 
-**Le seul endroit où vit le statut des propositions.** Quand une proposition est acceptée, commencée, livrée, reportée ou refusée, c'est cette ligne qui change (voir [README](README.md), « Faire vivre ce dossier »). Statuts possibles : `proposée`, `acceptée`, `en cours`, `livrée`, `reportée`, `refusée`. Au 2026-12-04, la phase 1 est livrée dans le code (F-02, F-03, A-09 (1 et 4), A-12, A-13, Q-15) ; F-01 l'est en partie (version et commit affichés, pas encore le workflow ghcr). La phase 2 l'est aussi : A-01, A-05, A-06, A-11, A-14 ; A-02, A-03 et F-05 en partie. Le reste est `proposée`.
+**Le seul endroit où vit le statut des propositions.** Quand une proposition est acceptée, commencée, livrée, reportée ou refusée, c'est cette ligne qui change (voir [README](README.md), « Faire vivre ce dossier »). Statuts possibles : `proposée`, `acceptée`, `en cours`, `livrée`, `reportée`, `refusée`. Au 2026-12-04, la phase 1 est livrée dans le code (F-02, F-03, A-09 (1 et 4), A-12, A-13, Q-15) ; F-01 l'est en partie (version et commit affichés, pas encore le workflow ghcr). La phase 2 l'est aussi : A-01, A-05, A-06, A-11, A-14 ; A-02, A-03 et F-05 en partie. La phase 3 l'est aussi : A-02, A-04, N-07. Le reste est `proposée`.
 
 Priorités : **P0** critique, **P1** essentielle, **P2** forte valeur, **P3** différenciante, **P4** exploratoire. Effort : **S** moins d'une journée, **M** deux à quatre jours, **L** une à deux semaines, **XL** plus de deux semaines. La colonne « Phase » renvoie à [12 - Feuille de route](12-feuille-de-route.md) ; « UX » aux [fiches de conception](conception/07-fiches-de-conception.md).
 
@@ -29,9 +29,9 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 | F-05 | Une manche décrite une fois, des deux côtés | socle | P2 | L (étalé) | haute | — | 2 à 6 | — | états dans [conception/02](conception/02-architecture-information.md) | en cours (un seul chemin reveal → suivante côté serveur, `endGuessPhase` / `advanceQuestion` ; pas encore la machine à états) |
 | F-06 | Retirer ce qui ne sert plus | socle | P2 | S à M | haute | Q-08 | 4 | — | — | proposée |
 | A-01 | Le score à la rapidité | jouer juste | P1 | M | haute ; barème moyen | F-02, A-03 | 2 | UX-03 | `manche-*`, prototype | livrée (règle « Rapidité » par défaut, « Classique » en option ; temps mesuré depuis le départ serveur, pas la lecture réelle) |
-| A-02 | Les autres façons de dire la bonne réponse | jouer juste | P1 | S + M | haute | — | 2 (normalisation), 3 (alias) | UX-04, UX-06 | `fin-m-extrait`, `packs-extrait` | en cours (normalisation livrée : articles, & / et / and, parenthèses, feat. ; alias acceptés par le serveur, sans saisie dans l'éditeur) |
+| A-02 | Les autres façons de dire la bonne réponse | jouer juste | P1 | S + M | haute | — | 2 (normalisation), 3 (alias) | UX-04, UX-06 | `fin-m-extrait`, `packs-extrait` | livrée (normalisation ; alias saisis dans l'éditeur ; contestation en fin de partie, valable pour la soirée, puis file « À vérifier » de l'éditeur ; pas de préremplissage AniList / Wikidata) |
 | A-03 | Une autocomplétion qui aide sans souffler | jouer juste | P1 | S puis M | haute | F-02, A-02 | 2 | UX-03 | `manche-m-suggestions` | en cours (S livrée : suggestions dès 3 lettres, « Aide à la saisie » ; M à faire : dictionnaire élargi) |
-| A-04 | Le récapitulatif de fin de partie | se souvenir | P1 | M | haute | A-01 conseillé | 3 | UX-04 | `fin-recap`, `fin-podium` | proposée |
+| A-04 | Le récapitulatif de fin de partie | se souvenir | P1 | M | haute | A-01 conseillé | 3 | UX-04 | `fin-recap`, `fin-podium` | livrée (extraits, plus rapide, ta réponse, « Réécouter » au départ joué, moments ; pas de « Partager » ni de vue téléphone) |
 | A-05 | Un rythme de soirée | jouer juste | P1 | S | moyenne | — | 2 | UX-03 | `manche-revelation` | livrée |
 | A-06 | Annoncer les règles et tenir les promesses | lancer | P2 | S | haute | A-01 | 2 | UX-01, UX-02 | `salon-hote` | livrée (résumé et règle dans le salon et sur l'écran « Rejoindre » ; formats nommés sur l'accueil à faire) |
 | A-07 | Un salon fait pour inviter | lancer | P2 | S à M | haute | — | 4 | UX-01, UX-02 | `salon-hote`, `lancement-m-invitation`, `salon-m-retire`, `lancement-m-en-cours` | proposée |
@@ -49,7 +49,7 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 | N-04 | Les équipes | jouer juste | P3 | M | moyenne | A-01 | 8 | — | `soirees-fiche` (partie en équipes) | proposée |
 | N-05 | Le défi (jouer chacun son tour) | ensemble | P3 | M | moyenne | F-04, N-02 | 8 | — | `fin-m-partage` (lien de défi) | proposée |
 | N-06 | Des extraits servis par IozyTest | nourrir | P3 | M à L | moyenne | Q-10 | 8 | — | — | proposée |
-| N-07 | La soirée : un classement qui dure le temps d'un salon *(conception)* | se souvenir | P2 | S puis M | moyenne | — | 3 | UX-04 | `fin-podium`, `ecran-podium` | proposée |
+| N-07 | La soirée : un classement qui dure le temps d'un salon *(conception)* | se souvenir | P2 | S puis M | moyenne | — | 3 | UX-04 | `fin-podium`, `ecran-podium` | livrée (en mémoire, le temps du salon) |
 | D-01 | Le blindtest de ta collection | nourrir | P3 | M | basse | Q-11 | 8 | — | — | proposée |
 | D-02 | Des extraits qui connaissent leur difficulté | se souvenir | P3 | M | moyenne | N-02 | 7 | UX-07 | `packs-page` (réussite par extrait) | proposée |
 | D-03 | Chacun apporte ses extraits *(conception)* | nourrir | P2 | M | moyenne | F-02, A-10, Q-14 | 8 | UX-02, UX-04 | `salon-contributif`, `salon-m-apport`, `fin-apports` | proposée |
