@@ -447,26 +447,24 @@
   min-height: 32px;
 }
 
-.editButtonSmall {
-  background: var(--color-primary);
-  color: var(--accent-ink);
-}
-
-.editButtonSmall:hover {
-  background: var(--color-primary-dark);
-  transform: scale(1.05);
-  box-shadow: var(--shadow-sm);
-}
-
+/* Même style que les cartes d'extraits : discrets, l'action se révèle au survol */
+.editButtonSmall,
 .deleteButtonSmall {
-  background: var(--color-error);
-  color: var(--error-ink);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--iozy-line);
 }
 
-.deleteButtonSmall:hover {
-  background: var(--color-error-dark);
-  transform: scale(1.05);
-  box-shadow: var(--shadow-sm);
+.editButtonSmall:hover,
+.editButtonSmall:focus-visible {
+  background: var(--accent-alpha-2);
+  color: var(--accent-text);
+}
+
+.deleteButtonSmall:hover,
+.deleteButtonSmall:focus-visible {
+  background: var(--error-alpha);
+  color: var(--error-text);
 }
 
 .spinner {

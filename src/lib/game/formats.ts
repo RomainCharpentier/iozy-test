@@ -36,5 +36,6 @@ export function getFormat(id: string | undefined | null): GameFormat {
 export function describeFormat(format: GameFormat, available?: number): string {
   const count =
     available === undefined ? format.questionCount : Math.min(format.questionCount, available)
-  return `${count} extrait${count > 1 ? 's' : ''} · ${format.timeLimit} s · ≈ ${estimateMinutes(count, format.timeLimit)} min`
+  // Espaces insécables : « ≈ 5 min » ne se coupe jamais en fin de ligne
+  return `${count} extrait${count > 1 ? 's' : ''} · ${format.timeLimit} s · ≈ ${estimateMinutes(count, format.timeLimit)} min`
 }

@@ -33,7 +33,7 @@ function PlayerChips({ players, foundIds }: { players: ScreenPlayer[]; foundIds?
           data-found={foundIds?.includes(p.id) ? 'true' : undefined}
           data-away={p.connected === false ? 'true' : undefined}
         >
-          <PlayerAvatar look={p.look} />
+          <PlayerAvatar className={styles.avatar} look={p.look} />
           {teamById(p.team) && (
             <span
               className={styles.teamDot}

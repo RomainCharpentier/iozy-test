@@ -94,6 +94,12 @@
   list-style: none;
 }
 
+.avatar {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
 .player {
   display: flex;
   align-items: center;

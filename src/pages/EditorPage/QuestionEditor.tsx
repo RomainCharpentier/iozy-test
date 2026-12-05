@@ -2,7 +2,7 @@ import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Search, TriangleAlert, X } from 'lucide-react'
+import { Pencil, Plus, Search, Trash2, TriangleAlert, X } from 'lucide-react'
 import type { Category, Question, MediaType, CategoryInfo } from '@/types'
 import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/utils/youtube'
 import { formatTimecode, isValidStartTime } from '@/utils/timecode'
@@ -345,8 +345,8 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
             <div className={styles.sectionHeader}>
               <h3>Liste des questions</h3>
               <button className={styles.addButton} onClick={() => navigate('/editeur/importer')}>
-                <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>➕</span> Importer une
-                vidéo
+                <Plus size={18} aria-hidden="true" />
+                Importer une vidéo
               </button>
             </div>
 
@@ -453,15 +453,17 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
                               className={styles.editButtonSmall}
                               onClick={() => handleEdit(realIndex)}
                               title="Modifier"
+                              aria-label={`Modifier « ${question.answer} »`}
                             >
-                              <span style={{ fontSize: '16px' }}>✏️</span>
+                              <Pencil size={16} aria-hidden="true" />
                             </button>
                             <button
                               className={styles.deleteButtonSmall}
                               onClick={() => handleDelete(realIndex)}
                               title="Supprimer"
+                              aria-label={`Supprimer « ${question.answer} »`}
                             >
-                              <span style={{ fontSize: '16px' }}>🗑️</span>
+                              <Trash2 size={16} aria-hidden="true" />
                             </button>
                           </div>
                         </div>

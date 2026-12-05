@@ -13,6 +13,14 @@ body {
   min-height: 100vh;
 }
 
+/* Les contrôles prennent la police de la page (sinon : la police système du navigateur) */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 #root {
   min-height: 100vh;
   display: flex;

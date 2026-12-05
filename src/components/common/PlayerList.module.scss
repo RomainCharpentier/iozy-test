@@ -29,9 +29,11 @@
   opacity: 0.6;
 }
 
+/* La tête du personnage : taille fixe, sinon le dessin prend toute la ligne */
 .avatar {
-  font-size: 1.125rem;
-  line-height: 1;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
 }
 
 .name {

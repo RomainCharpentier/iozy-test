@@ -1,4 +1,5 @@
 import styles from '@/pages/EditorPage/CategoryManager.module.scss'
+import { Pencil, Trash2, X } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -319,8 +320,13 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
             >
               <div className={styles.modalHeader}>
                 <h2>{editingId !== null ? 'Modifier la catégorie' : 'Nouvelle catégorie'}</h2>
-                <button className={styles.closeButton} onClick={cancelEdit} title="Fermer">
-                  <span style={{ fontSize: '16px' }}>✕</span>
+                <button
+                  className={styles.closeButton}
+                  onClick={cancelEdit}
+                  title="Fermer"
+                  aria-label="Fermer"
+                >
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
               <div className={styles.modalBody}>
@@ -490,15 +496,17 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
                       className={styles.editButtonSmall}
                       onClick={() => handleEdit(category)}
                       title="Modifier"
+                      aria-label={`Modifier « ${category.name} »`}
                     >
-                      <span style={{ fontSize: '16px' }}>✏️</span>
+                      <Pencil size={16} aria-hidden="true" />
                     </button>
                     <button
                       className={styles.deleteButtonSmall}
                       onClick={() => handleDelete(category.id)}
                       title="Supprimer"
+                      aria-label={`Supprimer « ${category.name} »`}
                     >
-                      <span style={{ fontSize: '16px' }}>🗑️</span>
+                      <Trash2 size={16} aria-hidden="true" />
                     </button>
                   </div>
                 </div>

@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import styles from '@/components/common/ConfirmDialog.module.scss'
 import * as Dialog from '@radix-ui/react-dialog'
 
@@ -35,7 +36,7 @@ export default function ConfirmDialog({
             {title && <Dialog.Title className={styles.title}>{title}</Dialog.Title>}
             <Dialog.Close asChild>
               <button type="button" className={styles.close} aria-label="Fermer">
-                <span style={{ fontSize: '18px' }}>✕</span>
+                <X size={18} aria-hidden="true" />
               </button>
             </Dialog.Close>
           </div>

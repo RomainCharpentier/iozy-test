@@ -700,22 +700,24 @@
   transition: all 0.2s ease;
 }
 
-.editButtonSmall {
-  background: var(--primary-color);
-  color: var(--accent-ink);
-}
-
-.editButtonSmall:hover {
-  transform: scale(1.05);
-}
-
+/* Boutons discrets sur la carte : l'action se révèle au survol, sans aplat criard */
+.editButtonSmall,
 .deleteButtonSmall {
-  background: var(--error-color);
-  color: var(--error-ink);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--iozy-line);
 }
 
-.deleteButtonSmall:hover {
-  transform: scale(1.05);
+.editButtonSmall:hover,
+.editButtonSmall:focus-visible {
+  background: var(--accent-alpha-2);
+  color: var(--accent-text);
+}
+
+.deleteButtonSmall:hover,
+.deleteButtonSmall:focus-visible {
+  background: var(--error-alpha);
+  color: var(--error-text);
 }
 
 .spinner {
