@@ -108,3 +108,5 @@ Détail et recommandations dans [14](14-questions-ouvertes.md).
 - **Ajoutées pendant la conception** ([conception/01](conception/01-revision-de-l-audit.md)) : A-14, N-07, D-03, DR-10, Q-13 à Q-16.
 - **Précisées** : A-01 (deux critères), A-06 et DR-14 (les formats vont sur l'accueil), A-07 (arrivée en pleine partie), N-02 (dernière soirée de l'appareil, « Effacer mon nom »).
 - **Aucune priorité de l'audit n'a été abaissée ou relevée** ; N-03 et N-04 ont gagné un argument chacun, à confirmer par Q-02 et deux soirées réelles.
+
+- **2026-12-05, consolidation des bases** : avatar « Invité » identique et fixe pour les joueurs sans compte (le personnage se compose avec un compte) ; 23 nouvelles pièces de personnage ; partie en ligne plus robuste (révélation dès que le dernier joueur part, double « Extrait suivant » ignoré, onglet remplacé prévenu, « Rejouer » après un rechargement) ; finitions visuelles (police des contrôles, icônes de l'éditeur, avatars du salon).

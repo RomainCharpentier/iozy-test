@@ -106,3 +106,4 @@ Les décisions qui te reviennent. Chaque question dit ce qu'elle change, les opt
 - 2026-12-04 — Q-14 : pas encore de salon contributif (D-03). L'essai « à la main » se fait avec les packs : chacun prépare un pack, l'hôte joue « Des packs ». D-03 sera construite si cet essai plaît.
 - 2026-12-04 — Revue de l'édition : plus de packs (N-01 refusée, Q-05 sans objet, l'essai de Q-14 est à refaire autrement) ; navigation Jouer · Profil pour tous, Éditeur pour l'éditeur, Utilisateurs pour l'admin (remplace la décision Q-13) ; rôles de compte joueur / éditeur / admin (précise Q-04).
 - 2026-12-05 — A-02 : plus de contestation en fin de partie (« Ma réponse aurait dû compter », panneau de l'hôte, file « À vérifier ») ; les autres réponses acceptées se saisissent seulement dans l'éditeur.
+- 2026-12-05 — Avatar des joueurs sans compte : le même pour tous (« Invité »), non modifiable ; le personnage se compose seulement avec un compte.
