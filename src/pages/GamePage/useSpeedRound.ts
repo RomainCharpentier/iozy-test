@@ -15,6 +15,8 @@ export interface TargetState {
   atMs?: number
   points?: number
   first?: boolean
+  /** Essais en tout sur la cible (réglage du salon) */
+  max?: number
 }
 
 export interface GuessState {
@@ -196,11 +198,15 @@ export function useSpeedRound({
   )
 
   const current = guess?.questionIndex === questionIndex ? guess : null
+  // Le nombre d'essais est réglé dans le salon (1, 3 ou 5)
+  const max = rules.attempts
+  const fresh: TargetState = { attemptsLeft: max, found: false, max }
+  const withMax = (t: TargetState | undefined) => (t ? { ...t, max } : fresh)
   return {
     rules,
     isSpeed: enabled && rules.mode === 'speed',
-    mainTarget: current?.main ?? FRESH_TARGET,
-    fieldTarget: (key: string) => current?.fields[key] ?? FRESH_TARGET,
+    mainTarget: withMax(current?.main),
+    fieldTarget: (key: string) => withMax(current?.fields[key]),
     pending,
     lastGuess: lastGuess?.questionIndex === questionIndex ? lastGuess : null,
     foundPlayerIds: found.questionIndex === questionIndex ? found.ids : [],

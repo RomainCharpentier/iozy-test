@@ -14,13 +14,27 @@ export interface GameRules {
   hintAtStart: boolean
   /** Suggestions pendant la frappe (A-03) */
   typingHelp: boolean
+  /** Essais par cible en règle « rapidité » : 1, 3 ou 5 */
+  attempts: number
 }
 
-export const DEFAULT_RULES: GameRules = { mode: 'speed', hintAtStart: false, typingHelp: true }
+export const DEFAULT_RULES: GameRules = {
+  mode: 'speed',
+  hintAtStart: false,
+  typingHelp: true,
+  attempts: 3,
+}
 /** Ce que le serveur applique sans règles (client d'avant) : le comportement d'avant */
-export const CLASSIC_RULES: GameRules = { mode: 'classic', hintAtStart: true, typingHelp: true }
+export const CLASSIC_RULES: GameRules = {
+  mode: 'classic',
+  hintAtStart: true,
+  typingHelp: true,
+  attempts: 3,
+}
 
 export const MAX_ATTEMPTS = 3
+/** Essais au choix de l'hôte (même liste que le serveur) */
+export const ATTEMPT_CHOICES = [1, 3, 5] as const
 export const FIELD_POINTS = 30
 /** Révélation fixe côté serveur (REVEAL_MS), transition et avance du « go » */
 export const REVEAL_SECONDS = 8
@@ -37,6 +51,11 @@ export function readRules(input: unknown, fallback: GameRules = CLASSIC_RULES): 
     mode: raw.mode === 'speed' || raw.mode === 'classic' ? raw.mode : fallback.mode,
     hintAtStart: typeof raw.hintAtStart === 'boolean' ? raw.hintAtStart : fallback.hintAtStart,
     typingHelp: typeof raw.typingHelp === 'boolean' ? raw.typingHelp : fallback.typingHelp,
+    attempts:
+      typeof raw.attempts === 'number' &&
+      (ATTEMPT_CHOICES as readonly number[]).includes(raw.attempts)
+        ? raw.attempts
+        : fallback.attempts,
   }
 }
 
@@ -71,7 +90,7 @@ export function describeGame({
 /** La règle en une ligne, pour le salon et l'écran « Rejoindre » (A-06) */
 export function describeRules(rules: GameRules): string {
   return rules.mode === 'speed'
-    ? `Plus tu trouves vite, plus tu marques · ${MAX_ATTEMPTS} essais`
+    ? `Plus tu trouves vite, plus tu marques · ${rules.attempts === 1 ? '1 seul essai' : `${rules.attempts} essais`}`
     : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point'
 }
 

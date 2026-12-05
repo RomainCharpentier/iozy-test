@@ -158,6 +158,8 @@ export default function InvitePage() {
   const rules = readRules(preview.settings.rules, DEFAULT_RULES)
   const questionCount = preview.settings.questionCount ?? null
   const playing = preview.phase === 'playing'
+  // L'hôte a fermé les arrivées en pleine partie
+  const lateClosed = playing && preview.settings.lateJoin === false
 
   return (
     <div className={styles.page}>
@@ -207,6 +209,12 @@ export default function InvitePage() {
           {preview.phase === 'finished' && (
             <li>La partie vient de finir : tu seras là pour la suivante.</li>
           )}
+          {lateClosed && !preview.full && (
+            <li className={styles.playing} role="status" data-testid="invite-late-closed">
+              L’hôte n’accepte plus de nouveaux joueurs pendant cette partie. Reviens pour la
+              suivante.
+            </li>
+          )}
           {preview.full && (
             <li className={styles.playing} role="status" data-testid="invite-full">
               Ce salon est complet ({preview.players.length} joueurs). Essaie un autre salon public
@@ -248,7 +256,7 @@ export default function InvitePage() {
           <button
             type="submit"
             className={`iozy-btn iozy-btn--primary ${styles.enter}`}
-            disabled={preview.full === true}
+            disabled={preview.full === true || lateClosed}
           >
             {playing ? 'Entrer dans la partie' : 'Entrer dans le salon'}
             <ArrowRight size={18} aria-hidden="true" />

@@ -17,6 +17,8 @@ import { matchesAnswer, compareAnswers } from './answerUtils.js';
 import { cleanFields, guessKeys } from './questionFields.js';
 
 export const MAX_ATTEMPTS = 3;
+/** Essais au choix de l'hôte (règle « rapidité ») */
+export const ATTEMPT_CHOICES = [1, 3, 5];
 export const POINTS_MAX = 100;
 export const POINTS_MIN = 40;
 export const FIRST_BONUS = 20;
@@ -39,7 +41,13 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
     mode: RULE_MODES.includes(input.mode) ? input.mode : fallback.mode,
     hintAtStart: typeof input.hintAtStart === 'boolean' ? input.hintAtStart : fallback.hintAtStart,
     typingHelp: typeof input.typingHelp === 'boolean' ? input.typingHelp : fallback.typingHelp,
+    attempts: ATTEMPT_CHOICES.includes(input.attempts) ? input.attempts : (fallback.attempts ?? MAX_ATTEMPTS),
   };
+}
+
+/** Essais par cible dans ce salon (3 par défaut) */
+export function attemptsOf(room) {
+  return ATTEMPT_CHOICES.includes(room?.rules?.attempts) ? room.rules.attempts : MAX_ATTEMPTS;
 }
 
 export function isSpeedRound(room) {
@@ -74,9 +82,9 @@ function playerGuesses(game, playerId) {
 }
 
 /** Vue d'une cible pour son joueur : essais restants, trouvée, quand, combien */
-function targetView(target) {
+function targetView(target, max = MAX_ATTEMPTS) {
   return {
-    attemptsLeft: Math.max(0, MAX_ATTEMPTS - target.attempts),
+    attemptsLeft: Math.max(0, max - target.attempts),
     found: target.found,
     ...(target.found ? { atMs: target.atMs, points: target.points } : {}),
     ...(target.first ? { first: true } : {}),
@@ -91,11 +99,11 @@ export function guessStateOf(room, playerId) {
   const question = room.questions?.[game.questionIndex];
   const fields = {};
   for (const key of guessKeys(question)) {
-    fields[key] = targetView(guesses?.fields?.[key] ?? emptyTarget());
+    fields[key] = targetView(guesses?.fields?.[key] ?? emptyTarget(), attemptsOf(room));
   }
   return {
     questionIndex: game.questionIndex,
-    main: targetView(guesses?.main ?? emptyTarget()),
+    main: targetView(guesses?.main ?? emptyTarget(), attemptsOf(room)),
     fields,
   };
 }
@@ -129,8 +137,9 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
 
   const guesses = playerGuesses(game, playerId);
   const target = field ? (guesses.fields[field] = guesses.fields[field] || emptyTarget()) : guesses.main;
-  if (target.found) return { ok: false, reason: 'ALREADY_FOUND', ...targetView(target) };
-  if (target.attempts >= MAX_ATTEMPTS) return { ok: false, reason: 'NO_ATTEMPT_LEFT', ...targetView(target) };
+  const max = attemptsOf(room);
+  if (target.found) return { ok: false, reason: 'ALREADY_FOUND', ...targetView(target, max) };
+  if (target.attempts >= max) return { ok: false, reason: 'NO_ATTEMPT_LEFT', ...targetView(target, max) };
 
   target.attempts += 1;
   // Dernier texte envoyé : montré à la révélation (« ta réponse »)
@@ -156,7 +165,7 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
     }
   }
   room.updatedAt = now;
-  return { ok: true, correct, ...targetView(target) };
+  return { ok: true, correct, ...targetView(target, max) };
 }
 
 /** Joueurs qui ont trouvé le titre de la question en cours (public : « Léa a trouvé ») */
@@ -177,7 +186,8 @@ export function everyoneDone(room) {
   // L'animateur ne joue pas (DR-10) : on ne l'attend pas
   const connected = room.players.filter(p => p.connected !== false && p.isAnimator !== true);
   if (connected.length === 0) return false;
-  const done = target => !!target && (target.found || target.attempts >= MAX_ATTEMPTS);
+  const max = attemptsOf(room);
+  const done = target => !!target && (target.found || target.attempts >= max);
   return connected.every(p => {
     const g = game.guesses?.[p.id];
     return done(g?.main) && keys.every(key => done(g?.fields?.[key]));

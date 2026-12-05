@@ -19,6 +19,8 @@ export interface RoomPreview {
     /** Salon public et son plafond */
     isPublic?: boolean
     maxPlayers?: number | null
+    /** Arrivées en pleine partie acceptées (vrai par défaut) */
+    lateJoin?: boolean
   }
   /** Salon public plein : un nouveau joueur n'entre plus */
   full?: boolean

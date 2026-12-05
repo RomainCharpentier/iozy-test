@@ -24,6 +24,7 @@ import {
   kickPlayer,
   isKicked,
   isRoomFull,
+  isValidMaxPlayers,
   normalizeRoomCodeInput
 } from '../domain/room.js';
 import { getGameState } from '../domain/game.js';
@@ -249,6 +250,12 @@ export function setupRoomHandlers(socket, io) {
       return;
     }
 
+    // L'hôte a fermé les arrivées en pleine partie
+    if (!isWaiting(room) && room.lateJoin === false) {
+      sendError(socket, 'LATE_JOIN_CLOSED', 'La partie a commencé : l’hôte n’accepte plus de nouveaux joueurs.');
+      return;
+    }
+
     // Nouveau joueur - vérifier que la partie n'a pas commencé
     // Si la partie a commencé, permettre quand même la reconnexion et envoyer l'état actuel
     if (!isWaiting(room)) {
@@ -333,9 +340,9 @@ export function setupRoomHandlers(socket, io) {
 
   // Réglages du salon par l'hôte, avant la partie (A-06) : les invités lisent les
   // règles, le nombre d'extraits et les thèmes avant le premier extrait
-  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, hostPlays, difficulty, teams, isPublic }) => {
+  socket.on('room:settings', withPayload(socket, 'room:settings', async ({ roomCode, rules, questionCount, categories, defaultTimeLimit, hostPlays, difficulty, teams, isPublic, maxPlayers, lateJoin }) => {
     const safeRules = rules == null ? undefined : normalizeRules(rules, CLASSIC_RULES);
-    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || (hostPlays !== undefined && typeof hostPlays !== 'boolean') || (difficulty !== undefined && !isValidDifficulty(difficulty)) || (isPublic !== undefined && typeof isPublic !== 'boolean')) {
+    if (!isValidRoomCode(roomCode) || safeRules === null || !isValidCategories(categories) || (hostPlays !== undefined && typeof hostPlays !== 'boolean') || (difficulty !== undefined && !isValidDifficulty(difficulty)) || (isPublic !== undefined && typeof isPublic !== 'boolean') || (maxPlayers !== undefined && !isValidMaxPlayers(maxPlayers)) || (lateJoin !== undefined && typeof lateJoin !== 'boolean')) {
       sendInvalidPayload(socket);
       return;
     }
@@ -348,9 +355,15 @@ export function setupRoomHandlers(socket, io) {
       sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte règle le salon');
       return;
     }
-    // Public ou privé : se change à tout moment, même en partie
-    if (typeof isPublic === 'boolean' && isPublic !== room.isPublic) {
-      room.isPublic = isPublic;
+    // Public ou privé, places et arrivées : se changent à tout moment, même en partie
+    // (baisser les places ne renvoie personne : seuls les nouveaux attendent)
+    const access = (typeof isPublic === 'boolean' && isPublic !== room.isPublic)
+      || (maxPlayers !== undefined && maxPlayers !== (room.maxPlayers ?? null))
+      || (typeof lateJoin === 'boolean' && lateJoin !== (room.lateJoin !== false));
+    if (access) {
+      if (typeof isPublic === 'boolean') room.isPublic = isPublic;
+      if (maxPlayers !== undefined) room.maxPlayers = maxPlayers;
+      if (typeof lateJoin === 'boolean') room.lateJoin = lateJoin;
       if (room.gameState === 'playing') {
         room.updatedAt = Date.now();
         broadcastRoomState(io, roomCode, room);

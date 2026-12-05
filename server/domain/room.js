@@ -74,6 +74,10 @@ export function createRoom(roomCode, hostPlayerId, hostSocketId, hostName, categ
     teamScores: null,
     // Salon public : listé sur l'accueil, plafonné à PUBLIC_MAX_PLAYERS (privé par défaut)
     isPublic: false,
+    // Places (l'hôte compris) : null = sans limite (12 pour un salon public)
+    maxPlayers: null,
+    // Un nouveau joueur peut-il entrer en pleine partie ? (ceux déjà là reviennent toujours)
+    lateJoin: true,
     // État du jeu pour synchronisation
     game: null // { questionIndex, startedAt, durationMs, answers: { playerId: answer } }
   };
@@ -440,7 +444,9 @@ export function getRoomPreview(room) {
       // Équipes (N-04) : 0 = chacun pour soi
       teams: room.teams ?? 0,
       isPublic: room.isPublic === true,
-      maxPlayers: room.isPublic === true ? PUBLIC_MAX_PLAYERS : null
+      maxPlayers: maxPlayersOf(room),
+      chosenMaxPlayers: room.maxPlayers ?? null,
+      lateJoin: room.lateJoin !== false
     },
     full: isRoomFull(room)
   };
@@ -451,9 +457,24 @@ export const PUBLIC_MAX_PLAYERS = 12;
 /** La liste de l'accueil s'arrête là */
 export const PUBLIC_LIST_MAX = 30;
 
-/** Plus de place pour un nouveau joueur (un salon privé n'a pas de plafond) */
+/** Places au choix de l'hôte (l'hôte compris) ; null = sans limite */
+export const MAX_PLAYER_CHOICES = [2, 4, 6, 8, 10, 12, 16, 20];
+
+export function isValidMaxPlayers(value) {
+  return value === null || MAX_PLAYER_CHOICES.includes(value);
+}
+
+/** Le plafond du salon : celui de l'hôte, sinon 12 en public, sinon aucun */
+export function maxPlayersOf(room) {
+  if (!room) return null;
+  if (MAX_PLAYER_CHOICES.includes(room.maxPlayers)) return room.maxPlayers;
+  return room.isPublic === true ? PUBLIC_MAX_PLAYERS : null;
+}
+
+/** Plus de place pour un nouveau joueur */
 export function isRoomFull(room) {
-  return room?.isPublic === true && room.players.length >= PUBLIC_MAX_PLAYERS;
+  const max = maxPlayersOf(room);
+  return max !== null && room.players.length >= max;
 }
 
 /**
@@ -470,7 +491,7 @@ export function listPublicRooms(rooms) {
       phase: room.gameState,
       host: host ? { name: host.name, avatar: host.avatar || DEFAULT_AVATAR, look: host.look ?? null } : null,
       players: room.players.length,
-      maxPlayers: PUBLIC_MAX_PLAYERS,
+      maxPlayers: maxPlayersOf(room),
       full: isRoomFull(room),
       questionIndex: room.gameState === 'playing' ? room.game?.questionIndex ?? 0 : null,
       totalQuestions: room.gameState === 'playing' ? room.questions?.length ?? 0 : null,
@@ -541,7 +562,11 @@ export function getRoomState(room) {
       teams: room.teams ?? 0,
       // Salon public (listé sur l'accueil) et son plafond
       isPublic: room.isPublic === true,
-      maxPlayers: room.isPublic === true ? PUBLIC_MAX_PLAYERS : null
+      // Plafond en vigueur, et le choix de l'hôte (null = par défaut)
+      maxPlayers: maxPlayersOf(room),
+      chosenMaxPlayers: room.maxPlayers ?? null,
+      // Arrivées en pleine partie
+      lateJoin: room.lateJoin !== false
     },
     // Cumul de la partie par équipe (N-04), null sans équipes
     teamScores: publicTeamScores(room),

@@ -306,3 +306,32 @@ describe('RoomCreator : salon en trois colonnes (UX-02)', () => {
     expect(await screen.findByText('Hôte, Invité n’ont pas testé le son.')).toBeTruthy()
   })
 })
+
+describe('RoomCreator : places, arrivées et essais', () => {
+  const lastSettings = () =>
+    fakeSocket.emit.mock.calls.filter(([event]) => event === 'room:settings').at(-1)?.[1] as
+      | Record<string, unknown>
+      | undefined
+
+  it('envoie les places, les arrivées en pleine partie et le nombre d’essais', async () => {
+    renderCreator()
+    fireEvent.click(await screen.findByTestId('places-8'))
+    fireEvent.click(screen.getByTestId('room-late-join'))
+    fireEvent.click(screen.getByTestId('attempts-5'))
+    await waitFor(() =>
+      expect(lastSettings()).toMatchObject({
+        maxPlayers: 8,
+        lateJoin: false,
+        rules: expect.objectContaining({ attempts: 5 }),
+      })
+    )
+    expect(screen.getByTestId('game-summary').textContent ?? '').toContain('5 essais')
+  })
+
+  it('moins de places que de joueurs : personne n’est renvoyé, on le dit', async () => {
+    renderCreator()
+    // Deux joueurs dans le salon : 4 places suffisent, aucune note
+    fireEvent.click(await screen.findByTestId('places-4'))
+    expect(screen.queryByTestId('room-places-note')).toBeNull()
+  })
+})

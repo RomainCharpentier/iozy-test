@@ -36,6 +36,10 @@ export interface RoomSettings {
   /** Salon public : listé sur l'accueil, plafonné à `maxPlayers` */
   isPublic?: boolean
   maxPlayers?: number | null
+  /** Places choisies par l'hôte (null = par défaut) */
+  chosenMaxPlayers?: number | null
+  /** Arrivées en pleine partie acceptées */
+  lateJoin?: boolean
 }
 
 export interface UseRoomSocketJoinResult {

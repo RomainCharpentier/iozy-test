@@ -978,6 +978,11 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
           toast.error(message || 'Impossible de relancer la partie')
           return
         }
+        if (code === 'LATE_JOIN_CLOSED' || code === 'ROOM_FULL') {
+          clearTimerInterval()
+          setFatalError(message || 'Ce salon n’accepte plus de nouveaux joueurs.')
+          return
+        }
         if (code === 'ROOM_NOT_FOUND' || code === 'INVALID_SESSION') {
           // Plus rien n'arrivera pour ce salon (serveur redémarré, salon fermé) :
           // écran explicite avec retour à l'accueil plutôt qu'une attente infinie

@@ -83,6 +83,9 @@ export default function RoomCreator({
   const [teams, setTeams] = useState(0)
   // Salon public (listé sur l'accueil) : privé par défaut
   const [isPublic, setIsPublic] = useState(false)
+  // Places (l'hôte compris) : null = sans limite ; arrivées en pleine partie
+  const [maxPlayers, setMaxPlayers] = useState<number | null>(null)
+  const [lateJoin, setLateJoin] = useState(true)
 
   const [availableQuestionsCount, setAvailableQuestionsCount] = useState<number>(0)
   // 0 = pas encore réglé : le chargement des questions disponibles pose alors le défaut.
@@ -114,6 +117,8 @@ export default function RoomCreator({
         if (saved.difficulty) setDifficulty(saved.difficulty)
         if (typeof saved.teams === 'number') setTeams(saved.teams)
         if (saved.isPublic === true) setIsPublic(true)
+        if (typeof saved.chosenMaxPlayers === 'number') setMaxPlayers(saved.chosenMaxPlayers)
+        if (saved.lateJoin === false) setLateJoin(false)
       }
       onRoomReady?.(code)
     },
@@ -184,6 +189,8 @@ export default function RoomCreator({
         difficulty,
         teams,
         isPublic,
+        maxPlayers,
+        lateJoin,
         ...(questionCount > 0 ? { questionCount } : {}),
       })
     }, 150)
@@ -198,6 +205,8 @@ export default function RoomCreator({
     difficulty,
     teams,
     isPublic,
+    maxPlayers,
+    lateJoin,
   ])
 
   const handleSetName = () => {
@@ -422,6 +431,11 @@ export default function RoomCreator({
           onTeamsChange={setTeams}
           isPublic={isPublic}
           onPublicChange={setIsPublic}
+          maxPlayers={maxPlayers}
+          onMaxPlayersChange={setMaxPlayers}
+          lateJoin={lateJoin}
+          onLateJoinChange={setLateJoin}
+          playerCount={players.length}
         />
       </div>
 

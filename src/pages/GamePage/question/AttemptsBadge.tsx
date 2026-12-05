@@ -37,7 +37,7 @@ export default function AttemptsBadge({
         ? '…'
         : left === 0
           ? 'Plus d’essai'
-          : Array.from({ length: MAX_ATTEMPTS }, (_, i) => (
+          : Array.from({ length: target.max ?? MAX_ATTEMPTS }, (_, i) => (
               <span
                 key={i}
                 aria-hidden="true"

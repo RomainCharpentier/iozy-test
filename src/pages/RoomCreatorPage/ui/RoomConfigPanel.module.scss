@@ -73,6 +73,30 @@
   color: var(--text-primary);
 }
 
+/* Un réglage secondaire sur une ligne : son nom, puis ses choix */
+.subRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.subLabel {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.segmentedSmall {
+  flex-wrap: wrap;
+
+  .segment {
+    min-height: 2rem;
+    min-width: 2.5rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
 .toggle {
   display: flex;
   align-items: center;

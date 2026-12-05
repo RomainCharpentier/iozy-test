@@ -77,3 +77,11 @@ describe('bouton « Suivant » à la majorité (A-05)', () => {
     expect(state.title).toContain('en attente des autres joueurs')
   })
 })
+
+describe('nombre d’essais', () => {
+  it('readRules garde 1, 3 ou 5, sinon la valeur de repli', () => {
+    expect(readRules({ mode: 'speed', attempts: 5 }).attempts).toBe(5)
+    expect(readRules({ mode: 'speed', attempts: 4 }).attempts).toBe(3)
+    expect(describeRules({ ...DEFAULT_RULES, attempts: 1 })).toContain('1 seul essai')
+  })
+})

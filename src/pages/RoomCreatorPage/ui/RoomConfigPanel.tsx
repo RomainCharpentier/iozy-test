@@ -8,7 +8,7 @@ import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
 import { useState, useEffect } from 'react'
-import { type GameRules, describeGame, describeRules } from '@/lib/game/rules'
+import { type GameRules, ATTEMPT_CHOICES, describeGame, describeRules } from '@/lib/game/rules'
 import { DIFFICULTY_CHOICES, type GameDifficulty } from '@/services/eveningService'
 import { TEAM_COUNTS } from '@/lib/game/teams'
 
@@ -44,7 +44,18 @@ interface RoomConfigPanelProps {
   /** Salon public : listé sur l'accueil de tous, plafonné en joueurs */
   isPublic?: boolean
   onPublicChange?: (isPublic: boolean) => void
+  /** Places, l'hôte compris : null = sans limite (12 en public) */
+  maxPlayers?: number | null
+  onMaxPlayersChange?: (maxPlayers: number | null) => void
+  /** Un nouveau joueur peut entrer en pleine partie */
+  lateJoin?: boolean
+  onLateJoinChange?: (lateJoin: boolean) => void
+  /** Joueurs déjà là : une limite plus basse ne renvoie personne */
+  playerCount?: number
 }
+
+/** Les places proposées dans le salon (le serveur accepte aussi 2 et 10) */
+export const MAX_PLAYER_OPTIONS: (number | null)[] = [null, 4, 6, 8, 12, 16, 20]
 
 /** Le plafond d'un salon public (même valeur que `PUBLIC_MAX_PLAYERS` côté serveur) */
 export const PUBLIC_MAX_PLAYERS = 12
@@ -73,6 +84,11 @@ export default function RoomConfigPanel({
   onTeamsChange,
   isPublic = false,
   onPublicChange,
+  maxPlayers = null,
+  onMaxPlayersChange,
+  lateJoin = true,
+  onLateJoinChange,
+  playerCount = 0,
 }: RoomConfigPanelProps) {
   const [categoryInfos, setCategoryInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
   // Nombre de questions par thème ; null tant qu'il n'est pas connu (ou si la banque ne
@@ -255,6 +271,32 @@ export default function RoomConfigPanel({
             Aide à la saisie (suggestions dès 3 lettres)
           </label>
           {rules.mode === 'speed' && (
+            <div className={styles.subRow}>
+              <span className={styles.subLabel} id="room-attempts-label">
+                Essais par extrait
+              </span>
+              <div
+                className={`${styles.segmented} ${styles.segmentedSmall}`}
+                role="radiogroup"
+                aria-labelledby="room-attempts-label"
+              >
+                {ATTEMPT_CHOICES.map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    role="radio"
+                    aria-checked={rules.attempts === n}
+                    className={`${styles.segment} ${rules.attempts === n ? styles.segmentSelected : ''}`}
+                    onClick={() => setRules({ attempts: n })}
+                    data-testid={`attempts-${n}`}
+                  >
+                    {n === 1 ? '1 seul' : n}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {rules.mode === 'speed' && (
             <label className={styles.toggle}>
               <input
                 type="checkbox"
@@ -365,9 +407,65 @@ export default function RoomConfigPanel({
           </div>
           {isPublic && (
             <p className={styles.startNote} data-testid="room-public-note">
-              Ton salon apparaît sur l’accueil : n’importe qui peut entrer, {PUBLIC_MAX_PLAYERS}{' '}
-              joueurs au plus. Tu peux retirer un joueur à tout moment.
+              Ton salon apparaît sur l’accueil : n’importe qui peut entrer,{' '}
+              {maxPlayers ?? PUBLIC_MAX_PLAYERS} joueurs au plus. Tu peux retirer un joueur à tout
+              moment.
             </p>
+          )}
+          {onMaxPlayersChange && (
+            <div className={styles.subRow}>
+              <span className={styles.subLabel} id="room-places-label">
+                Places
+              </span>
+              <div
+                className={`${styles.segmented} ${styles.segmentedSmall}`}
+                role="radiogroup"
+                aria-labelledby="room-places-label"
+              >
+                {MAX_PLAYER_OPTIONS.map((n) => (
+                  <button
+                    key={n ?? 'libre'}
+                    type="button"
+                    role="radio"
+                    aria-checked={maxPlayers === n}
+                    className={`${styles.segment} ${maxPlayers === n ? styles.segmentSelected : ''}`}
+                    onClick={() => {
+                      soundManager.playClick()
+                      onMaxPlayersChange(n)
+                    }}
+                    title={
+                      n === null
+                        ? isPublic
+                          ? `${PUBLIC_MAX_PLAYERS} au plus en public`
+                          : 'Pas de limite'
+                        : `${n} joueurs au plus, toi compris`
+                    }
+                    data-testid={`places-${n ?? 'libre'}`}
+                  >
+                    {n === null ? (isPublic ? `Auto (${PUBLIC_MAX_PLAYERS})` : 'Sans limite') : n}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {maxPlayers !== null && playerCount > maxPlayers && (
+            <p className={styles.startNote} data-testid="room-places-note">
+              Vous êtes déjà {playerCount} : personne n’est renvoyé, mais plus personne n’entre.
+            </p>
+          )}
+          {onLateJoinChange && (
+            <label className={styles.toggle}>
+              <input
+                type="checkbox"
+                checked={lateJoin}
+                onChange={(e) => {
+                  soundManager.playClick()
+                  onLateJoinChange(e.target.checked)
+                }}
+                data-testid="room-late-join"
+              />
+              Accepter les arrivées en pleine partie
+            </label>
           )}
         </div>
       )}

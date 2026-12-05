@@ -52,6 +52,11 @@ export default function RoomJoiner({
         onBack()
         return
       }
+      if (code === 'LATE_JOIN_CLOSED') {
+        toast.error(message)
+        onBack()
+        return
+      }
       toast.error(`Erreur : ${message}`)
     },
     [onBack]
