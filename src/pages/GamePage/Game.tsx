@@ -1254,9 +1254,9 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     }
     socket.on('room:joined', handleSessionToken)
 
-    let joinTimeout: ReturnType<typeof setTimeout> | undefined
+    const join: { timeout?: ReturnType<typeof setTimeout> } = {}
     const handleRoomJoinedOrRejoined = () => {
-      clearTimeout(joinTimeout)
+      clearTimeout(join.timeout)
       if (!hasJoinedRoom) {
         hasJoinedRoom = true
         // Demander l'état actuel du jeu une fois qu'on est sûr d'être dans la room
@@ -1277,7 +1277,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
 
     // Timeout de sécurité : si on ne reçoit pas room:joined/rejoined après 2 secondes,
     // essayer room:join (peut-être que le joueur n'a jamais rejoint)
-    joinTimeout = setTimeout(() => {
+    join.timeout = setTimeout(() => {
       if (!hasJoinedRoom) emitJoinFallback()
     }, 2000)
 
@@ -1299,7 +1299,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
       socket.off('error', handleError)
       socket.off('room:joined', handleRoomJoinedOrRejoined)
       socket.off('room:rejoined', handleRoomJoinedOrRejoined)
-      clearTimeout(joinTimeout)
+      clearTimeout(join.timeout)
       clearCurrentRoom(roomCode)
       window.removeEventListener('beforeunload', handleBeforeUnload)
       clearGoFallback()
