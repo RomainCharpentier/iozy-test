@@ -18,7 +18,7 @@ export default function AccountLink() {
       aria-current={here ? 'page' : undefined}
       data-testid="account-link"
     >
-      <PlayerAvatar seed={account.pseudo} look={account.look} />
+      <PlayerAvatar look={account.look} />
     </Link>
   ) : (
     <Link to="/profil" className="iozy-compte" data-testid="account-link">

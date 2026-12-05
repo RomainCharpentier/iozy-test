@@ -2,7 +2,7 @@ import styles from '@/pages/GamePage/ui/Troupe.module.scss'
 import Character from '@/components/character/Character'
 import {
   catchphraseOf,
-  characterFromSeed,
+  characterOrGuest,
   type CharacterSpec,
   type Expression,
   type Pose,
@@ -80,9 +80,9 @@ export function actorStateOf(
   return { expression: 'surpris', pose: 'repos', bubble: null, tone: 'none', points }
 }
 
-/** Le personnage d'un joueur : celui de son compte, sinon un personnage stable tiré de son id */
+/** Le personnage d'un joueur : celui de son compte, sinon l'avatar « Invité » */
 export function characterOf(player: Pick<Player, 'id' | 'look'>): CharacterSpec {
-  return player.look?.character ?? characterFromSeed(player.id)
+  return characterOrGuest(player.look)
 }
 
 interface TroupeProps extends TroupeRound {

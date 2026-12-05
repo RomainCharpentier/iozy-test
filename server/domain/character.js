@@ -152,16 +152,19 @@ export function findCharacterItem(slot, id) {
 }
 
 /**
- * Le personnage d'un invité (sans compte) : seulement des pièces libres. Une pièce à
- * débloquer ou inconnue reprend la valeur par défaut ; null si rien d'exploitable.
+ * Le personnage d'un compte qui n'en a pas encore composé : des pièces libres tirées de
+ * son id, toujours les mêmes. Un invité n'en a pas : il porte l'avatar « Invité » du client.
  */
-export function freeCharacter(character) {
-  const normalized = normalizeCharacter(character);
-  if (!normalized) return null;
+export function seededCharacter(seed) {
+  let h = 2166136261;
+  for (const ch of String(seed || 'compte')) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  const out = {};
   for (const slot of CHARACTER_SLOTS) {
-    if (findCharacterItem(slot, normalized[slot])?.unlock) normalized[slot] = DEFAULT_CHARACTER[slot];
+    const choices = CHARACTER[slot].filter(item => !item.unlock);
+    out[slot] = choices[h % choices.length].id;
+    h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0;
   }
-  return normalized;
+  return out;
 }
 
 /** Un personnage lu sur disque ou reçu : chaque case connue, sinon celle par défaut ; null si absent */

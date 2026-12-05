@@ -11,7 +11,7 @@
  *            le personnage 2D, voir `character.js` ; absent = l'emoji du compte)
  */
 
-import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, findCharacterItem, normalizeCharacter } from './character.js';
+import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, findCharacterItem, normalizeCharacter, seededCharacter } from './character.js';
 
 /** Une trouvaille « rapide » (succès Réflexes) et « éclair » */
 export const FAST_MS = 3000;
@@ -231,8 +231,10 @@ export function checkCharacter(requested, current, progress) {
 }
 
 /** Ce que les autres voient : ids du fond et du cadre, l'emoji de l'accessoire, le texte du titre */
-export function toPublicLook(look) {
+export function toPublicLook(look, { seed } = {}) {
   const full = { ...DEFAULT_LOOK, ...(look || {}) };
+  // Un compte a toujours un personnage : sans choix, celui tiré de son id
+  if (seed && !normalizeCharacter(full.character)) full.character = seededCharacter(seed);
   const accessory = findItem('accessory', full.accessory);
   const title = findItem('title', full.title);
   const pub = {

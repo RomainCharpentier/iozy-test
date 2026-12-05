@@ -128,7 +128,7 @@ export default function Podium({
           {rest.map(({ player, rank }) => (
             <li key={player.id} className={styles.restRow}>
               <span className={styles.restRank}>{rankLabel(rank)}</span>
-              <PlayerAvatar className={styles.restAvatar} seed={player.id} look={player.look} />
+              <PlayerAvatar className={styles.restAvatar} look={player.look} />
               <span className={styles.restName} aria-hidden="true">
                 {nameOf(player)}
               </span>

@@ -8,7 +8,7 @@ import {
   DEFAULT_LOOK, XP, applyGame, checkLook, emptyProgress, gameSummaryFor, isBaseAllowed, isGatedBase, levelOf,
   levelProgress, normalizeProgress, toPublicLook, toPublicProgress, xpForLevel,
 } from './progress.js'
-import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, freeCharacter } from './character.js'
+import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, seededCharacter } from './character.js'
 
 const summary = (over = {}) => ({
   extracts: 2, found: 0, fastFinds: 0, bestMs: null, foundByCategory: {},
@@ -175,14 +175,16 @@ describe('Personnage 2D', () => {
     assert.strictEqual(toPublicLook({ character: 'x' }), null);
   });
 
-  test('invité : seulement des pièces libres, le reste par défaut ; rien d’exploitable → null', () => {
-    const guest = freeCharacter({ hair: 'odango', headwear: 'couronne', companion: 'chat', catchphrase: 'prevu', eyes: 'inconnu' });
-    assert.strictEqual(guest.hair, 'odango');
-    assert.strictEqual(guest.companion, 'chat');
-    assert.strictEqual(guest.headwear, DEFAULT_CHARACTER.headwear);
-    assert.strictEqual(guest.catchphrase, DEFAULT_CHARACTER.catchphrase);
-    assert.strictEqual(guest.eyes, DEFAULT_CHARACTER.eyes);
-    assert.strictEqual(freeCharacter('x'), null);
+  test('compte sans personnage : des pièces libres tirées de son id, toujours les mêmes', () => {
+    const a = seededCharacter('compte-a');
+    assert.deepStrictEqual(a, seededCharacter('compte-a'));
+    for (const slot of CHARACTER_SLOTS) {
+      assert.ok(CHARACTER[slot].some(i => i.id === a[slot] && !i.unlock), slot);
+    }
+    const seen = new Set(['b', 'c', 'd', 'e', 'f', 'g'].map(s => JSON.stringify(seededCharacter(s))));
+    assert.ok(seen.size > 1, 'des comptes différents ne se ressemblent pas tous');
+    assert.deepStrictEqual(toPublicLook(null, { seed: 'compte-a' }).character, a);
+    assert.strictEqual(toPublicLook(null), null, 'sans graine (invité) : rien');
   });
 
   test('chaque case a au moins une pièce libre, et sa valeur par défaut est libre', () => {

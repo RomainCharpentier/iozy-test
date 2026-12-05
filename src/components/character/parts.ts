@@ -83,6 +83,7 @@ export const SKIN: Record<string, string> = {
   cannelle: '#c4875c',
   cacao: '#8e5a3b',
   ebene: '#5c3825',
+  invite: '#ddd6ea',
 }
 export const HAIR: Record<string, string> = {
   nuit: '#2c2442',
@@ -114,58 +115,38 @@ export const CLOTH: Record<string, string> = {
   ambre: '#ffbf3c',
   vert: '#6fd67a',
   rouge: '#e5484d',
+  invite: '#8d87a3',
 }
 const INK = '#24163a'
 const PANTS = '#2b2e57'
 const SHOES = '#f3f2fb'
 const MOUTH = '#6b2235'
 
-/** Les pièces libres, pour un personnage d'invité tiré d'une graine */
-const FREE: Record<CharacterSlot, string[]> = {
-  skin: Object.keys(SKIN),
-  hair: ['court', 'carre', 'long', 'couettes', 'odango', 'hime', 'afro'],
-  hairColor: ['nuit', 'chatain', 'blond', 'rouge'],
-  eyes: ['grands', 'grands', 'ronds', 'percants', 'blases', 'chibi'],
-  iris: ['noisette', 'azur', 'jade'],
-  marks: ['aucun', 'aucun', 'joues', 'rousseur', 'grain', 'pansement'],
-  outfit: ['sweat', 'tshirt', 'uniforme', 'maillot'],
-  cloth: ['rose', 'cyan', 'encre', 'blanc'],
-  headwear: ['aucun', 'aucun', 'meche', 'noeud'],
-  glasses: ['aucun', 'aucun', 'aucun', 'lunettes', 'soleil'],
-  companion: ['aucun', 'aucun', 'chat', 'slime'],
-  personality: ['enjoue', 'tenebreux', 'timide', 'frimeur', 'endormi'],
-  catchphrase: ['trouve', 'facile', 'savais', 'yatta'],
+/**
+ * L'avatar « Invité » : le même pour tout joueur sans compte, qui ne le modifie pas. Teint
+ * et tenue gris neutres (ils ne sont pas au catalogue : seul un compte compose le sien).
+ */
+export const GUEST_CHARACTER: CharacterSpec = {
+  skin: 'invite',
+  hair: 'court',
+  hairColor: 'nuit',
+  eyes: 'ronds',
+  iris: 'noisette',
+  marks: 'aucun',
+  outfit: 'sweat',
+  cloth: 'invite',
+  headwear: 'aucun',
+  glasses: 'aucun',
+  companion: 'aucun',
+  personality: 'enjoue',
+  catchphrase: 'trouve',
 }
 
-function hash(seed: string): number {
-  let h = 2166136261
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i)
-    h = Math.imul(h, 16777619)
-  }
-  return h >>> 0
-}
-
-/** Un personnage stable pour une graine (l'id d'un joueur sans compte) */
-export function characterFromSeed(seed: string): CharacterSpec {
-  const out = { ...DEFAULT_CHARACTER }
-  let h = hash(seed || 'invite')
-  for (const slot of Object.keys(FREE) as CharacterSlot[]) {
-    const choices = FREE[slot]
-    out[slot] = choices[h % choices.length]
-    h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0
-  }
-  return out
-}
-
-/** Un personnage au hasard parmi les pièces libres (la feuille « Ton nom », sans compte) */
-export function randomFreeCharacter(random: () => number = Math.random): CharacterSpec {
-  const out = { ...DEFAULT_CHARACTER }
-  for (const slot of Object.keys(FREE) as CharacterSlot[]) {
-    const choices = FREE[slot]
-    out[slot] = choices[Math.floor(random() * choices.length)]
-  }
-  return out
+/** Le personnage d'un joueur : celui de son compte, sinon l'avatar « Invité » */
+export function characterOrGuest(
+  look: { character?: CharacterSpec | null } | null | undefined
+): CharacterSpec {
+  return look?.character ?? GUEST_CHARACTER
 }
 
 function mix(hex: string, other: string, t: number): string {

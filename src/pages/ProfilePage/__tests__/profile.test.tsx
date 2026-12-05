@@ -1,5 +1,5 @@
 /**
- * Profil : personnage et nom sans compte (sur l'appareil), création d'un compte, erreurs
+ * Profil : avatar « Invité » sans compte (rien à composer), création d'un compte, erreurs
  * du serveur, déconnexion. Le serveur est simulé (fetch) : jamais de réseau.
  */
 import { vi, afterEach, beforeEach } from 'vitest'
@@ -19,7 +19,6 @@ vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 import ProfilePage from '@/pages/ProfilePage/ProfilePage'
 import { AccountProvider } from '@/lib/account/GameAccount'
 import { settingsService } from '@/services/settingsService'
-import { getLocalCharacter } from '@/utils/playerCharacter'
 
 function reply(status: number, body: unknown) {
   return {
@@ -94,26 +93,15 @@ describe('Profil', () => {
     settingsService.resetSettings()
   })
 
-  it('sans compte : le personnage reste sur l’appareil', async () => {
-    mockServer((url) => {
+  it('sans compte : l’avatar « Invité », rien à composer', async () => {
+    const fetchMock = mockServer((url) => {
       if (url.endsWith('/api/account/me')) return reply(200, { account: null })
-      if (url.endsWith('/api/account/character-catalog'))
-        return reply(200, { character: CHARACTER_CATALOG })
     })
     await renderProfile()
-    expect(screen.getByTestId('profile-status').textContent).toMatch(/Sans compte/)
-    // Plus d'emoji à choisir : seul le personnage représente le joueur
-    expect(screen.queryByRole('radio', { name: 'Renard' })).toBeNull()
-    await screen.findByTestId('character-workshop')
-    openTab('Style')
-    fireEvent.click(screen.getByRole('radio', { name: 'Yatta !' }))
-    expect(screen.getByTestId('character-catchphrase').textContent).toBe('Yatta !')
-    openTab('Cheveux')
-    fireEvent.click(screen.getByRole('radio', { name: 'Longs' }))
-    await act(async () => {
-      fireEvent.click(within(workshop()).getByRole('button', { name: 'Enregistrer' }))
-    })
-    expect(getLocalCharacter()).toMatchObject({ hair: 'long', catchphrase: 'yatta' })
+    expect(screen.getByTestId('profile-status').textContent).toMatch(/Invité/)
+    expect(screen.queryByTestId('character-workshop')).toBeNull()
+    expect(screen.getByTestId('account-pitch').textContent).toMatch(/avatar « Invité »/)
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes('character-catalog'))).toBe(false)
     // Plus de section « Ton nom » : le nom se donne en entrant dans un salon
     expect(screen.queryByLabelText('Nom de joueur')).toBeNull()
   })

@@ -98,16 +98,16 @@ describe('Progression en fin de partie', () => {
 })
 
 describe('Personnage d’un invité', () => {
-  test('composé sur l’appareil : diffusé en pièces libres, sans compte', async () => {
+  test('sans compte : aucun personnage diffusé (avatar « Invité »), même s’il en envoie un', async () => {
     const host = await server.connect()
     host.emit('room:create', {
       playerId: 'id-Zoe', playerName: 'Zoé', categories: ['pop'],
       playerCharacter: { hair: 'afro', companion: 'slime', headwear: 'couronne' },
     })
     const { roomCode } = await host.waitFor('room:created')
-    const state = await host.waitFor('room:state', s => s.players.some(p => p.id === 'id-Zoe' && p.look))
+    const state = await host.waitFor('room:state', s => s.players.some(p => p.id === 'id-Zoe'))
     const zoe = state.players.find(p => p.id === 'id-Zoe')
-    assert.deepStrictEqual(zoe.look.character, { ...DEFAULT_CHARACTER, hair: 'afro', companion: 'slime' })
+    assert.strictEqual(zoe.look, null)
     host.emit('room:leave', { roomCode })
   })
 })

@@ -131,6 +131,6 @@ export function toPublicAccount(account) {
     avatar: account.avatar,
     createdAt: account.createdAt,
     level: levelOf(normalizeProgress(account.progress).xp),
-    look: toPublicLook(account.look),
+    look: toPublicLook(account.look, { seed: account.id }),
   };
 }

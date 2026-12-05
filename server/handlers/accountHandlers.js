@@ -7,7 +7,6 @@
  *   GET   /api/account/me                                    → { account } (null sans session)
  *   PATCH /api/account/me      { pseudo?, avatar?, look? }   → { account }
  *   GET   /api/account/progress                              → niveau, succès, catalogue
- *   GET   /api/account/character-catalog                     → catalogue du personnage (invités)
  *
  * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
  * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
@@ -24,7 +23,7 @@ import {
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
 import {
-  checkLook, emptyProgress, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress, unlockProgressOf,
+  checkLook, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress, unlockProgressOf,
 } from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
 
@@ -50,7 +49,7 @@ export async function lookupAccount(cookie) {
   try {
     const account = await findSessionAccount(token);
     return account
-      ? { id: account.id, avatar: account.avatar, look: toPublicLook(account.look), progress: normalizeProgress(account.progress) }
+      ? { id: account.id, avatar: account.avatar, look: toPublicLook(account.look, { seed: account.id }), progress: normalizeProgress(account.progress) }
       : null;
   } catch {
     return null;
@@ -231,17 +230,11 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
     res.json(toPublicProgress(account.progress, account.look, { allUnlocked: isAdmin(account) }));
   }
 
-  /** Le catalogue du personnage pour qui n'a pas de compte : les pièces libres, le reste à débloquer */
-  async function characterCatalog(_req, res) {
-    res.set('Cache-Control', 'no-store');
-    res.json({ character: toPublicProgress(emptyProgress(), null).character });
-  }
-
   /** Une erreur inattendue devient un 500 lisible, jamais un crash */
   const safe = fn => (req, res) => fn(req, res).catch(error => {
     console.error('[compte]', error);
     if (!res.headersSent) res.status(500).json({ error: 'Erreur serveur.' });
   });
 
-  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update), progress: safe(progress), characterCatalog: safe(characterCatalog) };
+  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update), progress: safe(progress) };
 }

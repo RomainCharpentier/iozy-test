@@ -103,7 +103,7 @@ export default function PlayersPanel({
               )}
               <PlayerAvatar
                 className={gameStyles.gameInterfacePlayerAvatar}
-                seed={player.id}
+               
                 look={player.look}
                 expression={
                   hasFound || isCorrect || (isRevealPhase && isPlayerCorrect)

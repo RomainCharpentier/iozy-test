@@ -1,7 +1,6 @@
 // Service pour gérer les préférences utilisateur (localStorage)
 
 import { soundManager } from '@/utils/sounds'
-import type { CharacterSpec } from '@/components/character/parts'
 
 export interface UserSettings {
   // Compte
@@ -10,8 +9,6 @@ export interface UserSettings {
   usernameFromAccount: boolean
   // Ancien avatar emoji (voir utils/playerAvatar) : gardé pour les anciens serveurs
   avatar: string
-  // Personnage 2D composé sans compte (pièces libres) ; null = celui tiré de l'id du joueur
-  character: CharacterSpec | null
 
   // Son
   soundEnabled: boolean
@@ -29,7 +26,6 @@ const DEFAULT_SETTINGS: UserSettings = {
   username: '',
   usernameFromAccount: false,
   avatar: '',
-  character: null,
   soundEnabled: true,
   soundVolume: 70,
   mediaMuted: false,

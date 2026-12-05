@@ -1,14 +1,12 @@
 import styles from '@/components/common/NameSheet.module.scss'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Dices, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { settingsService } from '@/services/settingsService'
 import { useAccount } from '@/lib/account/GameAccount'
 import Character from '@/components/character/Character'
-import { characterFromSeed, randomFreeCharacter } from '@/components/character/parts'
-import { getLocalCharacter, saveLocalCharacter } from '@/utils/playerCharacter'
-import { getPlayerId } from '@/utils/playerId'
+import { GUEST_CHARACTER } from '@/components/character/parts'
 
 export const NAME_MIN = 2
 export const NAME_MAX = 20
@@ -41,11 +39,6 @@ interface NameSheetProps {
 export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameSheetProps) {
   const [name, setName] = useState('')
   const [error, setError] = useState<string | null>(null)
-  // Le personnage qui le représentera : celui de l'appareil, sinon celui tiré de son id
-  const [character, setCharacter] = useState(
-    () => getLocalCharacter() ?? characterFromSeed(getPlayerId() || 'invite')
-  )
-  const [rerolled, setRerolled] = useState(false)
 
   const submit = () => {
     const problem = checkPlayerName(name)
@@ -54,7 +47,6 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
       return
     }
     settingsService.saveSettings({ username: name.trim() })
-    if (rerolled) saveLocalCharacter(character)
     onSubmit(name.trim())
   }
 
@@ -108,22 +100,15 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
               </p>
             )}
             <div className={styles.character}>
-              <Character spec={character} crop="buste" className={styles.characterArt} />
+              <Character spec={GUEST_CHARACTER} crop="buste" className={styles.characterArt} />
               <div className={styles.characterText}>
-                <span className={styles.avatarLabel}>Ton personnage</span>
-                <button
-                  type="button"
-                  className="iozy-btn iozy-btn--secondary"
-                  onClick={() => {
-                    setCharacter(randomFreeCharacter())
-                    setRerolled(true)
-                  }}
-                >
-                  <Dices size={16} aria-hidden="true" />
-                  Un autre
-                </button>
+                <span className={styles.avatarLabel}>Avatar « Invité »</span>
+                <span className={styles.characterHint}>
+                  Le même pour tous les joueurs sans compte. Avec un compte, tu composes ton
+                  personnage et tu débloques des pièces en jouant.
+                </span>
                 <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
-                  Le composer en détail
+                  Créer un compte
                 </Link>
               </div>
             </div>

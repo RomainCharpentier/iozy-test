@@ -4,7 +4,7 @@
  */
 import { render, screen } from '@testing-library/react'
 import Troupe, { actorStateOf, characterOf, TROUPE_FULL_BODY_MAX } from '@/pages/GamePage/ui/Troupe'
-import { characterFromSeed, drawCharacter } from '@/components/character/parts'
+import { GUEST_CHARACTER, drawCharacter } from '@/components/character/parts'
 import type { Player } from '@/lib/game/types'
 
 const round = (over = {}) => ({
@@ -80,12 +80,12 @@ describe('Troupe', () => {
 })
 
 describe('Personnage', () => {
-  it('un invité a un personnage stable, tiré de son id, en pièces libres', () => {
-    expect(characterFromSeed('abc')).toEqual(characterFromSeed('abc'))
-    expect(characterOf({ id: 'abc', name: 'A', score: 0 })).toEqual(characterFromSeed('abc'))
-    const free = ['court', 'carre', 'long', 'couettes', 'odango', 'hime', 'afro']
-    for (const seed of ['a', 'b', 'c', 'd', 'e'])
-      expect(free).toContain(characterFromSeed(seed).hair)
+  it('un invité porte l’avatar « Invité », le même pour tous', () => {
+    expect(characterOf({ id: 'abc', name: 'A', score: 0 })).toEqual(GUEST_CHARACTER)
+    expect(characterOf({ id: 'xyz', name: 'B', score: 0, look: null })).toEqual(GUEST_CHARACTER)
+    const own = { ...GUEST_CHARACTER, hair: 'afro' }
+    const look = { bg: 'aucun', frame: 'aucun', accessory: null, title: null, character: own }
+    expect(characterOf({ id: 'abc', name: 'A', score: 0, look })).toEqual(own)
   })
 
   it('un id inconnu retombe sur la pièce par défaut, rien n’est recopié', () => {

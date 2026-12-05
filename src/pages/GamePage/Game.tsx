@@ -32,7 +32,6 @@ import { getPlayerId } from '@/utils/playerId'
 import { getDeviceSecret } from '@/utils/deviceSecret'
 import { getSessionToken, setSessionToken } from '@/utils/sessionToken'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
-import { getLocalCharacter } from '@/utils/playerCharacter'
 import { getSavedUsername, pickPlayerName } from '@/utils/playerName'
 import { GameService, TIMING } from '@/services/gameService'
 import { toast } from 'sonner'
@@ -937,7 +936,6 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
         playerId,
         playerName: pickPlayerName(myNameRef.current, getSavedUsername()),
         playerAvatar: getLocalPlayerAvatar(),
-        playerCharacter: getLocalCharacter(),
         sessionToken: getSessionToken(roomCode),
         deviceSecret: getDeviceSecret(),
       })

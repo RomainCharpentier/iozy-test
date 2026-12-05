@@ -87,6 +87,4 @@ export const accountApi = {
     apiRequest('/api/account/me', { method: 'PATCH', body: JSON.stringify(change) }),
   progress: (): Promise<AccountProgress> => apiRequest('/api/account/progress'),
   /** Le catalogue du personnage sans compte : les pièces libres, le reste à débloquer */
-  characterCatalog: (): Promise<{ character: Record<CharacterSlot, CatalogItem[]> }> =>
-    apiRequest('/api/account/character-catalog'),
 }

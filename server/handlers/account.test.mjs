@@ -77,7 +77,10 @@ describe('Comptes du jeu', () => {
 
     const created = await me.call('POST', '/test/api/account/signup', { pseudo: 'Léa', password: 'motdepasse1', avatar: '🎸' })
     assert.strictEqual(created.status, 201)
-    assert.deepStrictEqual({ ...created.body.account, createdAt: 'x' }, { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 1, look: null })
+    const { look: newLook, ...publicAccount } = created.body.account
+    assert.deepStrictEqual({ ...publicAccount, createdAt: 'x' }, { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 1 })
+    // Un nouveau compte a déjà un personnage (tiré de son id), sans fond ni cadre
+    assert.deepStrictEqual([newLook.bg, newLook.frame, typeof newLook.character.hair], ['aucun', 'aucun', 'string'])
     assert.match(created.setCookie, /^iozytest_session=[\w-]{43}; Max-Age=2592000; Path=\/test; HttpOnly; SameSite=Lax$/)
     assert.strictEqual((await me.call('GET', '/test/api/account/me')).body.account.pseudo, 'Léa')
 

@@ -43,7 +43,7 @@ export default function EveningPanel({
           >
             <PlayerAvatar
               className={styles.eveningAvatar}
-              seed={entry.id}
+             
               look={players.find((p) => p.id === entry.id)?.look}
             />
             <span className={styles.eveningName} aria-hidden="true">

@@ -32,7 +32,7 @@ export default function PlayerList({
             key={player.id}
             className={`${styles.row} ${player.isHost ? styles.host : ''} ${offline ? styles.offline : ''}`.trim()}
           >
-            <PlayerAvatar className={styles.avatar} seed={player.id} look={player.look} />
+            <PlayerAvatar className={styles.avatar} look={player.look} />
             <span className={styles.name}>
               {player.name}
               {player.look?.title && <span className={styles.title}>{player.look.title}</span>}

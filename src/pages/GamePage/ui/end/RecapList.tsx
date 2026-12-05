@@ -134,7 +134,7 @@ export default function RecapList({
                             <span key={id} title={playerOf(id).name} aria-hidden="true">
                               <PlayerAvatar
                                 className={styles.finder}
-                                seed={id}
+                               
                                 look={playerOf(id).look}
                               />
                             </span>
