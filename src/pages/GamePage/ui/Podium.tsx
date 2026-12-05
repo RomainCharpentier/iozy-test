@@ -86,11 +86,13 @@ export default function Podium({
       <div className={styles.stepPlayers} aria-hidden="true">
         {step.players.map((player) => (
           <div key={player.id} className={styles.stepPlayer}>
-            {/* Le podium montre les personnages en pied : le premier lève les bras */}
+            {/* Le podium montre les personnages en pied : le premier lève les bras et
+                rejoue son animation de trouvaille */}
             <Character
               spec={characterOf(player)}
               expression={step.rank === 1 ? 'joie' : step.rank === 2 ? 'malice' : 'neutre'}
               pose={step.rank === 1 ? 'victoire' : step.rank === 2 ? 'salut' : 'repos'}
+              demo={step.rank === 1}
               className={styles.figure}
             />
             <span className={styles.stepName}>{nameOf(player)}</span>

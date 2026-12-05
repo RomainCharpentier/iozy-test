@@ -1,8 +1,10 @@
 import { useId, useMemo } from 'react'
 import styles from '@/components/character/Character.module.scss'
 import {
+  auraOf,
+  cheerOf,
   drawCharacter,
-  personalityOf,
+  idleOf,
   type CharacterSpec,
   type Crop,
   type Expression,
@@ -16,6 +18,8 @@ interface CharacterProps {
   crop?: Crop
   /** Un saut (trouvaille) : changer la clé du composant pour le rejouer */
   hop?: boolean
+  /** Montre la trouvaille en boucle (atelier) */
+  demo?: boolean
   className?: string
 }
 
@@ -29,6 +33,7 @@ export default function Character({
   pose = 'repos',
   crop = 'corps',
   hop = false,
+  demo = false,
   className = '',
 }: CharacterProps) {
   const id = useId()
@@ -44,12 +49,14 @@ export default function Character({
   }, [id])
   return (
     <span
-      className={`${styles.character} ${hop ? styles.hop : ''} ${className}`.trim()}
+      className={`${styles.character} ${hop ? styles.hop : ''} ${demo ? styles.demo : ''} ${className}`.trim()}
       style={{ ['--blink-delay' as string]: delay }}
       data-crop={crop}
       data-expression={expression}
-      // Le caractère règle la façon de bouger au repos (Character.module.scss)
-      data-personality={personalityOf(spec)}
+      // Animations choisies : au repos, quand il trouve, l'effet (Character.module.scss)
+      data-idle={idleOf(spec)}
+      data-cheer={cheerOf(spec)}
+      data-aura={auraOf(spec)}
       aria-hidden="true"
       // Le SVG n'est fait que des tables de parts.ts : aucun texte reçu n'y entre
       dangerouslySetInnerHTML={{ __html: svg }}

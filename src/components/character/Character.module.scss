@@ -1,4 +1,6 @@
-/* Le personnage 2D : le SVG remplit sa boîte ; clignement et petit saut, coupés sous
+/* Le personnage 2D : le SVG remplit sa boîte. Animations choisies par le joueur :
+   au repos (`data-idle`), quand il trouve (`data-cheer`, classe `.hop` une fois ou `.demo`
+   en boucle) et l'effet autour de lui (`data-aura`). Tout est coupé sous
    prefers-reduced-motion. Les classes internes du dessin (pz-*) sont posées par parts.ts. */
 .character {
   display: block;
@@ -20,25 +22,33 @@
   }
 }
 
-/* Au repos, chacun bouge selon son caractère (en pied et en buste seulement) */
+/* ---------- Au repos (en pied et en buste ; une pastille reste calme) ---------- */
 .character[data-expression='neutre']:not([data-crop='tete']) {
   :global(.pz-body) {
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
 
-  &[data-personality='enjoue'] :global(.pz-body) {
+  &[data-idle='rebond'] :global(.pz-body) {
     animation: bounce 2.4s ease-in-out infinite;
   }
-  &[data-personality='timide'] :global(.pz-body) {
+  &[data-idle='balance'] :global(.pz-body) {
     animation: sway 4s ease-in-out infinite;
   }
-  &[data-personality='frimeur'] :global(.pz-body) {
+  &[data-idle='penche'] :global(.pz-body) {
     animation: lean 5s ease-in-out infinite;
   }
-  &[data-personality='tenebreux'] :global(.pz-body),
-  &[data-personality='endormi'] :global(.pz-body) {
+  &[data-idle='respire'] :global(.pz-body) {
     animation: breathe 4.5s ease-in-out infinite;
+  }
+  &[data-idle='danse'] :global(.pz-body) {
+    animation: dance 1.6s ease-in-out infinite;
+  }
+  &[data-idle='tempo'] :global(.pz-body) {
+    animation: tempo 0.75s ease-in-out infinite;
+  }
+  &[data-idle='flotte'] :global(.pz-body) {
+    animation: float 3.2s ease-in-out infinite;
   }
 }
 
@@ -54,9 +64,79 @@
   animation: pet 2.8s ease-in-out infinite;
 }
 
-/* Une trouvaille : un saut, une fois */
+/* ---------- Quand il trouve : une fois (.hop) ou en boucle dans l'atelier (.demo) ---------- */
+.hop svg,
+.demo svg {
+  transform-origin: 50% 90%;
+}
+
 .hop svg {
   animation: hop 0.6s var(--ease-out-soft, ease-out) 1;
+}
+.hop[data-cheer='secousse'] svg {
+  animation: stomp 0.7s ease-in-out 1;
+}
+.hop[data-cheer='double'] svg {
+  animation: double-hop 0.9s ease-out 1;
+}
+.hop[data-cheer='pirouette'] svg {
+  animation: spin-flat 0.7s ease-in-out 1;
+}
+.hop[data-cheer='grandit'] svg {
+  animation: grow 0.7s var(--ease-out-soft, ease-out) 1;
+}
+.hop[data-cheer='salto'] svg {
+  transform-origin: 50% 50%;
+  animation: flip 0.8s ease-in-out 1;
+}
+.hop[data-cheer='fusee'] svg {
+  animation: rocket 1s ease-in 1;
+}
+
+/* Dans l'atelier : la trouvaille, puis une pause, en boucle */
+.demo svg {
+  animation: hop-loop 2.2s ease-out infinite;
+}
+.demo[data-cheer='secousse'] svg {
+  animation: stomp-loop 2.2s ease-in-out infinite;
+}
+.demo[data-cheer='double'] svg {
+  animation: double-hop-loop 2.2s ease-out infinite;
+}
+.demo[data-cheer='pirouette'] svg {
+  animation: spin-flat-loop 2.2s ease-in-out infinite;
+}
+.demo[data-cheer='grandit'] svg {
+  animation: grow-loop 2.2s ease-out infinite;
+}
+.demo[data-cheer='salto'] svg {
+  transform-origin: 50% 50%;
+  animation: flip-loop 2.2s ease-in-out infinite;
+}
+.demo[data-cheer='fusee'] svg {
+  animation: rocket-loop 2.2s ease-in infinite;
+}
+
+/* ---------- L'effet autour de lui ---------- */
+.character :global(.pz-p) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.character[data-aura='etincelles'] :global(.pz-p),
+.character[data-aura='etoiles'] :global(.pz-p) {
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+.character[data-aura='notes'] :global(.pz-p),
+.character[data-aura='coeurs'] :global(.pz-p),
+.character[data-aura='bulles'] :global(.pz-p) {
+  animation: rise 3s ease-in-out infinite;
+}
+.character[data-aura='flammes'] :global(.pz-p) {
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite;
+}
+.character[data-aura='eclairs'] :global(.pz-p) {
+  animation: flash 1.6s steps(1, end) infinite;
 }
 
 @keyframes blink {
@@ -80,6 +160,207 @@
   }
   70% {
     transform: translateY(2%);
+  }
+}
+
+@keyframes stomp {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  15%,
+  55% {
+    transform: translateX(-3%) rotate(-4deg);
+  }
+  35%,
+  75% {
+    transform: translateX(3%) rotate(4deg);
+  }
+}
+
+@keyframes double-hop {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+  22% {
+    transform: translateY(-10%);
+  }
+  72% {
+    transform: translateY(-16%);
+  }
+}
+
+@keyframes spin-flat {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(0.05);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  75% {
+    transform: scaleX(-0.05);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.18);
+  }
+  60% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes flip {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-14%) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes rocket {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+  46% {
+    transform: translateY(30%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Versions « en boucle » : l'animation occupe le premier tiers, puis repos */
+@keyframes hop-loop {
+  0%,
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+  12% {
+    transform: translateY(-12%);
+  }
+  21% {
+    transform: translateY(2%);
+  }
+}
+
+@keyframes stomp-loop {
+  0%,
+  32%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  5%,
+  18% {
+    transform: translateX(-3%) rotate(-4deg);
+  }
+  11%,
+  25% {
+    transform: translateX(3%) rotate(4deg);
+  }
+}
+
+@keyframes double-hop-loop {
+  0%,
+  20%,
+  40%,
+  100% {
+    transform: translateY(0);
+  }
+  9% {
+    transform: translateY(-10%);
+  }
+  30% {
+    transform: translateY(-16%);
+  }
+}
+
+@keyframes spin-flat-loop {
+  0%,
+  32%,
+  100% {
+    transform: scaleX(1);
+  }
+  8% {
+    transform: scaleX(0.05);
+  }
+  16% {
+    transform: scaleX(-1);
+  }
+  24% {
+    transform: scaleX(-0.05);
+  }
+}
+
+@keyframes grow-loop {
+  0%,
+  32%,
+  100% {
+    transform: scale(1);
+  }
+  11% {
+    transform: scale(1.18);
+  }
+  20% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes flip-loop {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  18% {
+    transform: translateY(-14%) rotate(180deg);
+  }
+  36%,
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes rocket-loop {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  18% {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+  19% {
+    transform: translateY(30%);
+    opacity: 0;
+  }
+  40% {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
@@ -125,6 +406,42 @@
   }
 }
 
+@keyframes dance {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-3%) rotate(-4deg) translateY(-1.5%);
+  }
+  50% {
+    transform: translateX(0) rotate(0);
+  }
+  75% {
+    transform: translateX(3%) rotate(4deg) translateY(-1.5%);
+  }
+}
+
+@keyframes tempo {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  40% {
+    transform: scaleY(0.97) translateY(1%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(-1%);
+  }
+  50% {
+    transform: translateY(-5%);
+  }
+}
+
 @keyframes drift {
   0%,
   100% {
@@ -147,12 +464,65 @@
   }
 }
 
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.4) rotate(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(8px) scale(0.7);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(0.85, 1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  30% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .character :global(.pz-eyes),
   .character :global(.pz-body),
   .character :global(.pz-zzz),
   .character :global(.pz-pet),
-  .hop svg {
+  .character :global(.pz-p),
+  .hop svg,
+  .demo svg {
     animation: none !important;
   }
 }

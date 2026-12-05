@@ -1,7 +1,7 @@
 import styles from '@/pages/ProfilePage/ui/CharacterWorkshop.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Dices, Lock, Undo2 } from 'lucide-react'
+import { Dices, Lock, PartyPopper, Undo2 } from 'lucide-react'
 import Character from '@/components/character/Character'
 import {
   CLOTH,
@@ -23,6 +23,8 @@ interface Row {
   label: string
   kind: RowKind
   crop?: Crop
+  /** La tuile joue la trouvaille en boucle */
+  demo?: boolean
 }
 
 const TABS: { id: string; label: string; rows: Row[] }[] = [
@@ -41,6 +43,8 @@ const TABS: { id: string; label: string; rows: Row[] }[] = [
     rows: [
       { slot: 'skin', label: 'Teint', kind: 'swatch' },
       { slot: 'iris', label: 'Couleur des yeux', kind: 'swatch' },
+      { slot: 'brows', label: 'Sourcils', kind: 'tile' },
+      { slot: 'mouth', label: 'Bouche', kind: 'tile' },
       { slot: 'marks', label: 'Signe particulier', kind: 'tile' },
     ],
   },
@@ -72,6 +76,15 @@ const TABS: { id: string; label: string; rows: Row[] }[] = [
     id: 'compagnon',
     label: 'Compagnon',
     rows: [{ slot: 'companion', label: 'À ses pieds', kind: 'tile', crop: 'corps' }],
+  },
+  {
+    id: 'animations',
+    label: 'Animations',
+    rows: [
+      { slot: 'idle', label: 'Au repos', kind: 'tile', crop: 'corps' },
+      { slot: 'cheer', label: 'Quand il trouve', kind: 'tile', crop: 'corps', demo: true },
+      { slot: 'aura', label: 'Effet autour de lui', kind: 'tile', crop: 'buste' },
+    ],
   },
 ]
 
@@ -145,6 +158,8 @@ export default function CharacterWorkshop({
   const [tab, setTab] = useState(TABS[0].id)
   const [expression, setExpression] = useState<Expression>('neutre')
   const [busy, setBusy] = useState(false)
+  // « Trouvé ! » rejoue l'animation de trouvaille sur l'aperçu
+  const [hopKey, setHopKey] = useState(0)
 
   // Le compte change (enregistrement, autre appareil) : l'atelier repart de lui
   useEffect(() => {
@@ -241,6 +256,7 @@ export default function CharacterWorkshop({
         <Character
           spec={{ ...draft, [row.slot]: choice.id }}
           crop={row.crop ?? 'tete'}
+          demo={row.demo}
           className={styles.tileArt}
         />
         <span className={styles.tileLabel}>
@@ -259,9 +275,11 @@ export default function CharacterWorkshop({
             {catchphraseOf(draft)}
           </span>
           <Character
+            key={hopKey}
             spec={draft}
             expression={expression}
             pose={expression === 'joie' ? 'victoire' : 'repos'}
+            hop={hopKey > 0}
             className={styles.previewArt}
           />
         </div>
@@ -277,6 +295,18 @@ export default function CharacterWorkshop({
               {e.label}
             </button>
           ))}
+          <button
+            type="button"
+            className={ds.chip}
+            onClick={() => {
+              setExpression('joie')
+              setHopKey((k) => k + 1)
+            }}
+            data-testid="character-cheer"
+          >
+            <PartyPopper size={14} aria-hidden="true" />
+            Trouvé !
+          </button>
         </div>
         <div className={styles.actions}>
           <button

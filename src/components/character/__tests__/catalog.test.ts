@@ -6,7 +6,10 @@ import { describe, expect, it } from 'vitest'
 // @ts-expect-error module JS du serveur, sans types
 import { CHARACTER } from '../../../../server/domain/character.js'
 import {
+  AURAS,
   CATCHPHRASES,
+  CHEERS,
+  IDLES,
   CLOTH,
   DEFAULT_CHARACTER,
   HAIR,
@@ -42,15 +45,31 @@ describe('Catalogue du personnage', () => {
     const slots: CharacterSlot[] = [
       'hair',
       'eyes',
+      'brows',
+      'mouth',
       'marks',
       'outfit',
       'headwear',
       'glasses',
       'companion',
+      'aura',
     ]
     for (const slot of slots) {
       const seen = new Set(ids(slot).map((id) => draw(slot, id)))
       expect(seen.size, slot).toBe(ids(slot).length)
     }
+  })
+
+  it('chaque animation du serveur est jouée par le client', () => {
+    for (const id of ids('idle')) {
+      if (id !== 'auto') expect(IDLES as readonly string[], `idle:${id}`).toContain(id)
+    }
+    for (const id of ids('cheer')) expect(CHEERS as readonly string[], `cheer:${id}`).toContain(id)
+    for (const id of ids('aura')) expect(AURAS as readonly string[], `aura:${id}`).toContain(id)
+  })
+
+  it('une pastille (tête seule) ne porte jamais l’effet', () => {
+    const head = drawCharacter({ ...DEFAULT_CHARACTER, aura: 'coeurs' }, { ids: 'x', crop: 'tete' })
+    expect(head).not.toContain('pz-aura')
   })
 })

@@ -13,7 +13,9 @@ export interface CharacterSpec {
   hair: string
   hairColor: string
   eyes: string
+  brows: string
   iris: string
+  mouth: string
   marks: string
   outfit: string
   cloth: string
@@ -22,6 +24,12 @@ export interface CharacterSpec {
   companion: string
   personality: string
   catchphrase: string
+  /** Animation au repos ; « auto » = selon le caractère */
+  idle: string
+  /** Animation quand il trouve */
+  cheer: string
+  /** Effet animé autour de lui */
+  aura: string
 }
 
 export type CharacterSlot = keyof CharacterSpec
@@ -36,7 +44,9 @@ export const DEFAULT_CHARACTER: CharacterSpec = {
   hair: 'court',
   hairColor: 'chatain',
   eyes: 'grands',
+  brows: 'normaux',
   iris: 'noisette',
+  mouth: 'sourire',
   marks: 'aucun',
   outfit: 'sweat',
   cloth: 'rose',
@@ -45,6 +55,9 @@ export const DEFAULT_CHARACTER: CharacterSpec = {
   companion: 'aucun',
   personality: 'enjoue',
   catchphrase: 'trouve',
+  idle: 'auto',
+  cheer: 'saut',
+  aura: 'aucun',
 }
 
 /** Ce que le personnage crie quand il trouve (mêmes ids que le serveur, textes fixes) */
@@ -54,6 +67,8 @@ export const CATCHPHRASES: Record<string, string> = {
   savais: 'Je le savais !',
   yatta: 'Yatta !',
   bingo: 'Bingo !',
+  ouf: 'Ouf !',
+  parfait: 'Parfait !',
   eureka: 'Eurêka !',
   banzai: 'Banzaï !',
   sugoi: 'Sugoi !',
@@ -80,11 +95,68 @@ export function personalityOf(spec: Partial<CharacterSpec> | null | undefined): 
   return (PERSONALITIES as readonly string[]).includes(id) ? id : 'enjoue'
 }
 
+/** Les animations au repos ; « auto » prend celle du caractère */
+export const IDLES = [
+  'rebond',
+  'balance',
+  'penche',
+  'respire',
+  'immobile',
+  'danse',
+  'tempo',
+  'flotte',
+] as const
+const IDLE_OF_PERSONALITY: Record<string, string> = {
+  enjoue: 'rebond',
+  timide: 'balance',
+  frimeur: 'penche',
+  tenebreux: 'respire',
+  endormi: 'respire',
+}
+export function idleOf(spec: Partial<CharacterSpec> | null | undefined): string {
+  const id = spec?.idle ?? 'auto'
+  if ((IDLES as readonly string[]).includes(id)) return id
+  return IDLE_OF_PERSONALITY[personalityOf(spec)] ?? 'rebond'
+}
+
+/** L'animation d'une trouvaille ; un saut par défaut */
+export const CHEERS = [
+  'saut',
+  'secousse',
+  'double',
+  'pirouette',
+  'grandit',
+  'salto',
+  'fusee',
+] as const
+export function cheerOf(spec: Partial<CharacterSpec> | null | undefined): string {
+  const id = spec?.cheer ?? ''
+  return (CHEERS as readonly string[]).includes(id) ? id : 'saut'
+}
+
+/** L'effet autour du personnage ; « aucun » par défaut */
+export const AURAS = [
+  'aucun',
+  'etincelles',
+  'notes',
+  'coeurs',
+  'bulles',
+  'flammes',
+  'eclairs',
+  'etoiles',
+] as const
+export function auraOf(spec: Partial<CharacterSpec> | null | undefined): string {
+  const id = spec?.aura ?? ''
+  return (AURAS as readonly string[]).includes(id) ? id : 'aucun'
+}
+
 export const SKIN: Record<string, string> = {
   porcelaine: '#ffe3d1',
   peche: '#f7c9a5',
   miel: '#e2a97f',
+  olive: '#cfa77c',
   cannelle: '#c4875c',
+  bronze: '#a6683f',
   cacao: '#8e5a3b',
   ebene: '#5c3825',
   invite: '#ddd6ea',
@@ -142,7 +214,9 @@ export const GUEST_CHARACTER: CharacterSpec = {
   hair: 'court',
   hairColor: 'nuit',
   eyes: 'ronds',
+  brows: 'normaux',
   iris: 'noisette',
+  mouth: 'sourire',
   marks: 'aucun',
   outfit: 'sweat',
   cloth: 'invite',
@@ -151,6 +225,9 @@ export const GUEST_CHARACTER: CharacterSpec = {
   companion: 'aucun',
   personality: 'enjoue',
   catchphrase: 'trouve',
+  idle: 'auto',
+  cheer: 'saut',
+  aura: 'aucun',
 }
 
 /** Le personnage d'un joueur : celui de son compte, sinon l'avatar « Invité » */
@@ -190,6 +267,10 @@ const BACK_HAIR: Record<string, string> = {
   tresse: SHORT_BACK,
   meche:
     'M54,110 C50,52 86,36 120,36 C154,36 190,52 186,110 L188,166 C172,176 152,174 142,168 L98,168 C88,174 68,176 52,166 Z',
+  chignon: SHORT_BACK,
+  // Longs et ondulés : des vagues jusqu'au bas du dos
+  vague:
+    'M54,108 C50,52 86,36 120,36 C154,36 190,52 186,108 C198,140 182,160 196,186 C208,210 190,230 200,250 C176,262 156,252 140,246 L100,246 C84,252 64,262 40,250 C50,230 32,210 44,186 C58,160 42,140 54,108 Z',
 }
 const EXTRA_BACK: Record<string, string[]> = {
   couettes: [
@@ -202,6 +283,8 @@ const EXTRA_BACK: Record<string, string[]> = {
     'M50,50 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z',
     'M142,50 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z',
   ],
+  // Chignon haut, tenu par un élastique
+  chignon: ['M96,30 a24,22 0 1,0 48,0 a24,22 0 1,0 -48,0 Z'],
   tresse: [
     'M150,138 a13,11 0 1,0 26,0 a13,11 0 1,0 -26,0 Z',
     'M154,157 a13,11 0 1,0 26,0 a13,11 0 1,0 -26,0 Z',
@@ -227,6 +310,9 @@ const FRINGE: Record<string, string> = {
   hime: 'M60,112 C56,60 86,44 120,44 C154,44 184,60 180,112 L178,90 L62,90 Z',
   afro: 'M62,108 C58,66 88,56 120,56 C152,56 182,66 178,108 C170,86 150,78 120,78 C90,78 70,86 62,108 Z',
   tresse: SWEPT,
+  chignon: SWEPT,
+  vague:
+    'M60,112 C56,60 86,44 120,44 C154,44 184,60 180,112 C176,96 166,84 150,80 C152,88 148,96 142,100 C134,86 120,80 104,82 C108,90 104,98 96,102 C88,94 78,92 70,100 Z',
   // Une longue mèche qui cache l'œil droit
   meche:
     'M60,112 C56,60 86,44 120,44 C154,44 184,60 180,112 L182,150 C168,152 154,140 148,124 C140,106 120,92 98,90 L70,110 Z',
@@ -242,6 +328,10 @@ const SIDE_LOCKS: Record<string, string[]> = {
   ],
   hime: ['M62,90 L60,178 L78,178 L78,90 Z', 'M178,90 L180,178 L162,178 L162,90 Z'],
   meche: ['M62,94 C56,122 58,152 66,170 L76,166 C70,142 70,118 76,100 Z'],
+  vague: [
+    'M62,94 C52,120 66,138 56,160 C50,176 60,192 66,200 L76,192 C70,180 64,170 70,156 C78,138 66,120 76,100 Z',
+    'M178,94 C188,120 174,138 184,160 C190,176 180,192 174,200 L164,192 C170,180 176,170 170,156 C162,138 174,120 164,100 Z',
+  ],
 }
 const HEAD =
   'M62,106 C62,62 88,52 120,52 C152,52 178,62 178,106 C178,142 152,166 120,168 C88,166 62,142 62,106 Z'
@@ -257,6 +347,8 @@ interface Ctx {
   acc: string
   outfit: string
   eyes: string
+  brows: string
+  mouth: string
   marks: string
   personality: string
   expr: Expression
@@ -331,7 +423,7 @@ function eyes(c: Ctx): string {
       `<clipPath id="${cid}"><path d="${shape}"/></clipPath>` +
       `<path d="${shape}" fill="#fff"/>` +
       `<g clip-path="url(#${cid})">` +
-      `<ellipse cx="${ix}" cy="${Y + 1}" rx="${ir}" ry="${ir + 2}" fill="url(#${c.ids}-iris)"/>` +
+      `<ellipse cx="${ix}" cy="${Y + 1}" rx="${ir}" ry="${ir + 2}" fill="url(#${c.ids}-iris)" stroke="${dark(c.iris, 0.55)}" stroke-width="1.5"/>` +
       `<ellipse cx="${ix}" cy="${Y + 1}" rx="${small ? 3 : 5}" ry="${small ? 4 : 7}" fill="${INK}"/>` +
       `<ellipse cx="${x}" cy="${Y - 12}" rx="16" ry="6" fill="${INK}" opacity=".25"/>` +
       highlights +
@@ -340,7 +432,11 @@ function eyes(c: Ctx): string {
         : '') +
       `</g>` +
       `<path d="${shape}" fill="none" stroke="${INK}" stroke-width="1.5" opacity=".5"/>` +
-      (lidded ? lidLine(x) : upper)
+      (lidded ? lidLine(x) : upper) +
+      // Paupière du bas, à peine marquée
+      (c.eyes === 'percants'
+        ? ''
+        : `<path d="M${x - 7},${Y + (c.eyes === 'amandes' ? 10 : 14)} Q${x},${Y + (c.eyes === 'amandes' ? 13 : 17)} ${x + 7},${Y + (c.eyes === 'amandes' ? 10 : 14)}" stroke="${INK}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".35"/>`)
     )
   }
   const sad = expr === 'triste'
@@ -354,7 +450,17 @@ function eyes(c: Ctx): string {
     const up = expr === 'surpris' ? 6 : resting && c.personality === 'frimeur' && i === 1 ? 6 : 0
     const inner = Y - 28 - up - (sad ? 6 : 0) + (fierce ? 6 : 0)
     const outer = Y - 25 - up + (sad ? 3 : 0) - (fierce ? 3 : 0)
-    return `<path d="M${x - 12 * s},${inner} Q${x},${Y - 32 - up} ${x + 12 * s},${outer}" stroke="${dark(c.hair, 0.35)}" stroke-width="${fierce ? 4.5 : 3.5}" fill="none" stroke-linecap="round"/>`
+    const ink = dark(c.hair, 0.35)
+    // Points (mayu) : deux petites taches ovales, un peu plus haut
+    if (c.brows === 'points') {
+      const tilt = sad ? -14 * s : fierce ? 14 * s : 0
+      return `<ellipse cx="${x - 3 * s}" cy="${inner - 2}" rx="5.5" ry="3.4" transform="rotate(${tilt} ${x - 3 * s} ${inner - 2})" fill="${ink}"/>`
+    }
+    const width = (c.brows === 'epais' ? 6.5 : c.brows === 'fins' ? 2.4 : 3.5) + (fierce ? 1 : 0)
+    // Arqués : le milieu monte plus haut
+    const peak = Y - 32 - up - (c.brows === 'arques' ? 6 : 0)
+    const tail = c.brows === 'arques' ? outer + 3 : outer
+    return `<path d="M${x - 12 * s},${inner} Q${x},${peak} ${x + 12 * s},${tail}" stroke="${ink}" stroke-width="${width}" fill="none" stroke-linecap="round"/>`
   }
   const tear = sad
     ? `<path d="M${L + 10},${Y + 12} q-4,9 0,12 q4,-3 0,-12 Z" fill="#8fd8ff" stroke="#4aa8e0" stroke-width="1"/>`
@@ -367,7 +473,39 @@ function eyes(c: Ctx): string {
   return `<g class="pz-eyes">${one(L, 1, 0)}${one(R, -1, 1)}</g>${brow(L, -1, 0)}${brow(R, 1, 1)}${tear}${zzz}`
 }
 
-function mouth(expr: Expression, personality: string): string {
+function mouth(c: Ctx): string {
+  const base = baseMouth(c.expr, c.personality, c.mouth)
+  // Le petit croc dépasse dès que la bouche est ouverte ou au repos
+  const fangY: Partial<Record<Expression, number>> = { neutre: 147, joie: 144, malice: 146 }
+  const fy = fangY[c.expr]
+  const fang =
+    c.mouth === 'croc' && fy !== undefined
+      ? `<path d="M124,${fy} L127,${fy + 6} L130,${fy} Z" fill="#fff" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`
+      : ''
+  // La langue tirée, au repos seulement (la joie a déjà la sienne)
+  const tongue =
+    c.mouth === 'langue' && c.expr === 'neutre'
+      ? `<path d="M118,150 C118,160 130,160 130,150 Z" fill="#ff7c9c" stroke="${MOUTH}" stroke-width="1.5"/><path d="M124,151 V155" stroke="${MOUTH}" stroke-width="1" opacity=".6"/>`
+      : ''
+  return base + tongue + fang
+}
+
+function baseMouth(expr: Expression, personality: string, style: string): string {
+  // Rouge à lèvres : la même bouche, plus marquée
+  const lips = style === 'rouge' ? '#d1284f' : MOUTH
+  const w = style === 'rouge' ? 4 : 3
+  if (expr === 'neutre' && style === 'chat') {
+    return `<path d="M109,146 Q114,153 120,147 Q126,153 131,146" stroke="${lips}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+  }
+  if (style === 'rouge') {
+    return legacyMouth(expr, personality)
+      .replaceAll(MOUTH, lips)
+      .replaceAll('stroke-width="3"', `stroke-width="${w}"`)
+  }
+  return legacyMouth(expr, personality)
+}
+
+function legacyMouth(expr: Expression, personality: string): string {
   switch (expr) {
     case 'joie':
       return `<path d="M107,144 Q120,164 133,144 Z" fill="${MOUTH}"/><ellipse cx="120" cy="154" rx="6" ry="3.6" fill="#ff7c9c"/>`
@@ -450,6 +588,8 @@ const FIXED = {
   leather: '#2a2630',
   tux: '#1d1a2e',
   petal: '#ff8fc0',
+  suit: '#eef0f8',
+  gold: '#ffcf5c',
 }
 
 /** La manche suit la tenue */
@@ -472,6 +612,8 @@ function sleeveOf(c: Ctx): string {
       return FIXED.leather
     case 'gala':
       return FIXED.tux
+    case 'pilote':
+      return FIXED.suit
     default:
       return c.cloth
   }
@@ -683,6 +825,42 @@ function outfit(c: Ctx): string {
         `<g fill="${light(FIXED.tux, 0.4)}"><circle cx="120" cy="208" r="1.6"/><circle cx="120" cy="216" r="1.6"/></g>`
       )
       break
+    case 'idole': {
+      // Robe d'idole : col à volants, nœud sur la poitrine, jupe évasée à festons
+      const hem = Array.from({ length: 6 }, () => 'a8,6 0 0,0 16,0').join(' ')
+      parts.push(
+        `<path d="M84,236 L68,266 ${hem} L156,236 Z" fill="${col}" ${sw}/>` +
+          `<path d="M70,262 ${hem}" stroke="${CLOTH.blanc}" stroke-width="3" fill="none" transform="translate(0,-4)"/>`
+      )
+      parts.push(`<path d="${TORSO}" fill="${col}" ${sw}/>`)
+      parts.push(
+        `<path d="M100,186 a5,5 0 0,0 10,4 a5,5 0 0,0 10,0 a5,5 0 0,0 10,0 a5,5 0 0,0 10,-4" stroke="${CLOTH.blanc}" stroke-width="4" fill="none" stroke-linecap="round"/>`
+      )
+      parts.push(
+        `<path d="M120,206 L104,196 L104,216 Z M120,206 L136,196 L136,216 Z" fill="${light(col, 0.45)}" ${sw}/><circle cx="120" cy="206" r="4" fill="${FIXED.gold}" ${sw}/>`
+      )
+      parts.push(
+        `<rect x="82" y="232" width="76" height="7" rx="3" fill="${dark(col, 0.3)}"/><path d="${sparkle(146, 222, 4)}" fill="#fff" opacity=".9"/>`
+      )
+      break
+    }
+    case 'pilote':
+      // Combinaison de pilote : blanche, plastron et flancs de la couleur choisie
+      parts.push(
+        clipped(
+          FIXED.suit,
+          `<path d="M70,176 H170 V212 C150,204 90,204 70,212 Z" fill="${col}"/>` +
+            `<rect x="70" y="214" width="14" height="50" fill="${dark(col, 0.2)}"/><rect x="156" y="214" width="14" height="50" fill="${dark(col, 0.2)}"/>`
+        )
+      )
+      parts.push(
+        `<path d="M104,184 Q120,192 136,184 L134,176 Q120,184 106,176 Z" fill="${dark(col, 0.35)}" ${sw}/>`
+      )
+      parts.push(
+        `<rect x="108" y="212" width="24" height="18" rx="5" fill="${dark(FIXED.suit, 0.15)}" ${sw}/><circle cx="120" cy="221" r="4" fill="#4fd8e8" stroke="${INK}" stroke-width="1.5"/>`
+      )
+      parts.push(`<path d="M120,230 V252" stroke="${dark(FIXED.suit, 0.25)}" stroke-width="2"/>`)
+      break
     default:
       parts.push(`<path d="${TORSO}" fill="${col}" ${sw}/>`)
       parts.push(
@@ -809,6 +987,21 @@ function headwear(id: string, c: Ctx): string {
         `<path d="M178,86 L200,78 L196,96 Z M180,90 L198,106 L188,108 Z" fill="${FIXED.pirate}" ${sw}/>` +
         `<g fill="#fff" opacity=".85"><circle cx="90" cy="76" r="2.5"/><circle cx="110" cy="70" r="2.5"/><circle cx="130" cy="70" r="2.5"/><circle cx="150" cy="76" r="2.5"/></g>`
       )
+    case 'diademe':
+      // Diadème doré, une pierre au milieu
+      return (
+        `<path d="M72,80 C92,66 148,66 168,80" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+        `<path d="M72,80 C92,66 148,66 168,80" stroke="${FIXED.gold}" stroke-width="4" fill="none" stroke-linecap="round"/>` +
+        `<path d="M108,70 L120,50 L132,70 Z" fill="${FIXED.gold}" ${sw}/>` +
+        `<path d="M114,66 L120,56 L126,66 Z" fill="#ff5c9a"/><circle cx="96" cy="72" r="2.5" fill="#4fd8e8"/><circle cx="144" cy="72" r="2.5" fill="#4fd8e8"/>`
+      )
+    case 'antennes':
+      // Deux antennes à ressort, une boule au bout
+      return (
+        `<g fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"><path d="M100,54 C96,44 104,40 98,30 C94,22 100,18 96,10"/><path d="M140,54 C144,44 136,40 142,30 C146,22 140,18 144,10"/></g>` +
+        `<circle cx="96" cy="10" r="7" fill="${c.acc}" ${sw}/><circle cx="144" cy="10" r="7" fill="${c.acc}" ${sw}/>` +
+        `<circle cx="94" cy="8" r="2.2" fill="#fff" opacity=".8"/><circle cx="142" cy="8" r="2.2" fill="#fff" opacity=".8"/>`
+      )
     case 'cornes':
       return (
         `<path d="M88,58 C80,42 84,28 94,20 C94,34 100,46 106,54 Z" fill="#c8324a" ${sw}/>` +
@@ -830,6 +1023,20 @@ function glasses(id: string): string {
     case 'cache':
       // Cache-œil de pirate sur l'œil droit, sangle en travers
       return `<path d="M64,98 L176,114" stroke="${INK}" stroke-width="3"/><ellipse cx="143" cy="121" rx="15" ry="13" fill="${INK}"/><path d="M134,116 q6,-4 12,-2" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/>`
+    case 'pixel': {
+      // Lunettes pixel : des carrés noirs en escalier, un reflet blanc
+      const px = (x: number, y: number, w = 6, h = 6, fill = INK) =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`
+      return (
+        px(76, 110, 88, 6) +
+        px(80, 116, 30, 6) +
+        px(130, 116, 30, 6) +
+        px(86, 122, 18, 6) +
+        px(136, 122, 18, 6) +
+        px(86, 116, 6, 6, '#fff') +
+        px(136, 116, 6, 6, '#fff')
+      )
+    }
     case 'visiere':
       // Visière néon d'un seul tenant
       return `<rect x="74" y="107" width="92" height="26" rx="13" fill="#35c9dc" fill-opacity=".55" stroke="${INK}" stroke-width="3"/><path d="M84,114 H124" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>`
@@ -911,6 +1118,27 @@ function companion(id: string, c: Ctx): string {
         eye(47, 272, 2.3) +
         `<path d="M38,281 Q42,284 46,280" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
       break
+    case 'poussin':
+      body =
+        `<ellipse cx="46" cy="272" rx="17" ry="15" fill="#ffd84d" ${sw}/>` +
+        `<path d="M44,258 C40,250 46,246 48,252 C50,246 54,250 50,258" fill="#ffd84d" ${sw}/>` +
+        `<path d="M58,272 C66,268 68,276 60,280" fill="#ffc21a" ${sw}/>` +
+        eye(40, 268, 2.3) +
+        eye(52, 268, 2.3) +
+        `<path d="M43,274 L49,274 L46,279 Z" fill="#ff8a2a" stroke="${INK}" stroke-width="1.2"/>` +
+        `<path d="M38,287 l-3,3 M40,287 v4 M52,287 v4 M54,287 l3,3" stroke="#ff8a2a" stroke-width="2" stroke-linecap="round"/>`
+      break
+    case 'hibou':
+      body =
+        `<path d="M28,256 L30,240 L40,250 Z M64,256 L62,240 L52,250 Z" fill="#8a5a36" ${sw}/>` +
+        `<ellipse cx="46" cy="268" rx="19" ry="21" fill="#8a5a36" ${sw}/>` +
+        `<ellipse cx="46" cy="276" rx="11" ry="11" fill="#f2dcb8"/>` +
+        `<path d="M40,272 q2,2 4,0 M48,272 q2,2 4,0 M44,278 q2,2 4,0" stroke="#c8a77a" stroke-width="1.4" fill="none"/>` +
+        `<circle cx="39" cy="258" r="7.5" fill="#fff" ${sw}/><circle cx="53" cy="258" r="7.5" fill="#fff" ${sw}/>` +
+        eye(39, 258, 3.6) +
+        eye(53, 258, 3.6) +
+        `<path d="M43,264 L49,264 L46,270 Z" fill="#ffb03a" stroke="${INK}" stroke-width="1.2"/>`
+      break
     case 'pingouin':
       body =
         `<ellipse cx="46" cy="266" rx="18" ry="22" fill="#22203a" ${sw}/>` +
@@ -953,6 +1181,70 @@ function companion(id: string, c: Ctx): string {
   return `<g class="pz-pet">${body}</g>`
 }
 
+/** Où flottent les particules de l'effet, selon le cadrage */
+const AURA_SPOTS: Record<'corps' | 'buste', [number, number][]> = {
+  corps: [
+    [34, 70],
+    [206, 58],
+    [24, 160],
+    [214, 150],
+    [44, 226],
+    [200, 236],
+    [70, 24],
+    [176, 18],
+  ],
+  buste: [
+    [48, 60],
+    [192, 52],
+    [42, 150],
+    [198, 140],
+    [62, 204],
+    [182, 206],
+    [84, 22],
+    [160, 18],
+  ],
+}
+
+/** Une particule de l'effet, centrée sur (0,0) */
+function auraParticle(id: string, i: number): string {
+  switch (id) {
+    case 'etincelles':
+      return `<path d="${sparkle(0, 0, i % 2 ? 6 : 9)}" fill="#fff3b0" stroke="#ffcf5c" stroke-width="1"/>`
+    case 'notes':
+      return i % 2
+        ? `<path d="M-3,6 V-10 L9,-13 V3" stroke="${INK}" stroke-width="2.5" fill="none"/><ellipse cx="-6" cy="6" rx="4.5" ry="3.5" fill="#8f74ff" stroke="${INK}" stroke-width="1.5"/><ellipse cx="6" cy="3" rx="4.5" ry="3.5" fill="#8f74ff" stroke="${INK}" stroke-width="1.5"/>`
+        : `<path d="M2,6 V-12 C6,-8 10,-8 12,-4" stroke="${INK}" stroke-width="2.5" fill="none"/><ellipse cx="-2" cy="6" rx="5" ry="4" fill="#ff5c9a" stroke="${INK}" stroke-width="1.5"/>`
+    case 'coeurs':
+      return `<path d="M0,8 C-14,-2 -8,-12 0,-5 C8,-12 14,-2 0,8 Z" fill="${i % 2 ? '#ff5c9a' : '#ff8fc0'}" stroke="${INK}" stroke-width="1.5"/>`
+    case 'bulles':
+      return `<circle r="${i % 3 === 0 ? 9 : 6}" fill="#bfe9ff" fill-opacity=".35" stroke="#7fd3ff" stroke-width="1.8"/><circle cx="-2.5" cy="-2.5" r="2" fill="#fff" opacity=".9"/>`
+    case 'flammes':
+      return `<path d="M0,10 C-10,4 -6,-6 0,-14 C2,-6 10,-4 8,4 C6,9 3,10 0,10 Z" fill="#ff8a2a" stroke="${INK}" stroke-width="1.5"/><path d="M0,8 C-4,4 -2,-1 0,-5 C2,0 4,3 0,8 Z" fill="#ffd84d"/>`
+    case 'eclairs':
+      return `<path d="M3,-14 L-6,2 L0,2 L-3,14 L8,-3 L2,-3 Z" fill="#ffe14d" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`
+    case 'etoiles':
+      return `<path d="M0,-10 l3,6.5 7,1 -5,5 1.2,7 -6.2,-3.3 -6.2,3.3 1.2,-7 -5,-5 7,-1 Z" fill="#ffcf5c" stroke="${INK}" stroke-width="1.3"/>`
+    default:
+      return ''
+  }
+}
+
+/** L'effet animé autour du personnage (les mouvements sont dans Character.module.scss) */
+function aura(id: string, crop: Crop): string {
+  if (id === 'aucun' || crop === 'tete') return ''
+  const spots = AURA_SPOTS[crop]
+  return (
+    `<g class="pz-aura">` +
+    spots
+      .map(
+        ([x, y], i) =>
+          `<g transform="translate(${x},${y})"><g class="pz-p" style="animation-delay:${-(i * 0.37).toFixed(2)}s">${auraParticle(id, i)}</g></g>`
+      )
+      .join('') +
+    `</g>`
+  )
+}
+
 const VIEWBOX: Record<Crop, string> = {
   corps: '0 0 240 300',
   buste: '30 6 180 220',
@@ -992,6 +1284,8 @@ export function drawCharacter(
     acc,
     outfit: s.outfit,
     eyes: s.eyes,
+    brows: s.brows,
+    mouth: s.mouth,
     marks: s.marks,
     personality: personalityOf(s),
     expr: opts.expression ?? 'neutre',
@@ -1005,8 +1299,20 @@ export function drawCharacter(
   )
   p.push(
     `<defs><linearGradient id="${ids}-iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark(iris, 0.45)}"/><stop offset=".55" stop-color="${iris}"/><stop offset="1" stop-color="${light(iris, 0.45)}"/></linearGradient>` +
-      `<clipPath id="${ids}-head"><path d="${HEAD}"/></clipPath></defs>`
+      // Le volume : une peau éclairée d'en haut à gauche, des cheveux qui brillent au-dessus
+      `<radialGradient id="${ids}-skin" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="${light(skin, 0.16)}"/><stop offset=".65" stop-color="${skin}"/><stop offset="1" stop-color="${dark(skin, 0.1)}"/></radialGradient>` +
+      `<linearGradient id="${ids}-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light(hair, 0.18)}"/><stop offset=".5" stop-color="${hair}"/><stop offset="1" stop-color="${dark(hair, 0.14)}"/></linearGradient>` +
+      `<linearGradient id="${ids}-shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>` +
+      `<radialGradient id="${ids}-blush"><stop offset="0" stop-color="#ff6b9a" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b9a" stop-opacity="0"/></radialGradient>` +
+      `<clipPath id="${ids}-head"><path d="${HEAD}"/></clipPath>` +
+      `<clipPath id="${ids}-fringe"><path d="${FRINGE[hairStyle]}"/></clipPath>` +
+      `<clipPath id="${ids}-tshade"><path d="${TORSO}"/></clipPath></defs>`
   )
+  // L'effet autour du personnage, derrière lui (jamais sur une pastille)
+  if (crop !== 'tete') p.push(aura(auraOf(s), crop))
+  // Son ombre au sol
+  if (crop === 'corps')
+    p.push(`<ellipse cx="120" cy="289" rx="46" ry="6" fill="${INK}" opacity=".16"/>`)
   p.push('<g class="pz-body">')
   for (const d of EXTRA_BACK[hairStyle] || [])
     p.push(`<path d="${d}" fill="${dark(hair, 0.08)}" ${sw}/>`)
@@ -1016,42 +1322,56 @@ export function drawCharacter(
     )
   }
   if (hairStyle === 'queue') p.push(`<circle cx="152" cy="76" r="7" fill="${acc}" ${sw}/>`)
+  if (hairStyle === 'chignon')
+    p.push(`<rect x="106" y="46" width="28" height="8" rx="4" fill="${acc}" ${sw}/>`)
   p.push(`<path d="${BACK_HAIR[hairStyle]}" fill="${dark(hair, 0.12)}" ${sw}/>`)
   if (crop !== 'tete') p.push(capeBack(c))
   if (crop !== 'tete') {
     p.push(
-      `<rect x="100" y="246" width="17" height="32" rx="6" fill="${PANTS}" ${sw}/><rect x="123" y="246" width="17" height="32" rx="6" fill="${PANTS}" ${sw}/>`
+      `<rect x="100" y="246" width="17" height="32" rx="6" fill="${PANTS}" ${sw}/><rect x="123" y="246" width="17" height="32" rx="6" fill="${PANTS}" ${sw}/>` +
+        `<path d="M104,254 V272 M127,254 V272" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".14"/>`
     )
     p.push(
-      `<ellipse cx="107" cy="282" rx="14" ry="7" fill="${SHOES}" ${sw}/><ellipse cx="133" cy="282" rx="14" ry="7" fill="${SHOES}" ${sw}/>`
+      `<ellipse cx="107" cy="282" rx="14" ry="7" fill="${SHOES}" ${sw}/><ellipse cx="133" cy="282" rx="14" ry="7" fill="${SHOES}" ${sw}/>` +
+        // Semelles et lacets
+        `<path d="M94,285 Q107,290 120,285 M120,285 Q133,290 146,285" stroke="${dark(SHOES, 0.3)}" stroke-width="2" fill="none"/>` +
+        `<path d="M103,279 l5,-2 M104,283 l5,-2 M129,279 l5,-2 M130,283 l5,-2" stroke="${CLOTH.rose}" stroke-width="1.6" stroke-linecap="round"/>`
     )
   }
   // Bras levés : dessinés après les cheveux, sinon une chevelure longue les cache
   const raised = c.pose !== 'repos'
   if (!raised) p.push(arms(c))
   p.push(outfit(c))
+  // Le volume du buste : une lumière à gauche, une ombre à droite
+  p.push(`<path d="${TORSO}" clip-path="url(#${ids}-tshade)" fill="url(#${ids}-shade)"/>`)
   p.push(
     `<path d="M110,158 L110,184 Q120,190 130,184 L130,158 Z" fill="${dark(skin, 0.12)}" ${sw}/>`
   )
   p.push(
-    `<ellipse cx="63" cy="118" rx="8" ry="11" fill="${skin}" ${sw}/><ellipse cx="177" cy="118" rx="8" ry="11" fill="${skin}" ${sw}/>`
+    `<ellipse cx="63" cy="118" rx="8" ry="11" fill="${skin}" ${sw}/><ellipse cx="177" cy="118" rx="8" ry="11" fill="${skin}" ${sw}/>` +
+      `<path d="M62,112 q4,6 0,12 M178,112 q-4,6 0,12" stroke="${dark(skin, 0.3)}" stroke-width="2" fill="none" stroke-linecap="round"/>`
   )
-  p.push(`<path d="${HEAD}" fill="${skin}" ${sw}/>`)
+  p.push(`<path d="${HEAD}" fill="url(#${ids}-skin)" ${sw}/>`)
   // Ombre portée de la frange, gardée dans la tête
   p.push(
     `<g clip-path="url(#${ids}-head)"><path d="${FRINGE[hairStyle]}" transform="translate(0,7)" fill="${dark(skin, 0.16)}"/></g>`
   )
   p.push(
-    `<ellipse cx="84" cy="141" rx="10" ry="5" fill="#ff6b9a" opacity=".32"/><ellipse cx="156" cy="141" rx="10" ry="5" fill="#ff6b9a" opacity=".32"/>`
+    `<ellipse cx="84" cy="141" rx="13" ry="7" fill="url(#${ids}-blush)"/><ellipse cx="156" cy="141" rx="13" ry="7" fill="url(#${ids}-blush)"/>`
   )
   p.push(
     `<path d="M119,133 l2,4" stroke="${dark(skin, 0.3)}" stroke-width="2" stroke-linecap="round"/>`
   )
   p.push(marks(c))
   p.push(eyes(c))
-  p.push(mouth(c.expr, c.personality))
-  for (const d of SIDE_LOCKS[hairStyle] || []) p.push(`<path d="${d}" fill="${hair}" ${sw}/>`)
-  p.push(`<path d="${FRINGE[hairStyle]}" fill="${hair}" ${sw}/>`)
+  p.push(mouth(c))
+  for (const d of SIDE_LOCKS[hairStyle] || [])
+    p.push(`<path d="${d}" fill="url(#${ids}-hair)" ${sw}/>`)
+  p.push(`<path d="${FRINGE[hairStyle]}" fill="url(#${ids}-hair)" ${sw}/>`)
+  // Des mèches dessinées dans la frange
+  p.push(
+    `<g clip-path="url(#${ids}-fringe)" stroke="${dark(hair, 0.3)}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"><path d="M88,58 Q98,78 92,100"/><path d="M112,48 Q120,70 112,94"/><path d="M134,50 Q140,72 134,92"/><path d="M156,60 Q150,80 156,102"/></g>`
+  )
   p.push(
     `<path d="M82,62 C98,52 132,50 156,60" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".32"/>`
   )
