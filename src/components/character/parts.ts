@@ -53,10 +53,14 @@ export const CATCHPHRASES: Record<string, string> = {
   facile: 'Trop facile !',
   savais: 'Je le savais !',
   yatta: 'Yatta !',
+  bingo: 'Bingo !',
   eureka: 'Eurêka !',
   banzai: 'Banzaï !',
   sugoi: 'Sugoi !',
   ez: 'EZ.',
+  gg: 'GG !',
+  maestro: 'Maestro !',
+  suivant: 'Au suivant !',
   oreille: 'Quelle oreille !',
   prevu: 'Tout se passe comme prévu.',
 }
@@ -96,6 +100,8 @@ export const HAIR: Record<string, string> = {
   neige: '#ebe8f7',
   menthe: '#5fd39a',
   violet: '#9d7bff',
+  argent: '#c9cdd8',
+  corail: '#ff7f6e',
 }
 export const IRIS: Record<string, string> = {
   noisette: '#6b4a2f',
@@ -105,6 +111,8 @@ export const IRIS: Record<string, string> = {
   framboise: '#ff4f8b',
   rubis: '#e0303f',
   amethyste: '#9a5cff',
+  or: '#d9a520',
+  glace: '#7fdcf5',
 }
 export const CLOTH: Record<string, string> = {
   rose: '#ff5c9a',
@@ -115,6 +123,9 @@ export const CLOTH: Record<string, string> = {
   ambre: '#ffbf3c',
   vert: '#6fd67a',
   rouge: '#e5484d',
+  nuit: '#26223a',
+  menthe: '#5fd3a6',
+  corail: '#ff7f6e',
   invite: '#8d87a3',
 }
 const INK = '#24163a'
@@ -410,6 +421,11 @@ function marks(c: Ctx): string {
       return `<g stroke="${ink}" stroke-width="2.2" stroke-linecap="round" opacity=".85"><path d="M72,132 L90,135 M72,140 L90,140 M74,148 L90,144"/><path d="M168,132 L150,135 M168,140 L150,140 M166,148 L150,144"/></g>`
     case 'etoile':
       return `<path d="${sparkle(152, 140, 6)}" fill="#ff5c9a" stroke="${INK}" stroke-width="1"/>`
+    case 'paillettes':
+      return `<g fill="#ffcf5c" stroke="${INK}" stroke-width=".8"><path d="${sparkle(82, 140, 5)}"/><path d="${sparkle(92, 148, 3)}"/><path d="${sparkle(158, 140, 5)}"/><path d="${sparkle(148, 148, 3)}"/></g>`
+    case 'peinture':
+      // Deux traits sur chaque joue
+      return `<g stroke="#e5484d" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M74,134 L92,131 M76,143 L94,140"/><path d="M166,134 L148,131 M164,143 L146,140"/></g>`
     case 'joues':
       return `<g stroke="#ff4f86" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M78,140 l4,-5 M84,141 l4,-5 M90,142 l4,-5"/><path d="M146,142 l4,-5 M152,141 l4,-5 M158,140 l4,-5"/></g>`
     default:
@@ -431,6 +447,9 @@ const FIXED = {
   detective: '#2f4a8a',
   tie: '#e5484d',
   metal: '#c9cfdc',
+  leather: '#2a2630',
+  tux: '#1d1a2e',
+  petal: '#ff8fc0',
 }
 
 /** La manche suit la tenue */
@@ -449,6 +468,10 @@ function sleeveOf(c: Ctx): string {
       return FIXED.jacket
     case 'detective':
       return FIXED.detective
+    case 'rock':
+      return FIXED.leather
+    case 'gala':
+      return FIXED.tux
     default:
       return c.cloth
   }
@@ -621,6 +644,45 @@ function outfit(c: Ctx): string {
         `<path d="M120,192 L106,185 L106,199 Z M120,192 L134,185 L134,199 Z" fill="${FIXED.tie}" ${sw}/><circle cx="120" cy="192" r="3" fill="${dark(FIXED.tie, 0.2)}"/>`
       )
       break
+    case 'kimono':
+      // Col croisé blanc et large ceinture (obi)
+      parts.push(`<path d="${TORSO}" fill="${col}" ${sw}/>`)
+      parts.push(`<path d="M132,184 L104,236 L112,240 L138,190 Z" fill="${CLOTH.blanc}" ${sw}/>`)
+      parts.push(`<path d="M108,184 L124,214 L118,222 L102,192 Z" fill="${CLOTH.blanc}" ${sw}/>`)
+      parts.push(
+        `<rect x="80" y="224" width="80" height="16" rx="3" fill="${dark(col, 0.35)}" ${sw}/>`
+      )
+      parts.push(`<path d="M80,232 H160" stroke="${FIXED.sash}" stroke-width="2.5"/>`)
+      break
+    case 'rock':
+      // Blouson de cuir ouvert sur un t-shirt de la couleur choisie, clous aux épaules
+      parts.push(`<path d="${TORSO}" fill="${FIXED.leather}" ${sw}/>`)
+      parts.push(`<path d="M108,184 L132,184 L128,252 L112,252 Z" fill="${col}"/>`)
+      parts.push(
+        `<path d="M106,184 L116,212 L102,204 Z M134,184 L124,212 L138,204 Z" fill="${light(FIXED.leather, 0.12)}" ${sw}/>`
+      )
+      parts.push(
+        `<g fill="${FIXED.metal}"><circle cx="92" cy="194" r="2.2"/><circle cx="98" cy="190" r="2.2"/><circle cx="148" cy="194" r="2.2"/><circle cx="142" cy="190" r="2.2"/></g>`
+      )
+      parts.push(
+        `<path d="M112,226 V250 M128,226 V250" stroke="${FIXED.metal}" stroke-width="2" stroke-dasharray="2 2"/>`
+      )
+      break
+    case 'gala':
+      // Smoking : revers satinés, chemise blanche, nœud papillon et pochette
+      parts.push(`<path d="${TORSO}" fill="${FIXED.tux}" ${sw}/>`)
+      parts.push(`<path d="M106,184 L120,226 L134,184 Z" fill="${CLOTH.blanc}"/>`)
+      parts.push(
+        `<path d="M106,184 L116,222 L100,212 Z M134,184 L124,222 L140,212 Z" fill="${light(FIXED.tux, 0.18)}" ${sw}/>`
+      )
+      parts.push(
+        `<path d="M120,192 L107,186 L107,198 Z M120,192 L133,186 L133,198 Z" fill="${INK}"/><circle cx="120" cy="192" r="2.5" fill="${INK}"/>`
+      )
+      parts.push(`<path d="M140,214 L150,212 L148,220 Z" fill="${col}"/>`)
+      parts.push(
+        `<g fill="${light(FIXED.tux, 0.4)}"><circle cx="120" cy="208" r="1.6"/><circle cx="120" cy="216" r="1.6"/></g>`
+      )
+      break
     default:
       parts.push(`<path d="${TORSO}" fill="${col}" ${sw}/>`)
       parts.push(
@@ -716,6 +778,37 @@ function headwear(id: string, c: Ctx): string {
         `<path d="M90,58 C108,54 136,54 152,58 L154,64 C134,60 108,60 88,64 Z" fill="${FIXED.sash}"/>` +
         `<path d="${sparkle(134, 36, 6)}" fill="${FIXED.sash}"/>`
       )
+    case 'fleur':
+      return (
+        `<g fill="${FIXED.petal}" ${sw}>` +
+        [0, 72, 144, 216, 288]
+          .map(
+            (a) =>
+              `<circle cx="${(160 + Math.cos((a * Math.PI) / 180) * 8).toFixed(1)}" cy="${(60 + Math.sin((a * Math.PI) / 180) * 8).toFixed(1)}" r="6"/>`
+          )
+          .join('') +
+        `</g><circle cx="160" cy="60" r="4.5" fill="#ffcf5c" ${sw}/>`
+      )
+    case 'bonnet':
+      // Bonnet tricoté, revers et pompon
+      return (
+        `<path d="M62,90 C56,26 184,26 178,90 Z" fill="${c.acc}" ${sw}/>` +
+        `<path d="M92,44 V82 M120,36 V82 M148,44 V82" stroke="${dark(c.acc, 0.2)}" stroke-width="3" opacity=".6"/>` +
+        `<rect x="56" y="78" width="128" height="18" rx="9" fill="${dark(c.acc, 0.18)}" ${sw}/>` +
+        `<circle cx="120" cy="28" r="12" fill="${CLOTH.blanc}" ${sw}/>`
+      )
+    case 'lapin':
+      return (
+        `<g ${sw}><ellipse cx="98" cy="32" rx="11" ry="30" transform="rotate(-14 98 32)" fill="#fbf7f0"/><ellipse cx="142" cy="32" rx="11" ry="30" transform="rotate(14 142 32)" fill="#fbf7f0"/></g>` +
+        `<ellipse cx="98" cy="34" rx="5" ry="20" transform="rotate(-14 98 34)" fill="#ff9cc3"/><ellipse cx="142" cy="34" rx="5" ry="20" transform="rotate(14 142 34)" fill="#ff9cc3"/>`
+      )
+    case 'bandana':
+      // Bandana noué derrière la tête, à pois
+      return (
+        `<path d="M60,84 C80,58 160,58 180,84 L180,92 C158,78 82,78 60,92 Z" fill="${FIXED.pirate}" ${sw}/>` +
+        `<path d="M178,86 L200,78 L196,96 Z M180,90 L198,106 L188,108 Z" fill="${FIXED.pirate}" ${sw}/>` +
+        `<g fill="#fff" opacity=".85"><circle cx="90" cy="76" r="2.5"/><circle cx="110" cy="70" r="2.5"/><circle cx="130" cy="70" r="2.5"/><circle cx="150" cy="76" r="2.5"/></g>`
+      )
     case 'cornes':
       return (
         `<path d="M88,58 C80,42 84,28 94,20 C94,34 100,46 106,54 Z" fill="#c8324a" ${sw}/>` +
@@ -732,6 +825,14 @@ function glasses(id: string): string {
       return `<g fill="#bfe9ff" fill-opacity=".18" stroke="${INK}" stroke-width="3"><circle cx="97" cy="121" r="16"/><circle cx="143" cy="121" r="16"/></g><path d="M113,119 Q120,114 127,119" stroke="${INK}" stroke-width="3" fill="none"/>`
     case 'soleil':
       return `<g fill="${INK}" stroke="${INK}" stroke-width="3"><rect x="79" y="110" width="34" height="22" rx="9"/><rect x="127" y="110" width="34" height="22" rx="9"/></g><path d="M113,118 H127" stroke="${INK}" stroke-width="3"/><path d="M86,116 l10,-3 M134,116 l10,-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`
+    case 'coeur':
+      return `<g fill="#ff4f8b" fill-opacity=".85" stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path d="M97,130 C79,120 86,106 97,115 C108,106 115,120 97,130 Z"/><path d="M143,130 C125,120 132,106 143,115 C154,106 161,120 143,130 Z"/></g><path d="M112,118 Q120,113 128,118" stroke="${INK}" stroke-width="3" fill="none"/>`
+    case 'cache':
+      // Cache-œil de pirate sur l'œil droit, sangle en travers
+      return `<path d="M64,98 L176,114" stroke="${INK}" stroke-width="3"/><ellipse cx="143" cy="121" rx="15" ry="13" fill="${INK}"/><path d="M134,116 q6,-4 12,-2" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/>`
+    case 'visiere':
+      // Visière néon d'un seul tenant
+      return `<rect x="74" y="107" width="92" height="26" rx="13" fill="#35c9dc" fill-opacity=".55" stroke="${INK}" stroke-width="3"/><path d="M84,114 H124" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>`
     case 'monocle':
       return `<circle cx="143" cy="121" r="16" fill="#bfe9ff" fill-opacity=".18" stroke="#ffcf5c" stroke-width="3.5"/><path d="M158,128 C166,150 160,170 152,186" stroke="#ffcf5c" stroke-width="2" fill="none" stroke-dasharray="3 3"/>`
     case 'stratege':
@@ -800,6 +901,32 @@ function companion(id: string, c: Ctx): string {
         eye(38, 247, 2.3) +
         eye(50, 247, 2.3) +
         `<circle cx="44" cy="255" r="2" fill="${INK}"/>`
+      break
+    case 'note':
+      // Une croche vivante, la musique en personne
+      body =
+        `<path d="M52,276 V232 C60,238 70,240 72,252 C66,246 60,246 56,246 V276" fill="#8f74ff" ${sw}/>` +
+        `<ellipse cx="42" cy="276" rx="14" ry="10" transform="rotate(-18 42 276)" fill="#8f74ff" ${sw}/>` +
+        eye(37, 274, 2.3) +
+        eye(47, 272, 2.3) +
+        `<path d="M38,281 Q42,284 46,280" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+      break
+    case 'pingouin':
+      body =
+        `<ellipse cx="46" cy="266" rx="18" ry="22" fill="#22203a" ${sw}/>` +
+        `<ellipse cx="46" cy="272" rx="11" ry="15" fill="#fff"/>` +
+        eye(40, 256, 2.3) +
+        eye(52, 256, 2.3) +
+        `<path d="M42,262 L50,262 L46,268 Z" fill="#ffb03a" stroke="${INK}" stroke-width="1.2"/>` +
+        `<ellipse cx="38" cy="288" rx="6" ry="3" fill="#ffb03a" ${sw}/><ellipse cx="54" cy="288" rx="6" ry="3" fill="#ffb03a" ${sw}/>`
+      break
+    case 'vinyle':
+      body =
+        `<circle cx="46" cy="266" r="20" fill="#1a1726" ${sw}/>` +
+        `<circle cx="46" cy="266" r="15" fill="none" stroke="#3a3550" stroke-width="1.5"/><circle cx="46" cy="266" r="11" fill="none" stroke="#3a3550" stroke-width="1.5"/>` +
+        `<circle cx="46" cy="266" r="7" fill="#ff5c9a"/><circle cx="46" cy="266" r="1.6" fill="#1a1726"/>` +
+        `<circle cx="38" cy="256" r="3.4" fill="#fff"/><circle cx="54" cy="256" r="3.4" fill="#fff"/><circle cx="38.6" cy="256.6" r="1.8" fill="${INK}"/><circle cx="54.6" cy="256.6" r="1.8" fill="${INK}"/>` +
+        `<ellipse cx="38" cy="288" rx="5" ry="2.5" fill="${INK}"/><ellipse cx="54" cy="288" rx="5" ry="2.5" fill="${INK}"/>`
       break
     case 'robot':
       body =
