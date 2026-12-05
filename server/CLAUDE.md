@@ -11,7 +11,7 @@
 ## Événements Socket.IO
 
 - Client → serveur (phase 7 : `deviceSecret` facultatif sur `room:create|join|rejoin`, `difficulty` sur `room:settings` et `game:start`) : `room:create|join|rejoin|leave|settings|sound-check|kick|team`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next|media-error|pause|resume|reveal-now`, `screen:hello|pair|rejoin|unpair`.
-- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined|kicked`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|paused|resumed|animator-answer`, `screen:code|paired|paired-ok|released`, `account:progress` (au seul joueur, fin de partie).
+- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined|kicked|taken-over`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|paused|resumed|animator-answer`, `screen:code|paired|paired-ok|released`, `account:progress` (au seul joueur, fin de partie).
 - Toute modification d'un nom ou d'un payload doit être répercutée côté client (`src/pages/GamePage/Game.tsx`, `src/hooks/useRoomSocket.ts`) : il n'y a pas de types partagés.
 
 ## Cycle d'une question
@@ -98,6 +98,7 @@ Révision de Q-01 (2026-12-04, demande du propriétaire) : un salon est **privé
 ## Pièges
 
 - La plupart des handlers retrouvent le joueur par **socketId** ; après `disconnect` il vaut `null` jusqu'au `room:rejoin` du client.
+- Robustesse (audit du 2026-12-05, `handlers/stability.test.mjs`) : grâce d'un joueur déconnecté de 20 s au salon et **60 s en partie** (`graceMsFor`, `IOZYTEST_GRACE_MS` / `IOZYTEST_GAME_GRACE_MS`), callback sous `safeTimerCallback`. Après un départ ou une déconnexion en devinette, `maybeEndGuessPhase` révèle si les restants ont tous fini (rapidité) ou tous voté « Passer ». `game:next { questionIndex? }` est ignoré si l'index n'est plus celui en cours (double clic). Un `room:join|rejoin` qui reprend un joueur depuis un autre socket envoie `room:taken-over { roomCode }` à l'ancien et le sort du canal (le client revient à l'accueil).
 - `readyPlayers` et `skipVotes` sont des `Set` : convertir avant toute sérialisation (`getRoomState`). `game.guesses` (essais, réponses comprises) ne sort jamais : `getPublicGame` le retire et expose `foundPlayers`.
 - Salon (phase 4) : codes de 6 caractères tirés dans `ROOM_CODE_ALPHABET` (sans 0/O, 1/I), uniques (`generateRoomCode(exists)`) ; `room:join` met le code en majuscules (`normalizeRoomCodeInput`). `GET /api/rooms/:code` rend un aperçu public (`getRoomPreview` : hôte, noms et avatars, phase, réglages ; jamais d'identifiant) pour la page d'invitation, 404 sinon. `room:kick` (hôte seul, jamais lui-même) retire le joueur, lui envoie `room:kicked` et l'inscrit dans `room.kickedPlayerIds` : un `room:join` ultérieur est refusé (`KICKED`).
 - Test du son (A-14) : `room:sound-check` pose `player.soundChecked` (exposé par `toPublicPlayer`).

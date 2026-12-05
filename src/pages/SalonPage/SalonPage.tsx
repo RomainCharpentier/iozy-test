@@ -63,9 +63,18 @@ export default function SalonPage() {
       toast('L’hôte t’a retiré du salon.')
       navigate('/', { replace: true })
     }
+    // Le même joueur a repris la partie dans un autre onglet : celui-ci s'efface. La reprise
+    // (partagée entre onglets) reste à l'autre, qui joue.
+    const handleTakenOver = () => {
+      clearGameState()
+      toast('Cette partie continue dans un autre onglet.')
+      navigate('/', { replace: true })
+    }
     socket.on('room:kicked', handleKicked)
+    socket.on('room:taken-over', handleTakenOver)
     return () => {
       socket.off('room:kicked', handleKicked)
+      socket.off('room:taken-over', handleTakenOver)
     }
   }, [clearGameState, navigate])
 

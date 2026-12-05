@@ -28,11 +28,12 @@ import {
 } from '../domain/room.js';
 import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
-import { maybeStartQuestion, syncPlayerToGame } from './gameHandlers.js';
+import { maybeStartQuestion, maybeEndGuessPhase, syncPlayerToGame } from './gameHandlers.js';
 import { releaseScreenOfClosedRoom } from './screenHandlers.js';
 import { normalizeRules, CLASSIC_RULES } from '../domain/round.js';
 import {
   withPayload,
+  safeTimerCallback,
   sendInvalidPayload,
   isValidRoomCode,
   isValidPlayerId,
@@ -48,6 +49,28 @@ import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/ide
 import { lookupAccount } from './accountHandlers.js';
 import { emptyProgress, isBaseAllowed, isGatedBase } from '../domain/progress.js';
 import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS } from '../domain/teams.js';
+
+/**
+ * Délai avant de retirer un joueur déconnecté : 20 s au salon, 60 s en partie (un téléphone
+ * qui se verrouille le temps d'un extrait garde sa place et son score). Réglable pour les
+ * tests par `IOZYTEST_GRACE_MS` et `IOZYTEST_GAME_GRACE_MS`.
+ */
+const LOBBY_GRACE_MS = Number(process.env.IOZYTEST_GRACE_MS ?? 20_000);
+const GAME_GRACE_MS = Number(process.env.IOZYTEST_GAME_GRACE_MS ?? 60_000);
+function graceMsFor(room) {
+  return room?.gameState === 'playing' ? GAME_GRACE_MS : LOBBY_GRACE_MS;
+}
+
+/**
+ * Un autre onglet (même playerId, même jeton) reprend ce joueur : l'ancien est prévenu et
+ * sort du canal, au lieu de continuer à afficher une partie où ses actions sont ignorées.
+ */
+function releasePreviousSocket(io, room, player, newSocketId) {
+  const previous = player?.socketId;
+  if (!previous || previous === newSocketId) return;
+  io.to(previous).emit('room:taken-over', { roomCode: room.code });
+  io.in?.(previous)?.socketsLeave?.(room.code);
+}
 
 /**
  * Envoie l'état de la room à tous les clients
@@ -202,6 +225,7 @@ export function setupRoomHandlers(socket, io) {
       }
       // Reconnecter le joueur. Le nom n'est remplacé que par un nom explicite non vide
       // (jamais par le défaut « Joueur ») ; idem pour l'avatar, remplacé seulement s'il est valide
+      releasePreviousSocket(io, room, existingPlayer, socket.id);
       reconnectPlayer(room, playerId, socket.id);
       const explicitName = normalizePlayerName(playerName, null);
       if (explicitName) existingPlayer.name = explicitName;
@@ -293,6 +317,7 @@ export function setupRoomHandlers(socket, io) {
 
 
     // Reconnecter le joueur
+    releasePreviousSocket(io, room, existingPlayer, socket.id);
     reconnectPlayer(room, playerId, socket.id);
     bindIdentity(room, existingPlayer, deviceSecret, existingPlayer.avatar);
     roomRepository.cancelGracePeriod(roomCode, playerId);
@@ -489,8 +514,10 @@ export function setupRoomHandlers(socket, io) {
     } else {
       roomRepository.update(roomCode, room);
       broadcastRoomState(io, roomCode, room);
-      // Les joueurs restants attendaient peut-être seulement celui-ci pour démarrer
+      // Les joueurs restants attendaient peut-être seulement celui-ci pour démarrer,
+      // ou pour révéler (tous les autres ont fini ou voté « Passer »)
       maybeStartQuestion(io, roomCode, room);
+      maybeEndGuessPhase(io, roomCode, room);
     }
   }));
 
@@ -511,7 +538,7 @@ export function setupRoomHandlers(socket, io) {
       roomRepository.update(roomCode, room);
       
       // Démarrer le grace period
-      roomRepository.startGracePeriod(roomCode, playerId, () => {
+      roomRepository.startGracePeriod(roomCode, playerId, safeTimerCallback('grace', () => {
         // Grace period expirée - supprimer le joueur
         const currentRoom = roomRepository.get(roomCode);
         if (!currentRoom) return;
@@ -532,14 +559,16 @@ export function setupRoomHandlers(socket, io) {
             roomRepository.update(roomCode, currentRoom);
             broadcastRoomState(io, roomCode, currentRoom);
             maybeStartQuestion(io, roomCode, currentRoom);
+            maybeEndGuessPhase(io, roomCode, currentRoom);
           }
         }
-      }, 20000); // 20 secondes de grace period
+      }), graceMsFor(room));
       
       // Broadcast immédiat de l'état (joueur déconnecté)
       broadcastRoomState(io, roomCode, room);
-      // Un joueur déconnecté ne bloque pas le départ : les autres sont peut-être tous prêts
+      // Un joueur déconnecté ne bloque ni le départ ni la révélation
       maybeStartQuestion(io, roomCode, room);
+      maybeEndGuessPhase(io, roomCode, room);
     });
   });
 }

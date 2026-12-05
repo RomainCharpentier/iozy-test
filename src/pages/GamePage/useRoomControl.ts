@@ -61,11 +61,9 @@ export function useRoomControl({
       if (state.settings) setTeams(state.settings.teams ?? 0)
       if (state.teamScores !== undefined) setTeamScores(state.teamScores ?? null)
       const me = state.players?.find((p) => p.id === playerId)
-      if (me) {
-        setIsAnimator(
-          me.isAnimator === true || (me.isHost === true && state.settings?.hostPlays === false)
-        )
-      }
+      // Le serveur pose isAnimator (au réglage et au départ de chaque partie) : un hôte qui
+      // reprend la main en cours de partie reste joueur, même si « J'anime » était réglé
+      if (me) setIsAnimator(me.isAnimator === true)
     }
     const handlePaused = ({ reason }: { reason: PauseReason }) =>
       setPause({ reason, since: Date.now() })
@@ -122,7 +120,10 @@ export function useRoomControl({
       emit('game:resume')
     },
     revealNow: () => emit('game:reveal-now'),
-    nextQuestion: () => emit('game:next'),
+    /** Question suivante ; l'index évite qu'un double clic saute un extrait */
+    nextQuestion: (questionIndex?: number) => {
+      if (roomCode) getSocket()?.emit('game:next', { roomCode, questionIndex })
+    },
   }
 }
 

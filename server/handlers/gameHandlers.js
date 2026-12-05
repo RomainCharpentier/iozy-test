@@ -2,7 +2,7 @@
  * Gestionnaires d'événements Socket.io pour le jeu
  */
 
-import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator } from '../domain/room.js';
+import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator, playingPlayers } from '../domain/room.js';
 import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getCorrectFields } from '../domain/game.js';
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
@@ -290,6 +290,20 @@ function scheduleRevealTimer(io, roomCode, room, delayMs) {
 }
 
 /** Question suivante, ou fin de partie */
+/**
+ * Un joueur part ou se déconnecte pendant la devinette : si ceux qui restent ont tous fini
+ * (rapidité) ou tous voté « Passer », on révèle sans attendre la fin du chrono.
+ */
+export function maybeEndGuessPhase(io, roomCode, room) {
+  const game = room?.game;
+  if (!game || room.gameState !== 'playing' || room.pause || !game.startedAt) return;
+  if (game.validatedAnswers?._validated === true) return;
+  const connected = playingPlayers(room.players).filter(p => p.connected !== false);
+  if (connected.length === 0) return;
+  const allVoted = connected.every(p => game.skipVotes?.has(p.id));
+  if (allVoted || everyoneDone(room)) endGuessPhase(io, roomCode, room);
+}
+
 export function advanceQuestion(io, roomCode, room) {
   if (!room || room.gameState !== 'playing') return;
   if (room.pause) return;
@@ -937,8 +951,8 @@ export function setupGameHandlers(socket, io) {
     }
   }));
 
-  socket.on('game:next', withPayload(socket, 'game:next', ({ roomCode }) => {
-    if (!isValidRoomCode(roomCode)) {
+  socket.on('game:next', withPayload(socket, 'game:next', ({ roomCode, questionIndex }) => {
+    if (!isValidRoomCode(roomCode) || (questionIndex !== undefined && (!Number.isInteger(questionIndex) || questionIndex < 0))) {
       sendInvalidPayload(socket);
       return;
     }
@@ -951,6 +965,8 @@ export function setupGameHandlers(socket, io) {
       return;
     }
     if (room.gameState !== 'playing' || !room.game || room.pause) return;
+    // Double clic : le second « Suivant » vise une question déjà passée, il ne saute rien
+    if (questionIndex !== undefined && questionIndex !== room.game.questionIndex) return;
 
     // Question suivante tout de suite, quelle que soit la règle (outil d'hôte et
     // d'animateur ; à la révélation, le « Suivant » d'un hôte joueur peut aussi passer

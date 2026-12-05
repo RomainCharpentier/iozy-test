@@ -152,6 +152,8 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   const gameDurationMsRef = useRef<number | null>(null)
   const revealStartTimeRef = useRef<number | null>(null) // Pour sync serveur (multi)
   const gameEndedRef = useRef<boolean>(false)
+  // « Rejouer » envoyé, en attente du game:start (ou d'un refus) du serveur
+  const restartPendingRef = useRef(false)
   const successSoundPlayedRef = useRef<boolean>(false) // Pour éviter que le son de fin joue plusieurs fois
   const lastSkipVoteTimeRef = useRef<number>(0) // Pour le debounce
   const [waitingForGo, setWaitingForGo] = useState<boolean>(true)
@@ -770,6 +772,8 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
         gameEndedRef.current = true
         clearGoFallback()
         setShowScore(true)
+        // Rechargé sur l'écran de fin : sans ça, le rendu reste sur « En attente du démarrage »
+        setGameStarted(true)
         clearTimerInterval()
       } else {
         clearTimerInterval()
@@ -788,6 +792,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
       startedAt?: number
       durationMs?: number
     }) => {
+      restartPendingRef.current = false
       // Un game:start reçu après la fin d'une partie est forcément une nouvelle partie
       // (« Rejouer » / « Changer les thèmes » de l'hôte). Ne pas compter sur un changement
       // de la liste des questions : le nouveau tirage peut être identique à l'ancien.
@@ -927,6 +932,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     // Repli room:join (joueur inconnu du serveur ou room:rejoin sans réponse), émis une seule fois.
     // Toujours avec le vrai nom : sans nom connu, on n'en envoie pas (le serveur garde le nom
     // d'un joueur existant et n'applique son défaut qu'à un nouveau joueur).
+    // Remis à zéro à chaque entrée réussie : une seconde coupure longue a droit à son repli
     let joinFallbackSent = false
     const emitJoinFallback = () => {
       if (joinFallbackSent) return
@@ -960,6 +966,18 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
           'NETWORK_ERROR',
           'INVALID_SESSION',
         ]
+        // « Rejouer » ou « Changer les thèmes » refusé : l'écran de fin reste, avec la raison
+        const restartErrors = [
+          'TEAMS_UNBALANCED',
+          'NO_QUESTIONS',
+          'BANK_UNAVAILABLE',
+          'UNAUTHORIZED',
+        ]
+        if (restartPendingRef.current && restartErrors.includes(code)) {
+          restartPendingRef.current = false
+          toast.error(message || 'Impossible de relancer la partie')
+          return
+        }
         if (code === 'ROOM_NOT_FOUND' || code === 'INVALID_SESSION') {
           // Plus rien n'arrivera pour ce salon (serveur redémarré, salon fermé) :
           // écran explicite avec retour à l'accueil plutôt qu'une attente infinie
@@ -1192,6 +1210,9 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     // serveur les ignore (joueur retrouvé par socketId). On renvoie donc la réponse en cours
     // tant que la question n'est pas validée.
     const handleRejoined = () => {
+      joinFallbackSent = false
+      // Un « Rejouer » parti pendant la coupure a pu se perdre : le bouton refonctionne
+      restartPendingRef.current = false
       setConnectionLost(false)
       resendReadyIfLoaded()
       if (phaseRef.current !== 'guess') return
@@ -1223,11 +1244,14 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
 
     // Jeton de session délivré si le fallback room:join crée le joueur
     const handleSessionToken = ({ sessionToken }: { sessionToken?: string } = {}) => {
+      joinFallbackSent = false
       setSessionToken(roomCode, sessionToken)
     }
     socket.on('room:joined', handleSessionToken)
 
+    let joinTimeout: ReturnType<typeof setTimeout> | undefined
     const handleRoomJoinedOrRejoined = () => {
+      clearTimeout(joinTimeout)
       if (!hasJoinedRoom) {
         hasJoinedRoom = true
         // Demander l'état actuel du jeu une fois qu'on est sûr d'être dans la room
@@ -1248,17 +1272,9 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
 
     // Timeout de sécurité : si on ne reçoit pas room:joined/rejoined après 2 secondes,
     // essayer room:join (peut-être que le joueur n'a jamais rejoint)
-    const joinTimeout = setTimeout(() => {
+    joinTimeout = setTimeout(() => {
       if (!hasJoinedRoom) emitJoinFallback()
     }, 2000)
-
-    // Nettoyer le timeout si on reçoit room:joined/rejoined
-    socket.once('room:joined', () => {
-      clearTimeout(joinTimeout)
-    })
-    socket.once('room:rejoined', () => {
-      clearTimeout(joinTimeout)
-    })
 
     return () => {
       socket.off('room:state', handleRoomState)
@@ -1360,17 +1376,13 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     successSoundPlayedRef.current = true
   }, [])
 
+  // « Rejouer » : l'écran de fin reste jusqu'au game:start du serveur (qui remet tout à zéro,
+  // voir handleGameStarted) ; un refus (équipes, banque) s'affiche sans bloquer la salle
   const handleRestart = () => {
-    resetGameState()
-    gameInstanceKeyRef.current += 1
-
-    if (roomCode) {
-      const socket = getSocket()
-      if (socket) {
-        socket.emit('game:restart', { roomCode })
-        setGameStarted(false)
-      }
-    }
+    const socket = getSocket()
+    if (!roomCode || !socket || restartPendingRef.current) return
+    restartPendingRef.current = true
+    socket.emit('game:restart', { roomCode })
   }
 
   // « Changer les thèmes » (écran de fin, hôte) : la popup s'ouvre par-dessus l'écran de fin
@@ -1384,24 +1396,17 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     questionCount: number
   ) => {
     setShowSettingsPopup(false)
-    // Même remise à zéro que « Rejouer » : sans elle, gameEndedRef resterait à true
-    // si le nouveau tirage avait les mêmes questions (game:go ignoré)
-    resetGameState()
-    gameInstanceKeyRef.current += 1
-
-    if (roomCode) {
-      const socket = getSocket()
-      if (socket) {
-        // Le serveur tire les extraits des nouveaux thèmes dans la banque (F-02)
-        socket.emit('game:restart-with-categories', {
-          roomCode,
-          categories: newCategories,
-          defaultTimeLimit: timeLimit,
-          questionCount: questionCount,
-        })
-        setGameStarted(false)
-      }
-    }
+    // Comme « Rejouer » : l'écran de fin reste jusqu'au game:start du serveur
+    const socket = getSocket()
+    if (!roomCode || !socket || restartPendingRef.current) return
+    restartPendingRef.current = true
+    // Le serveur tire les extraits des nouveaux thèmes dans la banque (F-02)
+    socket.emit('game:restart-with-categories', {
+      roomCode,
+      categories: newCategories,
+      defaultTimeLimit: timeLimit,
+      questionCount: questionCount,
+    })
   }
 
   const getCurrentTimeLimit = (): number => {
@@ -1545,7 +1550,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 onPause={control.pauseGame}
                 onResume={control.resumeGame}
                 onReveal={control.revealNow}
-                onNext={control.nextQuestion}
+                onNext={() => control.nextQuestion(currentQuestionIndexRef.current)}
                 onReady={handleMediaReady}
                 onStart={handleMediaStart}
               />
