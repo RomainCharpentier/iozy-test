@@ -7,7 +7,7 @@ import type { TeamStanding } from '@/lib/game/teams'
 interface EndScreenProps {
   /** Règle « rapidité » : le score est en points, pas « N / extraits » */
   pointsMode?: boolean
-  /** En ligne : récapitulatif, soirée, contestations (phase 3) */
+  /** En ligne : récapitulatif et soirée (phase 3) */
   end?: EndOfGameData
   /** Chrono de la partie : sert à retrouver le départ joué de chaque extrait */
   defaultTimeLimit?: number

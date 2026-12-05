@@ -47,9 +47,3 @@ export function sanitizeQuestionAliases(question) {
   const clean = cleanAliases(aliases, question.answer);
   return clean.length > 0 ? { ...rest, aliases: clean } : rest;
 }
-
-/** Copie de la question avec un alias de plus (s'il est nouveau) */
-export function withAlias(question, alias) {
-  const aliases = cleanAliases([...(question.aliases || []), alias], question.answer);
-  return { ...question, aliases };
-}

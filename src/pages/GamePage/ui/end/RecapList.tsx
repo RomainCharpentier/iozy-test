@@ -5,7 +5,6 @@ import {
   describeFields,
   fastestOf,
   selfResultOf,
-  type Contest,
   type GameRecap,
   type RecapRound,
 } from '@/lib/game/recap'
@@ -20,44 +19,31 @@ interface PlayerLike {
   look?: PlayerLook | null
 }
 
-const CONTEST_STATUS: Record<Contest['status'], string> = {
-  pending: 'proposé à l’hôte',
-  accepted: 'accepté pour la soirée',
-  rejected: 'refusé par l’hôte',
-}
-
 /**
  * « Les N extraits » (A-04) : pour chaque extrait joué, la réponse et ses champs, qui l'a
  * trouvé, le plus rapide, ce que le joueur local a fait, et « Réécouter » au même départ.
- * Un extrait raté avec une réponse écrite se conteste (A-02).
  */
 export default function RecapList({
   recap,
   players,
   selfId,
-  contests,
   replayingIndex,
   replayPlayer,
   onReplay,
-  onContest,
 }: {
   recap: GameRecap
   players: PlayerLike[]
   selfId: string
-  contests: Contest[]
   replayingIndex: number | null
   /** Le lecteur « Réécouter », déplié sous l'extrait en cours de réécoute */
   replayPlayer?: ReactNode
   onReplay: (round: RecapRound | null) => void
-  onContest: (questionIndex: number) => void
 }) {
   const [onlyMissed, setOnlyMissed] = useState(false)
   const speed = recap.mode === 'speed'
   const missedCount = recap.rounds.filter((r) => !r.found.includes(selfId)).length
   const rounds = onlyMissed ? recap.rounds.filter((r) => !r.found.includes(selfId)) : recap.rounds
   const playerOf = (id: string): PlayerLike => players.find((p) => p.id === id) ?? { id, name: '?' }
-  const myContest = (index: number) =>
-    contests.find((c) => c.questionIndex === index && c.playerId === selfId)
   const notPlayed = recap.totalQuestions - recap.rounds.length
 
   return (
@@ -111,7 +97,6 @@ export default function RecapList({
               const thumbnail = getYouTubeThumbnailFromUrl(round.mediaUrl)
               const fastest = fastestOf(round)
               const self = selfResultOf(round, selfId)
-              const contest = myContest(round.index)
               const details = describeFields(round.fields)
               const playing = replayingIndex === round.index
               return (
@@ -174,24 +159,8 @@ export default function RecapList({
                       )}
                       {self.kind === 'silent' && <span className={styles.pill}>passé</span>}
                       {self.kind === 'missed' && (
-                        <span className={styles.missed}>
-                          <span className={`${styles.pill} ${styles.pillMissed}`}>
-                            raté · « {self.text} »
-                          </span>
-                          {contest ? (
-                            <span className={styles.contestStatus} data-status={contest.status}>
-                              {CONTEST_STATUS[contest.status]}
-                            </span>
-                          ) : (
-                            <button
-                              type="button"
-                              className={styles.linkButton}
-                              onClick={() => onContest(round.index)}
-                              title="L’hôte reçoit ta demande ; s’il l’accepte, ton écriture compte pour le reste de la soirée. Les points de cette partie ne changent pas."
-                            >
-                              Ma réponse aurait dû compter
-                            </button>
-                          )}
+                        <span className={`${styles.pill} ${styles.pillMissed}`}>
+                          raté · « {self.text} »
                         </span>
                       )}
                     </td>

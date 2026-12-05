@@ -9,7 +9,6 @@ import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
 import { isSpeedRound, totalizeSpeedRound } from './round.js';
 import { buildRecap, recordEvening, recordRound } from './recap.js';
-import { applyEveningAliases } from './contest.js';
 import { refreshAnimators, isAnimator, playingPlayers } from './room.js';
 import { questionKey } from './bank.js';
 import { rankOf } from './difficulty.js';
@@ -29,11 +28,10 @@ export const QUESTION_TRANSITION_MS = 3000;
  * - Sinon : tirage aléatoire de `questionCount` questions dans le pool (dédupliqué).
  * Le pool complet (avec les réponses) reste côté serveur pour les « Rejouer ».
  */
-/** Nouvelle partie : l'historique, le récapitulatif et les contestations repartent de zéro */
+/** Nouvelle partie : l'historique et le récapitulatif repartent de zéro */
 function resetGameMemory(room) {
     room.roundHistory = [];
     room.lastRecap = null;
-    room.contests = [];
     // Nouvelle partie : plus de pause (F-05), rôle de l'hôte fixé pour la partie (DR-10)
     room.pause = null;
     refreshAnimators(room);
@@ -51,7 +49,7 @@ function drawPriority(room) {
 }
 
 function setQuestionPool(room, questions, questionCount, previous = []) {
-    const pool = applyEveningAliases(room, dedupeQuestions(questions));
+    const pool = dedupeQuestions(questions);
     room.questionPool = pool;
     resetGameMemory(room);
     const selection = questionCount == null ? pool : drawQuestions(pool, questionCount, { previous, priority: drawPriority(room) });

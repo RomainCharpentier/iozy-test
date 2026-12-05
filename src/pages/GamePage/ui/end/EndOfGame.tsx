@@ -7,7 +7,6 @@ import EveningPanel from '@/pages/GamePage/ui/end/EveningPanel'
 import MomentsPanel from '@/pages/GamePage/ui/end/MomentsPanel'
 import ProgressPanel from '@/pages/GamePage/ui/end/ProgressPanel'
 import RecapList from '@/pages/GamePage/ui/end/RecapList'
-import ContestsPanel from '@/pages/GamePage/ui/end/ContestsPanel'
 import ReplayPlayer from '@/pages/GamePage/ui/end/ReplayPlayer'
 import { momentsOf, replayStartOf, type RecapRound } from '@/lib/game/recap'
 import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
@@ -33,7 +32,6 @@ export default function EndOfGame({
   const selfTeam = podium.players.find((p) => p.id === podium.selfId)?.team ?? null
   const recap = end?.recap ?? null
   const evening = end?.evening ?? null
-  const contests = end?.contests ?? []
   const [replaying, setReplaying] = useState<RecapRound | null>(null)
 
   // Les joueurs partis restent nommés grâce au classement de la soirée
@@ -97,14 +95,11 @@ export default function EndOfGame({
         </button>
       )}
 
-      {podium.isHost && end && <ContestsPanel contests={contests} onResolve={end.resolve} />}
-
       {recap && recap.rounds.length > 0 && (
         <RecapList
           recap={recap}
           players={people}
           selfId={podium.selfId}
-          contests={contests}
           replayingIndex={replaying?.index ?? null}
           replayPlayer={
             replaying && (
@@ -117,7 +112,6 @@ export default function EndOfGame({
             )
           }
           onReplay={setReplaying}
-          onContest={end?.contest ?? (() => {})}
         />
       )}
     </div>

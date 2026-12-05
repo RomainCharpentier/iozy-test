@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import EndOfGame from '@/pages/GamePage/ui/end/EndOfGame'
 import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
-import type { Contest, GameRecap } from '@/lib/game/recap'
+import type { GameRecap } from '@/lib/game/recap'
 import type { Player } from '@/lib/game/types'
 
 vi.mock('@/utils/sounds', () => ({
@@ -54,7 +54,7 @@ const recap: GameRecap = {
   ],
 }
 
-function renderEnd({ selfId = 'me', isHost = false, contests = [] as Contest[], games = 1 } = {}) {
+function renderEnd({ selfId = 'me', isHost = false, games = 1 } = {}) {
   const end: EndOfGameData = {
     recap,
     evening: {
@@ -64,9 +64,6 @@ function renderEnd({ selfId = 'me', isHost = false, contests = [] as Contest[], 
         { id: 'me', name: 'Romain', points: 0, wins: 0, games, present: true },
       ],
     },
-    contests,
-    contest: vi.fn(),
-    resolve: vi.fn(),
   }
   render(
     <EndOfGame
@@ -121,32 +118,16 @@ describe('Écran de fin (phase 3)', () => {
     expect(screen.queryByTestId('replay')).toBeNull()
   })
 
-  it('contester : un raté avec une réponse écrite part à l’hôte, puis son statut s’affiche', () => {
-    const end = renderEnd()
-    fireEvent.click(screen.getByRole('button', { name: 'Ma réponse aurait dû compter' }))
-    expect(end.contest).toHaveBeenCalledWith(0)
+  it('un raté montre la réponse écrite, sans rien à contester', () => {
+    renderEnd()
+    const row = screen.getAllByTestId('recap-row')[0]
+    expect(row.textContent).toContain('raté · « Furuba »')
+    expect(screen.queryByRole('button', { name: /aurait dû compter/ })).toBeNull()
   })
 
-  it('hôte : tranche les réponses proposées', () => {
-    const end = renderEnd({
-      selfId: 'lea',
-      isHost: true,
-      contests: [
-        {
-          id: 'c1',
-          questionIndex: 0,
-          answer: 'Fruits Basket',
-          text: 'Furuba',
-          playerId: 'me',
-          playerName: 'Romain',
-          status: 'pending',
-        },
-      ],
-    })
-    const panel = screen.getByTestId('contests')
-    expect(panel.textContent).toContain('« Furuba » pour Fruits Basket')
-    fireEvent.click(within(panel).getByRole('button', { name: /Accepter/ }))
-    expect(end.resolve).toHaveBeenCalledWith('c1', true)
+  it('hôte : pas de panneau de propositions', () => {
+    renderEnd({ selfId: 'lea', isHost: true })
+    expect(screen.queryByTestId('contests')).toBeNull()
   })
 
   it('soirée : affichée à partir de la 2e partie, avec le rang de la partie', () => {

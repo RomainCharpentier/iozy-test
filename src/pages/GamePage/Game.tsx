@@ -61,8 +61,8 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     enabled: true,
     questionIndex: currentQuestionIndex,
   })
-  // Fin de partie (phase 3) : récapitulatif, soirée, contestations
-  const endOfGame = useEndOfGame({ roomCode: roomCode ?? null, enabled: true })
+  // Fin de partie (phase 3) : récapitulatif et soirée
+  const endOfGame = useEndOfGame({ enabled: true })
   // Phase 6 : écran du salon, pause, animateur
   const control = useRoomControl({ roomCode: roomCode ?? null, playerId: getPlayerId() })
   // Pause : les ticks du chrono s'arrêtent ; à la reprise, le début de phase est décalé

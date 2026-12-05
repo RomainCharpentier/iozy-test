@@ -1,8 +1,7 @@
 /**
  * Ce qu'une partie laisse derrière elle (phase 3), côté client : le récapitulatif envoyé
- * par le serveur avec `game:end` (A-04), le classement de la soirée (N-07), les
- * contestations (A-02), et les calculs purs de l'écran de fin (moments, réécoute).
- * Même modèle que `server/domain/recap.js` et `server/domain/contest.js`.
+ * par le serveur avec `game:end` (A-04), le classement de la soirée (N-07) et les calculs
+ * purs de l'écran de fin (moments, réécoute). Même modèle que `server/domain/recap.js`.
  */
 import type { Player } from '@/lib/game/types'
 import { getQuestionPlayableEnd, getQuestionStartTime, pickPlayableStart } from '@/utils/timecode'
@@ -54,18 +53,6 @@ export interface Evening {
   id?: string
   games: number
   players: EveningEntry[]
-}
-
-export type ContestStatus = 'pending' | 'accepted' | 'rejected'
-
-export interface Contest {
-  id: string
-  questionIndex: number
-  answer: string
-  text: string
-  playerId: string
-  playerName: string
-  status: ContestStatus
 }
 
 /** Le plus rapide d'un extrait (règle rapidité), ou null */

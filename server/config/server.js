@@ -15,7 +15,6 @@ import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handle
 import { createEveningHandlers } from '../handlers/eveningHandlers.js';
 import { createAccountHandlers } from '../handlers/accountHandlers.js';
 import { createAdminHandlers } from '../handlers/adminHandlers.js';
-import { getReview, removeReviewItem } from '../handlers/reviewHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
 import { createLinkHandlers } from '../handlers/linkHandlers.js';
 import { appVersion } from './version.js';
@@ -83,8 +82,6 @@ export function createExpressApp({
   api.put('/questions', writeGuard, updateAllQuestions);
 
   // « À vérifier » : écritures acceptées par un hôte en soirée (A-02), pour l'éditeur
-  api.get('/review', writeGuard, getReview);
-  api.delete('/review/:id', writeGuard, removeReviewItem);
 
   // Corbeille des extraits (A-09.3) : DELETE /questions/:id sans ?category y met l'extrait
   api.get('/trash', writeGuard, getTrash);

@@ -1,12 +1,9 @@
 /**
  * Phase 3 « Une fin qui raconte » : récapitulatif de la partie (A-04), classement de la
- * soirée (N-07), réponses acceptées et contestation (A-02).
+ * soirée (N-07) et réponses acceptées.
  */
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
-import fs from 'node:fs'
-import os from 'node:os'
-import path from 'node:path'
 import { setupGameHandlers, REVEAL_MS } from './gameHandlers.js'
 import { setupRoomHandlers } from './roomHandlers.js'
 import { createRoom, addPlayer, getRoomState, toPublicQuestion } from '../domain/room.js'
@@ -14,11 +11,6 @@ import { cleanAliases, isValidAliases } from '../domain/questionAliases.js'
 import { matchesAnswer } from '../domain/answerUtils.js'
 import { suggestionsFor } from '../domain/bank.js'
 import { roomRepository } from '../infrastructure/roomRepository.js'
-import { loadContests } from '../infrastructure/contestRepository.js'
-
-// Jamais le vrai data/ : la file « À vérifier » des tests vit dans un dossier temporaire
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'iozytest-review-'))
-process.env.CONTESTS_FILE = path.join(TMP, 'contests.json')
 
 const CODE = 'FIN001'
 
@@ -52,12 +44,11 @@ const QUESTIONS = [
 ]
 const SPEED = { mode: 'speed', hintAtStart: true, typingHelp: true }
 
-describe('Fin de partie (A-04, N-07, A-02)', () => {
+describe('Fin de partie (A-04, N-07)', () => {
   let io, host, paul
 
   test.beforeEach(() => {
     roomRepository.rooms.clear()
-    fs.rmSync(process.env.CONTESTS_FILE, { force: true })
     io = createMockIO()
     host = createMockSocket('s-host')
     paul = createMockSocket('s-paul')
@@ -130,67 +121,6 @@ describe('Fin de partie (A-04, N-07, A-02)', () => {
     assert.strictEqual(evening.players[0].points, firstPoints * 2)
     assert.strictEqual(evening.players[0].wins, 2)
     assert.deepStrictEqual(getRoomState(roomRepository.get(CODE)).evening, evening)
-  })
-
-  test('contestation : le texte gardé par le serveur, l’hôte accepte, l’écriture vaut pour la soirée', async (t) => {
-    playGame(t)
-    paul._trigger('game:contest', { roomCode: CODE, questionIndex: 0 })
-    const contests = io._events('game:contests').at(-1)
-    assert.strictEqual(contests.length, 1)
-    assert.deepStrictEqual([contests[0].text, contests[0].answer, contests[0].status], ['Furuba', 'Fruits Basket', 'pending'])
-
-    // Hugo a trouvé : rien à contester ; Paul ne peut pas proposer deux fois
-    host._trigger('game:contest', { roomCode: CODE, questionIndex: 0 })
-    assert.strictEqual(host._emitted('error').at(-1).code, 'ALREADY_FOUND')
-    paul._trigger('game:contest', { roomCode: CODE, questionIndex: 0 })
-    assert.strictEqual(paul._emitted('error').at(-1).code, 'DUPLICATE')
-
-    // Seul l'hôte tranche
-    paul._trigger('game:contest-resolve', { roomCode: CODE, contestId: contests[0].id, accept: true })
-    assert.strictEqual(paul._emitted('error').at(-1).code, 'UNAUTHORIZED')
-    await host._trigger('game:contest-resolve', { roomCode: CODE, contestId: contests[0].id, accept: true })
-    assert.strictEqual(io._events('game:contests').at(-1)[0].status, 'accepted')
-
-    // Pour la soirée : « Furuba » est accepté ; les points de la partie ne bougent pas
-    const room = roomRepository.get(CODE)
-    const q1 = room.questions.find(q => q.id === 'q1')
-    assert.ok(matchesAnswer('Furuba', q1))
-    assert.strictEqual(room.players.find(p => p.id === 'paul').score, 0)
-    assert.deepStrictEqual(room.lastRecap.rounds[0].aliases, ['Furuba'])
-
-    // « À vérifier » : la proposition, sans nom de joueur
-    const review = await loadContests()
-    assert.strictEqual(review.length, 1)
-    assert.deepStrictEqual([review[0].questionId, review[0].text], ['q1', 'Furuba'])
-    assert.ok(!JSON.stringify(review).includes('Paul'))
-
-    // « Rejouer » : la contestation est close, l'alias reste pour la soirée
-    host._trigger('game:restart', { roomCode: CODE })
-    const after = roomRepository.get(CODE)
-    assert.deepStrictEqual(getRoomState(after).contests, [])
-    assert.ok(matchesAnswer('Furuba', after.questionPool.find(q => q.id === 'q1')))
-  })
-
-  test('refusée : rien ne change ; pas de contestation pendant la partie', async (t) => {
-    t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1_000_000 })
-    host._trigger('game:start', { roomCode: CODE, questions: QUESTIONS, defaultTimeLimit: 20, rules: SPEED })
-    paul._trigger('game:contest', { roomCode: CODE, questionIndex: 0 })
-    assert.strictEqual(paul._emitted('error').at(-1).code, 'NOT_FINISHED')
-    roomRepository.clearGameTimer(CODE)
-    roomRepository.rooms.clear()
-    t.mock.timers.reset()
-
-    // Nouvelle salle pour la suite
-    const room = createRoom(CODE, 'host', 's-host', 'Hugo', ['anime'], 20)
-    addPlayer(room, 'paul', 's-paul', 'Paul')
-    roomRepository.create(room)
-    playGame(t)
-    paul._trigger('game:contest', { roomCode: CODE, questionIndex: 0 })
-    const id = io._events('game:contests').at(-1)[0].id
-    await host._trigger('game:contest-resolve', { roomCode: CODE, contestId: id, accept: false })
-    assert.strictEqual(io._events('game:contests').at(-1)[0].status, 'rejected')
-    assert.ok(!matchesAnswer('Furuba', roomRepository.get(CODE).questions.find(q => q.id === 'q1')))
-    assert.deepStrictEqual(await loadContests(), [])
   })
 
   test('les autres réponses acceptées restent secrètes, comptent, et entrent dans les suggestions', () => {

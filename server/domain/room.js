@@ -6,7 +6,6 @@
 import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { cleanFields, PUBLIC_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
-import { getPublicContests } from './contest.js';
 import { assignTeams, publicTeamScores } from './teams.js';
 
 // Avatar attribué quand le client n'en fournit pas (ou en fournit un invalide)
@@ -553,9 +552,8 @@ export function getRoomState(room) {
     game: getPublicGame(room), // { questionIndex, startedAt, durationMs, answeredPlayers, ... }
     // Classement de la soirée (N-07), cumulé sur les parties du salon
     evening: getPublicEvening(room),
-    // Après la partie : récapitulatif (A-04) et contestations (A-02), pour qui recharge
+    // Après la partie : récapitulatif (A-04), pour qui recharge
     recap: room.gameState === 'finished' ? room.lastRecap ?? null : null,
-    contests: room.gameState === 'finished' ? getPublicContests(room) : [],
     questions: toPublicQuestions(room.questions), // Questions sans les réponses
     updatedAt: room.updatedAt
   };
