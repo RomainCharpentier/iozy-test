@@ -53,6 +53,8 @@ describe('Catalogue du personnage', () => {
       'glasses',
       'companion',
       'aura',
+      'neck',
+      'stance',
     ]
     for (const slot of slots) {
       const seen = new Set(ids(slot).map((id) => draw(slot, id)))

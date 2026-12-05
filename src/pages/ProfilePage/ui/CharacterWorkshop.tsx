@@ -34,6 +34,7 @@ const TABS: { id: string; label: string; rows: Row[] }[] = [
     rows: [
       { slot: 'eyes', label: 'Coup de crayon', kind: 'tile' },
       { slot: 'personality', label: 'Caractère', kind: 'tile', crop: 'buste' },
+      { slot: 'stance', label: 'Posture', kind: 'tile', crop: 'corps' },
       { slot: 'catchphrase', label: 'Son cri quand il trouve', kind: 'phrase' },
     ],
   },
@@ -70,6 +71,7 @@ const TABS: { id: string; label: string; rows: Row[] }[] = [
     rows: [
       { slot: 'headwear', label: 'Sur la tête', kind: 'tile' },
       { slot: 'glasses', label: 'Sur les yeux', kind: 'tile' },
+      { slot: 'neck', label: 'Autour du cou', kind: 'tile', crop: 'buste' },
     ],
   },
   {

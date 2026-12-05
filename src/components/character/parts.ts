@@ -22,6 +22,10 @@ export interface CharacterSpec {
   headwear: string
   glasses: string
   companion: string
+  /** Autour du cou : écharpe, collier… */
+  neck: string
+  /** Posture des bras au repos */
+  stance: string
   personality: string
   catchphrase: string
   /** Animation au repos ; « auto » = selon le caractère */
@@ -53,6 +57,8 @@ export const DEFAULT_CHARACTER: CharacterSpec = {
   headwear: 'aucun',
   glasses: 'aucun',
   companion: 'aucun',
+  neck: 'aucun',
+  stance: 'ballants',
   personality: 'enjoue',
   catchphrase: 'trouve',
   idle: 'auto',
@@ -68,6 +74,8 @@ export const CATCHPHRASES: Record<string, string> = {
   yatta: 'Yatta !',
   bingo: 'Bingo !',
   ouf: 'Ouf !',
+  fort: 'Trop fort !',
+  moi: 'C’est moi !',
   parfait: 'Parfait !',
   eureka: 'Eurêka !',
   banzai: 'Banzaï !',
@@ -105,6 +113,9 @@ export const IDLES = [
   'danse',
   'tempo',
   'flotte',
+  'regard',
+  'clin',
+  'sautille',
 ] as const
 const IDLE_OF_PERSONALITY: Record<string, string> = {
   enjoue: 'rebond',
@@ -128,6 +139,9 @@ export const CHEERS = [
   'grandit',
   'salto',
   'fusee',
+  'boing',
+  'tourbillon',
+  'confettis',
 ] as const
 export function cheerOf(spec: Partial<CharacterSpec> | null | undefined): string {
   const id = spec?.cheer ?? ''
@@ -144,6 +158,10 @@ export const AURAS = [
   'flammes',
   'eclairs',
   'etoiles',
+  'petales',
+  'neige',
+  'pixels',
+  'halo',
 ] as const
 export function auraOf(spec: Partial<CharacterSpec> | null | undefined): string {
   const id = spec?.aura ?? ''
@@ -223,6 +241,8 @@ export const GUEST_CHARACTER: CharacterSpec = {
   headwear: 'aucun',
   glasses: 'aucun',
   companion: 'aucun',
+  neck: 'aucun',
+  stance: 'ballants',
   personality: 'enjoue',
   catchphrase: 'trouve',
   idle: 'auto',
@@ -268,6 +288,9 @@ const BACK_HAIR: Record<string, string> = {
   meche:
     'M54,110 C50,52 86,36 120,36 C154,36 190,52 186,110 L188,166 C172,176 152,174 142,168 L98,168 C88,174 68,176 52,166 Z',
   chignon: SHORT_BACK,
+  // Boucles : une masse ronde en grappes
+  boucles:
+    'M58,112 a14,14 0 0,1 4,-30 a16,16 0 0,1 22,-24 a18,18 0 0,1 36,-8 a18,18 0 0,1 36,8 a16,16 0 0,1 22,24 a14,14 0 0,1 4,30 C182,130 174,140 166,142 L74,142 C66,140 58,130 58,112 Z',
   // Longs et ondulés : des vagues jusqu'au bas du dos
   vague:
     'M54,108 C50,52 86,36 120,36 C154,36 190,52 186,108 C198,140 182,160 196,186 C208,210 190,230 200,250 C176,262 156,252 140,246 L100,246 C84,252 64,262 40,250 C50,230 32,210 44,186 C58,160 42,140 54,108 Z',
@@ -311,6 +334,8 @@ const FRINGE: Record<string, string> = {
   afro: 'M62,108 C58,66 88,56 120,56 C152,56 182,66 178,108 C170,86 150,78 120,78 C90,78 70,86 62,108 Z',
   tresse: SWEPT,
   chignon: SWEPT,
+  boucles:
+    'M60,112 C56,60 86,44 120,44 C154,44 184,60 180,112 a10,10 0 0,0 -14,-14 a11,11 0 0,0 -18,-8 a11,11 0 0,0 -20,-2 a11,11 0 0,0 -20,0 a11,11 0 0,0 -20,4 a11,11 0 0,0 -18,8 a10,10 0 0,0 -10,12 Z',
   vague:
     'M60,112 C56,60 86,44 120,44 C154,44 184,60 180,112 C176,96 166,84 150,80 C152,88 148,96 142,100 C134,86 120,80 104,82 C108,90 104,98 96,102 C88,94 78,92 70,100 Z',
   // Une longue mèche qui cache l'œil droit
@@ -351,6 +376,7 @@ interface Ctx {
   mouth: string
   marks: string
   personality: string
+  stance: string
   expr: Expression
   pose: Pose
   sw: string
@@ -383,7 +409,7 @@ function eyes(c: Ctx): string {
   const one = (x: number, s: number, i: number) => {
     if (expr === 'joie' || (expr === 'malice' && i === 1)) return closed(x)
     if (c.eyes === 'chibi') {
-      return `<ellipse cx="${x + look}" cy="${Y + 2}" rx="5.5" ry="7" fill="${INK}"/><circle cx="${x + 2 + look}" cy="${Y - 1}" r="2.2" fill="#fff"/>`
+      return `<g class="pz-iris"><ellipse cx="${x + look}" cy="${Y + 2}" rx="5.5" ry="7" fill="${INK}"/><circle cx="${x + 2 + look}" cy="${Y - 1}" r="2.2" fill="#fff"/></g>`
     }
     if (c.eyes === 'ronds') {
       // Cartoon : le blanc de l'œil cerné, une pupille noire
@@ -393,7 +419,7 @@ function eyes(c: Ctx): string {
       return (
         `<clipPath id="${cid}"><path d="${ball}"/></clipPath>` +
         `<path d="${ball}" fill="#fff"/>` +
-        `<g clip-path="url(#${cid})"><ellipse cx="${x + 2 + look}" cy="${Y + 2}" rx="${pr}" ry="${pr + 1.5}" fill="${INK}"/><circle cx="${x + 4 + look}" cy="${Y - 1}" r="1.8" fill="#fff"/>` +
+        `<g clip-path="url(#${cid})"><g class="pz-iris"><ellipse cx="${x + 2 + look}" cy="${Y + 2}" rx="${pr}" ry="${pr + 1.5}" fill="${INK}"/><circle cx="${x + 4 + look}" cy="${Y - 1}" r="1.8" fill="#fff"/></g>` +
         (lidded
           ? `<rect x="${x - 12}" y="${Y - 16}" width="24" height="15" fill="${c.skin}"/>`
           : '') +
@@ -423,10 +449,14 @@ function eyes(c: Ctx): string {
       `<clipPath id="${cid}"><path d="${shape}"/></clipPath>` +
       `<path d="${shape}" fill="#fff"/>` +
       `<g clip-path="url(#${cid})">` +
+      `<g class="pz-iris">` +
       `<ellipse cx="${ix}" cy="${Y + 1}" rx="${ir}" ry="${ir + 2}" fill="url(#${c.ids}-iris)" stroke="${dark(c.iris, 0.55)}" stroke-width="1.5"/>` +
       `<ellipse cx="${ix}" cy="${Y + 1}" rx="${small ? 3 : 5}" ry="${small ? 4 : 7}" fill="${INK}"/>` +
-      `<ellipse cx="${x}" cy="${Y - 12}" rx="16" ry="6" fill="${INK}" opacity=".25"/>` +
+      // Le reflet coloré au bas de l'iris
+      `<path d="M${ix - ir + 3},${Y + 6} Q${ix},${Y + ir + 4} ${ix + ir - 3},${Y + 6}" stroke="${light(c.iris, 0.55)}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>` +
       highlights +
+      `</g>` +
+      `<ellipse cx="${x}" cy="${Y - 12}" rx="16" ry="6" fill="${INK}" opacity=".25"/>` +
       (lidded
         ? `<rect x="${x - 17}" y="${Y - 22}" width="34" height="20" fill="${c.skin}"/>`
         : '') +
@@ -470,7 +500,7 @@ function eyes(c: Ctx): string {
     resting && c.personality === 'endormi'
       ? `<g class="pz-zzz" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M176,58 h10 l-10,11 h10"/><path d="M192,40 h7 l-7,8 h7"/></g>`
       : ''
-  return `<g class="pz-eyes">${one(L, 1, 0)}${one(R, -1, 1)}</g>${brow(L, -1, 0)}${brow(R, 1, 1)}${tear}${zzz}`
+  return `<g class="pz-eyes"><g class="pz-eye0">${one(L, 1, 0)}</g><g class="pz-eye1">${one(R, -1, 1)}</g></g>${brow(L, -1, 0)}${brow(R, 1, 1)}${tear}${zzz}`
 }
 
 function mouth(c: Ctx): string {
@@ -589,6 +619,7 @@ const FIXED = {
   tux: '#1d1a2e',
   petal: '#ff8fc0',
   suit: '#eef0f8',
+  mage: '#3a2f6b',
   gold: '#ffcf5c',
 }
 
@@ -614,6 +645,10 @@ function sleeveOf(c: Ctx): string {
       return FIXED.tux
     case 'pilote':
       return FIXED.suit
+    case 'magicien':
+      return FIXED.mage
+    case 'chevalier':
+      return FIXED.metal
     default:
       return c.cloth
   }
@@ -844,6 +879,64 @@ function outfit(c: Ctx): string {
       )
       break
     }
+    case 'pyjama':
+      // Pyjama une pièce, constellé d'étoiles, trois gros boutons
+      parts.push(
+        clipped(
+          light(col, 0.35),
+          [
+            [92, 200],
+            [140, 196],
+            [104, 236],
+            [150, 230],
+            [124, 216],
+          ]
+            .map(([x, y]) => `<path d="${sparkle(x, y, 5)}" fill="#fff" opacity=".85"/>`)
+            .join('')
+        )
+      )
+      parts.push(
+        `<path d="M104,184 Q120,196 136,184" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+          `<g fill="${col}" ${sw}><circle cx="120" cy="204" r="3.5"/><circle cx="120" cy="220" r="3.5"/><circle cx="120" cy="236" r="3.5"/></g>`
+      )
+      break
+    case 'magicien':
+      // Robe de magicien : étoiles d'or, galon au milieu, col montant
+      parts.push(
+        clipped(
+          FIXED.mage,
+          [
+            [94, 206],
+            [146, 200],
+            [100, 240],
+            [144, 238],
+          ]
+            .map(([x, y]) => `<path d="${sparkle(x, y, 5)}" fill="${FIXED.gold}"/>`)
+            .join('') +
+            `<rect x="114" y="182" width="12" height="80" fill="${FIXED.gold}"/><rect x="117" y="182" width="6" height="80" fill="${col}"/>`
+        )
+      )
+      parts.push(
+        `<path d="M96,186 L104,176 Q120,186 136,176 L144,186 Q120,198 96,186 Z" fill="${dark(FIXED.mage, 0.25)}" ${sw}/>`
+      )
+      break
+    case 'chevalier':
+      // Armure : plastron de métal, tabard de la couleur choisie, un blason doré
+      parts.push(
+        clipped(
+          FIXED.metal,
+          `<path d="M70,176 H170 V206 C150,214 90,214 70,206 Z" fill="${light(FIXED.metal, 0.25)}"/>`
+        )
+      )
+      parts.push(`<path d="M100,196 L140,196 L136,254 L104,254 Z" fill="${col}" ${sw}/>`)
+      parts.push(
+        `<path d="M112,206 H128 V220 Q120,230 112,220 Z" fill="${FIXED.gold}" ${sw}/><path d="M120,208 V224 M114,214 H126" stroke="${dark(FIXED.gold, 0.4)}" stroke-width="2"/>`
+      )
+      parts.push(
+        `<path d="M84,192 Q92,184 104,184 M156,192 Q148,184 136,184" stroke="${dark(FIXED.metal, 0.35)}" stroke-width="2.5" fill="none"/>` +
+          `<g fill="${dark(FIXED.metal, 0.3)}"><circle cx="90" cy="232" r="2"/><circle cx="150" cy="232" r="2"/></g>`
+      )
+      break
     case 'pilote':
       // Combinaison de pilote : blanche, plastron et flancs de la couleur choisie
       parts.push(
@@ -875,15 +968,215 @@ function outfit(c: Ctx): string {
   return parts.join('')
 }
 
-function arms(c: Ctx): string {
+/** Un bras : un trait de manche (avec son ombre côté droit) et une main au bout */
+function limb(
+  c: Ctx,
+  pts: [number, number][],
+  hand: 'main' | 'poing' | 'v' | 'aucune' = 'main'
+): string {
   const sleeve = sleeveOf(c)
-  const arm = (x1: number, y1: number, x2: number, y2: number) =>
-    `<path d="M${x1},${y1} L${x2},${y2}" stroke="${INK}" stroke-width="19" stroke-linecap="round"/>` +
-    `<path d="M${x1},${y1} L${x2},${y2}" stroke="${sleeve}" stroke-width="15" stroke-linecap="round"/>` +
-    `<circle cx="${x2}" cy="${y2 + (y2 > y1 ? 6 : -6)}" r="8" fill="${c.skin}" stroke="${INK}" stroke-width="2.5"/>`
-  if (c.pose === 'victoire') return arm(90, 196, 62, 150) + arm(150, 196, 178, 150)
-  if (c.pose === 'salut') return arm(90, 198, 84, 240) + arm(150, 196, 180, 156)
-  return arm(90, 198, 84, 240) + arm(150, 198, 156, 240)
+  const d = 'M' + pts.map(([x, y]) => `${x},${y}`).join(' L')
+  const [x2, y2] = pts[pts.length - 1]
+  const [x1, y1] = pts[pts.length - 2]
+  const len = Math.hypot(x2 - x1, y2 - y1) || 1
+  const hx = x2 + ((x2 - x1) / len) * 6
+  const hy = y2 + ((y2 - y1) / len) * 6
+  const join = 'stroke-linecap="round" stroke-linejoin="round" fill="none"'
+  let palm = ''
+  if (hand === 'main' || hand === 'poing') {
+    palm =
+      `<circle cx="${hx}" cy="${hy}" r="8" fill="${c.skin}" stroke="${INK}" stroke-width="2.5"/>` +
+      `<path d="M${hx + 2},${hy + 3} q3,-1 4,-4" stroke="${dark(c.skin, 0.3)}" stroke-width="1.6" ${join}/>`
+  } else if (hand === 'v') {
+    // Le signe V : deux doigts levés
+    palm =
+      `<path d="M${hx - 4},${hy - 4} L${hx - 7},${hy - 18} M${hx + 2},${hy - 5} L${hx + 4},${hy - 19}" stroke="${INK}" stroke-width="7.5" ${join}/>` +
+      `<path d="M${hx - 4},${hy - 4} L${hx - 7},${hy - 18} M${hx + 2},${hy - 5} L${hx + 4},${hy - 19}" stroke="${c.skin}" stroke-width="3.5" ${join}/>` +
+      `<circle cx="${hx}" cy="${hy}" r="8" fill="${c.skin}" stroke="${INK}" stroke-width="2.5"/>`
+  }
+  return (
+    `<path d="${d}" stroke="${INK}" stroke-width="19" ${join}/>` +
+    `<path d="${d}" stroke="${sleeve}" stroke-width="15" ${join}/>` +
+    `<path d="${d}" transform="translate(3.5,1)" stroke="${dark(sleeve, 0.22)}" stroke-width="5" ${join}/>` +
+    `<path d="${d}" transform="translate(-3.5,-1)" stroke="${light(sleeve, 0.3)}" stroke-width="2.5" opacity=".7" ${join}/>` +
+    palm
+  )
+}
+
+/** Les bras croisés passent devant le buste : dessinés après la tenue */
+export const STANCES = ['ballants', 'hanches', 'croises', 'v', 'poches'] as const
+function frontArms(c: Ctx): boolean {
+  return c.pose === 'repos' && c.stance === 'croises'
+}
+
+function arms(c: Ctx): string {
+  if (c.pose === 'victoire')
+    return (
+      limb(c, [
+        [90, 196],
+        [62, 150],
+      ]) +
+      limb(c, [
+        [150, 196],
+        [178, 150],
+      ])
+    )
+  if (c.pose === 'salut')
+    return (
+      limb(c, [
+        [90, 198],
+        [84, 236],
+      ]) +
+      limb(c, [
+        [150, 196],
+        [180, 156],
+      ])
+    )
+  switch (c.stance) {
+    case 'hanches':
+      // Poings sur les hanches, coudes écartés
+      return (
+        limb(
+          c,
+          [
+            [90, 198],
+            [68, 222],
+            [90, 240],
+          ],
+          'poing'
+        ) +
+        limb(
+          c,
+          [
+            [150, 198],
+            [172, 222],
+            [150, 240],
+          ],
+          'poing'
+        )
+      )
+    case 'croises':
+      return (
+        limb(
+          c,
+          [
+            [92, 200],
+            [100, 226],
+            [140, 220],
+          ],
+          'aucune'
+        ) +
+        limb(
+          c,
+          [
+            [148, 200],
+            [140, 228],
+            [102, 222],
+          ],
+          'main'
+        )
+      )
+    case 'v':
+      return (
+        limb(c, [
+          [90, 198],
+          [84, 236],
+        ]) +
+        limb(
+          c,
+          [
+            [150, 198],
+            [172, 184],
+            [160, 158],
+          ],
+          'v'
+        )
+      )
+    case 'poches':
+      // Mains dans les poches : le coude dehors, la main cachée
+      return (
+        limb(
+          c,
+          [
+            [90, 198],
+            [80, 224],
+            [94, 238],
+          ],
+          'aucune'
+        ) +
+        limb(
+          c,
+          [
+            [150, 198],
+            [160, 224],
+            [146, 238],
+          ],
+          'aucune'
+        )
+      )
+    default:
+      return (
+        limb(c, [
+          [90, 198],
+          [84, 236],
+        ]) +
+        limb(c, [
+          [150, 198],
+          [156, 236],
+        ])
+      )
+  }
+}
+
+/** Ce qui se porte autour du cou */
+function neckwear(id: string, c: Ctx): string {
+  const sw = c.sw
+  switch (id) {
+    case 'echarpe':
+      // Écharpe à rayures, un pan qui tombe
+      return (
+        `<path d="M98,176 C104,190 136,190 142,176 L146,186 C138,200 102,200 94,186 Z" fill="${c.acc}" ${sw}/>` +
+        `<path d="M128,190 L134,224 L122,226 L118,192 Z" fill="${dark(c.acc, 0.12)}" ${sw}/>` +
+        `<path d="M120,208 L132,206 M121,216 L133,214" stroke="#fff" stroke-width="3" opacity=".7"/>` +
+        `<path d="M104,186 l2,6 M114,190 l1,6 M126,190 l-1,6 M136,186 l-2,6" stroke="#fff" stroke-width="2.5" opacity=".6"/>`
+      )
+    case 'collier':
+      return (
+        `<path d="M104,182 Q120,200 136,182" stroke="${INK}" stroke-width="1.5" fill="none"/>` +
+        [104, 110, 116, 122, 128, 134]
+          .map(
+            (x, i) =>
+              `<circle cx="${x + 1}" cy="${184 + [1, 5, 8, 8, 5, 1][i]}" r="3" fill="#fbf7f0" stroke="${INK}" stroke-width="1.2"/>`
+          )
+          .join('') +
+        `<path d="${sparkle(120, 197, 5)}" fill="${FIXED.gold}" stroke="${INK}" stroke-width="1"/>`
+      )
+    case 'cloche':
+      // Collier de chat, une clochette dorée
+      return (
+        `<path d="M104,180 Q120,192 136,180 L136,186 Q120,198 104,186 Z" fill="#e5484d" ${sw}/>` +
+        `<circle cx="120" cy="196" r="6" fill="${FIXED.gold}" ${sw}/><path d="M116,197 H124" stroke="${INK}" stroke-width="1.5"/><circle cx="118" cy="193" r="1.5" fill="#fff"/>`
+      )
+    case 'foulard':
+      return (
+        `<path d="M100,178 L140,178 L120,206 Z" fill="${FIXED.pirate}" ${sw}/>` +
+        `<g fill="#fff" opacity=".85"><circle cx="112" cy="184" r="1.8"/><circle cx="128" cy="184" r="1.8"/><circle cx="120" cy="194" r="1.8"/></g>`
+      )
+    case 'casque':
+      // Le casque audio posé autour du cou
+      return (
+        `<path d="M96,186 C96,204 144,204 144,186" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+        `<path d="M96,186 C96,204 144,204 144,186" stroke="${c.acc}" stroke-width="3.5" fill="none" stroke-linecap="round"/>` +
+        `<rect x="86" y="176" width="16" height="22" rx="7" fill="${c.acc}" ${sw}/><rect x="138" y="176" width="16" height="22" rx="7" fill="${c.acc}" ${sw}/>`
+      )
+    case 'medaille':
+      return (
+        `<path d="M108,180 L118,206 M132,180 L122,206" stroke="${CLOTH.cyan}" stroke-width="5"/>` +
+        `<circle cx="120" cy="212" r="8" fill="${FIXED.gold}" ${sw}/><path d="${sparkle(120, 212, 4)}" fill="#fff" opacity=".85"/>`
+      )
+    default:
+      return ''
+  }
 }
 
 function headwear(id: string, c: Ctx): string {
@@ -986,6 +1279,27 @@ function headwear(id: string, c: Ctx): string {
         `<path d="M60,84 C80,58 160,58 180,84 L180,92 C158,78 82,78 60,92 Z" fill="${FIXED.pirate}" ${sw}/>` +
         `<path d="M178,86 L200,78 L196,96 Z M180,90 L198,106 L188,108 Z" fill="${FIXED.pirate}" ${sw}/>` +
         `<g fill="#fff" opacity=".85"><circle cx="90" cy="76" r="2.5"/><circle cx="110" cy="70" r="2.5"/><circle cx="130" cy="70" r="2.5"/><circle cx="150" cy="76" r="2.5"/></g>`
+      )
+    case 'toque':
+      // Toque de chef, bien gonflée
+      return (
+        `<path d="M86,74 L86,54 C68,50 70,20 92,26 C96,6 144,6 148,26 C170,20 172,50 154,54 L154,74 Z" fill="#fbfaff" ${sw}/>` +
+        `<path d="M86,64 H154" stroke="${dark('#fbfaff', 0.18)}" stroke-width="2.5"/><path d="M104,32 Q108,46 104,56 M136,32 Q132,46 136,56" stroke="${dark('#fbfaff', 0.15)}" stroke-width="2" fill="none"/>`
+      )
+    case 'tricorne':
+      // Tricorne de capitaine, galon doré
+      return (
+        `<path d="M84,66 C86,28 154,28 156,66 Z" fill="#1d1a2e" ${sw}/>` +
+        `<path d="M52,78 C76,44 164,44 188,78 C162,64 78,64 52,78 Z" fill="#26223a" ${sw}/>` +
+        `<path d="M58,74 C82,52 158,52 182,74" stroke="${FIXED.gold}" stroke-width="3" fill="none"/>` +
+        `<circle cx="120" cy="48" r="7" fill="#fbf7f0" ${sw}/><path d="M117,47 h6 M120,44 v6" stroke="${INK}" stroke-width="1.5"/>`
+      )
+    case 'loup':
+      // Oreilles de loup, grises et touffues
+      return (
+        `<path d="M66,78 L58,20 L104,52 Z" fill="#8d8fa3" ${sw}/><path d="M72,66 L66,34 L92,52 Z" fill="#e8e6f2"/>` +
+        `<path d="M174,78 L182,20 L136,52 Z" fill="#8d8fa3" ${sw}/><path d="M168,66 L174,34 L148,52 Z" fill="#e8e6f2"/>` +
+        `<path d="M60,30 l6,4 M180,30 l-6,4" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`
       )
     case 'diademe':
       // Diadème doré, une pierre au milieu
@@ -1118,6 +1432,36 @@ function companion(id: string, c: Ctx): string {
         eye(47, 272, 2.3) +
         `<path d="M38,281 Q42,284 46,280" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
       break
+    case 'grenouille':
+      body =
+        `<ellipse cx="46" cy="274" rx="20" ry="14" fill="#6fd67a" ${sw}/>` +
+        `<circle cx="36" cy="258" r="8" fill="#6fd67a" ${sw}/><circle cx="56" cy="258" r="8" fill="#6fd67a" ${sw}/>` +
+        `<circle cx="36" cy="258" r="4.5" fill="#fff"/><circle cx="56" cy="258" r="4.5" fill="#fff"/>` +
+        eye(36, 258, 2.6) +
+        eye(56, 258, 2.6) +
+        `<path d="M36,274 Q46,282 56,274" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>` +
+        `<ellipse cx="46" cy="280" rx="10" ry="5" fill="#d9f5c8" opacity=".8"/>`
+      break
+    case 'axolotl':
+      body =
+        `<path d="M24,262 l-8,-6 M24,268 l-10,0 M24,274 l-8,6 M68,262 l8,-6 M68,268 l10,0 M68,274 l8,6" stroke="#ff6fa8" stroke-width="4" stroke-linecap="round"/>` +
+        `<ellipse cx="46" cy="270" rx="22" ry="17" fill="#ffb3d1" ${sw}/>` +
+        `<ellipse cx="46" cy="284" rx="12" ry="5" fill="#ffb3d1" ${sw}/>` +
+        eye(38, 266, 2.6) +
+        eye(54, 266, 2.6) +
+        `<path d="M42,274 Q46,277 50,274" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>` +
+        `<ellipse cx="33" cy="272" rx="3" ry="1.8" fill="#ff6fa8" opacity=".6"/><ellipse cx="59" cy="272" rx="3" ry="1.8" fill="#ff6fa8" opacity=".6"/>`
+      break
+    case 'lapin':
+      body =
+        `<ellipse cx="38" cy="236" rx="6" ry="16" transform="rotate(-10 38 236)" fill="#fbfaff" ${sw}/><ellipse cx="54" cy="236" rx="6" ry="16" transform="rotate(10 54 236)" fill="#fbfaff" ${sw}/>` +
+        `<ellipse cx="38" cy="237" rx="2.6" ry="10" transform="rotate(-10 38 237)" fill="#ff9cc3"/><ellipse cx="54" cy="237" rx="2.6" ry="10" transform="rotate(10 54 237)" fill="#ff9cc3"/>` +
+        `<ellipse cx="46" cy="276" rx="17" ry="13" fill="#fbfaff" ${sw}/>` +
+        `<circle cx="46" cy="258" r="13" fill="#fbfaff" ${sw}/>` +
+        eye(41, 256, 2.3) +
+        eye(51, 256, 2.3) +
+        `<path d="M44,262 L48,262 L46,264.5 Z" fill="#ff7c9c"/>`
+      break
     case 'poussin':
       body =
         `<ellipse cx="46" cy="272" rx="17" ry="15" fill="#ffd84d" ${sw}/>` +
@@ -1222,6 +1566,12 @@ function auraParticle(id: string, i: number): string {
       return `<path d="M0,10 C-10,4 -6,-6 0,-14 C2,-6 10,-4 8,4 C6,9 3,10 0,10 Z" fill="#ff8a2a" stroke="${INK}" stroke-width="1.5"/><path d="M0,8 C-4,4 -2,-1 0,-5 C2,0 4,3 0,8 Z" fill="#ffd84d"/>`
     case 'eclairs':
       return `<path d="M3,-14 L-6,2 L0,2 L-3,14 L8,-3 L2,-3 Z" fill="#ffe14d" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`
+    case 'petales':
+      return `<path d="M0,-8 C7,-6 8,4 0,8 C-8,4 -7,-6 0,-8 Z" fill="${i % 2 ? '#ffc2dc' : '#ff9cc3'}" stroke="${dark('#ff9cc3', 0.3)}" stroke-width="1"/><path d="M0,-5 V4" stroke="#fff" stroke-width="1" opacity=".7"/>`
+    case 'neige':
+      return `<g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M0,-7 V7 M-6,-3.5 L6,3.5 M-6,3.5 L6,-3.5"/></g><circle r="1.8" fill="#bfe9ff"/>`
+    case 'pixels':
+      return `<rect x="-4" y="-4" width="8" height="8" fill="${['#ff5c9a', '#35c9dc', '#ffcf5c', '#8f74ff'][i % 4]}" stroke="${INK}" stroke-width="1.2"/>`
     case 'etoiles':
       return `<path d="M0,-10 l3,6.5 7,1 -5,5 1.2,7 -6.2,-3.3 -6.2,3.3 1.2,-7 -5,-5 7,-1 Z" fill="#ffcf5c" stroke="${INK}" stroke-width="1.3"/>`
     default:
@@ -1229,9 +1579,34 @@ function auraParticle(id: string, i: number): string {
   }
 }
 
+/** La gerbe de confettis d'une trouvaille : chaque morceau part dans sa direction */
+function confetti(): string {
+  const colors = ['#ff5c9a', '#35c9dc', '#ffcf5c', '#8f74ff', '#6fd67a']
+  const bits: string[] = []
+  for (let k = 0; k < 14; k++) {
+    const a = (k / 14) * Math.PI * 2
+    const r = 70 + (k % 3) * 18
+    const dx = Math.round(Math.cos(a) * r)
+    const dy = Math.round(Math.sin(a) * r - 20)
+    bits.push(
+      `<rect class="pz-bit" x="-3" y="-5" width="6" height="10" rx="1.5" fill="${colors[k % colors.length]}" style="--dx:${dx}px;--dy:${dy}px;--rot:${k * 47}deg"/>`
+    )
+  }
+  return `<g class="pz-confetti" transform="translate(120,120)">${bits.join('')}</g>`
+}
+
 /** L'effet animé autour du personnage (les mouvements sont dans Character.module.scss) */
 function aura(id: string, crop: Crop): string {
   if (id === 'aucun' || crop === 'tete') return ''
+  // Le halo : un anneau lumineux qui tourne derrière la tête
+  if (id === 'halo') {
+    return (
+      `<g class="pz-aura"><g transform="translate(120,104)"><g class="pz-halo">` +
+      `<circle r="84" fill="none" stroke="#ffe08a" stroke-width="5" stroke-dasharray="18 12" opacity=".75"/>` +
+      `<circle r="74" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/>` +
+      `</g></g></g>`
+    )
+  }
   const spots = AURA_SPOTS[crop]
   return (
     `<g class="pz-aura">` +
@@ -1288,6 +1663,7 @@ export function drawCharacter(
     mouth: s.mouth,
     marks: s.marks,
     personality: personalityOf(s),
+    stance: (STANCES as readonly string[]).includes(s.stance) ? s.stance : 'ballants',
     expr: opts.expression ?? 'neutre',
     pose: opts.pose ?? 'repos',
     sw: `stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"`,
@@ -1304,15 +1680,23 @@ export function drawCharacter(
       `<linearGradient id="${ids}-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light(hair, 0.18)}"/><stop offset=".5" stop-color="${hair}"/><stop offset="1" stop-color="${dark(hair, 0.14)}"/></linearGradient>` +
       `<linearGradient id="${ids}-shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>` +
       `<radialGradient id="${ids}-blush"><stop offset="0" stop-color="#ff6b9a" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b9a" stop-opacity="0"/></radialGradient>` +
+      // Un liseré clair autour de la silhouette : le personnage se détache de tout fond
+      `<filter id="${ids}-sticker" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.8" result="grow"/><feFlood flood-color="#fff" flood-opacity=".75"/><feComposite in2="grow" operator="in" result="ring"/><feMerge><feMergeNode in="ring"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` +
       `<clipPath id="${ids}-head"><path d="${HEAD}"/></clipPath>` +
+      `<clipPath id="${ids}-back"><path d="${BACK_HAIR[hairStyle]}"/></clipPath>` +
       `<clipPath id="${ids}-fringe"><path d="${FRINGE[hairStyle]}"/></clipPath>` +
-      `<clipPath id="${ids}-tshade"><path d="${TORSO}"/></clipPath></defs>`
+      `<clipPath id="${ids}-tshade"><path d="${TORSO}"/></clipPath>` +
+      `<clipPath id="${ids}-locks">${(SIDE_LOCKS[hairStyle] || []).map((d) => `<path d="${d}"/>`).join('')}</clipPath></defs>`
   )
   // L'effet autour du personnage, derrière lui (jamais sur une pastille)
   if (crop !== 'tete') p.push(aura(auraOf(s), crop))
+  // Trouvaille « confettis » : une gerbe cachée derrière lui, que .hop et .demo font éclater
+  if (crop !== 'tete' && cheerOf(s) === 'confettis') p.push(confetti())
   // Son ombre au sol
   if (crop === 'corps')
     p.push(`<ellipse cx="120" cy="289" rx="46" ry="6" fill="${INK}" opacity=".16"/>`)
+  // Le liseré (filtre) n'est posé qu'en pied et en buste : une pastille reste légère
+  p.push(crop === 'tete' ? '<g>' : `<g filter="url(#${ids}-sticker)">`)
   p.push('<g class="pz-body">')
   for (const d of EXTRA_BACK[hairStyle] || [])
     p.push(`<path d="${d}" fill="${dark(hair, 0.08)}" ${sw}/>`)
@@ -1324,65 +1708,99 @@ export function drawCharacter(
   if (hairStyle === 'queue') p.push(`<circle cx="152" cy="76" r="7" fill="${acc}" ${sw}/>`)
   if (hairStyle === 'chignon')
     p.push(`<rect x="106" y="46" width="28" height="8" rx="4" fill="${acc}" ${sw}/>`)
-  p.push(`<path d="${BACK_HAIR[hairStyle]}" fill="${dark(hair, 0.12)}" ${sw}/>`)
+  p.push(`<path d="${BACK_HAIR[hairStyle]}" fill="${dark(hair, 0.16)}" ${sw}/>`)
+  p.push(
+    `<g clip-path="url(#${ids}-back)"><path d="${BACK_HAIR[hairStyle]}" fill="${dark(hair, 0.32)}" transform="translate(9,6)" opacity=".55"/></g>`
+  )
   if (crop !== 'tete') p.push(capeBack(c))
   if (crop !== 'tete') {
     p.push(
       `<rect x="100" y="246" width="17" height="32" rx="6" fill="${PANTS}" ${sw}/><rect x="123" y="246" width="17" height="32" rx="6" fill="${PANTS}" ${sw}/>` +
-        `<path d="M104,254 V272 M127,254 V272" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".14"/>`
+        `<path d="M110,248 h5 v26 q-2,2 -5,1 Z M133,248 h5 v26 q-2,2 -5,1 Z" fill="#000" opacity=".22"/>` +
+        `<path d="M104,254 V272 M127,254 V272" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".18"/>`
     )
     p.push(
       `<ellipse cx="107" cy="282" rx="14" ry="7" fill="${SHOES}" ${sw}/><ellipse cx="133" cy="282" rx="14" ry="7" fill="${SHOES}" ${sw}/>` +
         // Semelles et lacets
         `<path d="M94,285 Q107,290 120,285 M120,285 Q133,290 146,285" stroke="${dark(SHOES, 0.3)}" stroke-width="2" fill="none"/>` +
-        `<path d="M103,279 l5,-2 M104,283 l5,-2 M129,279 l5,-2 M130,283 l5,-2" stroke="${CLOTH.rose}" stroke-width="1.6" stroke-linecap="round"/>`
+        `<path d="M103,279 l5,-2 M104,283 l5,-2 M129,279 l5,-2 M130,283 l5,-2" stroke="${CLOTH.rose}" stroke-width="1.6" stroke-linecap="round"/>` +
+        `<ellipse cx="99" cy="279" rx="4" ry="2.2" fill="#fff" opacity=".8"/><ellipse cx="125" cy="279" rx="4" ry="2.2" fill="#fff" opacity=".8"/>`
     )
   }
   // Bras levés : dessinés après les cheveux, sinon une chevelure longue les cache
   const raised = c.pose !== 'repos'
-  if (!raised) p.push(arms(c))
+  const front = frontArms(c)
+  if (!raised && !front) p.push(arms(c))
   p.push(outfit(c))
-  // Le volume du buste : une lumière à gauche, une ombre à droite
-  p.push(`<path d="${TORSO}" clip-path="url(#${ids}-tshade)" fill="url(#${ids}-shade)"/>`)
+  // Le volume du buste, en aplats : une ombre franche à droite, l'ombre du cou sous le col,
+  // deux plis, une lumière à gauche
   p.push(
-    `<path d="M110,158 L110,184 Q120,190 130,184 L130,158 Z" fill="${dark(skin, 0.12)}" ${sw}/>`
+    `<g clip-path="url(#${ids}-tshade)">` +
+      `<path d="${TORSO}" fill="url(#${ids}-shade)"/>` +
+      `<path d="M142,180 C158,192 160,220 156,256 L172,256 L172,176 Z" fill="#000" opacity=".16"/>` +
+      `<path d="M98,176 Q120,200 142,176 Z" fill="#000" opacity=".2"/>` +
+      `<path d="M76,244 H164 V258 H76 Z" fill="#000" opacity=".12"/>` +
+      `<path d="M140,214 q6,8 4,18" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" opacity=".16"/>` +
+      `<path d="M86,214 C86,200 92,190 102,186" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".28"/>` +
+      `</g>`
   )
+  p.push(
+    `<path d="M110,158 L110,184 Q120,190 130,184 L130,158 Z" fill="${dark(skin, 0.12)}" ${sw}/>` +
+      // L'ombre du menton sur le cou
+      `<path d="M111,159 L129,159 L129,170 Q120,177 111,170 Z" fill="${dark(skin, 0.28)}"/>`
+  )
+  p.push(neckwear(s.neck, c))
+  if (front && !raised) p.push(arms(c))
   p.push(
     `<ellipse cx="63" cy="118" rx="8" ry="11" fill="${skin}" ${sw}/><ellipse cx="177" cy="118" rx="8" ry="11" fill="${skin}" ${sw}/>` +
       `<path d="M62,112 q4,6 0,12 M178,112 q-4,6 0,12" stroke="${dark(skin, 0.3)}" stroke-width="2" fill="none" stroke-linecap="round"/>`
   )
   p.push(`<path d="${HEAD}" fill="url(#${ids}-skin)" ${sw}/>`)
-  // Ombre portée de la frange, gardée dans la tête
+  // En aplats dans la tête : l'ombre côté droit, l'ombre portée de la frange, un liseré de
+  // lumière à gauche
   p.push(
-    `<g clip-path="url(#${ids}-head)"><path d="${FRINGE[hairStyle]}" transform="translate(0,7)" fill="${dark(skin, 0.16)}"/></g>`
+    `<g clip-path="url(#${ids}-head)">` +
+      `<path d="M158,58 C176,78 180,118 168,142 C158,160 140,168 116,170 L186,172 L186,50 Z" fill="${dark(skin, 0.16)}"/>` +
+      `<path d="${FRINGE[hairStyle]}" transform="translate(0,7)" fill="${dark(skin, 0.18)}"/>` +
+      `<path d="M68,100 C66,122 74,142 92,156" stroke="${light(skin, 0.45)}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>` +
+      `</g>`
   )
   p.push(
     `<ellipse cx="84" cy="141" rx="13" ry="7" fill="url(#${ids}-blush)"/><ellipse cx="156" cy="141" rx="13" ry="7" fill="url(#${ids}-blush)"/>`
   )
+  // Le nez : une petite ombre et un point de lumière
   p.push(
-    `<path d="M119,133 l2,4" stroke="${dark(skin, 0.3)}" stroke-width="2" stroke-linecap="round"/>`
+    `<path d="M121,130 L124,137 L118,138 Z" fill="${dark(skin, 0.22)}"/><circle cx="118.5" cy="131" r="1.4" fill="#fff" opacity=".7"/>`
   )
   p.push(marks(c))
   p.push(eyes(c))
   p.push(mouth(c))
   for (const d of SIDE_LOCKS[hairStyle] || [])
-    p.push(`<path d="${d}" fill="url(#${ids}-hair)" ${sw}/>`)
-  p.push(`<path d="${FRINGE[hairStyle]}" fill="url(#${ids}-hair)" ${sw}/>`)
-  // Des mèches dessinées dans la frange
+    p.push(
+      `<path d="${d}" fill="url(#${ids}-hair)" ${sw}/><g clip-path="url(#${ids}-locks)"><path d="${d}" fill="#000" opacity=".14" transform="translate(4,0)"/></g>`
+    )
+  // La frange en deux tons : l'ombre au bas des mèches, la base décalée par-dessus
+  p.push(`<path d="${FRINGE[hairStyle]}" fill="${dark(hair, 0.24)}" ${sw}/>`)
   p.push(
-    `<g clip-path="url(#${ids}-fringe)" stroke="${dark(hair, 0.3)}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"><path d="M88,58 Q98,78 92,100"/><path d="M112,48 Q120,70 112,94"/><path d="M134,50 Q140,72 134,92"/><path d="M156,60 Q150,80 156,102"/></g>`
+    `<g clip-path="url(#${ids}-fringe)">` +
+      `<path d="${FRINGE[hairStyle]}" transform="translate(-2,-6)" fill="url(#${ids}-hair)"/>` +
+      // Des mèches dessinées
+      `<g stroke="${dark(hair, 0.3)}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".45"><path d="M88,58 Q98,78 92,100"/><path d="M112,48 Q120,70 112,94"/><path d="M134,50 Q140,72 134,92"/><path d="M156,60 Q150,80 156,102"/></g>` +
+      // L'anneau de lumière des cheveux d'anime, en dents de scie
+      `<path d="M70,74 C92,58 148,56 172,72 L168,80 L160,74 L152,80 L144,72 L134,78 L126,70 L116,77 L106,70 L96,78 L88,72 L78,80 Z" fill="${light(hair, 0.42)}" opacity=".85"/>` +
+      `</g>`
   )
+  p.push(`<path d="${FRINGE[hairStyle]}" fill="none" ${sw}/>`)
   p.push(
-    `<path d="M82,62 C98,52 132,50 156,60" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".32"/>`
-  )
-  p.push(
-    `<path d="M92,72 l8,-4 M140,66 l9,3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".28"/>`
+    `<path d="M92,64 l8,-4 M140,60 l9,3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`
   )
   if (raised) p.push(arms(c))
   p.push(glasses(s.glasses))
   p.push(headwear(s.headwear, c))
   p.push('</g>')
   if (crop === 'corps') p.push(companion(s.companion, c))
+  p.push('</g>')
+
   p.push('</svg>')
   return p.join('')
 }

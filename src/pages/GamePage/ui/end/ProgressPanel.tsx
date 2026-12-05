@@ -27,6 +27,8 @@ const SLOT_NAMES: Record<ProgressGain['unlocked'][number]['slot'], string> = {
   personality: 'Caractère',
   catchphrase: 'Cri de victoire',
   brows: 'Sourcils',
+  neck: 'Autour du cou',
+  stance: 'Posture',
   mouth: 'Bouche',
   idle: 'Animation au repos',
   cheer: 'Animation de trouvaille',

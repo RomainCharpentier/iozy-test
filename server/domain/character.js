@@ -4,7 +4,8 @@
  * ids de ce catalogue ; le dessin est fait par le client (`src/components/character`).
  *
  * Character = { skin, hair, hairColor, eyes, brows, iris, mouth, marks, outfit, cloth, headwear,
- *               glasses, companion, personality, catchphrase, idle, cheer, aura }
+ *               glasses, neck, companion, stance, personality, catchphrase, idle,
+ *               cheer, aura }
  *
  * Les trois dernières cases sont des animations : `idle` (au repos), `cheer` (quand il
  * trouve) et `aura` (un effet animé autour de lui).
@@ -31,6 +32,7 @@ export const CHARACTER = {
     ),
     { id: 'tresse', label: 'Tresse', unlock: { level: 3 } },
     { id: 'chignon', label: 'Chignon haut', unlock: { level: 3 } },
+    { id: 'boucles', label: 'Boucles', unlock: { level: 5 } },
     { id: 'vague', label: 'Longs ondulés', unlock: { level: 6 } },
     { id: 'queue', label: 'Queue de cheval', unlock: { level: 4 } },
     { id: 'meche', label: 'Mèche sur l’œil', unlock: { level: 7 } },
@@ -96,6 +98,9 @@ export const CHARACTER = {
       ['Sweat à capuche', 'T-shirt', 'Uniforme scolaire', 'Maillot n°10'],
     ),
     { id: 'raye', label: 'Marinière', unlock: { level: 2 } },
+    { id: 'pyjama', label: 'Pyjama étoilé', unlock: { level: 3 } },
+    { id: 'magicien', label: 'Robe de magicien', unlock: { level: 6 } },
+    { id: 'chevalier', label: 'Armure de chevalier', unlock: { level: 10 } },
     { id: 'damier', label: 'Haori à damier', unlock: { level: 3 } },
     { id: 'ninja', label: 'Survêtement de ninja', unlock: { level: 4 } },
     { id: 'veste', label: 'Veste', unlock: { level: 5 } },
@@ -124,6 +129,9 @@ export const CHARACTER = {
     ...free(['aucun', 'meche', 'noeud', 'fleur'], ['Aucun', 'Mèche rebelle', 'Gros nœud', 'Fleur']),
     { id: 'bonnet', label: 'Bonnet à pompon', unlock: { level: 2 } },
     { id: 'casque', label: 'Casque audio', unlock: { level: 3 } },
+    { id: 'toque', label: 'Toque de chef', unlock: { level: 4 } },
+    { id: 'loup', label: 'Oreilles de loup', unlock: { level: 5 } },
+    { id: 'tricorne', label: 'Tricorne', unlock: { level: 7 } },
     { id: 'diademe', label: 'Diadème', unlock: { level: 6 } },
     { id: 'antennes', label: 'Antennes', unlock: { level: 9 } },
     { id: 'bandeau', label: 'Bandeau de ninja', unlock: { level: 4 } },
@@ -150,12 +158,23 @@ export const CHARACTER = {
     { id: 'visiere', label: 'Visière néon', unlock: { level: 11 } },
     { id: 'scouter', label: 'Détecteur de puissance', unlock: { achievement: 'reflexes' } },
   ],
+  // Autour du cou
+  neck: [
+    ...free(['aucun', 'echarpe', 'foulard'], ['Rien', 'Écharpe', 'Foulard']),
+    { id: 'collier', label: 'Collier de perles', unlock: { level: 4 } },
+    { id: 'cloche', label: 'Clochette', unlock: { level: 6 } },
+    { id: 'casque', label: 'Casque autour du cou', unlock: { level: 8 } },
+    { id: 'medaille', label: 'Médaille', unlock: { achievement: 'premiere-victoire' } },
+  ],
   // Le compagnon se tient aux pieds du personnage
   companion: [
     ...free(['aucun', 'chat', 'slime'], ['Aucun', 'Chat noir', 'Slime']),
     { id: 'suie', label: 'Boule de suie', unlock: { level: 2 } },
     { id: 'fantome', label: 'Petit fantôme', unlock: { level: 3 } },
     { id: 'poussin', label: 'Poussin', unlock: { level: 3 } },
+    { id: 'grenouille', label: 'Grenouille', unlock: { level: 4 } },
+    { id: 'lapin', label: 'Lapin', unlock: { level: 6 } },
+    { id: 'axolotl', label: 'Axolotl', unlock: { level: 9 } },
     { id: 'note', label: 'Note de musique', unlock: { level: 4 } },
     { id: 'renardeau', label: 'Renardeau', unlock: { level: 5 } },
     { id: 'hibou', label: 'Hibou', unlock: { level: 6 } },
@@ -163,6 +182,12 @@ export const CHARACTER = {
     { id: 'vinyle', label: 'Petit vinyle', unlock: { level: 12 } },
     { id: 'robot', label: 'Mini-robot', unlock: { achievement: 'manette-d-or' } },
     { id: 'dragon', label: 'Bébé dragon', unlock: { achievement: 'champion' } },
+  ],
+  // La posture des bras au repos
+  stance: [
+    ...free(['ballants', 'hanches', 'poches'], ['Bras le long du corps', 'Poings sur les hanches', 'Mains dans les poches']),
+    { id: 'croises', label: 'Bras croisés', unlock: { level: 2 } },
+    { id: 'v', label: 'Signe V', unlock: { level: 4 } },
   ],
   // Le caractère : son visage au repos et sa façon de bouger
   personality: free(
@@ -175,7 +200,9 @@ export const CHARACTER = {
       ['trouve', 'facile', 'savais', 'yatta', 'bingo', 'ouf'],
       ['Trouvé !', 'Trop facile !', 'Je le savais !', 'Yatta !', 'Bingo !', 'Ouf !'],
     ),
+    { id: 'fort', label: 'Trop fort !', unlock: { level: 3 } },
     { id: 'parfait', label: 'Parfait !', unlock: { level: 5 } },
+    { id: 'moi', label: 'C’est moi !', unlock: { level: 7 } },
     { id: 'eureka', label: 'Eurêka !', unlock: { level: 2 } },
     { id: 'banzai', label: 'Banzaï !', unlock: { level: 3 } },
     { id: 'sugoi', label: 'Sugoi !', unlock: { level: 4 } },
@@ -194,6 +221,9 @@ export const CHARACTER = {
     ),
     { id: 'danse', label: 'Danse', unlock: { level: 3 } },
     { id: 'tempo', label: 'Bat la mesure', unlock: { level: 5 } },
+    { id: 'regard', label: 'Regarde autour', unlock: { level: 2 } },
+    { id: 'sautille', label: 'Sautille', unlock: { level: 4 } },
+    { id: 'clin', label: 'Clin d’œil', unlock: { level: 6 } },
     { id: 'flotte', label: 'Lévite', unlock: { level: 8 } },
   ],
   // Quand il trouve
@@ -202,6 +232,9 @@ export const CHARACTER = {
     { id: 'pirouette', label: 'Pirouette', unlock: { level: 2 } },
     { id: 'grandit', label: 'Grandit d’un coup', unlock: { level: 4 } },
     { id: 'salto', label: 'Salto', unlock: { level: 7 } },
+    { id: 'boing', label: 'Boing !', unlock: { level: 3 } },
+    { id: 'confettis', label: 'Confettis', unlock: { level: 5 } },
+    { id: 'tourbillon', label: 'Tourbillon', unlock: { level: 9 } },
     { id: 'fusee', label: 'Décolle', unlock: { level: 10 } },
   ],
   // Un effet animé autour de lui
@@ -209,7 +242,11 @@ export const CHARACTER = {
     ...free(['aucun', 'etincelles'], ['Aucun', 'Étincelles']),
     { id: 'notes', label: 'Notes de musique', unlock: { level: 2 } },
     { id: 'coeurs', label: 'Cœurs', unlock: { level: 4 } },
+    { id: 'petales', label: 'Pétales de cerisier', unlock: { level: 3 } },
+    { id: 'neige', label: 'Flocons', unlock: { level: 5 } },
     { id: 'bulles', label: 'Bulles', unlock: { level: 6 } },
+    { id: 'pixels', label: 'Pixels', unlock: { level: 8 } },
+    { id: 'halo', label: 'Halo', unlock: { level: 12 } },
     { id: 'flammes', label: 'Flammes', unlock: { level: 9 } },
     { id: 'eclairs', label: 'Éclairs', unlock: { level: 11 } },
     { id: 'etoiles', label: 'Pluie d’étoiles', unlock: { achievement: 'champion' } },
@@ -222,7 +259,8 @@ export const CHARACTER_SLOTS = Object.keys(CHARACTER);
 export const DEFAULT_CHARACTER = {
   skin: 'peche', hair: 'court', hairColor: 'chatain', eyes: 'grands', brows: 'normaux',
   iris: 'noisette', mouth: 'sourire', marks: 'aucun', outfit: 'sweat', cloth: 'rose',
-  headwear: 'aucun', glasses: 'aucun', companion: 'aucun', personality: 'enjoue',
+  headwear: 'aucun', glasses: 'aucun', neck: 'aucun', companion: 'aucun', stance: 'ballants',
+  personality: 'enjoue',
   catchphrase: 'trouve', idle: 'auto', cheer: 'saut', aura: 'aucun',
 };
 
