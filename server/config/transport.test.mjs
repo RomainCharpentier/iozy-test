@@ -1,6 +1,9 @@
 import { test, describe, before, after } from 'node:test'
 import assert from 'node:assert'
 import { createServer } from 'http'
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
 import { io as connectClient } from 'socket.io-client'
 import { createExpressApp } from './server.js'
 import { createSocketServer } from './socket.js'
@@ -91,4 +94,36 @@ describe('Transport HTTP et socket sous /test', () => {
       }
     })
   }
+})
+
+// Avec le front servi (image Docker), une adresse d'API inconnue ne doit pas
+// renvoyer la page de l'app : un client croirait à une réponse
+describe('Front servi sous /test', () => {
+  const basePath = '/test'
+  let httpServer
+  let baseUrl
+  let dir
+
+  before(async () => {
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'iozytest-static-'))
+    await fs.writeFile(path.join(dir, 'index.html'), '<!doctype html><title>app</title>')
+    httpServer = createServer(createExpressApp({ basePath, staticDir: dir }))
+    await new Promise((resolve) => httpServer.listen(0, '127.0.0.1', resolve))
+    baseUrl = `http://127.0.0.1:${httpServer.address().port}`
+  })
+
+  after(async () => {
+    await new Promise((resolve) => httpServer.close(resolve))
+    await fs.rm(dir, { recursive: true, force: true })
+  })
+
+  test('une route de l’app rend index.html, une adresse d’API inconnue un 404 JSON', async () => {
+    const page = await fetch(`${baseUrl}${basePath}/editeur`)
+    assert.strictEqual(page.status, 200)
+    assert.match(await page.text(), /<title>app<\/title>/)
+
+    const missing = await fetch(`${baseUrl}${basePath}/api/packs`)
+    assert.strictEqual(missing.status, 404)
+    assert.deepStrictEqual(await missing.json(), { error: 'Adresse d’API inconnue.' })
+  })
 })

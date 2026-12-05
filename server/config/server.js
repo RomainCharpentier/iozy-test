@@ -179,7 +179,13 @@ export function createExpressApp({
   if (staticDir) {
     const mount = basePath || '/';
     app.use(mount, express.static(staticDir));
-    app.use(mount, (req, res) => res.sendFile(path.resolve(staticDir, 'index.html')));
+    app.use(mount, (req, res) => {
+      // Une adresse d'API inconnue répond 404 en JSON, jamais la page de l'app
+      if (req.path === '/api' || req.path.startsWith('/api/')) {
+        return res.status(404).json({ error: 'Adresse d’API inconnue.' });
+      }
+      res.sendFile(path.resolve(staticDir, 'index.html'));
+    });
   }
 
   return app;
