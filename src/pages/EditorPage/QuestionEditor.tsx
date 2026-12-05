@@ -2,13 +2,19 @@ import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Search, X } from 'lucide-react'
+import { Search, TriangleAlert, X } from 'lucide-react'
 import type { Category, Question, MediaType, CategoryInfo } from '@/types'
 import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/utils/youtube'
 import { formatTimecode, isValidStartTime } from '@/utils/timecode'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
-import { questionKey, restoreFromTrash } from '@/services/extractService'
+import {
+  describeLinkIssue,
+  loadLinkIssues,
+  questionKey,
+  restoreFromTrash,
+  type LinkIssue,
+} from '@/services/extractService'
 
 interface QuestionEditorProps {
   questions: Question[]
@@ -29,6 +35,15 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
   const [currentPage, setCurrentPage] = useState<number>(1)
   const questionsPerPage = 20
   const [categories, setCategories] = useState<CategoryInfo[]>([])
+  // Liens morts ou signalés (A-08), par clé d'extrait : un badge sur la carte, un filtre
+  const [linkIssues, setLinkIssues] = useState<Record<string, LinkIssue>>({})
+  const [onlyBroken, setOnlyBroken] = useState(false)
+  const refreshLinkIssues = () => {
+    loadLinkIssues().then(setLinkIssues)
+  }
+  useEffect(() => {
+    refreshLinkIssues()
+  }, [])
 
   // Chaque écriture part question par question (suppression, modification sur la page
   // d'ajout) : la liste n'écrit jamais la banque entière (A-09), un autre onglet ne
@@ -45,6 +60,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
     // Recharger les questions (déjà enregistrées côté serveur : pas de sauvegarde ici)
     QuestionService.getAllQuestions()
       .then((allQuestions) => setLocalQuestions(allQuestions))
+      .then(refreshLinkIssues)
       .catch(() => toast.error('Erreur lors du rechargement des questions'))
     // Nettoyer le state
     navigate(location.pathname, { replace: true, state: {} })
@@ -70,10 +86,13 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
   // Réinitialiser la page quand les filtres changent
   useEffect(() => {
     setCurrentPage(1)
-  }, [filterCategory, debouncedSearchQuery])
+  }, [filterCategory, debouncedSearchQuery, onlyBroken])
 
   const filteredQuestions = useMemo(() => {
     let filtered = localQuestions
+
+    // Les liens à réparer seulement (A-08)
+    if (onlyBroken) filtered = filtered.filter((q) => linkIssues[questionKey(q)])
 
     // Filtre par catégorie
     if (filterCategory !== 'all') {
@@ -102,7 +121,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
     }
 
     return filtered
-  }, [localQuestions, filterCategory, debouncedSearchQuery, categories])
+  }, [localQuestions, filterCategory, debouncedSearchQuery, categories, onlyBroken, linkIssues])
 
   // Calculer le nombre total de pages
   const totalPages = Math.ceil(filteredQuestions.length / questionsPerPage)
@@ -226,6 +245,16 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
     return stats
   }, [localQuestions, categories])
 
+  // Les extraits de la liste dont le lien est mort ou signalé
+  const brokenCount = useMemo(
+    () => localQuestions.filter((q) => linkIssues[questionKey(q)]).length,
+    [localQuestions, linkIssues]
+  )
+  // Plus rien à réparer : le filtre s'éteint de lui-même
+  useEffect(() => {
+    if (brokenCount === 0) setOnlyBroken(false)
+  }, [brokenCount])
+
   return (
     <>
       <div className={styles.editorPanel}>
@@ -263,6 +292,18 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
               )
             })}
           </div>
+          {brokenCount > 0 && (
+            <button
+              type="button"
+              className={`${styles.statItem} ${styles.statItemWarn} ${onlyBroken ? styles.statItemActive : ''}`}
+              aria-pressed={onlyBroken}
+              onClick={() => setOnlyBroken((v) => !v)}
+            >
+              <TriangleAlert size={15} aria-hidden="true" />
+              <span className={styles.statCategoryName}>Liens à réparer</span>
+              <span className={styles.statValue}>{brokenCount}</span>
+            </button>
+          )}
         </div>
 
         <div className={styles.editorFilters}>
@@ -290,7 +331,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
           </label>
           <div className={styles.questionCount}>
             {filteredQuestions.length} question{filteredQuestions.length > 1 ? 's' : ''}
-            {(debouncedSearchQuery || filterCategory !== 'all') && (
+            {(debouncedSearchQuery || filterCategory !== 'all' || onlyBroken) && (
               <span className={styles.searchResultsInfo}>
                 {' '}
                 sur {localQuestions.length} total{localQuestions.length > 1 ? 'es' : 'e'}
@@ -341,6 +382,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
                           ? getYouTubeThumbnailFromUrl(question.mediaUrl)
                           : null)
                       const videoTitle = metadata?.title
+                      const linkIssue = linkIssues[questionKey(question)]
 
                       return (
                         <div key={questionId} className={styles.questionCardEditor}>
@@ -348,6 +390,20 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
                             <span className={styles.questionCategory}>
                               {getCategoryLabel(question.category)}
                             </span>
+                            {linkIssue && (
+                              <span
+                                className={`${styles.linkBadge} ${linkIssue.status === 'dead' ? styles.linkBadgeDead : styles.linkBadgeReported}`}
+                                title={describeLinkIssue(linkIssue).detail}
+                                data-testid={`link-issue-${questionId}`}
+                              >
+                                <TriangleAlert size={13} aria-hidden="true" />
+                                {describeLinkIssue(linkIssue).label}
+                                <span className="iozy-sr-only">
+                                  {' : '}
+                                  {describeLinkIssue(linkIssue).detail}
+                                </span>
+                              </span>
+                            )}
                           </div>
                           <div className={styles.questionCardBody}>
                             <div className={styles.questionMedia}>

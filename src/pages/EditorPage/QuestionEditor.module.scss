@@ -64,6 +64,11 @@
   outline-offset: 2px;
 }
 
+.statItemWarn {
+  color: var(--text-primary);
+  border-color: var(--color-warning);
+}
+
 .statItemActive,
 .statItemActive:hover {
   border-color: var(--tone-violet);
@@ -226,6 +231,29 @@
   padding: 0.25rem 0.75rem;
   border-radius: 0.5rem;
   font-size: 0.85rem;
+}
+
+/* Lien mort ou signalé (A-08) : un fond d'état avec son encre, jamais la couleur seule */
+.linkBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.linkBadgeDead {
+  background: var(--color-error);
+  color: var(--error-ink);
+}
+
+.linkBadgeReported {
+  background: var(--color-warning);
+  color: var(--warning-ink);
 }
 
 .questionCardBody {

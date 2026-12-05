@@ -1,13 +1,46 @@
 /**
- * Les extraits de la banque côté éditeur : leur identité, le « Annuler » d'une suppression
- * (la corbeille du serveur, A-09) et les réponses proposées à l'import en lot (A-10).
+ * Les extraits de la banque côté éditeur : leur identité, leurs liens à réparer (A-08), le
+ * « Annuler » d'une suppression (la corbeille du serveur, A-09) et les réponses proposées à
+ * l'import en lot (A-10).
  */
-import { suggestApi, trashApi, type AnswerSuggestion } from '@/api'
+import { linksApi, suggestApi, trashApi, type AnswerSuggestion, type LinkIssue } from '@/api'
 import type { Question } from '@/types'
 
 /** L'identité d'un extrait : son id, sinon son lien (anciens extraits) */
 export function questionKey(question: Pick<Question, 'id' | 'mediaUrl'>): string {
   return question.id || question.mediaUrl
+}
+
+export type { LinkIssue }
+
+/**
+ * Les liens à réparer, par clé d'extrait : morts au contrôle de la nuit (hors du tirage) ou
+ * signalés en partie (encore jouables). Vide si le serveur ne répond pas : le badge est une
+ * aide, il ne bloque jamais l'éditeur.
+ */
+export async function loadLinkIssues(): Promise<Record<string, LinkIssue>> {
+  try {
+    const list = await linksApi.list()
+    return Object.fromEntries(list.map((issue) => [issue.key, issue]))
+  } catch {
+    return {}
+  }
+}
+
+/** Ce que dit le badge d'un extrait, et ce qu'il faut faire */
+export function describeLinkIssue(issue: LinkIssue): { label: string; detail: string } {
+  if (issue.status === 'dead') {
+    return {
+      label: 'Lien mort',
+      detail:
+        'Vidéo retirée, privée ou dont l’intégration est refusée : l’extrait ne sort plus en partie. Supprime-le et réimporte-le avec un autre lien.',
+    }
+  }
+  const reports = issue.reports ?? 1
+  return {
+    label: 'Signalé',
+    detail: `Illisible chez un joueur en partie (signalé ${reports} fois). Il reste jouable ; le contrôle de la nuit dira s’il est mort.`,
+  }
 }
 
 /** Remet un extrait supprimé (il reste 30 jours dans la corbeille du serveur) */
