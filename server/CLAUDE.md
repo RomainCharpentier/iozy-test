@@ -10,8 +10,8 @@
 
 ## Événements Socket.IO
 
-- Client → serveur (phase 7 : `deviceSecret` facultatif sur `room:create|join|rejoin`, `difficulty` sur `room:settings` et `game:start`) : `room:create|join|rejoin|leave|settings|sound-check|kick|team`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next|media-error|pause|resume|reveal-now`, `screen:hello|pair|rejoin|unpair`.
-- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined|kicked|taken-over`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|paused|resumed|animator-answer`, `screen:code|paired|paired-ok|released`, `account:progress` (au seul joueur, fin de partie).
+- Client → serveur (phase 7 : `deviceSecret` facultatif sur `room:create|join|rejoin`, `difficulty` sur `room:settings` et `game:start`) : `room:create|join|rejoin|leave|settings|sound-check|kick|team`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next|media-error|pause|resume|reveal-now|react`, `screen:hello|pair|rejoin|unpair`.
+- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined|kicked|taken-over`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|paused|resumed|animator-answer|reaction`, `screen:code|paired|paired-ok|released`, `account:progress` (au seul joueur, fin de partie).
 - Toute modification d'un nom ou d'un payload doit être répercutée côté client (`src/pages/GamePage/Game.tsx`, `src/hooks/useRoomSocket.ts`) : il n'y a pas de types partagés.
 
 ## Cycle d'une question
@@ -38,6 +38,12 @@ Comparaison (`answerUtils.js`, `matchesAnswer` : réponse et `question.aliases`)
 Fin de partie (phase 3) : `recordRound` (`domain/recap.js`) remplit `room.roundHistory` à chaque validation, dans les deux règles. À la fin, `room.lastRecap = buildRecap(room)` et `recordEvening(room)` (classement de la soirée, en mémoire, perdu avec le salon ; un score de 0 n'est jamais une victoire). `game:end` porte `{ players, recap, evening }` ; `room:state` ajoute `evening`, et en phase `finished` `recap`. `resetGameMemory` vide historique et récap à chaque nouvelle partie.
 
 Contestations : retirées le 2026-12-05 (plus de `game:contest`, de `room.eveningAliases` ni de `/api/review`). Un ancien `data/contests.json` n'est plus lu ; une autre réponse acceptée ne s'ajoute que dans l'éditeur.
+
+## Séries et réactions (2026-12-06)
+
+- **Séries** (`domain/streak.js`, pur) : `player.streak` = extraits trouvés d'affilée (titre), posé par `applyStreaks` dans `validateAnswers` (les deux règles), remis à 0 par un extrait manqué et par `resetGameMemory` (`resetStreaks`). L'animateur n'en a pas. À `STREAK_FIRE` (3) et plus, le joueur est « en feu » : à la rapidité, +`STREAK_BONUS` (15) par extrait trouvé, ajouté au score **et** à `roundPoints` avant `recordRound` et `scoreTeamRound` (récap et équipes le voient). Classique : la série compte, sans bonus. `toPublicPlayer` expose `streak` ; `game:answers-validated` ajoute `streaks` ({ id: n }), `streakBonus` ({ id: 15 }) et `streakEnded` ([{ playerId, length }], seulement les séries de 3 et plus qui s'éteignent).
+- **Réactions** (`domain/reactions.js`) : `game:react { roomCode, reaction }`, `reaction` ∈ `REACTION_IDS` (facile, savais, quoi, presque, bravo, rire ; jamais de texte libre : rien à souffler ni à modérer ; sinon `INVALID_PAYLOAD`). Seulement en partie et hors pause, une par joueur toutes les `REACTION_COOLDOWN_MS` (1,2 s, `player.lastReactionAt`), sinon ignorée sans erreur. Diffusée à la salle (écran compris) : `game:reaction { playerId, reaction }`.
+- Tests : `handlers/streakReactions.test.mjs`.
 
 ## Phase 5 : la base
 

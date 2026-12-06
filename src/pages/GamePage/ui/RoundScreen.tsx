@@ -2,6 +2,8 @@ import gameStyles from '@/pages/GamePage/Game.module.scss'
 import QuestionCard, { type FieldsReveal } from '@/pages/GamePage/question/QuestionCard'
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import Troupe from '@/pages/GamePage/ui/Troupe'
+import ReactionBar from '@/pages/GamePage/ui/ReactionBar'
+import type { LiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
@@ -40,6 +42,8 @@ interface RoundScreenProps {
   onMediaError?: () => void
   onRevealVideoStart?: () => void
   speed?: SpeedRound
+  /** Réactions en direct et séries */
+  live?: LiveFeel
   revealDurationSeconds?: number
   /** Écran de salon relié : manette, sans lecteur (N-03) */
   mediaOnScreen?: boolean
@@ -83,6 +87,7 @@ export default function RoundScreen({
   onMediaError,
   onRevealVideoStart,
   speed,
+  live,
   revealDurationSeconds,
   mediaOnScreen = false,
   paused = false,
@@ -124,18 +129,28 @@ export default function RoundScreen({
         speed={speed}
         revealDurationSeconds={revealDurationSeconds}
         stage={
-          <Troupe
-            players={players}
-            selfId={selfId}
-            questionIndex={currentQuestionIndex}
-            isRevealPhase={isRevealPhase}
-            foundPlayerIds={speed?.isSpeed ? speed.foundPlayerIds : []}
-            answeredPlayers={answeredPlayers}
-            playerAnswers={playerAnswers}
-            validatedAnswers={validatedAnswers}
-            roundPoints={speed?.roundPoints?.points}
-            foundAt={speed?.roundPoints?.foundAt}
-          />
+          <>
+            <Troupe
+              players={players}
+              selfId={selfId}
+              questionIndex={currentQuestionIndex}
+              isRevealPhase={isRevealPhase}
+              foundPlayerIds={speed?.isSpeed ? speed.foundPlayerIds : []}
+              answeredPlayers={answeredPlayers}
+              playerAnswers={playerAnswers}
+              validatedAnswers={validatedAnswers}
+              roundPoints={speed?.roundPoints?.points}
+              foundAt={speed?.roundPoints?.foundAt}
+              reactions={live?.reactions}
+            />
+            {live && isRevealPhase && (
+              <ReactionBar
+                onReact={live.react}
+                coolingDown={live.coolingDown}
+                news={live.news?.questionIndex === currentQuestionIndex ? live.news.text : null}
+              />
+            )}
+          </>
         }
       />
 

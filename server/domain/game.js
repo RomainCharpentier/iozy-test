@@ -13,6 +13,7 @@ import { refreshAnimators, isAnimator, playingPlayers } from './room.js';
 import { questionKey } from './bank.js';
 import { rankOf } from './difficulty.js';
 import { resetTeamScores, scoreTeamRound, teamStandings } from './teams.js';
+import { applyStreaks, resetStreaks } from './streak.js';
 
 // Durée par défaut d'une question (secondes), alignée sur TIME_LIMIT.DEFAULT (handlers/validation.js)
 const DEFAULT_TIME_LIMIT = 20;
@@ -37,6 +38,8 @@ function resetGameMemory(room) {
     refreshAnimators(room);
     // Équipes (N-04) : le cumul repart de zéro à chaque partie
     resetTeamScores(room);
+    // Séries : chacun repart de zéro
+    resetStreaks(room);
 }
 
 /**
@@ -230,6 +233,8 @@ export function validateAnswers(room) {
         result.validatedAnswers._validated = true;
         room.game.validatedAnswers = result.validatedAnswers;
         room.game.validatedFields = result.validatedFields;
+        // Séries : le bonus « en feu » entre dans les points de la manche (équipes, récap)
+        const streak = applyStreaks(room, result.correctPlayers.map(p => p.id), result.roundPoints);
         recordRound(room, {
             found: result.correctPlayers.map(p => p.id),
             foundAt: result.foundAt,
@@ -239,7 +244,7 @@ export function validateAnswers(room) {
         // Équipes (N-04) : chaque équipe marque la meilleure réponse de ses membres
         const teams = scoreTeamRound(room, result.roundPoints);
         room.updatedAt = Date.now();
-        return { validated: true, ...result, ...(teams || {}), players: room.players };
+        return { validated: true, ...result, ...streak, ...(teams || {}), players: room.players };
     }
 
     const validatedAnswers = {};
@@ -295,6 +300,8 @@ export function validateAnswers(room) {
     validatedAnswers._validated = true;
     room.game.validatedAnswers = validatedAnswers;
     room.game.validatedFields = validatedFields;
+    // Séries : comptées aussi en classique, sans bonus de points
+    const streak = applyStreaks(room, correctPlayers.map(p => p.id));
     recordRound(room, {
         found: correctPlayers.map(p => p.id),
         roundPoints,
@@ -309,6 +316,7 @@ export function validateAnswers(room) {
         validatedAnswers,
         validatedFields,
         correctPlayers,
+        ...streak,
         ...(teams || {}),
         players: room.players
     };

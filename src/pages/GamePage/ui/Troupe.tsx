@@ -1,3 +1,4 @@
+import { Flame } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/Troupe.module.scss'
 import Character from '@/components/character/Character'
 import {
@@ -8,12 +9,14 @@ import {
   type Pose,
 } from '@/components/character/parts'
 import { formatFoundAt } from '@/lib/game/rules'
+import { isOnFire, reactionLabel } from '@/lib/game/liveFeel'
+import type { LiveReaction } from '@/pages/GamePage/useLiveFeel'
 import type { Player } from '@/lib/game/types'
 
 /** Au-delà, la scène ne montre que les têtes (et passe sur deux rangées) */
 export const TROUPE_FULL_BODY_MAX = 8
 
-export type BubbleTone = 'found' | 'wait' | 'ok' | 'ko' | 'none'
+export type BubbleTone = 'found' | 'wait' | 'ok' | 'ko' | 'react' | 'none'
 
 export interface ActorState {
   expression: Expression
@@ -85,12 +88,26 @@ export function characterOf(player: Pick<Player, 'id' | 'look'>): CharacterSpec 
   return characterOrGuest(player.look)
 }
 
+/** En feu (3 d'affilée et plus) : des flammes autour de lui, quelle que soit son aura */
+export function stageCharacterOf(player: Pick<Player, 'id' | 'look' | 'streak'>): CharacterSpec {
+  const spec = characterOf(player)
+  return isOnFire(player.streak) ? { ...spec, aura: 'flammes' } : spec
+}
+
+/** Une réaction en cours prend la bulle et fait sauter le personnage */
+export function withReaction(state: ActorState, live: LiveReaction | undefined): ActorState {
+  const label = live ? reactionLabel(live.reaction) : null
+  return label ? { ...state, bubble: label, tone: 'react' } : state
+}
+
 interface TroupeProps extends TroupeRound {
   players: Player[]
   selfId?: string
   questionIndex: number
   /** large : l'écran du salon, vu de loin */
   size?: 'normal' | 'large'
+  /** Réactions en direct, par joueur */
+  reactions?: Record<string, LiveReaction>
 }
 
 /**
@@ -103,6 +120,7 @@ export default function Troupe({
   selfId,
   questionIndex,
   size = 'normal',
+  reactions = {},
   ...round
 }: TroupeProps) {
   const actors = players.filter((p) => !p.isAnimator)
@@ -117,15 +135,18 @@ export default function Troupe({
       aria-hidden="true"
     >
       {actors.map((player) => {
-        const spec = characterOf(player)
-        const state = actorStateOf(player.id, round, catchphraseOf(spec))
+        const spec = stageCharacterOf(player)
+        const live = reactions[player.id]
+        const state = withReaction(actorStateOf(player.id, round, catchphraseOf(spec)), live)
         const found = state.tone === 'found' || state.tone === 'ok'
+        const onFire = isOnFire(player.streak)
         return (
           <div
             key={player.id}
             className={styles.actor}
             data-tone={state.tone}
             data-self={player.id === selfId ? 'true' : undefined}
+            data-fire={onFire ? 'true' : undefined}
             data-testid="troupe-actor"
             data-expression={state.expression}
           >
@@ -136,15 +157,23 @@ export default function Troupe({
             )}
             <Character
               // La clé rejoue le saut à chaque trouvaille
-              key={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}`}
+              key={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${live?.seq ?? 0}`}
               spec={spec}
               expression={state.expression}
               pose={headsOnly ? 'repos' : state.pose}
               crop={headsOnly ? 'tete' : 'corps'}
-              hop={found}
+              hop={found || Boolean(live)}
               className={styles.body}
             />
-            <span className={styles.name}>{player.id === selfId ? 'Toi' : player.name}</span>
+            <span className={styles.name}>
+              {onFire && (
+                <span className={styles.fire} data-testid="troupe-fire">
+                  <Flame size={11} strokeWidth={2.5} />
+                  {player.streak}
+                </span>
+              )}
+              {player.id === selfId ? 'Toi' : player.name}
+            </span>
             {typeof state.points === 'number' && state.points > 0 && (
               <span className={styles.points}>+{state.points}</span>
             )}

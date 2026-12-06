@@ -224,6 +224,8 @@ export function toPublicPlayer(player) {
     isAnimator: player.isAnimator === true,
     // Équipe (N-04) : rose, violet, cyan, ambre, ou null
     team: typeof player.team === 'string' ? player.team : null,
+    // Série en cours : extraits trouvés d'affilée (3 et plus : « en feu »)
+    streak: Number.isInteger(player.streak) ? player.streak : 0,
     // Avatar composé d'un compte (fond, cadre, accessoire, titre), ou null
     look: player.look ?? null
   };

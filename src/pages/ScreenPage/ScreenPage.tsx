@@ -9,6 +9,7 @@ import Troupe, { characterOf } from '@/pages/GamePage/ui/Troupe'
 import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
+import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { ScreenPlayer } from '@/pages/ScreenPage/useScreenSession'
 import { teamById, teamStandings, type TeamStanding } from '@/lib/game/teams'
 
@@ -90,6 +91,11 @@ export default function ScreenPage() {
   } = useScreenSession()
   const standings = teamStandings(players, teams, teamScores)
   const now = useNow(stage === 'game' || stage === 'code')
+  // Réactions des joueurs et annonces de séries, jouées par la troupe
+  const live = useLiveFeel({
+    roomCode,
+    nameOf: (id) => players.find((p) => p.id === id)?.name ?? 'Quelqu’un',
+  })
 
   useEffect(() => {
     document.title = 'Écran du salon · IozyTest'
@@ -230,6 +236,11 @@ export default function ScreenPage() {
             {round.foundIds.length} sur {playing.length} ont trouvé
           </p>
         )}
+        {round.isReveal && live.news?.questionIndex === round.questionIndex && (
+          <p className={styles.lead} data-testid="screen-streak-news">
+            {live.news.text}
+          </p>
+        )}
         <TeamBoard standings={standings} />
         {/* La troupe : les personnages des joueurs, en grand sur la télé */}
         <Troupe
@@ -243,6 +254,7 @@ export default function ScreenPage() {
           validatedAnswers={round.validatedAnswers}
           roundPoints={round.roundPoints}
           foundAt={round.foundAt}
+          reactions={live.reactions}
         />
       </footer>
 

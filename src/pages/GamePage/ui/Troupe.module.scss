@@ -166,3 +166,44 @@
 .troupe[data-size='large'][data-heads] .body {
   max-height: 8rem;
 }
+
+/* Réaction en direct : la bulle prend l'accent, le temps que le personnage la joue */
+.bubble[data-tone='react'] {
+  background: var(--iozy-accent);
+  color: var(--accent-ink);
+  animation: react-pop 0.25s var(--ease-out-soft, ease-out);
+}
+
+@keyframes react-pop {
+  from {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* En feu : 3 extraits d'affilée et plus */
+.actor[data-fire] .body {
+  filter: drop-shadow(0 0 0.7rem var(--warning));
+}
+
+.fire {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-right: 4px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background: var(--warning);
+  color: var(--warning-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble[data-tone='react'] {
+    animation: none;
+  }
+}

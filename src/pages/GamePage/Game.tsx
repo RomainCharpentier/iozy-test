@@ -14,6 +14,7 @@ import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggest
 import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
 import { useRoomControl } from '@/pages/GamePage/useRoomControl'
+import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import { teamStandings as computeTeamStandings } from '@/lib/game/teams'
 import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
 import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
@@ -87,6 +88,12 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
   const revealMsRef = useRef<number | null>(null)
   const [gamePlayers, setGamePlayers] = useState<Player[]>(players)
+  // Réactions en direct et annonces de séries (« en feu »)
+  const live = useLiveFeel({
+    roomCode: roomCode ?? null,
+    nameOf: (id) =>
+      id === getPlayerId() ? 'Toi' : (gamePlayers.find((p) => p.id === id)?.name ?? 'Quelqu’un'),
+  })
   // Équipes (N-04) : le serveur calcule les scores, on ne fait que classer (calcul léger)
   const teamRanking = computeTeamStandings(gamePlayers, control.teams, control.teamScores)
   const [showScore, setShowScore] = useState(false)
@@ -1565,6 +1572,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 mediaOnScreen={control.screenConnected}
                 paused={control.pause !== null}
                 speed={speed}
+                live={live}
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}

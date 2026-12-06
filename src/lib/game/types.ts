@@ -26,6 +26,7 @@ export interface Player {
   soundChecked?: boolean // « Tu entends ? » : son testé dans le salon (A-14)
   isAnimator?: boolean // l'hôte qui anime ne joue pas (DR-10)
   team?: string | null // équipe choisie dans le salon (N-04)
+  streak?: number // extraits trouvés d'affilée (3 et plus : « en feu »)
   look?: PlayerLook | null // avatar composé du compte
 }
 

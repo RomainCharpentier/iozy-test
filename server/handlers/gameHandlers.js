@@ -17,6 +17,7 @@ import { rememberFinishedGame, awardProgress } from './eveningRecorder.js';
 import { isValidDifficulty, difficultyRanks } from '../domain/difficulty.js';
 import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
 import { assignTeams, teamsReady } from '../domain/teams.js';
+import { isValidReaction, tryReact } from '../domain/reactions.js';
 import {
   withPayload,
   safeTimerCallback,
@@ -257,6 +258,10 @@ export function endGuessPhase(io, roomCode, room) {
       correctAnswer: getCorrectAnswer(room), // Révélée seulement maintenant
       // Règle « rapidité » : points de la manche et instant de la bonne réponse
       ...(validationResult.roundPoints ? { roundPoints: validationResult.roundPoints, foundAt: validationResult.foundAt } : {}),
+      // Séries : longueur de chacune, bonus « en feu », séries qui s'éteignent
+      streaks: validationResult.streaks,
+      streakBonus: validationResult.streakBonus,
+      streakEnded: validationResult.streakEnded,
       // Équipes (N-04) : points de l'extrait par équipe et cumul de la partie
       ...(validationResult.teamPoints ? { teamPoints: validationResult.teamPoints, teamScores: validationResult.teamScores } : {})
     });
@@ -900,6 +905,18 @@ export function setupGameHandlers(socket, io) {
     if (room.mediaErrorReports.has(reportId)) return;
     room.mediaErrorReports.add(reportId);
     await recordMediaReport(key);
+  }));
+
+  // Réaction en direct : la salle voit le personnage du joueur la jouer
+  socket.on('game:react', withPayload(socket, 'game:react', ({ roomCode, reaction }) => {
+    if (!isValidRoomCode(roomCode) || !isValidReaction(reaction)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    const player = room ? findPlayerBySocketId(room, socket.id) : null;
+    if (!tryReact(room, player)) return;
+    io.to(roomCode).emit('game:reaction', { playerId: player.id, reaction });
   }));
 
   socket.on('game:skip-vote', withPayload(socket, 'game:skip-vote', ({ roomCode }) => {
