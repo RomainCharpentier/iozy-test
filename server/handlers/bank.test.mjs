@@ -114,7 +114,13 @@ describe('Banque - routes REST', () => {
 
       // Les suggestions donnent des réponses, jamais un lien ni un identifiant
       const suggestions = await (await fetch(url + '/api/bank/suggestions?categories=anime,musique')).json()
-      assert.deepStrictEqual(suggestions, { suggestions: ['Africa', 'Bleach', 'Naruto'] })
+      for (const answer of ANSWERS) assert.ok(suggestions.suggestions.includes(answer), answer)
+      // Noyées parmi des leurres du même genre (A-03), sans doublon
+      assert.ok(suggestions.suggestions.length > 200)
+      assert.strictEqual(new Set(suggestions.suggestions).size, suggestions.suggestions.length)
+      const text = JSON.stringify(suggestions)
+      for (const url of URLS) assert.ok(!text.includes(url), url)
+      for (const id of ['a1', 'a2', 'm1']) assert.ok(!text.includes(`"${id}"`), id)
       assert.strictEqual((await fetch(url + '/api/bank/suggestions')).status, 400)
     } finally {
       await close()

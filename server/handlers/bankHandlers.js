@@ -5,7 +5,8 @@
  */
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { loadDeadKeys } from '../infrastructure/linkCheckRepository.js';
-import { bankSummary, normalizeCategoryList, playableQuestions, questionKey, suggestionsFor } from '../domain/bank.js';
+import { bankSummary, normalizeCategoryList, playableQuestions, questionKey } from '../domain/bank.js';
+import { dictionaryFor } from '../domain/answerDictionary.js';
 import { difficultyOf } from '../domain/difficulty.js';
 import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
 
@@ -32,7 +33,7 @@ export async function getBankSummary(req, res) {
 }
 
 /**
- * GET /api/bank/suggestions?categories=a,b - réponses possibles des thèmes,
+ * GET /api/bank/suggestions?categories=a,b - réponses possibles des thèmes et leurres (A-03),
  * triées (l'autocomplétion de la partie)
  */
 export async function getBankSuggestions(req, res) {
@@ -41,7 +42,7 @@ export async function getBankSuggestions(req, res) {
     return res.status(400).json({ error: 'Paramètre categories requis (thèmes séparés par des virgules)' });
   }
   try {
-    res.json({ suggestions: suggestionsFor(playableQuestions(await loadQuestions()), categories) });
+    res.json({ suggestions: dictionaryFor(playableQuestions(await loadQuestions()), categories) });
   } catch (error) {
     console.error('Erreur lors de la lecture des suggestions:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });

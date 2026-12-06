@@ -14,8 +14,8 @@ export function buildSuggestionPool(answers: unknown[]): string[] {
 }
 
 /**
- * Suggestions d'autocomplétion : réponses de TOUTES les questions des catégories
- * de la partie, triées, via la route publique `/api/bank/suggestions` (la banque
+ * Suggestions d’autocomplétion : réponses des thèmes de la partie et titres leurres du même genre (A-03),
+ * triés, via la route publique `/api/bank/suggestions` (la banque
  * entière est réservée à l'éditeur, F-02). Les questions reçues du serveur de jeu
  * n'ont plus de champ `answer` avant le reveal, et la liste ne permet pas de savoir
  * quelle réponse correspond à la question en cours.
