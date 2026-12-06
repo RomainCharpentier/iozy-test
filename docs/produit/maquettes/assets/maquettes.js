@@ -13,6 +13,7 @@
     ['design-system.html', 'Design system'],
     ['prototype.html', 'Prototype jouable'],
     ['personnage.html', 'Personnage 2D'],
+    ['personnage-volume.html', 'Personnage en volume'],
   ]
   const params = new URLSearchParams(location.search)
   if (params.has('render')) document.body.classList.add('render')
