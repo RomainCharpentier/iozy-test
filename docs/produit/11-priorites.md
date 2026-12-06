@@ -30,7 +30,7 @@ A-09 compte deux fois : ses parties (1) et (4) protègent le travail tout de sui
 | F-06 | Retirer ce qui ne sert plus | socle | P2 | S à M | haute | Q-08 | 4 | — | — | livrée (solo, Strategy, pages nom et thèmes ; restent des classes mortes dans `Game.module.scss`) |
 | A-01 | Le score à la rapidité | jouer juste | P1 | M | haute ; barème moyen | F-02, A-03 | 2 | UX-03 | `manche-*`, prototype | livrée (règle « Rapidité » par défaut, « Classique » en option ; temps mesuré depuis le départ serveur, pas la lecture réelle) |
 | A-02 | Les autres façons de dire la bonne réponse | jouer juste | P1 | S + M | haute | — | 2 (normalisation), 3 (alias) | UX-04, UX-06 | `fin-m-extrait`, `packs-extrait` | livrée (normalisation ; alias saisis dans l'éditeur ; pas de préremplissage AniList / Wikidata. La contestation en fin de partie est retirée le 2026-12-05, client et serveur : seul l'éditeur ajoute une autre réponse acceptée) |
-| A-03 | Une autocomplétion qui aide sans souffler | jouer juste | P1 | S puis M | haute | F-02, A-02 | 2 | UX-03 | `manche-m-suggestions` | en cours (S livrée : suggestions dès 3 lettres, « Aide à la saisie » ; M à faire : dictionnaire élargi) |
+| A-03 | Une autocomplétion qui aide sans souffler | jouer juste | P1 | S puis M | haute | F-02, A-02 | 2 | UX-03 | `manche-m-suggestions` | livrée (suggestions dès 3 lettres, « Aide à la saisie » ; 2026-12-06 : dictionnaire élargi, réponses de la banque mêlées à environ 700 titres connus des mêmes genres, embarqués dans le serveur plutôt que tirés d'AniList / Wikidata / Deezer à chaque partie) |
 | A-04 | Le récapitulatif de fin de partie | se souvenir | P1 | M | haute | A-01 conseillé | 3 | UX-04 | `fin-recap`, `fin-podium` | livrée (extraits, plus rapide, ta réponse, « Réécouter » au départ joué, moments ; pas de « Partager » ni de vue téléphone) |
 | A-05 | Un rythme de soirée | jouer juste | P1 | S | moyenne | — | 2 | UX-03 | `manche-revelation` | livrée |
 | A-06 | Annoncer les règles et tenir les promesses | lancer | P2 | S | haute | A-01 | 2 | UX-01, UX-02 | `salon-hote` | livrée (résumé et règle dans le salon et sur l'écran « Rejoindre » ; formats nommés sur l'accueil : phase 4) |
@@ -66,7 +66,7 @@ Elles n'ont pas de priorité propre : elles suivent la proposition qui les tranc
 | ID | Décision actuelle | Recommandation | Tranchée par | Statut |
 |---|---|---|---|---|
 | DR-01 | Score sans temps | Rapidité, essais limités | A-01 | acceptée (appliquée par A-01) |
-| DR-02 | Autocomplétion = banque | Dictionnaire élargi | A-03 | proposée |
+| DR-02 | Autocomplétion = banque | Dictionnaire élargi | A-03 | livrée (2026-12-06) |
 | DR-03 | Révélation = chrono | 8 s | A-05 | acceptée (appliquée par A-05) |
 | DR-04 | Attente sans limite | 8 s puis départ | F-03 | livrée |
 | DR-05 | Son sur chaque appareil | Rôle « écran » en option | N-03 | livrée (sans écran relié, rien ne change ; « Continuer sans écran » rend le son aux appareils) |
