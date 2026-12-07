@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Personnage chibi — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  [data-chibi] svg { display:block; width:100%; height:100%; }
+  .cast { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; flex:1; min-height:0; }
+  .who { display:flex; flex-direction:column; gap:8px; padding:14px; }
+  .who .pic { flex:1; min-height:0; border-radius:18px; background:radial-gradient(circle at 50% 30%, #2e2756, #15142e); padding:8px; }
+  .who .h3 { font-size:18px; }
+  .exprs { display:flex; justify-content:space-around; }
+  .expr { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .round { border-radius:50%; overflow:hidden; background:#2e2756; box-shadow:0 0 0 3px rgba(255,255,255,.12); flex:none; }
+  .sizes { display:flex; align-items:flex-end; gap:22px; }
+
+  .topbar { display:flex; align-items:center; gap:10px; padding:14px 22px; }
+  .video { height:230px; margin:0 22px; border-radius:20px; background:linear-gradient(135deg,#1b1d3c,#0e2a3a); position:relative; overflow:hidden; }
+  .reveal { position:absolute; left:22px; bottom:18px; font-size:15px; color:var(--dim); }
+  .reveal b { font-size:26px; display:block; color:#fff; }
+  .stage { margin:16px 22px 0; height:340px; border-radius:22px; border:1px solid var(--line); display:grid; grid-template-columns:repeat(4, 1fr); align-items:end; padding:0 30px;
+    background:radial-gradient(ellipse at 50% 110%, rgba(169,147,255,.25), transparent 60%), linear-gradient(180deg, rgba(23,25,48,.4), rgba(23,25,48,.9)); }
+  .actor { position:relative; display:flex; flex-direction:column; align-items:center; }
+  .actor .pic { width:170px; height:270px; }
+  .actor .name { font-weight:700; margin:2px 0 12px; }
+  .actor .name small { color:var(--dim); font-weight:600; margin-left:6px; }
+  .actor.fire .pic { filter:drop-shadow(0 0 18px rgba(255,140,60,.55)); }
+  .bubble { position:absolute; top:-6px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:14px; font-weight:700; padding:6px 12px; border-radius:14px; background:#fff; color:#1d1a33; z-index:2; }
+  .bubble.ok { background:#5ccf7a; color:#0c2a18; }
+  .chip { position:absolute; top:40px; right:20px; z-index:2; font-size:13px; font-weight:800; padding:3px 10px; border-radius:99px; background:#ff8a3c; color:#2a1200; }
+  .reactbar { margin:14px 22px; display:flex; justify-content:center; gap:8px; }
+  .reactbar span { font-size:13px; font-weight:600; padding:5px 12px; border-radius:99px; background:var(--surface); border:1px solid var(--line); }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Le personnage chibi</h1>
+<p>Après les pistes « en volume » puis « anime détaillé », écartées, le personnage passe en chibi, dessiné en mouvement et en volume : une tête ronde qui fait la moitié de la hauteur, un petit corps et de grands yeux. Il garde les réglages d'aujourd'hui (peau, cheveux, iris, haut, accessoire), qui donnent toutes les couleurs. Dessin SVG fait main, sans emprunt à un personnage existant. Propositions liées : <span class="tag ids">X-04 avatar</span>.</p>
+
+<h2><span class="tag wf">Solutions</span> Ce qui change</h2>
+<div class="compare">
+  <div class="reco-box"><h4>Chibi, un trait vivant plutôt que géométrique</h4><p><b>Tête de trois quarts</b> : les traits glissent d'un côté, l'œil lointain est plus étroit, la joue proche plus ronde ; on ne voit plus un visage-cible symétrique.<br><b>Cheveux</b> : mèches de tailles et de longueurs inégales, balayées depuis une raie ; les fines mèches partent toutes de la raie et suivent l'arrondi du crâne ; dessus du crâne cabossé à la raie, mèche rebelle.<br><b>Corps</b> : appui sur une jambe, l'autre pliée talon levé, buste qui suit l'inclinaison de la tête, ourlet qui ondule, plis tirés depuis l'aisselle.<br><b>Trait</b> : contour plus épais côté ombre et plus fin côté lumière ; formes souples pour les accessoires (oreilles de chat bombées, chignon en goutte, étoile aux pointes rondes, lunettes à verres irréguliers).<br><b>Personnalisation inchangée</b> : peau, cheveux, iris, haut et accessoire donnent toutes les couleurs ; coupe, tenue (sweat, blouson, gilet, rayures), accessoires de tête et de visage, pose et expression restent des pièces au choix du joueur. Les quatre personnages ne sont que des exemples de combinaisons.<br>− Chaque pièce du catalogue est à redessiner sur ce gabarit (environ 120 pièces), et chaque pose devient un dessin de bras.<br>Effort : L, à étaler par familles (d'abord les coiffures, les tenues et les yeux).</p></div>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> La troupe</h2>
+<div class="row">
+<figure class="shot" id="pzc-cast">
+  <div class="device desktop"><div class="screen"><div class="glow g1"></div><div class="pad col g16" style="height:100%">
+    <div><div class="kicker">Exemples de combinaisons</div><div class="h2">Léa, Paul, Mina et Théo</div></div>
+    <div class="cast">
+      <div class="who card glass"><div class="pic" data-chibi='{"who":"lea"}'></div><div class="h3">Léa</div><div class="small dim">Cheveux longs, sweat, casque à oreilles de chat, barrette étoile</div></div>
+      <div class="who card glass"><div class="pic" data-chibi='{"who":"paul"}'></div><div class="h3">Paul</div><div class="small dim">Épis, blouson de sport, casquette à l'envers, pansement</div></div>
+      <div class="who card glass"><div class="pic" data-chibi='{"who":"mina"}'></div><div class="h3">Mina</div><div class="small dim">Frange droite et chignon, gilet à col rond, lunettes</div></div>
+      <div class="who card glass"><div class="pic" data-chibi='{"who":"theo"}'></div><div class="h3">Théo</div><div class="small dim">Boucles, t-shirt rayé, casque de DJ, taches de rousseur</div></div>
+    </div>
+  </div></div></div>
+  <figcaption>Quatre combinaisons de pièces au choix. Tête de trois quarts, mèches qui partent de la raie, appui sur une jambe : le dessin n'est plus symétrique.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="pzc-expressions">
+  <div class="device desktop"><div class="screen"><div class="glow g2"></div><div class="pad col g16" style="height:100%">
+    <div><div class="kicker">Les réactions passent par le visage</div><div class="h2">Quatre expressions, et la tête aux tailles du jeu</div></div>
+    <div class="exprs">
+      <div class="expr"><div class="round" style="width:220px;height:220px" data-chibi='{"who":"lea","expr":"joie","crop":"tete"}'></div><b>Joie</b><span class="small dim">Trouvé</span></div>
+      <div class="expr"><div class="round" style="width:220px;height:220px" data-chibi='{"who":"lea","expr":"rire","crop":"tete"}'></div><b>Rire</b><span class="small dim">« Trop facile ! »</span></div>
+      <div class="expr"><div class="round" style="width:220px;height:220px" data-chibi='{"who":"lea","expr":"surpris","crop":"tete"}'></div><b>Surprise</b><span class="small dim">« Quoi ?! »</span></div>
+      <div class="expr"><div class="round" style="width:220px;height:220px" data-chibi='{"who":"lea","expr":"triste","crop":"tete"}'></div><b>Déçue</b><span class="small dim">Raté</span></div>
+    </div>
+    <div style="flex:1"></div>
+    <div class="sizes">
+      <div class="round" style="width:120px;height:120px" data-chibi='{"who":"lea","crop":"tete"}'></div>
+      <div class="round" style="width:64px;height:64px" data-chibi='{"who":"paul","crop":"tete"}'></div>
+      <div class="round" style="width:40px;height:40px" data-chibi='{"who":"mina","crop":"tete"}'></div>
+      <div class="round" style="width:32px;height:32px" data-chibi='{"who":"theo","crop":"tete"}'></div>
+      <span class="small dim">120, 64, 40 et 32 px : le podium, la troupe, la liste du salon, la pastille de l'en-tête.</span>
+    </div>
+  </div></div></div>
+  <figcaption>À 32 px, il reste deux grands yeux et une couleur de cheveux : on reconnaît encore la personne.</figcaption>
+</figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Dans une manche</h2>
+<div class="row">
+<figure class="shot" id="pzc-manche">
+  <div class="device desktop"><div class="screen"><div class="glow g1"></div>
+    <div class="topbar"><span class="capsule sm">Extrait 4 / 10</span><span class="capsule sm">Anime</span><span style="flex:1"></span><span class="capsule sm">Réponse</span></div>
+    <div class="video"><div class="reveal">C'était<b>Le Voyage de Chihiro</b></div></div>
+    <div class="stage">
+      <div class="actor fire"><span class="chip">🔥 4</span><div class="pic" data-chibi='{"who":"lea","expr":"rire"}'></div><div class="name">Léa<small>1 240</small></div></div>
+      <div class="actor"><div class="bubble ok">Le Voyage de Chihiro</div><div class="pic" data-chibi='{"who":"paul","expr":"joie"}'></div><div class="name">Paul<small>1 120</small></div></div>
+      <div class="actor"><div class="bubble">Quoi ?!</div><div class="pic" data-chibi='{"who":"mina","expr":"surpris"}'></div><div class="name">Mina<small>860</small></div></div>
+      <div class="actor"><div class="bubble">Totoro</div><div class="pic" data-chibi='{"who":"theo","expr":"triste"}'></div><div class="name">Théo<small>540</small></div></div>
+    </div>
+    <div class="reactbar"><span>Trop facile !</span><span>Je le savais !</span><span>Quoi ?!</span><span>Presque…</span><span>Bravo !</span><span>Ha ha</span></div>
+  </div></div>
+  <figcaption>Pendant la révélation : chaque personnage réagit, la bulle porte la réponse ou la réaction, la série en feu fait briller Léa.</figcaption>
+</figure>
+</div>
+</main>
+<script src="assets/maquettes.js"></script>
+<script src="assets/chibi.js"></script>
+</body>
+</html>
