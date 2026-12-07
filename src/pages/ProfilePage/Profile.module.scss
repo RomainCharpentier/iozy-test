@@ -3,46 +3,108 @@
 .page {
   display: flex;
   flex-direction: column;
+  gap: var(--space-8);
+}
+
+// La cabine : la scène du joueur à gauche (elle reste en vue), l'inventaire à droite
+.locker {
+  display: grid;
   gap: var(--space-6);
+  align-items: start;
+
+  @media (min-width: #{bp.$bp-lg}) {
+    grid-template-columns: minmax(22rem, 28rem) minmax(0, 1fr);
+    gap: var(--space-8);
+
+    > aside {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
 }
 
-.identity {
+.choices {
   display: flex;
-  align-items: center;
-  gap: var(--space-4);
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+// Les onglets, et « Se déconnecter » au bout de la ligne
+.tabsRow {
+  display: flex;
   flex-wrap: wrap;
-}
-
-.bigAvatar {
-  display: inline-flex;
-  flex: none;
   align-items: center;
-  justify-content: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  border: 2px solid var(--iozy-accent);
-  background: var(--accent-alpha-1);
-  font-size: 2.25rem;
-  line-height: 1;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
-.name {
+// Les onglets : des pastilles comme la navigation, la courante surélevée (même dessin que l'Éditeur)
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-surface);
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.tab {
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: calc(var(--iozy-radius-control) - 4px);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &[aria-selected='true'] {
+    background: var(--iozy-surface2);
+    border-color: var(--iozy-line-strong);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    flex: 1 1 auto;
+    padding: 0 var(--space-3);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+
+  // Le formulaire de compte garde son filet de section : pas sous les onglets
+  > :first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.lead {
   margin: 0;
-  font-family: var(--iozy-font-display);
-  font-size: var(--font-size-3xl);
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.status {
-  margin: var(--space-1) 0 0;
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
-}
-
-.signOut {
-  margin-left: auto;
 }
 
 .card {
@@ -95,18 +157,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-@media (max-width: #{bp.$bp-sm - 1px}) {
-  .signOut {
-    margin-left: 0;
-  }
-}
-
-.lookTitle {
-  margin: var(--space-1) 0 0;
-  font-weight: 600;
-  color: var(--accent-text);
 }
 
 .pitch {

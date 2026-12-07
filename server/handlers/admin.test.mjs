@@ -82,11 +82,10 @@ describe('Comptes admin', () => {
 
     const progress = (await chef.call('GET', '/api/account/progress')).body
     assert.strictEqual(progress.level, 1, 'le niveau reste le vrai')
-    assert.ok(Object.values(progress.character).flat().every(item => item.unlocked))
     assert.ok(['bg', 'frame', 'title'].every(slot => progress.catalog[slot].every(item => item.unlocked)))
-    // Une pièce de niveau 11 s'enregistre pour l'admin, pas pour le joueur
-    assert.strictEqual((await chef.call('PATCH', '/api/account/me', { look: { character: { headwear: 'cornes' }, frame: 'or' } })).status, 200)
-    assert.strictEqual((await lea.call('PATCH', '/api/account/me', { look: { character: { headwear: 'cornes' } } })).status, 400)
+    // Une pièce à débloquer s'enregistre pour l'admin, pas pour le joueur
+    assert.strictEqual((await chef.call('PATCH', '/api/account/me', { look: { bg: 'aurore', frame: 'or' } })).status, 200)
+    assert.strictEqual((await lea.call('PATCH', '/api/account/me', { look: { frame: 'or' } })).status, 400)
 
     assert.deepStrictEqual((await chef.call('GET', '/api/editor/status')).body, { canEdit: true })
     assert.deepStrictEqual((await lea.call('GET', '/api/editor/status')).body, { canEdit: false })
@@ -124,7 +123,7 @@ describe('Comptes admin', () => {
     assert.strictEqual((await lea.call('GET', '/api/account/me')).body.account.editor, true)
     assert.strictEqual((await lea.call('GET', '/api/admin/accounts')).status, 403)
     const leaProgress = (await lea.call('GET', '/api/account/progress')).body
-    assert.ok(Object.values(leaProgress.character).flat().some(item => !item.unlocked))
+    assert.ok(leaProgress.catalog.frame.some(item => !item.unlocked))
     // L'admin est aussi éditeur
     assert.strictEqual((await chef.call('GET', '/api/account/me')).body.account.editor, true)
     assert.strictEqual((await chef.call('PATCH', `/api/admin/accounts/${chefId}`, { role: 'editeur' })).status, 400)

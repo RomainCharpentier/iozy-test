@@ -20,7 +20,7 @@ import {
 /**
  * « Mes parties » (N-02) : les soirées jouées sur cet appareil (et, connecté, sur le
  * compte), la plus récente d'abord. Gardées un an ; « Effacer mon nom » (Q-09).
- * Vit dans le Profil (`embedded` : titre de niveau 2) ; `/soirees` y mène.
+ * Vit dans le Profil (`embedded` : l'onglet « Mes parties » sert de titre) ; `/soirees` y mène.
  */
 export default function EveningsPage({ embedded = false }: { embedded?: boolean }) {
   const account = useAccount()
@@ -65,11 +65,16 @@ export default function EveningsPage({ embedded = false }: { embedded?: boolean 
 
   return (
     <div className={styles.page}>
-      <SectionHeader
-        level={embedded ? 2 : 1}
-        title={<span id="my-games">Mes parties</span>}
-        subtitle={subtitle}
-      />
+      {/* Dans le Profil, l'onglet « Mes parties » sert de titre */}
+      {embedded ? (
+        <p className={styles.lead}>{subtitle}</p>
+      ) : (
+        <SectionHeader
+          level={1}
+          title={<span id="my-games">Mes parties</span>}
+          subtitle={subtitle}
+        />
+      )}
 
       {evenings === null ? (
         <div className={styles.list} role="status">

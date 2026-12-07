@@ -13,7 +13,6 @@ import { flushMemoryWrites } from './eveningRecorder.js'
 import { setAccountLookup } from './roomHandlers.js'
 import { createAccount, createSession, findAccountById, updateAccount } from '../infrastructure/accountRepository.js'
 import { SESSION_COOKIE } from '../domain/account.js'
-import { DEFAULT_CHARACTER } from '../domain/character.js'
 
 const ENV_KEYS = ['ACCOUNTS_FILE', 'EVENINGS_FILE', 'EXTRACT_STATS_FILE']
 const saved = Object.fromEntries(ENV_KEYS.map(key => [key, process.env[key]]))
@@ -46,7 +45,7 @@ async function go(clients) {
 describe('Progression en fin de partie', () => {
   test('gains au compte, look diffusé, rien pour l’invité', async () => {
     const account = await createAccount({ pseudo: 'Léa', passwordHash: 'scrypt$x$y', avatar: '🦊' })
-    await updateAccount(account.id, { look: { bg: 'rose', frame: 'aucun', accessory: 'aucun', title: 'aucun', character: { hair: 'couettes', hairColor: 'blond' } } })
+    await updateAccount(account.id, { look: { bg: 'rose', frame: 'aucun', accessory: 'aucun', title: 'aucun', chibi: { avatar: 'groove', palette: 'lagon' } } })
     const { token } = await createSession(account.id)
 
     const host = await server.connect()
@@ -60,8 +59,8 @@ describe('Progression en fin de partie', () => {
     const leaPublic = withLook.players.find(p => p.id === 'id-Lea')
     assert.deepStrictEqual(leaPublic.look, {
       bg: 'rose', frame: 'aucun', accessory: null, title: null,
-      // Le personnage 2D voyage avec le look, complété par les pièces par défaut
-      character: { ...DEFAULT_CHARACTER, hair: 'couettes', hairColor: 'blond' },
+      // Le chibi voyage avec le look
+      chibi: { avatar: 'groove', palette: 'lagon' },
     })
     assert.strictEqual(leaPublic.avatar, '🦊')
     assert.ok(!JSON.stringify(host.log).includes(account.id), 'jamais l’id du compte')
@@ -86,7 +85,8 @@ describe('Progression en fin de partie', () => {
     assert.ok(gained.xp >= 20 + 10 + 25, `expérience : ${gained.xp}`)
     const ids = gained.achievements.map(a => a.id)
     for (const id of ['premiere-partie', 'dans-le-mille', 'premiere-victoire']) assert.ok(ids.includes(id), id)
-    assert.ok(gained.unlocked.some(u => u.slot === 'iris' && u.id === 'amethyste'))
+    // un paquet par succès (et par niveau gagné), ouvert ensuite dans le Profil
+    assert.ok(gained.packs >= ids.length, `paquets : ${gained.packs}`)
 
     await flushMemoryWrites()
     const stored = await findAccountById(account.id)

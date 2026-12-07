@@ -1,118 +1,50 @@
-// Profil : progression (niveau, chiffres, succès) et atelier de l'avatar
+// Profil : les succès
 
-.card {
+.section {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.level {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.levelBadge {
-  flex: none;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
-  color: var(--brand-ink);
-  font-family: var(--iozy-font-display);
-  font-weight: 700;
-}
-
-.levelTrack {
-  display: flex;
-  flex: 1 1 16rem;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.levelBar {
-  height: 0.5rem;
-  border-radius: var(--radius-full);
-  background: var(--iozy-hover-surface);
-  overflow: hidden;
-}
-
-.levelFill {
-  display: block;
-  height: 100%;
-  border-radius: var(--radius-full);
-  background: var(--iozy-accent);
-}
-
-.levelText {
+.lead {
+  margin: 0;
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-
-  div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-  }
-
-  dt {
-    font-size: var(--font-size-xs);
-    color: var(--text-secondary);
-  }
-
-  dd {
-    margin: 0;
-    font-family: var(--iozy-font-display);
-    font-size: var(--font-size-xl);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-}
-
-.subTitle {
-  margin: 0;
-  font-size: var(--font-size-base);
 }
 
 .count {
-  margin-left: var(--space-2);
-  font-size: var(--font-size-sm);
-  font-weight: 400;
-  color: var(--text-secondary);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
-.achievements {
+.achievementsBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+// Les succès décrochés : le trophée à l'accent, le nom, la date
+.won {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.achievement {
+.wonItem {
   display: flex;
+  align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
-
-  &[data-unlocked] {
-    border-color: var(--iozy-accent);
-    color: var(--text-primary);
-  }
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-surface);
 }
 
-.achievementIcon {
+.trophy {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -120,82 +52,67 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--radius-full);
-  background: var(--iozy-hover-surface);
-
-  .achievement[data-unlocked] & {
-    background: var(--iozy-accent);
-    color: var(--accent-ink);
-  }
+  background: var(--iozy-accent);
+  color: var(--accent-ink);
 }
 
-.achievementText {
+.wonText {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
   min-width: 0;
   font-size: var(--font-size-sm);
 }
 
-.achievementWhen {
+.when {
   font-size: var(--font-size-xs);
   color: var(--text-secondary);
 }
 
-.workshop {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-}
-
-.rowLabel {
+.empty {
+  margin: 0;
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
 
-.grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.leftTitle {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
 }
 
-.choice {
-  position: relative;
-  justify-content: center;
-  gap: var(--space-2);
-  min-width: var(--control-height);
-  min-height: var(--control-height);
-  padding: 0 var(--space-2);
-  font-size: var(--font-size-xl);
-  line-height: 1;
-  cursor: pointer;
+// Ceux qui restent : une liste serrée sur deux colonnes, sans carte
+.left {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-  &[data-locked] {
-    opacity: 0.45;
-    cursor: not-allowed;
+.leftItem {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--iozy-line);
+  font-size: var(--font-size-sm);
+
+  strong {
+    font-weight: 600;
   }
 }
 
-.choiceWide {
-  padding: 0 var(--space-3);
-  font-size: var(--font-size-sm);
-}
-
-// La pastille d'aperçu (tête du personnage sur le fond ou dans le cadre) : taille fixe
-.preview {
+.leftLock {
   flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  overflow: hidden;
+  position: relative;
+  top: 0.1rem;
+  color: var(--text-secondary);
 }
 
-.lock {
-  position: absolute;
-  right: 0.2rem;
-  bottom: 0.2rem;
+.leftHow {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
 }

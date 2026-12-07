@@ -1,19 +1,22 @@
 /**
  * Domaine métier pur - La progression d'un compte : expérience, niveau, succès, et ce
- * qu'ils débloquent pour l'avatar (personnage, fond, cadre, accessoire, titre).
+ * qu'ils débloquent pour l'avatar (fond, cadre, accessoire, titre).
  *
  * Seul le serveur calcule (à la fin d'une partie, depuis `room.roundHistory`) : le client
  * ne peut rien s'attribuer. Un compte sans progression part de `emptyProgress()`.
  *
  * Progress = { xp, games, wins, podiums, found, fastFinds, perfectGames, teamWins,
- *              bestMs, foundByCategory: { [thème]: n }, achievements: { [id]: date ISO } }
- * Look     = { bg, frame, accessory, title, character?, chibi? } (ids du catalogue ; `character` :
- *            le personnage 2D, voir `character.js` ; absent = l'emoji du compte ; `chibi` :
- *            l'avatar chibi qui le remplace à l'affichage, voir `chibi.js`, derrière son drapeau)
+ *              bestMs, foundByCategory: { [thème]: n }, achievements: { [id]: date ISO },
+ *              owned: ['bg:cyan', …], shards, packsOpened } (les paquets : `packs.js`)
+ * Look     = { bg, frame, accessory, title, chibi? } (ids du catalogue ; `chibi` : l'avatar,
+ *            voir `chibi.js` ; absent = celui tiré de l'id du compte)
  */
 
-import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, findCharacterItem, normalizeCharacter, seededCharacter } from './character.js';
-import { checkChibi, chibiCatalogue, chibiEnabled, normalizeChibi } from './chibi.js';
+import { checkChibi, chibiCatalogue, normalizeChibi, seededChibi } from './chibi.js';
+import {
+  ODDS, PRICES, SHARDS, buyPiece, describePiece, normalizeOwned, openPack, owns, packsOf, pieceKey,
+  rarityOf,
+} from './packs.js';
 
 /** Une trouvaille « rapide » (succès Réflexes) et « éclair » */
 export const FAST_MS = 3000;
@@ -49,7 +52,7 @@ export function levelProgress(xp) {
 export function emptyProgress() {
   return {
     xp: 0, games: 0, wins: 0, podiums: 0, found: 0, fastFinds: 0, perfectGames: 0,
-    teamWins: 0, bestMs: null, foundByCategory: {}, achievements: {},
+    teamWins: 0, bestMs: null, foundByCategory: {}, achievements: {}, owned: [], shards: 0, packsOpened: 0,
   };
 }
 
@@ -68,6 +71,10 @@ export function normalizeProgress(progress) {
   if (progress.achievements && typeof progress.achievements === 'object') {
     for (const [k, v] of Object.entries(progress.achievements)) if (typeof v === 'string') out.achievements[k] = v;
   }
+  for (const key of ['shards', 'packsOpened']) {
+    if (Number.isFinite(progress[key]) && progress[key] >= 0) out[key] = Math.floor(progress[key]);
+  }
+  out.owned = normalizeOwned(progress.owned, { level: levelOf(out.xp), achievements: out.achievements });
   return out;
 }
 
@@ -102,6 +109,7 @@ const ACHIEVEMENT_BY_ID = new Map(ACHIEVEMENTS.map(a => [a.id, a]));
  * Ce que l'avatar peut porter. `unlock` : `{ level }` ou `{ achievement }` ; sans
  * `unlock`, libre. Les personnages libres sont ceux des réglages (12 emoji).
  * Les titres sont les noms des succès : un succès débloque son titre.
+ * Fonds et cadres sortent des paquets (`packs.js`) : pas d'`unlock`, on les possède ou non.
  */
 export const COSMETICS = {
   base: [
@@ -120,20 +128,20 @@ export const COSMETICS = {
   ],
   bg: [
     { id: 'aucun', label: 'Aucun' },
-    { id: 'rose', label: 'Rose' },
-    { id: 'violet', label: 'Violet', unlock: { level: 2 } },
-    { id: 'cyan', label: 'Cyan', unlock: { level: 3 } },
-    { id: 'ambre', label: 'Ambre', unlock: { level: 4 } },
-    { id: 'vert', label: 'Vert', unlock: { level: 6 } },
-    { id: 'aurore', label: 'Aurore', unlock: { level: 10 } },
+    { id: 'rose', label: 'Club' },
+    { id: 'violet', label: 'Studio' },
+    { id: 'ambre', label: 'Disquaire' },
+    { id: 'cyan', label: 'Toits' },
+    { id: 'vert', label: 'Arcade' },
+    { id: 'aurore', label: 'Grande scène' },
   ],
   frame: [
     { id: 'aucun', label: 'Aucun' },
-    { id: 'neon', label: 'Néon', unlock: { level: 2 } },
-    { id: 'pointille', label: 'Pointillé', unlock: { achievement: 'habitue' } },
-    { id: 'double', label: 'Double', unlock: { level: 5 } },
-    { id: 'or', label: 'Or', unlock: { achievement: 'premiere-victoire' } },
-    { id: 'arc-en-ciel', label: 'Arc-en-ciel', unlock: { achievement: 'sans-faute' } },
+    { id: 'neon', label: 'Néon' },
+    { id: 'pointille', label: 'Pointillé' },
+    { id: 'double', label: 'Double' },
+    { id: 'or', label: 'Or' },
+    { id: 'arc-en-ciel', label: 'Arc-en-ciel' },
   ],
   accessory: [
     { id: 'aucun', label: 'Aucun', emoji: null },
@@ -152,7 +160,8 @@ export const COSMETICS = {
 };
 
 export const LOOK_SLOTS = ['bg', 'frame', 'accessory', 'title'];
-const ANNOUNCED_LOOK_SLOTS = ['bg', 'frame', 'title'];
+/** Les cases dont les pièces sortent des paquets */
+const PACK_LOOK_SLOTS = ['bg', 'frame'];
 export const DEFAULT_LOOK = { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun' };
 
 export function isUnlocked(item, progress) {
@@ -172,6 +181,8 @@ export function unlockHint(item) {
   const achievement = ACHIEVEMENT_BY_ID.get(item.unlock.achievement);
   return achievement ? `Succès « ${achievement.name} »` : null;
 }
+
+const NOT_OWNED = 'Cette pièce n’est pas encore à toi : elle sort des paquets, ou s’échange contre des éclats.';
 
 function findItem(slot, id) {
   return COSMETICS[slot]?.find(item => item.id === id) ?? null;
@@ -199,19 +210,19 @@ export function checkLook(requested, current, progress) {
     if (requested[slot] === undefined) continue;
     const item = findItem(slot, requested[slot]);
     if (!item) return { error: 'Avatar invalide.' };
-    if (!isUnlocked(item, progress)) return { error: `Pas encore débloqué : ${unlockHint(item)}.` };
+    if (PACK_LOOK_SLOTS.includes(slot)) {
+      if (!owns(progress, pieceKey(slot, item.id))) return { error: NOT_OWNED };
+    } else if (!isUnlocked(item, progress)) return { error: `Pas encore débloqué : ${unlockHint(item)}.` };
     look[slot] = item.id;
   }
-  if (requested.character !== undefined) {
-    const checked = checkCharacter(requested.character, look.character, progress);
-    if (checked.error) return checked;
-    if (checked.character) look.character = checked.character;
-    else delete look.character;
-  }
+  // Le personnage 2D d'avant les chibis (retiré le 2026-12-07) disparaît au premier changement
+  delete look.character;
   if (requested.chibi !== undefined) {
-    if (!chibiEnabled()) return { error: 'Les avatars chibi ne sont pas encore ouverts.' };
     const checked = checkChibi(requested.chibi);
     if (checked.error) return checked;
+    if (checked.chibi && !owns(progress, pieceKey('palette', `${checked.chibi.avatar}:${checked.chibi.palette}`))) {
+      return { error: NOT_OWNED };
+    }
     if (checked.chibi) look.chibi = checked.chibi;
     else delete look.chibi;
   }
@@ -219,31 +230,11 @@ export function checkLook(requested, current, progress) {
 }
 
 /**
- * Le personnage demandé (`null` = revenir à l'emoji) : chaque case doit exister et être
- * débloquée ; les cases absentes gardent `current`, sinon le personnage par défaut.
+ * Ce que les autres voient : ids du fond et du cadre, l'emoji de l'accessoire, le texte du titre,
+ * le chibi. Un compte (`seed` = son id) a toujours un chibi : sans choix, celui tiré de son id.
  */
-export function checkCharacter(requested, current, progress) {
-  if (requested === null) return { character: null };
-  if (typeof requested !== 'object' || Array.isArray(requested)) return { error: 'Personnage invalide.' };
-  const character = { ...DEFAULT_CHARACTER, ...(normalizeCharacter(current) || {}) };
-  for (const [slot, id] of Object.entries(requested)) {
-    if (!CHARACTER_SLOTS.includes(slot)) return { error: 'Personnage invalide.' };
-    const item = findCharacterItem(slot, id);
-    if (!item) return { error: 'Personnage invalide.' };
-    // Une pièce déjà portée reste portable (rien ne se reperd), une nouvelle doit être débloquée
-    if (character[slot] !== id && !isUnlocked(item, progress)) {
-      return { error: `Pas encore débloqué : ${unlockHint(item)}.` };
-    }
-    character[slot] = id;
-  }
-  return { character };
-}
-
-/** Ce que les autres voient : ids du fond et du cadre, l'emoji de l'accessoire, le texte du titre */
 export function toPublicLook(look, { seed } = {}) {
   const full = { ...DEFAULT_LOOK, ...(look || {}) };
-  // Un compte a toujours un personnage : sans choix, celui tiré de son id
-  if (seed && !normalizeCharacter(full.character)) full.character = seededCharacter(seed);
   const accessory = findItem('accessory', full.accessory);
   const title = findItem('title', full.title);
   const pub = {
@@ -251,12 +242,9 @@ export function toPublicLook(look, { seed } = {}) {
     frame: findItem('frame', full.frame) ? full.frame : 'aucun',
     accessory: accessory?.emoji ?? null,
     title: title && title.id !== 'aucun' ? title.label : null,
-    character: normalizeCharacter(full.character),
+    chibi: normalizeChibi(full.chibi) ?? (seed ? seededChibi(seed) : null),
   };
-  // absent sans chibi ; drapeau éteint : le chibi reste enregistré mais personne ne le voit
-  const chibi = chibiEnabled() ? normalizeChibi(full.chibi) : null;
-  if (chibi) pub.chibi = chibi;
-  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.accessory && !pub.title && !pub.character && !pub.chibi ? null : pub;
+  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.accessory && !pub.title && !pub.chibi ? null : pub;
 }
 
 function categoriesOf(question) {
@@ -298,7 +286,8 @@ export function gameSummaryFor(room, player, teamRanks = {}) {
 
 /**
  * Ajoute une partie à la progression. Renvoie `{ progress, gained }` :
- * `gained = { xp, levelBefore, level, achievements: [{ id, name, description }], unlocked: [{ slot, id, label, emoji? }] }`.
+ * `gained = { xp, levelBefore, level, achievements: [{ id, name, description }], packs }` (`packs` :
+ * paquets gagnés par cette partie, un par niveau et un par succès).
  */
 export function applyGame(progressIn, summary, now = new Date().toISOString()) {
   const before = normalizeProgress(progressIn);
@@ -328,23 +317,11 @@ export function applyGame(progressIn, summary, now = new Date().toISOString()) {
     }
   }
 
-  const unlocked = [];
-  // L'emoji (personnage et accessoire) a laissé la place au personnage 2D : on n'annonce
-  // plus que ses pièces et son décor (fond, cadre, titre)
-  const shelves = [
-    ...ANNOUNCED_LOOK_SLOTS.map(slot => [slot, COSMETICS[slot]]),
-    ...CHARACTER_SLOTS.map(slot => [slot, CHARACTER[slot]]),
-  ];
-  for (const [slot, items] of shelves) {
-    for (const item of items) {
-      if (item.unlock && !isUnlocked(item, before) && isUnlocked(item, p)) {
-        unlocked.push({ slot, id: item.id, label: item.label, ...(item.emoji ? { emoji: item.emoji } : {}) });
-      }
-    }
-  }
+  const levelBefore = levelOf(before.xp);
+  const level = levelOf(p.xp);
   return {
     progress: p,
-    gained: { xp, levelBefore: levelOf(before.xp), level: levelOf(p.xp), achievements, unlocked },
+    gained: { xp, levelBefore, level, achievements, packs: level - levelBefore + achievements.length },
   };
 }
 
@@ -357,27 +334,64 @@ export function unlockProgressOf(progressIn, { allUnlocked = false } = {}) {
   return allUnlocked ? { ...p, allUnlocked: true } : p;
 }
 
-/** La vue « Profil » de la progression : niveau, succès, catalogue avec ce qui est débloqué */
+/** Une pièce de paquet vue du Profil : possédée, rareté et prix en éclats (null pour une pièce de départ) */
+function pieceView(p, key) {
+  const rarity = rarityOf(key);
+  return { unlocked: owns(p, key), rarity, price: rarity ? PRICES[rarity] : null };
+}
+
+/** La vue « Profil » de la progression : niveau, succès, paquets, catalogue avec ce qui est à soi */
 export function toPublicProgress(progressIn, look, { allUnlocked = false } = {}) {
   const p = unlockProgressOf(progressIn, { allUnlocked });
-  const describe = items => items.map(item => ({
+  const describe = (name, items) => items.map(item => ({
     id: item.id,
     label: item.label,
     ...(item.emoji !== undefined ? { emoji: item.emoji } : {}),
-    unlocked: isUnlocked(item, p),
-    ...(item.unlock ? { hint: unlockHint(item) } : {}),
+    ...(PACK_LOOK_SLOTS.includes(name)
+      ? pieceView(p, pieceKey(name, item.id))
+      : { unlocked: isUnlocked(item, p), ...(item.unlock ? { hint: unlockHint(item) } : {}) }),
   }));
-  const slot = name => describe(COSMETICS[name]);
+  const slot = name => describe(name, COSMETICS[name]);
+  const level = levelOf(p.xp);
   return {
     ...levelProgress(p.xp),
+    packs: packsOf(p, level),
+    shards: p.shards,
+    rules: { odds: ODDS, shards: SHARDS, prices: PRICES },
     stats: { games: p.games, wins: p.wins, podiums: p.podiums, found: p.found, bestMs: p.bestMs },
     achievements: ACHIEVEMENTS.map(a => ({
       id: a.id, name: a.name, description: a.description, unlockedAt: p.achievements[a.id] ?? null,
     })),
     catalog: { base: slot('base'), bg: slot('bg'), frame: slot('frame'), accessory: slot('accessory'), title: slot('title') },
-    character: Object.fromEntries(CHARACTER_SLOTS.map(name => [name, describe(CHARACTER[name])])),
-    look: { ...DEFAULT_LOOK, ...(look || {}), character: normalizeCharacter(look?.character), chibi: chibiEnabled() ? normalizeChibi(look?.chibi) : null },
-    // null : drapeau éteint, le Profil ne propose pas de chibi
-    chibi: chibiEnabled() ? chibiCatalogue() : null,
+    look: { ...DEFAULT_LOOK, ...(look || {}), character: undefined, chibi: normalizeChibi(look?.chibi) },
+    chibi: chibiCatalogue().map(avatar => ({
+      ...avatar,
+      palettes: avatar.palettes.map(palette => ({ ...palette, ...pieceView(p, pieceKey('palette', `${avatar.id}:${palette.id}`)) })),
+    })),
   };
+}
+
+const labelOf = (slot, id) => findItem(slot, id)?.label ?? null;
+/** Ce qu'on enregistre : jamais le drapeau d'admin (`allUnlocked`) */
+const stored = ({ allUnlocked, ...progress }) => progress;
+
+/**
+ * Ouvre un paquet du compte : `{ progress (à enregistrer), pieces: [{ slot, id, label, rarity,
+ * isNew, shards, avatar?, avatarName? }] }` ou `{ error }`. `rng` injectable (tests).
+ */
+export function openPackFor(progressIn, { allUnlocked = false, rng } = {}) {
+  const p = unlockProgressOf(progressIn, { allUnlocked });
+  const opened = openPack(p, levelOf(p.xp), rng);
+  if (opened.error) return opened;
+  return {
+    progress: stored(opened.progress),
+    pieces: opened.pieces.map(({ key, ...rest }) => ({ ...describePiece(key, labelOf), ...rest })),
+  };
+}
+
+/** Échange des éclats contre une pièce (`slot` : bg, frame ou palette ; une palette : `avatar:palette`) */
+export function buyPieceFor(progressIn, slot, id, { allUnlocked = false } = {}) {
+  if (typeof slot !== 'string' || typeof id !== 'string') return { error: 'Pièce inconnue.' };
+  const bought = buyPiece(unlockProgressOf(progressIn, { allUnlocked }), pieceKey(slot, id));
+  return bought.error ? bought : { progress: stored(bought.progress) };
 }

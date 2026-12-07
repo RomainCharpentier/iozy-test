@@ -5,9 +5,8 @@ import { soundManager } from '@/utils/sounds'
 import type { Player } from '@/lib/game/types'
 import { buildPodium, rankLabel, type PodiumStep } from '@/lib/game/podium'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
-import Character from '@/components/character/Character'
 import ChibiView from '@/components/avatar/ChibiView'
-import { characterOf } from '@/pages/GamePage/ui/Troupe'
+import { chibiOf } from '@/lib/avatar/player'
 
 interface PodiumProps {
   players: Player[]
@@ -87,25 +86,14 @@ export default function Podium({
       <div className={styles.stepPlayers} aria-hidden="true">
         {step.players.map((player) => (
           <div key={player.id} className={styles.stepPlayer}>
-            {/* Le podium montre les personnages en pied : le premier lève les bras et
-                rejoue son animation de trouvaille */}
-            {player.look?.chibi ? (
-              <ChibiView
-                look={player.look.chibi}
-                pose={step.rank <= 2 ? 'happy' : 'neutral'}
-                motion={step.rank === 1 ? 'cheer' : step.rank === 2 ? 'hop' : 'breath'}
-                label=""
-                className={styles.figure}
-              />
-            ) : (
-              <Character
-                spec={characterOf(player)}
-                expression={step.rank === 1 ? 'joie' : step.rank === 2 ? 'malice' : 'neutre'}
-                pose={step.rank === 1 ? 'victoire' : step.rank === 2 ? 'salut' : 'repos'}
-                demo={step.rank === 1}
-                className={styles.figure}
-              />
-            )}
+            {/* Le podium montre les chibis en pied : le premier exulte, le deuxième saute */}
+            <ChibiView
+              look={chibiOf(player.look)}
+              pose={step.rank <= 2 ? 'happy' : 'neutral'}
+              motion={step.rank === 1 ? 'cheer' : step.rank === 2 ? 'hop' : 'breath'}
+              label=""
+              className={styles.figure}
+            />
             <span className={styles.stepName}>{nameOf(player)}</span>
             {player.look?.title && <span className={styles.stepTitle}>{player.look.title}</span>}
           </div>

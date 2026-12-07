@@ -103,7 +103,7 @@ export function updateAccount(id, { pseudo, avatar, look, role, passwordHash }, 
 
 /**
  * Ajoute une partie terminée à la progression du compte (`domain/progress.js`).
- * Renvoie `gained` (expérience, niveau, succès, objets débloqués), ou null sans compte.
+ * Renvoie `gained` (expérience, niveau, succès, paquets gagnés), ou null sans compte.
  */
 export function recordGameForAccount(id, summary, now = Date.now()) {
   return withWriteLock(async () => {
@@ -115,6 +115,24 @@ export function recordGameForAccount(id, summary, now = Date.now()) {
     accounts[index] = { ...accounts[index], progress };
     await writeAll({ ...data, accounts }, now);
     return gained;
+  });
+}
+
+/**
+ * Change la progression d'un compte sous le verrou : `change(progress)` rend `{ progress, ...résultat }`
+ * ou `{ error }` (rien n'est écrit). Renvoie ce résultat, ou null sans compte. Paquets et éclats.
+ */
+export function changeProgressOf(id, change, now = Date.now()) {
+  return withWriteLock(async () => {
+    const data = await readAll();
+    const index = data.accounts.findIndex(a => a.id === id);
+    if (index < 0) return null;
+    const result = change(data.accounts[index]);
+    if (result.error) return result;
+    const accounts = [...data.accounts];
+    accounts[index] = { ...accounts[index], progress: result.progress, updatedAt: new Date(now).toISOString() };
+    await writeAll({ ...data, accounts }, now);
+    return { ...result, account: accounts[index] };
   });
 }
 

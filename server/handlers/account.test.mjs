@@ -79,8 +79,8 @@ describe('Comptes du jeu', () => {
     assert.strictEqual(created.status, 201)
     const { look: newLook, ...publicAccount } = created.body.account
     assert.deepStrictEqual({ ...publicAccount, createdAt: 'x' }, { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 1 })
-    // Un nouveau compte a déjà un personnage (tiré de son id), sans fond ni cadre
-    assert.deepStrictEqual([newLook.bg, newLook.frame, typeof newLook.character.hair], ['aucun', 'aucun', 'string'])
+    // Un nouveau compte a déjà un chibi (tiré de son id), sans fond ni cadre
+    assert.deepStrictEqual([newLook.bg, newLook.frame, typeof newLook.chibi.avatar], ['aucun', 'aucun', 'string'])
     assert.match(created.setCookie, /^iozytest_session=[\w-]{43}; Max-Age=2592000; Path=\/test; HttpOnly; SameSite=Lax$/)
     assert.strictEqual((await me.call('GET', '/test/api/account/me')).body.account.pseudo, 'Léa')
 
@@ -132,5 +132,42 @@ describe('Comptes du jeu', () => {
     assert.match(response.headers.get('set-cookie'), /^iozytest_session=; Max-Age=0/)
     assert.strictEqual(await lookupAccount(`iozytest_session=${'A'.repeat(43)}`), null)
     assert.strictEqual(await lookupAccount(undefined), null)
+  })
+
+  test('paquets : ouvrir (409 sans paquet), doublons en éclats, acheter une pièce au choix', async (t) => {
+    // un tirage fixé : trois communes, toujours les mêmes
+    const { createAccountHandlers } = await import('./accountHandlers.js')
+    const fixed = await listen(createExpressApp({ basePath: '/test', accountHandlers: createAccountHandlers({ basePath: '/test', rng: () => 0.99 }) }))
+    t.after(() => fixed.close())
+    const me = client(fixed.url)
+    await me.call('POST', '/test/api/account/signup', { pseudo: 'Léa', password: 'motdepasse1' })
+    assert.strictEqual((await me.call('POST', '/test/api/account/packs/open', {})).status, 409)
+    assert.strictEqual((await me.call('POST', '/test/api/account/packs/open', 'x', { json: false })).status, 415)
+
+    const { findAccountByPseudo, changeProgressOf } = await import('../infrastructure/accountRepository.js')
+    const lea = await findAccountByPseudo('Léa')
+    await changeProgressOf(lea.id, () => ({ progress: { achievements: { 'premiere-partie': 'T', 'dans-le-mille': 'T' }, shards: 130 } }))
+
+    const opened = await me.call('POST', '/test/api/account/packs/open', {})
+    assert.strictEqual(opened.status, 200)
+    assert.strictEqual(opened.body.pieces.length, 3)
+    assert.ok(opened.body.pieces.every(p => ['bg', 'frame', 'palette'].includes(p.slot) && p.label && p.rarity === 'commune' && p.isNew))
+    assert.deepStrictEqual(opened.body.progress.packs, { earned: 2, opened: 1, available: 1 })
+
+    // une pièce tirée se porte ; une pièce rare s'achète 120 éclats
+    const drawn = opened.body.pieces.find(p => p.slot !== 'palette')
+    if (drawn) assert.strictEqual((await me.call('PATCH', '/test/api/account/me', { look: { [drawn.slot]: drawn.id } })).status, 200)
+    const target = opened.body.progress.catalog.bg.find(i => i.rarity === 'rare' && !i.unlocked)
+    const shards = opened.body.progress.shards
+    const bought = await me.call('POST', '/test/api/account/pieces/buy', { slot: 'bg', id: target.id })
+    assert.strictEqual(bought.status, 200)
+    assert.strictEqual(bought.body.progress.shards, shards - 120)
+    assert.ok(bought.body.progress.catalog.bg.find(i => i.id === target.id).unlocked)
+    const again = await me.call('POST', '/test/api/account/pieces/buy', { slot: 'bg', id: 'aurore' })
+    assert.strictEqual(again.status, 400)
+    assert.match(again.body.error, /manque/)
+
+    const anonymous = client(fixed.url)
+    assert.strictEqual((await anonymous.call('POST', '/test/api/account/packs/open', {})).status, 401)
   })
 })

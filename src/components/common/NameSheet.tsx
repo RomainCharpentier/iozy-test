@@ -5,8 +5,8 @@ import { X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { settingsService } from '@/services/settingsService'
 import { useAccount } from '@/lib/account/GameAccount'
-import Character from '@/components/character/Character'
-import { GUEST_CHARACTER } from '@/components/character/parts'
+import ChibiView from '@/components/avatar/ChibiView'
+import { GUEST_CHIBI } from '@/lib/avatar/player'
 
 export const NAME_MIN = 2
 export const NAME_MAX = 20
@@ -100,12 +100,18 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
               </p>
             )}
             <div className={styles.character}>
-              <Character spec={GUEST_CHARACTER} crop="buste" className={styles.characterArt} />
+              <ChibiView
+                look={GUEST_CHIBI}
+                crop="head"
+                motion={null}
+                label=""
+                className={styles.characterArt}
+              />
               <div className={styles.characterText}>
                 <span className={styles.avatarLabel}>Avatar « Invité »</span>
                 <span className={styles.characterHint}>
-                  Le même pour tous les joueurs sans compte. Avec un compte, tu composes ton
-                  personnage et tu débloques des pièces en jouant.
+                  Le même pour tous les joueurs sans compte. Avec un compte, tu choisis ton avatar
+                  et tu débloques des pièces en jouant.
                 </span>
                 <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
                   Créer un compte

@@ -1,8 +1,9 @@
 import styles from '@/pages/ProfilePage/Profile.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
-import { LogIn, LogOut, UserPlus } from 'lucide-react'
+import type { FormEvent, KeyboardEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { Check, Gem, LogIn, LogOut, Undo2, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
 import SectionHeader from '@/components/common/SectionHeader'
 import EveningsPage from '@/pages/EveningsPage/EveningsPage'
@@ -10,28 +11,34 @@ import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
 import { settingsService } from '@/services/settingsService'
 import {
   accountErrorOf,
+  buyPiece,
   checkSignup,
   loadProgress,
+  openPack,
   PASSWORD_MIN,
   PSEUDO_MAX,
   type AccountError,
   type AccountProgress,
   type ChibiChoice,
-  type LookSlot,
+  type PackPiece,
 } from '@/services/accountService'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
-import PlayerAvatar from '@/components/common/PlayerAvatar'
-import ProgressSection from '@/pages/ProfilePage/ui/ProgressSection'
-import DecorWorkshop from '@/pages/ProfilePage/ui/DecorWorkshop'
-import ChibiPicker from '@/pages/ProfilePage/ui/ChibiPicker'
-import CharacterWorkshop from '@/pages/ProfilePage/ui/CharacterWorkshop'
-import {
-  DEFAULT_CHARACTER,
-  GUEST_CHARACTER,
-  type CharacterSpec,
-} from '@/components/character/parts'
+import Achievements from '@/pages/ProfilePage/ui/Achievements'
+import PlayerCard from '@/pages/ProfilePage/ui/PlayerCard'
+import PackOpening from '@/pages/ProfilePage/ui/PackOpening'
+import Wardrobe, { type Trial } from '@/pages/ProfilePage/ui/Wardrobe'
 
 type Mode = 'login' | 'signup'
+
+type Tab = 'cabine' | 'succes' | 'parties' | 'compte'
+const TAB_NAMES: Record<Tab, string> = {
+  cabine: 'Personnaliser',
+  succes: 'Succès',
+  parties: 'Mes parties',
+  compte: 'Compte',
+}
+const ACCOUNT_TABS: Tab[] = ['cabine', 'succes', 'parties']
+const GUEST_TABS: Tab[] = ['compte', 'parties']
 
 /** Se connecter ou créer un compte : pseudo et mot de passe, rien d'autre */
 function AccountForm() {
@@ -78,13 +85,12 @@ function AccountForm() {
     <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-account">
       <SectionHeader
         title={<span id="profile-account">Ton compte</span>}
-        subtitle="Facultatif : ton pseudo, ton personnage et tes parties te suivent sur tous tes appareils."
+        subtitle="Facultatif : ton pseudo, ton avatar et tes parties te suivent sur tous tes appareils."
       />
       <p className={styles.pitch} data-testid="account-pitch">
         Sans compte, tu joues avec l’avatar « Invité », le même pour tous. Avec un compte, tu
-        composes ton personnage et chaque partie rapporte de l’expérience : monte de niveau,
-        décroche des succès et débloque coiffures, tenues, accessoires, compagnons, cris de victoire
-        et titres.
+        choisis ton avatar et chaque partie rapporte de l’expérience : monte de niveau, décroche des
+        succès et ouvre des paquets de fonds, de cadres et de palettes.
       </p>
       <div className={styles.modes} role="tablist" aria-label="Compte">
         <button
@@ -153,19 +159,43 @@ function AccountForm() {
   )
 }
 
+/** Ce que la pièce à l'essai coûte : à soi (prix null), ou son prix en éclats */
+function trialInfo(progress: AccountProgress, trial: Trial) {
+  if (trial.slot === 'chibi') {
+    const avatar = progress.chibi.find((a) => a.id === trial.chibi.avatar)
+    const palette = avatar?.palettes.find((p) => p.id === trial.chibi.palette)
+    return {
+      label: `${avatar?.name ?? ''} ${palette?.name ?? ''}`.trim(),
+      owned: palette?.unlocked ?? false,
+      price: palette?.price ?? null,
+    }
+  }
+  const item = progress.catalog[trial.slot].find((i) => i.id === trial.id)
+  return {
+    label: item?.label ?? trial.id,
+    owned: item?.unlocked ?? false,
+    price: item?.price ?? null,
+  }
+}
+
 /**
- * `/profil` : qui tu es dans le jeu. Avec un compte, ton personnage 2D à composer et ta
- * progression ; sans compte, l'avatar « Invité » (fixe) et de quoi créer un compte. Puis « Mes parties ».
+ * `/profil` : la cabine du joueur. Avec un compte, sa scène (chibi en pied devant son fond)
+ * et son inventaire : paquets à ouvrir, éclats, pièces à essayer puis porter. Sans compte,
+ * l'« Invité » et de quoi créer un compte. Puis « Succès » et « Mes parties ».
  */
 export default function ProfilePage() {
   const account = useAccount()
   const { update, logout } = useAccountActions()
   const [progress, setProgress] = useState<AccountProgress | null>(null)
+  const [trial, setTrial] = useState<Trial | null>(null)
+  const [pack, setPack] = useState<PackPiece[] | null>(null)
+  const [busy, setBusy] = useState(false)
 
   // La progression du compte : relue à chaque changement du compte (look, partie)
   useEffect(() => {
     if (!account) {
       setProgress(null)
+      setTrial(null)
       return
     }
     let alive = true
@@ -185,30 +215,79 @@ export default function ProfilePage() {
     document.title = 'Profil · IozyTest'
   }, [])
 
-  const pickLook = async (slot: LookSlot, id: string) => {
+  // Un compte a toujours un chibi (le serveur en tire un de son id) ; un invité, l'« Invité »
+  const wornChibi: ChibiChoice | null = progress?.look.chibi ?? account?.look?.chibi ?? null
+  const worn = {
+    bg: progress?.look.bg ?? account?.look?.bg ?? 'aucun',
+    frame: progress?.look.frame ?? account?.look?.frame ?? 'aucun',
+    title: progress?.look.title ?? account?.look?.title ?? 'aucun',
+    chibi: wornChibi,
+  }
+  // La scène montre ce qui est porté, la pièce à l'essai par-dessus
+  const shown = {
+    ...worn,
+    ...(trial?.slot === 'chibi' ? { chibi: trial.chibi } : trial ? { [trial.slot]: trial.id } : {}),
+  }
+  const titleLabel =
+    shown.title === 'aucun'
+      ? null
+      : (progress?.catalog.title.find((t) => t.id === shown.title)?.label ?? null)
+
+  /** Porte la pièce à l'essai (déjà à soi) et revient à la scène portée */
+  const wear = async (next: Trial) => {
+    setBusy(true)
     try {
-      await update({ look: { [slot]: id } })
+      await update({
+        look: next.slot === 'chibi' ? { chibi: next.chibi } : { [next.slot]: next.id },
+      })
+      setTrial(null)
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)
+    } finally {
+      setBusy(false)
     }
   }
 
-  const saveCharacter = async (spec: CharacterSpec) => {
+  /** Échange des éclats contre la pièce à l'essai, puis la porte */
+  const buy = async (next: Trial) => {
+    if (next.slot === 'title') return
+    setBusy(true)
     try {
-      await update({ look: { character: spec } })
-      toast.success('Personnage enregistré.')
-      return true
+      const after =
+        next.slot === 'chibi'
+          ? await buyPiece('palette', `${next.chibi.avatar}:${next.chibi.palette}`)
+          : await buyPiece(next.slot, next.id)
+      setProgress(after)
+      toast.success('Elle est à toi.')
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)
-      return false
+      setBusy(false)
+      return
+    }
+    await wear(next)
+  }
+
+  const open = async () => {
+    setBusy(true)
+    try {
+      const { pieces, progress: after } = await openPack()
+      setProgress(after)
+      setPack(pieces)
+    } catch (caught) {
+      toast.error(accountErrorOf(caught).message)
+    } finally {
+      setBusy(false)
     }
   }
 
-  const pickChibi = async (chibi: ChibiChoice | null) => {
-    try {
-      await update({ look: { chibi } })
-    } catch (caught) {
-      toast.error(accountErrorOf(caught).message)
+  /** Essaie une pièce sortie du paquet sur la scène */
+  const tryFromPack = (piece: PackPiece) => {
+    setPack(null)
+    if (piece.slot === 'palette') {
+      const [avatar, palette] = piece.id.split(':')
+      setTrial({ slot: 'chibi', chibi: { avatar, palette } })
+    } else {
+      setTrial({ slot: piece.slot, id: piece.id })
     }
   }
 
@@ -221,88 +300,195 @@ export default function ProfilePage() {
     }
   }
 
-  // Un compte a toujours un personnage (le serveur en tire un de son id) ; un invité, l'avatar « Invité »
-  const myCharacter = account ? (account.look?.character ?? DEFAULT_CHARACTER) : GUEST_CHARACTER
+  // L'onglet ouvert vit dans l'URL (`?onglet=parties`) : un lien peut y mener, le retour y revient
+  const [params, setParams] = useSearchParams()
+  const tabs = account ? ACCOUNT_TABS : GUEST_TABS
+  const asked = params.get('onglet') as Tab | null
+  const tab = asked && tabs.includes(asked) ? asked : tabs[0]
+  const showTab = (next: Tab) => {
+    setParams(next === tabs[0] ? {} : { onglet: next }, { replace: true })
+    document.getElementById(`profile-tab-${next}`)?.focus()
+  }
+  // Flèches, Début, Fin : le motif d'onglets de l'ARIA APG (activation automatique)
+  const moveTab = (event: KeyboardEvent) => {
+    const at = tabs.indexOf(tab)
+    const next = {
+      ArrowRight: tabs[(at + 1) % tabs.length],
+      ArrowLeft: tabs[(at - 1 + tabs.length) % tabs.length],
+      Home: tabs[0],
+      End: tabs[tabs.length - 1],
+    }[event.key]
+    if (!next) return
+    event.preventDefault()
+    showTab(next)
+  }
+
+  const name = account?.pseudo || settingsService.getSetting('username').trim() || 'Joueur sans nom'
 
   return (
     <div className={styles.page}>
-      <header className={styles.identity}>
-        <PlayerAvatar
-          className={styles.bigAvatar}
-          look={{
-            bg: account?.look?.bg ?? 'aucun',
-            frame: account?.look?.frame ?? 'aucun',
-            accessory: null,
-            title: null,
-            character: myCharacter,
-            chibi: account?.look?.chibi ?? null,
-          }}
-        />
-        <div>
-          <h1 className={styles.name}>
-            {account?.pseudo || settingsService.getSetting('username').trim() || 'Joueur sans nom'}
-          </h1>
-          {account?.look?.title && <p className={styles.lookTitle}>{account.look.title}</p>}
-          <p className={styles.status} data-testid="profile-status">
-            {account
+      <div className={styles.locker}>
+        <PlayerCard
+          name={name}
+          status={
+            account
               ? 'Connecté à ton compte IozyTest'
-              : 'Sans compte : avatar « Invité », le même pour tous'}
-          </p>
-        </div>
-        {account && (
-          <button
-            type="button"
-            className={`${ds.btn} ${ds.btnSecondary} ${styles.signOut}`}
-            onClick={signOut}
+              : 'Sans compte : avatar « Invité », le même pour tous'
+          }
+          look={{ bg: shown.bg, frame: shown.frame, title: titleLabel, chibi: shown.chibi }}
+          progress={progress}
+          trial={
+            trial && progress
+              ? {
+                  label: trialInfo(progress, trial).label,
+                  actions: (
+                    <TrialActions
+                      info={trialInfo(progress, trial)}
+                      shards={progress.shards}
+                      busy={busy}
+                      onWear={() => void wear(trial)}
+                      onBuy={() => void buy(trial)}
+                      onBack={() => setTrial(null)}
+                    />
+                  ),
+                }
+              : null
+          }
+        />
+
+        <div className={styles.choices}>
+          <div className={styles.tabsRow}>
+            <div className={styles.tabs} role="tablist" aria-label="Profil" onKeyDown={moveTab}>
+              {tabs.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  role="tab"
+                  id={`profile-tab-${t}`}
+                  aria-selected={t === tab}
+                  aria-controls="profile-panel"
+                  tabIndex={t === tab ? 0 : -1}
+                  className={styles.tab}
+                  onClick={() => showTab(t)}
+                >
+                  {TAB_NAMES[t]}
+                </button>
+              ))}
+            </div>
+            {account && (
+              <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={signOut}>
+                <LogOut size={16} aria-hidden="true" />
+                Se déconnecter
+              </button>
+            )}
+          </div>
+
+          <div
+            id="profile-panel"
+            role="tabpanel"
+            aria-labelledby={`profile-tab-${tab}`}
+            className={styles.panel}
           >
-            <LogOut size={16} aria-hidden="true" />
-            Se déconnecter
-          </button>
-        )}
-      </header>
+            {tab === 'compte' && <AccountForm />}
+            {tab === 'parties' && <EveningsPage embedded />}
+            {tab === 'cabine' &&
+              (progress && wornChibi ? (
+                <Wardrobe
+                  progress={progress}
+                  chibi={wornChibi}
+                  trial={trial}
+                  onTry={setTrial}
+                  onOpenPack={() => void open()}
+                  opening={busy}
+                />
+              ) : (
+                <Loading />
+              ))}
+            {tab === 'succes' && (progress ? <Achievements progress={progress} /> : <Loading />)}
+          </div>
+        </div>
+      </div>
 
-      {account && progress?.chibi && (
-        <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-chibi">
-          <SectionHeader
-            title={<span id="profile-chibi">Ton avatar chibi</span>}
-            subtitle="En test : il remplace ton personnage partout où tu t’affiches. Images de travail, pas les illustrations finales."
-          />
-          <ChibiPicker
-            catalog={progress.chibi}
-            current={account.look?.chibi ?? null}
-            onPick={pickChibi}
-          />
-        </section>
+      {wornChibi && (
+        <PackOpening
+          pieces={pack}
+          chibi={wornChibi}
+          remaining={progress?.packs.available ?? 0}
+          opening={busy}
+          onOpenNext={() => void open()}
+          onTry={tryFromPack}
+          onClose={() => setPack(null)}
+        />
       )}
-
-      {account && progress?.character && (
-        <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-character">
-          <SectionHeader
-            title={<span id="profile-character">Ton personnage</span>}
-            subtitle="Il te représente en partie : dans la liste, sur scène et sur le podium. Joue pour débloquer le reste."
-          />
-          <CharacterWorkshop
-            catalog={progress.character}
-            level={progress.level}
-            current={account.look?.character ?? null}
-            fallback={myCharacter}
-            onSave={saveCharacter}
-            decor={
-              <DecorWorkshop
-                progress={progress}
-                character={myCharacter}
-                onPickLook={(slot, id) => void pickLook(slot, id)}
-              />
-            }
-          />
-        </section>
-      )}
-
-      {account && progress && <ProgressSection progress={progress} />}
-
-      {!account && <AccountForm />}
-
-      <EveningsPage embedded />
     </div>
+  )
+}
+
+/** Sous la scène, pour la pièce à l'essai : la porter, l'avoir contre des éclats, ou revenir */
+function TrialActions({
+  info,
+  shards,
+  busy,
+  onWear,
+  onBuy,
+  onBack,
+}: {
+  info: { label: string; owned: boolean; price: number | null }
+  shards: number
+  busy: boolean
+  onWear: () => void
+  onBuy: () => void
+  onBack: () => void
+}) {
+  const back = (
+    <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={onBack}>
+      <Undo2 size={16} aria-hidden="true" />
+      Revenir
+    </button>
+  )
+  if (info.owned) {
+    return (
+      <>
+        <button
+          type="button"
+          className={`${ds.btn} ${ds.btnPrimary}`}
+          disabled={busy}
+          onClick={onWear}
+        >
+          <Check size={16} aria-hidden="true" />
+          Porter {info.label}
+        </button>
+        {back}
+      </>
+    )
+  }
+  const price = info.price ?? 0
+  return (
+    <>
+      {shards >= price ? (
+        <button
+          type="button"
+          className={`${ds.btn} ${ds.btnPrimary}`}
+          disabled={busy}
+          onClick={onBuy}
+        >
+          <Gem size={16} aria-hidden="true" />
+          L’avoir pour {price} éclats
+        </button>
+      ) : (
+        <p className={styles.lead}>
+          {info.label} : pas encore tirée. Il te manque {price - shards} éclats pour l’avoir.
+        </p>
+      )}
+      {back}
+    </>
+  )
+}
+
+function Loading() {
+  return (
+    <p className={styles.lead} role="status">
+      Chargement…
+    </p>
   )
 }

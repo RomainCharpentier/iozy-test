@@ -44,6 +44,16 @@
         "dominant": "#ff5c9a",
         "accent": "#a993ff"
       }
+    },
+    {
+      "id": "invite",
+      "name": "Invité",
+      "unlock": "guest",
+      "values": {
+        "dominant": "#9b9ba8",
+        "accent": "#c9c9d2",
+        "outfitMain": "#3a3a44"
+      }
     }
   ]
 }

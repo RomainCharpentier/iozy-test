@@ -4,9 +4,9 @@ import { Pause, TvMinimal } from 'lucide-react'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { LogoMark } from '@/components/common/Logo'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
-import Character from '@/components/character/Character'
 import ChibiView from '@/components/avatar/ChibiView'
-import Troupe, { characterOf } from '@/pages/GamePage/ui/Troupe'
+import { chibiOf } from '@/lib/avatar/player'
+import Troupe from '@/pages/GamePage/ui/Troupe'
 import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
@@ -156,22 +156,13 @@ export default function ScreenPage() {
             {podium.map((p, i) => (
               <li key={p.id} className={styles.podiumStep} data-rank={i + 1}>
                 <span className={styles.podiumRank}>{i + 1}</span>
-                {p.look?.chibi ? (
-                  <ChibiView
-                    look={p.look.chibi}
-                    pose={i <= 1 ? 'happy' : 'neutral'}
-                    motion={i === 0 ? 'cheer' : i === 1 ? 'hop' : 'breath'}
-                    label=""
-                    className={styles.podiumFigure}
-                  />
-                ) : (
-                  <Character
-                    spec={characterOf(p)}
-                    expression={i === 0 ? 'joie' : i === 1 ? 'malice' : 'neutre'}
-                    pose={i === 0 ? 'victoire' : i === 1 ? 'salut' : 'repos'}
-                    className={styles.podiumFigure}
-                  />
-                )}
+                <ChibiView
+                  look={chibiOf(p.look)}
+                  pose={i <= 1 ? 'happy' : 'neutral'}
+                  motion={i === 0 ? 'cheer' : i === 1 ? 'hop' : 'breath'}
+                  label=""
+                  className={styles.podiumFigure}
+                />
                 <span className={styles.podiumName}>{p.name}</span>
                 <span className={styles.playerScore}>{p.score}</span>
               </li>

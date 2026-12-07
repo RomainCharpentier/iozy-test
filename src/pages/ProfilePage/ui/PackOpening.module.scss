@@ -1,0 +1,215 @@
+@use '../../../styles/breakpoints' as bp;
+
+// Le paquet ouvert : trois cartes qui arrivent l'une après l'autre, bordées de leur rareté.
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: calc(var(--z-modal) + 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: min(46rem, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  padding: var(--space-6);
+  overflow-y: auto;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-sheet, var(--iozy-radius-card-lg));
+  background: var(--iozy-surface);
+  box-shadow: var(--iozy-shadow-lg, var(--iozy-shadow-md));
+  transform: translate(-50%, -50%);
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    padding: var(--space-4);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-surface2);
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  --rarity: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 2px solid color-mix(in srgb, var(--rarity) 70%, transparent);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface2);
+  overflow: hidden;
+  animation: packCardIn 0.45s var(--ease-out-soft, ease-out) backwards;
+
+  &[data-rarity='legendaire'] {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--rarity) 20%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    flex-direction: row;
+  }
+}
+
+[data-rarity='rare'] {
+  --rarity: var(--tone-cyan);
+}
+[data-rarity='legendaire'] {
+  --rarity: var(--tone-amber);
+}
+
+@keyframes packCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) rotateY(70deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--iozy-bg);
+  overflow: hidden;
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    flex: none;
+    width: 7rem;
+    aspect-ratio: auto;
+  }
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 70%;
+}
+
+.frameHead {
+  width: 5rem;
+  height: 5rem;
+}
+
+.figure {
+  position: absolute;
+  inset: var(--space-2) 0 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--space-3);
+}
+
+.slot {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.name {
+  font-family: var(--iozy-font-display);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+}
+
+.rarity {
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  color: var(--rarity);
+}
+
+.isNew,
+.dup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.isNew {
+  color: var(--accent-text);
+}
+
+.dup {
+  color: var(--text-secondary);
+
+  svg {
+    color: var(--tone-violet);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

@@ -6,7 +6,9 @@
  *   POST  /api/account/logout                                → 204, retire le cookie
  *   GET   /api/account/me                                    → { account } (null sans session)
  *   PATCH /api/account/me      { pseudo?, avatar?, look? }   → { account }
- *   GET   /api/account/progress                              → niveau, succès, catalogue
+ *   GET   /api/account/progress                              → niveau, succès, paquets, catalogue
+ *   POST  /api/account/packs/open                            → { pieces, progress } (409 sans paquet)
+ *   POST  /api/account/pieces/buy { slot, id }               → { progress } (400 : éclats, déjà à soi)
  *
  * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
  * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
@@ -18,12 +20,13 @@ import {
   isAdmin, isAdminByEnv, isEditor,
 } from '../domain/account.js';
 import {
-  PseudoTakenError, createAccount, createSession, deleteSession, findAccountByPseudo,
+  PseudoTakenError, changeProgressOf, createAccount, createSession, deleteSession, findAccountByPseudo,
   findSessionAccount, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
 import {
-  checkLook, isBaseAllowed, normalizeProgress, toPublicLook, toPublicProgress, unlockProgressOf,
+  buyPieceFor, checkLook, isBaseAllowed, normalizeProgress, openPackFor, toPublicLook, toPublicProgress,
+  unlockProgressOf,
 } from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
 
@@ -80,8 +83,9 @@ export async function isEditorRequest(req) {
 /**
  * @param basePath le préfixe du site (chemin du cookie)
  * @param now      horloge injectable (tests)
+ * @param rng      tirage des paquets, `() => [0, 1)` (tests)
  */
-export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
+export function createAccountHandlers({ basePath = '', now = Date.now, rng = Math.random } = {}) {
   const failures = new Map(); // adresse → { count, until }
 
   function throttled(ip) {
@@ -230,11 +234,39 @@ export function createAccountHandlers({ basePath = '', now = Date.now } = {}) {
     res.json(toPublicProgress(account.progress, account.look, { allUnlocked: isAdmin(account) }));
   }
 
+  /** Ouvre un paquet : trois pièces tirées par le serveur, enregistrées avec les éclats des doublons */
+  async function openPack(req, res) {
+    if (!readBody(req, res)) return;
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    const allUnlocked = isAdmin(account);
+    const result = await changeProgressOf(account.id, a => openPackFor(a.progress, { allUnlocked, rng }), now());
+    if (!result) return res.status(401).json({ error: MESSAGES.signedOut });
+    if (result.error) return res.status(409).json({ error: result.error });
+    res.json({ pieces: result.pieces, progress: toPublicProgress(result.progress, result.account.look, { allUnlocked }) });
+  }
+
+  /** Échange des éclats contre une pièce choisie */
+  async function buyPiece(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    const allUnlocked = isAdmin(account);
+    const result = await changeProgressOf(account.id, a => buyPieceFor(a.progress, body.slot, body.id, { allUnlocked }), now());
+    if (!result) return res.status(401).json({ error: MESSAGES.signedOut });
+    if (result.error) return res.status(400).json({ error: result.error });
+    res.json({ progress: toPublicProgress(result.progress, result.account.look, { allUnlocked }) });
+  }
+
   /** Une erreur inattendue devient un 500 lisible, jamais un crash */
   const safe = fn => (req, res) => fn(req, res).catch(error => {
     console.error('[compte]', error);
     if (!res.headersSent) res.status(500).json({ error: 'Erreur serveur.' });
   });
 
-  return { signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update), progress: safe(progress) };
+  return {
+    signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update),
+    progress: safe(progress), openPack: safe(openPack), buyPiece: safe(buyPiece),
+  };
 }

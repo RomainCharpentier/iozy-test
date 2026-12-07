@@ -1,6 +1,5 @@
 import { apiRequest } from '@/api/client'
 import type { PlayerLook } from '@/lib/game/types'
-import type { CharacterSlot, CharacterSpec } from '@/components/character/parts'
 
 /** Le compte du jeu tel que le serveur le montre (jamais d'id ni de mot de passe) */
 export interface GameAccount {
@@ -25,13 +24,22 @@ export interface LookChoice {
 
 export type LookSlot = keyof LookChoice
 
-/** Une pièce du catalogue : débloquée ou non, et ce qu'il faut pour l'avoir */
+/** Rareté d'une pièce de paquet (fond, cadre, palette) */
+export type Rarity = 'commune' | 'rare' | 'legendaire'
+
+/**
+ * Une pièce du catalogue : à soi ou non. Titre (et anciens personnages) : `hint` dit ce qu'il
+ * faut pour l'avoir. Fond et cadre sortent des paquets : `rarity` et `price` en éclats
+ * (null pour une pièce de départ).
+ */
 export interface CatalogItem {
   id: string
   label: string
   emoji?: string | null
   unlocked: boolean
   hint?: string
+  rarity?: Rarity | null
+  price?: number | null
 }
 
 export interface Achievement {
@@ -50,11 +58,29 @@ export interface AccountProgress {
   stats: { games: number; wins: number; podiums: number; found: number; bestMs: number | null }
   achievements: Achievement[]
   catalog: Record<'base' | LookSlot, CatalogItem[]>
-  /** Les pièces du personnage 2D, case par case */
-  character: Record<CharacterSlot, CatalogItem[]>
-  look: LookChoice & { character: CharacterSpec | null; chibi: ChibiChoice | null }
-  /** Les avatars chibi proposés ; null : pas encore ouverts sur ce serveur */
-  chibi: ChibiCatalogEntry[] | null
+  look: LookChoice & { chibi: ChibiChoice | null }
+  /** Les avatars chibi proposés */
+  chibi: ChibiCatalogEntry[]
+  /** Paquets gagnés (un par niveau, un par succès), ouverts, à ouvrir */
+  packs: { earned: number; opened: number; available: number }
+  /** Éclats : les doublons, à échanger contre une pièce au choix */
+  shards: number
+  /** Chances par rareté (%), éclats d'un doublon, prix d'une pièce */
+  rules: { odds: Record<Rarity, number>; shards: Record<Rarity, number>; prices: Record<Rarity, number> }
+}
+
+/** Une pièce sortie d'un paquet */
+export interface PackPiece {
+  slot: 'bg' | 'frame' | 'palette'
+  /** Une palette : `avatar:palette` */
+  id: string
+  label: string
+  rarity: Rarity
+  /** Faux : un doublon, rendu en éclats */
+  isNew: boolean
+  shards: number
+  avatar?: string
+  avatarName?: string
 }
 
 export interface ChibiChoice {
@@ -65,7 +91,7 @@ export interface ChibiChoice {
 export interface ChibiCatalogEntry {
   id: string
   name: string
-  palettes: { id: string; name: string }[]
+  palettes: { id: string; name: string; unlocked: boolean; rarity: Rarity | null; price: number | null }[]
 }
 
 /** Ce qu'une partie a rapporté (`account:progress`, en fin de partie) */
@@ -74,16 +100,15 @@ export interface ProgressGain {
   levelBefore: number
   level: number
   achievements: { id: string; name: string; description: string }[]
-  unlocked: { slot: 'base' | LookSlot | CharacterSlot; id: string; label: string; emoji?: string }[]
+  /** Paquets gagnés par la partie (un par niveau, un par succès) */
+  packs: number
 }
 
 export type AccountChange = {
   pseudo?: string
   avatar?: string
-  /** Le personnage 2D, pièce par pièce */
   look?: Partial<LookChoice> & {
-    character?: Partial<CharacterSpec> | null
-    /** null : revenir au personnage 2D */
+    /** null : revenir au chibi tiré de l'id du compte */
     chibi?: ChibiChoice | null
   }
 }
@@ -103,5 +128,8 @@ export const accountApi = {
   update: (change: AccountChange): Promise<AccountReply> =>
     apiRequest('/api/account/me', { method: 'PATCH', body: JSON.stringify(change) }),
   progress: (): Promise<AccountProgress> => apiRequest('/api/account/progress'),
-  /** Le catalogue du personnage sans compte : les pièces libres, le reste à débloquer */
+  openPack: (): Promise<{ pieces: PackPiece[]; progress: AccountProgress }> =>
+    apiRequest('/api/account/packs/open', post({})),
+  buyPiece: (slot: PackPiece['slot'], id: string): Promise<{ progress: AccountProgress }> =>
+    apiRequest('/api/account/pieces/buy', post({ slot, id })),
 }

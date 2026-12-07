@@ -16,7 +16,9 @@ export type {
   GameAccount,
   LookChoice,
   LookSlot,
+  PackPiece,
   ProgressGain,
+  Rarity,
 } from '@/api/account'
 
 export const PSEUDO_MIN = 2
@@ -90,3 +92,15 @@ export async function updateAccount(change: AccountChange) {
 export function loadProgress() {
   return accountApi.progress()
 }
+
+/** Ouvre un paquet : le serveur tire trois pièces et rend la progression à jour */
+export function openPack() {
+  return accountApi.openPack()
+}
+
+/** Échange des éclats contre une pièce choisie (une palette : `avatar:palette`) */
+export async function buyPiece(slot: 'bg' | 'frame' | 'palette', id: string) {
+  return (await accountApi.buyPiece(slot, id)).progress
+}
+
+export const RARITY_NAMES = { commune: 'Commune', rare: 'Rare', legendaire: 'Légendaire' } as const

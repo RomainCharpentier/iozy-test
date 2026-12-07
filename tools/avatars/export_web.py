@@ -70,8 +70,9 @@ def manifest(avatar_id, spec, derived, heads):
             'rarity': 'standard',
             'unlock': {'type': 'starter'},
             'frames': frames,
-            'palettes': [{'id': p['id'], 'name': {'fr': p['name']}, 'rarity': 'standard', 'unlock': {'type': 'starter'},
-                          'values': p['values']} for p in spec['palettes']],
+            'palettes': [{'id': p['id'], 'name': {'fr': p['name']}, 'rarity': 'standard',
+                          # 'guest': the grey look of players without an account, never in the catalogue
+                          'unlock': {'type': p.get('unlock', 'starter')}, 'values': p['values']} for p in spec['palettes']],
         }],
         'poses': {'required': POSES, 'fallback': {'happy': 'neutral', 'sad': 'neutral'}},
     }

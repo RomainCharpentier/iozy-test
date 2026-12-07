@@ -1,49 +1,21 @@
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { useEffect } from 'react'
-import { Sparkles, Trophy, UserPlus } from 'lucide-react'
+import { Package, Sparkles, Trophy, UserPlus } from 'lucide-react'
 import { useAccount, useAccountRefresh } from '@/lib/account/GameAccount'
 import type { ProgressGain } from '@/services/accountService'
 
 // Un nouvel onglet : le salon reste ouvert pour la partie suivante
 const PROFILE_URL = `${import.meta.env.BASE_URL}profil`
 
-const SLOT_NAMES: Record<ProgressGain['unlocked'][number]['slot'], string> = {
-  base: 'Personnage',
-  bg: 'Fond',
-  frame: 'Cadre',
-  accessory: 'Accessoire',
-  title: 'Titre',
-  skin: 'Peau',
-  hair: 'Coiffure',
-  hairColor: 'Couleur de cheveux',
-  eyes: 'Yeux',
-  iris: 'Couleur des yeux',
-  outfit: 'Tenue',
-  cloth: 'Couleur de tenue',
-  headwear: 'Accessoire de tête',
-  glasses: 'Lunettes',
-  marks: 'Visage',
-  companion: 'Compagnon',
-  personality: 'Caractère',
-  catchphrase: 'Cri de victoire',
-  brows: 'Sourcils',
-  neck: 'Autour du cou',
-  stance: 'Posture',
-  mouth: 'Bouche',
-  idle: 'Animation au repos',
-  cheer: 'Animation de trouvaille',
-  aura: 'Effet',
-}
-
 /**
- * Ce que la partie a rapporté : expérience, niveau, succès, pièces d'avatar débloquées.
+ * Ce que la partie a rapporté : expérience, niveau, succès, paquets gagnés.
  * Sans compte, une invitation à en créer un (les parties ne comptent pas sans).
  */
 export default function ProgressPanel({ gain }: { gain: ProgressGain | null }) {
   const account = useAccount()
   const refresh = useAccountRefresh()
 
-  // Niveau et pièces changent l'en-tête et le Profil : on relit le compte
+  // Niveau et paquets changent l'en-tête et le Profil : on relit le compte
   useEffect(() => {
     if (gain) void refresh()
   }, [gain, refresh])
@@ -111,15 +83,12 @@ export default function ProgressPanel({ gain }: { gain: ProgressGain | null }) {
           ))}
         </ul>
       )}
-      {gain.unlocked.length > 0 && (
-        <p className={styles.progressText}>
-          Débloqué :{' '}
-          {gain.unlocked
-            .map((u) => `${SLOT_NAMES[u.slot]} ${u.emoji ?? `« ${u.label} »`}`)
-            .join(', ')}
-          .{' '}
+      {gain.packs > 0 && (
+        <p className={styles.progressText} data-testid="progress-packs">
+          <Package size={16} aria-hidden="true" />{' '}
+          {gain.packs === 1 ? '+1 paquet à ouvrir' : `+${gain.packs} paquets à ouvrir`}.{' '}
           <a href={PROFILE_URL} target="_blank" rel="noreferrer" className={styles.progressInline}>
-            Habiller mon avatar
+            Ouvrir mes paquets
           </a>
         </p>
       )}

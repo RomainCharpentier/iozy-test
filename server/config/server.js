@@ -107,6 +107,8 @@ export function createExpressApp({
   api.get('/account/me', accountHandlers.me);
   api.patch('/account/me', accountHandlers.update);
   api.get('/account/progress', accountHandlers.progress);
+  api.post('/account/packs/open', accountHandlers.openPack);
+  api.post('/account/pieces/buy', accountHandlers.buyPiece);
 
   // Gestion des joueurs : comptes admin seulement (adminHandlers vérifie la session)
   api.get('/admin/accounts', adminHandlers.list);

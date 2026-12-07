@@ -4,6 +4,12 @@
   gap: var(--space-6);
 }
 
+.lead {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
 .list {
   display: flex;
   flex-direction: column;

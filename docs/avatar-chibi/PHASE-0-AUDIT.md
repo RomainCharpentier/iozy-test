@@ -87,8 +87,8 @@ server/domain/chibi.js               lit public/avatars/catalogue.json + manifes
 | 4 | Canevas | Master 2048 × 3072 archivé, **sources servies en 1024 et 512** ; cuisson en 512 jusqu'à 160 px d'affichage. Le 1024 seul dépasse le budget (237 ms mesurés sur bureau). |
 | 5 | Animation | Poses + mouvements du moteur ; Rive/Spine reporté, champ `rig` réservé (comme le kit). |
 | 6 | Économie | Il n'y a pas de monnaie : **pas de boutique**. Déblocage par niveau, succès, défis et saisons ; une palette « limitée » revient par un défi ou une saison rétro. Pas de monnaie inventée. |
-| 7 | Cohabitation avec le personnage SVG | `look.chibi` à côté de `look.character`, aiguillage par joueur, drapeau serveur. Le personnage SVG reste jusqu'à la phase 3 validée. |
-| 8 | Invités | La règle du 2026-12-05 ne change pas (pas d'avatar personnel sans compte). Pendant la cohabitation, l'invité garde l'avatar « Invité » actuel ; en phase 3, une silhouette « Invité » **produite comme un asset**, pas dessinée en code. |
+| 7 | Cohabitation avec le personnage SVG | ~~`look.chibi` à côté de `look.character`, drapeau serveur, personnage SVG jusqu'à la phase 3~~ : à la demande de l'utilisateur, le personnage SVG et le drapeau `IOZYTEST_AVATARS_V4` sont retirés le 2026-12-07, avant la phase 3. Le chibi est la seule image d'un joueur ; un compte sans choix a celui tiré de son id. |
+| 8 | Invités | La règle du 2026-12-05 ne change pas (pas d'avatar personnel sans compte). Depuis le 2026-12-07, l'« Invité » est Orbit-7 en palette grise `invite` (une palette de l'asset, hors catalogue), le même pour tous. |
 | 9 | Nom du champ | `look.chibi` (« avatar » désigne déjà l'emoji du compte). |
 | 10 | Lab | Route admin dans l'app plutôt qu'une page autonome à reconstruire. |
 | 11 | Maquettes SVG non commitées (`personnage-chibi.html`, `chibi.js`, rendus `pzc-*.png`) | Les garder comme maquettes de direction, jamais comme code de production ; ou les supprimer si la direction raster les remplace. À toi de dire. |

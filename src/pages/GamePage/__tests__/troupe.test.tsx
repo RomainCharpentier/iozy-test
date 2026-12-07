@@ -1,10 +1,10 @@
 /**
- * La scène des personnages : ce que chacun montre pendant la devinette (jamais la
- * réponse) et au reveal ; le dessin ne recopie jamais un texte reçu.
+ * La scène des chibis : ce que chacun montre pendant la devinette (jamais la réponse) et
+ * au reveal ; un joueur sans compte porte l'« Invité ».
  */
 import { render, screen } from '@testing-library/react'
-import Troupe, { actorStateOf, characterOf, TROUPE_FULL_BODY_MAX } from '@/pages/GamePage/ui/Troupe'
-import { GUEST_CHARACTER, drawCharacter } from '@/components/character/parts'
+import Troupe, { actorStateOf, TROUPE_FULL_BODY_MAX } from '@/pages/GamePage/ui/Troupe'
+import { chibiOf, GUEST_CHIBI } from '@/lib/avatar/player'
 import type { Player } from '@/lib/game/types'
 
 const round = (over = {}) => ({
@@ -30,12 +30,10 @@ describe('Troupe', () => {
       playerAnswers: { lea: 'Le Roi Lion' },
     })
     expect(actorStateOf('lea', r)).toMatchObject({
-      expression: 'joie',
+      pose: 'happy',
       bubble: 'Trouvé !',
       tone: 'found',
     })
-    // Le cri choisi pour son personnage remplace « Trouvé ! »
-    expect(actorStateOf('lea', r, 'Yatta !')).toMatchObject({ bubble: 'Yatta !', tone: 'found' })
     expect(actorStateOf('paul', r)).toMatchObject({ bubble: 'Réponse envoyée', tone: 'wait' })
     render(<Troupe players={players} selfId="paul" questionIndex={0} {...r} />)
     expect(screen.getByTestId('troupe').textContent).not.toMatch(/Roi Lion/)
@@ -44,7 +42,7 @@ describe('Troupe', () => {
     expect(screen.getByText('Toi')).toBeTruthy()
   })
 
-  it('reveal : juste en joie avec ses points, faux barré et triste, rien dit = surpris', () => {
+  it('reveal : juste content avec ses points, faux déçu, rien dit déçu aussi', () => {
     const r = round({
       isRevealPhase: true,
       playerAnswers: { lea: 'roi lion', paul: 'Bambi' },
@@ -52,18 +50,17 @@ describe('Troupe', () => {
       roundPoints: { lea: 92 },
     })
     expect(actorStateOf('lea', r)).toMatchObject({
-      expression: 'joie',
-      pose: 'victoire',
+      pose: 'happy',
       bubble: 'roi lion',
       tone: 'ok',
       points: 92,
     })
     expect(actorStateOf('paul', r)).toMatchObject({
-      expression: 'triste',
+      pose: 'sad',
       bubble: 'Bambi',
       tone: 'ko',
     })
-    expect(actorStateOf('zoe', r)).toMatchObject({ expression: 'surpris', bubble: null })
+    expect(actorStateOf('zoe', r)).toMatchObject({ pose: 'sad', bubble: null })
     render(<Troupe players={players} questionIndex={0} {...r} />)
     expect(screen.getByText('+92')).toBeTruthy()
   })
@@ -79,24 +76,18 @@ describe('Troupe', () => {
   })
 })
 
-describe('Personnage', () => {
-  it('un invité porte l’avatar « Invité », le même pour tous', () => {
-    expect(characterOf({ id: 'abc', name: 'A', score: 0 })).toEqual(GUEST_CHARACTER)
-    expect(characterOf({ id: 'xyz', name: 'B', score: 0, look: null })).toEqual(GUEST_CHARACTER)
-    const own = { ...GUEST_CHARACTER, hair: 'afro' }
-    const look = { bg: 'aucun', frame: 'aucun', accessory: null, title: null, character: own }
-    expect(characterOf({ id: 'abc', name: 'A', score: 0, look })).toEqual(own)
-  })
-
-  it('un id inconnu retombe sur la pièce par défaut, rien n’est recopié', () => {
-    const evil = '"><script>alert(1)</script>'
-    const svg = drawCharacter(
-      { skin: evil, hair: evil, hairColor: evil, cloth: '#ff0000', headwear: evil },
-      { ids: `x${evil}` }
-    )
-    expect(svg).not.toContain('<script')
-    expect(svg).not.toContain('alert(1)')
-    expect(svg).not.toContain('#ff0000')
-    expect(svg.startsWith('<svg')).toBe(true)
+describe('Chibi d’un joueur', () => {
+  it('un invité porte l’« Invité » gris, le même pour tous ; un compte, le sien', () => {
+    expect(chibiOf(undefined)).toEqual(GUEST_CHIBI)
+    expect(chibiOf(null)).toEqual(GUEST_CHIBI)
+    expect(GUEST_CHIBI).toEqual({ avatar: 'orbit-7', palette: 'invite' })
+    const look = {
+      bg: 'aucun',
+      frame: 'aucun',
+      accessory: null,
+      title: null,
+      chibi: { avatar: 'groove', palette: 'lagon' },
+    }
+    expect(chibiOf(look)).toEqual({ avatar: 'groove', palette: 'lagon' })
   })
 })

@@ -61,22 +61,35 @@ export default function ChibiView({
   }, [look.avatar, look.outfit, look.palette, pose])
 
   // Rejouer un mouvement recrée le canvas (clé ci-dessous) : on redessine avant l'affichage.
+  // La toile est dessinée à la taille affichée : réduite par le CSS, elle crénelle (pastilles).
   useLayoutEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas || !baked) return
+    const frame = frameRef.current
+    if (!canvas || !frame || !baked) return
     const { image, framing } = baked
     const [sx, sy, sw, sh] = framing[crop] ?? [0, 0, image.width, image.height]
-    const dpr = window.devicePixelRatio || 1
-    const frame = frameRef.current!
-    // shortcut: taille lue une fois au dessin ; ajouter un ResizeObserver si un cadre change de taille en place
-    const fit = Math.min(frame.clientWidth / sw, frame.clientHeight / sh) || 1
-    // jamais plus de pixels que la source n'en a dans le cadrage : agrandir n'apporte rien
-    canvas.width = Math.max(1, Math.round(sw * Math.min(1, fit * dpr)))
-    canvas.height = Math.max(1, Math.round((canvas.width * sh) / sw))
-    const ctx = canvas.getContext('2d')!
-    ctx.imageSmoothingQuality = 'high'
-    const k = canvas.width / sw
-    ctx.drawImage(image, -sx * k, -sy * k, image.width * k, image.height * k)
+    let drawn = ''
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1
+      const fit = Math.min(frame.clientWidth / sw, frame.clientHeight / sh)
+      if (!fit) return // cadre pas encore posé (onglet caché, menu fermé) : l'observateur rappellera
+      // jamais plus de pixels que la source n'en a dans le cadrage : agrandir n'apporte rien
+      const w = Math.max(1, Math.round(sw * Math.min(1, fit * dpr)))
+      const h = Math.max(1, Math.round((w * sh) / sw))
+      if (drawn === `${w}x${h}`) return
+      drawn = `${w}x${h}`
+      canvas.width = w
+      canvas.height = h
+      const ctx = canvas.getContext('2d')!
+      ctx.imageSmoothingQuality = 'high'
+      const k = w / sw
+      ctx.drawImage(image, -sx * k, -sy * k, image.width * k, image.height * k)
+    }
+    draw()
+    if (typeof ResizeObserver === 'undefined') return // jsdom
+    const observer = new ResizeObserver(draw)
+    observer.observe(frame)
+    return () => observer.disconnect()
   }, [baked, crop, width, motion, motionKey])
 
   return (

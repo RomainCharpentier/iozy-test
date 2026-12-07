@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAccount } from '@/lib/account/GameAccount'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import styles from '@/components/layout/AccountLink.module.scss'
 
 /**
  * Le compte, le même sur chaque page : sans compte, « Connexion » ; avec, son avatar
@@ -18,7 +19,7 @@ export default function AccountLink() {
       aria-current={here ? 'page' : undefined}
       data-testid="account-link"
     >
-      <PlayerAvatar look={account.look} />
+      <PlayerAvatar look={account.look} className={styles.avatar} />
     </Link>
   ) : (
     <Link to="/profil" className="iozy-compte" data-testid="account-link">

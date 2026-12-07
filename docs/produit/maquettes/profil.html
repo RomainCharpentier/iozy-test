@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profil — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  /* Communs : images du jeu (décors peints, chibis), têtes recadrées, cadres */
+  .chibi { display:block; height:100%; width:auto; pointer-events:none; }
+  [data-head] { background-repeat:no-repeat; background-color:var(--surface2); border-radius:99px; flex:none; }
+  .me-pill[data-head] { font-size:0; border-width:0; box-shadow:0 0 0 2px var(--amber); }
+  .decor { background-size:cover; background-position:center 70%; background-color:var(--surface2); }
+  .d-rose { background-image:url(../../../public/decors/rose.webp); }
+  .d-violet { background-image:url(../../../public/decors/violet.webp); }
+  .d-cyan { background-image:url(../../../public/decors/cyan.webp); }
+  .d-ambre { background-image:url(../../../public/decors/ambre.webp); }
+  .d-vert { background-image:url(../../../public/decors/vert.webp); }
+  .d-aurore { background-image:url(../../../public/decors/aurore.webp); }
+  .f-neon { box-shadow:0 0 0 2px var(--cyan); }
+  .f-pointille { outline:2px dashed var(--violet); outline-offset:2px; }
+  .f-double { box-shadow:0 0 0 2px var(--accent), 0 0 0 4px var(--surface), 0 0 0 6px var(--accent); }
+  .f-or { box-shadow:0 0 0 2px var(--amber); }
+  .f-arc { box-shadow:0 0 0 2px var(--accent), 0 0 0 4px var(--amber), 0 0 0 6px var(--cyan); }
+  .bar { height:8px; border-radius:99px; background:var(--surface2); overflow:hidden; }
+  .bar > i { display:block; height:100%; border-radius:inherit; background:var(--accent); }
+  .bar.thin { height:5px; } .bar.thin > i { background:var(--dim); }
+  .locked { filter:grayscale(.6) brightness(.45); }
+  .lockmark { position:absolute; inset:0; display:grid; place-items:center; color:var(--text); }
+  .lockmark span { display:inline-flex; gap:6px; align-items:center; font-size:12px; font-weight:800; padding:4px 10px; border-radius:99px; background:var(--bg); }
+  .eq { position:absolute; top:8px; right:8px; width:24px; height:24px; border-radius:99px; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink); }
+  .sel { box-shadow:0 0 0 2px var(--accent); }
+  .swatches { display:flex; gap:8px; }
+  .swatches i { width:22px; height:22px; border-radius:99px; display:inline-block; box-shadow:inset 0 0 0 2px rgba(0,0,0,.25); }
+  .swatches i.on { box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+
+  /* A · Scène */
+  .a-hero { position:relative; margin:22px 40px 0; height:430px; border-radius:var(--r-sheet); overflow:hidden; background-color:var(--surface); border:1px solid var(--line); }
+  .a-hero .decor { position:absolute; left:0; top:0; bottom:0; width:780px; background-position:center 72%; }
+  .a-hero .fade { position:absolute; inset:0; background:linear-gradient(90deg, transparent 0, transparent 46%, var(--surface) 62%); }
+  .a-hero .chibi { position:absolute; left:205px; bottom:-14px; height:420px; }
+  .a-id { position:absolute; left:720px; right:44px; top:52px; display:flex; flex-direction:column; gap:10px; }
+  .a-name { font-size:76px; font-weight:800; letter-spacing:-.035em; line-height:.95; margin:0; }
+  .a-title { font-size:19px; font-weight:800; color:var(--accent); }
+  .a-level { display:flex; align-items:baseline; justify-content:space-between; margin-top:14px; }
+  .a-level b { font-size:22px; }
+  .a-seen { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:14px; background:var(--surface2); margin-top:6px; }
+  .a-stats { display:flex; align-items:baseline; gap:30px; margin:18px 44px 0; font-size:15px; color:var(--dim); }
+  .a-stats b { font-size:26px; color:var(--text); font-weight:800; margin-right:6px; font-variant-numeric:tabular-nums; }
+  .a-stats .sp { margin-left:auto; font-size:13.5px; }
+  .utabs { display:flex; gap:28px; margin:22px 44px 0; border-bottom:1px solid var(--line); }
+  .utabs a { padding:0 0 12px; font-weight:800; font-size:15px; color:var(--dim); display:flex; gap:8px; align-items:center; }
+  .utabs a.on { color:var(--text); box-shadow:inset 0 -3px 0 var(--accent); }
+  .utabs a .n { font-size:12px; font-weight:700; color:var(--dim); }
+  .a-body { margin:20px 44px 0; display:flex; flex-direction:column; gap:22px; }
+  .a-row h4 { margin:0 0 10px; font-size:14px; display:flex; gap:10px; align-items:baseline; }
+  .a-row h4 span { font-weight:600; color:var(--dim); font-size:13px; }
+  .a-rail { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; }
+  .a-scene { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/10; }
+  .a-scene .decor { position:absolute; inset:0; }
+  .a-scene .lbl { position:absolute; left:8px; bottom:8px; font-size:12.5px; font-weight:800; padding:3px 9px; border-radius:99px; background:var(--bg); }
+  .a-split { display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:36px; }
+  .a-frames, .a-avatars { display:flex; gap:16px; }
+  .a-frame { display:flex; flex-direction:column; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--dim); }
+  .a-frame.on { color:var(--text); }
+  .a-chips { display:flex; flex-wrap:wrap; gap:8px; }
+
+  /* B · Cabine d'essayage */
+  .b-wrap { display:grid; grid-template-columns:470px 1fr; gap:30px; padding:22px 40px 0; }
+  .b-stage { position:relative; height:700px; border-radius:var(--r-sheet); overflow:hidden; border:1px solid var(--line); }
+  .b-stage .decor { position:absolute; inset:0; background-position:center 68%; }
+  .b-stage .chibi { position:absolute; left:50%; transform:translateX(-50%); bottom:196px; height:440px; }
+  .b-try { position:absolute; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; }
+  .b-try .badge { background:var(--bg); color:var(--text); font-size:12.5px; padding:6px 12px; }
+  .b-plate { position:absolute; left:14px; right:14px; bottom:14px; padding:16px 18px; border-radius:var(--r-card); background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
+  .b-plate .nm { font-size:32px; font-weight:800; letter-spacing:-.02em; line-height:1; }
+  .b-stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:16px; }
+  .b-stats div { display:flex; flex-direction:column; gap:2px; }
+  .b-stats b { font-size:22px; font-variant-numeric:tabular-nums; } .b-stats span { font-size:12px; color:var(--dim); }
+  .b-cats { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-top:18px; }
+  .b-cat { display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--surface); }
+  .b-cat .col span { font-size:11.5px; color:var(--dim); font-weight:700; } .b-cat .col b { font-size:13.5px; }
+  .b-cat.on { border-color:var(--accent); background:var(--accent-tint); }
+  .b-cat .mini { width:34px; height:34px; border-radius:10px; flex:none; }
+  .b-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:16px; }
+  .b-item { border-radius:var(--r-card); border:1px solid var(--line); background:var(--surface); overflow:hidden; }
+  .b-item .pic { position:relative; aspect-ratio:16/10; }
+  .b-item .pic .decor { position:absolute; inset:0; }
+  .b-item .meta { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; }
+  .b-item .meta .top { display:flex; justify-content:space-between; align-items:center; }
+  .b-item.trying { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .b-next { margin-top:18px; display:flex; flex-direction:column; }
+  .b-next .li { gap:14px; }
+  .b-next .ico { width:40px; height:40px; border-radius:12px; flex:none; overflow:hidden; display:grid; place-items:center; background-color:var(--surface2); color:var(--dim); }
+  .b-next .bar { width:140px; flex:none; }
+
+  /* C · Carte de collection */
+  .c-wrap { display:grid; grid-template-columns:400px 1fr; gap:40px; padding:24px 40px 0; }
+  .c-card { position:relative; width:392px; border-radius:var(--r-sheet); background:var(--surface); overflow:hidden;
+    box-shadow:0 0 0 3px var(--amber), 0 30px 60px rgba(0,0,0,.45); }
+  .c-art { position:relative; height:420px; }
+  .c-art .decor { position:absolute; inset:0; background-position:center 66%; }
+  .c-art .chibi { position:absolute; left:50%; transform:translateX(-50%); bottom:-10px; height:380px; }
+  .c-lvl { position:absolute; top:14px; left:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; width:58px; height:58px; border-radius:16px; background:var(--bg); box-shadow:0 0 0 2px var(--amber); }
+  .c-lvl small { font-size:11px; font-weight:800; color:var(--dim); line-height:1; } .c-lvl b { font-size:24px; line-height:1.05; }
+  .c-plate { padding:16px 20px 20px; display:flex; flex-direction:column; gap:10px; border-top:3px solid var(--amber); }
+  .c-plate .nm { font-size:38px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+  .c-nums { display:grid; grid-template-columns:repeat(4, 1fr); text-align:center; border-top:1px solid var(--line); padding-top:12px; }
+  .c-nums b { display:block; font-size:19px; font-variant-numeric:tabular-nums; } .c-nums span { font-size:11px; color:var(--dim); font-weight:700; }
+  .c-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; }
+  .c-sec { margin-top:22px; }
+  .c-sec h4 { margin:0 0 10px; font-size:14px; display:flex; gap:10px; align-items:baseline; }
+  .c-sec h4 .n { color:var(--dim); font-weight:700; font-size:13px; }
+  .c-avs { display:flex; gap:12px; }
+  .c-av { width:118px; height:150px; border-radius:16px; background:var(--surface2); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; position:relative; overflow:hidden; }
+  .c-av .chibi { height:132px; margin-bottom:-4px; }
+  .c-av .lbl { position:absolute; left:8px; top:8px; font-size:12px; font-weight:800; }
+  .c-scenes { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; }
+  .c-scene { position:relative; aspect-ratio:4/3; border-radius:12px; overflow:hidden; }
+  .c-scene .decor { position:absolute; inset:0; }
+  .c-frames { display:flex; gap:20px; align-items:center; }
+  .c-medals { display:grid; grid-template-columns:repeat(8, 1fr); gap:10px; }
+  .c-medal { display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; font-size:11.5px; font-weight:700; line-height:1.2; }
+  .c-medal .disc { width:52px; height:52px; border-radius:99px; display:grid; place-items:center; background:var(--accent-tint); color:var(--accent); box-shadow:inset 0 0 0 2px var(--accent); }
+  .c-medal.off { color:var(--dim); }
+  .c-medal.off .disc { background:transparent; color:var(--dim); box-shadow:inset 0 0 0 2px var(--line-strong); }
+  .c-medal .p { font-size:11.5px; color:var(--dim); font-weight:600; }
+  .c-medal.worn .disc { background:var(--accent); color:var(--accent-ink); }
+
+  /* B2 · Cabine et paquets : raretés (commune neutre, rare cyan, légendaire ambre ; le rose reste l'action) */
+  .r-com { --r:var(--dim); } .r-rare { --r:var(--cyan); } .r-leg { --r:var(--amber); }
+  .rar { display:inline-flex; white-space:nowrap; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:var(--r); }
+  .rar::before { content:''; width:8px; height:8px; border-radius:2px; transform:rotate(45deg); background:var(--r); }
+  .b-item.r-rare, .b-item.r-leg { border-color:color-mix(in srgb, var(--r) 55%, transparent); }
+  .b-item .new { position:absolute; top:8px; left:8px; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:99px; background:var(--text); color:var(--bg); }
+  .ghost-pic { filter:grayscale(1) brightness(.2); }
+  .pk { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; margin-top:18px; padding:16px 18px; border-radius:var(--r-card-lg); background:var(--surface); border:1px solid var(--line-strong); }
+  .pack { position:relative; width:64px; height:84px; border-radius:12px; background:linear-gradient(160deg, var(--brand-from), var(--brand-to)); display:grid; place-items:center; flex:none; }
+  .pack .eqb { display:flex; gap:3px; align-items:flex-end; height:26px; }
+  .pack .eqb i { width:5px; border-radius:3px; background:var(--bg); }
+  .pack .x { position:absolute; right:-8px; top:-8px; min-width:26px; height:26px; padding:0 7px; border-radius:99px; background:var(--text); color:var(--bg); font-weight:800; font-size:13px; display:grid; place-items:center; }
+  .pack.lg { width:120px; height:158px; border-radius:20px; } .pack.lg .eqb { height:48px; gap:5px; } .pack.lg .eqb i { width:9px; }
+  .shards { display:flex; flex-direction:column; gap:6px; padding-left:18px; border-left:1px solid var(--line); min-width:210px; }
+  .shards b { font-size:22px; font-variant-numeric:tabular-nums; }
+  .shard { display:inline-block; width:10px; height:10px; transform:rotate(45deg); border-radius:2px; background:var(--violet); margin-right:4px; }
+  .odds { display:flex; gap:18px; align-items:center; margin-top:16px; font-size:13px; color:var(--dim); }
+
+  /* Ouverture d'un paquet */
+  .open { position:absolute !important; inset:0; z-index:16 !important; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; }
+  .cards { display:flex; gap:22px; align-items:flex-end; }
+  .pc { width:250px; border-radius:var(--r-card-lg); background:var(--surface); border:2px solid var(--r); overflow:hidden; display:flex; flex-direction:column; }
+  .pc .art { position:relative; height:200px; display:grid; place-items:center; background:var(--surface2); }
+  .pc .art .decor { position:absolute; inset:0; }
+  .pc .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; }
+  .pc .body .nm { font-size:22px; font-weight:800; letter-spacing:-.02em; }
+  .pc .state { margin-top:6px; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; }
+  .pc.big { transform:translateY(-14px); }
+  .pc.dup { opacity:.92; }
+  .pc .pal { display:flex; gap:6px; position:absolute; bottom:14px; }
+  .pc .pal i { width:22px; height:22px; border-radius:99px; box-shadow:0 0 0 2px var(--surface); }
+
+  /* Téléphone */
+  .m-hero { position:relative; height:300px; margin:12px 14px 0; border-radius:22px; overflow:hidden; }
+  .m-hero .decor { position:absolute; inset:0; }
+  .m-hero .chibi { position:absolute; left:50%; transform:translateX(-50%); bottom:-8px; height:270px; }
+  .m-pad { padding:0 18px; }
+  .m-rail { display:flex; gap:10px; overflow:hidden; }
+  .m-rail .a-scene { width:128px; flex:none; }
+  .m-cats { display:flex; gap:8px; overflow:hidden; }
+  .m-cats .chip { flex:none; }
+  .m-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .m-grid .c-scene { aspect-ratio:1; }
+  .m-sticky { position:absolute !important; left:12px; right:12px; bottom:86px; display:flex; gap:8px; padding:10px; border-radius:20px; background:var(--surface); border:1px solid var(--line-strong); box-shadow:0 18px 40px rgba(0,0,0,.45); z-index:5 !important; }
+  .m-sum { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .m-sum .strip { display:flex; gap:4px; margin-left:auto; }
+  .m-sum .strip > * { width:30px; height:30px; border-radius:8px; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Le profil, trois directions</h1>
+<p>Le profil actuel tient dans une carte étroite à gauche et des onglets de formulaires à droite : les décors peints et les chibis y sont petits, et rien ne dit ce qui reste à gagner. Trois directions pour en faire une page qu'on a envie d'ouvrir. Mêmes données partout : Léa (Pulsar), niveau 7, cadre Or, titre « Oreille affûtée », 7 succès sur 16. Les images sont les vrais décors et chibis du jeu (palette d'origine).</p>
+
+<div class="compare">
+  <div><h4>A · Scène</h4><p>Une grande bannière : le décor peint, le chibi en pied, le nom en très grand. Dessous, les chiffres en une ligne et des onglets soulignés ; le look se choisit par rangées (avatar, fond, cadre, titre), sans quitter la page.<br><b>Pour</b> : le plus spectaculaire, proche de la page actuelle (refonte M).<br><b>Contre</b> : le choix reste une suite de rangées.</p></div>
+  <div><h4>B · Cabine d'essayage</h4><p>Une grande scène fixe à gauche, un inventaire à droite. Cliquer une pièce l'essaie sur la scène sans l'enregistrer ; « Garder » l'enregistre. Les pièces verrouillées disent ce qui manque, et « Prochains déblocages » montre où on en est.<br><b>Pour</b> : on voit le résultat avant de choisir ; la progression devient un but.<br><b>Contre</b> : un état d'essai à gérer (refonte M à L).</p></div>
+  <div><h4>C · Carte de collection</h4><p>Le joueur devient une carte à collectionner : le décor, le chibi, le cadre autour de la carte, le niveau en médaillon. À droite, l'album : tout ce qui existe, gagné ou en silhouette, avec les compteurs.<br><b>Pour</b> : le plus « jeu », la carte peut resservir (podium, salon, partage).<br><b>Contre</b> : le cadre change de sens (bord de carte, plus seulement de pastille).</p></div>
+</div>
+
+<!-- ============================== A · Scène ============================== -->
+<h2><span class="tag hf">Haute fidélité</span> A · Scène</h2>
+<div class="row">
+<figure class="shot" id="profil-a-scene">
+  <div class="device desktop tall"><div class="screen"><div class="glow g1"></div><div class="glow g3"></div>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="users" data-s="15"></i>Profil</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="me-pill" data-head="pulsar"></span></div>
+    </div>
+
+    <section class="a-hero">
+      <div class="decor d-cyan"></div><div class="fade"></div>
+      <img class="chibi" src="../../../public/avatars/pulsar/studio/happy.webp" alt="">
+      <div class="a-id">
+        <h1 class="a-name">Léa</h1>
+        <span class="a-title">Oreille affûtée</span>
+        <div class="a-level"><b>Niveau 7</b><span class="small muted num">360 / 700 XP</span></div>
+        <div class="bar"><i style="width:51%"></i></div>
+        <span class="small muted">Encore 340 XP pour le niveau 8. La Grande scène s'ouvre au niveau 10.</span>
+        <div class="a-seen"><span data-head="pulsar" class="f-or" style="width:40px;height:40px"></span><div class="col"><b>Léa</b><span class="tiny muted">Oreille affûtée</span></div><span class="small muted" style="margin-left:auto">Comme les autres te voient</span></div>
+        <div class="flex g8 mt8"><span class="btn primary"><i data-i="edit" data-s="16"></i>Changer de look</span><span class="btn ghost"><i data-i="logout" data-s="16"></i>Se déconnecter</span></div>
+      </div>
+    </section>
+
+    <div class="a-stats"><span><b>42</b>parties</span><span><b>9</b>victoires</span><span><b>318</b>extraits trouvés</span><span><b>1,8 s</b>record</span><span class="sp">Meilleure soirée : <b style="font-size:13.5px;margin:0">Noël 2026</b>, 1re</span></div>
+
+    <nav class="utabs"><a class="on">Look</a><a>Succès <span class="n">7 / 16</span></a><a>Mes parties <span class="n">12</span></a></nav>
+
+    <div class="a-body">
+      <div class="a-split">
+        <div class="a-row"><h4>Avatar <span>Pulsar, palette Origine</span></h4>
+          <div class="flex g24 center">
+            <div class="a-avatars">
+              <div class="a-frame on"><span data-head="pulsar" class="sel" style="width:64px;height:64px"></span>Pulsar</div>
+              <div class="a-frame"><span data-head="groove" style="width:64px;height:64px"></span>Groove</div>
+              <div class="a-frame"><span data-head="orbit-7" style="width:64px;height:64px"></span>Orbit-7</div>
+            </div>
+            <div class="swatches"><i class="on" style="background:#4fd8d0"></i><i style="background:#ffb36b"></i><i style="background:#ff6fa8"></i></div>
+          </div>
+        </div>
+        <div class="a-row"><h4>Cadre <span>Or</span></h4>
+          <div class="a-frames">
+            <div class="a-frame"><span data-head="pulsar" style="width:46px;height:46px"></span>Aucun</div>
+            <div class="a-frame"><span data-head="pulsar" class="f-neon" style="width:46px;height:46px"></span>Néon</div>
+            <div class="a-frame"><span data-head="pulsar" class="f-double" style="width:46px;height:46px"></span>Double</div>
+            <div class="a-frame on"><span data-head="pulsar" class="f-or" style="width:46px;height:46px"></span>Or</div>
+            <div class="a-frame"><span data-head="pulsar" class="f-pointille" style="width:46px;height:46px"></span>Pointillé</div>
+          </div>
+        </div>
+        <div class="a-row"><h4>Titre <span>sous ton nom</span></h4>
+          <div class="a-chips"><span class="chip">Aucun</span><span class="chip on">Oreille affûtée</span><span class="chip">Éclair</span><span class="chip">Habitué</span><span class="chip">Juke-box</span><span class="chip">Première victoire</span><span class="chip">+ 2</span></div>
+        </div>
+      </div>
+
+      <div class="a-row"><h4>Fond <span>Toits · 5 sur 6</span></h4>
+        <div class="a-rail">
+          <div class="a-scene"><div class="decor d-rose"></div><span class="lbl">Club</span></div>
+          <div class="a-scene"><div class="decor d-violet"></div><span class="lbl">Studio</span></div>
+          <div class="a-scene sel"><div class="decor d-cyan"></div><span class="lbl">Toits</span><span class="eq"><i data-i="check" data-s="14"></i></span></div>
+          <div class="a-scene"><div class="decor d-ambre"></div><span class="lbl">Disquaire</span></div>
+          <div class="a-scene"><div class="decor d-vert"></div><span class="lbl">Arcade</span></div>
+          <div class="a-scene"><div class="decor d-aurore locked"></div><div class="lockmark"><span><i data-i="lock" data-s="13"></i>Niveau 10</span></div><span class="lbl">Grande scène</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>A · Scène, bureau.</b> Le décor choisi devient une bannière, le chibi y tient en pied à 420 px. « Comme les autres te voient » montre la pastille du salon. Le look se règle par rangées dans l'onglet du même nom.</figcaption>
+</figure>
+
+<figure class="shot" id="profil-a-scene-m">
+  <div class="device mobile"><div class="screen"><div class="glow g1"></div>
+    <div class="mhead"><b class="h2">Profil</b><span class="me-pill" data-head="pulsar"></span></div>
+    <div class="m-hero"><div class="decor d-cyan"></div><img class="chibi" src="../../../public/avatars/pulsar/studio/happy.webp" alt=""></div>
+    <div class="m-pad col g8" style="margin-top:14px">
+      <div class="flex between" style="align-items:flex-end"><div class="col"><b style="font-size:38px;letter-spacing:-.03em;line-height:1">Léa</b><span class="a-title" style="font-size:15px">Oreille affûtée</span></div><span class="small"><b>Niveau 7</b></span></div>
+      <div class="bar"><i style="width:51%"></i></div>
+      <div class="flex g16 small muted"><span><b style="color:var(--text)">42</b> parties</span><span><b style="color:var(--text)">9</b> victoires</span><span><b style="color:var(--text)">318</b> trouvés</span></div>
+    </div>
+    <nav class="utabs" style="margin:16px 18px 0;gap:22px"><a class="on">Look</a><a>Succès</a><a>Mes parties</a></nav>
+    <div class="m-pad mt12"><div class="small" style="font-weight:800;margin-bottom:8px">Fond <span class="muted" style="font-weight:600">Toits</span></div>
+      <div class="m-rail"><div class="a-scene"><div class="decor d-rose"></div></div><div class="a-scene sel"><div class="decor d-cyan"></div><span class="eq"><i data-i="check" data-s="14"></i></span></div><div class="a-scene"><div class="decor d-ambre"></div></div></div>
+    </div>
+    <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a class="on"><i data-i="users" data-s="18"></i>Profil</a></div>
+  </div></div>
+  <figcaption><b>A sur téléphone.</b> La bannière garde le chibi au centre du décor ; les rangées deviennent des rails qui défilent.</figcaption>
+</figure>
+</div>
+
+<!-- ============================== B · Cabine ============================== -->
+<h2><span class="tag hf">Haute fidélité</span> B · Cabine d'essayage (déblocage par niveau, remplacée par B2)</h2>
+<div class="row">
+<figure class="shot" id="profil-b-cabine">
+  <div class="device desktop tall"><div class="screen"><div class="glow g1"></div><div class="glow g2"></div>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="users" data-s="15"></i>Profil</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="me-pill" data-head="pulsar"></span></div>
+    </div>
+    <div class="b-wrap">
+      <div>
+        <div class="b-stage">
+          <div class="decor d-vert"></div>
+          <img class="chibi" src="../../../public/avatars/pulsar/studio/happy.webp" alt="">
+          <div class="b-try"><span class="badge"><i data-i="eye" data-s="14"></i>Essai : Arcade</span></div>
+          <div class="b-plate">
+            <div class="flex between center"><span class="nm">Léa</span><span class="badge acc">Niveau 7</span></div>
+            <span class="a-title" style="font-size:15px">Oreille affûtée</span>
+            <div class="bar"><i style="width:51%"></i></div>
+            <div class="flex between small muted"><span class="num">360 / 700 XP</span><span>niveau 8 dans 340 XP</span></div>
+            <div class="flex g8 mt8"><span class="btn primary grow"><i data-i="check" data-s="16"></i>Garder Arcade</span><span class="btn">Revenir aux Toits</span></div>
+          </div>
+        </div>
+        <div class="b-stats"><div><b>42</b><span>parties</span></div><div><b>9</b><span>victoires</span></div><div><b>318</b><span>trouvés</span></div><div><b>1,8 s</b><span>record</span></div></div>
+      </div>
+
+      <div>
+        <div class="flex between center"><span class="seg"><span class="on">Personnaliser</span><span>Succès 7 / 16</span><span>Mes parties</span></span><span class="btn ghost sm"><i data-i="logout" data-s="14"></i>Se déconnecter</span></div>
+        <div class="b-cats">
+          <div class="b-cat"><span data-head="pulsar" class="mini" style="border-radius:10px"></span><div class="col"><span>Avatar</span><b>Pulsar</b></div></div>
+          <div class="b-cat"><span class="mini" style="background:linear-gradient(135deg,#ff6fa8 50%,#58e0d0 50%)"></span><div class="col"><span>Palette</span><b>Origine</b></div></div>
+          <div class="b-cat on"><span class="mini decor d-cyan"></span><div class="col"><span>Fond</span><b>Toits</b></div></div>
+          <div class="b-cat"><span data-head="pulsar" class="mini f-or"></span><div class="col"><span>Cadre</span><b>Or</b></div></div>
+          <div class="b-cat"><span class="mini" style="display:grid;place-items:center;background:var(--surface2);color:var(--accent)"><i data-i="star" data-s="16"></i></span><div class="col"><span>Titre</span><b style="white-space:nowrap">Oreille aff…</b></div></div>
+        </div>
+
+        <div class="flex between center" style="margin-top:22px"><b class="h3">Fonds <span class="muted small" style="font-weight:600">5 sur 6</span></b><span class="small muted">Clique pour essayer sur la scène, « Garder » pour l'enregistrer.</span></div>
+        <div class="b-grid">
+          <div class="b-item"><div class="pic"><div class="decor d-rose"></div></div><div class="meta"><div class="top"><b>Club</b></div><span class="tiny muted">Offert</span></div></div>
+          <div class="b-item"><div class="pic"><div class="decor d-violet"></div></div><div class="meta"><div class="top"><b>Studio</b></div><span class="tiny muted">Niveau 2</span></div></div>
+          <div class="b-item"><div class="pic"><div class="decor d-cyan"></div></div><div class="meta"><div class="top"><b>Toits</b><span class="badge ok"><i data-i="check" data-s="12"></i>Porté</span></div><span class="tiny muted">Niveau 3</span></div></div>
+          <div class="b-item"><div class="pic"><div class="decor d-ambre"></div></div><div class="meta"><div class="top"><b>Disquaire</b></div><span class="tiny muted">Niveau 4</span></div></div>
+          <div class="b-item trying"><div class="pic"><div class="decor d-vert"></div><span class="eq"><i data-i="eye" data-s="13"></i></span></div><div class="meta"><div class="top"><b>Arcade</b><span class="badge acc">À l'essai</span></div><span class="tiny muted">Niveau 6</span></div></div>
+          <div class="b-item"><div class="pic"><div class="decor d-aurore locked"></div><div class="lockmark"><span><i data-i="lock" data-s="13"></i>Niveau 10</span></div></div><div class="meta"><div class="top"><b class="muted">Grande scène</b></div><span class="tiny muted">Niveau 10 · encore 3 niveaux</span><div class="bar thin"><i style="width:70%"></i></div></div></div>
+        </div>
+
+        <div class="flex between center" style="margin-top:26px"><b class="h3">Prochains déblocages</b><span class="small muted">Ce qui est le plus près</span></div>
+        <div class="list b-next">
+          <div class="li"><span class="ico"><i data-i="trophy" data-s="18"></i></span><div class="col grow"><b>Titre « Champion »</b><span class="small muted">Gagner 10 parties</span></div><div class="bar thin"><i style="width:90%"></i></div><span class="small num" style="width:52px;text-align:right">9 / 10</span></div>
+          <div class="li"><span class="ico"><i data-i="history" data-s="18"></i></span><div class="col grow"><b>Titre « Pilier des soirées »</b><span class="small muted">Finir 50 parties</span></div><div class="bar thin"><i style="width:84%"></i></div><span class="small num" style="width:52px;text-align:right">42 / 50</span></div>
+          <div class="li"><span class="ico decor d-aurore"></span><div class="col grow"><b>Fond « Grande scène »</b><span class="small muted">Atteindre le niveau 10</span></div><div class="bar thin"><i style="width:70%"></i></div><span class="small num" style="width:52px;text-align:right">7 / 10</span></div>
+          <div class="li"><span class="ico"><span data-head="pulsar" class="f-arc" style="width:28px;height:28px"></span></span><div class="col grow"><b>Cadre « Arc-en-ciel »</b><span class="small muted">Trouver tous les extraits d'une partie (10 au moins)</span></div><div class="bar thin"><i style="width:0"></i></div><span class="small num" style="width:52px;text-align:right">0 / 1</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>B · Cabine d'essayage, bureau.</b> Léa essaie l'Arcade : la scène la montre, rien n'est enregistré avant « Garder Arcade ». Les cinq cases du haut disent ce qui est porté. « Prochains déblocages » trie les pièces par distance.</figcaption>
+</figure>
+
+<figure class="shot" id="profil-b-cabine-m">
+  <div class="device mobile"><div class="screen"><div class="glow g1"></div>
+    <div class="mhead"><b class="h2">Profil</b><span class="me-pill" data-head="pulsar"></span></div>
+    <div class="m-hero" style="height:290px"><div class="decor d-vert"></div><img class="chibi" style="height:250px" src="../../../public/avatars/pulsar/studio/happy.webp" alt=""><span class="badge" style="position:absolute;top:12px;left:12px;background:var(--bg);color:var(--text)"><i data-i="eye" data-s="13"></i>Essai : Arcade</span></div>
+    <div class="m-pad flex between center" style="margin-top:12px"><div class="col"><b style="font-size:26px;line-height:1">Léa</b><span class="small" style="color:var(--accent);font-weight:800">Oreille affûtée</span></div><span class="badge acc">Niveau 7</span></div>
+    <div class="m-pad mt12 m-cats"><span class="chip">Avatar</span><span class="chip">Palette</span><span class="chip on">Fond</span><span class="chip">Cadre</span><span class="chip">Titre</span></div>
+    <div class="m-pad mt12 m-grid">
+      <div class="c-scene"><div class="decor d-rose"></div></div>
+      <div class="c-scene"><div class="decor d-violet"></div></div>
+      <div class="c-scene"><div class="decor d-cyan"></div><span class="eq" style="background:var(--ok)"><i data-i="check" data-s="13"></i></span></div>
+      <div class="c-scene"><div class="decor d-ambre"></div></div>
+      <div class="c-scene sel"><div class="decor d-vert"></div><span class="eq"><i data-i="eye" data-s="13"></i></span></div>
+      <div class="c-scene"><div class="decor d-aurore locked"></div><div class="lockmark"><span><i data-i="lock" data-s="12"></i>Niv. 10</span></div></div>
+    </div>
+    <div class="m-sticky"><span class="btn primary grow"><i data-i="check" data-s="16"></i>Garder Arcade</span><span class="btn">Annuler</span></div>
+    <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a class="on"><i data-i="users" data-s="18"></i>Profil</a></div>
+  </div></div>
+  <figcaption><b>B sur téléphone.</b> La scène reste en haut, l'inventaire dessous ; pendant un essai, « Garder » flotte au-dessus de la barre.</figcaption>
+</figure>
+</div>
+
+<!-- ============================== B2 · Cabine et paquets ============================== -->
+<h2><span class="tag hf">Haute fidélité</span> <span class="tag reco">Retenue</span> B2 · Cabine et paquets</h2>
+<p>B adaptée au tirage : les fonds, cadres et palettes sortent de <b>paquets</b> de trois pièces. Un paquet à chaque niveau et à chaque succès ; une pièce déjà possédée devient des <b>éclats</b>, et assez d'éclats achètent la pièce de son choix, pour que le hasard ne bloque jamais. Trois raretés : commune (gris), rare (cyan), légendaire (ambre) ; le rose reste la couleur d'action. Les titres restent liés à leur succès (« Champion » se mérite). Rien ne s'achète avec de l'argent réel.</p>
+<div class="compare">
+  <div><h4>Les chiffres de la maquette (à régler)</h4><p>Chances par pièce : commune 70 %, rare 25 %, légendaire 5 %, affichées à côté du bouton.<br>Doublon : commune 15 éclats, rare 40, légendaire 120.<br>Pièce au choix : commune 60 éclats, rare 120, légendaire 400.<br>Léa, niveau 7 avec 7 succès : 13 paquets gagnés, 11 ouverts, 2 en attente.</p></div>
+  <div><h4>Ce que la cabine garde de B</h4><p>La grande scène qui montre l'essai sans l'enregistrer, les cinq cases de ce qui est porté, l'inventaire en vignettes. Une pièce qu'on n'a pas encore reste visible en silhouette, avec sa rareté et son prix en éclats : on sait ce qu'on cherche.</p></div>
+</div>
+<div class="row">
+<figure class="shot" id="profil-b2-cabine">
+  <div class="device desktop tall"><div class="screen"><div class="glow g1"></div><div class="glow g2"></div>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="users" data-s="15"></i>Profil</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="me-pill" data-head="pulsar"></span></div>
+    </div>
+    <div class="b-wrap">
+      <div>
+        <div class="b-stage">
+          <div class="decor d-vert"></div>
+          <img class="chibi" src="../../../public/avatars/pulsar/studio/happy.webp" alt="">
+          <div class="b-try"><span class="badge"><i data-i="eye" data-s="14"></i>Essai : Arcade</span></div>
+          <div class="b-plate">
+            <div class="flex between center"><span class="nm">Léa</span><span class="badge acc">Niveau 7</span></div>
+            <span class="a-title" style="font-size:15px">Oreille affûtée</span>
+            <div class="bar"><i style="width:51%"></i></div>
+            <div class="flex between small muted"><span class="num">360 / 700 XP</span><span>un paquet au niveau 8</span></div>
+            <div class="flex g8 mt8"><span class="btn primary grow"><i data-i="check" data-s="16"></i>Porter Arcade</span><span class="btn">Revenir aux Toits</span></div>
+          </div>
+        </div>
+        <div class="b-stats"><div><b>42</b><span>parties</span></div><div><b>9</b><span>victoires</span></div><div><b>318</b><span>trouvés</span></div><div><b>1,8 s</b><span>record</span></div></div>
+      </div>
+
+      <div>
+        <div class="flex between center"><span class="seg"><span class="on">Personnaliser</span><span>Succès 7 / 16</span><span>Mes parties</span></span><span class="btn ghost sm"><i data-i="logout" data-s="14"></i>Se déconnecter</span></div>
+
+        <div class="pk">
+          <span class="pack"><span class="eqb"><i style="height:40%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:85%"></i></span><span class="x">2</span></span>
+          <div class="col g4"><b class="h3">2 paquets à ouvrir</b><span class="small muted">3 pièces par paquet. Le prochain : au niveau 8, ou au succès « Champion » (9 victoires sur 10).</span><span class="btn primary sm" style="align-self:flex-start;margin-top:6px"><i data-i="sparkle" data-s="14"></i>Ouvrir un paquet</span></div>
+          <div class="shards"><span class="small muted">Tes éclats</span><b><span class="shard"></span>85</b><div class="bar thin"><i style="width:71%;background:var(--violet)"></i></div><span class="tiny muted">120 pour une rare au choix</span></div>
+        </div>
+
+        <div class="b-cats">
+          <div class="b-cat"><span data-head="pulsar" class="mini" style="border-radius:10px"></span><div class="col"><span>Avatar</span><b>Pulsar</b></div></div>
+          <div class="b-cat"><span class="mini" style="background:linear-gradient(135deg,#4fd8d0 50%,#ff6fa8 50%)"></span><div class="col"><span>Palette</span><b>Origine</b></div></div>
+          <div class="b-cat on"><span class="mini decor d-cyan"></span><div class="col"><span>Fond</span><b>Toits</b></div></div>
+          <div class="b-cat"><span data-head="pulsar" class="mini f-or"></span><div class="col"><span>Cadre</span><b>Or</b></div></div>
+          <div class="b-cat"><span class="mini" style="display:grid;place-items:center;background:var(--surface2);color:var(--accent)"><i data-i="star" data-s="16"></i></span><div class="col"><span>Titre</span><b style="white-space:nowrap">Oreille aff…</b></div></div>
+        </div>
+
+        <div class="flex between center" style="margin-top:20px"><b class="h3">Fonds <span class="muted small" style="font-weight:600">5 sur 6</span></b><span class="small muted">Clique pour essayer sur la scène, même une pièce que tu n'as pas.</span></div>
+        <div class="b-grid">
+          <div class="b-item r-com"><div class="pic"><div class="decor d-rose"></div></div><div class="meta"><div class="top"><b>Club</b><span class="rar">Commune</span></div></div></div>
+          <div class="b-item r-com"><div class="pic"><div class="decor d-violet"></div></div><div class="meta"><div class="top"><b>Studio</b><span class="rar">Commune</span></div></div></div>
+          <div class="b-item r-rare"><div class="pic"><div class="decor d-cyan"></div></div><div class="meta"><div class="top"><b>Toits</b><span class="badge ok"><i data-i="check" data-s="12"></i>Porté</span></div><span class="rar">Rare</span></div></div>
+          <div class="b-item r-rare"><div class="pic"><div class="decor d-ambre"></div></div><div class="meta"><div class="top"><b>Disquaire</b><span class="rar">Rare</span></div></div></div>
+          <div class="b-item r-rare trying"><div class="pic"><div class="decor d-vert"></div><span class="new">Nouveau</span><span class="eq"><i data-i="eye" data-s="13"></i></span></div><div class="meta"><div class="top"><b>Arcade</b><span class="badge acc">À l'essai</span></div><span class="rar">Rare</span></div></div>
+          <div class="b-item r-leg"><div class="pic"><div class="decor d-aurore ghost-pic"></div><div class="lockmark"><span>Pas encore tirée</span></div></div><div class="meta"><div class="top"><b>Grande scène</b><span class="rar">Légendaire</span></div><span class="tiny muted"><span class="shard"></span>400 éclats pour l'avoir tout de suite</span></div></div>
+        </div>
+
+        <div class="odds"><span>Chances par pièce</span><span class="rar r-com">Commune 70 %</span><span class="rar r-rare">Rare 25 %</span><span class="rar r-leg">Légendaire 5 %</span><span style="margin-left:auto;white-space:nowrap">Doublon : 15, 40 ou 120 éclats</span></div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>B2 · Cabine et paquets, bureau.</b> Les paquets et les éclats prennent la place des « Prochains déblocages ». L'Arcade sort d'un paquet (« Nouveau ») : Léa l'essaie sur la scène avant de la porter. La Grande scène, pas encore tirée, reste visible en silhouette avec son prix en éclats.</figcaption>
+</figure>
+
+<figure class="shot" id="profil-b2-paquet">
+  <div class="device desktop"><div class="screen"><div class="glow g1"></div><div class="glow g3"></div>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="users" data-s="15"></i>Profil</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="me-pill" data-head="pulsar"></span></div>
+    </div>
+    <div class="scrim" style="background:rgba(8,9,20,.86)"></div>
+    <div class="open">
+      <div class="col center g4"><b class="h2">Paquet du niveau 7</b><span class="small muted">Deux nouvelles pièces et un doublon</span></div>
+      <div class="cards">
+        <div class="pc r-rare big"><div class="art"><div class="decor d-vert"></div></div>
+          <div class="body"><span class="rar">Rare · fond</span><span class="nm">Arcade</span><span class="state"><span class="badge" style="background:var(--text);color:var(--bg)">Nouveau</span></span></div></div>
+        <div class="pc r-rare"><div class="art"><span data-head="pulsar" style="width:120px;height:120px"></span><span class="pal"><i style="background:#ffb36b"></i><i style="background:#ff6fa8"></i><i style="background:#2e3157"></i></span></div>
+          <div class="body"><span class="rar">Rare · palette de Pulsar</span><span class="nm">Aurore</span><span class="state"><span class="badge" style="background:var(--text);color:var(--bg)">Nouveau</span></span></div></div>
+        <div class="pc r-com dup"><div class="art"><span data-head="pulsar" class="f-neon" style="width:110px;height:110px"></span></div>
+          <div class="body"><span class="rar">Commune · cadre</span><span class="nm">Néon</span><span class="state muted">Déjà à toi · <span style="color:var(--violet)"><span class="shard"></span>+15 éclats</span></span></div></div>
+      </div>
+      <div class="flex g8"><span class="btn primary lg"><i data-i="sparkle" data-s="18"></i>Ouvrir le suivant (1)</span><span class="btn lg"><i data-i="eye" data-s="18"></i>Essayer Arcade</span><span class="btn ghost lg">Plus tard</span></div>
+    </div>
+  </div></div>
+  <figcaption><b>L'ouverture d'un paquet.</b> Les trois cartes se retournent l'une après l'autre (la plus rare en dernier) ; la couleur du bord dit la rareté. « Essayer » ramène à la cabine, la pièce sur la scène. Sous mouvement réduit, les cartes apparaissent sans se retourner.</figcaption>
+</figure>
+</div>
+
+<div class="row">
+<figure class="shot" id="profil-b2-cabine-m">
+  <div class="device mobile"><div class="screen"><div class="glow g1"></div>
+    <div class="mhead"><b class="h2">Profil</b><span class="me-pill" data-head="pulsar"></span></div>
+    <div class="m-hero" style="height:250px"><div class="decor d-vert"></div><img class="chibi" style="height:220px" src="../../../public/avatars/pulsar/studio/happy.webp" alt=""><span class="badge" style="position:absolute;top:12px;left:12px;background:var(--bg);color:var(--text)"><i data-i="eye" data-s="13"></i>Essai : Arcade</span></div>
+    <div class="m-pad flex between center" style="margin-top:10px"><div class="col"><b style="font-size:26px;line-height:1">Léa</b><span class="small" style="color:var(--accent);font-weight:800">Oreille affûtée</span></div><span class="badge acc">Niveau 7</span></div>
+    <div class="m-pad mt12"><div class="flex g12 center" style="padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line-strong)">
+      <span class="pack" style="width:40px;height:52px;border-radius:9px"><span class="eqb" style="height:16px"><i style="height:40%;width:3px"></i><i style="height:100%;width:3px"></i><i style="height:65%;width:3px"></i></span><span class="x" style="min-width:20px;height:20px;font-size:11px">2</span></span>
+      <div class="col grow"><b class="small">2 paquets</b><span class="tiny muted"><span class="shard"></span>85 éclats</span></div><span class="btn primary sm">Ouvrir</span></div></div>
+    <div class="m-pad mt12 m-cats"><span class="chip">Avatar</span><span class="chip">Palette</span><span class="chip on">Fond</span><span class="chip">Cadre</span><span class="chip">Titre</span></div>
+    <div class="m-pad mt12 m-grid">
+      <div class="c-scene r-com"><div class="decor d-rose"></div></div>
+      <div class="c-scene r-com"><div class="decor d-violet"></div></div>
+      <div class="c-scene" style="box-shadow:inset 0 0 0 2px var(--cyan)"><div class="decor d-cyan"></div><span class="eq" style="background:var(--ok)"><i data-i="check" data-s="13"></i></span></div>
+    </div>
+    <div class="m-sticky"><span class="btn primary grow"><i data-i="check" data-s="16"></i>Porter Arcade</span><span class="btn">Annuler</span></div>
+    <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a class="on"><i data-i="users" data-s="18"></i>Profil</a></div>
+  </div></div>
+  <figcaption><b>B2 sur téléphone.</b> Les paquets en une ligne sous le nom, l'inventaire dessous, « Porter » flotte pendant un essai.</figcaption>
+</figure>
+
+<figure class="shot" id="profil-b2-paquet-m">
+  <div class="device mobile"><div class="screen"><div class="glow g1"></div>
+    <div class="scrim" style="background:rgba(8,9,20,.86)"></div>
+    <div class="open" style="gap:18px;padding:0 20px">
+      <div class="col center g4"><b class="h2">Paquet du niveau 7</b><span class="small muted">Carte 1 sur 3</span></div>
+      <div class="pc r-rare" style="width:270px"><div class="art" style="height:230px"><div class="decor d-vert"></div></div>
+        <div class="body"><span class="rar">Rare · fond</span><span class="nm">Arcade</span><span class="state"><span class="badge" style="background:var(--text);color:var(--bg)">Nouveau</span></span></div></div>
+      <div class="flex g8"><span style="width:22px;height:6px;border-radius:9px;background:var(--text)"></span><span style="width:6px;height:6px;border-radius:9px;background:var(--line-strong)"></span><span style="width:6px;height:6px;border-radius:9px;background:var(--line-strong)"></span></div>
+      <div class="col g8" style="width:100%"><span class="btn primary block lg">Carte suivante</span><span class="btn block"><i data-i="eye" data-s="16"></i>Essayer Arcade</span></div>
+    </div>
+  </div></div>
+  <figcaption><b>L'ouverture sur téléphone.</b> Une carte à la fois, on glisse ou on touche « Carte suivante ».</figcaption>
+</figure>
+</div>
+
+<!-- ============================== C · Carte ============================== -->
+<h2><span class="tag hf">Haute fidélité</span> C · Carte de collection</h2>
+<div class="row">
+<figure class="shot" id="profil-c-carte">
+  <div class="device desktop tall"><div class="screen"><div class="glow g1"></div><div class="glow g3"></div>
+    <div class="topnav">
+      <div class="capsule"><span class="logo"><span class="tile-logo"></span>iozy<b>test</b></span><a><i data-i="play" data-s="14"></i>Jouer</a><a class="on"><i data-i="users" data-s="15"></i>Profil</a></div>
+      <div class="capsule"><span class="ic-btn"><i data-i="moon" data-s="17"></i></span><span class="me-pill" data-head="pulsar"></span></div>
+    </div>
+    <div class="c-wrap">
+      <div class="col g16">
+        <article class="c-card">
+          <div class="c-art"><div class="decor d-violet"></div><img class="chibi" src="../../../public/avatars/pulsar/studio/happy.webp" alt="">
+            <div class="c-lvl"><small>NIV.</small><b>7</b></div></div>
+          <div class="c-plate">
+            <div class="flex between" style="align-items:flex-end"><span class="nm">Léa</span><span class="small muted">Studio · Or</span></div>
+            <span class="a-title" style="font-size:16px">Oreille affûtée</span>
+            <div class="bar"><i style="width:51%"></i></div>
+            <div class="c-nums"><div><b>42</b><span>parties</span></div><div><b>9</b><span>victoires</span></div><div><b>318</b><span>trouvés</span></div><div><b>1,8 s</b><span>record</span></div></div>
+          </div>
+        </article>
+        <div class="flex g8" style="width:392px"><span class="btn primary grow"><i data-i="edit" data-s="16"></i>Modifier ma carte</span><span class="btn ghost"><i data-i="logout" data-s="16"></i>Se déconnecter</span></div>
+      </div>
+
+      <div>
+        <div class="c-head">
+          <div class="col g8"><b class="h2">Ta collection</b><span class="small muted">19 pièces sur 30 · chaque partie rapporte de l'expérience, chaque succès un titre</span></div>
+          <span class="seg"><span class="on">Collection</span><span>Mes parties</span></span>
+        </div>
+        <div class="bar mt12"><i style="width:63%"></i></div>
+
+        <div class="c-sec"><h4>Avatars <span class="n">3 / 3</span></h4>
+          <div class="c-avs">
+            <div class="c-av sel"><span class="lbl">Pulsar</span><img class="chibi" src="../../../public/avatars/pulsar/studio/neutral.webp" alt=""><span class="eq"><i data-i="check" data-s="13"></i></span></div>
+            <div class="c-av"><span class="lbl">Groove</span><img class="chibi" src="../../../public/avatars/groove/street/neutral.webp" alt=""></div>
+            <div class="c-av"><span class="lbl">Orbit-7</span><img class="chibi" src="../../../public/avatars/orbit-7/booth/neutral.webp" alt=""></div>
+            <div class="col g8" style="justify-content:center;margin-left:10px"><span class="small muted">Palettes de Pulsar</span><div class="swatches"><i class="on" style="background:#4fd8d0"></i><i style="background:#ffb36b"></i><i style="background:#ff6fa8"></i></div></div>
+          </div>
+        </div>
+
+        <div class="c-sec"><h4>Fonds <span class="n">5 / 6</span></h4>
+          <div class="c-scenes">
+            <div class="c-scene"><div class="decor d-rose"></div></div>
+            <div class="c-scene sel"><div class="decor d-violet"></div><span class="eq"><i data-i="check" data-s="13"></i></span></div>
+            <div class="c-scene"><div class="decor d-cyan"></div></div>
+            <div class="c-scene"><div class="decor d-ambre"></div></div>
+            <div class="c-scene"><div class="decor d-vert"></div></div>
+            <div class="c-scene"><div class="decor d-aurore locked" style="filter:grayscale(1) brightness(.18)"></div><div class="lockmark"><span><i data-i="lock" data-s="12"></i>Niveau 10</span></div></div>
+          </div>
+        </div>
+
+        <div class="c-sec"><h4>Cadres <span class="n">4 / 5</span></h4>
+          <div class="c-frames">
+            <div class="a-frame"><span data-head="pulsar" class="f-neon" style="width:52px;height:52px"></span>Néon</div>
+            <div class="a-frame"><span data-head="pulsar" class="f-double" style="width:52px;height:52px"></span>Double</div>
+            <div class="a-frame on"><span data-head="pulsar" class="f-or" style="width:52px;height:52px"></span>Or</div>
+            <div class="a-frame"><span data-head="pulsar" class="f-pointille" style="width:52px;height:52px"></span>Pointillé</div>
+            <div class="a-frame"><span style="width:52px;height:52px;border-radius:99px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line-strong)"><i data-i="lock" data-s="16"></i></span>Arc-en-ciel</div>
+            <span class="small muted" style="margin-left:12px;max-width:260px">Le cadre borde ta carte et ta pastille dans le salon.</span>
+          </div>
+        </div>
+
+        <div class="c-sec"><h4>Succès et titres <span class="n">7 / 16</span></h4>
+          <div class="c-medals">
+            <div class="c-medal"><span class="disc"><i data-i="play" data-s="20"></i></span>Première partie</div>
+            <div class="c-medal"><span class="disc"><i data-i="check" data-s="20"></i></span>Dans le mille</div>
+            <div class="c-medal"><span class="disc"><i data-i="bolt" data-s="20"></i></span>Éclair</div>
+            <div class="c-medal"><span class="disc"><i data-i="crown" data-s="20"></i></span>Première victoire</div>
+            <div class="c-medal"><span class="disc"><i data-i="history" data-s="20"></i></span>Habitué</div>
+            <div class="c-medal worn"><span class="disc"><i data-i="star" data-s="20"></i></span>Oreille affûtée<span class="p">titre porté</span></div>
+            <div class="c-medal"><span class="disc"><i data-i="music" data-s="20"></i></span>Juke-box</div>
+            <div class="c-medal off"><span class="disc"><i data-i="trophy" data-s="20"></i></span>Champion<span class="p">9 / 10</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="users" data-s="20"></i></span>Pilier des soirées<span class="p">42 / 50</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="bolt" data-s="20"></i></span>Réflexes<span class="p">18 / 25</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="sparkle" data-s="20"></i></span>Otaku<span class="p">12 / 25</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="tv" data-s="20"></i></span>Sériephile<span class="p">8 / 25</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="eye" data-s="20"></i></span>Cinéphile<span class="p">6 / 25</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="star" data-s="20"></i></span>Manette d'or<span class="p">3 / 25</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="users" data-s="20"></i></span>Esprit d'équipe<span class="p">0 / 1</span></div>
+            <div class="c-medal off"><span class="disc"><i data-i="check" data-s="20"></i></span>Sans faute<span class="p">0 / 1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <figcaption><b>C · Carte de collection, bureau.</b> Le cadre Or borde toute la carte. À droite, l'album : 19 pièces sur 30, les succès à décrocher avec leur avancée, la Grande scène en silhouette.</figcaption>
+</figure>
+
+<figure class="shot" id="profil-c-carte-m">
+  <div class="device mobile"><div class="screen"><div class="glow g1"></div>
+    <div class="mhead"><b class="h2">Profil</b><span class="me-pill" data-head="pulsar"></span></div>
+    <div style="display:flex;justify-content:center;margin-top:14px">
+      <article class="c-card" style="width:290px">
+        <div class="c-art" style="height:270px"><div class="decor d-violet"></div><img class="chibi" style="height:250px" src="../../../public/avatars/pulsar/studio/happy.webp" alt=""><div class="c-lvl" style="width:46px;height:46px;border-radius:13px"><small>NIV.</small><b style="font-size:19px">7</b></div></div>
+        <div class="c-plate" style="padding:12px 16px 14px;gap:6px"><div class="flex between" style="align-items:flex-end"><span class="nm" style="font-size:30px">Léa</span><span class="tiny muted">42 parties · 9 victoires</span></div><span class="a-title" style="font-size:14px">Oreille affûtée</span><div class="bar"><i style="width:51%"></i></div></div>
+      </article>
+    </div>
+    <div class="m-pad" style="margin-top:14px">
+      <div class="flex between center"><b>Ta collection</b><span class="small muted">19 / 30</span></div>
+      <div class="m-sum"><b class="small">Avatars</b><span class="tiny muted">3 / 3</span><span class="strip"><span data-head="pulsar"></span><span data-head="groove"></span><span data-head="orbit-7"></span></span><i data-i="chev" data-s="16"></i></div>
+      <div class="m-sum"><b class="small">Fonds</b><span class="tiny muted">5 / 6</span><span class="strip"><span class="decor d-rose"></span><span class="decor d-violet"></span><span class="decor d-cyan"></span></span><i data-i="chev" data-s="16"></i></div>
+      <div class="m-sum"><b class="small">Cadres</b><span class="tiny muted">4 / 5</span><span class="strip"><span data-head="pulsar" class="f-neon" style="border-radius:99px"></span><span data-head="pulsar" class="f-or" style="border-radius:99px"></span></span><i data-i="chev" data-s="16"></i></div>
+      <div class="m-sum"><b class="small">Succès</b><span class="tiny muted">7 / 16</span><span class="small muted" style="margin-left:auto">Champion : 9 / 10</span><i data-i="chev" data-s="16"></i></div>
+    </div>
+    <div class="tabbar"><a><i data-i="play" data-s="18"></i>Jouer</a><a class="on"><i data-i="users" data-s="18"></i>Profil</a></div>
+  </div></div>
+  <figcaption><b>C sur téléphone.</b> La carte en tête, l'album en lignes repliées (Avatars, Fonds, Cadres, Succès) sous la carte.</figcaption>
+</figure>
+</div>
+
+<div class="note"><b>Ce qui ne change pas.</b> Les pièces et leurs conditions (niveaux, succès) restent celles du serveur ; « Mes parties » reste la liste des soirées ; sans compte, l'invité voit la même mise en page avec l'« Invité » gris et la création de compte à la place du look. Les palettes de couleur sont montrées en pastilles : les images de la maquette sont en palette d'origine.</div>
+</main>
+<script src="assets/maquettes.js"></script>
+<script>
+  // Têtes des chibis : le carré de cadrage `head` de chaque avatar, mis à la taille de la case
+  const BOX = { pulsar: [94, 80, 291, 'pulsar/studio'], groove: [112, 101, 282, 'groove/street'], 'orbit-7': [115, 124, 272, 'orbit-7/booth'] }
+  document.querySelectorAll('[data-head]').forEach((el) => {
+    const [x, y, s, dir] = BOX[el.dataset.head]
+    const k = el.clientWidth / s
+    el.style.backgroundImage = `url(../../../public/avatars/${dir}/${el.dataset.pose || 'neutral'}.webp)`
+    el.style.backgroundSize = `${512 * k}px ${768 * k}px`
+    el.style.backgroundPosition = `${-x * k}px ${-y * k}px`
+  })
+</script>
+</body>
+</html>

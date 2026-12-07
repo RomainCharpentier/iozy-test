@@ -32,16 +32,13 @@ const GAIN = {
       description: 'Finir premier d’une partie.',
     },
   ],
-  unlocked: [
-    { slot: 'accessory' as const, id: 'couronne', label: 'Couronne', emoji: '👑' },
-    { slot: 'frame' as const, id: 'or', label: 'Or' },
-  ],
+  packs: 2,
 }
 
 describe('Ta progression (fin de partie)', () => {
   afterEach(() => vi.restoreAllMocks())
 
-  it('avec un compte : XP, niveau gagné, succès et pièces débloquées ; le compte est relu', async () => {
+  it('avec un compte : XP, niveau gagné, succès et paquets gagnés ; le compte est relu', async () => {
     const fetchMock = withAccount({
       pseudo: 'Léa',
       avatar: '🦊',
@@ -58,7 +55,8 @@ describe('Ta progression (fin de partie)', () => {
     expect(panel.textContent).toMatch(/\+75 XP/)
     expect(panel.textContent).toMatch(/Niveau 2 !/)
     expect(panel.textContent).toMatch(/Succès : Première victoire/)
-    expect(panel.textContent).toMatch(/Accessoire 👑, Cadre « Or »/)
+    expect(screen.getByTestId('progress-packs').textContent).toMatch(/\+2 paquets à ouvrir/)
+    expect(screen.getByRole('link', { name: 'Ouvrir mes paquets' })).toBeTruthy()
     // Une fois au démarrage, une fois pour relire niveau et look
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
   })

@@ -16,23 +16,33 @@
   color: var(--tone-ink);
 }
 
+// La teinte du fond, éteinte vers la surface : à pleine force, des cheveux de la même couleur
+// s'y perdaient (Pulsar Néon sur fond rose). Le décor peint, lui, est sur la carte du Profil.
+.look[data-bg] {
+  --bg-tint: 38%;
+}
+
 .look[data-bg='rose'] {
-  background: var(--tone-pink);
+  background: color-mix(in srgb, var(--tone-pink) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='violet'] {
-  background: var(--tone-violet);
+  background: color-mix(in srgb, var(--tone-violet) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='cyan'] {
-  background: var(--tone-cyan);
+  background: color-mix(in srgb, var(--tone-cyan) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='ambre'] {
-  background: var(--tone-amber);
+  background: color-mix(in srgb, var(--tone-amber) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='vert'] {
-  background: var(--tone-green);
+  background: color-mix(in srgb, var(--tone-green) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='aurore'] {
-  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-from) var(--bg-tint), var(--iozy-surface2)),
+    color-mix(in srgb, var(--brand-to) var(--bg-tint), var(--iozy-surface2))
+  );
 }
 
 .look[data-frame='neon'] {
@@ -73,7 +83,7 @@
   pointer-events: none;
 }
 
-/* Personnage 2D : sa tête remplit la pastille, sur un fond par défaut s'il n'en a pas choisi */
+/* La tête du chibi remplit la pastille, sur un fond par défaut s'il n'en a pas choisi */
 .look[data-character] {
   overflow: hidden;
   padding: 0;

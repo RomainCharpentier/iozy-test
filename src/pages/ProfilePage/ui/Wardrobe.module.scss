@@ -1,0 +1,442 @@
+@use '../../../styles/breakpoints' as bp;
+
+// L'inventaire de la cabine. Raretés : commune en gris, rare en cyan, légendaire en ambre ;
+// le rose reste la couleur d'action (boutons, pièce choisie).
+
+.wardrobe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ---- Paquets et éclats ---- */
+
+.packs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-card-lg);
+  background: var(--iozy-surface);
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+// Le paquet : la tuile de la marque, ses barres d'égaliseur, le nombre à ouvrir
+.pack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 5.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(160deg, var(--brand-from), var(--brand-to));
+}
+
+.packBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 1.6rem;
+
+  i {
+    width: 5px;
+    border-radius: 3px;
+    background: var(--brand-ink);
+  }
+}
+
+.packCount {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-full);
+  background: var(--text-primary);
+  color: var(--iozy-bg);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+}
+
+.packsText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.packsTitle {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+}
+
+.packsHint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.packsButton {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+.shards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 12rem;
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--iozy-line);
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    grid-column: 1 / -1;
+    padding: var(--space-3) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--iozy-line);
+  }
+}
+
+.shardsLabel,
+.shardsHint {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.shardsValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+
+  svg {
+    color: var(--tone-violet);
+  }
+}
+
+.shardsBar {
+  height: 0.35rem;
+  border-radius: var(--radius-full);
+  background: var(--iozy-surface2);
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--tone-violet);
+  }
+}
+
+/* ---- Ce qui est porté, par case ---- */
+
+.cats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+
+  @media (max-width: #{bp.$bp-md - 1px}) {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.cat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+
+  &:hover {
+    border-color: var(--iozy-line-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--iozy-accent);
+    background: var(--accent-alpha-1);
+  }
+
+  @media (max-width: #{bp.$bp-md - 1px}) {
+    flex: none;
+  }
+}
+
+.catPreview {
+  display: block;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background-color: var(--iozy-surface2);
+  background-size: cover;
+  background-position: center 70%;
+}
+
+.catIcon {
+  display: grid;
+  place-items: center;
+  color: var(--accent-text);
+}
+
+.catText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.catName {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.catValue {
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Les pièces de la case ---- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+}
+
+.sectionCount {
+  font-family: var(--iozy-font-body, inherit);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sectionHint {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--space-3);
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  --rarity: var(--iozy-line);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+
+  &[data-rarity='rare'],
+  &[data-rarity='legendaire'] {
+    border-color: color-mix(in srgb, var(--rarity) 55%, transparent);
+  }
+
+  &:hover {
+    border-color: var(--iozy-line-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--iozy-accent);
+    box-shadow: inset 0 0 0 1px var(--iozy-accent);
+  }
+}
+
+[data-rarity='commune'] {
+  --rarity: var(--text-secondary);
+}
+[data-rarity='rare'] {
+  --rarity: var(--tone-cyan);
+}
+[data-rarity='legendaire'] {
+  --rarity: var(--tone-amber);
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--iozy-surface2);
+  overflow: hidden;
+
+  .tile[data-owned='false'] & > :first-child {
+    filter: grayscale(1) brightness(0.35);
+  }
+}
+
+.artScene {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 70%;
+}
+
+.artFigure {
+  position: absolute;
+  inset: var(--space-2) 0 0;
+}
+
+.artHead {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.notYet {
+  position: absolute;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--iozy-bg);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+}
+
+.mark {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--iozy-accent);
+  color: var(--accent-ink);
+
+  &[data-worn='true'] {
+    background: var(--success-color, var(--tone-green));
+    color: var(--iozy-bg);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.tileName {
+  flex: 1 1 auto;
+  font-weight: 800;
+}
+
+.rarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  color: var(--rarity);
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+
+  svg {
+    color: var(--tone-violet);
+  }
+}
+
+.titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.odds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.oddsNote {
+  margin-left: auto;
+}

@@ -1,0 +1,92 @@
+/**
+ * Paquets (calcul pur) : paquets gagnés, tirage, doublons en éclats, achat au choix,
+ * reprise d'une progression d'avant les paquets.
+ */
+import { test, describe } from 'node:test'
+import assert from 'node:assert'
+import { ODDS, PACK_SIZE, PRICES, RARITY, SHARDS, buyPiece, normalizeOwned, openPack, owns, packsOf } from './packs.js'
+import { emptyProgress, normalizeProgress, openPackFor, buyPieceFor, xpForLevel } from './progress.js'
+
+/** Un tirage fixé : renvoie les valeurs dans l'ordre, en boucle */
+const fixed = (...values) => {
+  let i = 0
+  return () => values[i++ % values.length]
+}
+
+describe('Paquets', () => {
+  test('un par niveau gagné et un par succès, moins ceux ouverts', () => {
+    assert.deepStrictEqual(packsOf(emptyProgress(), 1), { earned: 0, opened: 0, available: 0 })
+    const p = { ...emptyProgress(), achievements: { a: 'T', b: 'T' }, packsOpened: 3 }
+    assert.deepStrictEqual(packsOf(p, 4), { earned: 5, opened: 3, available: 2 })
+  })
+
+  test('les chances font 100 %, chaque rareté a des pièces', () => {
+    assert.strictEqual(ODDS.commune + ODDS.rare + ODDS.legendaire, 100)
+    for (const r of Object.keys(ODDS)) assert.ok(Object.values(RARITY).includes(r), r)
+  })
+
+  test('sans paquet : refusé', () => {
+    assert.ok(openPack(emptyProgress(), 1).error)
+  })
+
+  test('trois pièces différentes, la plus rare en dernier, enregistrées', () => {
+    const p = { ...emptyProgress(), achievements: { a: 'T' } }
+    // le tirage part des légendaires (0 à 5), puis rares (5 à 30) : 0.99 commune, 0.1 rare, 0.01 légendaire
+    const { progress, pieces } = openPack(p, 1, fixed(0.99, 0, 0.1, 0, 0.01, 0))
+    assert.strictEqual(pieces.length, PACK_SIZE)
+    assert.deepStrictEqual(pieces.map(x => x.rarity), ['commune', 'rare', 'legendaire'])
+    assert.strictEqual(new Set(pieces.map(x => x.key)).size, PACK_SIZE)
+    assert.ok(pieces.every(x => x.isNew && x.shards === 0))
+    assert.strictEqual(progress.packsOpened, 1)
+    for (const x of pieces) assert.ok(owns(progress, x.key), x.key)
+    assert.strictEqual(packsOf(progress, 1).available, 0)
+  })
+
+  test('une pièce déjà à soi devient des éclats', () => {
+    const p = { ...emptyProgress(), achievements: { a: 'T' }, owned: Object.keys(RARITY), shards: 5 }
+    const { progress, pieces } = openPack(p, 1, fixed(0.99, 0))
+    assert.ok(pieces.every(x => !x.isNew))
+    assert.strictEqual(progress.shards, 5 + pieces.reduce((n, x) => n + SHARDS[x.rarity], 0))
+  })
+
+  test('acheter : assez d’éclats, pas déjà à soi, pièce connue', () => {
+    const p = { ...emptyProgress(), shards: PRICES.rare }
+    const { progress } = buyPiece(p, 'bg:cyan')
+    assert.ok(owns(progress, 'bg:cyan'))
+    assert.strictEqual(progress.shards, 0)
+    assert.match(buyPiece(progress, 'bg:cyan').error, /déjà/)
+    assert.match(buyPiece(progress, 'bg:vert').error, /manque 120/)
+    assert.ok(buyPiece(p, 'bg:rose').error, 'pièce de départ : pas à vendre')
+    assert.ok(buyPiece(p, 'bg:inconnu').error)
+  })
+
+  test('les pièces de départ sont à tous', () => {
+    for (const key of ['bg:aucun', 'bg:rose', 'frame:aucun', 'palette:pulsar:origin']) assert.ok(owns(emptyProgress(), key), key)
+    assert.ok(!owns(emptyProgress(), 'palette:pulsar:neon'))
+  })
+
+  test('une progression d’avant les paquets garde ce que ses paliers donnaient', () => {
+    const legacy = normalizeProgress({ xp: xpForLevel(4), achievements: { 'premiere-victoire': 'T' } })
+    assert.deepStrictEqual(legacy.owned.sort(), ['bg:ambre', 'bg:cyan', 'bg:violet', 'frame:neon', 'frame:or'])
+    // une fois enregistrée, la liste ne grandit plus avec le niveau
+    assert.deepStrictEqual(normalizeOwned([], { level: 20, achievements: {} }), [])
+    assert.deepStrictEqual(normalizeOwned(['bg:cyan', 'bg:cyan', 'bidon'], { level: 1 }), ['bg:cyan'])
+  })
+})
+
+describe('Paquets du compte', () => {
+  test('ouvrir : pièces décrites, jamais le drapeau d’admin enregistré', () => {
+    const p = { xp: xpForLevel(2) }
+    const { progress, pieces } = openPackFor(p, { allUnlocked: true, rng: fixed(0.99, 0) })
+    assert.ok(!('allUnlocked' in progress))
+    assert.ok(pieces.every(x => x.label && x.slot && !x.isNew), 'un admin a tout : doublons')
+    const palette = openPackFor({ xp: xpForLevel(2) }, { rng: fixed(0.99, 0.95) }).pieces.find(x => x.slot === 'palette')
+    assert.ok(!palette || (palette.avatar && palette.avatarName), 'une palette dit son avatar')
+  })
+
+  test('acheter une palette', () => {
+    const { progress } = buyPieceFor({ shards: PRICES.commune }, 'palette', 'pulsar:aurore')
+    assert.ok(progress.owned.includes('palette:pulsar:aurore'))
+    assert.ok(buyPieceFor({}, 'palette', 42).error)
+  })
+})

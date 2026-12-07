@@ -114,7 +114,10 @@ function App() {
                   <Route path="/reglages" element={<SettingsPage />} />
                   <Route path="/ecran" element={<ScreenPage />} />
                   <Route path="/profil" element={<ProfilePage />} />
-                  <Route path="/soirees" element={<Navigate to="/profil" replace />} />
+                  <Route
+                    path="/soirees"
+                    element={<Navigate to="/profil?onglet=parties" replace />}
+                  />
                   <Route path="/soirees/:id" element={<EveningPage />} />
                   {/* Anciennes adresses */}
                   <Route path="/username" element={<Navigate to="/" replace />} />

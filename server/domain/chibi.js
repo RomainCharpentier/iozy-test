@@ -1,7 +1,8 @@
 /**
  * Domaine métier pur - Les avatars chibi (illustrations recolorées par zones, voir
- * docs/avatar-chibi). Un look peut porter `chibi: { avatar, palette }` à côté du personnage 2D :
- * avec lui, le joueur est dessiné en chibi partout où il s'affiche.
+ * docs/avatar-chibi) : l'image d'un joueur partout où il s'affiche. Un look porte
+ * `chibi: { avatar, palette }` ; un compte sans choix a celui tiré de son id (`seededChibi`),
+ * un invité le chibi gris « Invité » du client (palette `invite`, hors de cette table).
  *
  * Le serveur ne connaît que les ids (avatars et palettes) : les images et les couleurs sont
  * dans `public/avatars/<id>/manifest.json`, que `chibi.test.mjs` compare à cette table.
@@ -15,14 +16,6 @@ export const CHIBI_AVATARS = [
   { id: 'orbit-7', name: 'Orbit-7', palettes: [['origin', 'Origine'], ['soleil', 'Soleil'], ['bonbon', 'Bonbon']] },
 ];
 
-/**
- * Le drapeau des avatars chibi (`IOZYTEST_AVATARS_V4`) : allumé hors production, éteint en
- * production tant que les images sont des assets de test, sauf `IOZYTEST_AVATARS_V4=1`.
- */
-export function chibiEnabled(env = process.env) {
-  return (env.IOZYTEST_AVATARS_V4 ?? (env.NODE_ENV === 'production' ? '0' : '1')) === '1';
-}
-
 const find = id => CHIBI_AVATARS.find(a => a.id === id);
 
 /** Un chibi valide `{ avatar, palette }`, ou null (avatar inconnu) ; une palette inconnue revient à la première */
@@ -34,7 +27,7 @@ export function normalizeChibi(chibi) {
   return { avatar: avatar.id, palette };
 }
 
-/** Le chibi demandé (`null` = revenir au personnage 2D) ou `{ error }` : tout est débloqué pour l'instant */
+/** Le chibi demandé (`null` = revenir à celui tiré de l'id) ou `{ error }` ; la palette doit être à soi (`checkLook`, paquets) */
 export function checkChibi(requested) {
   if (requested === null) return { chibi: null };
   if (!requested || typeof requested !== 'object' || Array.isArray(requested)) return { error: 'Avatar invalide.' };
@@ -44,6 +37,14 @@ export function checkChibi(requested) {
     return { error: 'Palette invalide.' };
   }
   return { chibi: { avatar: avatar.id, palette: requested.palette ?? avatar.palettes[0][0] } };
+}
+
+/** Le chibi d'un compte qui n'en a pas choisi : tiré de son id, toujours le même, en palette dessinée (les autres sortent des paquets) */
+export function seededChibi(seed) {
+  let h = 2166136261;
+  for (const ch of String(seed || 'compte')) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  const avatar = CHIBI_AVATARS[h % CHIBI_AVATARS.length];
+  return { avatar: avatar.id, palette: avatar.palettes[0][0] };
 }
 
 /** Le catalogue montré dans le Profil */

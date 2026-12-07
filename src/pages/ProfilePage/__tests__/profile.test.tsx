@@ -60,31 +60,29 @@ const item = (id: string, label: string, unlocked = true, extra: object = {}) =>
   id,
   label,
   unlocked,
-  ...(unlocked ? {} : { hint: 'Niveau 5' }),
+  rarity: null,
+  price: null,
   ...extra,
 })
-const CHARACTER_CATALOG = {
-  skin: [item('peche', 'Pêche')],
-  hair: [
-    item('court', 'Courts'),
-    item('long', 'Longs'),
-    { ...item('pique', 'En pétard', false), hint: 'Succès « Éclair »' },
-  ],
-  hairColor: [item('chatain', 'Châtain'), { ...item('bleu', 'Bleu', false), hint: 'Niveau 3' }],
-  eyes: [item('grands', 'Anime')],
-  iris: [item('noisette', 'Noisette')],
-  marks: [item('aucun', 'Aucun')],
-  outfit: [item('sweat', 'Sweat à capuche')],
-  cloth: [item('rose', 'Rose vif')],
-  headwear: [item('aucun', 'Rien sur la tête')],
-  glasses: [item('aucun', 'Sans lunettes')],
-  companion: [item('aucun', 'Personne')],
-  personality: [item('enjoue', 'Enjoué')],
-  catchphrase: [item('trouve', 'Trouvé !'), item('yatta', 'Yatta !')],
-}
-
-const workshop = () => screen.getByTestId('character-workshop')
-const openTab = (name: string) => fireEvent.click(within(workshop()).getByRole('tab', { name }))
+const palette = (id: string, name: string, unlocked: boolean, rarity: string | null = null) => ({
+  id,
+  name,
+  unlocked,
+  rarity,
+  price: rarity === 'rare' ? 120 : rarity ? 60 : null,
+})
+const CHIBI_CATALOG = [
+  {
+    id: 'pulsar',
+    name: 'Pulsar',
+    palettes: [palette('origin', 'Origine', true), palette('neon', 'Néon', false, 'rare')],
+  },
+  {
+    id: 'groove',
+    name: 'Groove',
+    palettes: [palette('origin', 'Origine', true), palette('lagon', 'Lagon', false, 'commune')],
+  },
+]
 
 describe('Profil', () => {
   beforeEach(() => settingsService.resetSettings())
@@ -99,9 +97,12 @@ describe('Profil', () => {
     })
     await renderProfile()
     expect(screen.getByTestId('profile-status').textContent).toMatch(/Invité/)
-    expect(screen.queryByTestId('character-workshop')).toBeNull()
+    expect(screen.queryByTestId('wardrobe')).toBeNull()
+    expect(screen.queryByTestId('packs')).toBeNull()
     expect(screen.getByTestId('account-pitch').textContent).toMatch(/avatar « Invité »/)
-    expect(fetchMock.mock.calls.some(([u]) => String(u).includes('character-catalog'))).toBe(false)
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/api/account/progress'))).toBe(
+      false
+    )
     // Plus de section « Ton nom » : le nom se donne en entrant dans un salon
     expect(screen.queryByLabelText('Nom de joueur')).toBeNull()
   })
@@ -179,7 +180,8 @@ describe('Profil', () => {
   })
 })
 
-describe('Profil : progression et atelier', () => {
+describe('Profil : la cabine', () => {
+  const LOOK = { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun', chibi: null }
   const PROGRESS = {
     level: 2,
     xp: 150,
@@ -196,109 +198,180 @@ describe('Profil : progression et atelier', () => {
       { id: 'champion', name: 'Champion', description: 'Gagner 10 parties.', unlockedAt: null },
     ],
     catalog: {
-      base: [
-        item('🎸', 'Guitare', true, { emoji: '🎸' }),
-        item('🐙', 'Pieuvre', false, { emoji: '🐙' }),
+      base: [],
+      bg: [
+        item('aucun', 'Aucun'),
+        item('rose', 'Rose'),
+        item('cyan', 'Cyan', false, { rarity: 'rare', price: 120 }),
       ],
-      bg: [item('aucun', 'Aucun'), item('rose', 'Rose'), item('cyan', 'Cyan', false)],
       frame: [item('aucun', 'Aucun')],
-      accessory: [item('aucun', 'Aucun', true, { emoji: null })],
+      accessory: [item('aucun', 'Aucun')],
       title: [item('aucun', 'Aucun'), item('premiere-partie', 'Première partie')],
     },
-    character: CHARACTER_CATALOG,
-    look: { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun', character: null },
+    chibi: CHIBI_CATALOG,
+    look: LOOK,
+    packs: { earned: 3, opened: 1, available: 2 },
+    shards: 50,
+    rules: {
+      odds: { commune: 70, rare: 25, legendaire: 5 },
+      shards: { commune: 15, rare: 40, legendaire: 120 },
+      prices: { commune: 60, rare: 120, legendaire: 400 },
+    },
   }
+  const ACCOUNT = {
+    pseudo: 'Léa',
+    avatar: '🎸',
+    createdAt: 'x',
+    level: 2,
+    // sans choix, le serveur en tire un de l'id du compte
+    look: {
+      bg: 'aucun',
+      frame: 'aucun',
+      accessory: null,
+      title: null,
+      chibi: { avatar: 'pulsar', palette: 'origin' },
+    },
+  }
+
+  /** Le compte de Léa ; un PATCH renvoie le compte avec le look demandé */
+  function serve(progress: object, extra: Route = () => undefined) {
+    let account = ACCOUNT
+    return mockServer((url, init) => {
+      const more = extra(url, init)
+      if (more) return more
+      if (url.endsWith('/api/account/progress')) return reply(200, progress)
+      if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
+        account = { ...account, look: { ...account.look, ...JSON.parse(String(init.body)).look } }
+        return reply(200, { account })
+      }
+      if (url.endsWith('/api/account/me')) return reply(200, { account })
+    })
+  }
+  const patches = (fetchMock: ReturnType<typeof mockServer>) =>
+    fetchMock.mock.calls
+      .filter(([, init]) => init?.method === 'PATCH')
+      .map(([, init]) => JSON.parse(String(init?.body)))
 
   afterEach(() => {
     vi.restoreAllMocks()
     settingsService.resetSettings()
   })
 
-  it('niveau, succès, pièces verrouillées avec leur indice ; un fond part sur le compte', async () => {
-    const account = { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 2, look: null }
-    const fetchMock = mockServer((url, init) => {
-      if (url.endsWith('/api/account/progress')) return reply(200, PROGRESS)
-      if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
-        return reply(200, {
-          account: {
-            ...account,
-            look: { bg: 'rose', frame: 'aucun', accessory: null, title: null },
-          },
-        })
-      }
-      if (url.endsWith('/api/account/me')) return reply(200, { account })
-    })
+  it('niveau, onglets au clavier ; essayer un fond pas tiré, puis porter un fond à soi', async () => {
+    const fetchMock = serve(PROGRESS)
     await renderProfile()
     expect((await screen.findByTestId('profile-level')).textContent).toBe('Niveau 2')
     expect(screen.getByText('50 / 200 XP vers le niveau 3')).toBeTruthy()
-    expect(screen.getByText('1 sur 2')).toBeTruthy()
+    expect(screen.getByRole('tab', { name: 'Personnaliser' }).getAttribute('aria-selected')).toBe(
+      'true'
+    )
+    expect((await screen.findByTestId('packs')).textContent).toMatch(/2 paquets à ouvrir/)
+    expect(screen.getByTestId('shards').textContent).toBe('50')
 
-    // Le décor est un onglet de l'atelier. Verrouillé : visible, avec l'indice, et un clic n'envoie rien
-    await screen.findByTestId('character-workshop')
-    openTab('Décor')
-    const cyan = screen.getByRole('radio', { name: 'Cyan — Niveau 5' })
-    expect(cyan.getAttribute('aria-disabled')).toBe('true')
-    fireEvent.click(cyan)
-    expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'PATCH')).toBe(false)
+    // Pas encore tiré : il s'essaie, mais il manque des éclats ; rien ne part au compte
+    const bgs = screen.getByRole('group', { name: 'Fond' })
+    fireEvent.click(within(bgs).getByRole('button', { name: 'Cyan, rare, pas encore tiré' }))
+    expect(screen.getByRole('status').textContent).toMatch(/Essai : Cyan/)
+    expect(screen.getByText(/Il te manque 70 éclats/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Revenir/ }))
+    expect(screen.queryByText(/Essai :/)).toBeNull()
 
+    fireEvent.click(within(bgs).getByRole('button', { name: 'Rose, à toi' }))
     await act(async () => {
-      fireEvent.click(screen.getByRole('radio', { name: 'Rose' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Porter Rose' }))
     })
-    const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
-    expect(JSON.parse(String(patch[1]?.body))).toEqual({ look: { bg: 'rose' } })
+    expect(patches(fetchMock)).toEqual([{ look: { bg: 'rose' } }])
+    await waitFor(() => expect(screen.queryByText(/Essai :/)).toBeNull())
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Succès' }))
+    expect(screen.getByText('1 sur 2')).toBeTruthy()
+    // Clavier : les flèches passent d'un onglet à l'autre, en boucle
+    const tablist = screen.getByRole('tablist', { name: 'Profil' })
+    fireEvent.keyDown(tablist, { key: 'End' })
+    expect(screen.getByRole('tab', { name: 'Mes parties' }).getAttribute('aria-selected')).toBe(
+      'true'
+    )
+    fireEvent.keyDown(tablist, { key: 'ArrowRight' })
+    expect(screen.getByRole('tab', { name: 'Personnaliser' }).getAttribute('aria-selected')).toBe(
+      'true'
+    )
   })
 
-  it('personnage : pièces verrouillées bloquées, prochain palier, « Enregistrer » l’envoie au compte', async () => {
-    const account = { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 2, look: null }
-    const character = {
-      skin: 'peche',
-      hair: 'long',
-      hairColor: 'chatain',
-      eyes: 'grands',
-      iris: 'noisette',
-      marks: 'aucun',
-      outfit: 'sweat',
-      cloth: 'rose',
-      headwear: 'aucun',
-      glasses: 'aucun',
-      companion: 'aucun',
-      personality: 'enjoue',
-      catchphrase: 'trouve',
-    }
-    const fetchMock = mockServer((url, init) => {
-      if (url.endsWith('/api/account/progress')) return reply(200, PROGRESS)
-      if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
-        return reply(200, {
-          account: {
-            ...account,
-            look: { bg: 'aucun', frame: 'aucun', accessory: null, title: null, character },
-          },
-        })
+  it('chibi : un autre avatar se porte ; une palette pas tirée s’échange contre des éclats', async () => {
+    const rich = { ...PROGRESS, shards: 150 }
+    const fetchMock = serve(rich, (url, init) => {
+      if (url.endsWith('/api/account/pieces/buy')) {
+        expect(JSON.parse(String(init?.body))).toEqual({ slot: 'palette', id: 'groove:lagon' })
+        return reply(200, { progress: { ...rich, shards: 90 } })
       }
-      if (url.endsWith('/api/account/me')) return reply(200, { account })
     })
     await renderProfile()
-    await screen.findByTestId('character-workshop')
-    expect(screen.getByTestId('character-next').textContent).toMatch(/niveau 3.*Bleu/)
-
-    openTab('Cheveux')
-    const spiky = screen.getByRole('radio', { name: 'En pétard — Succès « Éclair »' })
-    expect(spiky.getAttribute('aria-disabled')).toBe('true')
-    fireEvent.click(spiky)
-    expect(spiky.getAttribute('aria-checked')).toBe('false')
-
-    fireEvent.click(screen.getByRole('radio', { name: 'Longs' }))
+    const cats = await screen.findByRole('group', { name: 'Pièces' })
+    fireEvent.click(within(cats).getByRole('button', { name: /^Avatar/ }))
+    const avatars = screen.getByRole('group', { name: 'Avatar' })
+    expect(within(avatars).getByRole('button', { name: 'Pulsar, porté' })).toBeTruthy()
+    fireEvent.click(within(avatars).getByRole('button', { name: 'Groove, à toi' }))
     await act(async () => {
-      fireEvent.click(within(workshop()).getByRole('button', { name: 'Enregistrer' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Porter Groove Origine' }))
     })
-    const patch = fetchMock.mock.calls.find(([, init]) => init?.method === 'PATCH')!
-    expect(JSON.parse(String(patch[1]?.body)).look.character.hair).toBe('long')
-    // Enregistré : rien à enregistrer de plus tant qu'on ne change rien
+    expect(patches(fetchMock)[0]).toEqual({
+      look: { chibi: { avatar: 'groove', palette: 'origin' } },
+    })
+
+    fireEvent.click(within(cats).getByRole('button', { name: /^Palette/ }))
+    const palettes = await screen.findByRole('group', { name: 'Palette' })
     await waitFor(() =>
-      expect(
-        within(workshop()).getByRole('button', { name: 'Enregistrer' }).hasAttribute('disabled')
-      ).toBe(true)
+      within(palettes).getByRole('button', { name: 'Lagon, commune, pas encore tiré' })
     )
+    fireEvent.click(
+      within(palettes).getByRole('button', { name: 'Lagon, commune, pas encore tiré' })
+    )
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'L’avoir pour 60 éclats' }))
+    })
+    await waitFor(() =>
+      expect(patches(fetchMock)[1]).toEqual({
+        look: { chibi: { avatar: 'groove', palette: 'lagon' } },
+      })
+    )
+  })
+
+  it('ouvre un paquet : trois cartes, la nouvelle pièce s’essaie sur la scène', async () => {
+    const PIECES = [
+      { slot: 'bg', id: 'rose', label: 'Rose', rarity: 'commune', isNew: false, shards: 15 },
+      {
+        slot: 'palette',
+        id: 'pulsar:neon',
+        label: 'Néon',
+        rarity: 'rare',
+        isNew: true,
+        shards: 0,
+        avatar: 'pulsar',
+        avatarName: 'Pulsar',
+      },
+      { slot: 'bg', id: 'cyan', label: 'Cyan', rarity: 'rare', isNew: true, shards: 0 },
+    ]
+    serve(PROGRESS, (url, init) => {
+      if (url.endsWith('/api/account/packs/open') && init?.method === 'POST')
+        return reply(200, {
+          pieces: PIECES,
+          progress: { ...PROGRESS, shards: 65, packs: { earned: 3, opened: 2, available: 1 } },
+        })
+    })
+    await renderProfile()
+    await screen.findByTestId('packs')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Ouvrir un paquet/ }))
+    })
+    const dialog = await screen.findByTestId('pack-opening')
+    expect(within(dialog).getByText(/\+15 pour toi/)).toBeTruthy()
+    expect(within(dialog).getByText('Palette de Pulsar')).toBeTruthy()
+    expect(within(dialog).getByRole('button', { name: /Ouvrir le suivant \(1\)/ })).toBeTruthy()
+    expect(screen.getByTestId('shards').textContent).toBe('65')
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Essayer Néon' }))
+    await waitFor(() => expect(screen.queryByTestId('pack-opening')).toBeNull())
+    expect(screen.getByText(/Essai : Pulsar Néon/)).toBeTruthy()
   })
 
   it('sans compte : l’invitation dit ce qu’un compte apporte', async () => {
@@ -306,7 +379,7 @@ describe('Profil : progression et atelier', () => {
       url.endsWith('/api/account/me') ? reply(200, { account: null }) : undefined
     )
     await renderProfile()
-    expect(screen.getByTestId('account-pitch').textContent).toMatch(/succès/)
+    expect(screen.getByTestId('account-pitch').textContent).toMatch(/paquets/)
     expect(screen.queryByTestId('profile-progress')).toBeNull()
   })
 })

@@ -1,4 +1,3 @@
-import type { CharacterSpec } from '@/components/character/parts'
 import type { Question } from '@/types'
 
 /** Toujours 'online' : le solo a été retiré (F-06) */
@@ -10,9 +9,7 @@ export interface PlayerLook {
   frame: string // id du cadre (aucun, neon, pointille, double, or, arc-en-ciel)
   accessory: string | null // emoji posé sur l'avatar
   title: string | null // titre affiché sous le nom
-  /** Le personnage 2D (ids des pièces) ; absent ou null = l'emoji du joueur */
-  character?: CharacterSpec | null
-  /** L'avatar chibi : présent, il remplace le personnage 2D partout où le joueur s'affiche */
+  /** L'avatar chibi du compte ; absent ou null = l'« Invité » (`lib/avatar/player`) */
   chibi?: { avatar: string; palette: string } | null
 }
 

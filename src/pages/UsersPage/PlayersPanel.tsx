@@ -119,7 +119,7 @@ export default function PlayersPanel() {
         title="Utilisateurs"
         subtitle={
           accounts
-            ? `${total} compte${total > 1 ? 's' : ''} : ${admins} admin${admins > 1 ? 's' : ''}, ${editors} éditeur${editors > 1 ? 's' : ''}. Un éditeur gère la banque de sons ; un admin aussi, plus les joueurs, avec toutes les pièces du personnage.`
+            ? `${total} compte${total > 1 ? 's' : ''} : ${admins} admin${admins > 1 ? 's' : ''}, ${editors} éditeur${editors > 1 ? 's' : ''}. Un éditeur gère la banque de sons ; un admin aussi, plus les joueurs, avec toutes les pièces de décor.`
             : 'Les comptes du jeu.'
         }
       />
@@ -274,7 +274,7 @@ export default function PlayersPanel() {
       <ConfirmDialog
         isOpen={deleting !== null}
         title="Supprimer ce compte ?"
-        message={`Le compte de ${deleting?.pseudo ?? ''}, son niveau, ses succès et son personnage disparaissent. Ses parties passées restent dans les soirées. C’est définitif.`}
+        message={`Le compte de ${deleting?.pseudo ?? ''}, son niveau, ses succès et son avatar disparaissent. Ses parties passées restent dans les soirées. C’est définitif.`}
         confirmText="Supprimer"
         cancelText="Annuler"
         variant="danger"

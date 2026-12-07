@@ -103,13 +103,12 @@ export default function PlayersPanel({
               )}
               <PlayerAvatar
                 className={gameStyles.gameInterfacePlayerAvatar}
-               
                 look={player.look}
-                expression={
+                pose={
                   hasFound || isCorrect || (isRevealPhase && isPlayerCorrect)
-                    ? 'joie'
+                    ? 'happy'
                     : isRevealPhase && isValidated
-                      ? 'triste'
+                      ? 'sad'
                       : undefined
                 }
               />

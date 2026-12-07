@@ -3,7 +3,7 @@
  */
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { vi } from 'vitest'
-import Troupe, { stageCharacterOf } from '@/pages/GamePage/ui/Troupe'
+import Troupe from '@/pages/GamePage/ui/Troupe'
 import ReactionBar from '@/pages/GamePage/ui/ReactionBar'
 import { REACTIONS, isOnFire, reactionLabel, streakNews } from '@/lib/game/liveFeel'
 import type { Player } from '@/lib/game/types'
@@ -39,13 +39,11 @@ describe('Séries', () => {
     ).toBe('Toi : 5 d’affilée (+15) · Paul s’éteint après 4 d’affilée')
   })
 
-  it('en feu : des flammes autour du personnage et un badge à côté du nom', () => {
+  it('en feu : un badge à côté du nom', () => {
     const players: Player[] = [
       { id: 'lea', name: 'Léa', score: 0, streak: 4 },
       { id: 'paul', name: 'Paul', score: 0, streak: 1 },
     ]
-    expect(stageCharacterOf(players[0]).aura).toBe('flammes')
-    expect(stageCharacterOf(players[1]).aura).not.toBe('flammes')
     render(<Troupe players={players} questionIndex={0} {...round} />)
     const [lea, paul] = screen.getAllByTestId('troupe-actor')
     expect(lea.getAttribute('data-fire')).toBe('true')

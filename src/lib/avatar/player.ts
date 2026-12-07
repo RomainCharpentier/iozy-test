@@ -1,0 +1,19 @@
+// Le chibi d'un joueur : celui de son compte (choisi, ou tiré de son id par le serveur), sinon
+// l'« Invité » gris, le même pour tous les joueurs sans compte (décision du 2026-12-07).
+import type { PlayerLook } from '@/lib/game/types'
+import type { AvatarLook } from '@/lib/avatar/manifest'
+
+/** Orbit-7 en palette `invite` : hors catalogue, le serveur la refuse dans un look */
+export const GUEST_CHIBI: AvatarLook = { avatar: 'orbit-7', palette: 'invite' }
+
+export function chibiOf(look?: Pick<PlayerLook, 'chibi'> | null): AvatarLook {
+  return look?.chibi ?? GUEST_CHIBI
+}
+
+/**
+ * Le décor peint d'un fond gagné (`public/decors/<id>.webp`), derrière le chibi en pied (carte
+ * du Profil, choix du décor). « Aucun » n'en a pas ; les petites pastilles gardent la teinte.
+ */
+export function sceneOf(bg?: string | null): string | null {
+  return bg && bg !== 'aucun' ? `${import.meta.env.BASE_URL}decors/${bg}.webp` : null
+}
