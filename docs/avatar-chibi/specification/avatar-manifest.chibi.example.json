@@ -1,0 +1,156 @@
+{
+  "$comment": "Example manifest for schema iozytest.avatar/4 (chibi). Paths are relative to the avatar folder. Values are illustrative: source colours are computed by the import tool from the real art.",
+  "schema": "iozytest.avatar/4",
+  "id": "pulsar",
+  "version": "1.0.0",
+  "status": "draft",
+  "meta": {
+    "name": { "fr": "Pulsar", "en": "Pulsar" },
+    "universe": "electro-pop",
+    "tags": ["headphones", "bun", "led"],
+    "artist": { "name": "Studio IozyTest", "url": null },
+    "createdAt": "2026-12-07"
+  },
+  "unlock": { "type": "starter" },
+  "rendering": {
+    "canvas": { "width": 1024, "height": 1536 },
+    "sources": [1024, 512],
+    "framing": {
+      "full": [0, 0, 1024, 1536],
+      "head": [262, 150, 500, 500],
+      "chip": [302, 210, 420, 420]
+    },
+    "lod": [
+      { "maxSize": 48, "framing": "chip", "source": 512 },
+      { "maxSize": 160, "framing": "head", "source": 512 },
+      { "maxSize": 100000, "framing": "full", "source": 1024 }
+    ],
+    "anchor": { "feet": [512, 1490], "headCenter": [512, 400] },
+    "rig": null
+  },
+  "zones": {
+    "skin":        { "map": "0.g", "source": "#e3a27b", "keepValue": 0.15 },
+    "hair":        { "map": "0.r", "source": "#da8eab", "keepValue": 0.35 },
+    "eyes":        { "map": "1.g", "source": "#7a4fc2", "keepValue": 0.3 },
+    "outfitMain":  { "map": "0.b", "source": "#3b3f8f", "keepValue": 0.4 },
+    "outfitAccent":{ "map": "1.r", "source": "#ff5c9a", "keepValue": 0.4 },
+    "gear":        { "map": "1.b", "source": "#2a2d4a", "keepValue": 0.5 },
+    "led":         { "map": "2.r", "source": "#4fd8e8", "keepValue": 0.6 }
+  },
+  "identity": {
+    "skin": {
+      "zones": ["skin"],
+      "default": "#e3a27b",
+      "free": true,
+      "locked": false,
+      "swatches": ["#f6d7c3", "#e3a27b", "#c98b62", "#a86b47", "#8a5a44", "#5e3a2a", "#3d2418"]
+    },
+    "hair": { "zones": ["hair"], "overridable": true },
+    "eyes": { "zones": ["eyes"], "overridable": true }
+  },
+  "outfits": [
+    {
+      "id": "studio",
+      "name": { "fr": "Studio", "en": "Studio" },
+      "rarity": "standard",
+      "unlock": { "type": "starter" },
+      "artist": { "name": "Studio IozyTest", "url": null },
+      "cardBackground": "studio/card-bg.webp",
+      "frames": {
+        "neutral":  { "base": "studio/neutral.webp",  "zones": ["studio/neutral-zones-a.png",  "studio/neutral-zones-b.png",  "studio/neutral-zones-c.png"] },
+        "thinking": { "base": "studio/thinking.webp", "zones": ["studio/thinking-zones-a.png", "studio/thinking-zones-b.png", "studio/thinking-zones-c.png"] },
+        "correct":  { "base": "studio/correct.webp",  "zones": ["studio/correct-zones-a.png",  "studio/correct-zones-b.png",  "studio/correct-zones-c.png"] },
+        "wrong":    { "base": "studio/wrong.webp",    "zones": ["studio/wrong-zones-a.png",    "studio/wrong-zones-b.png",    "studio/wrong-zones-c.png"] },
+        "victory":  { "base": "studio/victory.webp",  "zones": ["studio/victory-zones-a.png",  "studio/victory-zones-b.png",  "studio/victory-zones-c.png"] },
+        "defeat":   { "base": "studio/defeat.webp",   "zones": ["studio/defeat-zones-a.png",   "studio/defeat-zones-b.png",   "studio/defeat-zones-c.png"] },
+        "blink":    { "base": "studio/blink.webp",    "zones": ["studio/neutral-zones-a.png",  "studio/neutral-zones-b.png",  "studio/neutral-zones-c.png"] }
+      },
+      "palettes": [
+        {
+          "id": "origin",
+          "name": { "fr": "Origine", "en": "Origin" },
+          "rarity": "standard",
+          "unlock": { "type": "starter" },
+          "values": {}
+        },
+        {
+          "id": "glacier",
+          "name": { "fr": "Glacier", "en": "Glacier" },
+          "rarity": "standard",
+          "unlock": { "type": "level", "level": 5 },
+          "values": { "hair": "#f2eaf7", "eyes": "#4fd8e8", "outfitMain": "#3b2e78", "outfitAccent": "#a993ff", "gear": "#e8ebff", "led": "#4fd8e8" }
+        },
+        {
+          "id": "aurora",
+          "name": { "fr": "Aurore", "en": "Aurora" },
+          "rarity": "standard",
+          "unlock": { "type": "challenge", "challenge": "pulsar-wins-10", "label": { "fr": "Gagner 10 manches avec Pulsar", "en": "Win 10 rounds with Pulsar" } },
+          "values": { "hair": "#ffcf5c", "eyes": "#ff5c9a", "outfitMain": "#1f6f6a", "outfitAccent": "#ffcf5c", "gear": "#20233f", "led": "#ffcf5c" }
+        },
+        {
+          "id": "midnight-sakura",
+          "name": { "fr": "Sakura de minuit", "en": "Midnight sakura" },
+          "rarity": "limited",
+          "unlock": { "type": "season", "season": "2027-s1", "tier": 12 },
+          "values": { "hair": "#1c1a2e", "eyes": "#ff8fb8", "outfitMain": "#5a1e3f", "outfitAccent": "#ffb3cf", "gear": "#0e0f1f", "led": "#ff5c9a" }
+        }
+      ],
+      "variants": [
+        {
+          "id": "ledMotif",
+          "label": { "fr": "Motif du casque", "en": "Headphone motif" },
+          "default": "equalizer",
+          "values": [
+            { "id": "equalizer", "effect": { "type": "led", "pattern": "equalizer", "zone": "led" } },
+            { "id": "wave",      "effect": { "type": "led", "pattern": "wave", "zone": "led" } },
+            { "id": "heart",     "effect": { "type": "led", "pattern": "heart", "zone": "led" }, "unlock": { "type": "achievement", "achievement": "streak-10" } },
+            { "id": "off",       "effect": null }
+          ]
+        }
+      ],
+      "effects": {
+        "correct": { "type": "particles", "shape": "note", "color": "zone:led", "count": 6 },
+        "victory": { "type": "particles", "shape": "star", "color": "zone:outfitAccent", "count": 14 }
+      }
+    },
+    {
+      "id": "festival",
+      "name": { "fr": "Festival", "en": "Festival" },
+      "rarity": "season",
+      "unlock": { "type": "season", "season": "2027-s1", "tier": 25 },
+      "returns": { "via": "retro-season" },
+      "artist": { "name": "À créditer", "url": null },
+      "cardBackground": "festival/card-bg.webp",
+      "frames": {
+        "neutral": { "base": "festival/neutral.webp", "zones": ["festival/neutral-zones-a.png", "festival/neutral-zones-b.png", "festival/neutral-zones-c.png"] }
+      },
+      "palettes": [
+        { "id": "origin", "name": { "fr": "Origine", "en": "Origin" }, "rarity": "standard", "unlock": { "type": "outfit" }, "values": {} }
+      ],
+      "variants": [],
+      "effects": {}
+    }
+  ],
+  "poses": {
+    "required": ["neutral", "thinking", "correct", "wrong", "victory", "defeat"],
+    "optional": ["blink"],
+    "fallback": {
+      "thinking": "neutral",
+      "correct": "neutral",
+      "wrong": "neutral",
+      "victory": "correct",
+      "defeat": "wrong",
+      "blink": null
+    }
+  },
+  "animations": {
+    "idle":    { "pose": "neutral",  "motion": "breath", "durationMs": 3200, "loop": true },
+    "listen":  { "pose": "thinking", "motion": "breath", "durationMs": 2600, "loop": true },
+    "correct": { "pose": "correct",  "motion": "hop",    "durationMs": 600,  "effect": "correct" },
+    "wrong":   { "pose": "wrong",    "motion": "shake",  "durationMs": 500 },
+    "victory": { "pose": "victory",  "motion": "cheer",  "durationMs": 900,  "effect": "victory" },
+    "defeat":  { "pose": "defeat",   "motion": "slump",  "durationMs": 700 },
+    "blink":   { "pose": "blink",    "durationMs": 120,  "everyMs": [3000, 6000] }
+  },
+  "migrations": []
+}

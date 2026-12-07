@@ -1,0 +1,6 @@
+model-sheet.png — 2026-12-07, ChatGPT (image generation), 1536x1024 PNG, same conversation as Pulsar ("Generate Character Model Sheet"), so the Pulsar sheet served as style reference.
+Prompt: "Generate a new image: a model sheet of a DIFFERENT character, in exactly the same drawing style, line weight, shading, proportions, scale, layout and grey background as the Pulsar sheet above" + the art charter of docs/avatar-chibi/CHARTE-AVATARS.md.
+Colours: dominant amber #FFCF5C, accent violet #A993FF.
+CHARACTER: Groove, a laid-back hip-hop beatmaker, young man, medium build, warm brown skin. Backwards amber cap over big voluminous dark brown curls, oversized navy hoodie with an amber stripe, off-white track pants, chunky high-top sneakers, small hoop earrings, round violet-tinted sunglasses pushed up on the cap.
+POSES: 1 neutral: relaxed swagger, half smile, one hand in the hoodie pocket, the other adjusting the cap. 2 happy: wide grin with a wink, pointing at the viewer. 3 sad: small pout, eyebrows raised in the middle, looking down, pulling the cap brim down.
+Note: the cap came out facing forward, not backwards.

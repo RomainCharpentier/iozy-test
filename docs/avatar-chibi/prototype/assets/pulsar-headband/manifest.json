@@ -1,0 +1,226 @@
+{
+  "schema": "iozytest.avatar/3",
+  "id": "pulsar-headband",
+  "version": "0.1.0",
+  "status": "test-asset",
+  "meta": {
+    "name": "Pulsar (planche d'expressions)",
+    "family": "pulsar",
+    "collection": "neon-origins",
+    "tags": [
+      "pop"
+    ],
+    "source": "Référence Pulsar 03 (têtes de 96 px). Asset de TEST pour les expressions aux petites tailles uniquement."
+  },
+  "rarity": "core",
+  "unlock": {
+    "type": "default"
+  },
+  "canvas": {
+    "width": 96,
+    "height": 92
+  },
+  "textures": {
+    "joy": "head-joy.png",
+    "joyA": "head-joy-zones-a.png",
+    "joyB": "head-joy-zones-b.png",
+    "laugh": "head-laugh.png",
+    "laughA": "head-laugh-zones-a.png",
+    "laughB": "head-laugh-zones-b.png",
+    "surprise": "head-surprise.png",
+    "surpriseA": "head-surprise-zones-a.png",
+    "surpriseB": "head-surprise-zones-b.png",
+    "disappointment": "head-disappointment.png",
+    "disappointmentA": "head-disappointment-zones-a.png",
+    "disappointmentB": "head-disappointment-zones-b.png"
+  },
+  "frames": {
+    "joy": {
+      "base": "joy",
+      "zones": [
+        "joyA",
+        "joyB"
+      ]
+    },
+    "laugh": {
+      "base": "laugh",
+      "zones": [
+        "laughA",
+        "laughB"
+      ]
+    },
+    "surprise": {
+      "base": "surprise",
+      "zones": [
+        "surpriseA",
+        "surpriseB"
+      ]
+    },
+    "disappointment": {
+      "base": "disappointment",
+      "zones": [
+        "disappointmentA",
+        "disappointmentB"
+      ]
+    }
+  },
+  "zones": {
+    "hair": {
+      "label": "Cheveux",
+      "map": "0.r",
+      "source": "#b66183"
+    },
+    "tip": {
+      "label": "Pointes",
+      "map": "1.r",
+      "source": "#de5391"
+    },
+    "skin": {
+      "label": "Peau",
+      "map": "0.g",
+      "source": "#e6846b",
+      "keepValue": 0.15
+    },
+    "outfit": {
+      "label": "Haut",
+      "map": "0.b",
+      "source": "#111121",
+      "keepValue": 0.5
+    }
+  },
+  "options": [
+    {
+      "id": "skin",
+      "type": "color",
+      "zones": [
+        "skin"
+      ],
+      "default": "#e6846b",
+      "free": true,
+      "swatches": [
+        "#f6d3bd",
+        "#eab08f",
+        "#e6846b",
+        "#c47a56",
+        "#9a5a3c",
+        "#6e3d29",
+        "#4a281c"
+      ]
+    },
+    {
+      "id": "hair",
+      "type": "color",
+      "zones": [
+        "hair"
+      ],
+      "default": "#b66183",
+      "free": true
+    },
+    {
+      "id": "tip",
+      "type": "color",
+      "zones": [
+        "tip"
+      ],
+      "default": "#de5391",
+      "free": true,
+      "linkable": "hair"
+    },
+    {
+      "id": "outfit",
+      "type": "color",
+      "zones": [
+        "outfit"
+      ],
+      "default": "#111121",
+      "free": true
+    }
+  ],
+  "palettes": [
+    {
+      "id": "origin",
+      "label": "Origine",
+      "values": {}
+    },
+    {
+      "id": "glacier",
+      "label": "Glacier",
+      "values": {
+        "skin": "#6e3d29",
+        "hair": "#f2eaf7",
+        "tip": "#4fd8e8",
+        "outfit": "#3b2e78"
+      }
+    },
+    {
+      "id": "ambre",
+      "label": "Ambre",
+      "values": {
+        "skin": "#f6d3bd",
+        "hair": "#3a2a2e",
+        "tip": "#a993ff",
+        "outfit": "#5a1f3a"
+      }
+    }
+  ],
+  "expressions": {
+    "joy": {
+      "frame": "joy"
+    },
+    "laugh": {
+      "frame": "laugh"
+    },
+    "surprise": {
+      "frame": "surprise"
+    },
+    "disappointment": {
+      "frame": "disappointment"
+    }
+  },
+  "expressionFallback": {
+    "neutral": "disappointment"
+  },
+  "animations": {
+    "idle": {
+      "breath": {
+        "amp": 0.015,
+        "period": 3.8
+      }
+    },
+    "correct": {
+      "type": "hop",
+      "height": 0.1,
+      "duration": 0.6
+    },
+    "wrong": {
+      "type": "shake",
+      "amp": 0.03,
+      "duration": 0.5
+    }
+  },
+  "framing": {
+    "head": [
+      0,
+      0,
+      96,
+      92
+    ],
+    "chip": [
+      16,
+      14,
+      66,
+      66
+    ]
+  },
+  "lod": [
+    {
+      "maxSize": 48,
+      "framing": "chip"
+    },
+    {
+      "maxSize": 100000,
+      "framing": "head"
+    }
+  ],
+  "maxDisplaySize": 128
+}

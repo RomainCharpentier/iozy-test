@@ -1,0 +1,51 @@
+{
+  "$comment": "Example catalogue index. Rarities change access, never quality. Nothing is lost forever: every limited item declares how it returns.",
+  "schema": "iozytest.avatar-catalogue/1",
+  "version": "2026.12.1",
+  "rarities": [
+    { "id": "standard",   "label": { "fr": "Standard",   "en": "Standard" },   "color": "#EEF0FF", "returns": "always" },
+    { "id": "collection", "label": { "fr": "Collection", "en": "Collection" }, "color": "#4FD8E8", "returns": "always" },
+    { "id": "season",     "label": { "fr": "Saison",     "en": "Season" },     "color": "#A993FF", "returns": "retro-season" },
+    { "id": "exclusive",  "label": { "fr": "Exclusive",  "en": "Exclusive" },  "color": "#FFCF5C", "returns": "equivalent-challenge" },
+    { "id": "limited",    "label": { "fr": "Limitée",    "en": "Limited" },    "color": "#FF5C9A", "returns": "rotation-shop" }
+  ],
+  "unlockTypes": ["starter", "level", "achievement", "challenge", "collection", "season", "outfit", "event"],
+  "starter": {
+    "avatars": ["pulsar", "groove", "orbit-7"],
+    "rule": "Each starter avatar: outfit 'standard' + 3 palettes"
+  },
+  "avatars": [
+    { "id": "pulsar",   "version": "1.0.0", "path": "avatars/pulsar/manifest.json",   "status": "draft",   "featureFlag": "avatarsV4" },
+    { "id": "groove",   "version": "0.0.0", "path": "avatars/groove/manifest.json",   "status": "planned", "featureFlag": "avatarsV4" },
+    { "id": "orbit-7",  "version": "0.0.0", "path": "avatars/orbit-7/manifest.json",  "status": "planned", "featureFlag": "avatarsV4" },
+    { "id": "ink",      "version": "0.0.0", "path": "avatars/ink/manifest.json",      "status": "planned", "featureFlag": "avatarsV4" },
+    { "id": "breeze",   "version": "0.0.0", "path": "avatars/breeze/manifest.json",   "status": "planned", "featureFlag": "avatarsV4" },
+    { "id": "bastion",  "version": "0.0.0", "path": "avatars/bastion/manifest.json",  "status": "planned", "featureFlag": "avatarsV4" },
+    { "id": "circuit",  "version": "0.0.0", "path": "avatars/circuit/manifest.json",  "status": "planned", "featureFlag": "avatarsV4" },
+    { "id": "maestra",  "version": "0.0.0", "path": "avatars/maestra/manifest.json",  "status": "planned", "featureFlag": "avatarsV4" }
+  ],
+  "collections": [
+    {
+      "id": "opening-master",
+      "label": { "fr": "Maître des openings", "en": "Opening master" },
+      "condition": { "type": "wins-in-category", "category": "opening", "target": 10 },
+      "rewards": ["groove/street/neon", "presentation/frame/opening-arc"]
+    }
+  ],
+  "seasons": [
+    {
+      "id": "2027-s1",
+      "label": { "fr": "Saison 1 — Néon d'hiver", "en": "Season 1 — Winter neon" },
+      "start": "2027-01-15",
+      "end": "2027-03-15",
+      "tiers": [
+        { "tier": 12, "reward": "pulsar/studio/midnight-sakura" },
+        { "tier": 25, "reward": "pulsar/festival" }
+      ]
+    }
+  ],
+  "rotationShop": {
+    "rule": "Limited palettes return here at least once a year",
+    "currency": "Use the existing IozyTest economy (audit first)"
+  }
+}

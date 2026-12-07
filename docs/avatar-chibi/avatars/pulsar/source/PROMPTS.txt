@@ -1,0 +1,6 @@
+model-sheet.png — 2026-12-07, ChatGPT (image generation), 1536x1024 PNG, conversation "Generate Character Model Sheet".
+Prompt: the ART CHARTER block of docs/avatar-chibi/CHARTE-AVATARS.md, plus:
+Generate an image. Character model sheet, landscape 3:2, the SAME original chibi character shown three times side by side at the same scale, feet on the same ground line, identical hair, outfit and accessories in all three, plain flat grey background #808080, no text, no labels.
+Colours: dominant cyan #4FD8E8 and accent pink #FF5C9A only.
+CHARACTER: Pulsar, an electro-pop producer, young woman, slim. Silhouette: high messy bun with a few loose strands, oversized round headphones with cyan cups. Short navy bomber jacket with a pink inner lining over an off-white tee, dark navy cargo shorts, chunky off-white sneakers. Hair colour: soft cyan-teal mid value.
+POSES left to right: 1 neutral: slight confident smile, one hand resting on a headphone cup, other hand in jacket pocket. 2 happy: big closed-eye smile, one fist raised at shoulder height. 3 sad: small pout, eyebrows raised in the middle, looking down, one hand rubbing the back of her neck, shoulders slightly lowered.

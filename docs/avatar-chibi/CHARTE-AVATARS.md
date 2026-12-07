@@ -1,0 +1,67 @@
+# Charte graphique des avatars chibi
+
+Déclinaison de la charte « Néon maîtrisé » ([docs/CHARTE.md](../CHARTE.md)) pour les personnages. Elle prime sur les blocs de style de `prompts-ia/`. Le principe est le même que pour l'interface : **coloré mais posé**. Le personnage porte l'identité, le moteur porte les effets.
+
+## 1. Trois expressions, pas plus
+
+| Id | Quand | Expression | Geste |
+|---|---|---|---|
+| `neutral` | salon, écoute, attente | sourire léger, regard assuré | une main sur l'accessoire signature |
+| `happy` | bonne réponse, podium | grand sourire, yeux plissés | un seul geste net (poing levé, V, pouce) |
+| `sad` | mauvaise réponse, hors podium | moue, sourcils relevés au centre, regard bas | épaules basses, une main à la nuque |
+
+- L'émotion se lit **au visage d'abord**, puis par **un seul geste**. Pas de saut, pas de corps tordu : la silhouette reste la même d'une pose à l'autre (les pieds ne bougent pas).
+- **Aucun symbole manga dessiné** (étoiles, gouttes, larmes, nuage, veine, confettis) : les particules, sauts et secousses sont faits par le moteur, dans les couleurs de la charte, et coupés sous mouvement réduit.
+- Victoire = `happy` + mouvement du moteur. Réflexion = `neutral` + respiration. Le clignement reste une option.
+
+## 2. Couleurs
+
+Chaque avatar a **une dominante et un accent pris dans la charte**, plus des neutres sombres. Rien d'autre de saturé.
+
+| Rôle | Valeurs |
+|---|---|
+| Accents de la charte | rose `#FF5C9A`, cyan `#4FD8E8`, violet `#A993FF`, ambre `#FFCF5C`, vert `#8FE388` |
+| Neutres de tenue | `#20233F`, `#2E3157`, `#3B3F6B` (tissus sombres), `#EEF0FF` (blancs cassés) |
+| Trait | prune `#2A1F3D`, jamais noir pur |
+| Fond de génération | gris uni `#808080` |
+
+- Cheveux, tenue et accessoires en **valeurs moyennes** (la recoloration a besoin de marge).
+- La peau n'est pas une couleur de charte : elle est libre et recolorée par le joueur.
+- Le rouge et le vert du jeu (« juste », « faux ») ne servent pas de dominante.
+
+## 3. Rendu
+
+- **Proportions** : 2,5 têtes, tête à 40 % de la hauteur, corps simple, mains lisibles à 4 doigts plus le pouce.
+- **Trait** : contour extérieur épais et régulier, traits intérieurs fins ; formes propres, peu de mèches.
+- **Ombrage** : cel shading à **un seul niveau d'ombre**, aplats nets, un seul reflet dans les cheveux et les yeux. Pas de dégradé, pas de texture.
+- **Lumière** : clé neutre en haut à droite ; **un liseré de contre-jour fin** à gauche dans l'accent de l'avatar. Pas de halo, pas de lueur qui déborde.
+- **Cadrage** : en pied, trois quarts vers la droite, personnage centré sur 85 % de la hauteur.
+- **Lisibilité** : la silhouette (coiffure + accessoire) doit se reconnaître en noir à 40 px.
+
+## 4. De la planche aux assets
+
+1. ChatGPT : une planche des 3 poses côte à côte (bloc de la section 5), enregistrée dans `avatars/<id>/source/model-sheet.png` avec le prompt dans `PROMPTS.txt`. Les avatars suivants se génèrent dans la même conversation, pour garder le style.
+2. `python tools/avatars/split_sheet.py avatars/<id>:<tenue> [...]` : une image 1024 × 1536 par pose, même échelle pour toute la collection, pieds à y = 1490.
+3. `avatars/<id>/zones.json` : les couleurs peintes de chaque zone (teinte de base et teinte d'ombre).
+4. `python tools/avatars/make_masks.py avatars/<id> [...]` : détourage (`<pose>-cut.png`), masques (`<pose>-zones-a|b.png`) et `zones.derived.json` (canal et couleur source de chaque zone, couverture).
+
+Les zones sont des **rôles de couleur** : deux parties peintes de la même couleur (les cheveux et les coques du casque de Pulsar) changent ensemble. Le trait n'est dans aucune zone, donc aucune palette ne le touche. Une palette qui inverse clair et sombre (tenue blanche ↔ marine) casse le rendu : les palettes gardent l'ordre des valeurs.
+
+## 5. Bloc de prompt (ChatGPT)
+
+```text
+ART CHARTER (strict): clean original chibi character for a music quiz app with a calm
+neon identity. 2.5 heads tall, head 40% of height, simple body, readable hands.
+Thick even outer contour and thin inner lines in dark plum #2A1F3D, never pure black.
+Flat cel shading with ONE shadow level, crisp flat fills, one highlight in hair and eyes,
+no gradients, no texture. Neutral key light from the top right and a thin rim light on
+the left in the character's accent colour, no glow, no bloom.
+Colours: one dominant and one accent from this palette only: pink #FF5C9A, cyan #4FD8E8,
+violet #A993FF, amber #FFCF5C, mint #8FE388; clothes in dark navy neutrals #20233F,
+#2E3157, #3B3F6B and off-white #EEF0FF. Hair, clothes and accessories in mid values.
+Full body, three-quarter view facing right, feet fully visible, plain flat grey
+background #808080, no floor, no shadow, no scenery.
+Expressions are clear but restrained: the face shows the emotion and the body makes one
+simple gesture. NO manga symbols, no sparkles, no sweat drops, no tears, no confetti,
+no motion lines, no text, no logo, no watermark.
+```

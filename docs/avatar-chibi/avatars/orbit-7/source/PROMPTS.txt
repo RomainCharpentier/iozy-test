@@ -1,0 +1,5 @@
+model-sheet.png — 2026-12-07, ChatGPT (image generation), 1536x1024 PNG, same conversation as Pulsar and Groove (style reference).
+Prompt: "Generate a new image: a model sheet of a third DIFFERENT character, in exactly the same drawing style ... as the Pulsar and Groove sheets above" + the art charter of docs/avatar-chibi/CHARTE-AVATARS.md.
+Colours: dominant violet #A993FF, accent mint #8FE388.
+CHARACTER: Orbit-7, a small cheerful DJ robot. Round head = dark navy screen framed by a violet shell, two short antennas with mint tips, off-white body with violet panels, shoulder pads, short violet scarf, navy DJ gloves, magnetic navy boots. Face ONLY on the screen, simple mint pixel shapes.
+POSES: 1 neutral: two calm dot eyes, small curve smile, hand on an antenna. 2 happy: two upward arcs, wide smile, fist raised, antennas straight. 3 sad: dot eyes with slanted lines, small wavy mouth, antennas drooping, head down.

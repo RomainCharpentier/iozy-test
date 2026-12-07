@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IozyTest — Avatar Lab v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Charte « Néon maîtrisé » : sombre par défaut, clair disponible */
+:root{--bg:#0E0F1F;--s1:#171930;--s2:#20233F;--s3:#2A2E52;--tx:#EEF0FF;--mu:#9AA0C8;--pink:#FF5C9A;--cyan:#4FD8E8;--violet:#A993FF;--amber:#FFCF5C;--ok:#8FE388;--bad:#FF8A8A;--r:16px}
+.light{--bg:#F7F3FF;--s1:#FFFFFF;--s2:#EFE9FB;--s3:#E2D9F7;--tx:#1B1830;--mu:#5E5880}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:500 14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--s2)}
+header h1{margin:0;font-size:17px;font-weight:800}header h1 b{color:var(--pink)}
+.tabs{display:flex;gap:6px;margin-left:12px}.sp{flex:1}
+button{font:inherit;color:var(--tx);background:var(--s2);border:1px solid transparent;border-radius:10px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--violet)}button[aria-pressed=true]{background:var(--pink);color:#160A1A;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.b-engine{background:color-mix(in srgb,var(--cyan) 20%,transparent);color:var(--cyan)}
+.b-ref{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.b-test{background:color-mix(in srgb,var(--violet) 22%,transparent);color:var(--violet)}
+.light .b-engine{color:#0E7C8A}.light .b-ref{color:#8A6200}.light .b-test{color:#5B47C9}
+.legend{display:flex;gap:10px;flex-wrap:wrap;padding:10px 22px;color:var(--mu);font-size:13px;align-items:center}
+section.page{display:none;padding:0 22px 40px;max-width:1360px;margin:auto}section.page.on{display:block}
+.panel{background:var(--s1);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.panel h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:12px;color:var(--mu)}
+canvas{display:block}
+</style>
+<header>
+  <h1>IozyTest · <b>Avatar Lab</b> v3</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="lab" aria-pressed="true">Lab de production</button>
+    <button role="tab" data-tab="mock" aria-pressed="false">Maquettes UX</button>
+  </div>
+  <span class="sp"></span>
+  <button id="theme" aria-pressed="false">Thème clair</button>
+</header>
+<div class="legend"><span class="badge b-engine">● rendu moteur</span>dessiné en direct par le moteur raster à partir du manifeste
+  <span class="badge b-ref">● illustration de référence</span>image de direction artistique, pas un asset exploitable
+  <span class="badge b-test">● asset de test</span>découpé et masqué automatiquement à partir des références (300 px et 96 px), en attendant la production</div>
+
+<!-- ======================= LAB ======================= -->
+<style>
+.lab{display:grid;grid-template-columns:minmax(330px,420px) 1fr;gap:16px}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;width:min(100%,400px);aspect-ratio:1;margin:auto}
+.stage.dark{background:#0E0F1F}.stage.light{background:#F7F3FF}.stage.checker{background:repeating-conic-gradient(#2a2d4d 0 25%,#1c1f38 0 50%) 0 0/20px 20px}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#cmpOrig{clip-path:inset(0 calc(100% - var(--split,0%)) 0 0)}
+.split{position:absolute;top:0;bottom:0;left:var(--split,0%);width:2px;background:var(--amber);pointer-events:none;display:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.opt{background:var(--s2);border-radius:12px;padding:10px}
+.opt .lab{display:block}
+.opt label{font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sw{display:flex;gap:5px;flex-wrap:wrap}.sw button{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--tx)}
+input[type=color]{width:34px;height:26px;border:0;padding:0;background:none;cursor:pointer}
+.lock{font-size:11px;color:var(--amber)}
+.sizes{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding:12px;border-radius:12px}.sizesWrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:900px){.sizesWrap{grid-template-columns:1fr}}
+.sizes .c{text-align:center;font-size:11px;color:var(--mu)}
+.sizes.d{background:#0E0F1F}.sizes.l{background:#F7F3FF}.sizes.l .c{color:#5E5880}
+.players{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media (max-width:700px){.players{grid-template-columns:repeat(4,1fr)}}
+.pl{background:var(--s2);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.metric{background:var(--s2);border-radius:10px;padding:8px 10px}.metric b{display:block;font-size:18px}
+.report li{margin:2px 0}.e{color:var(--bad)}.w{color:var(--amber)}.m{color:var(--violet)}.o{color:var(--ok)}
+textarea{width:100%;min-height:150px;background:var(--s2);color:var(--tx);border:0;border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,monospace}
+code{font:12px ui-monospace,monospace;background:var(--s2);padding:2px 6px;border-radius:6px;word-break:break-all}
+</style>
+<section class="page on" id="p-lab">
+<div class="lab">
+  <div>
+    <div class="panel">
+      <h2>Aperçu <span class="badge b-engine">rendu moteur</span></h2>
+      <div class="stage dark" id="stage"><canvas id="cmpEdit"></canvas><canvas id="cmpOrig"></canvas><canvas id="zoneOv"></canvas><div class="split" id="splitLine"></div></div>
+      <div class="row" style="margin-top:10px"><span class="tag">Fond</span><button data-bg="dark" aria-pressed="true">Sombre</button><button data-bg="light">Clair</button><button data-bg="checker">Damier</button></div>
+      <div class="row" style="margin-top:8px"><span class="tag">Avant / après</span><input id="split" type="range" min="0" max="100" value="0" aria-label="Comparer avec le dessin original"><span class="tag" id="splitV">après</span></div>
+      <div class="row" style="margin-top:8px"><span class="tag">Animation</span><button id="anim" aria-pressed="true">Respiration</button><button data-react="correct">Bonne réponse</button><button data-react="wrong">Mauvaise réponse</button></div>
+    </div>
+  </div>
+  <div>
+    <div class="panel"><h2>Avatar</h2>
+      <div class="row" id="avatarPick"></div>
+      <div class="row" style="margin-top:10px"><label class="tag" for="imp">Importer un avatar (manifest.json + PNG) :</label><input id="imp" type="file" multiple accept=".json,.png,.webp"></div>
+      <p class="tag" id="avMeta"></p></div>
+    <div class="panel"><h2>Palettes proposées</h2><div class="row" id="palettes"></div>
+      <div class="row" style="margin-top:8px"><button id="rand">Aléatoire harmonieux</button><button id="reset">Réinitialiser</button><button id="unlock" aria-pressed="false">Tout débloquer (test)</button></div></div>
+    <div class="panel"><h2>Options propres à cet avatar <span class="tag" style="text-transform:none;letter-spacing:0">(générées depuis le manifeste)</span></h2><div class="opts" id="opts"></div></div>
+    <div class="panel"><h2>Expressions</h2><div class="row" id="exprs"></div><p class="tag" id="exprNote"></p></div>
+    <div class="panel"><h2>Inspection des zones de recoloration</h2><div class="row" id="zones"></div><p class="tag">Survole une zone : son masque s'affiche en cyan sur l'aperçu (animation suspendue).</p></div>
+  </div>
+</div>
+<div class="panel"><h2>Tailles réelles <span class="badge b-engine">rendu moteur</span></h2>
+      <div class="sizesWrap"><div class="sizes d" id="sizesD"></div><div class="sizes l" id="sizesL"></div></div>
+      <p class="tag">Le cadrage change avec la taille (règles <code>lod</code> du manifeste) : buste, tête puis pastille.</p></div>
+<div class="panel"><h2>Simulation : 12 joueurs simultanés <span class="badge b-engine">rendu moteur</span></h2>
+  <div class="row" style="margin-bottom:10px"><button id="allOk">Tous : bonne réponse</button><button id="allKo">Tous : mauvaise réponse</button><button id="reshuffle">Nouvelles configurations</button><span class="tag">Couleurs différentes par joueur, deux avatars de test seulement : en production, douze avatars distincts.</span></div>
+  <div class="players" id="players"></div>
+  <div class="metrics" id="metrics"></div></div>
+<div class="lab" style="grid-template-columns:1fr 1fr">
+  <div class="panel"><h2>Validation du manifeste</h2><ul class="report" id="report"></ul></div>
+  <div class="panel"><h2>Export</h2><p class="tag">Configuration transmise en partie (format compact) :</p><p><code id="wire"></code></p>
+    <p class="tag">Manifeste courant :</p><textarea id="manifestOut" readonly></textarea><div class="row" style="margin-top:8px"><button id="copyM">Copier le manifeste</button><button id="copyC">Copier la configuration</button><span class="tag" id="copyMsg"></span></div></div>
+</div>
+</section>
+
+<!-- ======================= MAQUETTES ======================= -->
+<style>
+.mock{display:grid;gap:18px}
+.screen{background:var(--s1);border-radius:22px;padding:18px;border:1px solid var(--s2)}
+.screen>h3{margin:0 0 4px;font-size:18px;font-weight:800}.screen>p.sub{margin:0 0 14px;color:var(--mu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chip{font-size:12px;background:var(--s2);border-radius:999px;padding:5px 11px}.chip.on{background:var(--pink);color:#160A1A;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.card{position:relative;background:var(--s2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c,#FF5C9A) 32%,transparent),transparent 70%),#12132a;overflow:hidden}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.card .info{padding:10px 12px 12px}.card .info b{font-size:15px}.card .info small{display:block;color:var(--mu)}
+.card .pill{position:absolute;top:8px;left:8px}.card .fav{position:absolute;top:8px;right:8px;background:#0008;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;color:var(--amber)}
+.card.locked .art>*{filter:saturate(.2) brightness(.55)}.card .lockline{font-size:12px;color:var(--amber);margin-top:6px}
+.bar{height:6px;border-radius:6px;background:var(--s3);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--violet))}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.custo{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,360px);gap:16px}
+@media (max-width:860px){.custo{grid-template-columns:1fr}}
+.bigview{background:radial-gradient(circle at 50% 40%,#2a1f4a,#12132a 70%);border-radius:18px;display:grid;place-items:center;padding:10px;position:relative}
+.light .bigview{background:radial-gradient(circle at 50% 40%,#fff,#ece4fb 70%)}
+.rail .grp{background:var(--s2);border-radius:14px;padding:10px 12px;margin-bottom:8px}.rail .grp b{font-size:13px}
+.slots{display:flex;gap:8px;margin-top:10px}.slot{flex:1;background:var(--s2);border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mu)}
+.strip{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.strip .x{background:var(--s2);border-radius:12px;padding:6px;text-align:center;font-size:11px}
+.lobby{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}@media (max-width:760px){.lobby{grid-template-columns:repeat(3,1fr)}}
+.seat{background:var(--s2);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.seat canvas,.re canvas,.lb canvas,.slot canvas{border-radius:50%;background:#12132a}
+.seat .ready{font-size:11px;font-weight:700;color:var(--ok)}.seat .ready.no{color:var(--mu)}.seat b{font-size:13px}
+.game{display:grid;grid-template-columns:1fr;gap:12px}
+.qcard{background:linear-gradient(135deg,#2a1f4a,#171930);border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center}
+.light .qcard{background:linear-gradient(135deg,#efe6ff,#fff)}
+.eq{display:flex;gap:4px;align-items:flex-end;height:48px}.eq i{width:8px;border-radius:3px;background:var(--pink);animation:eq 1s ease-in-out infinite}
+@keyframes eq{50%{transform:scaleY(.35)}}.eq i{transform-origin:bottom}
+.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media (max-width:760px){.answers{grid-template-columns:1fr 1fr}}
+.ans{background:var(--s2);border-radius:12px;padding:12px;font-weight:700}.ans.good{outline:2px solid var(--ok)}
+.reacts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}@media (max-width:760px){.reacts{grid-template-columns:repeat(3,1fr)}}
+.re{background:var(--s2);border-radius:14px;padding:6px;display:flex;flex-direction:column;align-items:center;font-size:12px}
+.re .pts{font-weight:800;color:var(--ok)}.re .pts.no{color:var(--bad)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;max-width:640px;margin:auto}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px}.step .blk{width:100%;border-radius:14px 14px 6px 6px;display:grid;place-items:center;font-size:28px;font-weight:800;color:#160A1A}
+.lb{margin-top:14px;display:grid;gap:6px}.lb .ln{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:12px;padding:6px 10px}.lb .ln b{flex:1}
+.profile{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.frame{border-radius:50%;padding:5px;background:conic-gradient(var(--pink),var(--violet),var(--cyan),var(--amber),var(--pink))}
+.frame>div{border-radius:50%;overflow:hidden;background:#12132a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.stats div{background:var(--s2);border-radius:12px;padding:8px;font-size:12px;color:var(--mu)}.stats b{display:block;font-size:18px;color:var(--tx)}
+.appbar{display:flex;align-items:center;gap:12px;background:var(--s2);border-radius:14px;padding:8px 12px}
+.appbar .logo{font-weight:800}.appbar .logo b{color:var(--pink)}
+.mini{border-radius:50%;overflow:hidden;background:#12132a;box-shadow:0 0 0 2px var(--pink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media (max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-mock">
+<div class="mock">
+  <div class="screen"><h3>Collection</h3><p class="sub">Galerie d'avatars : chaque carte est un personnage, pas une combinaison de pièces.</p>
+    <div class="chips"><span class="chip on">Tous</span><span class="chip">Possédés</span><span class="chip">À débloquer</span><span class="chip">★ Favoris</span><span class="chip">Nouveautés</span><span class="chip">Néon Origines</span><span class="chip">Scènes</span><span class="chip">Saison 1</span></div>
+    <div class="gallery" id="gallery"></div></div>
+
+  <div class="screen"><h3>Personnalisation</h3><p class="sub">Grand aperçu, options générées par le manifeste de l'avatar choisi, palettes harmonieuses, configurations favorites.</p>
+    <div class="custo"><div><div class="bigview" id="cBig"></div>
+      <div class="strip" id="cExpr"></div></div>
+      <div class="rail" id="cRail"></div></div></div>
+
+  <div class="screen"><h3>Salon · 12 joueurs</h3><p class="sub">Pastilles de 64 px, cadrage « tête ». La différence se lit d'abord par la silhouette et la couleur.</p><div class="lobby" id="lobby"></div></div>
+
+  <div class="screen"><h3>Scène de jeu · réactions</h3><p class="sub">Après la révélation : réaction dessinée de chaque avatar (planche d'expressions de test, 56 px).</p>
+    <div class="game"><div class="qcard"><div class="eq"><i style="height:30px"></i><i style="height:44px;animation-delay:.2s"></i><i style="height:22px;animation-delay:.4s"></i><i style="height:38px;animation-delay:.1s"></i><i style="height:28px;animation-delay:.3s"></i></div><div><div class="tag">Manche 4 / 10 · Opening</div><b style="font-size:20px">Quel anime ouvre sur ce titre ?</b></div></div>
+    <div class="answers"><div class="ans">Cowboy Bebop</div><div class="ans good">Neon Genesis Evangelion ✓</div><div class="ans">Trigun</div><div class="ans">FLCL</div></div>
+    <div class="reacts" id="reacts"></div></div></div>
+
+  <div class="two">
+    <div class="screen"><h3>Podium</h3><p class="sub">Fin de partie : cadrage buste à 128 px, pose de victoire prévue par avatar.</p><div class="podium" id="podium"></div><div class="lb" id="lb"></div></div>
+    <div class="screen"><h3>Profil joueur</h3><p class="sub">Cadre, titre et progression de collection.</p>
+      <div class="profile"><div class="frame"><div id="prof"></div></div><div><b style="font-size:22px">Iozyris</b><div class="tag">« Oreille absolue » · cadre Arc-en-néon</div><div class="bar" style="max-width:320px"><i style="width:42%"></i></div><div class="tag">Collection : 5 / 12 avatars · 23 variantes</div></div></div>
+      <div class="stats"><div><b>187</b>parties</div><div><b>62 %</b>bonnes réponses</div><div><b>14</b>série max</div><div><b>Opening</b>catégorie favorite</div></div>
+      <h3 style="margin:18px 0 8px;font-size:15px">Pastilles d'en-tête · 32 et 40 px</h3>
+      <div class="appbar"><span class="logo">Iozy<b>Test</b></span><span class="sp"></span><span class="tag">Salon #4821</span><div class="mini" id="chip40"></div><div class="mini" id="chip32"></div></div>
+      <div class="appbar" style="margin-top:8px;background:#F7F3FF;color:#1B1830"><span class="logo">Iozy<b>Test</b></span><span class="sp"></span><span style="font-size:12px;color:#5E5880">thème clair</span><div class="mini" id="chip40l"></div><div class="mini" id="chip32l"></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script>/*ENGINE*/</script>
+<script>
+(() => {
+  const CAT = /*CATALOG*/;
+  const REFS = /*REFS*/;
+  const A = IozyAvatar.renderer, M = IozyAvatar.manifest;
+  const $ = (s) => document.querySelector(s), el = (t, a = {}, ...k) => { const e = document.createElement(t); Object.assign(e, a); e.append(...k); return e; };
+  const ticker = new A.Ticker();
+  const avatars = {};
+  const files = {}; // imported avatars keep their blob URLs here
+  let cur = 'pulsar-headphones', cfg = { options: {}, expression: 'joy' }, unlockAll = false, animOn = true, inspecting = null;
+  let main, orig, sizeViews = [], players = [], mocks = [];
+  const pressed = (sel, attr, v) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === v));
+  const mulberry = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  // ——— tabs & theme ———
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { pressed('[data-tab]', 'tab', b.dataset.tab); document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab)); });
+  $('#theme').onclick = () => { const l = document.body.classList.toggle('light'); $('#theme').setAttribute('aria-pressed', l); };
+
+  function view(canvas, id, c, opts) { const v = new A.AvatarView(canvas, avatars[id], c, Object.assign({ ctx: { allUnlocked: unlockAll } }, opts)); ticker.add(v); return v; }
+  const cv = () => el('canvas');
+
+  // ——— LAB ———
+  function buildLab() {
+    const m = avatars[cur].manifest;
+    $('#avMeta').textContent = `${m.meta.name} · v${m.version} · ${m.status === 'test-asset' ? 'asset de test' : m.status} · ${m.meta.source}`;
+    pressed('#avatarPick button', 'id', cur);
+    // palettes
+    $('#palettes').replaceChildren(...(m.palettes || []).map(p => { const b = el('button', { textContent: p.label }); b.dataset.p = p.id; b.onclick = () => { cfg = { palette: p.id, options: {}, expression: cfg.expression }; refresh(); }; return b; }));
+    // options, generated from the manifest
+    const box = $('#opts'); box.replaceChildren();
+    for (const o of m.options) {
+      const wrap = el('div', { className: 'opt' });
+      const label = (m.zones[(o.zones || [])[0]] || {}).label || o.label || o.id;
+      if (o.type === 'color') {
+        const inp = el('input', { type: 'color', ariaLabel: label }); inp.dataset.opt = o.id;
+        inp.oninput = () => { cfg.options[o.id] = inp.value; refresh(true); };
+        wrap.append(el('label', {}, label, inp));
+        const sw = el('div', { className: 'sw' });
+        for (const s of o.swatches || []) { const b = el('button', { title: s, ariaLabel: `${label} ${s}` }); b.style.background = s; b.dataset.sw = o.id; b.dataset.v = s; b.onclick = () => { cfg.options[o.id] = s; refresh(true); }; sw.append(b); }
+        wrap.append(sw);
+      } else {
+        wrap.append(el('label', {}, o.label));
+        const sw = el('div', { className: 'row' });
+        for (const v of o.values) {
+          const locked = v.unlock && !unlockAll;
+          const b = el('button', { textContent: v.label, disabled: !!locked, title: locked ? `Débloqué par : ${v.unlock.type} ${v.unlock.id}` : '' });
+          b.dataset.var = o.id; b.dataset.v = v.id; b.onclick = () => { cfg.options[o.id] = v.id; refresh(true); };
+          sw.append(b);
+          if (locked) sw.append(el('span', { className: 'lock', textContent: `🔒 ${v.unlock.type === 'achievement' ? 'succès' : 'saison'}` }));
+        }
+        wrap.append(sw);
+      }
+      box.append(wrap);
+    }
+    // expressions: the five required ones, drawn or not
+    const ex = $('#exprs'); ex.replaceChildren();
+    const names = { neutral: 'Neutre', joy: 'Joie', laugh: 'Rire', surprise: 'Surprise', disappointment: 'Déception' };
+    for (const e of M.REQUIRED_EXPRESSIONS) {
+      const drawn = !!m.expressions[e];
+      const b = el('button', { textContent: names[e] + (drawn ? '' : ' (repli)') }); b.dataset.e = e; b.onclick = () => { cfg.expression = e; refresh(true); };
+      ex.append(b);
+    }
+    $('#exprNote').textContent = Object.keys(m.expressions).length < 2 ? 'Une seule illustration existe pour cet avatar : les autres expressions retombent sur Joie. Planche à produire (voir le dossier).' : 'Chaque expression est une illustration distincte, recolorée par le même moteur.';
+    // zone inspector
+    $('#zones').replaceChildren(...Object.entries(m.zones).map(([z, d]) => { const b = el('button', { textContent: d.label }); b.onmouseenter = b.onfocus = () => showZone(z); b.onmouseleave = b.onblur = () => showZone(null); return b; }));
+    // stage
+    const e = $('#cmpEdit'), o = $('#cmpOrig');
+    ticker.remove(main); ticker.remove(orig);
+    main = view(e, cur, cfg, { size: 400, framing: 'bust' in m.framing ? 'bust' : Object.keys(m.framing)[0], anim: animOn ? 'idle' : null });
+    orig = view(o, cur, { expression: cfg.expression }, { size: 400, framing: main.opts.framing, anim: animOn ? 'idle' : null });
+    orig.phase = main.phase;
+    // sizes
+    sizeViews.forEach(v => ticker.remove(v)); sizeViews = [];
+    for (const [id, cls] of [['#sizesD', 'd'], ['#sizesL', 'l']]) {
+      const row = $(id); row.replaceChildren();
+      for (const s of [32, 40, 128, 300]) { const c = cv(); row.append(el('div', { className: 'c' }, c, `${s} px`)); sizeViews.push(view(c, cur, cfg, { size: s, anim: animOn ? 'idle' : null })); }
+    }
+    refresh();
+  }
+  function refresh(keepPalette) {
+    const m = avatars[cur].manifest;
+    for (const v of [main, ...sizeViews]) { v.opts.ctx = { allUnlocked: unlockAll }; v.setConfig(cfg); }
+    orig.setConfig({ expression: cfg.expression });
+    const r = main.config;
+    document.querySelectorAll('#opts input[type=color]').forEach(i => i.value = r.options[i.dataset.opt]);
+    document.querySelectorAll('[data-sw]').forEach(b => b.setAttribute('aria-pressed', r.options[b.dataset.sw] === b.dataset.v.toLowerCase()));
+    document.querySelectorAll('[data-var]').forEach(b => b.setAttribute('aria-pressed', r.options[b.dataset.var] === b.dataset.v));
+    pressed('#exprs button', 'e', cfg.expression);
+    pressed('#palettes button', 'p', cfg.palette || '');
+    $('#wire').textContent = M.encode(r);
+    $('#manifestOut').value = JSON.stringify(m, null, 2);
+    const v = avatars[cur].validation;
+    const li = (cls, t) => el('li', { className: cls, textContent: t });
+    $('#report').replaceChildren(
+      ...(v.errors.length ? v.errors.map(x => li('e', '✖ ' + x)) : [li('o', '✔ aucune erreur de structure')]),
+      ...v.warnings.map(x => li('w', '⚠ ' + x)), ...v.missing.map(x => li('m', '◌ manquant : ' + x)), ...main.warnings.map(x => li('w', '⚠ configuration : ' + x)));
+  }
+  function showZone(z) {
+    inspecting = z;
+    const ov = $('#zoneOv'), av = avatars[cur], m = av.manifest;
+    main.opts.anim = orig.opts.anim = z || !animOn ? null : 'idle';
+    if (!z) { ov.width = 1; ov.getContext('2d').clearRect(0, 0, 1, 1); return; }
+    const fr = m.frames[m.expressions[main.config.expression].frame], [i, ch] = m.zones[z].map.split('.');
+    const t = av.tex[fr.zones[+i]], W = t.w, H = t.h, d = t.data.data, k = { r: 0, g: 1, b: 2 }[ch];
+    const img = new ImageData(W, H);
+    for (let p = 0; p < W * H; p++) { img.data[p * 4] = 79; img.data[p * 4 + 1] = 216; img.data[p * 4 + 2] = 232; img.data[p * 4 + 3] = d[p * 4 + k] * 0.8; }
+    const src = el('canvas', { width: W, height: H }); src.getContext('2d').putImageData(img, 0, 0);
+    // same framing maths as the main view, without animation
+    ov.width = main.el.width; ov.height = main.el.height;
+    const [x, y, w, h] = m.framing[main.opts.framing], side = Math.max(w, h), s = ov.width / side, c = ov.getContext('2d');
+    c.setTransform(s, 0, 0, s, ((side - w) / 2 - x) * s, ((side - h) / 2 - y) * s); c.drawImage(src, 0, 0);
+  }
+  document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { $('#stage').className = 'stage ' + b.dataset.bg; pressed('[data-bg]', 'bg', b.dataset.bg); });
+  $('#split').oninput = (e) => { const v = e.target.value; $('#stage').style.setProperty('--split', v + '%'); $('#splitLine').style.display = v > 0 && v < 100 ? 'block' : 'none'; $('#splitV').textContent = v == 0 ? 'après' : v == 100 ? 'avant (dessin original)' : `${v} % avant`; };
+  $('#anim').onclick = () => { animOn = !animOn; $('#anim').setAttribute('aria-pressed', animOn); [main, orig, ...sizeViews].forEach(v => v.opts.anim = animOn ? 'idle' : null); };
+  document.querySelectorAll('[data-react]').forEach(b => b.onclick = () => { [main, orig, ...sizeViews].forEach(v => v.play(b.dataset.react)); });
+  $('#reset').onclick = () => { cfg = { options: {}, expression: cfg.expression }; refresh(); };
+  $('#unlock').onclick = () => { unlockAll = !unlockAll; $('#unlock').setAttribute('aria-pressed', unlockAll); buildLab(); };
+  $('#rand').onclick = () => {
+    // harmonious random: one hue family for hair/tip/led, complementary accent for the outfit, skin from the full range
+    const m = avatars[cur].manifest, r = mulberry(Date.now() & 0xffff), hsl = (h, s, l) => { const f = (n) => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+    const h = r() * 360, o = {};
+    for (const op of m.options) if (op.type === 'color') {
+      if (op.id === 'skin') o.skin = op.swatches ? op.swatches[Math.floor(r() * op.swatches.length)] : op.default;
+      else if (op.id === 'hair') o.hair = hsl(h, 0.55, 0.45 + r() * 0.4);
+      else if (op.id === 'tip' || op.id === 'led') o[op.id] = hsl((h + 25) % 360, 0.9, 0.62);
+      else if (op.id === 'iris') o.iris = hsl((h + 160) % 360, 0.5, 0.4);
+      else o[op.id] = hsl((h + 180 + r() * 40) % 360, 0.35, 0.18 + r() * 0.2);
+    }
+    cfg = { options: o, expression: cfg.expression }; refresh();
+  };
+  $('#copyM').onclick = async () => { try { await navigator.clipboard.writeText($('#manifestOut').value); $('#copyMsg').textContent = 'Manifeste copié'; } catch { $('#copyMsg').textContent = 'Copie refusée par le navigateur'; } };
+  $('#copyC').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(main.config)); $('#copyMsg').textContent = 'Configuration copiée'; } catch { $('#copyMsg').textContent = 'Copie refusée par le navigateur'; } };
+  $('#imp').onchange = async (e) => {
+    const fl = [...e.target.files]; const mf = fl.find(f => f.name.endsWith('.json'));
+    if (!mf) { $('#avMeta').textContent = 'Import : il manque manifest.json.'; return; }
+    try {
+      const man = JSON.parse(await mf.text()); const map = {};
+      for (const f of fl) if (f !== mf) map[f.name] = URL.createObjectURL(f);
+      const v = M.validate(man, new Set(Object.keys(map)));
+      if (v.errors.length || v.missing.some(x => x.startsWith('texture'))) { $('#report').replaceChildren(...[...v.errors, ...v.missing].map(x => el('li', { className: 'e', textContent: x }))); $('#avMeta').textContent = `Import refusé : ${man.id || '?'} (voir la validation).`; return; }
+      avatars[man.id] = await A.loadAvatar(man, map); files[man.id] = map; addPick(man.id); cur = man.id; cfg = { options: {}, expression: 'joy' }; buildLab();
+    } catch (err) { $('#avMeta').textContent = 'Import : ' + err.message; }
+  };
+  function addPick(id) { const b = el('button', { textContent: avatars[id].manifest.meta.name }); b.dataset.id = id; b.onclick = () => { cur = id; cfg = { options: {}, expression: 'joy' }; buildLab(); }; $('#avatarPick').append(b); }
+
+  // 12 players
+  function buildPlayers(seed) {
+    players.forEach(v => ticker.remove(v)); players = [];
+    const r = mulberry(seed), names = ['Iozyris', 'Mika', 'Sol', 'Nova', 'Kenji', 'Lou', 'Ama', 'Rex', 'Yuki', 'Zoé', 'Bilal', 'Ines'];
+    const grid = $('#players'); grid.replaceChildren();
+    names.forEach((n, i) => {
+      const id = i % 3 === 2 ? 'pulsar-headband' : 'pulsar-headphones', m = avatars[id].manifest;
+      const o = {}; for (const op of m.options) if (op.type === 'color' && op.swatches) o[op.id] = op.swatches[Math.floor(r() * op.swatches.length)];
+      const ex = Object.keys(m.expressions); const c = cv();
+      grid.append(el('div', { className: 'pl' }, c, n));
+      players.push(view(c, id, { options: o, expression: ex[Math.floor(r() * ex.length)] }, { size: 64 }));
+    });
+  }
+  $('#allOk').onclick = () => players.forEach((v, i) => setTimeout(() => { v.setConfig(Object.assign({}, v.config, { expression: 'laugh' })); v.play('correct'); }, i * 40));
+  $('#allKo').onclick = () => players.forEach((v, i) => setTimeout(() => { v.setConfig(Object.assign({}, v.config, { expression: 'disappointment' })); v.play('wrong'); }, i * 40));
+  $('#reshuffle').onclick = () => buildPlayers(Date.now() & 0xffff);
+  setInterval(() => {
+    let bytes = 0, bakes = 0, bakeMs = 0;
+    for (const a of Object.values(avatars)) for (const c of a.cache.values()) { bakes++; bakeMs = Math.max(bakeMs, c.bakeMs || 0); for (const mp of c.mips) bytes += mp.width * mp.height * 4; }
+    const met = (k, v) => el('div', { className: 'metric' }, el('b', { textContent: v }), k);
+    $('#metrics').replaceChildren(met('vues animées', ticker.stats.views), met('coût de dessin / image', ticker.stats.frameMs.toFixed(2) + ' ms'), met('recolorations en cache', bakes), met('recoloration la plus lente', bakeMs.toFixed(1) + ' ms'), met('mémoire bitmaps (cache)', (bytes / 1048576).toFixed(1) + ' Mo'));
+  }, 600);
+
+  // ——— MAQUETTES ———
+  function buildMocks() {
+    mocks.forEach(v => ticker.remove(v)); mocks = [];
+    const mk = (id, c, o) => { const k = cv(); mocks.push(view(k, id, c, o)); return k; };
+    const H = 'pulsar-headphones', B = 'pulsar-headband';
+    // gallery
+    const card = (o) => {
+      const art = el('div', { className: 'art' }); art.style.setProperty('--c', o.c);
+      if (o.engine) art.append(mk(H, o.engine, { size: 190, framing: 'bust' }));
+      else if (o.ref) art.append(el('img', { src: REFS[o.ref], alt: `Illustration de référence ${o.name}` }));
+      else art.append(el('div', { style: 'font-size:46px;opacity:.6', textContent: o.icon }));
+      const c = el('div', { className: 'card' + (o.locked ? ' locked' : '') }, art,
+        el('span', { className: 'pill badge ' + (o.engine ? 'b-engine' : o.ref ? 'b-ref' : 'b-test') , textContent: o.engine ? 'rendu moteur' : o.ref ? 'référence' : 'concept' }),
+        el('div', { className: 'info' }, el('b', { textContent: o.name }), el('small', { textContent: o.tag }),
+          el('div', { className: 'dots' }, ...o.pal.map(p => { const i = el('i'); i.style.background = p; return i; })),
+          o.locked ? el('div', { className: 'lockline', textContent: '🔒 ' + o.locked }) : el('div', { className: 'bar' }, (() => { const i = el('i'); i.style.width = o.prog + '%'; return i; })())));
+      if (o.fav) c.append(el('span', { className: 'fav', textContent: '★' }));
+      return c;
+    };
+    $('#gallery').replaceChildren(...[
+      { name: 'Pulsar', tag: 'Pop électro · casque studio', engine: {}, pal: ['#d789a7', '#f55e9b', '#2f1f36'], prog: 70, fav: true, c: '#FF5C9A' },
+      { name: 'Groove', tag: 'Hip-hop · casquette, lunettes, créoles', ref: 'groove', pal: ['#4fd8e8', '#ffcf5c', '#20233f'], prog: 25, c: '#4FD8E8' },
+      { name: 'Encre vive', tag: 'Rock indé · veste, pendentif', ref: 'encre-vive', pal: ['#ffcf5c', '#3a2a2e', '#c0563e'], prog: 10, c: '#FFCF5C' },
+      { name: 'Souffle', tag: 'Cosy · casque blanc, pétales', ref: 'souffle', pal: ['#f2eaf7', '#ffcf5c', '#a993ff'], locked: 'Gagner 10 manches « Ballade »', c: '#A993FF' },
+      { name: 'RétroWave', tag: 'Synthwave · étoile, néon', ref: 'retrowave', pal: ['#3b2e78', '#ff5c9a', '#4fd8e8'], locked: 'Saison 1 · palier 12', c: '#A993FF' },
+      { name: 'Circuit', tag: 'Futuriste · visière holographique', ref: 'circuit', pal: ['#a993ff', '#ff5c9a', '#efeaf7'], locked: 'Série de 15 bonnes réponses', c: '#FF5C9A' },
+      { name: 'Bastion', tag: 'Métal · silhouette massive, chaînes', icon: '🤘', pal: ['#20233f', '#c0563e', '#efeaf7'], locked: 'Concept : à illustrer', c: '#C0563E' },
+      { name: 'Orbit-7', tag: 'Robot DJ · écran-visage', icon: '🤖', pal: ['#4fd8e8', '#20233f', '#8fe388'], locked: 'Concept : à illustrer', c: '#8FE388' },
+    ].map(card));
+    // customisation mock
+    const big = mk(H, { palette: 'glacier' }, { size: 300, framing: 'bust' });
+    $('#cBig').replaceChildren(big, el('span', { className: 'badge b-engine', style: 'position:absolute;top:10px;left:10px', textContent: 'rendu moteur' }));
+    const bigView = mocks[mocks.length - 1];
+    const m = avatars[H].manifest;
+    const grp = (title, ...kids) => el('div', { className: 'grp' }, el('b', { textContent: title }), el('div', { className: 'row', style: 'margin-top:6px' }, ...kids));
+    const swb = (opt, s) => { const b = el('button', { ariaLabel: s, style: `width:24px;height:24px;padding:0;border-radius:50%;background:${s}` }); b.onclick = () => { const o = Object.assign({}, bigView.config.options, { [opt]: s }); bigView.setConfig({ options: o }); }; return b; };
+    $('#cRail').replaceChildren(
+      grp('Palette', ...m.palettes.map(p => { const b = el('button', { textContent: p.label }); b.onclick = () => bigView.setConfig({ palette: p.id }); return b; })),
+      grp('Peau (toujours libre)', ...m.options.find(o => o.id === 'skin').swatches.map(s => swb('skin', s))),
+      grp('Cheveux', ...m.options.find(o => o.id === 'hair').swatches.map(s => swb('hair', s))),
+      grp('Casque', ...m.options.find(o => o.id === 'headset').swatches.map(s => swb('headset', s))),
+      grp('Motif lumineux', ...m.options.find(o => o.id === 'ledMotif').values.map(v => { const b = el('button', { textContent: v.label.replace(' (dessin original)', '') + (v.unlock ? ' 🔒' : '') }); b.onclick = () => bigView.setConfig({ options: Object.assign({}, bigView.config.options, { ledMotif: v.id }) }); return b; })),
+      grp('Actions', el('button', { textContent: '🎲 Aléatoire', onclick: () => $('#rand').click() }), el('button', { textContent: 'Avant / après', onclick: () => { document.querySelector('[data-tab=lab]').click(); } }), el('button', { textContent: 'Réinitialiser', onclick: () => bigView.setConfig({}) })),
+      el('div', { className: 'slots' }, ...['origin', 'glacier', 'ambre'].map((p, i) => el('div', { className: 'slot' }, mk(H, { palette: p }, { size: 56, anim: null }), `Favori ${i + 1}`))),
+    );
+    // grand alias: unlock all in mocks so variants show
+    mocks.forEach(v => v.opts.ctx = { allUnlocked: true });
+    $('#cExpr').replaceChildren(...['joy', 'laugh', 'surprise', 'disappointment'].map(e => el('div', { className: 'x' }, mk(B, { palette: 'glacier', expression: e }, { size: 64 }), ({ joy: 'Joie', laugh: 'Rire', surprise: 'Surprise', disappointment: 'Déception' })[e])), el('div', { className: 'x', style: 'align-self:center;max-width:180px;text-align:left;color:var(--mu)' }, 'Aperçu des expressions : planche de test 96 px. En production, chaque avatar livre ses propres expressions.'));
+    // lobby
+    const names = ['Iozyris', 'Mika', 'Sol', 'Nova', 'Kenji', 'Lou', 'Ama', 'Rex', 'Yuki', 'Zoé', 'Bilal', 'Ines'];
+    const r = mulberry(7);
+    const rnd = (id) => { const mm = avatars[id].manifest, o = {}; for (const op of mm.options) if (op.type === 'color' && op.swatches) o[op.id] = op.swatches[Math.floor(r() * op.swatches.length)]; return o; };
+    $('#lobby').replaceChildren(...names.map((n, i) => { const id = i % 2 ? B : H; return el('div', { className: 'seat' }, mk(id, { options: rnd(id) }, { size: 64 }), el('b', { textContent: n }), el('span', { className: 'ready' + (i % 5 === 3 ? ' no' : ''), textContent: i % 5 === 3 ? 'en attente' : 'prêt' })); }));
+    // reactions
+    const res = [['Iozyris', true, 950], ['Mika', false, 0], ['Sol', true, 720], ['Nova', true, 610], ['Kenji', false, 0], ['Lou', true, 480]];
+    const reactViews = [];
+    $('#reacts').replaceChildren(...res.map(([n, ok, pts]) => { const c = mk(B, { options: rnd(B), expression: ok ? (pts > 700 ? 'laugh' : 'joy') : (pts === 0 && n === 'Kenji' ? 'surprise' : 'disappointment') }, { size: 56 }); reactViews.push([mocks[mocks.length - 1], ok]); return el('div', { className: 're' }, c, el('b', { textContent: n }), el('span', { className: 'pts' + (ok ? '' : ' no'), textContent: ok ? `+${pts}` : '+0' })); }));
+    setInterval(() => reactViews.forEach(([v, ok], i) => setTimeout(() => v.play(ok ? 'correct' : 'wrong'), i * 90)), 3200);
+    // podium + leaderboard
+    const step = (n, place, h, col, pal) => el('div', { className: 'step' }, mk(H, { palette: pal }, { size: place === 1 ? 128 : 104, framing: 'bust' }), el('b', { textContent: n }), el('div', { className: 'blk', style: `height:${h}px;background:${col}`, textContent: place }));
+    $('#podium').replaceChildren(step('Sol', 2, 70, 'var(--cyan)', 'menthe'), step('Iozyris', 1, 100, 'var(--pink)', 'origin'), step('Nova', 3, 52, 'var(--amber)', 'ambre'));
+    $('#lb').replaceChildren(...[['4', 'Lou', '3 120'], ['5', 'Mika', '2 870'], ['6', 'Kenji', '2 410']].map(([p, n, s]) => el('div', { className: 'ln' }, el('span', { className: 'tag', textContent: p }), mk(B, { options: rnd(B), expression: 'joy' }, { size: 40 }), el('b', { textContent: n }), el('span', { textContent: s }))));
+    // profile + chips
+    $('#prof').replaceChildren(mk(H, {}, { size: 128 }));
+    $('#chip40').replaceChildren(mk(H, {}, { size: 40 })); $('#chip32').replaceChildren(mk(B, {}, { size: 32 }));
+    $('#chip40l').replaceChildren(mk(H, { palette: 'ambre' }, { size: 40 })); $('#chip32l').replaceChildren(mk(B, { palette: 'ambre' }, { size: 32 }));
+  }
+
+  (async () => {
+    for (const [id, a] of Object.entries(CAT)) { avatars[id] = await A.loadAvatar(a.manifest, a.files); addPick(id); }
+    buildLab(); buildPlayers(42); buildMocks();
+    if (location.hash === '#maquettes') document.querySelector('[data-tab=mock]').click();
+    document.documentElement.dataset.ready = '1';
+  })().catch(e => { document.body.prepend(el('pre', { style: 'color:#FF8A8A;padding:20px', textContent: e.stack })); });
+})();
+</script>
+</body>
+</html>

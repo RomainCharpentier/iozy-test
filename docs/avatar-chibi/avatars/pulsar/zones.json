@@ -1,0 +1,10 @@
+{
+  "outfit": "studio",
+  "zones": {
+    "dominant": ["#63c5cc", "#65cfd6", "#4b879a"],
+    "skin": ["#fbd6c7", "#ce9da6"],
+    "outfitMain": ["#404569", "#3d3453"],
+    "accent": ["#ed6b9e", "#b16284", "#764a66"],
+    "light": ["#e1e2e8"]
+  }
+}

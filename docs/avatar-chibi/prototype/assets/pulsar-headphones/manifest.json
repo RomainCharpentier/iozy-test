@@ -1,0 +1,372 @@
+{
+  "schema": "iozytest.avatar/3",
+  "id": "pulsar-headphones",
+  "version": "0.1.0",
+  "status": "test-asset",
+  "meta": {
+    "name": "Pulsar",
+    "family": "pulsar",
+    "collection": "neon-origins",
+    "tags": [
+      "pop",
+      "électro"
+    ],
+    "source": "Référence Pulsar 01 (raster 300 px). Asset de TEST : détourage et masques automatiques, à remplacer par la livraison de production."
+  },
+  "rarity": "core",
+  "unlock": {
+    "type": "default"
+  },
+  "canvas": {
+    "width": 300,
+    "height": 268
+  },
+  "textures": {
+    "base": "portrait.png",
+    "zonesA": "portrait-zones-a.png",
+    "zonesB": "portrait-zones-b.png",
+    "platePatch": "portrait-plate-patch.png",
+    "zonesC": "portrait-zones-c.png"
+  },
+  "frames": {
+    "main": {
+      "base": "base",
+      "zones": [
+        "zonesA",
+        "zonesB",
+        "zonesC"
+      ]
+    }
+  },
+  "zones": {
+    "hair": {
+      "label": "Cheveux",
+      "map": "0.r",
+      "source": "#da8eab"
+    },
+    "tip": {
+      "label": "Pointes",
+      "map": "2.r",
+      "source": "#f55e9b"
+    },
+    "skin": {
+      "label": "Peau",
+      "map": "0.g",
+      "source": "#e3826d",
+      "keepValue": 0.15
+    },
+    "outfit": {
+      "label": "Sweat",
+      "map": "0.b",
+      "source": "#2a1f36",
+      "keepValue": 0.35
+    },
+    "accessory": {
+      "label": "Casque",
+      "map": "1.r",
+      "source": "#2e1e35",
+      "keepValue": 0.35
+    },
+    "iris": {
+      "label": "Iris",
+      "map": "1.g",
+      "source": "#7a3154"
+    },
+    "led": {
+      "label": "Lumière du casque",
+      "map": "1.b",
+      "source": "#f25ba5"
+    }
+  },
+  "options": [
+    {
+      "id": "skin",
+      "type": "color",
+      "zones": [
+        "skin"
+      ],
+      "default": "#e3826d",
+      "free": true,
+      "swatches": [
+        "#f6d3bd",
+        "#eab08f",
+        "#e3826d",
+        "#c47a56",
+        "#9a5a3c",
+        "#6e3d29",
+        "#4a281c"
+      ]
+    },
+    {
+      "id": "hair",
+      "type": "color",
+      "zones": [
+        "hair"
+      ],
+      "default": "#da8eab",
+      "free": true,
+      "swatches": [
+        "#da8eab",
+        "#f2eaf7",
+        "#a993ff",
+        "#4fd8e8",
+        "#ffcf5c",
+        "#3a2a2e",
+        "#c0563e"
+      ]
+    },
+    {
+      "id": "tip",
+      "type": "color",
+      "zones": [
+        "tip"
+      ],
+      "default": "#f55e9b",
+      "free": true,
+      "linkable": "hair",
+      "swatches": [
+        "#f55e9b",
+        "#a993ff",
+        "#4fd8e8",
+        "#ffcf5c",
+        "#8fe388"
+      ]
+    },
+    {
+      "id": "iris",
+      "type": "color",
+      "zones": [
+        "iris"
+      ],
+      "default": "#7a3154",
+      "free": true
+    },
+    {
+      "id": "outfit",
+      "type": "color",
+      "zones": [
+        "outfit"
+      ],
+      "default": "#2a1f36",
+      "free": true,
+      "swatches": [
+        "#2a1f36",
+        "#20233f",
+        "#3b2e78",
+        "#5a1f3a",
+        "#1f3d3a"
+      ]
+    },
+    {
+      "id": "headset",
+      "type": "color",
+      "zones": [
+        "accessory"
+      ],
+      "default": "#2e1e35",
+      "free": true,
+      "swatches": [
+        "#2e1e35",
+        "#efeaf7",
+        "#ff5c9a",
+        "#4fd8e8",
+        "#ffcf5c"
+      ]
+    },
+    {
+      "id": "led",
+      "type": "color",
+      "zones": [
+        "led"
+      ],
+      "default": "#f25ba5",
+      "free": true,
+      "effectColor": "led"
+    },
+    {
+      "id": "ledMotif",
+      "type": "variant",
+      "label": "Motif lumineux",
+      "default": "baked",
+      "values": [
+        {
+          "id": "baked",
+          "label": "Égaliseur (dessin original)"
+        },
+        {
+          "id": "bars",
+          "label": "Égaliseur animé",
+          "patch": "platePatch",
+          "effect": {
+            "type": "led",
+            "motif": "bars"
+          },
+          "patchZone": "accessory"
+        },
+        {
+          "id": "wave",
+          "label": "Onde",
+          "patch": "platePatch",
+          "effect": {
+            "type": "led",
+            "motif": "wave"
+          },
+          "unlock": {
+            "type": "achievement",
+            "id": "streak-5"
+          },
+          "patchZone": "accessory"
+        },
+        {
+          "id": "heart",
+          "label": "Cœur",
+          "patch": "platePatch",
+          "effect": {
+            "type": "led",
+            "motif": "heart"
+          },
+          "unlock": {
+            "type": "season",
+            "id": "s1-valentine"
+          },
+          "patchZone": "accessory"
+        },
+        {
+          "id": "off",
+          "label": "Éteint",
+          "patch": "platePatch",
+          "patchZone": "accessory"
+        }
+      ]
+    }
+  ],
+  "palettes": [
+    {
+      "id": "origin",
+      "label": "Origine",
+      "values": {}
+    },
+    {
+      "id": "glacier",
+      "label": "Glacier",
+      "values": {
+        "skin": "#6e3d29",
+        "hair": "#f2eaf7",
+        "tip": "#4fd8e8",
+        "iris": "#c9822b",
+        "outfit": "#3b2e78",
+        "headset": "#efeaf7",
+        "led": "#4fd8e8"
+      }
+    },
+    {
+      "id": "ambre",
+      "label": "Ambre",
+      "values": {
+        "skin": "#f6d3bd",
+        "hair": "#3a2a2e",
+        "tip": "#a993ff",
+        "iris": "#2f6b78",
+        "outfit": "#5a1f3a",
+        "headset": "#ffcf5c",
+        "led": "#ffcf5c"
+      }
+    },
+    {
+      "id": "menthe",
+      "label": "Menthe",
+      "values": {
+        "skin": "#c47a56",
+        "hair": "#8fe388",
+        "tip": "#4fd8e8",
+        "iris": "#3e7d5a",
+        "outfit": "#1f3d3a",
+        "headset": "#20233f",
+        "led": "#8fe388"
+      }
+    }
+  ],
+  "effects": {
+    "led": {
+      "type": "led",
+      "ellipse": {
+        "cx": 107.3,
+        "cy": 166.7,
+        "rx": 21.3,
+        "ry": 25.0,
+        "rot": -14
+      },
+      "colorZone": "led"
+    }
+  },
+  "expressions": {
+    "joy": {
+      "frame": "main"
+    }
+  },
+  "expressionFallback": {
+    "neutral": "joy",
+    "laugh": "joy",
+    "surprise": "joy",
+    "disappointment": "joy"
+  },
+  "animations": {
+    "idle": {
+      "breath": {
+        "amp": 0.012,
+        "period": 4.2
+      },
+      "sway": {
+        "deg": 0.8,
+        "period": 5.6
+      }
+    },
+    "correct": {
+      "type": "hop",
+      "height": 0.07,
+      "duration": 0.65
+    },
+    "wrong": {
+      "type": "shake",
+      "amp": 0.02,
+      "duration": 0.5
+    },
+    "blink": {
+      "frame": "blink"
+    }
+  },
+  "framing": {
+    "bust": [
+      0,
+      0,
+      300,
+      268
+    ],
+    "head": [
+      118,
+      22,
+      176,
+      176
+    ],
+    "chip": [
+      140,
+      66,
+      118,
+      118
+    ]
+  },
+  "lod": [
+    {
+      "maxSize": 72,
+      "framing": "chip"
+    },
+    {
+      "maxSize": 160,
+      "framing": "head"
+    },
+    {
+      "maxSize": 100000,
+      "framing": "bust"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "size": [
+    300,
+    268
+  ],
+  "sources": {
+    "hair": "#da8eab",
+    "tip": "#f55e9b",
+    "skin": "#e3826d",
+    "outfit": "#2a1f36",
+    "accessory": "#2e1e35",
+    "iris": "#7a3154",
+    "led": "#f25ba5"
+  },
+  "plate": {
+    "cx": 107.3,
+    "cy": 166.7,
+    "rx": 21.3,
+    "ry": 25.0,
+    "rot": -14
+  }
+}

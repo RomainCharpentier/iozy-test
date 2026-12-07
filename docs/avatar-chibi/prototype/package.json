@@ -1,0 +1,10 @@
+{
+  "name": "iozytest-avatar-raster-v3",
+  "private": true,
+  "description": "Prototype : collection d'avatars raster recolorés par masques (OKLab), piloté par manifeste",
+  "scripts": {
+    "assets:test": "python3 -I tools/make_test_asset.py ../../avatar-pulsar/references assets",
+    "test": "node --test test/engine.test.js",
+    "lab": "node lab/build.js"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "$comment": "Examples of player avatar configuration: stored shape, wire format, API and tolerant resolution cases.",
+  "stored": {
+    "playerId": "player_8f2c",
+    "active": {
+      "avatar": "pulsar",
+      "avatarVersion": "1.0.0",
+      "outfit": "studio",
+      "palette": "glacier",
+      "skin": "#8a5a44",
+      "identity": { "hair": null, "eyes": "#c9822b" },
+      "variants": { "ledMotif": "wave" },
+      "presentation": { "frame": "neon-arc", "title": "perfect-pitch", "cardBackground": "studio-default" }
+    },
+    "favorites": [
+      { "slot": 1, "avatar": "pulsar", "outfit": "studio", "palette": "aurora", "skin": "#8a5a44", "identity": {}, "variants": { "ledMotif": "equalizer" } },
+      { "slot": 2, "avatar": "groove", "outfit": "street", "palette": "origin", "skin": "#8a5a44", "identity": {}, "variants": {} }
+    ],
+    "updatedAt": "2026-12-07T10:15:00Z"
+  },
+  "wire": {
+    "format": "<avatar>@<version>/<outfit>/<palette>|<key>=<value>,...",
+    "rules": [
+      "Hex colours without '#', lowercase",
+      "Keys: skin, hair, eyes, then variant ids in manifest order",
+      "Omitted key = manifest default",
+      "Max 160 bytes"
+    ],
+    "examples": [
+      "pulsar@1.0.0/studio/glacier|skin=8a5a44,eyes=c9822b,ledMotif=wave",
+      "pulsar@1.0.0/studio/origin|",
+      "orbit-7@1.2.0/booth/neon|ledMotif=off"
+    ]
+  },
+  "api": {
+    "getCollection": {
+      "request": "GET /api/avatars/collection",
+      "response": {
+        "catalogVersion": "2026.12.1",
+        "owned": [
+          { "avatar": "pulsar", "outfits": { "studio": { "palettes": ["origin", "glacier"], "variants": { "ledMotif": ["equalizer", "wave", "off"] } } } }
+        ],
+        "progress": [
+          { "unlock": "pulsar/studio/aurora", "condition": "pulsar-wins-10", "current": 7, "target": 10 }
+        ]
+      }
+    },
+    "updateActive": {
+      "request": "PUT /api/avatars/active",
+      "body": { "avatar": "pulsar", "outfit": "studio", "palette": "glacier", "skin": "#8a5a44", "identity": { "eyes": "#c9822b" }, "variants": { "ledMotif": "wave" } },
+      "responses": {
+        "200": { "active": "…same shape as stored.active…", "wire": "pulsar@1.0.0/studio/glacier|skin=8a5a44,eyes=c9822b,ledMotif=wave" },
+        "403": { "error": "AVATAR_ITEM_LOCKED", "item": "pulsar/studio/midnight-sakura", "unlock": { "type": "season", "season": "2027-s1", "tier": 12 } },
+        "422": { "error": "AVATAR_CONFIG_INVALID", "field": "skin", "reason": "Expected #rrggbb" }
+      }
+    },
+    "lobbyJoin": {
+      "event": "lobby:player-joined",
+      "payload": { "playerId": "player_8f2c", "name": "Ioz", "avatar": "pulsar@1.0.0/studio/glacier|skin=8a5a44,eyes=c9822b,ledMotif=wave" },
+      "note": "Reactions are NOT sent: each client derives the pose from existing game events (answer result, round end, game end)."
+    }
+  },
+  "resolutionCases": [
+    {
+      "case": "Palette removed from catalogue",
+      "input": "pulsar@1.0.0/studio/old-palette|skin=8a5a44",
+      "result": { "palette": "origin", "skin": "#8a5a44" },
+      "warnings": ["palette 'old-palette' unknown, fallback to default"]
+    },
+    {
+      "case": "Locked palette sent by an outdated client",
+      "input": "pulsar@1.0.0/studio/midnight-sakura|",
+      "result": { "palette": "origin" },
+      "warnings": ["palette 'midnight-sakura' locked for this player"]
+    },
+    {
+      "case": "Client knows an older avatar version",
+      "input": "pulsar@1.1.0/festival/origin|",
+      "clientKnows": "pulsar@1.0.0 (festival frames: neutral only)",
+      "result": { "outfit": "festival", "poses": "missing poses fall back to neutral" },
+      "warnings": ["avatar version newer than local catalogue"]
+    },
+    {
+      "case": "Unknown avatar",
+      "input": "nebula@1.0.0/default/origin|",
+      "result": { "avatar": "default-placeholder" },
+      "warnings": ["avatar 'nebula' unknown, showing placeholder silhouette"]
+    },
+    {
+      "case": "Legacy v1 colour roles",
+      "input": { "legacy": { "skin": "#8a5a44", "hair": "#3a2a2e", "iris": "#c9822b", "outfit": "#3b2e78", "accessory": "#ff5c9a" } },
+      "result": { "avatar": "pulsar", "outfit": "studio", "palette": "origin", "skin": "#8a5a44", "identity": { "hair": "#3a2a2e", "eyes": "#c9822b" } },
+      "warnings": ["legacy outfit/accessory colours dropped: outfit zones are palette-only"]
+    }
+  ]
+}
