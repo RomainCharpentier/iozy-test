@@ -16,12 +16,14 @@ import {
   PSEUDO_MAX,
   type AccountError,
   type AccountProgress,
+  type ChibiChoice,
   type LookSlot,
 } from '@/services/accountService'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ProgressSection from '@/pages/ProfilePage/ui/ProgressSection'
 import DecorWorkshop from '@/pages/ProfilePage/ui/DecorWorkshop'
+import ChibiPicker from '@/pages/ProfilePage/ui/ChibiPicker'
 import CharacterWorkshop from '@/pages/ProfilePage/ui/CharacterWorkshop'
 import {
   DEFAULT_CHARACTER,
@@ -81,8 +83,8 @@ function AccountForm() {
       <p className={styles.pitch} data-testid="account-pitch">
         Sans compte, tu joues avec l’avatar « Invité », le même pour tous. Avec un compte, tu
         composes ton personnage et chaque partie rapporte de l’expérience : monte de niveau,
-        décroche des succès et débloque coiffures, tenues, accessoires, compagnons, cris de
-        victoire et titres.
+        décroche des succès et débloque coiffures, tenues, accessoires, compagnons, cris de victoire
+        et titres.
       </p>
       <div className={styles.modes} role="tablist" aria-label="Compte">
         <button
@@ -202,6 +204,14 @@ export default function ProfilePage() {
     }
   }
 
+  const pickChibi = async (chibi: ChibiChoice | null) => {
+    try {
+      await update({ look: { chibi } })
+    } catch (caught) {
+      toast.error(accountErrorOf(caught).message)
+    }
+  }
+
   const signOut = async () => {
     try {
       await logout()
@@ -225,6 +235,7 @@ export default function ProfilePage() {
             accessory: null,
             title: null,
             character: myCharacter,
+            chibi: account?.look?.chibi ?? null,
           }}
         />
         <div>
@@ -249,6 +260,20 @@ export default function ProfilePage() {
           </button>
         )}
       </header>
+
+      {account && progress?.chibi && (
+        <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-chibi">
+          <SectionHeader
+            title={<span id="profile-chibi">Ton avatar chibi</span>}
+            subtitle="En test : il remplace ton personnage partout où tu t’affiches. Images de travail, pas les illustrations finales."
+          />
+          <ChibiPicker
+            catalog={progress.chibi}
+            current={account.look?.chibi ?? null}
+            onPick={pickChibi}
+          />
+        </section>
+      )}
 
       {account && progress?.character && (
         <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-character">

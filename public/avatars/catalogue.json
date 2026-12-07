@@ -1,0 +1,31 @@
+{
+  "schema": "iozytest.avatar-catalogue/1",
+  "version": "2026-12-07",
+  "starter": {
+    "avatars": [
+      "pulsar",
+      "groove",
+      "orbit-7"
+    ]
+  },
+  "avatars": [
+    {
+      "id": "pulsar",
+      "version": "0.1.0",
+      "path": "pulsar/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "groove",
+      "version": "0.1.0",
+      "path": "groove/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "orbit-7",
+      "version": "0.1.0",
+      "path": "orbit-7/manifest.json",
+      "status": "test-assets"
+    }
+  ]
+}

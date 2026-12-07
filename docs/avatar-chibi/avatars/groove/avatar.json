@@ -1,0 +1,53 @@
+{
+  "name": "Groove",
+  "universe": "Hip-hop",
+  "outfit": "street",
+  "outfitName": "Street",
+  "zones": {
+    "dominant": [
+      "#fbb859"
+    ],
+    "skin": [
+      "#c8835e"
+    ],
+    "outfitMain": [
+      "#41385b",
+      "#463d61"
+    ],
+    "hair": [
+      "#523842",
+      "#72575e"
+    ],
+    "accent": [
+      "#b087cf",
+      "#715d97"
+    ],
+    "light": [
+      "#e9ddef",
+      "#c9add6"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "lagon",
+      "name": "Lagon",
+      "values": {
+        "dominant": "#4fd8e8",
+        "accent": "#ff5c9a"
+      }
+    },
+    {
+      "id": "menthe",
+      "name": "Menthe",
+      "values": {
+        "dominant": "#8fe388",
+        "accent": "#a993ff"
+      }
+    }
+  ]
+}

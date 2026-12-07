@@ -1,7 +1,7 @@
 """Cut-out and colour-zone masks for flat cel-shaded chibi frames (see docs/avatar-chibi/CHARTE-AVATARS.md).
 
 Usage: python tools/avatars/make_masks.py docs/avatar-chibi/avatars/pulsar [...]
-Reads <avatar>/zones.json ({"outfit", "zones": {zone: [seed hex, ...]}}) and the grey frames
+Reads <avatar>/avatar.json ({"outfit", "zones": {zone: [seed hex, ...]}}) and the grey frames
 <avatar>/<outfit>/<pose>.png written by split_sheet.py. Writes, per pose:
   <pose>-cut.png       RGBA cut-out, edges cleaned of the grey background
   <pose>-zones-a.png   zone masks in R, G, B (alpha opaque: browsers premultiply alpha)
@@ -78,7 +78,7 @@ def save_masks(masks, path):
 
 def main(folders):
     for folder in map(Path, folders):
-        spec = json.loads((folder / 'zones.json').read_text(encoding='utf-8'))
+        spec = json.loads((folder / 'avatar.json').read_text(encoding='utf-8'))
         zones, out = spec['zones'], folder / spec['outfit']
         assert len(zones) <= 6, 'two mask textures hold six zones at most'
         order = list(zones)

@@ -1,6 +1,8 @@
 import { Flame } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/Troupe.module.scss'
 import Character from '@/components/character/Character'
+import ChibiView from '@/components/avatar/ChibiView'
+import { chibiPoseOf } from '@/lib/avatar/fromCharacter'
 import {
   catchphraseOf,
   characterOrGuest,
@@ -155,16 +157,29 @@ export default function Troupe({
                 {state.bubble}
               </span>
             )}
-            <Character
-              // La clé rejoue le saut à chaque trouvaille
-              key={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${live?.seq ?? 0}`}
-              spec={spec}
-              expression={state.expression}
-              pose={headsOnly ? 'repos' : state.pose}
-              crop={headsOnly ? 'tete' : 'corps'}
-              hop={found || Boolean(live)}
-              className={styles.body}
-            />
+            {player.look?.chibi ? (
+              <ChibiView
+                look={player.look.chibi}
+                pose={chibiPoseOf(state.expression)}
+                crop={headsOnly ? 'head' : 'full'}
+                motion={found || live ? 'hop' : state.tone === 'ko' ? 'shake' : 'breath'}
+                // même règle que la clé du personnage 2D : rejoue le mouvement à chaque trouvaille
+                motionKey={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${live?.seq ?? 0}`}
+                label=""
+                className={styles.body}
+              />
+            ) : (
+              <Character
+                // La clé rejoue le saut à chaque trouvaille
+                key={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${live?.seq ?? 0}`}
+                spec={spec}
+                expression={state.expression}
+                pose={headsOnly ? 'repos' : state.pose}
+                crop={headsOnly ? 'tete' : 'corps'}
+                hop={found || Boolean(live)}
+                className={styles.body}
+              />
+            )}
             <span className={styles.name}>
               {onFire && (
                 <span className={styles.fire} data-testid="troupe-fire">

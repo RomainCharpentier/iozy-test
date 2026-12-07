@@ -26,7 +26,7 @@ Chaque avatar a **une dominante et un accent pris dans la charte**, plus des neu
 | Fond de génération | gris uni `#808080` |
 
 - Cheveux, tenue et accessoires en **valeurs moyennes** (la recoloration a besoin de marge).
-- La peau n'est pas une couleur de charte : elle est libre et recolorée par le joueur.
+- La peau n'est pas une couleur de charte et **ne se modifie pas** : chaque avatar garde le teint dessiné (décision du 2026-12-07, trop complexe à gérer). La zone `skin` existe pour que les palettes ne la touchent jamais. La diversité vient de la collection : varier les teints d'un avatar à l'autre.
 - Le rouge et le vert du jeu (« juste », « faux ») ne servent pas de dominante.
 
 ## 3. Rendu
@@ -42,7 +42,7 @@ Chaque avatar a **une dominante et un accent pris dans la charte**, plus des neu
 
 1. ChatGPT : une planche des 3 poses côte à côte (bloc de la section 5), enregistrée dans `avatars/<id>/source/model-sheet.png` avec le prompt dans `PROMPTS.txt`. Les avatars suivants se génèrent dans la même conversation, pour garder le style.
 2. `python tools/avatars/split_sheet.py avatars/<id>:<tenue> [...]` : une image 1024 × 1536 par pose, même échelle pour toute la collection, pieds à y = 1490.
-3. `avatars/<id>/zones.json` : les couleurs peintes de chaque zone (teinte de base et teinte d'ombre).
+3. `avatars/<id>/avatar.json` : nom, univers, tenue, les couleurs peintes de chaque zone (teinte de base et teinte d'ombre) et les palettes proposées au joueur.
 4. `python tools/avatars/make_masks.py avatars/<id> [...]` : détourage (`<pose>-cut.png`), masques (`<pose>-zones-a|b.png`) et `zones.derived.json` (canal et couleur source de chaque zone, couverture).
 
 Les zones sont des **rôles de couleur** : deux parties peintes de la même couleur (les cheveux et les coques du casque de Pulsar) changent ensemble. Le trait n'est dans aucune zone, donc aucune palette ne le touche. Une palette qui inverse clair et sombre (tenue blanche ↔ marine) casse le rendu : les palettes gardent l'ordre des valeurs.

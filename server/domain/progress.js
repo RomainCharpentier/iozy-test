@@ -7,11 +7,13 @@
  *
  * Progress = { xp, games, wins, podiums, found, fastFinds, perfectGames, teamWins,
  *              bestMs, foundByCategory: { [thème]: n }, achievements: { [id]: date ISO } }
- * Look     = { bg, frame, accessory, title, character? } (ids du catalogue ; `character` :
- *            le personnage 2D, voir `character.js` ; absent = l'emoji du compte)
+ * Look     = { bg, frame, accessory, title, character?, chibi? } (ids du catalogue ; `character` :
+ *            le personnage 2D, voir `character.js` ; absent = l'emoji du compte ; `chibi` :
+ *            l'avatar chibi qui le remplace à l'affichage, voir `chibi.js`, derrière son drapeau)
  */
 
 import { CHARACTER, CHARACTER_SLOTS, DEFAULT_CHARACTER, findCharacterItem, normalizeCharacter, seededCharacter } from './character.js';
+import { checkChibi, chibiCatalogue, chibiEnabled, normalizeChibi } from './chibi.js';
 
 /** Une trouvaille « rapide » (succès Réflexes) et « éclair » */
 export const FAST_MS = 3000;
@@ -206,6 +208,13 @@ export function checkLook(requested, current, progress) {
     if (checked.character) look.character = checked.character;
     else delete look.character;
   }
+  if (requested.chibi !== undefined) {
+    if (!chibiEnabled()) return { error: 'Les avatars chibi ne sont pas encore ouverts.' };
+    const checked = checkChibi(requested.chibi);
+    if (checked.error) return checked;
+    if (checked.chibi) look.chibi = checked.chibi;
+    else delete look.chibi;
+  }
   return { look };
 }
 
@@ -244,7 +253,10 @@ export function toPublicLook(look, { seed } = {}) {
     title: title && title.id !== 'aucun' ? title.label : null,
     character: normalizeCharacter(full.character),
   };
-  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.accessory && !pub.title && !pub.character ? null : pub;
+  // absent sans chibi ; drapeau éteint : le chibi reste enregistré mais personne ne le voit
+  const chibi = chibiEnabled() ? normalizeChibi(full.chibi) : null;
+  if (chibi) pub.chibi = chibi;
+  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.accessory && !pub.title && !pub.character && !pub.chibi ? null : pub;
 }
 
 function categoriesOf(question) {
@@ -364,6 +376,8 @@ export function toPublicProgress(progressIn, look, { allUnlocked = false } = {})
     })),
     catalog: { base: slot('base'), bg: slot('bg'), frame: slot('frame'), accessory: slot('accessory'), title: slot('title') },
     character: Object.fromEntries(CHARACTER_SLOTS.map(name => [name, describe(CHARACTER[name])])),
-    look: { ...DEFAULT_LOOK, ...(look || {}), character: normalizeCharacter(look?.character) },
+    look: { ...DEFAULT_LOOK, ...(look || {}), character: normalizeCharacter(look?.character), chibi: chibiEnabled() ? normalizeChibi(look?.chibi) : null },
+    // null : drapeau éteint, le Profil ne propose pas de chibi
+    chibi: chibiEnabled() ? chibiCatalogue() : null,
   };
 }

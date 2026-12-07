@@ -82,7 +82,7 @@ server/domain/chibi.js               lit public/avatars/catalogue.json + manifes
 | # | Décision | Ma recommandation |
 |---|---|---|
 | 1 | Niveau de « kawaii » | Modéré : 2,5 à 3 têtes, pas d'oreilles d'animal par défaut (comme le kit). |
-| 2 | Retouches d'identité | Peau toujours libre ; cheveux et yeux libres ; zones de tenue seulement par palettes (comme le kit). |
+| 2 | Retouches d'identité | ~~Peau toujours libre~~ : abandonné le 2026-12-07, le teint est celui dessiné. Couleurs seulement par palettes. |
 | 3 | Collection de lancement | **Le trio d'abord** (Pulsar, Groove, Orbit-7), 1 tenue standard + 3 palettes chacun ; les 5 autres seulement après la validation artistique du trio. Sinon on produit 8 avatars avant de savoir si le pipeline tient l'identité. |
 | 4 | Canevas | Master 2048 × 3072 archivé, **sources servies en 1024 et 512** ; cuisson en 512 jusqu'à 160 px d'affichage. Le 1024 seul dépasse le budget (237 ms mesurés sur bureau). |
 | 5 | Animation | Poses + mouvements du moteur ; Rive/Spine reporté, champ `rig` réservé (comme le kit). |

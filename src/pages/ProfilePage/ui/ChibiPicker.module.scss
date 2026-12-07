@@ -1,0 +1,78 @@
+// Choix de l'avatar chibi : une rangée d'avatars, puis les palettes de celui choisi.
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  &[aria-busy='true'] {
+    cursor: progress;
+  }
+}
+
+.label {
+  margin: 0 0 var(--space-2);
+  font-family: var(--iozy-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--iozy-text);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--space-3);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface);
+  color: var(--iozy-text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--duration-pop, 150ms) var(--ease-out-soft, ease-out);
+
+  &:hover {
+    border-color: var(--iozy-line-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--iozy-accent);
+    box-shadow: inset 0 0 0 1px var(--iozy-accent);
+  }
+}
+
+.none {
+  justify-content: center;
+  text-align: center;
+}
+
+.noneText {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.tileName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.tileMeta {
+  color: var(--iozy-text-muted);
+  font-size: 0.75rem;
+}

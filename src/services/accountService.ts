@@ -11,6 +11,8 @@ export type {
   AccountProgress,
   Achievement,
   CatalogItem,
+  ChibiCatalogEntry,
+  ChibiChoice,
   GameAccount,
   LookChoice,
   LookSlot,

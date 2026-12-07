@@ -12,6 +12,8 @@ export interface PlayerLook {
   title: string | null // titre affiché sous le nom
   /** Le personnage 2D (ids des pièces) ; absent ou null = l'emoji du joueur */
   character?: CharacterSpec | null
+  /** L'avatar chibi : présent, il remplace le personnage 2D partout où le joueur s'affiche */
+  chibi?: { avatar: string; palette: string } | null
 }
 
 export interface Player {

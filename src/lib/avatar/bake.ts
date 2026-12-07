@@ -1,0 +1,121 @@
+// Chargement des manifestes et cuisson des avatars : une image recolorée par
+// (avatar, tenue, pose, couleurs), gardée en cache et partagée par toutes les vues.
+import {
+  parseMap,
+  resolveLook,
+  resolvePose,
+  type AvatarLook,
+  type AvatarManifest,
+  type Pose,
+} from '@/lib/avatar/manifest'
+import { recolor, zoneTransform, type Zone } from '@/lib/avatar/recolor'
+
+const ROOT = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/avatars`
+
+export interface CatalogueEntry {
+  id: string
+  version: string
+  path: string
+  status: string
+}
+
+const json = <T>(url: string): Promise<T> =>
+  fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`Avatar introuvable : ${url} (${r.status})`)
+    return r.json() as Promise<T>
+  })
+
+let catalogue: Promise<CatalogueEntry[]> | null = null
+export function loadCatalogue() {
+  catalogue ??= json<{ avatars: CatalogueEntry[] }>(`${ROOT}/catalogue.json`).then((c) => c.avatars)
+  return catalogue
+}
+
+const manifests = new Map<string, Promise<AvatarManifest>>()
+export function loadManifest(id: string) {
+  let m = manifests.get(id)
+  if (!m) {
+    m = json<AvatarManifest>(`${ROOT}/${id}/manifest.json`)
+    m.catch(() => manifests.delete(id))
+    manifests.set(id, m)
+  }
+  return m
+}
+
+const pixels = new Map<string, Promise<ImageData>>()
+/** Les pixels bruts d'une texture : sans gestion de couleur ni prémultiplication, sinon les masques bougent. */
+function loadPixels(url: string) {
+  let p = pixels.get(url)
+  if (!p) {
+    p = fetch(url)
+      .then((r) => {
+        if (!r.ok) throw new Error(`Texture introuvable : ${url}`)
+        return r.blob()
+      })
+      .then((b) => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }))
+      .then((bmp) => {
+        const c = new OffscreenCanvas(bmp.width, bmp.height)
+        const ctx = c.getContext('2d', { willReadFrequently: true })!
+        ctx.drawImage(bmp, 0, 0)
+        bmp.close()
+        return ctx.getImageData(0, 0, c.width, c.height)
+      })
+    p.catch(() => pixels.delete(url))
+    pixels.set(url, p)
+  }
+  return p
+}
+
+export const bakeStats = { bakes: 0, totalMs: 0, lastMs: 0 }
+
+// shortcut: cuisson sur le fil principal (6 à 45 ms par image 512) et cache sans limite ;
+// passer à un Worker et à un cache LRU si un salon public de 12 change souvent de palettes.
+const baked = new Map<string, Promise<ImageBitmap>>()
+
+/**
+ * L'image d'un joueur pour une pose (la pose dessinée la plus proche, aux couleurs de son look)
+ * et le cadrage de l'avatar (`full`, `head` : [x, y, largeur, hauteur] dans l'image).
+ */
+export async function bakeAvatar(look: AvatarLook, pose: Pose) {
+  const m = await loadManifest(look.avatar)
+  const { outfit, colors } = resolveLook(m, look)
+  const drawn = resolvePose(m, outfit, pose)
+  const key = `${m.id}@${m.version}/${outfit.id}/${drawn}|${Object.values(colors).join(',')}`
+  let p = baked.get(key)
+  if (!p) {
+    p = bake(m, outfit.frames[drawn]!, colors)
+    p.catch(() => baked.delete(key))
+    baked.set(key, p)
+  }
+  return { image: await p, framing: m.rendering.framing }
+}
+
+async function bake(
+  m: AvatarManifest,
+  frame: { base: string; zones: string[] },
+  colors: Record<string, string>
+) {
+  const dir = `${ROOT}/${m.id}`
+  const [base, ...masks] = await Promise.all(
+    [frame.base, ...frame.zones].map((f) => loadPixels(`${dir}/${f}`))
+  )
+  const start = performance.now()
+  const zones: Zone[] = []
+  for (const [id, z] of Object.entries(m.zones)) {
+    if (colors[id].toLowerCase() === z.source.toLowerCase()) continue // zone inchangée : rien à calculer
+    const { texture, channel } = parseMap(z.map)
+    if (!masks[texture]) continue
+    zones.push({
+      mask: masks[texture].data,
+      channel,
+      t: zoneTransform(z.source, colors[id], { keepValue: z.keepValue }),
+    })
+  }
+  const out = new ImageData(base.width, base.height)
+  recolor(base.data, zones, out.data)
+  const bitmap = await createImageBitmap(out)
+  bakeStats.bakes++
+  bakeStats.lastMs = performance.now() - start
+  bakeStats.totalMs += bakeStats.lastMs
+  return bitmap
+}

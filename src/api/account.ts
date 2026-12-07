@@ -52,7 +52,20 @@ export interface AccountProgress {
   catalog: Record<'base' | LookSlot, CatalogItem[]>
   /** Les pièces du personnage 2D, case par case */
   character: Record<CharacterSlot, CatalogItem[]>
-  look: LookChoice & { character: CharacterSpec | null }
+  look: LookChoice & { character: CharacterSpec | null; chibi: ChibiChoice | null }
+  /** Les avatars chibi proposés ; null : pas encore ouverts sur ce serveur */
+  chibi: ChibiCatalogEntry[] | null
+}
+
+export interface ChibiChoice {
+  avatar: string
+  palette: string
+}
+
+export interface ChibiCatalogEntry {
+  id: string
+  name: string
+  palettes: { id: string; name: string }[]
 }
 
 /** Ce qu'une partie a rapporté (`account:progress`, en fin de partie) */
@@ -68,7 +81,11 @@ export type AccountChange = {
   pseudo?: string
   avatar?: string
   /** Le personnage 2D, pièce par pièce */
-  look?: Partial<LookChoice> & { character?: Partial<CharacterSpec> | null }
+  look?: Partial<LookChoice> & {
+    character?: Partial<CharacterSpec> | null
+    /** null : revenir au personnage 2D */
+    chibi?: ChibiChoice | null
+  }
 }
 
 type AccountReply = { account: GameAccount }

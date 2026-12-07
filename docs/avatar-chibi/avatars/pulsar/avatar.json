@@ -1,0 +1,53 @@
+{
+  "name": "Pulsar",
+  "universe": "Pop-électro",
+  "outfit": "studio",
+  "outfitName": "Studio",
+  "zones": {
+    "dominant": [
+      "#63c5cc",
+      "#65cfd6",
+      "#4b879a"
+    ],
+    "skin": [
+      "#fbd6c7",
+      "#ce9da6"
+    ],
+    "outfitMain": [
+      "#404569",
+      "#3d3453"
+    ],
+    "accent": [
+      "#ed6b9e",
+      "#b16284",
+      "#764a66"
+    ],
+    "light": [
+      "#e1e2e8"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "aurore",
+      "name": "Aurore",
+      "values": {
+        "dominant": "#a993ff",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
+      "id": "neon",
+      "name": "Néon",
+      "values": {
+        "dominant": "#ff5c9a",
+        "accent": "#4fd8e8",
+        "outfitMain": "#3b3f6b"
+      }
+    }
+  ]
+}

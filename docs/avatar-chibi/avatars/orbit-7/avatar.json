@@ -1,0 +1,49 @@
+{
+  "name": "Orbit-7",
+  "universe": "Robot DJ",
+  "outfit": "booth",
+  "outfitName": "Cabine",
+  "zones": {
+    "dominant": [
+      "#aa8fe5",
+      "#8866bc"
+    ],
+    "accent": [
+      "#a8f5a8",
+      "#c2f5c8"
+    ],
+    "outfitMain": [
+      "#2e3045",
+      "#424160",
+      "#5d5579"
+    ],
+    "light": [
+      "#e5e2eb",
+      "#f0f0f4",
+      "#a5abb3"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "soleil",
+      "name": "Soleil",
+      "values": {
+        "dominant": "#ffcf5c",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
+      "id": "bonbon",
+      "name": "Bonbon",
+      "values": {
+        "dominant": "#ff5c9a",
+        "accent": "#a993ff"
+      }
+    }
+  ]
+}

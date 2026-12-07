@@ -1,0 +1,161 @@
+{
+  "schema": "iozytest.avatar/4",
+  "id": "pulsar",
+  "version": "0.1.0",
+  "status": "test-assets",
+  "meta": {
+    "name": {
+      "fr": "Pulsar"
+    },
+    "universe": "Pop-électro",
+    "createdAt": "2026-12-07"
+  },
+  "unlock": {
+    "type": "starter"
+  },
+  "rendering": {
+    "canvas": {
+      "width": 512,
+      "height": 768
+    },
+    "sources": [
+      512
+    ],
+    "framing": {
+      "full": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "head": [
+        94,
+        80,
+        291,
+        291
+      ]
+    },
+    "anchor": {
+      "feet": [
+        256,
+        745
+      ]
+    }
+  },
+  "zones": {
+    "dominant": {
+      "map": "0.r",
+      "source": "#63c6cd",
+      "keepValue": 0.35
+    },
+    "skin": {
+      "map": "0.g",
+      "source": "#fcd6c7",
+      "keepValue": 0.15
+    },
+    "outfitMain": {
+      "map": "0.b",
+      "source": "#404469",
+      "keepValue": 0.4
+    },
+    "accent": {
+      "map": "1.r",
+      "source": "#d86495",
+      "keepValue": 0.4
+    },
+    "light": {
+      "map": "1.g",
+      "source": "#e1e1e8",
+      "keepValue": 0.5
+    }
+  },
+  "identity": {},
+  "outfits": [
+    {
+      "id": "studio",
+      "name": {
+        "fr": "Studio"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "starter"
+      },
+      "frames": {
+        "neutral": {
+          "base": "studio/neutral.webp",
+          "zones": [
+            "studio/neutral-zones-a.webp",
+            "studio/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "studio/happy.webp",
+          "zones": [
+            "studio/happy-zones-a.webp",
+            "studio/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "studio/sad.webp",
+          "zones": [
+            "studio/sad-zones-a.webp",
+            "studio/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [
+        {
+          "id": "origin",
+          "name": {
+            "fr": "Origine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {}
+        },
+        {
+          "id": "aurore",
+          "name": {
+            "fr": "Aurore"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#a993ff",
+            "accent": "#ffcf5c"
+          }
+        },
+        {
+          "id": "neon",
+          "name": {
+            "fr": "Néon"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff5c9a",
+            "accent": "#4fd8e8",
+            "outfitMain": "#3b3f6b"
+          }
+        }
+      ]
+    }
+  ],
+  "poses": {
+    "required": [
+      "neutral",
+      "happy",
+      "sad"
+    ],
+    "fallback": {
+      "happy": "neutral",
+      "sad": "neutral"
+    }
+  }
+}
