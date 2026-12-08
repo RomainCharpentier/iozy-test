@@ -158,15 +158,6 @@
   ],
   "animes": [
     {
-      "id": "https://www.youtube.com/watch?v=MqKDozk20eA",
-      "category": "animes",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=MqKDozk20eA",
-      "answer": "Family",
-      "hint": "nn",
-      "duration": 90
-    },
-    {
       "id": "https://www.youtube.com/watch?v=q1aq9GEHR8Q",
       "category": "animes",
       "type": "video",
