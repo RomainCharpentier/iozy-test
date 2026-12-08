@@ -1,7 +1,7 @@
 import type { PlayerLook } from '@/lib/game/types'
 import ChibiView from '@/components/avatar/ChibiView'
 import type { Pose } from '@/lib/avatar/manifest'
-import { chibiOf } from '@/lib/avatar/player'
+import { chibiOf, sceneOf } from '@/lib/avatar/player'
 import styles from '@/components/common/PlayerAvatar.module.scss'
 
 interface PlayerAvatarProps {
@@ -14,7 +14,8 @@ interface PlayerAvatarProps {
 }
 
 /**
- * L'avatar d'un joueur : la tête de son chibi, sur le fond et dans le cadre qu'il a gagnés.
+ * L'avatar d'un joueur : la tête de son chibi, devant le décor de son fond (recadré) et dans
+ * le cadre qu'il a gagnés.
  * Sans compte, l'« Invité » gris, le même pour tous. Décoratif : le nom est toujours écrit à côté.
  */
 export default function PlayerAvatar({ look, className = '', pose }: PlayerAvatarProps) {
@@ -26,6 +27,7 @@ export default function PlayerAvatar({ look, className = '', pose }: PlayerAvata
       data-bg={bg}
       data-frame={frame}
       data-character="true"
+      style={bg ? { backgroundImage: `url(${sceneOf(bg)})` } : undefined}
       aria-hidden="true"
     >
       <ChibiView

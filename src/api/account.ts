@@ -18,14 +18,15 @@ export interface GameAccount {
 export interface LookChoice {
   bg: string
   frame: string
-  accessory: string
+  /** L'effet dessiné autour du chibi sur la scène du Profil */
+  effect: string
   title: string
 }
 
 export type LookSlot = keyof LookChoice
 
-/** Rareté d'une pièce de paquet (fond, cadre, palette) */
-export type Rarity = 'commune' | 'rare' | 'legendaire'
+/** Rareté d'une pièce de paquet (fond, cadre, effet, palette) */
+export type Rarity = 'commune' | 'rare' | 'legendaire' | 'mythique'
 
 /**
  * Une pièce du catalogue : à soi ou non. Titre (et anciens personnages) : `hint` dit ce qu'il
@@ -66,12 +67,16 @@ export interface AccountProgress {
   /** Éclats : les doublons, à échanger contre une pièce au choix */
   shards: number
   /** Chances par rareté (%), éclats d'un doublon, prix d'une pièce */
-  rules: { odds: Record<Rarity, number>; shards: Record<Rarity, number>; prices: Record<Rarity, number> }
+  rules: {
+    odds: Record<Rarity, number>
+    shards: Record<Rarity, number>
+    prices: Record<Rarity, number>
+  }
 }
 
 /** Une pièce sortie d'un paquet */
 export interface PackPiece {
-  slot: 'bg' | 'frame' | 'palette'
+  slot: 'bg' | 'frame' | 'effect' | 'palette'
   /** Une palette : `avatar:palette` */
   id: string
   label: string
@@ -91,7 +96,13 @@ export interface ChibiChoice {
 export interface ChibiCatalogEntry {
   id: string
   name: string
-  palettes: { id: string; name: string; unlocked: boolean; rarity: Rarity | null; price: number | null }[]
+  palettes: {
+    id: string
+    name: string
+    unlocked: boolean
+    rarity: Rarity | null
+    price: number | null
+  }[]
 }
 
 /** Ce qu'une partie a rapporté (`account:progress`, en fin de partie) */

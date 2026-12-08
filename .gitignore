@@ -46,3 +46,5 @@ data/evenings.json
 data/extract-stats.json
 # Comptes du jeu : empreintes de mots de passe et de sessions, jamais dans le dépôt
 data/accounts.json
+# Skins de l’atelier (/atelier-skins) : images et registre propres à chaque installation
+data/skins/

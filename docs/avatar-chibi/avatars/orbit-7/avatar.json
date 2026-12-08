@@ -38,12 +38,76 @@
       }
     },
     {
+      "id": "sauge",
+      "name": "Sauge",
+      "values": {
+        "dominant": "#8fbf8a",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
       "id": "bonbon",
       "name": "Bonbon",
       "values": {
         "dominant": "#ff5c9a",
         "accent": "#a993ff"
-      }
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "lavande",
+      "name": "Lavande",
+      "values": {
+        "dominant": "#c7a6ff",
+        "accent": "#ff9fc8"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "hiver",
+      "name": "Hiver",
+      "outfit": "hiver",
+      "values": {}
+    },
+    {
+      "id": "pilote",
+      "name": "Pilote",
+      "outfit": "pilote",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f0b02c",
+        "accent": "#fff0a8",
+        "outfitMain": "#3a2a10",
+        "light": "#fff6d8"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "comete",
+      "name": "Comète",
+      "outfit": "comete",
+      "values": {}
+    },
+    {
+      "id": "mecha",
+      "name": "Mécha",
+      "outfit": "mecha",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#dfe6f1",
+        "accent": "#bfe3ff",
+        "outfitMain": "#2e3650",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
     },
     {
       "id": "invite",
@@ -54,6 +118,57 @@
         "accent": "#c9c9d2",
         "outfitMain": "#3a3a44"
       }
+    }
+  ],
+  "eyes": {
+    "neutral": {
+      "near": [
+        491,
+        628
+      ],
+      "far": [
+        615,
+        614
+      ]
+    },
+    "happy": {
+      "near": [
+        480,
+        612
+      ],
+      "far": [
+        622,
+        592
+      ]
+    },
+    "sad": {
+      "near": [
+        544,
+        730
+      ],
+      "far": [
+        659,
+        737
+      ]
+    }
+  },
+  "skins": [
+    {
+      "outfit": "hiver",
+      "name": "Hiver"
+    },
+    {
+      "outfit": "pilote",
+      "name": "Pilote"
+    },
+    {
+      "outfit": "comete",
+      "name": "Comète"
+    },
+    {
+      "outfit": "mecha",
+      "name": "Mécha",
+      "scale": "sheet"
     }
   ]
 }

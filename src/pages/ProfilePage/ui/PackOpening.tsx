@@ -1,17 +1,35 @@
 import styles from '@/pages/ProfilePage/ui/PackOpening.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Eye, Gem, Sparkles, X } from 'lucide-react'
+import { Check, Gem, Sparkles, X } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { sceneOf } from '@/lib/avatar/player'
-import { RARITY_NAMES, type ChibiChoice, type PackPiece } from '@/services/accountService'
+import {
+  RARITY_NAMES,
+  type ChibiChoice,
+  type PackPiece,
+  type Rarity,
+} from '@/services/accountService'
 
 const SLOT_NAMES: Record<PackPiece['slot'], string> = {
   bg: 'Fond',
   frame: 'Cadre',
+  effect: 'Effet',
   palette: 'Palette',
 }
+const RANK: Record<Rarity, number> = { commune: 0, rare: 1, legendaire: 2, mythique: 3 }
+
+/** Le paquet tremble, puis éclate (ms) : la durée des deux animations du module */
+const BURST_MS = 900
+const SPARKS = 12
+
+const reducedMotion = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 interface PackOpeningProps {
   /** Les pièces du paquet ouvert ; null : fenêtre fermée */
@@ -22,109 +40,221 @@ interface PackOpeningProps {
   remaining: number
   opening: boolean
   onOpenNext: () => void
-  /** Essayer une pièce sur la scène (et fermer) */
-  onTry: (piece: PackPiece) => void
+  /** Porter une pièce nouvelle (et fermer) */
+  onWear: (piece: PackPiece) => void
   onClose: () => void
 }
 
 /**
- * Le paquet ouvert : trois cartes retournées l'une après l'autre, la plus rare en dernier.
- * Une pièce nouvelle s'essaie tout de suite ; un doublon dit ce qu'il rapporte en éclats.
+ * L'ouverture d'un paquet, en trois temps : le paquet flotte (sa lueur dit la meilleure rareté
+ * qu'il cache), un toucher le fait trembler puis éclater, et trois cartes arrivent face cachée,
+ * à retourner une à une (la plus rare en dernier). Sous mouvement réduit, tout est déjà ouvert.
  */
-export default function PackOpening({
+export default function PackOpening({ pieces, ...rest }: PackOpeningProps) {
+  return (
+    <Dialog.Root open={pieces !== null} onOpenChange={(open) => !open && rest.onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className={styles.overlay} />
+        <Dialog.Content className={styles.dialog} data-testid="pack-opening">
+          <Dialog.Title className={styles.title}>Ton paquet</Dialog.Title>
+          <Dialog.Close asChild>
+            <button type="button" className={styles.close} aria-label="Fermer">
+              <X size={20} aria-hidden="true" />
+            </button>
+          </Dialog.Close>
+          {/* Une clé par paquet : le suivant repart du paquet fermé */}
+          {pieces && <Opening key={pieces.map((p) => p.id).join()} pieces={pieces} {...rest} />}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}
+
+function Opening({
   pieces,
   chibi,
   remaining,
   opening,
   onOpenNext,
-  onTry,
-  onClose,
-}: PackOpeningProps) {
-  const firstNew = pieces?.find((p) => p.isNew) ?? null
-  const shards = pieces?.reduce((sum, p) => sum + p.shards, 0) ?? 0
+  onWear,
+}: Omit<PackOpeningProps, 'pieces' | 'onClose'> & { pieces: PackPiece[] }) {
+  const calm = reducedMotion()
+  const [phase, setPhase] = useState<'sealed' | 'burst' | 'cards'>(calm ? 'cards' : 'sealed')
+  const [flipped, setFlipped] = useState<boolean[]>(() => pieces.map(() => calm))
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const best = pieces.reduce<Rarity>(
+    (top, p) => (RANK[p.rarity] > RANK[top] ? p.rarity : top),
+    'commune'
+  )
+  const done = flipped.every(Boolean)
+  // La nouvelle pièce la plus rare (le serveur range la plus rare en dernier)
+  const firstNew = [...pieces].reverse().find((p) => p.isNew) ?? null
+  const shards = pieces.reduce((sum, p) => sum + p.shards, 0)
+
+  const burst = () => {
+    if (phase !== 'sealed') return
+    setPhase('burst')
+    timer.current = window.setTimeout(() => setPhase('cards'), BURST_MS)
+  }
+  const flip = (i: number) => setFlipped((f) => f.map((v, j) => v || j === i))
+
   return (
-    <Dialog.Root open={pieces !== null} onOpenChange={(open) => !open && onClose()}>
-      <Dialog.Portal>
-        <Dialog.Overlay className={styles.overlay} />
-        <Dialog.Content className={styles.dialog} data-testid="pack-opening">
-          <header className={styles.top}>
-            <Dialog.Title className={styles.title}>Ton paquet</Dialog.Title>
-            <Dialog.Close asChild>
-              <button type="button" className={styles.close} aria-label="Fermer">
-                <X size={18} aria-hidden="true" />
-              </button>
-            </Dialog.Close>
-          </header>
-          <Dialog.Description className={styles.lead}>
-            {shards > 0
+    <div className={styles.stage} data-best={best} data-phase={phase}>
+      <Dialog.Description className={styles.lead} aria-live="polite">
+        {phase !== 'cards'
+          ? 'Touche le paquet pour l’ouvrir.'
+          : !done
+            ? 'Retourne les cartes. La plus rare est la dernière.'
+            : shards > 0
               ? `Les doublons sont rendus en éclats : +${shards} pour toi.`
-              : 'Trois pièces, la plus rare en dernier.'}
-          </Dialog.Description>
+              : 'Tout est nouveau !'}
+      </Dialog.Description>
 
-          {/* La clé change à chaque paquet : les cartes rejouent leur arrivée */}
-          <ul className={styles.cards} key={pieces?.map((p) => p.id).join()}>
-            {pieces?.map((piece, i) => (
-              <li
-                key={`${piece.slot}:${piece.id}`}
-                className={styles.card}
-                data-rarity={piece.rarity}
-                style={{ animationDelay: `${i * 0.35}s` }}
-              >
-                <span className={styles.art} aria-hidden="true">
-                  <PieceArt piece={piece} chibi={chibi} />
-                </span>
-                <span className={styles.body}>
-                  <span className={styles.slot}>
-                    {SLOT_NAMES[piece.slot]}
-                    {piece.avatarName ? ` ${ofName(piece.avatarName)}` : ''}
-                  </span>
-                  <span className={styles.name}>{piece.label}</span>
-                  <span className={styles.rarity} data-rarity={piece.rarity}>
-                    {RARITY_NAMES[piece.rarity]}
-                  </span>
-                  {piece.isNew ? (
-                    <span className={styles.isNew}>Nouveau</span>
-                  ) : (
-                    <span className={styles.dup}>
-                      Déjà à toi · <Gem size={12} aria-hidden="true" /> +{piece.shards} éclats
-                    </span>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
+      {phase !== 'cards' ? (
+        <div className={styles.packZone}>
+          <span className={styles.halo} aria-hidden="true" />
+          <button
+            type="button"
+            className={styles.pack}
+            onClick={burst}
+            aria-label="Ouvrir le paquet"
+            data-testid="pack-seal"
+          >
+            <span className={styles.packFace} aria-hidden="true">
+              <PackMotif />
+            </span>
+          </button>
+          {phase === 'burst' && (
+            <span className={styles.burst} aria-hidden="true">
+              <span className={styles.flash} />
+              {Array.from({ length: SPARKS }, (_, i) => (
+                <i key={i} style={{ '--angle': `${(360 / SPARKS) * i}deg` } as CSSProperties} />
+              ))}
+            </span>
+          )}
+        </div>
+      ) : (
+        <ul className={styles.cards}>
+          {pieces.map((piece, i) => (
+            <li
+              key={`${piece.slot}:${piece.id}`}
+              className={styles.slot}
+              style={{ '--i': i } as CSSProperties}
+            >
+              <Card piece={piece} chibi={chibi} flipped={flipped[i]} onFlip={() => flip(i)} />
+            </li>
+          ))}
+        </ul>
+      )}
 
-          <footer className={styles.actions}>
-            {firstNew && (
-              <button
-                type="button"
-                className={`${ds.btn} ${ds.btnPrimary}`}
-                onClick={() => onTry(firstNew)}
-              >
-                <Eye size={16} aria-hidden="true" />
-                Essayer {firstNew.label}
-              </button>
+      <footer className={styles.actions}>
+        {phase === 'cards' && !done && (
+          <button
+            type="button"
+            className={`${ds.btn} ${ds.btnSecondary}`}
+            onClick={() => setFlipped(pieces.map(() => true))}
+          >
+            Tout retourner
+          </button>
+        )}
+        {done && firstNew && (
+          <button
+            type="button"
+            className={`${ds.btn} ${ds.btnPrimary}`}
+            onClick={() => onWear(firstNew)}
+          >
+            <Check size={16} aria-hidden="true" />
+            Porter {firstNew.label}
+          </button>
+        )}
+        {done && remaining > 0 && (
+          <button
+            type="button"
+            className={`${ds.btn} ${firstNew ? ds.btnSecondary : ds.btnPrimary}`}
+            disabled={opening}
+            onClick={onOpenNext}
+          >
+            <Sparkles size={16} aria-hidden="true" />
+            {opening ? 'Ouverture…' : `Ouvrir le suivant (${remaining})`}
+          </button>
+        )}
+        {done && (
+          <Dialog.Close asChild>
+            <button type="button" className={`${ds.btn} ${ds.btnTertiary}`}>
+              Plus tard
+            </button>
+          </Dialog.Close>
+        )}
+      </footer>
+    </div>
+  )
+}
+
+/** La tuile de la marque : quatre barres d'égaliseur */
+function PackMotif() {
+  return (
+    <span className={styles.bars}>
+      <i style={{ height: '40%' }} />
+      <i style={{ height: '100%' }} />
+      <i style={{ height: '65%' }} />
+      <i style={{ height: '85%' }} />
+    </span>
+  )
+}
+
+/** Une carte : face cachée (sa lueur annonce une rare ou une légendaire), puis la pièce */
+function Card({
+  piece,
+  chibi,
+  flipped,
+  onFlip,
+}: {
+  piece: PackPiece
+  chibi: ChibiChoice
+  flipped: boolean
+  onFlip: () => void
+}) {
+  return (
+    <div className={styles.card} data-rarity={piece.rarity} data-flipped={flipped || undefined}>
+      {/* Derrière une rare (ou mieux) retournée : un halo de sa couleur, qui tourne */}
+      {flipped && piece.rarity !== 'commune' && (
+        <span className={styles.shine} aria-hidden="true" />
+      )}
+      <div className={styles.flipper}>
+        <button
+          type="button"
+          className={`${styles.face} ${styles.back}`}
+          onClick={onFlip}
+          disabled={flipped}
+          aria-label="Retourner la carte"
+          aria-hidden={flipped || undefined}
+        >
+          <PackMotif />
+        </button>
+        <div className={`${styles.face} ${styles.front}`} aria-hidden={!flipped}>
+          <span className={styles.art} aria-hidden="true">
+            <PieceArt piece={piece} chibi={chibi} />
+          </span>
+          <span className={styles.body}>
+            <span className={styles.kind}>
+              {SLOT_NAMES[piece.slot]}
+              {piece.avatarName ? ` ${ofName(piece.avatarName)}` : ''}
+            </span>
+            <span className={styles.name}>{piece.label}</span>
+            <span className={styles.rarity}>{RARITY_NAMES[piece.rarity]}</span>
+            {piece.isNew ? (
+              <span className={styles.isNew}>Nouveau</span>
+            ) : (
+              <span className={styles.dup}>
+                <Gem size={12} aria-hidden="true" /> +{piece.shards} éclats
+              </span>
             )}
-            {remaining > 0 && (
-              <button
-                type="button"
-                className={`${ds.btn} ${firstNew ? ds.btnSecondary : ds.btnPrimary}`}
-                disabled={opening}
-                onClick={onOpenNext}
-              >
-                <Sparkles size={16} aria-hidden="true" />
-                {opening ? 'Ouverture…' : `Ouvrir le suivant (${remaining})`}
-              </button>
-            )}
-            <Dialog.Close asChild>
-              <button type="button" className={`${ds.btn} ${ds.btnTertiary}`}>
-                Plus tard
-              </button>
-            </Dialog.Close>
-          </footer>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+          </span>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -145,10 +275,11 @@ function PieceArt({ piece, chibi }: { piece: PackPiece; chibi: ChibiChoice }) {
     return (
       <PlayerAvatar
         className={styles.frameHead}
-        look={{ bg: 'aucun', frame: piece.id, accessory: null, title: null, chibi }}
+        look={{ bg: 'aucun', frame: piece.id, title: null, chibi }}
       />
     )
   }
+  if (piece.slot === 'effect') return <EffectPreview effect={piece.id} look={chibi} />
   const [avatar, palette] = piece.id.split(':')
   return <ChibiView look={{ avatar, palette }} motion={null} label="" className={styles.figure} />
 }

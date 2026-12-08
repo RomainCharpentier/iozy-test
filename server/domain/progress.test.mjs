@@ -116,17 +116,23 @@ describe('Avatar', () => {
     assert.strictEqual(checkLook({ bg: 'inconnu' }, null, p).error, 'Avatar invalide.')
     assert.strictEqual(checkLook('rose', null, p).error, 'Avatar invalide.')
     const ok = checkLook({ bg: 'rose' }, { frame: 'neon' }, p)
-    assert.deepStrictEqual(ok.look, { bg: 'rose', frame: 'neon', accessory: 'aucun', title: 'aucun' })
+    assert.deepStrictEqual(ok.look, { bg: 'rose', frame: 'neon', effect: 'aucun', title: 'aucun' })
+    assert.match(checkLook({ effect: 'halo' }, null, p).error, /paquets/)
+    assert.strictEqual(checkLook({ effect: 'halo' }, null, { ...p, owned: ['effect:halo'] }).look.effect, 'halo')
+    // plus de case accessoire (les lunettes viennent avec des palettes) : un ancien accessoire part
+    assert.ok(!('accessory' in checkLook({ bg: 'rose' }, { accessory: 'couronne' }, p).look))
+    assert.ok(!('accessory' in checkLook({ accessory: 'soleil' }, null, p).look))
   })
 
-  test('look public : emoji et texte, null si rien', () => {
+  test('look public : ids, texte du titre, null si rien', () => {
     assert.strictEqual(toPublicLook(null), null)
     assert.strictEqual(toPublicLook({ bg: 'aucun' }), null)
-    assert.deepStrictEqual(toPublicLook({ bg: 'cyan', frame: 'or', accessory: 'couronne', title: 'champion' }), {
-      bg: 'cyan', frame: 'or', accessory: '👑', title: 'Champion', chibi: null,
+    // un ancien accessoire enregistré ne sort plus
+    assert.deepStrictEqual(toPublicLook({ bg: 'cyan', frame: 'or', accessory: 'soleil', title: 'champion' }), {
+      bg: 'cyan', frame: 'or', title: 'Champion', chibi: null,
     })
-    assert.deepStrictEqual(toPublicLook({ bg: 'bidon', accessory: 'bidon', title: 'eclair' }), {
-      bg: 'aucun', frame: 'aucun', accessory: null, title: 'Éclair', chibi: null,
+    assert.deepStrictEqual(toPublicLook({ bg: 'bidon', title: 'eclair' }), {
+      bg: 'aucun', frame: 'aucun', title: 'Éclair', chibi: null,
     })
   })
 
@@ -143,7 +149,9 @@ describe('Avatar', () => {
     assert.deepStrictEqual(view.packs, { earned: 2, opened: 0, available: 2 }, 'niveau 2 et un succès')
     assert.strictEqual(view.shards, 30)
     const pulsar = view.chibi.find(a => a.id === 'pulsar')
-    assert.deepStrictEqual(pulsar.palettes.map(pal => pal.unlocked), [true, false, false], 'seule la palette dessinée est offerte')
+    assert.deepStrictEqual(pulsar.palettes.map(pal => pal.unlocked), [true, ...pulsar.palettes.slice(1).map(() => false)], 'seule la palette dessinée est offerte')
+    assert.deepStrictEqual(pulsar.palettes.slice(-4).map(pal => [pal.id, pal.rarity]), [['or', 'legendaire'], ['samourai', 'mythique'], ['ninja', 'mythique'], ['platine', 'mythique']])
+    assert.deepStrictEqual(view.catalog.effect.find(i => i.id === 'prisme'), { id: 'prisme', label: 'Prisme', unlocked: false, rarity: 'mythique', price: 1000 })
     assert.strictEqual(view.catalog.title.find(i => i.id === 'champion').hint, 'Succès « Champion »')
     assert.strictEqual(view.look.bg, 'violet')
     assert.strictEqual(view.look.frame, 'aucun')

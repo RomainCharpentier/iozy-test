@@ -1,0 +1,139 @@
+{
+  "name": "Riff",
+  "universe": "Rock",
+  "outfit": "scene",
+  "outfitName": "Scène",
+  "zones": {
+    "dominant": [
+      "#f4578a",
+      "#ac3662",
+      "#f88ab4",
+      "#681e46"
+    ],
+    "skin": [
+      "#fcc8a1",
+      "#e8a487",
+      "#fb737d",
+      "#db5c66",
+      "#862c42"
+    ],
+    "outfitMain": [
+      "#3a3958",
+      "#52435a"
+    ],
+    "accent": [
+      "#a7eb9f",
+      "#6fb27a"
+    ],
+    "light": [
+      "#f4e9ee",
+      "#c9bfcf"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "glacier",
+      "name": "Glacier",
+      "values": {
+        "dominant": "#4fd8e8",
+        "accent": "#ff5c9a"
+      }
+    },
+    {
+      "id": "soleil",
+      "name": "Soleil",
+      "values": {
+        "dominant": "#ffcf5c",
+        "accent": "#a993ff"
+      }
+    },
+    {
+      "id": "neon",
+      "name": "Néon",
+      "values": {
+        "dominant": "#8fe388",
+        "accent": "#ff5c9a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "minuit",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#a993ff",
+        "accent": "#4fd8e8",
+        "outfitMain": "#23264a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "cuir",
+      "name": "Cuir",
+      "outfit": "cuir",
+      "values": {}
+    },
+    {
+      "id": "garage",
+      "name": "Garage",
+      "outfit": "garage",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12",
+        "light": "#fff3c4"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "glam",
+      "name": "Glam",
+      "outfit": "glam",
+      "values": {}
+    },
+    {
+      "id": "gakuran",
+      "name": "Gakuran",
+      "outfit": "gakuran",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "cuir",
+      "name": "Cuir"
+    },
+    {
+      "outfit": "garage",
+      "name": "Garage"
+    },
+    {
+      "outfit": "glam",
+      "name": "Glam"
+    },
+    {
+      "outfit": "gakuran",
+      "name": "Gakuran"
+    }
+  ]
+}

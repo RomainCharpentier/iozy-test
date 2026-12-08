@@ -48,7 +48,7 @@ async function renderProfile() {
       </AccountProvider>
     </MemoryRouter>
   )
-  await screen.findByTestId('profile-status')
+  await screen.findByRole('heading', { level: 1 })
 }
 
 const pseudoInput = (form: HTMLElement) =>
@@ -126,9 +126,7 @@ describe('Profil', () => {
     await act(async () => {
       fireEvent.submit(form)
     })
-    await waitFor(() =>
-      expect(screen.getByTestId('profile-status').textContent).toMatch(/Connecté/)
-    )
+    await waitFor(() => expect(screen.queryByTestId('profile-status')).toBeNull())
     const signup = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/signup'))!
     expect(JSON.parse(String(signup[1]?.body))).toMatchObject({
       pseudo: 'Léa',
@@ -181,7 +179,13 @@ describe('Profil', () => {
 })
 
 describe('Profil : la cabine', () => {
-  const LOOK = { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun', chibi: null }
+  const LOOK = {
+    bg: 'aucun',
+    frame: 'aucun',
+    effect: 'aucun',
+    title: 'aucun',
+    chibi: null,
+  }
   const PROGRESS = {
     level: 2,
     xp: 150,
@@ -205,7 +209,11 @@ describe('Profil : la cabine', () => {
         item('cyan', 'Cyan', false, { rarity: 'rare', price: 120 }),
       ],
       frame: [item('aucun', 'Aucun')],
-      accessory: [item('aucun', 'Aucun')],
+      effect: [
+        item('aucun', 'Aucun'),
+        item('halo', 'Halo', true, { rarity: 'commune', price: 60 }),
+        item('prisme', 'Prisme', false, { rarity: 'mythique', price: 1000 }),
+      ],
       title: [item('aucun', 'Aucun'), item('premiere-partie', 'Première partie')],
     },
     chibi: CHIBI_CATALOG,
@@ -213,9 +221,9 @@ describe('Profil : la cabine', () => {
     packs: { earned: 3, opened: 1, available: 2 },
     shards: 50,
     rules: {
-      odds: { commune: 70, rare: 25, legendaire: 5 },
-      shards: { commune: 15, rare: 40, legendaire: 120 },
-      prices: { commune: 60, rare: 120, legendaire: 400 },
+      odds: { commune: 70, rare: 24, legendaire: 5, mythique: 1 },
+      shards: { commune: 15, rare: 40, legendaire: 120, mythique: 300 },
+      prices: { commune: 60, rare: 120, legendaire: 400, mythique: 1000 },
     },
   }
   const ACCOUNT = {
@@ -227,19 +235,24 @@ describe('Profil : la cabine', () => {
     look: {
       bg: 'aucun',
       frame: 'aucun',
-      accessory: null,
       title: null,
       chibi: { avatar: 'pulsar', palette: 'origin' },
     },
   }
 
-  /** Le compte de Léa ; un PATCH renvoie le compte avec le look demandé */
+  /** Le compte de Léa ; un PATCH renvoie le compte avec le look demandé, que la progression reprend */
   function serve(progress: object, extra: Route = () => undefined) {
     let account = ACCOUNT
     return mockServer((url, init) => {
       const more = extra(url, init)
       if (more) return more
-      if (url.endsWith('/api/account/progress')) return reply(200, progress)
+      // comme le serveur : la progression relue montre ce qui est porté
+      if (url.endsWith('/api/account/progress')) {
+        const worn = Object.fromEntries(
+          Object.entries(account.look).filter(([, v]) => v !== null && v !== 'aucun')
+        )
+        return reply(200, { ...progress, look: { ...LOOK, ...worn } })
+      }
       if (url.endsWith('/api/account/me') && init?.method === 'PATCH') {
         account = { ...account, look: { ...account.look, ...JSON.parse(String(init.body)).look } }
         return reply(200, { account })
@@ -257,7 +270,7 @@ describe('Profil : la cabine', () => {
     settingsService.resetSettings()
   })
 
-  it('niveau, onglets au clavier ; essayer un fond pas tiré, puis porter un fond à soi', async () => {
+  it('niveau, onglets au clavier ; un fond pas tiré s’essaie, un fond à soi se porte d’un clic', async () => {
     const fetchMock = serve(PROGRESS)
     await renderProfile()
     expect((await screen.findByTestId('profile-level')).textContent).toBe('Niveau 2')
@@ -276,12 +289,15 @@ describe('Profil : la cabine', () => {
     fireEvent.click(screen.getByRole('button', { name: /Revenir/ }))
     expect(screen.queryByText(/Essai :/)).toBeNull()
 
-    fireEvent.click(within(bgs).getByRole('button', { name: 'Rose, à toi' }))
+    expect(patches(fetchMock)).toEqual([])
+
+    // À soi : un clic le porte, tout de suite (la tuile passe à « porté » avant la réponse)
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Porter Rose' }))
+      fireEvent.click(within(bgs).getByRole('button', { name: 'Rose, à toi' }))
     })
     expect(patches(fetchMock)).toEqual([{ look: { bg: 'rose' } }])
-    await waitFor(() => expect(screen.queryByText(/Essai :/)).toBeNull())
+    expect(within(bgs).getByRole('button', { name: 'Rose, porté' })).toBeTruthy()
+    expect(screen.queryByText(/Essai :/)).toBeNull()
 
     fireEvent.click(screen.getByRole('tab', { name: 'Succès' }))
     expect(screen.getByText('1 sur 2')).toBeTruthy()
@@ -297,6 +313,39 @@ describe('Profil : la cabine', () => {
     )
   })
 
+  it('effets : une pièce à soi se porte, une autre s’essaie ; les mouvements se rejouent', async () => {
+    const fetchMock = serve(PROGRESS)
+    await renderProfile()
+    const cats = await screen.findByRole('group', { name: 'Pièces' })
+    fireEvent.click(within(cats).getByRole('button', { name: /^Effet/ }))
+    const effects = screen.getByRole('group', { name: 'Effet' })
+    expect(screen.getByText(/Mythique 1 %/)).toBeTruthy()
+
+    fireEvent.click(
+      within(effects).getByRole('button', { name: 'Prisme, mythique, pas encore tiré' })
+    )
+    expect(screen.getByRole('status').textContent).toMatch(/Essai : Prisme/)
+    expect(patches(fetchMock)).toEqual([])
+
+    await act(async () => {
+      fireEvent.click(within(effects).getByRole('button', { name: 'Halo, commune, à toi' }))
+    })
+    expect(patches(fetchMock)).toEqual([{ look: { effect: 'halo' } }])
+    expect(within(effects).getByRole('button', { name: 'Halo, commune, porté' })).toBeTruthy()
+
+    // Plus de case « Accessoire » : les lunettes viennent avec des palettes (skins)
+    expect(within(cats).queryByRole('button', { name: /^Accessoire/ })).toBeNull()
+
+    // Revoir les mouvements du chibi sur la scène
+    const moves = screen.getByRole('group', { name: 'Revoir un mouvement' })
+    expect(
+      within(moves)
+        .getAllByRole('button')
+        .map((b) => b.textContent)
+    ).toEqual(['Victoire', 'Défaite'])
+    fireEvent.click(within(moves).getByRole('button', { name: 'Victoire' }))
+  })
+
   it('chibi : un autre avatar se porte ; une palette pas tirée s’échange contre des éclats', async () => {
     const rich = { ...PROGRESS, shards: 150 }
     const fetchMock = serve(rich, (url, init) => {
@@ -310,9 +359,8 @@ describe('Profil : la cabine', () => {
     fireEvent.click(within(cats).getByRole('button', { name: /^Avatar/ }))
     const avatars = screen.getByRole('group', { name: 'Avatar' })
     expect(within(avatars).getByRole('button', { name: 'Pulsar, porté' })).toBeTruthy()
-    fireEvent.click(within(avatars).getByRole('button', { name: 'Groove, à toi' }))
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Porter Groove Origine' }))
+      fireEvent.click(within(avatars).getByRole('button', { name: 'Groove, à toi' }))
     })
     expect(patches(fetchMock)[0]).toEqual({
       look: { chibi: { avatar: 'groove', palette: 'origin' } },
@@ -336,9 +384,9 @@ describe('Profil : la cabine', () => {
     )
   })
 
-  it('ouvre un paquet : trois cartes, la nouvelle pièce s’essaie sur la scène', async () => {
+  it('ouvre un paquet : le paquet éclate, les cartes se retournent, la nouvelle pièce se porte', async () => {
     const PIECES = [
-      { slot: 'bg', id: 'rose', label: 'Rose', rarity: 'commune', isNew: false, shards: 15 },
+      { slot: 'effect', id: 'halo', label: 'Halo', rarity: 'commune', isNew: false, shards: 15 },
       {
         slot: 'palette',
         id: 'pulsar:neon',
@@ -351,7 +399,7 @@ describe('Profil : la cabine', () => {
       },
       { slot: 'bg', id: 'cyan', label: 'Cyan', rarity: 'rare', isNew: true, shards: 0 },
     ]
-    serve(PROGRESS, (url, init) => {
+    const fetchMock = serve(PROGRESS, (url, init) => {
       if (url.endsWith('/api/account/packs/open') && init?.method === 'POST')
         return reply(200, {
           pieces: PIECES,
@@ -364,14 +412,28 @@ describe('Profil : la cabine', () => {
       fireEvent.click(screen.getByRole('button', { name: /Ouvrir un paquet/ }))
     })
     const dialog = await screen.findByTestId('pack-opening')
+    expect(screen.getByTestId('shards').textContent).toBe('65')
+    // Le paquet fermé, puis il éclate : trois cartes face cachée
+    fireEvent.click(within(dialog).getByTestId('pack-seal'))
+    const backs = await within(dialog).findAllByRole(
+      'button',
+      { name: 'Retourner la carte' },
+      { timeout: 3000 }
+    )
+    expect(backs).toHaveLength(3)
+    fireEvent.click(backs[0])
+    expect(within(dialog).queryByRole('button', { name: /Porter/ })).toBeNull()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Tout retourner' }))
     expect(within(dialog).getByText(/\+15 pour toi/)).toBeTruthy()
     expect(within(dialog).getByText('Palette de Pulsar')).toBeTruthy()
+    expect(within(dialog).getByText('Effet')).toBeTruthy()
     expect(within(dialog).getByRole('button', { name: /Ouvrir le suivant \(1\)/ })).toBeTruthy()
-    expect(screen.getByTestId('shards').textContent).toBe('65')
 
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Essayer Néon' }))
+    await act(async () => {
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Porter Cyan' }))
+    })
     await waitFor(() => expect(screen.queryByTestId('pack-opening')).toBeNull())
-    expect(screen.getByText(/Essai : Pulsar Néon/)).toBeTruthy()
+    expect(patches(fetchMock)).toEqual([{ look: { bg: 'cyan' } }])
   })
 
   it('sans compte : l’invitation dit ce qu’un compte apporte', async () => {

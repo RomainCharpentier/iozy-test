@@ -1,0 +1,118 @@
+/**
+ * Routes des skins de l'atelier (domain/customSkins.js) :
+ *   GET    /api/skins                      la liste publique (le client complète ses manifestes)
+ *   POST   /api/skins                      enregistre un skin (compte admin)
+ *   DELETE /api/skins/:avatar/:outfit      retire un skin (compte admin)
+ *   POST   /api/skins/outfit               la tenue décrite en français → la partie « tenue » du
+ *                                          prompt, en anglais (compte admin ; 503 sans IA)
+ * Les images sont servies par config/server.js sous /api/skins/files.
+ */
+import { applyCustomSkins, checkSkinRequest, toPublicSkin } from '../domain/customSkins.js';
+import { createSkinRepository } from '../infrastructure/skinRepository.js';
+import { createSkinOutfitWriter } from '../infrastructure/aiSkinOutfit.js';
+import { isAiNamingAvailable } from '../infrastructure/aiNamer.js';
+import { accountOfRequest } from './accountHandlers.js';
+import { isAdmin } from '../domain/account.js';
+
+const TEXT_MAX = { character: 40, colours: 200, accessories: 300, description: 1200 };
+
+/**
+ * @param repository   le stockage (injectable en test : dossier temporaire)
+ * @param adminOf      le compte admin d'une requête, sinon null (injectable en test)
+ * @param outfitWriter la rédaction par l'IA (injectable en test) ; par défaut seulement si le
+ *                     serveur a des identifiants Anthropic
+ */
+export function createSkinHandlers({
+  repository = createSkinRepository(),
+  adminOf = async req => {
+    const me = await accountOfRequest(req);
+    return isAdmin(me) ? me : null;
+  },
+  outfitWriter = isAiNamingAvailable() ? createSkinOutfitWriter() : null,
+} = {}) {
+  // Les palettes des skins doivent exister avant qu'un compte soit lu (sinon `normalizeOwned`
+  // les oublierait) : lecture synchrone à la création. Illisible = le serveur ne démarre pas.
+  applyCustomSkins(repository.readSync().skins);
+
+  /** L'atelier est réservé aux admins (la page comme les écritures) */
+  async function requireAdmin(req, res, next) {
+    try {
+      if (await adminOf(req)) return next();
+    } catch (error) {
+      console.error('[skins] compte illisible', error);
+    }
+    res.status(403).json({ error: 'Réservé aux administrateurs.' });
+  }
+
+  async function writeOutfit(req, res) {
+    if (!outfitWriter) {
+      return res.status(503).json({ error: 'Traduction indisponible : le serveur n’a pas d’accès à l’IA. Écris la tenue en anglais.' });
+    }
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const input = {};
+    for (const [key, max] of Object.entries(TEXT_MAX)) {
+      const value = typeof body[key] === 'string' ? body[key].trim() : '';
+      if (!value || value.length > max) {
+        return res.status(400).json({ error: key === 'description' ? `Décris la tenue (${max} caractères au plus).` : 'Demande invalide.' });
+      }
+      input[key] = value;
+    }
+    input.freeAccessories = body.freeAccessories === true;
+    // modifier un skin existant : son nom, et la description dit seulement ce qui change
+    if (body.currentOutfit !== undefined) {
+      const current = typeof body.currentOutfit === 'string' ? body.currentOutfit.trim() : '';
+      if (!current || current.length > 40) return res.status(400).json({ error: 'Demande invalide.' });
+      input.currentOutfit = current;
+    }
+    try {
+      const written = await outfitWriter(input);
+      if (!written) return res.status(422).json({ error: 'L’IA n’a pas pu écrire cette tenue : reformule-la.' });
+      res.json(written);
+    } catch (error) {
+      console.error('[skins] rédaction impossible', error);
+      res.status(502).json({ error: 'L’IA ne répond pas pour l’instant : réessaie, ou écris la tenue en anglais.' });
+    }
+  }
+
+  async function list(req, res) {
+    try {
+      const { skins } = await repository.read();
+      res.set('Cache-Control', 'no-store');
+      res.json({ skins: skins.map(toPublicSkin) });
+    } catch (error) {
+      console.error('[skins] lecture impossible', error);
+      res.status(500).json({ error: 'Skins illisibles.' });
+    }
+  }
+
+  async function save(req, res) {
+    const checked = checkSkinRequest(req.body);
+    if (checked.error) return res.status(400).json({ error: checked.error });
+    const { skin, files } = checked;
+    try {
+      const { entry, skins } = await repository.save(skin.avatar, skin.outfit, files, previous =>
+        // refaire la planche d'un skin de l'atelier : il garde sa sorte, son nom et sa rareté
+        previous?.kind === 'new' ? { ...skin, kind: 'new', name: previous.name, rarity: previous.rarity } : skin
+      );
+      applyCustomSkins(skins);
+      res.status(201).json({ skin: toPublicSkin(entry) });
+    } catch (error) {
+      console.error('[skins] écriture impossible', error);
+      res.status(500).json({ error: 'Le skin n’a pas pu être enregistré.' });
+    }
+  }
+
+  async function remove(req, res) {
+    try {
+      const done = await repository.remove(req.params.avatar, req.params.outfit);
+      if (!done) return res.status(404).json({ error: 'Ce skin n’est pas dans l’atelier.' });
+      applyCustomSkins(done.skins);
+      res.status(204).end();
+    } catch (error) {
+      console.error('[skins] retrait impossible', error);
+      res.status(500).json({ error: 'Le skin n’a pas pu être retiré.' });
+    }
+  }
+
+  return { dir: repository.dir, requireAdmin, writeOutfit, list, save, remove };
+}

@@ -7,7 +7,6 @@ export type GameMode = 'online'
 export interface PlayerLook {
   bg: string // id du fond (aucun, rose, violet, cyan, ambre, vert, aurore)
   frame: string // id du cadre (aucun, neon, pointille, double, or, arc-en-ciel)
-  accessory: string | null // emoji posé sur l'avatar
   title: string | null // titre affiché sous le nom
   /** L'avatar chibi du compte ; absent ou null = l'« Invité » (`lib/avatar/player`) */
   chibi?: { avatar: string; palette: string } | null

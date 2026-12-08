@@ -17,6 +17,7 @@ import { createAccountHandlers } from '../handlers/accountHandlers.js';
 import { createAdminHandlers } from '../handlers/adminHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
 import { createLinkHandlers } from '../handlers/linkHandlers.js';
+import { createSkinHandlers } from '../handlers/skinHandlers.js';
 import { appVersion } from './version.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { getRoomPreview, listPublicRooms, normalizeRoomCodeInput } from '../domain/room.js';
@@ -34,6 +35,7 @@ import { isValidRoomCode } from '../handlers/validation.js';
  * @param eveningHandlers les soirées enregistrées (injectable en test : compte simulé)
  * @param accountHandlers les comptes du jeu (injectable en test : horloge)
  * @param adminHandlers   la gestion des joueurs, pour les admins (injectable en test)
+ * @param skinHandlers    les skins de l'atelier (injectable en test : dossier temporaire)
  */
 export function createExpressApp({
   basePath = '',
@@ -44,6 +46,7 @@ export function createExpressApp({
   eveningHandlers = createEveningHandlers(),
   accountHandlers = createAccountHandlers({ basePath }),
   adminHandlers = createAdminHandlers(),
+  skinHandlers = createSkinHandlers(),
 } = {}) {
   const app = express();
   // Derrière le nginx du NAS (réseau Docker privé) : la vraie adresse du joueur et le
@@ -65,7 +68,13 @@ export function createExpressApp({
       };
 
   app.use(cors(corsOptions));
+  // Un skin de l'atelier arrive avec ses neuf images (data URL) : une limite à lui, lue après la
+  // garde (un inconnu n'envoie pas 24 Mo à analyser) et avant l'analyseur de toutes les routes
+  // Atelier des skins : admins seulement, la garde avant la lecture du corps (24 Mo d'images)
+  app.post(`${basePath}/api/skins`, skinHandlers.requireAdmin, express.json({ limit: '24mb' }), skinHandlers.save);
   app.use(express.json());
+  // Les images des skins de l'atelier : une révision n'est jamais réécrite, cache long
+  app.use(`${basePath}/api/skins/files`, express.static(skinHandlers.dir, { immutable: true, maxAge: '365d', index: false, fallthrough: false }));
 
   // Les routes API, montées sous le préfixe : le front les appelle en relatif.
   const api = express.Router();
@@ -163,6 +172,12 @@ export function createExpressApp({
   api.post('/suggest', writeGuard, suggestHandlers.suggest);
   // Import en lot (A-10) : les vidéos d'une playlist, l'une après l'autre
   if (suggestHandlers.suggestBatch) api.post('/suggest/batch', writeGuard, suggestHandlers.suggestBatch);
+
+  // Skins de l'atelier : la liste est publique (les manifestes des joueurs), le retrait réservé
+  // (l'envoi est plus haut, avant l'analyseur JSON)
+  api.get('/skins', skinHandlers.list);
+  api.delete('/skins/:avatar/:outfit', skinHandlers.requireAdmin, skinHandlers.remove);
+  api.post('/skins/outfit', skinHandlers.requireAdmin, skinHandlers.writeOutfit);
 
   // Profils
   api.get('/profile/:playerId', getProfileHandler);

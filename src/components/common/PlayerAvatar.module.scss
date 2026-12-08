@@ -16,33 +16,32 @@
   color: var(--tone-ink);
 }
 
-// La teinte du fond, éteinte vers la surface : à pleine force, des cheveux de la même couleur
-// s'y perdaient (Pulsar Néon sur fond rose). Le décor peint, lui, est sur la carte du Profil.
+// Le décor peint du fond, rapproché autour de la tête (à l'échelle du chibi de la scène) ; la
+// teinte, éteinte vers la surface, n'est que la couleur d'attente avant l'image (`style` posé
+// par le composant).
 .look[data-bg] {
   --bg-tint: 38%;
+  background-size: 380%;
+  background-position: 50% 40%;
 }
 
 .look[data-bg='rose'] {
-  background: color-mix(in srgb, var(--tone-pink) var(--bg-tint), var(--iozy-surface2));
+  background-color: color-mix(in srgb, var(--tone-pink) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='violet'] {
-  background: color-mix(in srgb, var(--tone-violet) var(--bg-tint), var(--iozy-surface2));
+  background-color: color-mix(in srgb, var(--tone-violet) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='cyan'] {
-  background: color-mix(in srgb, var(--tone-cyan) var(--bg-tint), var(--iozy-surface2));
+  background-color: color-mix(in srgb, var(--tone-cyan) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='ambre'] {
-  background: color-mix(in srgb, var(--tone-amber) var(--bg-tint), var(--iozy-surface2));
+  background-color: color-mix(in srgb, var(--tone-amber) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='vert'] {
-  background: color-mix(in srgb, var(--tone-green) var(--bg-tint), var(--iozy-surface2));
+  background-color: color-mix(in srgb, var(--tone-green) var(--bg-tint), var(--iozy-surface2));
 }
 .look[data-bg='aurore'] {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--brand-from) var(--bg-tint), var(--iozy-surface2)),
-    color-mix(in srgb, var(--brand-to) var(--bg-tint), var(--iozy-surface2))
-  );
+  background-color: color-mix(in srgb, var(--brand-to) var(--bg-tint), var(--iozy-surface2));
 }
 
 .look[data-frame='neon'] {
@@ -74,15 +73,6 @@
     0 0 0 8px var(--tone-violet);
 }
 
-.accessory {
-  position: absolute;
-  top: -0.4em;
-  right: -0.5em;
-  font-size: 0.62em;
-  line-height: 1;
-  pointer-events: none;
-}
-
 /* La tête du chibi remplit la pastille, sur un fond par défaut s'il n'en a pas choisi */
 .look[data-character] {
   overflow: hidden;
@@ -90,7 +80,7 @@
   font-size: inherit;
 }
 .look[data-character]:not([data-bg]) {
-  background: var(--iozy-surface2);
+  background-color: var(--iozy-surface2);
 }
 /* Le cadre est une ombre portée : la garder visible malgré overflow hidden */
 .look[data-character][data-frame] {

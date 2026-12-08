@@ -41,13 +41,145 @@
       }
     },
     {
+      "id": "corail",
+      "name": "Corail",
+      "values": {
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
       "id": "neon",
       "name": "Néon",
       "values": {
         "dominant": "#ff5c9a",
         "accent": "#4fd8e8",
         "outfitMain": "#3b3f6b"
-      }
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "minuit",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
+        "outfitMain": "#23264a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "lecture",
+      "name": "Lecture",
+      "accessory": "rondes",
+      "values": {}
+    },
+    {
+      "id": "electro",
+      "name": "Électro",
+      "accessory": "neon",
+      "values": {
+        "dominant": "#4fd8e8",
+        "accent": "#ff5c9a",
+        "outfitMain": "#23264a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "hiver",
+      "name": "Hiver",
+      "outfit": "hiver",
+      "values": {}
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "outfit": "rock",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f2b92e",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12",
+        "light": "#fff3c4"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "samourai",
+      "name": "Samouraï",
+      "outfit": "samourai",
+      "values": {}
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "outfit": "ninja",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e6ecf5",
+        "accent": "#9ec3ff",
+        "outfitMain": "#2f3a52",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "eyes": {
+    "neutral": {
+      "near": [
+        488,
+        565
+      ],
+      "far": [
+        640,
+        563
+      ]
+    },
+    "happy": {
+      "near": [
+        490,
+        563
+      ],
+      "far": [
+        645,
+        563
+      ]
+    },
+    "sad": {
+      "near": [
+        520,
+        612
+      ],
+      "far": [
+        665,
+        617
+      ]
+    }
+  },
+  "skins": [
+    {
+      "outfit": "hiver",
+      "name": "Hiver"
+    },
+    {
+      "outfit": "rock",
+      "name": "Rock"
+    },
+    {
+      "outfit": "samourai",
+      "name": "Samouraï"
+    },
+    {
+      "outfit": "ninja",
+      "name": "Ninja"
     }
   ]
 }

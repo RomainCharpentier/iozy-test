@@ -6,11 +6,12 @@ import { NAV_ITEMS, destinationLabelFor, visibleNavItems } from '@/components/la
  * ses destinations, jamais celles de la collection, qu'on rejoint par la marque.
  */
 describe('les destinations de l’app', () => {
-  it('ne sont que les siennes : jouer, le profil, l’éditeur et les utilisateurs', () => {
+  it('ne sont que les siennes : jouer, le profil, l’éditeur, les skins et les utilisateurs', () => {
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
       'Jouer',
       'Profil',
       'Éditeur',
+      'Skins',
       'Utilisateurs',
     ])
     expect(NAV_ITEMS.every((item) => !item.to.startsWith('/core'))).toBe(true)
@@ -39,6 +40,7 @@ describe('visibleNavItems', () => {
       'Jouer',
       'Profil',
       'Éditeur',
+      'Skins',
       'Utilisateurs',
     ])
   })

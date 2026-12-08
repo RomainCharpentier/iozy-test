@@ -42,12 +42,128 @@
       }
     },
     {
+      "id": "cerise",
+      "name": "Cerise",
+      "values": {
+        "dominant": "#ff6b86",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
       "id": "menthe",
       "name": "Menthe",
       "values": {
         "dominant": "#8fe388",
         "accent": "#a993ff"
-      }
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "ocean",
+      "name": "Océan",
+      "values": {
+        "dominant": "#4a95ff",
+        "accent": "#8fe388",
+        "outfitMain": "#23305a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "capuche",
+      "name": "Capuche",
+      "outfit": "capuche",
+      "values": {}
+    },
+    {
+      "id": "plage",
+      "name": "Plage",
+      "outfit": "plage",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12",
+        "light": "#fff3c4"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "smoking",
+      "name": "Smoking",
+      "outfit": "smoking",
+      "values": {}
+    },
+    {
+      "id": "pirate",
+      "name": "Pirate",
+      "outfit": "pirate",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "eyes": {
+    "neutral": {
+      "near": [
+        473,
+        537
+      ],
+      "far": [
+        593,
+        515
+      ],
+      "farScale": 0.8
+    },
+    "happy": {
+      "near": [
+        472,
+        520
+      ],
+      "far": [
+        597,
+        520
+      ]
+    },
+    "sad": {
+      "near": [
+        510,
+        572
+      ],
+      "far": [
+        617,
+        595
+      ]
+    }
+  },
+  "skins": [
+    {
+      "outfit": "capuche",
+      "name": "Capuche"
+    },
+    {
+      "outfit": "plage",
+      "name": "Plage"
+    },
+    {
+      "outfit": "smoking",
+      "name": "Smoking"
+    },
+    {
+      "outfit": "pirate",
+      "name": "Pirate"
     }
   ]
 }

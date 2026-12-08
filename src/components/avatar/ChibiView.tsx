@@ -40,6 +40,7 @@ export default function ChibiView({
 }) {
   const frameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const sheenRef = useRef<HTMLSpanElement>(null)
   const [baked, setBaked] = useState<Baked | null>(null)
   const [failed, setFailed] = useState(false)
   const width =
@@ -84,6 +85,8 @@ export default function ChibiView({
       ctx.imageSmoothingQuality = 'high'
       const k = w / sw
       ctx.drawImage(image, -sx * k, -sy * k, image.width * k, image.height * k)
+      // Le reflet d'un fini or ou platine ne passe que sur la silhouette : l'image dessinée le masque
+      if (sheenRef.current) sheenRef.current.style.maskImage = `url(${canvas.toDataURL()})`
     }
     draw()
     if (typeof ResizeObserver === 'undefined') return // jsdom
@@ -106,8 +109,17 @@ export default function ChibiView({
         key={`${motion}-${motionKey}`}
         className={`${styles.body} ${motion ? styles[motion] : ''}`}
         data-ready={baked ? true : undefined}
+        data-finish={baked?.finish ?? undefined}
+        style={
+          baked?.finish
+            ? ({ '--finish-glow': baked.glow, '--finish-light': baked.light } as CSSProperties)
+            : undefined
+        }
       >
         <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+        {(baked?.finish === 'gold' || baked?.finish === 'platinum') && (
+          <span ref={sheenRef} className={styles.sheen} data-theme="dark" aria-hidden="true" />
+        )}
       </div>
       {failed && crop === 'full' && <span className={styles.missing}>Avatar indisponible</span>}
     </div>

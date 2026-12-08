@@ -21,8 +21,23 @@ describe('Paquets', () => {
   })
 
   test('les chances font 100 %, chaque rareté a des pièces', () => {
-    assert.strictEqual(ODDS.commune + ODDS.rare + ODDS.legendaire, 100)
+    assert.strictEqual(Object.values(ODDS).reduce((a, b) => a + b, 0), 100)
     for (const r of Object.keys(ODDS)) assert.ok(Object.values(RARITY).includes(r), r)
+  })
+
+  test('une mythique (1 %) : Platine, une tenue mythique ou le Prisme', () => {
+    const p = { ...emptyProgress(), achievements: { a: 'T' } }
+    // le tirage part des mythiques (0 à 1 %)
+    const { pieces } = openPack(p, 1, fixed(0.99, 0, 0.99, 0, 0.005, 0))
+    const top = pieces[PACK_SIZE - 1]
+    assert.strictEqual(top.rarity, 'mythique')
+    assert.match(top.key, /^(palette:.*:(platine|samourai|smoking|comete|tapis-rouge|tambour-major|mage|glam|opera|ninja|pirate|mecha|magique|combat|detective|gakuran|sensei)|effect:prisme)$/)
+  })
+
+  test('les effets sortent des paquets, « aucun » est à tous', () => {
+    assert.ok(owns(emptyProgress(), 'effect:aucun'))
+    assert.ok(!owns(emptyProgress(), 'effect:halo'))
+    assert.ok(owns({ ...emptyProgress(), owned: ['effect:halo'] }, 'effect:halo'))
   })
 
   test('sans paquet : refusé', () => {

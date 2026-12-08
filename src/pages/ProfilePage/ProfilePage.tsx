@@ -3,7 +3,7 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Check, Gem, LogIn, LogOut, Undo2, UserPlus } from 'lucide-react'
+import { Gem, LogIn, LogOut, Undo2, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
 import SectionHeader from '@/components/common/SectionHeader'
 import EveningsPage from '@/pages/EveningsPage/EveningsPage'
@@ -220,6 +220,8 @@ export default function ProfilePage() {
   const worn = {
     bg: progress?.look.bg ?? account?.look?.bg ?? 'aucun',
     frame: progress?.look.frame ?? account?.look?.frame ?? 'aucun',
+    // l'effet ne se montre que sur la scène du Profil : le look public ne le porte pas
+    effect: progress?.look.effect ?? 'aucun',
     title: progress?.look.title ?? account?.look?.title ?? 'aucun',
     chibi: wornChibi,
   }
@@ -233,19 +235,38 @@ export default function ProfilePage() {
       ? null
       : (progress?.catalog.title.find((t) => t.id === shown.title)?.label ?? null)
 
-  /** Porte la pièce à l'essai (déjà à soi) et revient à la scène portée */
+  /**
+   * Porte une pièce à soi tout de suite : la scène et l'inventaire changent avant la réponse du
+   * serveur ; en cas de refus, la progression est relue.
+   */
   const wear = async (next: Trial) => {
-    setBusy(true)
+    setTrial(null)
+    setProgress((p) =>
+      p
+        ? {
+            ...p,
+            look:
+              next.slot === 'chibi'
+                ? { ...p.look, chibi: next.chibi }
+                : { ...p.look, [next.slot]: next.id },
+          }
+        : p
+    )
     try {
       await update({
         look: next.slot === 'chibi' ? { chibi: next.chibi } : { [next.slot]: next.id },
       })
-      setTrial(null)
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)
-    } finally {
-      setBusy(false)
+      loadProgress().then(setProgress, () => undefined)
     }
+  }
+
+  /** Un clic dans l'inventaire : une pièce à soi se porte, une autre s'essaie sur la scène */
+  const pick = (next: Trial | null) => {
+    if (!next || !progress) return setTrial(null)
+    if (trialInfo(progress, next).owned) void wear(next)
+    else setTrial(next)
   }
 
   /** Échange des éclats contre la pièce à l'essai, puis la porte */
@@ -261,8 +282,9 @@ export default function ProfilePage() {
       toast.success('Elle est à toi.')
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)
-      setBusy(false)
       return
+    } finally {
+      setBusy(false)
     }
     await wear(next)
   }
@@ -280,14 +302,14 @@ export default function ProfilePage() {
     }
   }
 
-  /** Essaie une pièce sortie du paquet sur la scène */
-  const tryFromPack = (piece: PackPiece) => {
+  /** Porte une pièce sortie du paquet */
+  const wearFromPack = (piece: PackPiece) => {
     setPack(null)
     if (piece.slot === 'palette') {
       const [avatar, palette] = piece.id.split(':')
-      setTrial({ slot: 'chibi', chibi: { avatar, palette } })
+      void wear({ slot: 'chibi', chibi: { avatar, palette } })
     } else {
-      setTrial({ slot: piece.slot, id: piece.id })
+      void wear({ slot: piece.slot, id: piece.id })
     }
   }
 
@@ -330,12 +352,14 @@ export default function ProfilePage() {
       <div className={styles.locker}>
         <PlayerCard
           name={name}
-          status={
-            account
-              ? 'Connecté à ton compte IozyTest'
-              : 'Sans compte : avatar « Invité », le même pour tous'
-          }
-          look={{ bg: shown.bg, frame: shown.frame, title: titleLabel, chibi: shown.chibi }}
+          status={account ? undefined : 'Sans compte : avatar « Invité », le même pour tous'}
+          look={{
+            bg: shown.bg,
+            frame: shown.frame,
+            effect: shown.effect,
+            title: titleLabel,
+            chibi: shown.chibi,
+          }}
           progress={progress}
           trial={
             trial && progress
@@ -346,7 +370,6 @@ export default function ProfilePage() {
                       info={trialInfo(progress, trial)}
                       shards={progress.shards}
                       busy={busy}
-                      onWear={() => void wear(trial)}
                       onBuy={() => void buy(trial)}
                       onBack={() => setTrial(null)}
                     />
@@ -397,7 +420,7 @@ export default function ProfilePage() {
                   progress={progress}
                   chibi={wornChibi}
                   trial={trial}
-                  onTry={setTrial}
+                  onPick={pick}
                   onOpenPack={() => void open()}
                   opening={busy}
                 />
@@ -416,7 +439,7 @@ export default function ProfilePage() {
           remaining={progress?.packs.available ?? 0}
           opening={busy}
           onOpenNext={() => void open()}
-          onTry={tryFromPack}
+          onWear={wearFromPack}
           onClose={() => setPack(null)}
         />
       )}
@@ -424,44 +447,20 @@ export default function ProfilePage() {
   )
 }
 
-/** Sous la scène, pour la pièce à l'essai : la porter, l'avoir contre des éclats, ou revenir */
+/** Sous la scène, pour une pièce pas encore tirée : l'avoir contre des éclats, ou revenir */
 function TrialActions({
   info,
   shards,
   busy,
-  onWear,
   onBuy,
   onBack,
 }: {
-  info: { label: string; owned: boolean; price: number | null }
+  info: { label: string; price: number | null }
   shards: number
   busy: boolean
-  onWear: () => void
   onBuy: () => void
   onBack: () => void
 }) {
-  const back = (
-    <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={onBack}>
-      <Undo2 size={16} aria-hidden="true" />
-      Revenir
-    </button>
-  )
-  if (info.owned) {
-    return (
-      <>
-        <button
-          type="button"
-          className={`${ds.btn} ${ds.btnPrimary}`}
-          disabled={busy}
-          onClick={onWear}
-        >
-          <Check size={16} aria-hidden="true" />
-          Porter {info.label}
-        </button>
-        {back}
-      </>
-    )
-  }
   const price = info.price ?? 0
   return (
     <>
@@ -480,7 +479,10 @@ function TrialActions({
           {info.label} : pas encore tirée. Il te manque {price - shards} éclats pour l’avoir.
         </p>
       )}
-      {back}
+      <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={onBack}>
+        <Undo2 size={16} aria-hidden="true" />
+        Revenir
+      </button>
     </>
   )
 }

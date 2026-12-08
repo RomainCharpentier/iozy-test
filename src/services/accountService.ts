@@ -99,8 +99,16 @@ export function openPack() {
 }
 
 /** Échange des éclats contre une pièce choisie (une palette : `avatar:palette`) */
-export async function buyPiece(slot: 'bg' | 'frame' | 'palette', id: string) {
+export async function buyPiece(
+  slot: 'bg' | 'frame' | 'effect' | 'palette',
+  id: string
+) {
   return (await accountApi.buyPiece(slot, id)).progress
 }
 
-export const RARITY_NAMES = { commune: 'Commune', rare: 'Rare', legendaire: 'Légendaire' } as const
+export const RARITY_NAMES = {
+  commune: 'Commune',
+  rare: 'Rare',
+  legendaire: 'Légendaire',
+  mythique: 'Mythique',
+} as const

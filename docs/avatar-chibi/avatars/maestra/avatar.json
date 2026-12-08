@@ -1,0 +1,140 @@
+{
+  "name": "Maestra",
+  "universe": "Classique",
+  "outfit": "concert",
+  "outfitName": "Concert",
+  "zones": {
+    "dominant": [
+      "#a978e6",
+      "#7d54b5",
+      "#c097e4"
+    ],
+    "skin": [
+      "#f8b17d",
+      "#c8754d",
+      "#f9746d",
+      "#722632"
+    ],
+    "outfitMain": [
+      "#3e3a5d",
+      "#4d2577"
+    ],
+    "accent": [
+      "#fab33e",
+      "#ed9e31"
+    ],
+    "light": [
+      "#f4e2e2",
+      "#caabbc",
+      "#fbf5f2",
+      "#b293a5"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "cerise",
+      "name": "Cerise",
+      "values": {
+        "dominant": "#ff6b86",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
+      "id": "soleil",
+      "name": "Soleil",
+      "values": {
+        "dominant": "#ffcf5c",
+        "accent": "#a993ff"
+      }
+    },
+    {
+      "id": "lagon",
+      "name": "Lagon",
+      "values": {
+        "dominant": "#4fd8e8",
+        "accent": "#ff5c9a",
+        "outfitMain": "#23305a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "menthe",
+      "name": "Menthe",
+      "values": {
+        "dominant": "#8fe388",
+        "accent": "#a993ff"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "repetition",
+      "name": "Répétition",
+      "outfit": "repetition",
+      "values": {}
+    },
+    {
+      "id": "plein-air",
+      "name": "Plein air",
+      "outfit": "plein-air",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12",
+        "light": "#fff3c4"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "opera",
+      "name": "Opéra",
+      "outfit": "opera",
+      "values": {}
+    },
+    {
+      "id": "sensei",
+      "name": "Sensei",
+      "outfit": "sensei",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "repetition",
+      "name": "Répétition"
+    },
+    {
+      "outfit": "plein-air",
+      "name": "Plein air"
+    },
+    {
+      "outfit": "opera",
+      "name": "Opéra"
+    },
+    {
+      "outfit": "sensei",
+      "name": "Sensei",
+      "scale": "sheet"
+    }
+  ]
+}

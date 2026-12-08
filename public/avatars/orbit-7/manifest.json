@@ -8,7 +8,7 @@
       "fr": "Orbit-7"
     },
     "universe": "Robot DJ",
-    "createdAt": "2026-12-07"
+    "createdAt": "2026-12-08"
   },
   "unlock": {
     "type": "starter"
@@ -39,29 +39,79 @@
       "feet": [
         256,
         745
-      ]
+      ],
+      "eyes": {
+        "neutral": {
+          "near": [
+            246,
+            314
+          ],
+          "far": [
+            308,
+            307
+          ]
+        },
+        "happy": {
+          "near": [
+            240,
+            306
+          ],
+          "far": [
+            311,
+            296
+          ]
+        },
+        "sad": {
+          "near": [
+            272,
+            365
+          ],
+          "far": [
+            330,
+            368
+          ]
+        }
+      }
     }
   },
   "zones": {
     "dominant": {
       "map": "0.r",
       "source": "#aa8de5",
-      "keepValue": 0.35
+      "keepValue": 0.35,
+      "seeds": [
+        "#aa8fe5",
+        "#8866bc"
+      ]
     },
     "accent": {
       "map": "0.g",
       "source": "#a9f7a8",
-      "keepValue": 0.4
+      "keepValue": 0.4,
+      "seeds": [
+        "#a8f5a8",
+        "#c2f5c8"
+      ]
     },
     "outfitMain": {
       "map": "0.b",
       "source": "#383650",
-      "keepValue": 0.4
+      "keepValue": 0.4,
+      "seeds": [
+        "#2e3045",
+        "#424160",
+        "#5d5579"
+      ]
     },
     "light": {
       "map": "1.r",
       "source": "#e7e4eb",
-      "keepValue": 0.5
+      "keepValue": 0.5,
+      "seeds": [
+        "#e5e2eb",
+        "#f0f0f4",
+        "#a5abb3"
+      ]
     }
   },
   "identity": {},
@@ -125,6 +175,20 @@
           }
         },
         {
+          "id": "sauge",
+          "name": {
+            "fr": "Sauge"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#8fbf8a",
+            "accent": "#ffcf5c"
+          }
+        },
+        {
           "id": "bonbon",
           "name": {
             "fr": "Bonbon"
@@ -136,7 +200,105 @@
           "values": {
             "dominant": "#ff5c9a",
             "accent": "#a993ff"
-          }
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "lavande",
+          "name": {
+            "fr": "Lavande"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#c7a6ff",
+            "accent": "#ff9fc8"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "hiver",
+          "name": {
+            "fr": "Hiver"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "hiver"
+        },
+        {
+          "id": "pilote",
+          "name": {
+            "fr": "Pilote"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "pilote"
+        },
+        {
+          "id": "or",
+          "name": {
+            "fr": "Or"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#f0b02c",
+            "accent": "#fff0a8",
+            "outfitMain": "#3a2a10",
+            "light": "#fff6d8"
+          },
+          "finish": "gold"
+        },
+        {
+          "id": "comete",
+          "name": {
+            "fr": "Comète"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "comete"
+        },
+        {
+          "id": "mecha",
+          "name": {
+            "fr": "Mécha"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "mecha"
+        },
+        {
+          "id": "platine",
+          "name": {
+            "fr": "Platine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#dfe6f1",
+            "accent": "#bfe3ff",
+            "outfitMain": "#2e3650",
+            "light": "#ffffff"
+          },
+          "finish": "platinum"
         },
         {
           "id": "invite",
@@ -154,6 +316,358 @@
           }
         }
       ]
+    },
+    {
+      "id": "hiver",
+      "name": {
+        "fr": "Hiver"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "hiver/neutral.webp",
+          "zones": [
+            "hiver/neutral-zones-a.webp",
+            "hiver/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "hiver/happy.webp",
+          "zones": [
+            "hiver/happy-zones-a.webp",
+            "hiver/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "hiver/sad.webp",
+          "zones": [
+            "hiver/sad-zones-a.webp",
+            "hiver/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#aa75d2",
+          "keepValue": 0.35,
+          "seeds": [
+            "#aa8fe5",
+            "#8866bc"
+          ]
+        },
+        "accent": {
+          "map": "0.g",
+          "source": "#a8f1ad",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a8f5a8",
+            "#c2f5c8"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3f3d5d",
+          "keepValue": 0.4,
+          "seeds": [
+            "#2e3045",
+            "#424160",
+            "#5d5579"
+          ]
+        },
+        "light": {
+          "map": "1.r",
+          "source": "#fbebdf",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e5e2eb",
+            "#f0f0f4",
+            "#a5abb3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          118,
+          124,
+          272,
+          272
+        ]
+      }
+    },
+    {
+      "id": "pilote",
+      "name": {
+        "fr": "Pilote"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "pilote/neutral.webp",
+          "zones": [
+            "pilote/neutral-zones-a.webp",
+            "pilote/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "pilote/happy.webp",
+          "zones": [
+            "pilote/happy-zones-a.webp",
+            "pilote/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "pilote/sad.webp",
+          "zones": [
+            "pilote/sad-zones-a.webp",
+            "pilote/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#a66cce",
+          "keepValue": 0.35,
+          "seeds": [
+            "#aa8fe5",
+            "#8866bc"
+          ]
+        },
+        "accent": {
+          "map": "0.g",
+          "source": "#a6f5aa",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a8f5a8",
+            "#c2f5c8"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#423854",
+          "keepValue": 0.4,
+          "seeds": [
+            "#2e3045",
+            "#424160",
+            "#5d5579"
+          ]
+        },
+        "light": {
+          "map": "1.r",
+          "source": "#f1dbcf",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e5e2eb",
+            "#f0f0f4",
+            "#a5abb3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          122,
+          124,
+          272,
+          272
+        ]
+      }
+    },
+    {
+      "id": "comete",
+      "name": {
+        "fr": "Comète"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "comete/neutral.webp",
+          "zones": [
+            "comete/neutral-zones-a.webp",
+            "comete/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "comete/happy.webp",
+          "zones": [
+            "comete/happy-zones-a.webp",
+            "comete/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "comete/sad.webp",
+          "zones": [
+            "comete/sad-zones-a.webp",
+            "comete/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#a06fd6",
+          "keepValue": 0.35,
+          "seeds": [
+            "#aa8fe5",
+            "#8866bc"
+          ]
+        },
+        "accent": {
+          "map": "0.g",
+          "source": "#adf9b8",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a8f5a8",
+            "#c2f5c8"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#453b61",
+          "keepValue": 0.4,
+          "seeds": [
+            "#2e3045",
+            "#424160",
+            "#5d5579"
+          ]
+        },
+        "light": {
+          "map": "1.r",
+          "source": "#f1d9d1",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e5e2eb",
+            "#f0f0f4",
+            "#a5abb3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          117,
+          124,
+          272,
+          272
+        ]
+      }
+    },
+    {
+      "id": "mecha",
+      "name": {
+        "fr": "Mécha"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "mecha/neutral.webp",
+          "zones": [
+            "mecha/neutral-zones-a.webp",
+            "mecha/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "mecha/happy.webp",
+          "zones": [
+            "mecha/happy-zones-a.webp",
+            "mecha/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "mecha/sad.webp",
+          "zones": [
+            "mecha/sad-zones-a.webp",
+            "mecha/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#a973df",
+          "keepValue": 0.35,
+          "seeds": [
+            "#aa8fe5",
+            "#8866bc"
+          ]
+        },
+        "accent": {
+          "map": "0.g",
+          "source": "#91eaa3",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a8f5a8",
+            "#c2f5c8"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3a385c",
+          "keepValue": 0.4,
+          "seeds": [
+            "#2e3045",
+            "#424160",
+            "#5d5579"
+          ]
+        },
+        "light": {
+          "map": "1.r",
+          "source": "#eeded9",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e5e2eb",
+            "#f0f0f4",
+            "#a5abb3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          92,
+          98,
+          283,
+          283
+        ]
+      }
     }
   ],
   "poses": {

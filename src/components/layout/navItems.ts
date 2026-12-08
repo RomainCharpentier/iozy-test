@@ -1,4 +1,4 @@
-import { CircleUserRound, ListMusic, Play, Users, type LucideIcon } from 'lucide-react'
+import { CircleUserRound, ListMusic, Play, Shirt, Users, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -21,7 +21,7 @@ export interface NavItem {
  *
  * Deux entrées pour tout le monde : jouer, et qui tu es (Profil : personnage,
  * compte, mes parties). « Éditeur » (tous les extraits) pour qui gère la banque de sons,
- * « Utilisateurs » pour un admin. Les réglages et le thème sont des
+ * « Skins » (l'atelier des skins) et « Utilisateurs » pour un admin. Les réglages et le thème sont des
  * raccourcis de l'en-tête.
  */
 export const NAV_ITEMS: NavItem[] = [
@@ -43,6 +43,13 @@ export const NAV_ITEMS: NavItem[] = [
     icon: ListMusic,
     activeWhen: (p) => p.startsWith('/editeur'),
     editorOnly: true,
+  },
+  {
+    to: '/atelier-skins',
+    label: 'Skins',
+    icon: Shirt,
+    activeWhen: (p) => p.startsWith('/atelier-skins'),
+    adminOnly: true,
   },
   {
     to: '/utilisateurs',

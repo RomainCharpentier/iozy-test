@@ -125,6 +125,53 @@
   }
 }
 
+// ---- Finis de palette, posés par le moteur sur les couleurs (rares, légendaires, mythiques) ----
+// La lueur suit la silhouette ; le reflet, immobile, est masqué par l'image dessinée.
+.body[data-finish] {
+  filter: drop-shadow(0 0 2px var(--finish-glow))
+    drop-shadow(0 0 10px color-mix(in srgb, var(--finish-glow) 55%, transparent));
+}
+
+.body[data-finish='platinum'] {
+  filter: drop-shadow(0 0 2px var(--finish-light)) drop-shadow(0 0 12px var(--glow-2));
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: 50% 100%; // comme la toile : contenue, pieds en bas
+  // Un reflet posé en diagonale, immobile (seuls les effets bougent, décision du 2026-12-07)
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    var(--finish-light, var(--iozy-text)) 38%,
+    transparent 46%,
+    transparent 56%,
+    var(--finish-light, var(--iozy-text)) 60%,
+    transparent 64%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.7;
+
+  // Platine : un reflet irisé, aux tons de nuit de la charte
+  [data-finish='platinum'] > & {
+    background: linear-gradient(
+      115deg,
+      transparent 26%,
+      var(--tone-pink) 34%,
+      var(--finish-light, var(--iozy-text)) 40%,
+      var(--tone-cyan) 46%,
+      transparent 54%,
+      transparent 58%,
+      var(--tone-violet) 62%,
+      transparent 67%
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .body {
     animation: none;

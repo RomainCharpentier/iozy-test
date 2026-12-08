@@ -1,6 +1,6 @@
 /**
- * Domaine métier pur - Les paquets (décision du 2026-12-07) : fonds, cadres et palettes des
- * chibis ne se débloquent plus par paliers, ils sortent au hasard de paquets de trois pièces.
+ * Domaine métier pur - Les paquets (décision du 2026-12-07) : fonds, cadres, effets et palettes
+ * des chibis ne se débloquent plus par paliers, ils sortent au hasard de paquets de trois pièces.
  *
  * - Un paquet par niveau gagné et un par succès : `earned = (niveau - 1) + succès`.
  * - Chaque pièce d'un paquet : une rareté tirée (`ODDS`), puis une pièce de cette rareté.
@@ -8,19 +8,19 @@
  *   choix (`PRICES`) : le hasard ne bloque jamais.
  * - Les titres restent liés à leur succès, les avatars sont libres. Jamais d'argent réel.
  *
- * Dans la progression : `owned` (clés `bg:cyan`, `frame:or`, `palette:pulsar:aurore`),
+ * Dans la progression : `owned` (clés `bg:cyan`, `frame:or`, `effect:halo`, `palette:pulsar:aurore`),
  * `shards`, `packsOpened`. Les pièces de départ (`STARTERS`) ne sont pas enregistrées.
  * Une progression d'avant les paquets (sans `owned`) garde ce que ses paliers lui donnaient.
  */
 import { CHIBI_AVATARS } from './chibi.js';
 
-export const RARITIES = ['commune', 'rare', 'legendaire'];
+export const RARITIES = ['commune', 'rare', 'legendaire', 'mythique'];
 /** Chances d'une rareté, en % (affichées dans le Profil) */
-export const ODDS = { commune: 70, rare: 25, legendaire: 5 };
+export const ODDS = { commune: 70, rare: 24, legendaire: 5, mythique: 1 };
 /** Éclats rendus par un doublon */
-export const SHARDS = { commune: 15, rare: 40, legendaire: 120 };
+export const SHARDS = { commune: 15, rare: 40, legendaire: 120, mythique: 300 };
 /** Éclats pour avoir une pièce au choix */
-export const PRICES = { commune: 60, rare: 120, legendaire: 400 };
+export const PRICES = { commune: 60, rare: 120, legendaire: 400, mythique: 1000 };
 export const PACK_SIZE = 3;
 
 /** Les pièces qu'un paquet peut donner, avec leur rareté (les libellés viennent des catalogues) */
@@ -35,18 +35,106 @@ export const RARITY = {
   'frame:double': 'rare',
   'frame:or': 'rare',
   'frame:arc-en-ciel': 'legendaire',
+  'effect:ondes': 'commune',
+  'effect:halo': 'commune',
+  'effect:eclats': 'rare',
+  'effect:egaliseur': 'rare',
+  'effect:projecteur': 'legendaire',
+  'effect:prisme': 'mythique',
+  // palettes, même échelle pour chaque personnage : commune = recoloration ; rare = recoloration avec
+  // lueur, ou lunettes (Pulsar) ; légendaire = Or et les tenues repeintes du quotidien ; mythique =
+  // Platine, la tenue la plus spectaculaire (coiffe ou silhouette changée) et une tenue clin d'œil
+  // à un genre d'anime (ninja, pirate, mécha…, accessoires compris). Voir prompts-ia/SKINS.md.
   'palette:pulsar:aurore': 'commune',
+  'palette:pulsar:corail': 'commune',
   'palette:pulsar:neon': 'rare',
+  'palette:pulsar:minuit': 'rare',
+  'palette:pulsar:lecture': 'rare',
+  'palette:pulsar:electro': 'rare',
+  'palette:pulsar:hiver': 'legendaire',
+  'palette:pulsar:rock': 'legendaire',
+  'palette:pulsar:or': 'legendaire',
+  'palette:pulsar:samourai': 'mythique',
+  'palette:pulsar:ninja': 'mythique',
+  'palette:pulsar:platine': 'mythique',
   'palette:groove:lagon': 'commune',
+  'palette:groove:cerise': 'commune',
   'palette:groove:menthe': 'rare',
+  'palette:groove:ocean': 'rare',
+  'palette:groove:capuche': 'legendaire',
+  'palette:groove:plage': 'legendaire',
+  'palette:groove:or': 'legendaire',
+  'palette:groove:smoking': 'mythique',
+  'palette:groove:pirate': 'mythique',
+  'palette:groove:platine': 'mythique',
   'palette:orbit-7:soleil': 'commune',
+  'palette:orbit-7:sauge': 'commune',
   'palette:orbit-7:bonbon': 'rare',
+  'palette:orbit-7:lavande': 'rare',
+  'palette:orbit-7:hiver': 'legendaire',
+  'palette:orbit-7:pilote': 'legendaire',
+  'palette:orbit-7:or': 'legendaire',
+  'palette:orbit-7:comete': 'mythique',
+  'palette:orbit-7:mecha': 'mythique',
+  'palette:orbit-7:platine': 'mythique',
+  // Bobine, Kazoo, Miso (2026-12-08) : deux tenues repeintes légendaires et une mythique chacun
+  'palette:bobine:lilas': 'commune',
+  'palette:bobine:corail': 'commune',
+  'palette:bobine:minuit': 'rare',
+  'palette:bobine:menthe': 'rare',
+  'palette:bobine:realisatrice': 'legendaire',
+  'palette:bobine:pluie': 'legendaire',
+  'palette:bobine:or': 'legendaire',
+  'palette:bobine:tapis-rouge': 'mythique',
+  'palette:bobine:magique': 'mythique',
+  'palette:bobine:platine': 'mythique',
+  'palette:kazoo:cerise': 'commune',
+  'palette:kazoo:lilas': 'commune',
+  'palette:kazoo:lagon': 'rare',
+  'palette:kazoo:bonbon': 'rare',
+  'palette:kazoo:jazz': 'legendaire',
+  'palette:kazoo:kiosque': 'legendaire',
+  'palette:kazoo:or': 'legendaire',
+  'palette:kazoo:tambour-major': 'mythique',
+  'palette:kazoo:combat': 'mythique',
+  'palette:kazoo:platine': 'mythique',
+  'palette:miso:peche': 'commune',
+  'palette:miso:soleil': 'commune',
+  'palette:miso:bonbon': 'rare',
+  'palette:miso:lavande': 'rare',
+  'palette:miso:pyjama': 'legendaire',
+  'palette:miso:tournoi': 'legendaire',
+  'palette:miso:or': 'legendaire',
+  'palette:miso:mage': 'mythique',
+  'palette:miso:detective': 'mythique',
+  'palette:miso:platine': 'mythique',
+  // Riff, Maestra (2026-12-08) : deux tenues légendaires et une mythique chacun
+  'palette:riff:glacier': 'commune',
+  'palette:riff:soleil': 'commune',
+  'palette:riff:neon': 'rare',
+  'palette:riff:minuit': 'rare',
+  'palette:riff:cuir': 'legendaire',
+  'palette:riff:garage': 'legendaire',
+  'palette:riff:or': 'legendaire',
+  'palette:riff:glam': 'mythique',
+  'palette:riff:gakuran': 'mythique',
+  'palette:riff:platine': 'mythique',
+  'palette:maestra:cerise': 'commune',
+  'palette:maestra:soleil': 'commune',
+  'palette:maestra:lagon': 'rare',
+  'palette:maestra:menthe': 'rare',
+  'palette:maestra:repetition': 'legendaire',
+  'palette:maestra:plein-air': 'legendaire',
+  'palette:maestra:or': 'legendaire',
+  'palette:maestra:opera': 'mythique',
+  'palette:maestra:sensei': 'mythique',
+  'palette:maestra:platine': 'mythique',
 };
-export const PACK_SLOTS = ['bg', 'frame', 'palette'];
+export const PACK_SLOTS = ['bg', 'frame', 'effect', 'palette'];
 
 /** À tout le monde dès le départ : « aucun », le Club et la palette dessinée de chaque avatar */
 export const STARTERS = new Set([
-  'bg:aucun', 'bg:rose', 'frame:aucun',
+  'bg:aucun', 'bg:rose', 'frame:aucun', 'effect:aucun',
   ...CHIBI_AVATARS.map(a => `palette:${a.id}:${a.palettes[0][0]}`),
 ]);
 
@@ -110,7 +198,7 @@ export function openPack(progress, level, rng = Math.random) {
   for (let i = 0; i < PACK_SIZE; i += 1) {
     const rarity = rollRarity(rng);
     const left = key => !drawn.includes(key);
-    // une rareté épuisée dans ce paquet (deux légendaires) : n'importe quelle autre pièce
+    // une rareté épuisée dans ce paquet (deux mythiques) : n'importe quelle autre pièce
     const pool = Object.keys(RARITY).filter(key => RARITY[key] === rarity && left(key));
     const fallback = Object.keys(RARITY).filter(left);
     const from = pool.length ? pool : fallback;

@@ -1,0 +1,139 @@
+{
+  "name": "Bobine",
+  "universe": "Cinéma",
+  "outfit": "cine",
+  "outfitName": "Ciné",
+  "zones": {
+    "dominant": [
+      "#ec5380",
+      "#95365f"
+    ],
+    "skin": [
+      "#bc7c60",
+      "#895751",
+      "#ee787d",
+      "#c3656b",
+      "#734353"
+    ],
+    "outfitMain": [
+      "#3f3e55",
+      "#3b3749"
+    ],
+    "accent": [
+      "#f8c06a"
+    ],
+    "light": [
+      "#f5eee8"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "lilas",
+      "name": "Lilas",
+      "values": {
+        "dominant": "#a993ff",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "values": {
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
+      "id": "minuit",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
+        "outfitMain": "#23264a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "menthe",
+      "name": "Menthe",
+      "values": {
+        "dominant": "#8fe388",
+        "accent": "#a993ff"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "realisatrice",
+      "name": "Réalisatrice",
+      "outfit": "realisatrice",
+      "values": {}
+    },
+    {
+      "id": "pluie",
+      "name": "Pluie",
+      "outfit": "pluie",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12",
+        "light": "#fff3c4"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "tapis-rouge",
+      "name": "Tapis rouge",
+      "outfit": "tapis-rouge",
+      "values": {}
+    },
+    {
+      "id": "magique",
+      "name": "Magique",
+      "outfit": "magique",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "realisatrice",
+      "name": "Réalisatrice",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "pluie",
+      "name": "Pluie",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "tapis-rouge",
+      "name": "Tapis rouge",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "magique",
+      "name": "Magique",
+      "scale": "sheet"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+// Effets autour du chibi : la boîte 2:3 du chibi en pied, pieds à 97 % de sa hauteur.
+// `cqw` / `cqh` comptent en largeur / hauteur du chibi. Couleurs : les tons de nuit de la charte
+// (`data-theme="dark"` sur la racine). Pas de clignotement ; sous mouvement réduit, tout s'arrête.
+
+.effect {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    display: block;
+  }
+}
+
+// ---- Ondes : des anneaux qui partent des pieds ----
+.effect[data-effect='ondes'] i {
+  left: 50%;
+  bottom: 3%;
+  width: 70cqw;
+  aspect-ratio: 4;
+  border: 3px solid var(--tone-cyan);
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px var(--tone-cyan),
+    inset 0 0 10px var(--glow-2);
+  opacity: calc(0.8 - var(--i) * 0.25);
+  transform: translate(-50%, 50%) scale(calc(0.8 + var(--i) * 0.6));
+  animation: ripple 2.7s ease-out calc(var(--i) * -0.9s) infinite;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, 50%) scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 50%) scale(2.4);
+  }
+}
+
+// ---- Halo : une lueur qui respire derrière le corps ----
+.effect[data-effect='halo'] i {
+  left: 50%;
+  top: 44%;
+  width: 175cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  // le cœur est caché par le corps : la lueur doit déborder de la silhouette. Des tons purs et
+  // l'opacité de l'élément : des arrêts en color-mix ne se peignaient presque pas (Chromium)
+  background: radial-gradient(
+    circle closest-side,
+    var(--iozy-text) 0%,
+    var(--tone-violet) 42%,
+    transparent 100%
+  );
+  opacity: 0.8;
+  transform: translate(-50%, -50%);
+  animation: glow 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+// ---- Éclats (et étincelles du prisme) : de petits losanges qui montent ----
+@mixin spark($left, $bottom, $size, $duration, $delay) {
+  left: $left;
+  bottom: $bottom;
+  width: $size;
+  animation: rise $duration ease-in $delay infinite;
+}
+
+.effect[data-effect='eclats'] i,
+.effect[data-effect='prisme'] i:not(:first-child) {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--spark, var(--tone-amber));
+  box-shadow: 0 0 10px 1px var(--spark, var(--tone-amber));
+  transform: translateY(calc(var(--i) * -8cqh)) rotate(45deg);
+}
+
+.effect[data-effect='eclats'] i {
+  &:nth-child(even) {
+    --spark: var(--tone-cyan);
+  }
+  &:nth-child(1) {
+    @include spark(-14%, 12%, 9.6cqw, 3.4s, -0.4s);
+  }
+  &:nth-child(2) {
+    @include spark(4%, 30%, 6.4cqw, 4.1s, -2.6s);
+  }
+  &:nth-child(3) {
+    @include spark(20%, 6%, 8cqw, 3.8s, -1.3s);
+  }
+  &:nth-child(4) {
+    @include spark(92%, 18%, 9.6cqw, 3.6s, -3.1s);
+  }
+  &:nth-child(5) {
+    @include spark(104%, 8%, 6.4cqw, 4.4s, -0.9s);
+  }
+  &:nth-child(6) {
+    @include spark(76%, 34%, 8cqw, 3.9s, -2s);
+  }
+  &:nth-child(7) {
+    @include spark(-4%, 46%, 5.6cqw, 4.6s, -3.6s);
+  }
+  &:nth-child(8) {
+    @include spark(110%, 40%, 5.6cqw, 4.2s, -1.7s);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0) rotate(45deg) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-60cqh) rotate(45deg) scale(1);
+  }
+}
+
+// ---- Égaliseur : des barres qui dansent derrière le chibi ----
+.effect[data-effect='egaliseur'] i {
+  left: calc(50% - 90cqw + var(--i) * 22.5cqw - 5cqw);
+  bottom: 3%;
+  width: 10cqw;
+  height: 52cqh;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(to top, var(--brand-from), var(--brand-to));
+  box-shadow: 0 0 12px var(--glow-1);
+  opacity: 0.8;
+  transform-origin: 50% 100%;
+  transform: scaleY(0.6);
+  animation: eq var(--duration-eq, 1.6s) ease-in-out calc(var(--i) * -0.37s) infinite alternate;
+
+  // plus hautes au bord, plus basses au centre (derrière le corps)
+  &:nth-child(1),
+  &:nth-child(9) {
+    height: 40cqh;
+  }
+  &:nth-child(4),
+  &:nth-child(5),
+  &:nth-child(6) {
+    height: 62cqh;
+  }
+}
+
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+// ---- Projecteur : un cône de lumière d'en haut, une flaque au sol ----
+.effect[data-effect='projecteur'] i {
+  &:nth-child(1) {
+    left: 50%;
+    bottom: 3%;
+    width: 160cqw;
+    height: 150cqh;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--tone-amber) 15%, transparent),
+      color-mix(in srgb, var(--iozy-text) 55%, transparent)
+    );
+    clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+    mix-blend-mode: screen;
+    transform-origin: 50% 0;
+    transform: translateX(-50%);
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+  &:nth-child(2) {
+    left: 50%;
+    bottom: 3%;
+    width: 140cqw;
+    aspect-ratio: 4;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      var(--iozy-text) 0%,
+      var(--tone-amber) 45%,
+      transparent 100%
+    );
+    opacity: 0.7;
+    mix-blend-mode: screen;
+    transform: translate(-50%, 50%);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(3deg);
+  }
+}
+
+// ---- Prisme : une aura aux couleurs de la charte qui tourne, et des étincelles ----
+.effect[data-effect='prisme'] i {
+  &:first-child {
+    left: 50%;
+    top: 46%;
+    width: 150cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--tone-pink),
+      var(--tone-amber),
+      var(--tone-green),
+      var(--tone-cyan),
+      var(--tone-violet),
+      var(--tone-pink)
+    );
+    mask: radial-gradient(circle, transparent 36%, #000 46%, #000 56%, transparent 68%);
+    filter: blur(5px);
+    opacity: 0.85;
+    mix-blend-mode: screen;
+    transform: translate(-50%, -50%);
+    animation: spin 9s linear infinite;
+  }
+  &:nth-child(2) {
+    --spark: var(--tone-pink);
+    @include spark(-12%, 16%, 8cqw, 3.6s, -0.5s);
+  }
+  &:nth-child(3) {
+    --spark: var(--tone-cyan);
+    @include spark(100%, 10%, 8cqw, 3.9s, -2.2s);
+  }
+  &:nth-child(4) {
+    --spark: var(--tone-amber);
+    @include spark(8%, 40%, 6.4cqw, 4.3s, -1.4s);
+  }
+  &:nth-child(5) {
+    --spark: var(--tone-green);
+    @include spark(86%, 36%, 6.4cqw, 4s, -3.2s);
+  }
+  &:nth-child(6) {
+    --spark: var(--tone-violet);
+    @include spark(-2%, 52%, 5.6cqw, 4.6s, -2.8s);
+  }
+  &:nth-child(7) {
+    --spark: var(--iozy-text);
+    @include spark(108%, 48%, 5.6cqw, 4.4s, -0.9s);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+// ---- Vignette : décor (ou nuit), chibi en pied, effet autour ----
+.preview {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--iozy-surface2);
+  background-size: cover;
+  background-position: center 70%;
+}
+
+.previewBox {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  height: 88%;
+  aspect-ratio: 2 / 3;
+  transform: translateX(-50%);
+}
+
+.previewChibi {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effect[data-effect] i {
+    animation: none;
+  }
+}

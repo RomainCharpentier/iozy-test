@@ -28,6 +28,7 @@ const ProfilePage = lazy(() => import('@/pages/ProfilePage/ProfilePage'))
 const EveningPage = lazy(() => import('@/pages/EveningsPage/EveningPage'))
 const UsersPage = lazy(() => import('@/pages/UsersPage/UsersPage'))
 const AvatarLabPage = lazy(() => import('@/pages/AvatarLabPage/AvatarLabPage'))
+const SkinWorkshopPage = lazy(() => import('@/pages/SkinWorkshopPage/SkinWorkshopPage'))
 
 /** En partie, la coquille s'efface : l'écran de jeu occupe tout (phase 4 : `/salon/:code`). */
 export function useInGame(): boolean {
@@ -111,6 +112,7 @@ function App() {
                   <Route path="/editeur/importer" element={<VideoImportPage />} />
                   <Route path="/utilisateurs" element={<UsersPage />} />
                   <Route path="/atelier-avatars" element={<AvatarLabPage />} />
+                  <Route path="/atelier-skins" element={<SkinWorkshopPage />} />
                   <Route path="/reglages" element={<SettingsPage />} />
                   <Route path="/ecran" element={<ScreenPage />} />
                   <Route path="/profil" element={<ProfilePage />} />

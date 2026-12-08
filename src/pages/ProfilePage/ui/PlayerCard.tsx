@@ -1,20 +1,34 @@
 import styles from '@/pages/ProfilePage/ui/PlayerCard.module.scss'
 import { Eye } from 'lucide-react'
-import type { ReactNode } from 'react'
-import ChibiView from '@/components/avatar/ChibiView'
+import { useState, type ReactNode } from 'react'
+import ChibiEffect from '@/components/avatar/ChibiEffect'
+import ChibiView, { type ChibiMotion } from '@/components/avatar/ChibiView'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import type { Pose } from '@/lib/avatar/manifest'
 import { chibiOf, sceneOf } from '@/lib/avatar/player'
 import type { PlayerLook } from '@/lib/game/types'
 import type { AccountProgress } from '@/services/accountService'
+
+/** Les mouvements à revoir sur la scène : ceux de la fin de partie */
+const MOVES: { label: string; motion: ChibiMotion; pose: Pose }[] = [
+  { label: 'Victoire', motion: 'cheer', pose: 'happy' },
+  { label: 'Défaite', motion: 'slump', pose: 'sad' },
+]
+/** Le temps de garder l'expression d'un mouvement rejoué, avant de revenir au visage neutre (ms) */
+const MOVE_HOLD_MS = 1600
 
 const seconds = (ms: number) =>
   `${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s`
 
 interface PlayerCardProps {
   name: string
-  status: string
-  /** Fond, cadre, titre et chibi : ce que la scène montre (un essai compris) */
-  look: Pick<PlayerLook, 'bg' | 'frame' | 'chibi'> & { title?: string | null }
+  /** Une phrase sous le nom, seulement quand elle apprend quelque chose (sans compte) */
+  status?: string
+  /** Fond, cadre, effet, titre et chibi : ce que la scène montre (un essai compris) */
+  look: Pick<PlayerLook, 'bg' | 'frame' | 'chibi'> & {
+    effect?: string
+    title?: string | null
+  }
   /** Avec un compte : niveau et chiffres */
   progress?: AccountProgress | null
   /** Une pièce à l'essai : son nom sur la scène, et de quoi la porter ou revenir */
@@ -28,36 +42,75 @@ interface PlayerCardProps {
  */
 export default function PlayerCard({ name, status, look, progress, trial }: PlayerCardProps) {
   const scene = sceneOf(look.bg)
+  const chibi = chibiOf(look)
+  // Un petit saut à chaque pièce portée ou essayée ; au repos, il ne bouge pas (une respiration
+  // en boucle faisait vibrer les contours d'un chibi de cette taille)
+  const lookKey = `${chibi.avatar}-${chibi.palette}-${look.bg}-${look.frame}-${look.effect}`
+  // Un mouvement rejoué par ses boutons ; il ne vaut que pour le look où on l'a demandé
+  const [move, setMove] = useState<{
+    n: number
+    lookKey: string
+    pose: Pose
+    motion: ChibiMotion
+  }>()
+  const played = move?.lookKey === lookKey ? move : undefined
+  const play = (next: (typeof MOVES)[number]) => {
+    const n = (move?.n ?? 0) + 1
+    setMove({ n, lookKey, pose: next.pose, motion: next.motion })
+    // l'expression revient au neutre, le mouvement (même clé) ne se rejoue pas
+    window.setTimeout(
+      () => setMove((m) => (m?.n === n ? { ...m, pose: 'neutral' } : m)),
+      MOVE_HOLD_MS
+    )
+  }
   return (
     <aside className={styles.card} aria-labelledby="profile-name">
       <div className={styles.stage}>
-        <span
-          className={scene ? styles.scene : styles.spot}
-          style={scene ? { backgroundImage: `url(${scene})` } : undefined}
-          aria-hidden="true"
-        />
-        <div className={styles.figureBox} aria-hidden="true">
-          <ChibiView look={chibiOf(look)} label="" className={styles.figure} />
-        </div>
-        {/* La pastille des salons : le cadre et la teinte du fond s'y voient */}
-        <span className={styles.seen} title="Comme les autres te voient en partie">
-          <PlayerAvatar
-            className={styles.seenAvatar}
-            look={{
-              bg: look.bg,
-              frame: look.frame,
-              accessory: null,
-              title: null,
-              chibi: look.chibi,
-            }}
-          />
-        </span>
-        {trial && (
-          <span className={styles.trialBadge} role="status">
-            <Eye size={14} aria-hidden="true" />
-            Essai : {trial.label}
+        <div className={styles.scene}>
+          <div
+            className={styles.world}
+            style={scene ? { backgroundImage: `url(${scene})` } : undefined}
+            aria-hidden="true"
+          >
+            {!scene && <span className={styles.spot} />}
+            <div className={styles.figure}>
+              <ChibiEffect effect={look.effect} />
+              <ChibiView
+                look={chibi}
+                pose={played?.pose}
+                motion={played?.motion ?? 'hop'}
+                motionKey={played ? `${lookKey}-${played.n}` : lookKey}
+                label=""
+                className={styles.figureChibi}
+              />
+            </div>
+          </div>
+          <div className={styles.moves} role="group" aria-label="Revoir un mouvement">
+            {MOVES.map((m) => (
+              <button key={m.label} type="button" className={styles.move} onClick={() => play(m)}>
+                {m.label}
+              </button>
+            ))}
+          </div>
+          {/* La pastille des salons : le cadre et le décor s'y voient */}
+          <span className={styles.seen} title="Comme les autres te voient en partie">
+            <PlayerAvatar
+              className={styles.seenAvatar}
+              look={{
+                bg: look.bg,
+                frame: look.frame,
+                title: null,
+                chibi: look.chibi,
+              }}
+            />
           </span>
-        )}
+          {trial && (
+            <span className={styles.trialBadge} role="status">
+              <Eye size={14} aria-hidden="true" />
+              Essai : {trial.label}
+            </span>
+          )}
+        </div>
 
         <div className={styles.plate}>
           <div className={styles.who}>
@@ -71,9 +124,11 @@ export default function PlayerCard({ name, status, look, progress, trial }: Play
             )}
           </div>
           {look.title && <p className={styles.title}>{look.title}</p>}
-          <p className={styles.status} data-testid="profile-status">
-            {status}
-          </p>
+          {status && (
+            <p className={styles.status} data-testid="profile-status">
+              {status}
+            </p>
+          )}
           {progress && <Level progress={progress} />}
           {trial && <div className={styles.trialActions}>{trial.actions}</div>}
         </div>

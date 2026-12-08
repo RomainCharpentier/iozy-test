@@ -1,0 +1,132 @@
+{
+  "name": "Miso",
+  "universe": "Jeu vidéo",
+  "outfit": "arcade",
+  "outfitName": "Arcade",
+  "zones": {
+    "dominant": [
+      "#39d9d8",
+      "#39a1b2"
+    ],
+    "skin": [
+      "#fce7d4",
+      "#d8ac9f",
+      "#de897f",
+      "#f0897a",
+      "#682838"
+    ],
+    "outfitMain": [
+      "#343250",
+      "#484a67"
+    ],
+    "accent": [
+      "#9a7fcd"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "peche",
+      "name": "Pêche",
+      "values": {
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
+      "id": "soleil",
+      "name": "Soleil",
+      "values": {
+        "dominant": "#ffcf5c",
+        "accent": "#a993ff"
+      }
+    },
+    {
+      "id": "bonbon",
+      "name": "Bonbon",
+      "values": {
+        "dominant": "#ff5c9a",
+        "accent": "#4fd8e8"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "lavande",
+      "name": "Lavande",
+      "values": {
+        "dominant": "#c7a6ff",
+        "accent": "#8fe388"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "pyjama",
+      "name": "Pyjama",
+      "outfit": "pyjama",
+      "values": {}
+    },
+    {
+      "id": "tournoi",
+      "name": "Tournoi",
+      "outfit": "tournoi",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "outfit": "mage",
+      "values": {}
+    },
+    {
+      "id": "detective",
+      "name": "Détective",
+      "outfit": "detective",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "pyjama",
+      "name": "Pyjama",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "tournoi",
+      "name": "Tournoi",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "mage",
+      "name": "Mage",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "detective",
+      "name": "Détective"
+    }
+  ]
+}

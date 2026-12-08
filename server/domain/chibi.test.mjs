@@ -30,6 +30,7 @@ test('compte sans choix : un chibi du catalogue tiré de son id, toujours le mê
   assert.deepEqual(normalizeChibi(a), a);
   const seen = new Set(['b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].map(s => JSON.stringify(seededChibi(s))));
   assert.ok(seen.size > 2, 'des comptes différents ne se ressemblent pas tous');
+  for (const s of seen) assert.ok(['pulsar', 'groove', 'orbit-7'].includes(JSON.parse(s).avatar), 'tiré dans le trio d’origine : les nouveaux avatars ne changent pas un compte existant');
   assert.deepEqual(toPublicLook(null, { seed: 'compte-a' }).chibi, a);
   assert.equal(toPublicLook(null), null, 'sans graine (invité) : rien, le client dessine l’invité');
 });

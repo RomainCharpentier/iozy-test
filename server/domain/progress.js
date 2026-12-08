@@ -8,7 +8,7 @@
  * Progress = { xp, games, wins, podiums, found, fastFinds, perfectGames, teamWins,
  *              bestMs, foundByCategory: { [thème]: n }, achievements: { [id]: date ISO },
  *              owned: ['bg:cyan', …], shards, packsOpened } (les paquets : `packs.js`)
- * Look     = { bg, frame, accessory, title, chibi? } (ids du catalogue ; `chibi` : l'avatar,
+ * Look     = { bg, frame, effect, title, chibi? } (ids du catalogue ; `chibi` : l'avatar,
  *            voir `chibi.js` ; absent = celui tiré de l'id du compte)
  */
 
@@ -109,7 +109,8 @@ const ACHIEVEMENT_BY_ID = new Map(ACHIEVEMENTS.map(a => [a.id, a]));
  * Ce que l'avatar peut porter. `unlock` : `{ level }` ou `{ achievement }` ; sans
  * `unlock`, libre. Les personnages libres sont ceux des réglages (12 emoji).
  * Les titres sont les noms des succès : un succès débloque son titre.
- * Fonds et cadres sortent des paquets (`packs.js`) : pas d'`unlock`, on les possède ou non.
+ * Fonds, cadres et effets sortent des paquets (`packs.js`) : pas d'`unlock`, on les possède ou non.
+ * Un effet est animé par le client autour du chibi (`components/avatar/ChibiEffect`).
  */
 export const COSMETICS = {
   base: [
@@ -143,15 +144,14 @@ export const COSMETICS = {
     { id: 'or', label: 'Or' },
     { id: 'arc-en-ciel', label: 'Arc-en-ciel' },
   ],
-  accessory: [
-    { id: 'aucun', label: 'Aucun', emoji: null },
-    { id: 'etoile', label: 'Étoile', emoji: '⭐', unlock: { achievement: 'dans-le-mille' } },
-    { id: 'eclair', label: 'Éclair', emoji: '⚡', unlock: { achievement: 'eclair' } },
-    { id: 'casque', label: 'Casque', emoji: '🎧', unlock: { level: 3 } },
-    { id: 'couronne', label: 'Couronne', emoji: '👑', unlock: { achievement: 'premiere-victoire' } },
-    { id: 'flamme', label: 'Flamme', emoji: '🔥', unlock: { achievement: 'reflexes' } },
-    { id: 'trophee', label: 'Trophée', emoji: '🏆', unlock: { achievement: 'champion' } },
-    { id: 'coeur', label: 'Cœur', emoji: '💜', unlock: { achievement: 'esprit-d-equipe' } },
+  effect: [
+    { id: 'aucun', label: 'Aucun' },
+    { id: 'ondes', label: 'Ondes' },
+    { id: 'halo', label: 'Halo' },
+    { id: 'eclats', label: 'Éclats' },
+    { id: 'egaliseur', label: 'Égaliseur' },
+    { id: 'projecteur', label: 'Projecteur' },
+    { id: 'prisme', label: 'Prisme' },
   ],
   title: [
     { id: 'aucun', label: 'Aucun' },
@@ -159,10 +159,10 @@ export const COSMETICS = {
   ],
 };
 
-export const LOOK_SLOTS = ['bg', 'frame', 'accessory', 'title'];
+export const LOOK_SLOTS = ['bg', 'frame', 'effect', 'title'];
 /** Les cases dont les pièces sortent des paquets */
-const PACK_LOOK_SLOTS = ['bg', 'frame'];
-export const DEFAULT_LOOK = { bg: 'aucun', frame: 'aucun', accessory: 'aucun', title: 'aucun' };
+const PACK_LOOK_SLOTS = ['bg', 'frame', 'effect'];
+export const DEFAULT_LOOK = { bg: 'aucun', frame: 'aucun', effect: 'aucun', title: 'aucun' };
 
 export function isUnlocked(item, progress) {
   const unlock = item?.unlock;
@@ -206,6 +206,10 @@ export function isBaseAllowed(emoji, progress) {
 export function checkLook(requested, current, progress) {
   if (!requested || typeof requested !== 'object' || Array.isArray(requested)) return { error: 'Avatar invalide.' };
   const look = { ...DEFAULT_LOOK, ...(current || {}) };
+  for (const slot of LOOK_SLOTS) if (!findItem(slot, look[slot])) look[slot] = 'aucun';
+  // Les accessoires d'avant (emoji, puis une case de lunettes) sont retirés le 2026-12-07 :
+  // les lunettes viennent avec certaines palettes (des skins), propres à chaque personnage
+  delete look.accessory;
   for (const slot of LOOK_SLOTS) {
     if (requested[slot] === undefined) continue;
     const item = findItem(slot, requested[slot]);
@@ -230,21 +234,19 @@ export function checkLook(requested, current, progress) {
 }
 
 /**
- * Ce que les autres voient : ids du fond et du cadre, l'emoji de l'accessoire, le texte du titre,
+ * Ce que les autres voient : ids du fond et du cadre, le texte du titre,
  * le chibi. Un compte (`seed` = son id) a toujours un chibi : sans choix, celui tiré de son id.
  */
 export function toPublicLook(look, { seed } = {}) {
   const full = { ...DEFAULT_LOOK, ...(look || {}) };
-  const accessory = findItem('accessory', full.accessory);
   const title = findItem('title', full.title);
   const pub = {
     bg: findItem('bg', full.bg) ? full.bg : 'aucun',
     frame: findItem('frame', full.frame) ? full.frame : 'aucun',
-    accessory: accessory?.emoji ?? null,
     title: title && title.id !== 'aucun' ? title.label : null,
     chibi: normalizeChibi(full.chibi) ?? (seed ? seededChibi(seed) : null),
   };
-  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.accessory && !pub.title && !pub.chibi ? null : pub;
+  return pub.bg === 'aucun' && pub.frame === 'aucun' && !pub.title && !pub.chibi ? null : pub;
 }
 
 function categoriesOf(question) {
@@ -362,8 +364,13 @@ export function toPublicProgress(progressIn, look, { allUnlocked = false } = {})
     achievements: ACHIEVEMENTS.map(a => ({
       id: a.id, name: a.name, description: a.description, unlockedAt: p.achievements[a.id] ?? null,
     })),
-    catalog: { base: slot('base'), bg: slot('bg'), frame: slot('frame'), accessory: slot('accessory'), title: slot('title') },
-    look: { ...DEFAULT_LOOK, ...(look || {}), character: undefined, chibi: normalizeChibi(look?.chibi) },
+    catalog: {
+      base: slot('base'), bg: slot('bg'), frame: slot('frame'), effect: slot('effect'), title: slot('title'),
+    },
+    look: {
+      ...Object.fromEntries(LOOK_SLOTS.map(s => [s, findItem(s, look?.[s]) ? look[s] : DEFAULT_LOOK[s]])),
+      chibi: normalizeChibi(look?.chibi),
+    },
     chibi: chibiCatalogue().map(avatar => ({
       ...avatar,
       palettes: avatar.palettes.map(palette => ({ ...palette, ...pieceView(p, pieceKey('palette', `${avatar.id}:${palette.id}`)) })),
@@ -389,7 +396,7 @@ export function openPackFor(progressIn, { allUnlocked = false, rng } = {}) {
   };
 }
 
-/** Échange des éclats contre une pièce (`slot` : bg, frame ou palette ; une palette : `avatar:palette`) */
+/** Échange des éclats contre une pièce (`slot` : bg, frame, effect ou palette ; une palette : `avatar:palette`) */
 export function buyPieceFor(progressIn, slot, id, { allUnlocked = false } = {}) {
   if (typeof slot !== 'string' || typeof id !== 'string') return { error: 'Pièce inconnue.' };
   const bought = buyPiece(unlockProgressOf(progressIn, { allUnlocked }), pieceKey(slot, id));

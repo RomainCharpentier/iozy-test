@@ -1,11 +1,16 @@
 {
   "schema": "iozytest.avatar-catalogue/1",
-  "version": "2026-12-07",
+  "version": "2026-12-08",
   "starter": {
     "avatars": [
       "pulsar",
       "groove",
-      "orbit-7"
+      "orbit-7",
+      "bobine",
+      "kazoo",
+      "miso",
+      "riff",
+      "maestra"
     ]
   },
   "avatars": [
@@ -25,6 +30,36 @@
       "id": "orbit-7",
       "version": "0.1.0",
       "path": "orbit-7/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "bobine",
+      "version": "0.1.0",
+      "path": "bobine/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "kazoo",
+      "version": "0.1.0",
+      "path": "kazoo/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "miso",
+      "version": "0.1.0",
+      "path": "miso/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "riff",
+      "version": "0.1.0",
+      "path": "riff/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "maestra",
+      "version": "0.1.0",
+      "path": "maestra/manifest.json",
       "status": "test-assets"
     }
   ]

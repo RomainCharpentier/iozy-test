@@ -8,7 +8,7 @@
       "fr": "Pulsar"
     },
     "universe": "Pop-électro",
-    "createdAt": "2026-12-07"
+    "createdAt": "2026-12-08"
   },
   "unlock": {
     "type": "starter"
@@ -39,34 +39,87 @@
       "feet": [
         256,
         745
-      ]
+      ],
+      "eyes": {
+        "neutral": {
+          "near": [
+            244,
+            282
+          ],
+          "far": [
+            320,
+            282
+          ]
+        },
+        "happy": {
+          "near": [
+            245,
+            282
+          ],
+          "far": [
+            322,
+            282
+          ]
+        },
+        "sad": {
+          "near": [
+            260,
+            306
+          ],
+          "far": [
+            332,
+            308
+          ]
+        }
+      }
     }
   },
   "zones": {
     "dominant": {
       "map": "0.r",
       "source": "#63c6cd",
-      "keepValue": 0.35
+      "keepValue": 0.35,
+      "seeds": [
+        "#63c5cc",
+        "#65cfd6",
+        "#4b879a"
+      ]
     },
     "skin": {
       "map": "0.g",
       "source": "#fcd6c7",
-      "keepValue": 0.15
+      "keepValue": 0.15,
+      "seeds": [
+        "#fbd6c7",
+        "#ce9da6"
+      ]
     },
     "outfitMain": {
       "map": "0.b",
       "source": "#404469",
-      "keepValue": 0.4
+      "keepValue": 0.4,
+      "seeds": [
+        "#404569",
+        "#3d3453"
+      ]
     },
     "accent": {
       "map": "1.r",
       "source": "#d86495",
-      "keepValue": 0.4
+      "keepValue": 0.4,
+      "seeds": [
+        "#ed6b9e",
+        "#b16284",
+        "#764a66"
+      ]
     },
     "light": {
       "map": "1.g",
       "source": "#e1e1e8",
-      "keepValue": 0.5
+      "keepValue": 0.5,
+      "seeds": [
+        "#e1e2e8"
+      ]
     }
   },
   "identity": {},
@@ -130,6 +183,20 @@
           }
         },
         {
+          "id": "corail",
+          "name": {
+            "fr": "Corail"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff8f70",
+            "accent": "#4fd8e8"
+          }
+        },
+        {
           "id": "neon",
           "name": {
             "fr": "Néon"
@@ -142,9 +209,521 @@
             "dominant": "#ff5c9a",
             "accent": "#4fd8e8",
             "outfitMain": "#3b3f6b"
-          }
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "minuit",
+          "name": {
+            "fr": "Minuit"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c",
+            "outfitMain": "#23264a"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "lecture",
+          "name": {
+            "fr": "Lecture"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "accessory": "rondes"
+        },
+        {
+          "id": "electro",
+          "name": {
+            "fr": "Électro"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#4fd8e8",
+            "accent": "#ff5c9a",
+            "outfitMain": "#23264a"
+          },
+          "finish": "glow",
+          "accessory": "neon"
+        },
+        {
+          "id": "hiver",
+          "name": {
+            "fr": "Hiver"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "hiver"
+        },
+        {
+          "id": "rock",
+          "name": {
+            "fr": "Rock"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "rock"
+        },
+        {
+          "id": "or",
+          "name": {
+            "fr": "Or"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#f2b92e",
+            "accent": "#b06d12",
+            "outfitMain": "#3d2c12",
+            "light": "#fff3c4"
+          },
+          "finish": "gold"
+        },
+        {
+          "id": "samourai",
+          "name": {
+            "fr": "Samouraï"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "samourai"
+        },
+        {
+          "id": "ninja",
+          "name": {
+            "fr": "Ninja"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "ninja"
+        },
+        {
+          "id": "platine",
+          "name": {
+            "fr": "Platine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#e6ecf5",
+            "accent": "#9ec3ff",
+            "outfitMain": "#2f3a52",
+            "light": "#ffffff"
+          },
+          "finish": "platinum"
         }
       ]
+    },
+    {
+      "id": "hiver",
+      "name": {
+        "fr": "Hiver"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "hiver/neutral.webp",
+          "zones": [
+            "hiver/neutral-zones-a.webp",
+            "hiver/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "hiver/happy.webp",
+          "zones": [
+            "hiver/happy-zones-a.webp",
+            "hiver/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "hiver/sad.webp",
+          "zones": [
+            "hiver/sad-zones-a.webp",
+            "hiver/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#49cccd",
+          "keepValue": 0.35,
+          "seeds": [
+            "#63c5cc",
+            "#65cfd6",
+            "#4b879a"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fcdac9",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fbd6c7",
+            "#ce9da6"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3a3a58",
+          "keepValue": 0.4,
+          "seeds": [
+            "#404569",
+            "#3d3453"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#ed608c",
+          "keepValue": 0.4,
+          "seeds": [
+            "#ed6b9e",
+            "#b16284",
+            "#764a66"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#f7ede3",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e1e2e8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          92,
+          80,
+          291,
+          291
+        ]
+      }
+    },
+    {
+      "id": "rock",
+      "name": {
+        "fr": "Rock"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "rock/neutral.webp",
+          "zones": [
+            "rock/neutral-zones-a.webp",
+            "rock/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "rock/happy.webp",
+          "zones": [
+            "rock/happy-zones-a.webp",
+            "rock/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "rock/sad.webp",
+          "zones": [
+            "rock/sad-zones-a.webp",
+            "rock/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#4fd0ce",
+          "keepValue": 0.35,
+          "seeds": [
+            "#63c5cc",
+            "#65cfd6",
+            "#4b879a"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fbd2b5",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fbd6c7",
+            "#ce9da6"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3b344d",
+          "keepValue": 0.4,
+          "seeds": [
+            "#404569",
+            "#3d3453"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#c15586",
+          "keepValue": 0.4,
+          "seeds": [
+            "#ed6b9e",
+            "#b16284",
+            "#764a66"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#e8e3e0",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e1e2e8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          98,
+          80,
+          291,
+          291
+        ]
+      }
+    },
+    {
+      "id": "samourai",
+      "name": {
+        "fr": "Samouraï"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "samourai/neutral.webp",
+          "zones": [
+            "samourai/neutral-zones-a.webp",
+            "samourai/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "samourai/happy.webp",
+          "zones": [
+            "samourai/happy-zones-a.webp",
+            "samourai/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "samourai/sad.webp",
+          "zones": [
+            "samourai/sad-zones-a.webp",
+            "samourai/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#64cad2",
+          "keepValue": 0.35,
+          "seeds": [
+            "#63c5cc",
+            "#65cfd6",
+            "#4b879a"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fddbcd",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fbd6c7",
+            "#ce9da6"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#413e5e",
+          "keepValue": 0.4,
+          "seeds": [
+            "#404569",
+            "#3d3453"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#e3658e",
+          "keepValue": 0.4,
+          "seeds": [
+            "#ed6b9e",
+            "#b16284",
+            "#764a66"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#f1f1f4",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e1e2e8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          100,
+          80,
+          291,
+          291
+        ]
+      }
+    },
+    {
+      "id": "ninja",
+      "name": {
+        "fr": "Ninja"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "ninja/neutral.webp",
+          "zones": [
+            "ninja/neutral-zones-a.webp",
+            "ninja/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "ninja/happy.webp",
+          "zones": [
+            "ninja/happy-zones-a.webp",
+            "ninja/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "ninja/sad.webp",
+          "zones": [
+            "ninja/sad-zones-a.webp",
+            "ninja/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#64d0d5",
+          "keepValue": 0.35,
+          "seeds": [
+            "#63c5cc",
+            "#65cfd6",
+            "#4b879a"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fbd7c6",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fbd6c7",
+            "#ce9da6"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3c3d5f",
+          "keepValue": 0.4,
+          "seeds": [
+            "#404569",
+            "#3d3453"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#f06898",
+          "keepValue": 0.4,
+          "seeds": [
+            "#ed6b9e",
+            "#b16284",
+            "#764a66"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#e5ded9",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e1e2e8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          89,
+          80,
+          291,
+          291
+        ]
+      }
     }
   ],
   "poses": {

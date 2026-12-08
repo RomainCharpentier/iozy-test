@@ -1,0 +1,140 @@
+{
+  "name": "Kazoo",
+  "universe": "Fanfare",
+  "outfit": "parade",
+  "outfitName": "Parade",
+  "zones": {
+    "dominant": [
+      "#f7b34b",
+      "#fad16c"
+    ],
+    "skin": [
+      "#fabf9c"
+    ],
+    "outfitMain": [
+      "#3b365b",
+      "#312b4d"
+    ],
+    "hair": [
+      "#cb774d",
+      "#7d4b46"
+    ],
+    "accent": [
+      "#51d5e7"
+    ],
+    "light": [
+      "#efe6ec",
+      "#c7bfd3"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "cerise",
+      "name": "Cerise",
+      "values": {
+        "dominant": "#ff6b86",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
+      "id": "lilas",
+      "name": "Lilas",
+      "values": {
+        "dominant": "#a993ff",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
+      "id": "lagon",
+      "name": "Lagon",
+      "values": {
+        "dominant": "#4fd8e8",
+        "accent": "#ff5c9a",
+        "outfitMain": "#23305a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "bonbon",
+      "name": "Bonbon",
+      "values": {
+        "dominant": "#ff5c9a",
+        "accent": "#8fe388"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "jazz",
+      "name": "Jazz",
+      "outfit": "jazz",
+      "values": {}
+    },
+    {
+      "id": "kiosque",
+      "name": "Kiosque",
+      "outfit": "kiosque",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12",
+        "light": "#fff3c4"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "tambour-major",
+      "name": "Tambour-major",
+      "outfit": "tambour-major",
+      "values": {}
+    },
+    {
+      "id": "combat",
+      "name": "Combat",
+      "outfit": "combat",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "jazz",
+      "name": "Jazz",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "kiosque",
+      "name": "Kiosque",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "tambour-major",
+      "name": "Tambour-major",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "combat",
+      "name": "Combat",
+      "scale": "sheet"
+    }
+  ]
+}

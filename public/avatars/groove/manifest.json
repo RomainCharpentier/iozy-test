@@ -8,7 +8,7 @@
       "fr": "Groove"
     },
     "universe": "Hip-hop",
-    "createdAt": "2026-12-07"
+    "createdAt": "2026-12-08"
   },
   "unlock": {
     "type": "starter"
@@ -39,39 +39,94 @@
       "feet": [
         256,
         745
-      ]
+      ],
+      "eyes": {
+        "neutral": {
+          "near": [
+            236,
+            268
+          ],
+          "far": [
+            296,
+            258
+          ],
+          "farScale": 0.8
+        },
+        "happy": {
+          "near": [
+            236,
+            260
+          ],
+          "far": [
+            298,
+            260
+          ]
+        },
+        "sad": {
+          "near": [
+            255,
+            286
+          ],
+          "far": [
+            308,
+            298
+          ]
+        }
+      }
     }
   },
   "zones": {
     "dominant": {
       "map": "0.r",
       "source": "#fdb858",
-      "keepValue": 0.35
+      "keepValue": 0.35,
+      "seeds": [
+        "#fbb859"
+      ]
     },
     "skin": {
       "map": "0.g",
       "source": "#ca835e",
-      "keepValue": 0.15
+      "keepValue": 0.15,
+      "seeds": [
+        "#c8835e"
+      ]
     },
     "outfitMain": {
       "map": "0.b",
       "source": "#42395c",
-      "keepValue": 0.4
+      "keepValue": 0.4,
+      "seeds": [
+        "#41385b",
+        "#463d61"
+      ]
     },
     "hair": {
       "map": "1.r",
       "source": "#533841",
-      "keepValue": 0.35
+      "keepValue": 0.35,
+      "seeds": [
+        "#523842",
+        "#72575e"
+      ]
     },
     "accent": {
       "map": "1.g",
       "source": "#a47ac0",
-      "keepValue": 0.4
+      "keepValue": 0.4,
+      "seeds": [
+        "#b087cf",
+        "#715d97"
+      ]
     },
     "light": {
       "map": "1.b",
       "source": "#e7ddee",
-      "keepValue": 0.5
+      "keepValue": 0.5,
+      "seeds": [
+        "#e9ddef",
+        "#c9add6"
+      ]
     }
   },
   "identity": {},
@@ -135,6 +190,20 @@
           }
         },
         {
+          "id": "cerise",
+          "name": {
+            "fr": "Cerise"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff6b86",
+            "accent": "#ffcf5c"
+          }
+        },
+        {
           "id": "menthe",
           "name": {
             "fr": "Menthe"
@@ -146,9 +215,516 @@
           "values": {
             "dominant": "#8fe388",
             "accent": "#a993ff"
-          }
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "ocean",
+          "name": {
+            "fr": "Océan"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#4a95ff",
+            "accent": "#8fe388",
+            "outfitMain": "#23305a"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "capuche",
+          "name": {
+            "fr": "Capuche"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "capuche"
+        },
+        {
+          "id": "plage",
+          "name": {
+            "fr": "Plage"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "plage"
+        },
+        {
+          "id": "or",
+          "name": {
+            "fr": "Or"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#f5bf35",
+            "accent": "#b06d12",
+            "outfitMain": "#3d2c12",
+            "light": "#fff3c4"
+          },
+          "finish": "gold"
+        },
+        {
+          "id": "smoking",
+          "name": {
+            "fr": "Smoking"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "smoking"
+        },
+        {
+          "id": "pirate",
+          "name": {
+            "fr": "Pirate"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "pirate"
+        },
+        {
+          "id": "platine",
+          "name": {
+            "fr": "Platine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#e8edf6",
+            "accent": "#b8a8ff",
+            "outfitMain": "#323a50",
+            "light": "#ffffff"
+          },
+          "finish": "platinum"
         }
       ]
+    },
+    {
+      "id": "capuche",
+      "name": {
+        "fr": "Capuche"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "capuche/neutral.webp",
+          "zones": [
+            "capuche/neutral-zones-a.webp",
+            "capuche/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "capuche/happy.webp",
+          "zones": [
+            "capuche/happy-zones-a.webp",
+            "capuche/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "capuche/sad.webp",
+          "zones": [
+            "capuche/sad-zones-a.webp",
+            "capuche/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fdb858",
+          "keepValue": 0.35,
+          "seeds": [
+            "#fbb859"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#c8815b",
+          "keepValue": 0.15,
+          "seeds": [
+            "#c8835e"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#423a5e",
+          "keepValue": 0.4,
+          "seeds": [
+            "#41385b",
+            "#463d61"
+          ]
+        },
+        "hair": {
+          "map": "1.r",
+          "source": "#513642",
+          "keepValue": 0.35,
+          "seeds": [
+            "#523842",
+            "#72575e"
+          ]
+        },
+        "accent": {
+          "map": "1.g",
+          "source": "#a87bcb",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b087cf",
+            "#715d97"
+          ]
+        },
+        "light": {
+          "map": "1.b",
+          "source": "#e7dfee",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e9ddef",
+            "#c9add6"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          113,
+          101,
+          282,
+          282
+        ]
+      }
+    },
+    {
+      "id": "plage",
+      "name": {
+        "fr": "Plage"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "plage/neutral.webp",
+          "zones": [
+            "plage/neutral-zones-a.webp",
+            "plage/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "plage/happy.webp",
+          "zones": [
+            "plage/happy-zones-a.webp",
+            "plage/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "plage/sad.webp",
+          "zones": [
+            "plage/sad-zones-a.webp",
+            "plage/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fdae46",
+          "keepValue": 0.35,
+          "seeds": [
+            "#fbb859"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#e4864e",
+          "keepValue": 0.15,
+          "seeds": [
+            "#c8835e"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3d3555",
+          "keepValue": 0.4,
+          "seeds": [
+            "#41385b",
+            "#463d61"
+          ]
+        },
+        "hair": {
+          "map": "1.r",
+          "source": "#563633",
+          "keepValue": 0.35,
+          "seeds": [
+            "#523842",
+            "#72575e"
+          ]
+        },
+        "accent": {
+          "map": "1.g",
+          "source": "#a672d5",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b087cf",
+            "#715d97"
+          ]
+        },
+        "light": {
+          "map": "1.b",
+          "source": "#f8d9c6",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e9ddef",
+            "#c9add6"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          116,
+          101,
+          282,
+          282
+        ]
+      }
+    },
+    {
+      "id": "smoking",
+      "name": {
+        "fr": "Smoking"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "smoking/neutral.webp",
+          "zones": [
+            "smoking/neutral-zones-a.webp",
+            "smoking/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "smoking/happy.webp",
+          "zones": [
+            "smoking/happy-zones-a.webp",
+            "smoking/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "smoking/sad.webp",
+          "zones": [
+            "smoking/sad-zones-a.webp",
+            "smoking/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#f8aa4e",
+          "keepValue": 0.35,
+          "seeds": [
+            "#fbb859"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#df8550",
+          "keepValue": 0.15,
+          "seeds": [
+            "#c8835e"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#332b42",
+          "keepValue": 0.4,
+          "seeds": [
+            "#41385b",
+            "#463d61"
+          ]
+        },
+        "hair": {
+          "map": "1.r",
+          "source": "#533232",
+          "keepValue": 0.35,
+          "seeds": [
+            "#523842",
+            "#72575e"
+          ]
+        },
+        "accent": {
+          "map": "1.g",
+          "source": "#8e63a1",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b087cf",
+            "#715d97"
+          ]
+        },
+        "light": {
+          "map": "1.b",
+          "source": "#f8e0d1",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e9ddef",
+            "#c9add6"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          95,
+          102,
+          281,
+          281
+        ]
+      }
+    },
+    {
+      "id": "pirate",
+      "name": {
+        "fr": "Pirate"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "pirate/neutral.webp",
+          "zones": [
+            "pirate/neutral-zones-a.webp",
+            "pirate/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "pirate/happy.webp",
+          "zones": [
+            "pirate/happy-zones-a.webp",
+            "pirate/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "pirate/sad.webp",
+          "zones": [
+            "pirate/sad-zones-a.webp",
+            "pirate/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fbbc60",
+          "keepValue": 0.35,
+          "seeds": [
+            "#fbb859"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#cb835a",
+          "keepValue": 0.15,
+          "seeds": [
+            "#c8835e"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3b3455",
+          "keepValue": 0.4,
+          "seeds": [
+            "#41385b",
+            "#463d61"
+          ]
+        },
+        "hair": {
+          "map": "1.r",
+          "source": "#533841",
+          "keepValue": 0.35,
+          "seeds": [
+            "#523842",
+            "#72575e"
+          ]
+        },
+        "accent": {
+          "map": "1.g",
+          "source": "#9876e0",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b087cf",
+            "#715d97"
+          ]
+        },
+        "light": {
+          "map": "1.b",
+          "source": "#f5d8d1",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e9ddef",
+            "#c9add6"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          106,
+          101,
+          282,
+          282
+        ]
+      }
     }
   ],
   "poses": {

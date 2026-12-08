@@ -2,59 +2,105 @@ Décors peints des fonds (look.bg) — ChatGPT, même conversation que les planc
 (pour garder le trait). Une image carrée par fond ; source/<id>.png, puis
 python tools/avatars/export_decors.py -> public/decors/<id>.webp (768 px).
 
-== Premier message (charte des décors) ==
+Charte v2 (2026-12-07) : un gabarit pour des dizaines de fonds. La v1 imposait les mêmes neutres
+bleu marine et UN accent à tous les décors : ils se ressemblaient tous. La v2 laisse chaque lieu
+prendre ses vraies couleurs, plusieurs teintes, sans couleur attitrée par fond. Ce qui reste
+commun : le trait, le cel shading, la lisibilité derrière le chibi et LA LIGNE DE SOL (pieds au
+centre, à 80 % de la hauteur) : le chibi est posé au même endroit, à la même taille, sur tous les
+fonds (`--floor: 0.8` dans ui/PlayerCard.module.scss). Un décor dont le sol n'y est pas se repeint.
+
+Ne jamais recolorer un décor par filtre dans le code : on repeint la source.
+
+== 1. Premier message (charte, à envoyer une fois par conversation) ==
 
 New series: BACKGROUND SCENES (no characters), in exactly the same art style as the character
-sheets above. These are backdrops shown BEHIND one chibi character standing in the centre, in a
-music quiz app with a calm neon identity. BACKGROUND CHARTER (strict): square 1:1 image. Empty
-scene: no people, no characters, no animals, no silhouettes. Thick even outlines and thin inner
-lines in dark plum #2A1F3D, never pure black. Flat cel shading with ONE shadow level, crisp flat
-fills, no texture, no noise, no glow, no bloom, no lens flare, no light rays. Values stay mid-dark
-and calm so a character in front stays readable: the centre and the lower third are simple and
-uncluttered, with a clear flat floor area in the middle where the character will stand; details
-live on the sides and in the upper part. Colours: dark navy neutrals #20233F, #2E3157, #3B3F6B, a
-little off-white #EEF0FF, plus ONE accent colour given per scene (used for lights, neon tubes and a
-few objects, never everywhere). Front view at eye level, gentle depth, symmetrical-ish
-composition. No text, no letters, no numbers, no logo, no signage words, no watermark.
-Scene 1 of 6, accent pink #FF5C9A: a small intimate music club stage at night, a closed velvet
-curtain behind, two small round pink neon tubes on the wall, a couple of stage spotlights hanging
-from a truss at the top, a low wooden stage floor in the centre, a small amp and a microphone stand
-at the far left side.
+sheets above. These backdrops are shown BEHIND one chibi character standing in the centre, in a
+music quiz app. There will be dozens of them, so follow this BACKGROUND CHARTER v2 strictly for
+every scene I ask for:
 
-== Messages suivants (un par décor) ==
+1. Format: square 1:1. Front view at eye level, gentle depth, roughly symmetrical composition.
+2. Empty scene: no people, no characters, no animals, no silhouettes. No text, no letters, no
+   numbers, no logo, no signage words, no watermark (posters, screens and record sleeves are
+   plain shapes or simple patterns).
+3. Line and shading: thick even outlines and thin inner lines in a dark tone taken from the scene
+   (never pure black). Flat cel shading with ONE shadow level, crisp flat fills. No texture, no
+   noise, no gradient mesh, no bloom, no lens flare, no light rays. Lamps and neon are flat bright
+   shapes.
+4. Colour: give each place its own full, natural, varied palette, several hues that belong to it
+   (materials, walls, plants, furniture, sky, lights), like a real lived-in set. Do NOT tint the
+   whole picture with one colour and do NOT default to navy or blue-violet. Lively but not
+   saturated everywhere: the brightest, most saturated colours go to a few small objects and
+   lights, mostly on the sides and in the top third.
+5. Readability: the character stands in the centre. The central column (middle third of the
+   width, from 25 % to 82 % of the height) stays simple: mid values, low contrast, no busy
+   pattern, nothing bright right behind the head (around 30 to 45 % of the height). Details live
+   on the sides and in the top third.
+6. FLOOR LINE (very important): the character's feet stand at the horizontal centre, at 80 % of
+   the image height from the top. At that spot there must be a flat, walkable floor seen from the
+   front (not a wall, not a step edge, not a table, not stairs), with floor continuing a little
+   below it.
 
-Perfect, keep exactly this style, framing, values and the same BACKGROUND CHARTER (square, empty,
-clear floor in the centre and lower third, details on the sides and top, no text).
-Scene N of 6, accent <couleur> : <description>
+Reply only with the image. First scene:
+<scène, voir la liste plus bas>
 
-rose    (#FF5C9A) : le club — voir le premier message.
-violet  (#A993FF) : a cosy recording studio at night, seen from the vocal booth: acoustic foam
-                    panels on the walls, a large window at the back showing a mixing console with
-                    small violet lights, a studio microphone with a pop filter on a stand at the far
-                    right, headphones hanging on a hook at the far left, a soft rug on the floor in
-                    the centre.
-cyan    (#4FD8E8) : a city rooftop at night, a low parapet wall in the back with a calm skyline
-                    of dark buildings beyond and a few small cyan lit windows, a simple two-tone
-                    night sky with a thin crescent moon, a rooftop antenna and a water tank at the
-                    far right, a small vent and a string of a few round cyan lamps at the far
-                    left, flat rooftop floor in the centre.
-ambre   (#FFCF5C) : a small cosy record shop at night, wooden crates full of vinyl records on low
-                    shelves at the left and right sides, a few record sleeves on the back wall
-                    shown as plain coloured squares with no text, two round amber pendant lamps
-                    hanging from the ceiling, a turntable on a small counter at the far right,
-                    plain wooden floor in the centre.
-vert    (#8FE388) : a small retro arcade room at night, two arcade cabinets at the left side and
-                    one at the right side seen from the side with blank mint-lit screens (no text,
-                    no pictures on the screens), a row of small round mint ceiling lights, a
-                    simple checkered floor in two dark navy tones in the centre, plain back wall
-                    with a long thin mint neon line.
-aurore  (#A993FF + #FF5C9A, le rare) : a big outdoor concert main stage at dusk, seen from the
-                    front: two-tone dusk sky, violet at the top and soft pink at the horizon, a
-                    large stage roof truss framing the image, tall speaker stacks at the far left
-                    and far right, a row of stage lights along the top in pink and violet, a wide
-                    flat stage floor in the centre. Empty, no people.
-                    (La première demande, « festival main stage… no crowd », est restée sans
-                    réponse ; reformulée ainsi.)
+== 2. Messages suivants (un par décor) ==
 
+Same BACKGROUND CHARTER v2 (square, empty, natural varied palette, simple centre, feet on a flat
+floor at the centre at 80 % of the height, no text). Next scene: <scène>
+
+== 3. Repeindre un décor de la v1 (joindre son image source) ==
+
+Repaint this background following the BACKGROUND CHARTER v2. Keep the same place, the same
+objects and roughly the same layout, but drop the navy-and-one-accent colouring: give it a full,
+natural, varied palette (<couleurs proposées>). Make sure the feet spot, horizontal centre at 80 %
+of the height, is a flat walkable floor.
+
+Couleurs proposées pour les six de la v1 (indicatives : le modèle peut faire mieux) :
+
+rose (le club)          : burgundy velvet curtain, warm honey wooden stage, exposed red-brown brick
+                          side walls, brass microphone stand, a black and cream amp, pink neon
+                          circles and a few warm white bulbs on the truss.
+violet (le studio)      : warm grey and sand acoustic foam, a walnut desk with a mixing console
+                          glowing teal and orange, a green potted plant, a terracotta rug in the
+                          centre, a lilac light strip.
+cyan (le toit)          : evening sky from soft orange at the horizon to deep blue at the top, red
+                          brick parapet, warm grey concrete floor, buildings in muted mauve, ochre
+                          and slate with yellow lit windows, a green water tank, cyan string lamps.
+ambre (le disquaire)    : cream and sage walls, honey wooden crates, record sleeves as plain
+                          squares in red, teal, mustard and green, two amber pendant lamps, a large
+                          green plant, warm wooden floor.
+vert (la salle d'arcade): plum wall with a mint neon line, cabinets in red, cobalt and yellow with
+                          blank glowing screens, a checkered floor in warm grey and cream, a row of
+                          small round ceiling lights.
+aurore (la grande scène, légendaire) : dusk sky from warm peach and coral to deep indigo with a
+                          few stars, dark green tree line, steel grey truss, black speaker stacks
+                          with cream details, stage lights in warm white, amber, magenta and teal,
+                          a wide warm dark wood stage floor under the feet spot.
+
+Fait le 2026-12-07 : les six repeints ainsi (même conversation ChatGPT), tous avec le sol à 80 %
+(au club, devant l'estrade).
+
+== 4. Idées de scènes (pour les suivants) ==
+
+Toutes en anglais dans le message, une par décor ; garder le thème musique ou soirée :
+- a karaoke booth with a sofa on the sides and a small screen showing plain colour bands
+- a cosy living room on a quiz night, bookshelves, fairy lights, a record player
+- a jazz bar with a piano at the far left, warm wood and green leather
+- a beach at sunset with a small open-air stage and string lights
+- a school music room with a chalkboard (blank), chairs on the sides, a drum kit
+- a subway platform with a busker spot, tiled walls, a bench at the side
+- a cinema hall seen from the front row, red seats on the sides, a blank screen
+- a snowy chalet terrace at dusk with lanterns
+- a tropical night garden with lanterns and a small bandstand
+- a retro diner with a jukebox at the far right
+
+Après génération : source/<id>.png, export, puis vérifier dans le Profil que les pieds sont sur le
+sol ; sinon, regénérer le décor (pas de réglage par décor dans le code).
+
+== Historique : charte v1 (6 premiers décors, remplacée) ==
+
+Neutres bleu marine #20233F, #2E3157, #3B3F6B, blanc cassé #EEF0FF et UN accent par décor :
+rose #FF5C9A (club), violet #A993FF (studio), cyan #4FD8E8 (toit), ambre #FFCF5C (disquaire),
+vert #8FE388 (arcade), aurore #A993FF + #FF5C9A (grande scène). Trait prune #2A1F3D.
 Note : aurore.png a été récupérée par capture à l'échelle 1 (4 tuiles recollées) parce que le
 navigateur bloquait les téléchargements ; écart de couleur de 1 à 2 sur 255.

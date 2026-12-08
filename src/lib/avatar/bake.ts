@@ -8,7 +8,9 @@ import {
   type AvatarManifest,
   type Pose,
 } from '@/lib/avatar/manifest'
+import { drawGlasses, isGlasses, type Eyes } from '@/lib/avatar/glasses'
 import { recolor, zoneTransform, type Zone } from '@/lib/avatar/recolor'
+import { forgetCustomSkins, loadCustomSkins, mergeCustomSkins } from '@/lib/avatar/customSkins'
 
 const ROOT = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/avatars`
 
@@ -31,15 +33,28 @@ export function loadCatalogue() {
   return catalogue
 }
 
+/** L'adresse d'une image du manifeste : un skin de l'atelier en donne une complète, le reste est relatif */
+export const frameUrl = (avatar: string, f: string) =>
+  /^(https?:)?\/\//.test(f) || f.startsWith('/') ? f : `${ROOT}/${avatar}/${f}`
+
 const manifests = new Map<string, Promise<AvatarManifest>>()
 export function loadManifest(id: string) {
   let m = manifests.get(id)
   if (!m) {
-    m = json<AvatarManifest>(`${ROOT}/${id}/manifest.json`)
+    // les skins de l'atelier s'y ajoutent (serveur muet : le manifeste seul)
+    m = Promise.all([json<AvatarManifest>(`${ROOT}/${id}/manifest.json`), loadCustomSkins()]).then(
+      ([manifest, skins]) => mergeCustomSkins(manifest, skins)
+    )
     m.catch(() => manifests.delete(id))
     manifests.set(id, m)
   }
   return m
+}
+
+/** Après un passage à l'atelier : skins et manifestes se relisent (les cuissons gardent leur clé) */
+export function reloadCustomSkins() {
+  forgetCustomSkins()
+  manifests.clear()
 }
 
 const pixels = new Map<string, Promise<ImageData>>()
@@ -78,30 +93,41 @@ const baked = new Map<string, Promise<ImageBitmap>>()
  */
 export async function bakeAvatar(look: AvatarLook, pose: Pose) {
   const m = await loadManifest(look.avatar)
-  const { outfit, colors } = resolveLook(m, look)
+  const { outfit, palette, colors, zones } = resolveLook(m, look)
   const drawn = resolvePose(m, outfit, pose)
-  const key = `${m.id}@${m.version}/${outfit.id}/${drawn}|${Object.values(colors).join(',')}`
+  const eyes = (outfit.eyes ?? m.rendering.anchor.eyes)?.[drawn]
+  // un skin porte ses lunettes : elles viennent de la palette, pas d'une case à part
+  const glasses = isGlasses(palette?.accessory) && eyes ? { id: palette.accessory, eyes } : null
+  const key = `${m.id}@${m.version}/${outfit.id}/${drawn}|${Object.values(colors).join(',')}|${glasses?.id ?? ''}`
   let p = baked.get(key)
   if (!p) {
-    p = bake(m, outfit.frames[drawn]!, colors)
+    p = bake(m, outfit.frames[drawn]!, zones, colors, glasses)
     p.catch(() => baked.delete(key))
     baked.set(key, p)
   }
-  return { image: await p, framing: m.rendering.framing }
+  return {
+    image: await p,
+    framing: outfit.framing ?? m.rendering.framing,
+    // le fini de la palette et ses couleurs : la lueur prend la dominante, le reflet la lumière
+    finish: palette?.finish ?? null,
+    glow: colors.dominant ?? null,
+    light: colors.light ?? null,
+  }
 }
 
 async function bake(
   m: AvatarManifest,
   frame: { base: string; zones: string[] },
-  colors: Record<string, string>
+  zoneSpecs: AvatarManifest['zones'],
+  colors: Record<string, string>,
+  glasses: { id: string; eyes: Eyes } | null
 ) {
-  const dir = `${ROOT}/${m.id}`
   const [base, ...masks] = await Promise.all(
-    [frame.base, ...frame.zones].map((f) => loadPixels(`${dir}/${f}`))
+    [frame.base, ...frame.zones].map((f) => loadPixels(frameUrl(m.id, f)))
   )
   const start = performance.now()
   const zones: Zone[] = []
-  for (const [id, z] of Object.entries(m.zones)) {
+  for (const [id, z] of Object.entries(zoneSpecs)) {
     if (colors[id].toLowerCase() === z.source.toLowerCase()) continue // zone inchangée : rien à calculer
     const { texture, channel } = parseMap(z.map)
     if (!masks[texture]) continue
@@ -113,7 +139,17 @@ async function bake(
   }
   const out = new ImageData(base.width, base.height)
   recolor(base.data, zones, out.data)
-  const bitmap = await createImageBitmap(out)
+  let bitmap: ImageBitmap
+  if (glasses) {
+    // les lunettes sont cuites dans l'image : cadrages, mouvements et finis les suivent
+    const canvas = new OffscreenCanvas(out.width, out.height)
+    const ctx = canvas.getContext('2d')!
+    ctx.putImageData(out, 0, 0)
+    drawGlasses(ctx, glasses.id, glasses.eyes, colors)
+    bitmap = await createImageBitmap(canvas)
+  } else {
+    bitmap = await createImageBitmap(out)
+  }
   bakeStats.bakes++
   bakeStats.lastMs = performance.now() - start
   bakeStats.totalMs += bakeStats.lastMs

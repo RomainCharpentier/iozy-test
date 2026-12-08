@@ -1,0 +1,699 @@
+{
+  "schema": "iozytest.avatar/4",
+  "id": "maestra",
+  "version": "0.1.0",
+  "status": "test-assets",
+  "meta": {
+    "name": {
+      "fr": "Maestra"
+    },
+    "universe": "Classique",
+    "createdAt": "2026-12-08"
+  },
+  "unlock": {
+    "type": "starter"
+  },
+  "rendering": {
+    "canvas": {
+      "width": 512,
+      "height": 768
+    },
+    "sources": [
+      512
+    ],
+    "framing": {
+      "full": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "head": [
+        84,
+        103,
+        281,
+        281
+      ]
+    },
+    "anchor": {
+      "feet": [
+        256,
+        745
+      ],
+      "eyes": {}
+    }
+  },
+  "zones": {
+    "dominant": {
+      "map": "0.r",
+      "source": "#aa78e7",
+      "keepValue": 0.35,
+      "seeds": [
+        "#a978e6",
+        "#7d54b5",
+        "#c097e4"
+      ]
+    },
+    "skin": {
+      "map": "0.g",
+      "source": "#f8b082",
+      "keepValue": 0.15,
+      "seeds": [
+        "#f8b17d",
+        "#c8754d",
+        "#f9746d",
+        "#722632"
+      ]
+    },
+    "outfitMain": {
+      "map": "0.b",
+      "source": "#3e3b5e",
+      "keepValue": 0.4,
+      "seeds": [
+        "#3e3a5d",
+        "#4d2577"
+      ]
+    },
+    "accent": {
+      "map": "1.r",
+      "source": "#faad40",
+      "keepValue": 0.4,
+      "seeds": [
+        "#fab33e",
+        "#ed9e31"
+      ]
+    },
+    "light": {
+      "map": "1.g",
+      "source": "#f4e3e1",
+      "keepValue": 0.5,
+      "seeds": [
+        "#f4e2e2",
+        "#caabbc",
+        "#fbf5f2",
+        "#b293a5"
+      ]
+    }
+  },
+  "identity": {},
+  "outfits": [
+    {
+      "id": "concert",
+      "name": {
+        "fr": "Concert"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "starter"
+      },
+      "frames": {
+        "neutral": {
+          "base": "concert/neutral.webp",
+          "zones": [
+            "concert/neutral-zones-a.webp",
+            "concert/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "concert/happy.webp",
+          "zones": [
+            "concert/happy-zones-a.webp",
+            "concert/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "concert/sad.webp",
+          "zones": [
+            "concert/sad-zones-a.webp",
+            "concert/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [
+        {
+          "id": "origin",
+          "name": {
+            "fr": "Origine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {}
+        },
+        {
+          "id": "cerise",
+          "name": {
+            "fr": "Cerise"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff6b86",
+            "accent": "#ffcf5c"
+          }
+        },
+        {
+          "id": "soleil",
+          "name": {
+            "fr": "Soleil"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ffcf5c",
+            "accent": "#a993ff"
+          }
+        },
+        {
+          "id": "lagon",
+          "name": {
+            "fr": "Lagon"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#4fd8e8",
+            "accent": "#ff5c9a",
+            "outfitMain": "#23305a"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "menthe",
+          "name": {
+            "fr": "Menthe"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#8fe388",
+            "accent": "#a993ff"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "repetition",
+          "name": {
+            "fr": "Répétition"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "repetition"
+        },
+        {
+          "id": "plein-air",
+          "name": {
+            "fr": "Plein air"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "plein-air"
+        },
+        {
+          "id": "or",
+          "name": {
+            "fr": "Or"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#f5bf35",
+            "accent": "#b06d12",
+            "outfitMain": "#3d2c12",
+            "light": "#fff3c4"
+          },
+          "finish": "gold"
+        },
+        {
+          "id": "opera",
+          "name": {
+            "fr": "Opéra"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "opera"
+        },
+        {
+          "id": "sensei",
+          "name": {
+            "fr": "Sensei"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "sensei"
+        },
+        {
+          "id": "platine",
+          "name": {
+            "fr": "Platine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#e8edf6",
+            "accent": "#b8a8ff",
+            "outfitMain": "#323a50",
+            "light": "#ffffff"
+          },
+          "finish": "platinum"
+        }
+      ]
+    },
+    {
+      "id": "repetition",
+      "name": {
+        "fr": "Répétition"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "repetition/neutral.webp",
+          "zones": [
+            "repetition/neutral-zones-a.webp",
+            "repetition/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "repetition/happy.webp",
+          "zones": [
+            "repetition/happy-zones-a.webp",
+            "repetition/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "repetition/sad.webp",
+          "zones": [
+            "repetition/sad-zones-a.webp",
+            "repetition/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#b67fec",
+          "keepValue": 0.35,
+          "seeds": [
+            "#a978e6",
+            "#7d54b5",
+            "#c097e4"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fbb282",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f8b17d",
+            "#c8754d",
+            "#f9746d",
+            "#722632"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#433c65",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3e3a5d",
+            "#4d2577"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#fdba56",
+          "keepValue": 0.4,
+          "seeds": [
+            "#fab33e",
+            "#ed9e31"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#f3e3e1",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e2e2",
+            "#caabbc",
+            "#fbf5f2",
+            "#b293a5"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          82,
+          103,
+          281,
+          281
+        ]
+      }
+    },
+    {
+      "id": "plein-air",
+      "name": {
+        "fr": "Plein air"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "plein-air/neutral.webp",
+          "zones": [
+            "plein-air/neutral-zones-a.webp",
+            "plein-air/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "plein-air/happy.webp",
+          "zones": [
+            "plein-air/happy-zones-a.webp",
+            "plein-air/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "plein-air/sad.webp",
+          "zones": [
+            "plein-air/sad-zones-a.webp",
+            "plein-air/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#af88f3",
+          "keepValue": 0.35,
+          "seeds": [
+            "#a978e6",
+            "#7d54b5",
+            "#c097e4"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fbb382",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f8b17d",
+            "#c8754d",
+            "#f9746d",
+            "#722632"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3e3861",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3e3a5d",
+            "#4d2577"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#fbbe52",
+          "keepValue": 0.4,
+          "seeds": [
+            "#fab33e",
+            "#ed9e31"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#edd9db",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e2e2",
+            "#caabbc",
+            "#fbf5f2",
+            "#b293a5"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          93,
+          103,
+          281,
+          281
+        ]
+      }
+    },
+    {
+      "id": "opera",
+      "name": {
+        "fr": "Opéra"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "opera/neutral.webp",
+          "zones": [
+            "opera/neutral-zones-a.webp",
+            "opera/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "opera/happy.webp",
+          "zones": [
+            "opera/happy-zones-a.webp",
+            "opera/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "opera/sad.webp",
+          "zones": [
+            "opera/sad-zones-a.webp",
+            "opera/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#ad78e9",
+          "keepValue": 0.35,
+          "seeds": [
+            "#a978e6",
+            "#7d54b5",
+            "#c097e4"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#f2ad75",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f8b17d",
+            "#c8754d",
+            "#f9746d",
+            "#722632"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3f3961",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3e3a5d",
+            "#4d2577"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#fab656",
+          "keepValue": 0.4,
+          "seeds": [
+            "#fab33e",
+            "#ed9e31"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#f2e1de",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e2e2",
+            "#caabbc",
+            "#fbf5f2",
+            "#b293a5"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          106,
+          103,
+          281,
+          281
+        ]
+      }
+    },
+    {
+      "id": "sensei",
+      "name": {
+        "fr": "Sensei"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "sensei/neutral.webp",
+          "zones": [
+            "sensei/neutral-zones-a.webp",
+            "sensei/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "sensei/happy.webp",
+          "zones": [
+            "sensei/happy-zones-a.webp",
+            "sensei/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "sensei/sad.webp",
+          "zones": [
+            "sensei/sad-zones-a.webp",
+            "sensei/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#9f6ad0",
+          "keepValue": 0.35,
+          "seeds": [
+            "#a978e6",
+            "#7d54b5",
+            "#c097e4"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fcae7b",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f8b17d",
+            "#c8754d",
+            "#f9746d",
+            "#722632"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#403963",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3e3a5d",
+            "#4d2577"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#fdac41",
+          "keepValue": 0.4,
+          "seeds": [
+            "#fab33e",
+            "#ed9e31"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#f4e1dc",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e2e2",
+            "#caabbc",
+            "#fbf5f2",
+            "#b293a5"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          87,
+          103,
+          281,
+          281
+        ]
+      }
+    }
+  ],
+  "poses": {
+    "required": [
+      "neutral",
+      "happy",
+      "sad"
+    ],
+    "fallback": {
+      "happy": "neutral",
+      "sad": "neutral"
+    }
+  }
+}

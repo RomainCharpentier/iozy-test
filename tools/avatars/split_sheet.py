@@ -2,10 +2,13 @@
 portrait frames: 1024x1536, grey #808080 background, feet on the same ground line.
 
 Usage: python tools/avatars/split_sheet.py docs/avatar-chibi/avatars/pulsar:studio [...more avatar:outfit]
-Reads <avatar>/source/model-sheet.png, writes <avatar>/<outfit>/{neutral,happy,sad}.png.
-One scale for every figure of every sheet given, so the collection keeps the same size.
+Reads <avatar>/source/<outfit>.png (a skin's repainted outfit) or else <avatar>/source/model-sheet.png,
+writes <avatar>/<outfit>/{neutral,happy,sad}.png.
+One scale for every figure of every sheet given, so the collection keeps the same size; a skin
+(another outfit of an avatar whose base outfit is already split) takes the base outfit's height.
 The outputs are test assets derived from reference sheets, not production art.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -63,19 +66,53 @@ def frame(sheet, bg, bbox, feet_x, scale):
     return Image.fromarray(canvas.round().astype(np.uint8))
 
 
+def skin_scale(folder, outfit, figs):
+    """A skin's scale: its neutral figure as tall as the base outfit's (already split), so the
+    character keeps its size. None for the base outfit itself.
+    A skin with `"scale": "sheet"` in avatar.json keeps the base sheet's factor instead (ChatGPT
+    draws a skin at its base sheet's scale; a lower hat would otherwise enlarge the whole body).
+    A number (`"scale": 0.8`) multiplies that factor, for a sheet drawn bigger or smaller.
+    shortcut: without it, matches the whole height; a skin much taller or shorter than the base (a
+    hat, a crouch) shrinks or grows the head."""
+    spec_file = folder / 'avatar.json'
+    if not spec_file.exists():
+        return None
+
+    spec = json.loads(spec_file.read_text(encoding='utf-8'))
+    base = spec.get('outfit')
+    ref = folder / str(base) / 'neutral.png'
+    if outfit == base or not ref.exists():
+        return None
+    img = np.asarray(Image.open(ref).convert('RGB')).astype(int)
+    rows = np.where((np.abs(img - BG).max(axis=2) > HIGH).sum(axis=1) > 2)[0]
+    skin = next((s for s in spec.get('skins', []) if s.get('outfit') == outfit), {})
+    scale = skin.get('scale')
+    if scale == 'sheet' or isinstance(scale, (int, float)):
+        # the skin sheet is drawn at the base sheet's scale (a lower hat, a taller coiffe): same factor;
+        # a number corrects a sheet ChatGPT drew bigger or smaller (head measured against the base)
+        _, base_figs = figures(Image.open(folder / 'source' / 'model-sheet.png'))
+        (x0, y0, x1, y1), _ = base_figs[0]
+    else:
+        (x0, y0, x1, y1), _ = figs[0]
+    factor = scale if isinstance(scale, (int, float)) else 1
+    return factor * (rows[-1] - rows[0] + 1) / (y1 - y0)
+
+
 def main(args):
     jobs = []
     for arg in args:
         folder, outfit = arg.rsplit(':', 1)
-        sheet = Image.open(Path(folder) / 'source' / 'model-sheet.png')
+        own = Path(folder) / 'source' / f'{outfit}.png'
+        sheet = Image.open(own if own.exists() else Path(folder) / 'source' / 'model-sheet.png')
         bg, figs = figures(sheet)
         jobs.append((Path(folder), outfit, sheet, bg, figs))
     tallest = max(b[3] - b[1] for *_, figs in jobs for b, _ in figs)
     scale = TARGET_H / tallest
     for folder, outfit, sheet, bg, figs in jobs:
         (folder / outfit).mkdir(parents=True, exist_ok=True)
+        s = skin_scale(folder, outfit, figs) or scale
         for pose, (bbox, feet_x) in zip(POSES, figs):
-            frame(sheet, bg, bbox, feet_x, scale).save(folder / outfit / f'{pose}.png')
+            frame(sheet, bg, bbox, feet_x, s).save(folder / outfit / f'{pose}.png')
             print(f'{folder.name}/{outfit}/{pose}.png  bbox={bbox}  feet_x={feet_x:.0f}')
     print(f'scale x{scale:.3f} (tallest figure {tallest} px -> {TARGET_H:.0f} px)')
 

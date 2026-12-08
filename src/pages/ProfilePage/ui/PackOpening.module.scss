@@ -1,66 +1,55 @@
 @use '../../../styles/breakpoints' as bp;
 
-// Le paquet ouvert : trois cartes qui arrivent l'une après l'autre, bordées de leur rareté.
+// L'ouverture d'un paquet : le seul moment théâtral de l'app (la charte reste douce ailleurs).
+// Le paquet flotte, tremble, éclate ; les cartes arrivent face cachée et se retournent.
+// Raretés : commune en gris, rare en cyan, légendaire en ambre. Tout s'arrête sous mouvement réduit.
 
 .overlay {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
-  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--iozy-bg) 90%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .dialog {
   position: fixed;
-  top: 50%;
-  left: 50%;
+  inset: 0;
   z-index: calc(var(--z-modal) + 1);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  box-sizing: border-box;
-  width: min(46rem, calc(100vw - 2 * var(--space-4)));
-  max-height: calc(100dvh - 2 * var(--space-4));
-  padding: var(--space-6);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-4);
   overflow-y: auto;
-  border: 1px solid var(--iozy-line-strong);
-  border-radius: var(--iozy-radius-sheet, var(--iozy-radius-card-lg));
-  background: var(--iozy-surface);
-  box-shadow: var(--iozy-shadow-lg, var(--iozy-shadow-md));
-  transform: translate(-50%, -50%);
-
-  @media (max-width: #{bp.$bp-sm - 1px}) {
-    padding: var(--space-4);
-  }
-}
-
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  outline: none;
 }
 
 .title {
+  position: absolute;
+  top: var(--space-6);
+  left: 50%;
   margin: 0;
   font-family: var(--iozy-font-display);
   font-size: var(--font-size-2xl);
   font-weight: 800;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 .close {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--iozy-line);
   border-radius: var(--radius-full);
-  background: transparent;
+  background: var(--iozy-surface);
   color: var(--text-secondary);
   cursor: pointer;
 
   &:hover {
-    background: var(--iozy-surface2);
     color: var(--text-primary);
   }
 
@@ -70,79 +59,307 @@
   }
 }
 
-.lead {
-  margin: 0;
-  color: var(--text-secondary);
+.stage {
+  --best: var(--tone-violet);
+  --sheen: var(--tone-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: 44rem;
+  padding-top: var(--space-10, 4rem);
+
+  &[data-best='rare'] {
+    --best: var(--tone-cyan);
+  }
+  &[data-best='legendaire'] {
+    --best: var(--tone-amber);
+  }
+  &[data-best='mythique'] {
+    --best: var(--brand-to);
+  }
 }
 
-.cards {
+:global(.dark-theme) .stage {
+  --sheen: var(--iozy-text);
+}
+
+.lead {
+  margin: 0;
+  min-height: 1.5em;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ---- Le paquet fermé ---- */
+
+.packZone {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+  place-items: center;
+  width: 15rem;
+  height: 19rem;
+}
+
+// La lueur derrière le paquet : sa couleur dit la meilleure rareté qu'il cache
+.halo {
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--best) 55%, transparent),
+    transparent
+  );
+  animation: haloBreath 2.4s ease-in-out infinite alternate;
+
+  [data-phase='burst'] & {
+    animation: haloSwell 0.9s ease-in forwards;
+  }
+}
+
+.pack {
+  position: relative;
+  width: 11rem;
+  height: 15rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--iozy-radius-card-lg, 22px);
+  background: linear-gradient(160deg, var(--brand-from), var(--brand-to));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--best) 70%, transparent),
+    0 18px 40px color-mix(in srgb, var(--iozy-bg) 70%, transparent);
+  cursor: pointer;
+  animation: float 2.6s ease-in-out infinite;
+
+  &:focus-visible {
+    outline: 3px solid var(--iozy-accent);
+    outline-offset: 6px;
+  }
+
+  [data-phase='burst'] & {
+    animation:
+      shake 0.55s ease-in-out,
+      pop 0.35s 0.55s ease-in forwards;
+    cursor: default;
+  }
+
+  [data-best='legendaire'][data-phase='burst'] &,
+  [data-best='mythique'][data-phase='burst'] & {
+    animation:
+      shakeHard 0.55s ease-in-out,
+      pop 0.35s 0.55s ease-in forwards;
+  }
+}
+
+// Le reflet qui passe sur l'emballage
+.packFace {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -20% -60%;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      color-mix(in srgb, var(--sheen) 35%, transparent) 50%,
+      transparent 60%
+    );
+    transform: translateX(-60%);
+    animation: sheen 3.2s ease-in-out 0.6s infinite;
+  }
+
+  .bars {
+    height: 4.5rem;
+    gap: 7px;
+
+    i {
+      width: 14px;
+      border-radius: 7px;
+    }
+  }
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 2.25rem;
+
+  i {
+    width: 8px;
+    border-radius: 4px;
+    background: var(--brand-ink);
+  }
+}
+
+// L'éclat : un disque qui s'étend et des étincelles de la couleur de la meilleure rareté
+.burst {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    width: 0.5rem;
+    height: 1.4rem;
+    border-radius: 0.25rem;
+    background: var(--best);
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(0);
+    animation: spark 0.6s 0.5s ease-out forwards;
+  }
+}
+
+.flash {
+  position: absolute;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--sheen),
+    color-mix(in srgb, var(--best) 60%, transparent),
+    transparent
+  );
+  opacity: 0;
+  animation: flash 0.55s 0.5s ease-out forwards;
+}
+
+/* ---- Les cartes ---- */
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.5vw, 1.25rem);
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+}
 
-  @media (max-width: #{bp.$bp-sm - 1px}) {
-    grid-template-columns: 1fr;
-  }
+// Chaque carte part du paquet (au centre) vers sa place
+.slot {
+  animation: deal 0.55s calc(var(--i) * 0.12s) cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards;
 }
 
 .card {
   --rarity: var(--text-secondary);
+  position: relative;
+  width: clamp(6.25rem, 27vw, 12.5rem);
+  aspect-ratio: 5 / 7;
+  perspective: 1200px;
+
+  &[data-rarity='rare'] {
+    --rarity: var(--tone-cyan);
+  }
+  &[data-rarity='legendaire'] {
+    --rarity: var(--tone-amber);
+  }
+  &[data-rarity='mythique'] {
+    --rarity: var(--brand-to);
+  }
+
+  // À la révélation, un anneau de sa couleur s'échappe de la carte
+  &[data-flipped]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--rarity);
+    border-radius: var(--iozy-radius-card, 18px);
+    opacity: 0;
+    pointer-events: none;
+    animation: ring 0.7s 0.25s ease-out;
+  }
+}
+
+.shine {
+  position: absolute;
+  inset: -22%;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--rarity) 45%, transparent) 0deg 12deg,
+    transparent 12deg 30deg
+  );
+  mask-image: radial-gradient(closest-side, black 40%, transparent);
+  animation:
+    appear 0.6s 0.3s ease-out backwards,
+    spin 14s linear infinite;
+}
+
+.flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.3, 0.7, 0.3, 1.15);
+
+  [data-flipped] > & {
+    transform: rotateY(180deg);
+  }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--iozy-radius-card, 18px);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+// Dos : la tuile de la marque ; une rare ou une légendaire s'annonce par sa lueur
+.back {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(160deg, var(--brand-from), var(--brand-to));
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--brand-ink) 18%, transparent);
+  cursor: pointer;
+  transition: transform var(--transition-fast, 180ms);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-4px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--iozy-accent);
+    outline-offset: 4px;
+  }
+
+  .card[data-rarity='rare'] &,
+  .card[data-rarity='legendaire'] &,
+  .card[data-rarity='mythique'] & {
+    animation: tease 1.2s ease-in-out infinite alternate;
+  }
+}
+
+.front {
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  border: 2px solid color-mix(in srgb, var(--rarity) 70%, transparent);
-  border-radius: var(--iozy-radius-card);
-  background: var(--iozy-surface2);
-  overflow: hidden;
-  animation: packCardIn 0.45s var(--ease-out-soft, ease-out) backwards;
-
-  &[data-rarity='legendaire'] {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--rarity) 20%, transparent);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-
-  @media (max-width: #{bp.$bp-sm - 1px}) {
-    flex-direction: row;
-  }
-}
-
-[data-rarity='rare'] {
-  --rarity: var(--tone-cyan);
-}
-[data-rarity='legendaire'] {
-  --rarity: var(--tone-amber);
-}
-
-@keyframes packCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(1rem) rotateY(70deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  border: 2px solid color-mix(in srgb, var(--rarity) 75%, transparent);
+  background: var(--iozy-surface);
+  transform: rotateY(180deg);
 }
 
 .art {
   position: relative;
   display: grid;
+  flex: none;
   place-items: center;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
   background: var(--iozy-bg);
   overflow: hidden;
-
-  @media (max-width: #{bp.$bp-sm - 1px}) {
-    flex: none;
-    width: 7rem;
-    aspect-ratio: auto;
-  }
 }
 
 .scene {
@@ -153,37 +370,49 @@
 }
 
 .frameHead {
-  width: 5rem;
-  height: 5rem;
+  width: 55%;
+  height: 55%;
 }
 
 .figure {
   position: absolute;
-  inset: var(--space-2) 0 0;
+  inset: 6% 0 0;
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: var(--space-3);
+  gap: 0.15rem;
+  min-width: 0;
+  padding: clamp(0.4rem, 1.5vw, 0.75rem);
 }
 
-.slot {
+.kind {
+  overflow: hidden;
   font-size: var(--font-size-xs);
   color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .name {
   font-family: var(--iozy-font-display);
-  font-size: var(--font-size-lg);
+  font-size: clamp(var(--font-size-sm), 2.4vw, var(--font-size-lg));
   font-weight: 800;
+  line-height: 1.15;
 }
 
 .rarity {
   font-size: var(--font-size-xs);
   font-weight: 800;
   color: var(--rarity);
+
+  // Mythique : le dégradé de la marque, au-dessus de l'or
+  .card[data-rarity='mythique'] & {
+    background: linear-gradient(90deg, var(--brand-from), var(--brand-to));
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .isNew,
@@ -191,8 +420,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  margin-top: var(--space-1);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
@@ -211,5 +439,193 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
+  min-height: var(--control-height, 2.75rem);
+}
+
+/* ---- Mouvements ---- */
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+
+@keyframes haloBreath {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes haloSwell {
+  to {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-60%);
+  }
+  100% {
+    transform: translateX(60%);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+  40%,
+  80% {
+    transform: translateX(6px) rotate(3deg);
+  }
+}
+
+@keyframes shakeHard {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  55% {
+    transform: translateX(-10px) rotate(-5deg) scale(1.03);
+  }
+  35%,
+  75% {
+    transform: translateX(10px) rotate(5deg) scale(1.06);
+  }
+}
+
+@keyframes pop {
+  60% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(-2rem) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-10rem) scaleY(0.3);
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateX(calc((1 - var(--i)) * 105%)) translateY(1.5rem) scale(0.55);
+  }
+}
+
+@keyframes tease {
+  from {
+    box-shadow:
+      inset 0 0 0 3px color-mix(in srgb, var(--brand-ink) 18%, transparent),
+      0 0 0 2px var(--rarity),
+      0 0 8px color-mix(in srgb, var(--rarity) 50%, transparent);
+  }
+  to {
+    box-shadow:
+      inset 0 0 0 3px color-mix(in srgb, var(--brand-ink) 18%, transparent),
+      0 0 0 3px var(--rarity),
+      0 0 26px var(--rarity);
+  }
+}
+
+@keyframes ring {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .pack,
+  .packFace::after,
+  .slot,
+  .back,
+  .shine,
+  .card::after {
+    animation: none !important;
+  }
+
+  .flipper {
+    transition: none;
+  }
+}
+
+@media (max-width: #{bp.$bp-sm - 1px}) {
+  .title {
+    top: var(--space-5);
+    font-size: var(--font-size-xl);
+  }
+
+  .close {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+
+  // Trois cartes de front sur un téléphone : plus hautes, sans la ligne de la case
+  .card {
+    aspect-ratio: 5 / 8;
+  }
+
+  .art {
+    aspect-ratio: 4 / 3;
+  }
+
+  .kind {
+    display: none;
+  }
 }

@@ -1,7 +1,8 @@
 import styles from '@/pages/ProfilePage/ui/Wardrobe.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { Check, Eye, Gem, Sparkles, Star } from 'lucide-react'
+import { Check, Eye, Gem, Sparkle, Sparkles, Star } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { sceneOf } from '@/lib/avatar/player'
@@ -12,18 +13,20 @@ import {
   type Rarity,
 } from '@/services/accountService'
 
-/** Une pièce à l'essai sur la scène : un chibi (avatar et palette), un fond, un cadre, un titre */
-export type Trial =
-  | { slot: 'chibi'; chibi: ChibiChoice }
-  | { slot: 'bg' | 'frame' | 'title'; id: string }
+/** Les cases tenues par un id du catalogue (le chibi, lui, est un avatar et une palette) */
+type PieceSlot = 'bg' | 'frame' | 'effect' | 'title'
 
-type Category = 'avatar' | 'palette' | 'bg' | 'frame' | 'title'
+/** Une pièce à l'essai sur la scène : un chibi (avatar et palette), un fond, un cadre, un effet, un titre */
+export type Trial = { slot: 'chibi'; chibi: ChibiChoice } | { slot: PieceSlot; id: string }
+
+type Category = 'avatar' | 'palette' | 'bg' | 'frame' | 'effect' | 'title'
 
 const CATEGORY_NAMES: Record<Category, string> = {
   avatar: 'Avatar',
   palette: 'Palette',
   bg: 'Fond',
   frame: 'Cadre',
+  effect: 'Effet',
   title: 'Titre',
 }
 const SECTION_NAMES: Record<Category, string> = {
@@ -31,6 +34,7 @@ const SECTION_NAMES: Record<Category, string> = {
   palette: 'Palettes',
   bg: 'Fonds',
   frame: 'Cadres',
+  effect: 'Effets',
   title: 'Titres',
 }
 
@@ -39,22 +43,22 @@ interface WardrobeProps {
   /** Le chibi porté (choisi, ou tiré de l'id par le serveur) */
   chibi: ChibiChoice
   trial: Trial | null
-  /** null : revenir à ce qui est porté */
-  onTry: (trial: Trial | null) => void
+  /** Un clic : une pièce à soi se porte, une autre s'essaie ; null : revenir à ce qui est porté */
+  onPick: (trial: Trial | null) => void
   onOpenPack: () => void
   opening: boolean
 }
 
 /**
  * L'inventaire de la cabine : les paquets à ouvrir et les éclats, ce qui est porté par
- * case, puis les pièces de la case choisie. Un clic essaie la pièce sur la scène, même une
- * pièce pas encore tirée ; la scène dit comment la porter ou l'avoir.
+ * case, puis les pièces de la case choisie. Un clic porte une pièce à soi ; une pièce pas encore
+ * tirée s'essaie sur la scène, qui dit combien d'éclats il faut pour l'avoir.
  */
 export default function Wardrobe({
   progress,
   chibi,
   trial,
-  onTry,
+  onPick,
   onOpenPack,
   opening,
 }: WardrobeProps) {
@@ -64,19 +68,17 @@ export default function Wardrobe({
   const avatar = progress.chibi.find((a) => a.id === shownChibi.avatar) ?? progress.chibi[0]
   const wornAvatar = progress.chibi.find((a) => a.id === chibi.avatar)
   const wornPalette = wornAvatar?.palettes.find((p) => p.id === chibi.palette)
-  const labelOf = (slot: 'bg' | 'frame' | 'title', id: string) =>
+  const labelOf = (slot: PieceSlot, id: string) =>
     catalog[slot].find((i) => i.id === id)?.label ?? id
 
   const tryChibi = (next: ChibiChoice) =>
-    onTry(
+    onPick(
       next.avatar === chibi.avatar && next.palette === chibi.palette
         ? null
         : { slot: 'chibi', chibi: next }
     )
-  const tryPiece = (slot: 'bg' | 'frame' | 'title', id: string) =>
-    onTry(id === look[slot] ? null : { slot, id })
-  const isTried = (slot: 'bg' | 'frame' | 'title', id: string) =>
-    trial?.slot === slot && trial.id === id
+  const tryPiece = (slot: PieceSlot, id: string) => onPick(id === look[slot] ? null : { slot, id })
+  const isTried = (slot: PieceSlot, id: string) => trial?.slot === slot && trial.id === id
 
   const summaries: Record<Category, { value: string; preview: ReactNode }> = {
     avatar: {
@@ -84,7 +86,7 @@ export default function Wardrobe({
       preview: (
         <PlayerAvatar
           className={styles.catPreview}
-          look={{ bg: 'aucun', frame: 'aucun', accessory: null, title: null, chibi }}
+          look={{ bg: 'aucun', frame: 'aucun', title: null, chibi }}
         />
       ),
     },
@@ -108,8 +110,16 @@ export default function Wardrobe({
       preview: (
         <PlayerAvatar
           className={styles.catPreview}
-          look={{ bg: 'aucun', frame: look.frame, accessory: null, title: null, chibi }}
+          look={{ bg: 'aucun', frame: look.frame, title: null, chibi }}
         />
+      ),
+    },
+    effect: {
+      value: labelOf('effect', look.effect),
+      preview: (
+        <span className={`${styles.catPreview} ${styles.catIcon}`}>
+          <Sparkle size={16} />
+        </span>
       ),
     },
     title: {
@@ -128,6 +138,7 @@ export default function Wardrobe({
     palette: [avatar.palettes.filter((p) => p.unlocked).length, avatar.palettes.length],
     bg: countOf(catalog.bg),
     frame: countOf(catalog.frame),
+    effect: countOf(catalog.effect),
     title: countOf(catalog.title),
   }
 
@@ -164,7 +175,7 @@ export default function Wardrobe({
           <p className={styles.sectionHint}>
             {category === 'title'
               ? 'Chaque succès donne son titre.'
-              : 'Clique pour essayer sur la scène, même une pièce pas encore tirée.'}
+              : 'Un clic la porte. Une pièce pas encore tirée s’essaie sur la scène.'}
           </p>
         </header>
 
@@ -261,8 +272,29 @@ export default function Wardrobe({
                 art={
                   <PlayerAvatar
                     className={styles.artHead}
-                    look={{ bg: 'aucun', frame: item.id, accessory: null, title: null, chibi }}
+                    look={{ bg: 'aucun', frame: item.id, title: null, chibi }}
                   />
+                }
+              />
+            ))}
+          </div>
+        )}
+
+        {category === 'effect' && (
+          <div className={styles.grid} role="group" aria-label="Effet">
+            {catalog.effect.map((item) => (
+              <Tile
+                key={item.id}
+                name={item.label}
+                rarity={item.rarity}
+                price={item.price}
+                owned={item.unlocked}
+                worn={item.id === look.effect}
+                tried={isTried('effect', item.id)}
+                onClick={() => tryPiece('effect', item.id)}
+                art={
+                  // L'effet sur le décor porté, autour du chibi porté : comme sur la scène
+                  <EffectPreview effect={item.id} look={chibi} bg={look.bg} />
                 }
               />
             ))}
@@ -296,8 +328,8 @@ export default function Wardrobe({
           </span>
         ))}
         <span className={styles.oddsNote}>
-          Doublon : {progress.rules.shards.commune}, {progress.rules.shards.rare} ou{' '}
-          {progress.rules.shards.legendaire} éclats
+          Doublon : {progress.rules.shards.commune}, {progress.rules.shards.rare},{' '}
+          {progress.rules.shards.legendaire} ou {progress.rules.shards.mythique} éclats
         </span>
       </p>
     </div>

@@ -6,13 +6,14 @@ import type { AvatarLook } from '@/lib/avatar/manifest'
 /** Orbit-7 en palette `invite` : hors catalogue, le serveur la refuse dans un look */
 export const GUEST_CHIBI: AvatarLook = { avatar: 'orbit-7', palette: 'invite' }
 
+/** Le chibi d'un look : celui du compte, sinon l'« Invité » */
 export function chibiOf(look?: Pick<PlayerLook, 'chibi'> | null): AvatarLook {
   return look?.chibi ?? GUEST_CHIBI
 }
 
 /**
- * Le décor peint d'un fond gagné (`public/decors/<id>.webp`), derrière le chibi en pied (carte
- * du Profil, choix du décor). « Aucun » n'en a pas ; les petites pastilles gardent la teinte.
+ * Le décor peint d'un fond gagné (`public/decors/<id>.webp`) : derrière le chibi en pied (scène
+ * du Profil) et, recadré, derrière sa tête dans les pastilles. « Aucun » n'en a pas.
  */
 export function sceneOf(bg?: string | null): string | null {
   return bg && bg !== 'aucun' ? `${import.meta.env.BASE_URL}decors/${bg}.webp` : null

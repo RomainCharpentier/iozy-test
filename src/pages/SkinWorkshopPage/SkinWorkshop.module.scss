@@ -1,0 +1,298 @@
+// Atelier des skins : quatre étapes l'une sous l'autre, puis les skins déjà faits.
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 72rem;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card-lg);
+  background: var(--iozy-surface);
+}
+
+.stepTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--iozy-text);
+}
+
+.stepNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--accent-alpha-2);
+  color: var(--accent-text);
+  font-size: 0.875rem;
+}
+
+.note {
+  margin: 0;
+  color: var(--iozy-text-muted);
+  font-size: 0.875rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--iozy-danger-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.castMember {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--duration-pop, 150ms) var(--ease-out-soft, ease-out);
+
+  &:hover {
+    border-color: var(--iozy-line-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--iozy-accent);
+    box-shadow: inset 0 0 0 1px var(--iozy-accent);
+    color: var(--accent-text);
+  }
+}
+
+.aiNote {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--iozy-accent);
+  color: var(--iozy-text);
+  font-size: 0.875rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--iozy-text);
+}
+
+.labelDim {
+  font-weight: 400;
+  color: var(--iozy-text-muted);
+  font-size: 0.875rem;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+  font: inherit;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--iozy-text);
+  cursor: pointer;
+}
+
+.prompt {
+  margin: 0;
+  max-height: 16rem;
+  overflow: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+  font-family: var(--iozy-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tips {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--iozy-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px dashed var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-card);
+
+  kbd {
+    padding: 0 0.3em;
+    border: 1px solid var(--iozy-line-strong);
+    border-radius: 4px;
+    font-size: 0.8125rem;
+  }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 42rem;
+  height: auto;
+  border-radius: var(--iozy-radius-card);
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// chaque pose dans un cadre 2:3, comme le cadre du jeu : la superposition tombe pile dessus
+.pose {
+  margin: 0;
+  padding: var(--space-2);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-surface2);
+
+  figcaption {
+    margin-top: var(--space-1);
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--iozy-text-muted);
+  }
+}
+
+.poseOrigin {
+  outline: 1px solid var(--iozy-line-strong);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--iozy-radius-card);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.overlay {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-6);
+
+  input[type='range'] {
+    width: 16rem;
+    accent-color: var(--iozy-accent);
+  }
+}
+
+.saved {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.savedItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card);
+}
+
+.savedName {
+  font-weight: 600;
+}
+
+.wardrobe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.newSkin {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 120px;
+  border: 1px dashed var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-card);
+  color: var(--iozy-text-dim);
+}

@@ -5,7 +5,7 @@
 .troupe {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 8.5rem));
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 9rem));
   justify-content: center;
   align-items: end;
   gap: var(--space-2) var(--space-3);
@@ -19,7 +19,7 @@
 }
 
 .troupe[data-heads] {
-  grid-template-columns: repeat(auto-fit, minmax(4rem, 5rem));
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 6.5rem));
   padding-top: var(--space-6);
 }
 
@@ -31,16 +31,15 @@
   min-width: 0;
 }
 
+// Les chibis suivent la hauteur de l'écran : grands sur un bureau, sans écraser l'extrait
 .body {
   width: 100%;
-  aspect-ratio: 240 / 300;
-  max-height: 8rem;
+  height: clamp(8rem, 20vh, 12rem);
   transition: filter 0.3s var(--ease-out-soft, ease-out);
 }
 
 .troupe[data-heads] .body {
-  aspect-ratio: 1;
-  max-height: 4.5rem;
+  height: clamp(4.5rem, 9vh, 6rem);
 }
 
 .actor[data-tone='found'] .body,
@@ -128,7 +127,11 @@
   }
 
   .body {
-    max-height: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .troupe[data-heads] .body {
+    height: 4rem;
   }
 
   .bubble {
@@ -144,7 +147,7 @@
   gap: 1rem 2rem;
 
   .body {
-    max-height: 15rem;
+    height: 15rem;
   }
 
   .name,
@@ -164,7 +167,7 @@
 }
 
 .troupe[data-size='large'][data-heads] .body {
-  max-height: 8rem;
+  height: 8rem;
 }
 
 /* Réaction en direct : la bulle prend l'accent, le temps que le personnage la joue */
