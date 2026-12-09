@@ -552,3 +552,9 @@ avec le même visage (contrôle : silhouettes superposées origine/skin, `height
 Les planches dessinées à l'échelle de l'originale prennent `"scale": "sheet"` (Kazoo Combat,
 Miso Tournoi, Maestra Sensei) ; Riff Gakuran et Pulsar Ninja gardent l'échelle par hauteur, qui
 tombe juste (même hauteur que l'originale).
+
+Sept autres tenues ont été refaites de la même façon le même jour : Pulsar Hiver (visage qui
+dérivait) et Rock, Groove Plage, Smoking et Pirate, Orbit-7 Hiver et Comète (tête et écran plus
+gros que l'original). Toutes sortent à la hauteur de l'originale (1,00× à l'audit) et gardent
+l'échelle par hauteur. Pour Orbit-7, ajouter au prompt « the speaker ear piece visible on the LEFT
+of the head, the screen offset towards the right ».

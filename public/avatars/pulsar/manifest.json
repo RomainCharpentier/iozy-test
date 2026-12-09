@@ -377,7 +377,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#49cccd",
+          "source": "#58d0d9",
           "keepValue": 0.35,
           "seeds": [
             "#63c5cc",
@@ -387,7 +387,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fcdac9",
+          "source": "#fdddcd",
           "keepValue": 0.15,
           "seeds": [
             "#fbd6c7",
@@ -396,7 +396,7 @@
         },
         "outfitMain": {
           "map": "0.b",
-          "source": "#3a3a58",
+          "source": "#333858",
           "keepValue": 0.4,
           "seeds": [
             "#404569",
@@ -405,7 +405,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#ed608c",
+          "source": "#f55f96",
           "keepValue": 0.4,
           "seeds": [
             "#ed6b9e",
@@ -415,7 +415,7 @@
         },
         "light": {
           "map": "1.g",
-          "source": "#f7ede3",
+          "source": "#faefe2",
           "keepValue": 0.5,
           "seeds": [
             "#e1e2e8"
@@ -430,7 +430,7 @@
           768
         ],
         "head": [
-          92,
+          98,
           80,
           291,
           291
@@ -473,7 +473,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#4fd0ce",
+          "source": "#60cdd4",
           "keepValue": 0.35,
           "seeds": [
             "#63c5cc",
@@ -483,7 +483,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fbd2b5",
+          "source": "#fcd7c6",
           "keepValue": 0.15,
           "seeds": [
             "#fbd6c7",
@@ -492,7 +492,7 @@
         },
         "outfitMain": {
           "map": "0.b",
-          "source": "#3b344d",
+          "source": "#383751",
           "keepValue": 0.4,
           "seeds": [
             "#404569",
@@ -501,7 +501,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#c15586",
+          "source": "#ec5a83",
           "keepValue": 0.4,
           "seeds": [
             "#ed6b9e",
@@ -511,7 +511,7 @@
         },
         "light": {
           "map": "1.g",
-          "source": "#e8e3e0",
+          "source": "#efebe6",
           "keepValue": 0.5,
           "seeds": [
             "#e1e2e8"
@@ -526,7 +526,7 @@
           768
         ],
         "head": [
-          98,
+          95,
           80,
           291,
           291

@@ -353,7 +353,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#aa75d2",
+          "source": "#ab83eb",
           "keepValue": 0.35,
           "seeds": [
             "#aa8fe5",
@@ -362,7 +362,7 @@
         },
         "accent": {
           "map": "0.g",
-          "source": "#a8f1ad",
+          "source": "#abf3b3",
           "keepValue": 0.4,
           "seeds": [
             "#a8f5a8",
@@ -371,7 +371,7 @@
         },
         "outfitMain": {
           "map": "0.b",
-          "source": "#3f3d5d",
+          "source": "#34314a",
           "keepValue": 0.4,
           "seeds": [
             "#2e3045",
@@ -381,7 +381,7 @@
         },
         "light": {
           "map": "1.r",
-          "source": "#fbebdf",
+          "source": "#eeeae5",
           "keepValue": 0.5,
           "seeds": [
             "#e5e2eb",
@@ -398,7 +398,7 @@
           768
         ],
         "head": [
-          118,
+          117,
           124,
           272,
           272
@@ -529,7 +529,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#a06fd6",
+          "source": "#a589e8",
           "keepValue": 0.35,
           "seeds": [
             "#aa8fe5",
@@ -538,7 +538,7 @@
         },
         "accent": {
           "map": "0.g",
-          "source": "#adf9b8",
+          "source": "#a5f6a7",
           "keepValue": 0.4,
           "seeds": [
             "#a8f5a8",
@@ -547,7 +547,7 @@
         },
         "outfitMain": {
           "map": "0.b",
-          "source": "#453b61",
+          "source": "#3f4463",
           "keepValue": 0.4,
           "seeds": [
             "#2e3045",
@@ -557,7 +557,7 @@
         },
         "light": {
           "map": "1.r",
-          "source": "#f1d9d1",
+          "source": "#ebeaed",
           "keepValue": 0.5,
           "seeds": [
             "#e5e2eb",
@@ -574,7 +574,7 @@
           768
         ],
         "head": [
-          117,
+          111,
           124,
           272,
           272
