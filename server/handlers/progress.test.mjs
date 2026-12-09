@@ -63,6 +63,7 @@ describe('Progression en fin de partie', () => {
       chibi: { avatar: 'groove', palette: 'lagon' },
     })
     assert.strictEqual(leaPublic.avatar, '🦊')
+    assert.ok(Number.isInteger(leaPublic.level) && leaPublic.level >= 1, 'le niveau du compte, pour la mini-carte')
     assert.ok(!JSON.stringify(host.log).includes(account.id), 'jamais l’id du compte')
 
     const clients = Object.assign([host, lea], { roomCode })
@@ -108,6 +109,7 @@ describe('Personnage d’un invité', () => {
     const state = await host.waitFor('room:state', s => s.players.some(p => p.id === 'id-Zoe'))
     const zoe = state.players.find(p => p.id === 'id-Zoe')
     assert.strictEqual(zoe.look, null)
+    assert.strictEqual(zoe.level, null, 'sans compte : pas de niveau')
     host.emit('room:leave', { roomCode })
   })
 })

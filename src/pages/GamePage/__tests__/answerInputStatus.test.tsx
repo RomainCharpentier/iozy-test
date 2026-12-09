@@ -65,6 +65,11 @@ describe('saisie : la ligne d’état', () => {
     expect(status().textContent).toMatch(/Plus d’essai/)
   })
 
+  it('rapidité : un essai refusé avant le début de l’extrait le dit', () => {
+    renderInput({ value: 'Tetris', attempts: { target: target({}), pending: false, early: true } })
+    expect(status().textContent).toContain('Trop tôt')
+  })
+
   it('rapidité : trouvé, avec le temps et les points', () => {
     renderInput({
       value: 'Naruto',

@@ -3,6 +3,7 @@ import type { Player } from '@/lib/game/types'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { formatFoundAt } from '@/lib/game/rules'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
+import PlayerMiniCard from '@/pages/GamePage/ui/PlayerMiniCard'
 import type { TeamStanding } from '@/lib/game/teams'
 
 interface PlayersPanelProps {
@@ -94,85 +95,94 @@ export default function PlayersPanel({
           const gained = isRevealPhase ? speedRound?.roundPoints?.[player.id] : undefined
           const foundAt = isRevealPhase ? speedRound?.foundAt?.[player.id] : undefined
 
+          // Rang de compétition pour la mini-carte : égalités au même rang
+          const rank = 1 + sortedPlayers.filter((p) => p.score > player.score).length
           return (
-            <div
+            <PlayerMiniCard
               key={player.id}
-              data-self={player.id === selfId ? 'true' : undefined}
-              className={`${gameStyles.gameInterfacePlayer} ${hasFound ? gameStyles.gameInterfacePlayerCorrect : ''} ${index === 0 && isGameEnded && isUniqueWinner ? `${gameStyles.gameInterfacePlayerTop} ${gameStyles.gameInterfacePlayerWinner}` : index === 0 ? gameStyles.gameInterfacePlayerTop : ''} ${isCorrect ? gameStyles.gameInterfacePlayerCorrect : ''} ${isRevealPhase && isValidated && !isPlayerCorrect ? gameStyles.gameInterfacePlayerIncorrect : ''} ${isRequestingSkip ? gameStyles.gameInterfacePlayerSkipRequesting : ''}`}
+              player={player}
+              rank={rank}
+              isSelf={player.id === selfId}
             >
-              {/* Vainqueur : la couronne prend la place du rang (pas de chevauchement du nom).
+              <button
+                type="button"
+                data-self={player.id === selfId ? 'true' : undefined}
+                className={`${gameStyles.gameInterfacePlayer} ${hasFound ? gameStyles.gameInterfacePlayerCorrect : ''} ${index === 0 && isGameEnded && isUniqueWinner ? `${gameStyles.gameInterfacePlayerTop} ${gameStyles.gameInterfacePlayerWinner}` : index === 0 ? gameStyles.gameInterfacePlayerTop : ''} ${isCorrect ? gameStyles.gameInterfacePlayerCorrect : ''} ${isRevealPhase && isValidated && !isPlayerCorrect ? gameStyles.gameInterfacePlayerIncorrect : ''} ${isRequestingSkip ? gameStyles.gameInterfacePlayerSkipRequesting : ''}`}
+              >
+                {/* Vainqueur : la couronne prend la place du rang (pas de chevauchement du nom).
                   Réservée à un score strictement positif et strictement supérieur au suivant :
                   pas de couronne sur une égalité (y compris à 0 point). */}
-              {index === 0 && isGameEnded && isUniqueWinner ? (
-                <div
-                  className={`${gameStyles.gameInterfacePlayerRank} ${gameStyles.gameInterfaceWinnerCrown}`}
-                  title="Vainqueur"
-                  aria-label="Vainqueur, 1er"
-                >
-                  👑
-                </div>
-              ) : (
-                <div className={gameStyles.gameInterfacePlayerRank}>#{index + 1}</div>
-              )}
-              <PlayerAvatar
-                className={gameStyles.gameInterfacePlayerAvatar}
-                look={player.look}
-                pose={
-                  hasFound || isCorrect || (isRevealPhase && isPlayerCorrect)
-                    ? 'happy'
-                    : isRevealPhase && isValidated
-                      ? 'sad'
-                      : undefined
-                }
-              />
-              <div className={gameStyles.gameInterfacePlayerInfo}>
-                <div className={gameStyles.gameInterfacePlayerName}>{player.name}</div>
-                {!isGameEnded && isRevealPhase && playerAnswer && (
+                {index === 0 && isGameEnded && isUniqueWinner ? (
                   <div
-                    className={`${gameStyles.gameInterfacePlayerAnswer} ${isPlayerCorrect ? gameStyles.gameInterfacePlayerAnswerCorrect : gameStyles.gameInterfacePlayerAnswerIncorrect}`}
+                    className={`${gameStyles.gameInterfacePlayerRank} ${gameStyles.gameInterfaceWinnerCrown}`}
+                    title="Vainqueur"
+                    aria-label="Vainqueur, 1er"
                   >
-                    "{playerAnswer}"
+                    👑
                   </div>
+                ) : (
+                  <div className={gameStyles.gameInterfacePlayerRank}>#{index + 1}</div>
                 )}
-                {!isGameEnded && isRevealPhase && typeof gained === 'number' && gained > 0 && (
-                  <div
-                    className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
-                    data-testid="player-round-points"
-                  >
-                    +{gained}
-                    {typeof foundAt === 'number' ? ` · ${formatFoundAt(foundAt)}` : ''}
-                  </div>
-                )}
-                {!isGameEnded && hasFound && (
-                  <div
-                    className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
-                    data-testid="player-found"
-                  >
-                    A trouvé
-                  </div>
-                )}
-                {!isGameEnded && !isRevealPhase && !hasFound && isRequestingSkip && (
-                  <div className={gameStyles.gameInterfacePlayerAnswer}>Veut passer</div>
-                )}
-                {!isGameEnded &&
-                  !isRevealPhase &&
-                  !speedRound &&
-                  !isRequestingSkip &&
-                  hasAnswered && (
-                    <div className={gameStyles.gameInterfacePlayerAnswer}>Réponse envoyée</div>
+                <PlayerAvatar
+                  className={gameStyles.gameInterfacePlayerAvatar}
+                  look={player.look}
+                  pose={
+                    hasFound || isCorrect || (isRevealPhase && isPlayerCorrect)
+                      ? 'happy'
+                      : isRevealPhase && isValidated
+                        ? 'sad'
+                        : undefined
+                  }
+                />
+                <div className={gameStyles.gameInterfacePlayerInfo}>
+                  <div className={gameStyles.gameInterfacePlayerName}>{player.name}</div>
+                  {!isGameEnded && isRevealPhase && playerAnswer && (
+                    <div
+                      className={`${gameStyles.gameInterfacePlayerAnswer} ${isPlayerCorrect ? gameStyles.gameInterfacePlayerAnswerCorrect : gameStyles.gameInterfacePlayerAnswerIncorrect}`}
+                    >
+                      "{playerAnswer}"
+                    </div>
                   )}
-              </div>
-              {/* Un seul format de score : « X / N » en fin de partie, le nombre de points sinon */}
-              <div className={gameStyles.gameInterfacePlayerScore}>
-                {player.score}
-                {isGameEnded && totalQuestions > 0 && (
-                  <span className={gameStyles.gameInterfacePlayerScoreTotal}>
-                    {' '}
-                    / {totalQuestions}
-                  </span>
-                )}
-              </div>
-            </div>
+                  {!isGameEnded && isRevealPhase && typeof gained === 'number' && gained > 0 && (
+                    <div
+                      className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
+                      data-testid="player-round-points"
+                    >
+                      +{gained}
+                      {typeof foundAt === 'number' ? ` · ${formatFoundAt(foundAt)}` : ''}
+                    </div>
+                  )}
+                  {!isGameEnded && hasFound && (
+                    <div
+                      className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
+                      data-testid="player-found"
+                    >
+                      A trouvé
+                    </div>
+                  )}
+                  {!isGameEnded && !isRevealPhase && !hasFound && isRequestingSkip && (
+                    <div className={gameStyles.gameInterfacePlayerAnswer}>Veut passer</div>
+                  )}
+                  {!isGameEnded &&
+                    !isRevealPhase &&
+                    !speedRound &&
+                    !isRequestingSkip &&
+                    hasAnswered && (
+                      <div className={gameStyles.gameInterfacePlayerAnswer}>Réponse envoyée</div>
+                    )}
+                </div>
+                {/* Un seul format de score : « X / N » en fin de partie, le nombre de points sinon */}
+                <div className={gameStyles.gameInterfacePlayerScore}>
+                  {player.score}
+                  {isGameEnded && totalQuestions > 0 && (
+                    <span className={gameStyles.gameInterfacePlayerScoreTotal}>
+                      {' '}
+                      / {totalQuestions}
+                    </span>
+                  )}
+                </div>
+              </button>
+            </PlayerMiniCard>
           )
         })}
       </div>

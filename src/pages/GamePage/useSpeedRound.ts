@@ -67,6 +67,18 @@ export function useSpeedRound({
     foundAt: Record<string, number>
   } | null>(null)
   const seqRef = useRef(0)
+  // Dernier texte envoyé par cible (titre : 'main'), pour ne pas le reproposer à la fin du chrono
+  const sentRef = useRef<{ questionIndex: number; texts: Record<string, string> }>({
+    questionIndex: -1,
+    texts: {},
+  })
+  // Essai refusé parce que l'extrait n'a pas commencé (avant le « go ») : on le dit
+  const [early, setEarly] = useState<{ questionIndex: number; key: string } | null>(null)
+  // Fin de la devinette selon le serveur, en heure locale (null : pas partie, en pause, finie).
+  // Le chrono affiché suit le média et finit souvent après : on ne peut pas s'y fier.
+  const [deadline, setDeadline] = useState<{ questionIndex: number; at: number } | null>(null)
+  const questionIndexRef = useRef(questionIndex)
+  questionIndexRef.current = questionIndex
 
   useEffect(() => {
     if (!enabled) return
@@ -95,6 +107,12 @@ export function useSpeedRound({
     const handleResult = (result: GuessResultPayload) => {
       const key = result.field ?? 'main'
       setPending((prev) => ({ ...prev, [key]: false }))
+      if (result.reason === 'NOT_STARTED') {
+        setEarly({ questionIndex: result.questionIndex, key })
+        // Pas compté : il pourra être reproposé
+        if (sentRef.current.questionIndex === result.questionIndex)
+          delete sentRef.current.texts[key]
+      }
       if (typeof result.attemptsLeft !== 'number') return // essai hors manche : rien à montrer
       const target: TargetState = {
         attemptsLeft: result.attemptsLeft,
@@ -124,6 +142,28 @@ export function useSpeedRound({
         else soundManager.playError()
       }
     }
+    const handleGo = (data?: { startedAt?: number; durationMs?: number; serverTime?: number }) => {
+      const { startedAt, durationMs, serverTime } = data ?? {}
+      if (typeof startedAt !== 'number' || typeof durationMs !== 'number') return
+      if (typeof serverTime !== 'number') return
+      setDeadline({
+        questionIndex: questionIndexRef.current,
+        at: Date.now() + startedAt + durationMs - serverTime,
+      })
+    }
+    const handleSync = (data?: {
+      timeRemainingMs?: number
+      phase?: string
+      questionIndex?: number
+    }) => {
+      if (!data || data.phase === 'reveal' || typeof data.timeRemainingMs !== 'number') return
+      setDeadline({
+        questionIndex: data.questionIndex ?? questionIndexRef.current,
+        at: Date.now() + data.timeRemainingMs,
+      })
+    }
+    // En pause, plus d'échéance ; à la reprise, game:sync en redonne une
+    const handlePaused = () => setDeadline(null)
     const handleGuessState = (state: GuessState) => setGuess(state)
     const handleFound = ({
       playerId,
@@ -146,6 +186,7 @@ export function useSpeedRound({
       roundPoints?: Record<string, number>
       foundAt?: Record<string, number>
     }) => {
+      setDeadline(null)
       if (data.roundPoints && typeof data.questionIndex === 'number') {
         setRoundPoints({
           questionIndex: data.questionIndex,
@@ -162,7 +203,13 @@ export function useSpeedRound({
     socket.on('game:guess-state', handleGuessState)
     socket.on('game:player-found', handleFound)
     socket.on('game:answers-validated', handleValidated)
+    socket.on('game:go', handleGo)
+    socket.on('game:sync', handleSync)
+    socket.on('game:paused', handlePaused)
     return () => {
+      socket.off('game:go', handleGo)
+      socket.off('game:sync', handleSync)
+      socket.off('game:paused', handlePaused)
       socket.off('room:state', handleRoomState)
       socket.off('room:rejoined', handleRejoined)
       socket.off('game:start', handleStart)
@@ -191,6 +238,11 @@ export function useSpeedRound({
       const socket = getSocket()
       if (!socket) return false
       setPending((prev) => ({ ...prev, [key]: true }))
+      setEarly(null)
+      if (sentRef.current.questionIndex !== questionIndex) {
+        sentRef.current = { questionIndex, texts: {} }
+      }
+      sentRef.current.texts[key] = trimmed
       socket.emit('game:guess', { roomCode, text: trimmed, ...(field ? { field } : {}) })
       return true
     },
@@ -212,6 +264,13 @@ export function useSpeedRound({
     foundPlayerIds: found.questionIndex === questionIndex ? found.ids : [],
     roundPoints: roundPoints?.questionIndex === questionIndex ? roundPoints : null,
     submitGuess,
+    /** Fin de la devinette selon le serveur (heure locale, ms), null hors devinette */
+    deadline: deadline?.questionIndex === questionIndex ? deadline.at : null,
+    /** L'essai de cette cible a été refusé : l'extrait n'avait pas commencé */
+    tooEarly: (key = 'main') => early?.questionIndex === questionIndex && early.key === key,
+    /** Dernier texte envoyé pour cette cible, sur la question en cours */
+    lastSent: (key = 'main') =>
+      sentRef.current.questionIndex === questionIndex ? sentRef.current.texts[key] : undefined,
   }
 }
 

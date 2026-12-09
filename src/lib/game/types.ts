@@ -26,6 +26,7 @@ export interface Player {
   team?: string | null // équipe choisie dans le salon (N-04)
   streak?: number // extraits trouvés d'affilée (3 et plus : « en feu »)
   look?: PlayerLook | null // avatar composé du compte
+  level?: number | null // niveau du compte (mini-carte du classement), null sans compte
 }
 
 export interface GameState {

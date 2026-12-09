@@ -1,10 +1,11 @@
 import styles from '@/pages/ProfilePage/ui/Wardrobe.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { Check, Eye, Gem, Info, Lock, Sparkle, Sparkles, Star } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import { loadManifest } from '@/lib/avatar/bake'
 import { sceneOf } from '@/lib/avatar/player'
 import {
   RARITY_NAMES,
@@ -138,6 +139,29 @@ export default function Wardrobe({
   }
 
   // Combien de pièces de la case sont à soi (« aucun » ne compte pas)
+  // Skins rangés en « Couleurs » et « Tenues » (P2-14) : une tenue repeinte porte `outfit`
+  // dans le manifeste, que le serveur ne connaît pas. Une seule grille en attendant.
+  const [outfitSkins, setOutfitSkins] = useState<{ avatar: string; ids: Set<string> } | null>(null)
+  useEffect(() => {
+    let alive = true
+    loadManifest(avatar.id)
+      .then((m) => {
+        const ids = new Set(m.outfits[0].palettes.filter((p) => p.outfit).map((p) => p.id))
+        if (alive) setOutfitSkins({ avatar: avatar.id, ids })
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [avatar.id])
+  const outfitIds = outfitSkins?.avatar === avatar.id ? outfitSkins.ids : null
+  const skinGroups: { title: string | null; list: typeof avatar.palettes }[] = outfitIds
+    ? [
+        { title: 'Couleurs', list: avatar.palettes.filter((p) => !outfitIds.has(p.id)) },
+        { title: 'Tenues', list: avatar.palettes.filter((p) => outfitIds.has(p.id)) },
+      ].filter((g) => g.list.length > 0)
+    : [{ title: null, list: avatar.palettes }]
+
   const counts: Record<Category, [number, number]> = {
     avatar: [progress.chibi.length, progress.chibi.length],
     palette: [avatar.palettes.filter((p) => p.unlocked).length, avatar.palettes.length],
@@ -208,34 +232,38 @@ export default function Wardrobe({
           </div>
         )}
 
-        {category === 'palette' && (
-          <div className={styles.grid} role="group" aria-label="Skin">
-            {avatar.palettes.map((p) => (
-              <Tile
-                key={p.id}
-                name={p.name}
-                rarity={p.rarity}
-                price={p.price}
-                owned={p.unlocked}
-                worn={avatar.id === chibi.avatar && p.id === chibi.palette}
-                tried={
-                  trial?.slot === 'chibi' &&
-                  trial.chibi.avatar === avatar.id &&
-                  trial.chibi.palette === p.id
-                }
-                onClick={() => tryChibi({ avatar: avatar.id, palette: p.id })}
-                art={
-                  <ChibiView
-                    look={{ avatar: avatar.id, palette: p.id }}
-                    motion={null}
-                    label=""
-                    className={styles.artFigure}
+        {category === 'palette' &&
+          skinGroups.map(({ title, list }) => (
+            <div key={title ?? 'skins'} className={styles.group}>
+              {title && <h3 className={styles.groupTitle}>{title}</h3>}
+              <div className={styles.grid} role="group" aria-label={title ?? 'Skin'}>
+                {list.map((p) => (
+                  <Tile
+                    key={p.id}
+                    name={p.name}
+                    rarity={p.rarity}
+                    price={p.price}
+                    owned={p.unlocked}
+                    worn={avatar.id === chibi.avatar && p.id === chibi.palette}
+                    tried={
+                      trial?.slot === 'chibi' &&
+                      trial.chibi.avatar === avatar.id &&
+                      trial.chibi.palette === p.id
+                    }
+                    onClick={() => tryChibi({ avatar: avatar.id, palette: p.id })}
+                    art={
+                      <ChibiView
+                        look={{ avatar: avatar.id, palette: p.id }}
+                        motion={null}
+                        label=""
+                        className={styles.artFigure}
+                      />
+                    }
                   />
-                }
-              />
-            ))}
-          </div>
-        )}
+                ))}
+              </div>
+            </div>
+          ))}
 
         {category === 'bg' && (
           <div className={styles.grid} role="group" aria-label="Fond">

@@ -14,6 +14,7 @@ import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
+import Troupe, { type TroupeRound } from '@/pages/GamePage/ui/Troupe'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
 import { describeGame, describeRules, readRules } from '@/lib/game/rules'
@@ -26,6 +27,8 @@ interface RoomJoinerProps {
   onBack: () => void
 }
 
+/** Personne n'a encore répondu : une seule instance, stable d'un rendu à l'autre */
+const NO_ONE = new Set<string>()
 export default function RoomJoiner({
   roomCode,
   playerName: initialPlayerName,
@@ -209,6 +212,14 @@ export default function RoomJoiner({
   }
 
   const connected = players.filter((p) => p.connected !== false).length
+  // La scène du salon (UX-5) : les chibis déjà là, en pose neutre, rien à deviner encore
+  const idleRound: TroupeRound = {
+    isRevealPhase: false,
+    foundPlayerIds: [],
+    answeredPlayers: NO_ONE,
+    playerAnswers: {},
+    validatedAnswers: {},
+  }
   const soundChecked = players.some((p) => p.id === getPlayerId() && p.soundChecked)
 
   // Salon de l'invité (UX-5) : où en est la partie, ce qui l'attend en deux lignes, qui est
@@ -252,6 +263,8 @@ export default function RoomJoiner({
           En attente que l’hôte lance la partie…
         </p>
       )}
+
+      <Troupe players={players} selfId={getPlayerId()} questionIndex={-1} {...idleRound} />
 
       {settings && (settings.questionCount || settings.rules) && (
         <section

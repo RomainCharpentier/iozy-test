@@ -3,7 +3,7 @@
  * confirmation de sortie, bouton « Passer » (vote) et actions de l'écran de fin.
  */
 import { vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, act } from '@testing-library/react'
+import { render, screen, fireEvent, act, within } from '@testing-library/react'
 import type { Player } from '@/lib/game/types'
 
 const { toastSuccess, toastError } = vi.hoisted(() => ({
@@ -110,6 +110,32 @@ describe('Barre du haut', () => {
       expect(button.getAttribute('title')).toBe(button.getAttribute('aria-label'))
     }
     expect(screen.queryByTitle(/Paramètres/)).toBeNull()
+  })
+
+  it('menu « … » (petits écrans, UX-9) : Inviter, Pause et Quitter, libellés', () => {
+    const onQuit = vi.fn()
+    const onPause = vi.fn()
+    render(
+      <GameTopBar
+        currentQuestionIndex={0}
+        totalQuestions={5}
+        timeRemaining={12}
+        score={0}
+        inviteLink={INVITE}
+        onToggleMute={() => {}}
+        onPause={onPause}
+        onQuit={onQuit}
+      />
+    )
+    // Les boutons libellés de la barre sont cachés en CSS sous 1024 px : on lit le menu seul
+    const menu = () => within(screen.getByRole('dialog', { name: 'Plus d’actions' }))
+    fireEvent.click(screen.getByTestId('more-button'))
+    expect(menu().getByRole('button', { name: 'Inviter des joueurs' })).toBeTruthy()
+    fireEvent.click(menu().getByRole('button', { name: 'Mettre en pause' }))
+    expect(onPause).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByTestId('more-button'))
+    fireEvent.click(menu().getByRole('button', { name: 'Quitter la partie' }))
+    expect(onQuit).toHaveBeenCalledTimes(1)
   })
 
   it('le bouton Son reflète et bascule l’état muet', () => {

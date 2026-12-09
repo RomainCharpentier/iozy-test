@@ -14,7 +14,7 @@ import { questionKey } from './bank.js';
 import { DEFAULT_AVATAR } from './room.js';
 import { teamStandings } from './teams.js';
 
-export const ERASED_NAME = 'Joueur invité';
+export const ERASED_NAME = 'Invité';
 export const TITLE_MAX = 60;
 export const DEFAULT_RETENTION_DAYS = 365;
 const DAY_MS = 24 * 60 * 60 * 1000;

@@ -10,7 +10,7 @@ import { getDeviceSecret } from '@/utils/deviceSecret'
 export type { Evening, EveningGame, EveningSummary, ExtractDifficulty }
 
 /** Le nom que garde une soirée après « Effacer mon nom » */
-export const ERASED_NAME = 'Joueur invité'
+export const ERASED_NAME = 'Invité'
 
 export async function loadMyEvenings(): Promise<EveningSummary[]> {
   const { evenings } = await eveningsApi.mine(getDeviceSecret())

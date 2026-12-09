@@ -68,7 +68,7 @@ interface AnswerInputProps {
   revealSecondsRemaining?: number // Temps restant pendant le reveal avant passage automatique
   revealDurationSeconds?: number // Durée totale du reveal, pour calculer la mini-barre de progression
   /** Règle « rapidité » (A-01) : essais du titre, jugement en cours, secousse d'un essai raté */
-  attempts?: { target: TargetState; pending: boolean; shakeKey?: number }
+  attempts?: { target: TargetState; pending: boolean; shakeKey?: number; early?: boolean }
   /** Règle « rapidité » : points de la manche et instant de la bonne réponse, au reveal */
   revealPoints?: { points: number; atMs?: number }
   /** Libellé du vote à la révélation quand la majorité suffit (A-05) */
@@ -172,6 +172,12 @@ function guessStatus({
       return { tone: 'found', text: `Trouvé${at}${pts}` }
     }
     if (pending) return { tone: 'pending', text: 'On vérifie…' }
+    if (attempts.early) {
+      return {
+        tone: 'miss',
+        text: 'Trop tôt : l’extrait n’a pas commencé. Entrée dès qu’il démarre.',
+      }
+    }
     const left = target.attemptsLeft
     if (left <= 0) {
       return { tone: 'out', text: 'Plus d’essai : la réponse arrive à la fin du chrono.' }

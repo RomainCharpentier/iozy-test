@@ -1,0 +1,124 @@
+// Le profil d'un joueur en mini, au survol de sa ligne du classement
+
+.card {
+  z-index: 50;
+  width: 15rem;
+  overflow: hidden;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-xl);
+  background: var(--iozy-surface);
+  color: var(--iozy-text);
+  box-shadow: var(--iozy-shadow-lg, var(--iozy-shadow-md));
+  animation: carte-entre 0.16s var(--ease-out-soft, ease-out);
+}
+
+@keyframes carte-entre {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+// Le décor du joueur, carré, rogné à la hauteur de la scène ; le chibi debout sur sa ligne de sol
+.scene {
+  position: relative;
+  height: 11.5rem;
+  container-type: size;
+  overflow: hidden;
+}
+
+.world {
+  --floor: 0.8;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+  background-color: var(--iozy-surface2);
+  background-size: 100% 100%;
+  transform: translateX(-50%);
+}
+
+// Chibi 2:3, pieds à 97 % de son image (ancre `feet` des manifestes), comme la scène du Profil ;
+// plus petit qu'au Profil : la scène ne montre que le bas du décor carré, il doit y tenir en entier
+.figure {
+  --size: 56%;
+  position: absolute;
+  left: 50%;
+  bottom: calc((1 - var(--floor)) * 100% - var(--size) * 0.03);
+  height: var(--size);
+  aspect-ratio: 2 / 3;
+  transform: translateX(-50%);
+}
+
+.chibi {
+  position: absolute;
+  inset: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+}
+
+.name {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.self {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.level {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--iozy-surface2);
+  }
+}
+
+.fire svg {
+  color: var(--warning);
+}
+
+.team::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--team);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

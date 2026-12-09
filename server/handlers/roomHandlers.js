@@ -48,7 +48,7 @@ import { normalizeCategoryList } from '../domain/bank.js';
 import { isValidDifficulty } from '../domain/difficulty.js';
 import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/identity.js';
 import { lookupAccount } from './accountHandlers.js';
-import { emptyProgress, isBaseAllowed, isGatedBase } from '../domain/progress.js';
+import { emptyProgress, isBaseAllowed, isGatedBase, levelOf } from '../domain/progress.js';
 import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS } from '../domain/teams.js';
 
 /**
@@ -111,9 +111,12 @@ export function setupRoomHandlers(socket, io) {
       player.accountKey = identity.accountKey;
       player.accountId = account.id;
       player.look = account.look ?? null;
+      // Le niveau du compte, pour la mini-carte du classement
+      player.level = levelOf(account.progress?.xp ?? 0);
     } else {
       // Sans compte : l'avatar « Invité », le même pour tous, dessiné par le client
       player.look = null;
+      player.level = null;
     }
     // Un personnage à débloquer n'est porté que par un compte qui l'a
     if (!isBaseAllowed(player.avatar, account?.progress ?? emptyProgress()) && isGatedBase(player.avatar)) {
@@ -132,7 +135,7 @@ export function setupRoomHandlers(socket, io) {
         const room = roomRepository.get(identity.bound.roomCode);
         const player = room && findPlayer(room, identity.bound.playerId);
         if (!player) return;
-        const before = JSON.stringify([player.avatar, player.look]);
+        const before = JSON.stringify([player.avatar, player.look, player.level]);
         // Personnage à débloquer demandé : le sien s'il l'a, sinon celui du compte
         const requested = identity.bound.requestedAvatar;
         if (isGatedBase(requested)) {
@@ -140,7 +143,7 @@ export function setupRoomHandlers(socket, io) {
           else if (isBaseAllowed(account.avatar, account.progress)) player.avatar = account.avatar;
         }
         applyAccount(player);
-        if (JSON.stringify([player.avatar, player.look]) !== before) broadcastRoomState(io, room.code, room);
+        if (JSON.stringify([player.avatar, player.look, player.level]) !== before) broadcastRoomState(io, room.code, room);
       })
       .catch(error => console.error('[compte] Résolution impossible', error));
   }

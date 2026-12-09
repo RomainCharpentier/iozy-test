@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
+import * as Popover from '@radix-ui/react-popover'
+import { Ellipsis, LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 
 interface GameTopBarProps {
@@ -37,6 +38,8 @@ interface ActionButtonProps {
   danger?: boolean
   pressed?: boolean
   testId?: string
+  /** Sous 1024 px, rangé dans le menu « … » (UX-9) */
+  wide?: boolean
 }
 
 function ActionButton({
@@ -47,11 +50,12 @@ function ActionButton({
   danger = false,
   pressed,
   testId,
+  wide = false,
 }: ActionButtonProps) {
   return (
     <button
       type="button"
-      className={`${gameStyles.gameInterfaceActionBtn} ${danger ? gameStyles.gameInterfaceActionBtnDanger : ''}`}
+      className={`${gameStyles.gameInterfaceActionBtn} ${danger ? gameStyles.gameInterfaceActionBtnDanger : ''} ${wide ? gameStyles.gameInterfaceActionWide : ''}`}
       onClick={onClick}
       title={description}
       aria-label={description}
@@ -141,10 +145,87 @@ export default function GameTopBar({
     }
   }
 
+  const [menuOpen, setMenuOpen] = useState(false)
+  const quit = () => {
+    soundManager.playClick()
+    onQuit()
+  }
+  // Sous 1024 px, les libellés tombent : « Son » reste à part, le reste passe dans « … » (UX-9)
+  const menuItems = [
+    inviteLink && {
+      key: 'invite',
+      icon: <UserPlus size={17} />,
+      label: 'Inviter des joueurs',
+      onSelect: handleCopyInviteLink,
+    },
+    onPause && {
+      key: 'pause',
+      icon: <Pause size={17} />,
+      label: 'Mettre en pause',
+      onSelect: onPause,
+    },
+    {
+      key: 'quit',
+      icon: <LogOut size={17} />,
+      label: 'Quitter la partie',
+      onSelect: quit,
+      danger: true,
+    },
+  ].filter(Boolean) as {
+    key: string
+    icon: ReactNode
+    label: string
+    onSelect: () => void
+    danger?: boolean
+  }[]
+  const moreMenu = (
+    <Popover.Root open={menuOpen} onOpenChange={setMenuOpen}>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          className={`${gameStyles.gameInterfaceActionBtn} ${gameStyles.gameInterfaceActionNarrow}`}
+          aria-label="Plus d’actions"
+          title="Plus d’actions"
+          data-testid="more-button"
+        >
+          <span className={gameStyles.gameInterfaceActionIcon} aria-hidden="true">
+            <Ellipsis size={17} />
+          </span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          className={gameStyles.gameMenu}
+          side="bottom"
+          align="end"
+          sideOffset={6}
+          collisionPadding={8}
+          aria-label="Plus d’actions"
+        >
+          {menuItems.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              className={`${gameStyles.gameMenuItem} ${item.danger ? gameStyles.gameMenuItemDanger : ''}`}
+              onClick={() => {
+                setMenuOpen(false)
+                item.onSelect()
+              }}
+            >
+              <span aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </button>
+          ))}
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+
   const actions = (
     <div className={gameStyles.gameInterfaceHeaderActions}>
       {inviteLink && (
         <ActionButton
+          wide={!isGameEnded}
           icon={<UserPlus size={17} />}
           label="Inviter"
           description="Copier le lien du salon pour inviter des joueurs"
@@ -164,6 +245,7 @@ export default function GameTopBar({
       )}
       {!isGameEnded && onPause && (
         <ActionButton
+          wide
           icon={<Pause size={17} />}
           label="Pause"
           description="Mettre la partie en pause pour tout le monde"
@@ -174,17 +256,16 @@ export default function GameTopBar({
       {/* Écran de fin : une seule sortie, « Quitter le salon » sous le podium (UX-11) */}
       {!isGameEnded && (
         <ActionButton
+          wide
           icon={<LogOut size={17} />}
           label="Quitter"
           description="Quitter la partie"
-          onClick={() => {
-            soundManager.playClick()
-            onQuit()
-          }}
+          onClick={quit}
           danger
           testId="quit-button"
         />
       )}
+      {!isGameEnded && moreMenu}
     </div>
   )
 

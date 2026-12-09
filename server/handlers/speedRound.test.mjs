@@ -184,6 +184,21 @@ describe('Manche « rapidité » (A-01, A-05, A-11)', () => {
     assert.strictEqual(host._emitted('game:guess-result').at(-1).reason, 'NOT_STARTED')
   })
 
+  test('un essai envoyé entre le « go » et le départ du chrono compte, à 0 s', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1_000_000 })
+    host._trigger('game:start', { roomCode: CODE, questions: QUESTIONS, defaultTimeLimit: 20, rules: SPEED })
+    for (const s of [host, paul, lea]) s._trigger('game:ready', { roomCode: CODE })
+    t.mock.timers.tick(1)
+    const room = roomRepository.get(CODE)
+    room.questions = QUESTIONS
+    assert.ok(room.game.startedAt > Date.now(), 'go envoyé, chrono pas encore parti')
+    paul._trigger('game:guess', { roomCode: CODE, text: QUESTIONS[0].answer })
+    const result = paul._emitted('game:guess-result').at(-1)
+    assert.strictEqual(result.ok, true)
+    assert.strictEqual(result.found, true)
+    assert.strictEqual(result.atMs, 0)
+  })
+
   test('rechargé en pleine manche : le joueur retrouve ses essais', (t) => {
     startRound(t)
     paul._trigger('game:guess', { roomCode: CODE, text: 'Faux' })

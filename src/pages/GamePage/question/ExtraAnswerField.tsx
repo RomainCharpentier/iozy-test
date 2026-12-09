@@ -24,6 +24,8 @@ interface ExtraAnswerFieldProps {
     target: TargetState
     pending: boolean
     submit: (key: string, value: string) => void
+    /** Le texte du champ à chaque frappe, pour le proposer à la fin s'il n'a pas été envoyé */
+    onDraft?: (key: string, value: string) => void
     shakeKey?: number
   }
 }
@@ -98,6 +100,7 @@ export default function ExtraAnswerField({
         onChange={(e) => {
           if (locked) return
           setValue(e.target.value)
+          guess?.onDraft?.(fieldKey, e.target.value)
           if (!guess) autoSend.update(e.target.value)
         }}
         onKeyDown={(e) => {

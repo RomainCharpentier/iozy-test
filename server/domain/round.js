@@ -117,7 +117,9 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
   const game = room?.game;
   if (!game || room.gameState !== 'playing') return { ok: false, reason: 'NOT_PLAYING' };
   if (!isSpeedRound(room)) return { ok: false, reason: 'CLASSIC_RULES' };
-  if (!game.startedAt || now < game.startedAt) return { ok: false, reason: 'NOT_STARTED' };
+  // Ouvert dès le « go » (startedAt posé), même dans la seconde qui précède le départ : les
+  // clients lancent l'extrait à sa réception. Un essai de cette seconde compte à 0 s.
+  if (!game.startedAt) return { ok: false, reason: 'NOT_STARTED' };
   if (game.validatedAnswers?._validated) return { ok: false, reason: 'ROUND_OVER' };
   const player = room.players.find(p => p.id === playerId);
   if (!player) return { ok: false, reason: 'UNKNOWN_PLAYER' };

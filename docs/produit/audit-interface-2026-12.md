@@ -553,10 +553,10 @@ Captures et journaux (provisoires) : `C:\Users\rchar\AppData\Local\Temp\claude\s
 Tout est corrigé, sauf ce qui suit.
 
 - **UX-4 / P2-10, invités identiques** : non corrigé, par choix. Le propriétaire garde l'« Invité » gris, qui incite à créer un compte.
-- **UX-10, habillage YouTube à la révélation** : aucun paramètre du lecteur ne le retire encore. Il faudrait poser une carte sur la vidéo, ce qui reste un choix de design.
-- **UX-9, menu « … »** : les boutons de la barre de jeu mobile font maintenant 44 px, mais ils ne sont pas regroupés dans un menu.
-- **UX-5, scène des chibis dans le salon de l'invité** : pas faite. Le salon de l'invité est simplifié : l'attente, les règles, les joueurs, puis « Tester le son » en action principale.
-- **P2-14** : le titre est devenu « Skins de X ». Les sous-groupes « Couleurs » et « Tenues » n'ont pas été faits.
+- **UX-10, habillage YouTube à la révélation** : fait le 2026-12-09. Un voile transparent couvre le lecteur : la souris ne le survole plus, donc ni partage ni « Plus de vidéos ». Une carte IozyTest opaque, « La réponse » et le titre, recouvre le bandeau du haut de YouTube (`revealShield`, `revealCard`).
+- **UX-9, menu « … »** : fait le 2026-12-09. Sous 1024 px, « Son » reste seul et un menu « … » propose « Inviter des joueurs », « Mettre en pause » (hôte) et « Quitter la partie ». Le bandeau du classement sur mobile défile au lieu de couper les noms à une lettre.
+- **UX-5, scène des chibis dans le salon de l'invité** : faite le 2026-12-09. La Troupe de la partie, en pose neutre, sous l'attente, se remplit à chaque arrivée. Puis les règles en deux lignes, les joueurs, « Tester le son » en action principale et « Quitter le salon » en lien.
+- **P2-14** : fait le 2026-12-09. Le titre est « Skins de X », et les skins sont rangés en « Couleurs » et « Tenues » (une tenue repeinte porte `outfit` dans le manifeste ; une seule grille le temps qu'il se charge).
 - **« Joueur invité »**, le nom donné à un joueur effacé d'une soirée : la valeur est stockée côté serveur et dans `eveningService`, elle n'a pas été renommée.
 - **Couleur de l'équipe « Rose »** : gardée. Seule la carte de l'équipe choisie est neutre.
 

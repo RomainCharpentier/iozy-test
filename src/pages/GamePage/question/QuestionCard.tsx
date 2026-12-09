@@ -35,6 +35,9 @@ import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { CLASSIC_RULES, isHintVisible } from '@/lib/game/rules'
 import { useTypeToAnswer } from '@/pages/GamePage/question/useTypeToAnswer'
 
+/** Marge avant la fin de la devinette (serveur) pour proposer un texte resté dans un champ */
+const LAST_CALL_LEAD_MS = 1500
+
 /** Ce qu'il faut taper, selon le thème (UX-7) ; thème inconnu : « Ta réponse… » */
 const ANSWER_PLACEHOLDERS: Partial<Record<FieldKind, string>> = {
   song: 'Titre de la chanson',
@@ -300,6 +303,36 @@ export default function QuestionCard({
   const getMainInput = useCallback(() => inputRefs.current['online'] ?? null, [])
   useTypeToAnswer(isGuessActive && !mainLocked, getMainInput)
 
+  // Rapidité : un texte laissé dans un champ sans être proposé (suggestion cliquée, Entrée
+  // oubliée, essai refusé trop tôt) part tout seul LAST_CALL_LEAD_MS avant la fin de la
+  // devinette selon le serveur (`speed.deadline`, pas le chrono affiché, qui suit le média).
+  const fieldDraftsRef = useRef<Record<string, string>>({})
+  useEffect(() => {
+    fieldDraftsRef.current = {}
+  }, [question])
+  const lastCallRef = useRef<() => void>(() => {})
+  lastCallRef.current = () => {
+    if (!speedOn || isRevealPhase) return
+    const offer = (text: string, key?: string) => {
+      const trimmed = text.trim()
+      const target = key ? speed!.fieldTarget(key) : speed!.mainTarget
+      if (!trimmed || target.found || target.attemptsLeft <= 0) return
+      if (speed!.pending[key ?? 'main'] || trimmed === speed!.lastSent(key)) return
+      speed!.submitGuess(trimmed, key)
+    }
+    offer(userAnswer)
+    for (const { key } of extraFields) offer(fieldDraftsRef.current[key] ?? '', key)
+  }
+  const deadline = speedOn ? speed!.deadline : null
+  useEffect(() => {
+    if (deadline === null) return
+    const id = window.setTimeout(
+      () => lastCallRef.current(),
+      Math.max(0, deadline - LAST_CALL_LEAD_MS - Date.now())
+    )
+    return () => window.clearTimeout(id)
+  }, [deadline])
+
   // Entrée ou suggestion choisie : envoi immédiat, le champ reste modifiable
   const handleSubmit = (answerValue?: string) => {
     if (isRevealPhase) return
@@ -497,6 +530,19 @@ export default function QuestionCard({
                   />
                 </RoundClockContext.Provider>
               )}
+              {/* Révélation vidéo (UX-10) : un voile empêche le survol (qui montre le titre de
+                  la vidéo, le partage et « Plus de vidéos ») et une carte IozyTest recouvre
+                  le bandeau du haut de YouTube */}
+              {isVideoReveal && !mediaOnScreen && (
+                <div className={gameStyles.revealShield} data-testid="reveal-shield">
+                  {revealedAnswer && (
+                    <div className={gameStyles.revealCard}>
+                      <span className={gameStyles.revealCardLabel}>La réponse</span>
+                      <span className={gameStyles.revealCardTitle}>{revealedAnswer}</span>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </>
         )}
@@ -522,6 +568,7 @@ export default function QuestionCard({
               ? {
                   target: speed!.mainTarget,
                   pending: !!speed!.pending.main,
+                  early: speed!.tooEarly(),
                   shakeKey: lastGuess && !lastGuess.field && !lastGuess.correct ? lastGuess.seq : 0,
                 }
               : undefined
@@ -567,6 +614,9 @@ export default function QuestionCard({
                         ? {
                             target: speed!.fieldTarget(key),
                             pending: !!speed!.pending[key],
+                            onDraft: (fieldKey, value) => {
+                              fieldDraftsRef.current[fieldKey] = value
+                            },
                             submit: (fieldKey, value) => {
                               fieldValuesRef.current[fieldKey] = value
                               speed!.submitGuess(value, fieldKey)

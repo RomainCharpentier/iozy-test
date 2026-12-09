@@ -227,7 +227,9 @@ export function toPublicPlayer(player) {
     // Série en cours : extraits trouvés d'affilée (3 et plus : « en feu »)
     streak: Number.isInteger(player.streak) ? player.streak : 0,
     // Avatar composé d'un compte (fond, cadre, accessoire, titre), ou null
-    look: player.look ?? null
+    look: player.look ?? null,
+    // Niveau du compte (mini-carte du classement), null sans compte
+    level: Number.isInteger(player.level) ? player.level : null
   };
 }
 

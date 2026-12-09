@@ -10,6 +10,14 @@ import RoomJoiner from '@/pages/RoomJoinerPage/RoomJoiner'
 import Game from '@/pages/GamePage/Game'
 
 /**
+ * Le salon qu'on vient de quitter (bouton, retrait, autre onglet). En sortant d'une partie la
+ * coquille change (AppShell), donc cette page est recréée : un état local serait perdu et la
+ * page, encore sur `/salon/CODE` sans partie, renverrait vers l'invitation d'un salon disparu.
+ * Oublié dès qu'une partie reprend un état.
+ */
+let leftRoom: string | null = null
+
+/**
  * Une partie a une adresse (phase 4) : `/salon/:code` porte le salon, la manche et la
  * fin. `/salon/nouveau` ouvre un salon (l'hôte) puis prend son code sans recharger.
  * Après un rechargement, la reprise de l'onglet (`lib/game/resume`) dit qui l'on était
@@ -59,13 +67,15 @@ export default function SalonPage() {
     const handleKicked = ({ roomCode: kickedFrom }: { roomCode: string }) => {
       clearCurrentRoom(kickedFrom)
       clearResume()
+      leftRoom = kickedFrom
       clearGameState()
       toast('L’hôte t’a retiré du salon.')
       navigate('/', { replace: true })
     }
     // Le même joueur a repris la partie dans un autre onglet : celui-ci s'efface. La reprise
     // (partagée entre onglets) reste à l'autre, qui joue.
-    const handleTakenOver = () => {
+    const handleTakenOver = ({ roomCode: takenFrom }: { roomCode?: string } = {}) => {
+      leftRoom = takenFrom ?? code
       clearGameState()
       toast('Cette partie continue dans un autre onglet.')
       navigate('/', { replace: true })
@@ -76,9 +86,14 @@ export default function SalonPage() {
       socket.off('room:kicked', handleKicked)
       socket.off('room:taken-over', handleTakenOver)
     }
-  }, [clearGameState, navigate])
+  }, [clearGameState, navigate, code])
+
+  useEffect(() => {
+    if (gameState) leftRoom = null
+  }, [gameState])
 
   if (!gameState) {
+    if (code && leftRoom === code) return <Navigate to="/" replace />
     if (resumable) return null
     // Pas de contexte ni de reprise : l'adresse d'un salon mène à son invitation
     return <Navigate to={code ? `/rejoindre/${code}` : '/'} replace />
@@ -91,6 +106,7 @@ export default function SalonPage() {
 
   const leave = () => {
     clearResume()
+    leftRoom = roomCode ?? code
     clearGameState()
     navigate('/')
   }

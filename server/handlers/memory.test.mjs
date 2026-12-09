@@ -189,7 +189,7 @@ describe('Mémoire (phase 7)', () => {
       assert.deepStrictEqual(erased.body, { erased: 1 })
       assert.deepStrictEqual((await call('POST', '/evenings/mine', { deviceSecret: PAUL_SECRET })).body, { evenings: [] })
       const after = (await call('GET', `/evenings/${end.evening.id}`)).body
-      assert.deepStrictEqual(after.standings[0], { ...after.standings[0], name: 'Joueur invité', avatar: '🎮' })
+      assert.deepStrictEqual(after.standings[0], { ...after.standings[0], name: 'Invité', avatar: '🎮' })
       assert.ok(after.standings[0].points > 0)
       const disk = await fs.readFile(process.env.EVENINGS_FILE, 'utf-8')
       assert.ok(!disk.includes(deviceKeyOf(PAUL_SECRET)) && !disk.includes('"Paul"'))
