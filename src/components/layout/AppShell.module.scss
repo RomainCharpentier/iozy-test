@@ -29,14 +29,46 @@
   max-width: 300px;
 }
 
-/* Le thème, l'éditeur et les réglages partagent une capsule de verre. */
+/* Le thème et les réglages partagent une capsule neutre (UX-15) : une surface
+   pleine, sans verre ni ombre colorée, pour ne pas se lire comme l'action
+   principale (le verre prenait la teinte de la lueur rose posée derrière). */
 .shortcutGroup {
   display: flex;
   align-items: center;
   gap: 2px;
   height: 52px;
   padding: 0 4px;
+  border: 1px solid var(--iozy-line);
   border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-surface);
+  box-shadow: var(--iozy-shadow-sm);
+}
+
+/* « Aller au contenu » (P2-2) : hors de l'écran, visible au focus clavier. */
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: calc(var(--z-sticky) + 1);
+  padding: 0.625rem 1rem;
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--iozy-shadow-md);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skipLink:focus-visible {
+  transform: none;
+  outline: 2px solid var(--iozy-accent);
+  outline-offset: 2px;
+}
+
+/* La cible du lien d'évitement prend le focus sans l'afficher : il n'y a rien à activer. */
+.main:focus {
+  outline: none;
 }
 
 /* ---- En-tête mobile (< 1024 px) : le nom et les raccourcis, rien d'autre ---- */

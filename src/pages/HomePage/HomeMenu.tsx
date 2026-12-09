@@ -1,13 +1,15 @@
 import styles from '@/pages/HomePage/HomeMenu.module.scss'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
-import { Play } from 'lucide-react'
-import { LogoMark } from '@/components/common/Logo'
+import { Check, Play } from 'lucide-react'
 import Equalizer from '@/components/common/Equalizer'
 import { soundManager } from '@/utils/sounds'
 import { GAME_FORMATS, describeFormat, getFormat, type GameFormatId } from '@/lib/game/formats'
 import { normalizeRoomCode } from '@/services/roomService'
+import { radioGroupKeys } from '@/lib/radioGroupKeys'
+
+/** Longueur d'un code de salon (`ROOM_CODE_LENGTH` du serveur) */
+const ROOM_CODE_LENGTH = 6
 
 /** Taille de la banque de questions : `undefined` en chargement, `null` si le
  *  serveur ne répond pas. */
@@ -19,23 +21,25 @@ interface HomeMenuProps {
   formatId: GameFormatId
   onFormatChange: (format: GameFormatId) => void
   onQuickGame: () => void
+  /** À droite en bureau, sous l'accueil en mobile : les parties publiques */
+  aside?: ReactNode
 }
 
 /** La phrase sous le titre : vraie et calculée, jamais un slogan. */
 export function quickGameSubtitle(bankSize: BankSize, questionCount = 10): string {
-  if (bankSize === undefined) return 'Chargement de la banque de questions…'
-  if (bankSize === null) return 'La banque de questions ne répond pas pour l’instant.'
+  if (bankSize === undefined) return 'Chargement de la banque d’extraits…'
+  if (bankSize === null) return 'La banque d’extraits ne répond pas pour l’instant.'
   if (bankSize === 0) return 'La banque est vide : ajoute des extraits dans l’éditeur.'
   const count = Math.min(questionCount, bankSize)
-  return `${count} extrait${count > 1 ? 's' : ''} tiré${count > 1 ? 's' : ''} parmi ${bankSize}, tous thèmes, rien à régler.`
+  return `${count} extrait${count > 1 ? 's' : ''} tiré${count > 1 ? 's' : ''} parmi ${bankSize}, tous thèmes. Choisis une durée, on s’occupe du reste.`
 }
 
 /**
  * « On joue ? » : l'accueil d'IozyTest. Une seule grande action, la partie
  * rapide (le salon s'ouvre prêt à partager et à lancer) ; rejoindre un salon
  * reste à côté, sur une surface calme. Les thèmes se choisissent à la création
- * d'une partie, pas ici. À droite (en haut sur mobile), la marque qui respire :
- * la tuile « Onde » dans ses anneaux.
+ * d'une partie, pas ici. À droite en bureau (dessous en mobile), les parties
+ * publiques : du contenu plutôt qu'un décor (UX-18, P2-17).
  */
 export default function HomeMenu({
   bankSize,
@@ -43,17 +47,18 @@ export default function HomeMenu({
   formatId,
   onFormatChange,
   onQuickGame,
+  aside,
 }: HomeMenuProps) {
   const navigate = useNavigate()
   const [roomCode, setRoomCode] = useState<string>('')
   const format = getFormat(formatId)
 
+  const code = normalizeRoomCode(roomCode)
+  // Le bouton attend un code complet (UX-22) : 2 lettres menaient à la page d'erreur
+  const missing = ROOM_CODE_LENGTH - code.length
+
   const handleJoinRoom = () => {
-    const code = normalizeRoomCode(roomCode)
-    if (!code) {
-      toast.error('Entre le code du salon pour le rejoindre.')
-      return
-    }
+    if (missing > 0) return
     soundManager.playClick()
     navigate(`/rejoindre/${code}`)
   }
@@ -63,14 +68,6 @@ export default function HomeMenu({
 
   return (
     <div className={styles.home}>
-      <div className={styles.stage} aria-hidden="true">
-        <span className={styles.ringOuter} />
-        <span className={styles.ringInner} />
-        <span className={styles.tile}>
-          <LogoMark size={88} />
-        </span>
-      </div>
-
       <section className={styles.hero} aria-labelledby="home-title">
         <span className={styles.kicker}>
           <Equalizer bars={3} className={styles.kickerEq} />
@@ -91,17 +88,26 @@ export default function HomeMenu({
 
         <div className={styles.actions}>
           {/* Le format d'abord (DR-14) : un geste, retenu sur l'appareil */}
-          <div className={styles.formats} role="radiogroup" aria-label="Format de la partie">
+          <div
+            className={styles.formats}
+            role="radiogroup"
+            aria-label="Format de la partie"
+            onKeyDown={radioGroupKeys}
+          >
             {GAME_FORMATS.map((f) => (
               <button
                 key={f.id}
                 type="button"
                 role="radio"
                 aria-checked={f.id === format.id}
+                tabIndex={f.id === format.id ? 0 : -1}
                 className={`${styles.format} ${f.id === format.id ? styles.formatSelected : ''}`}
                 onClick={() => onFormatChange(f.id)}
               >
-                <span className={styles.formatLabel}>{f.label}</span>
+                <span className={styles.formatLabel}>
+                  {f.label}
+                  {f.id === format.id && <Check size={16} aria-hidden="true" />}
+                </span>
                 <span className={styles.formatMeta}>{describeFormat(f, available)}</span>
                 <span className={styles.formatPitch}>{f.pitch}</span>
               </button>
@@ -148,19 +154,27 @@ export default function HomeMenu({
               type="text"
               value={roomCode}
               onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-              placeholder="K7QF2M"
+              placeholder="Code à 6 lettres"
               maxLength={8}
               autoCapitalize="characters"
               autoComplete="off"
               className={styles.joinInput}
               aria-label="Code du salon"
+              aria-describedby="home-join-hint"
             />
-            <button type="submit" className={styles.joinButton} disabled={!roomCode.trim()}>
+            <button type="submit" className={styles.joinButton} disabled={missing > 0}>
               Rejoindre
             </button>
           </div>
+          <p id="home-join-hint" className={styles.joinHint} aria-live="polite">
+            {code.length > 0 && missing > 0
+              ? `Il manque ${missing} lettre${missing > 1 ? 's' : ''}.`
+              : ''}
+          </p>
         </form>
       </section>
+
+      {aside && <div className={styles.aside}>{aside}</div>}
     </div>
   )
 }

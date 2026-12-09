@@ -593,7 +593,7 @@
 
 /* ---- Règle « rapidité » : essais restants et résultat immédiat (A-01) ---- */
 
-/* Place réservée au badge d'essais (pastilles ou « 2,0 s · +114 ») */
+/* Place réservée au badge d'essais (« 3 essais » ou « ✓ +114 ») */
 .inputWithAttempts {
   padding-right: 6rem;
 }
@@ -626,18 +626,6 @@
 .attemptsOut {
   background: var(--error-alpha);
   color: var(--error-text);
-}
-
-.attemptDot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  border: 1.5px solid var(--text-secondary);
-}
-
-.attemptDotLeft {
-  border-color: var(--accent-text);
-  background: var(--accent-text);
 }
 
 .inputFound {
@@ -734,4 +722,11 @@
   font-weight: 700;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
+}
+
+/* Petit écran : le texte indicatif garde la place, les essais restent dits sous le champ */
+@media (max-width: 30rem) {
+  .attempts {
+    display: none;
+  }
 }

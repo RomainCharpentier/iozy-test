@@ -51,8 +51,12 @@ describe('AnimatorPanel (DR-10)', () => {
     timeRemaining: 12.3,
     isRevealPhase: false,
     waitingForGo: false,
-    foundCount: 1,
-    playerCount: 3,
+    players: [
+      { id: 'a', name: 'Léa', score: 0 },
+      { id: 'b', name: 'Tom', score: 0 },
+      { id: 'c', name: 'Zoé', score: 0 },
+    ],
+    foundIds: ['a'],
     paused: false,
     onPause: vi.fn(),
     onResume: vi.fn(),
@@ -62,17 +66,32 @@ describe('AnimatorPanel (DR-10)', () => {
     onStart: vi.fn(),
   }
 
-  it('montre la réponse de la question en cours, pas celle d’une autre', () => {
+  it('réponse cachée jusqu’à « Voir la réponse », celle de la question en cours seulement', () => {
     const { rerender } = render(
       <AnimatorPanel
         {...base}
         answer={{ questionIndex: 2, answer: 'Naruto', aliases: ['ナルト'] }}
       />
     )
-    expect(screen.getByRole('heading', { name: 'Naruto' })).toBeTruthy()
-    expect(screen.getByText(/13 s · 1 sur 3 ont trouvé/)).toBeTruthy()
+    expect(screen.queryByText('Naruto')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Voir la réponse' }))
+    expect(screen.getByText('Naruto')).toBeTruthy()
+    expect(screen.getByText(/13 s · 1 sur 3 a trouvé/)).toBeTruthy()
+    const rows = screen.getByRole('list', { name: 'Les joueurs' }).querySelectorAll('li')
+    expect(Array.from(rows).map((li) => li.textContent)).toEqual([
+      'Léaa trouvé',
+      'Tomcherche encore',
+      'Zoécherche encore',
+    ])
     rerender(<AnimatorPanel {...base} answer={{ questionIndex: 1, answer: 'Bleach' }} />)
     expect(screen.queryByText('Bleach')).toBeNull()
+  })
+
+  it('révélation : la réponse s’affiche sans rien demander', () => {
+    render(
+      <AnimatorPanel {...base} isRevealPhase answer={{ questionIndex: 2, answer: 'Naruto' }} />
+    )
+    expect(screen.getByText('Naruto')).toBeTruthy()
   })
 
   it('prêt tout de suite, chrono au go, révéler puis suivant', () => {

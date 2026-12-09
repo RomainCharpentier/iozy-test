@@ -259,25 +259,25 @@ export default function RoomCreator({
     try {
       const socket = getSocket()
       if (!socket) {
-        toast.error('Erreur : Socket non disponible. Veuillez rafraîchir la page.', { icon: '⚠️' })
+        toast.error('Impossible de joindre le jeu. Recharge la page.')
         resetStarting()
         return
       }
       if (!roomCode) {
-        toast.error('Erreur : Code de salon manquant.', { icon: '⚠️' })
+        toast.error('Le salon n’a pas encore de code. Réessaie dans un instant.')
         resetStarting()
         return
       }
       // Le serveur tire lui-même les extraits dans la banque (F-02) : le salon
       // n'envoie que les thèmes, le nombre et le chrono.
       if (availableQuestionsCount === 0) {
-        toast.error('Erreur : Aucune question disponible.', { icon: '❌' })
+        toast.error('Aucun extrait disponible dans ces thèmes.')
         resetStarting()
         return
       }
       soundManager.playStart()
       if (!socket.connected) {
-        toast.error('Erreur : Socket non connecté. Veuillez rafraîchir la page.', { icon: '⚠️' })
+        toast.error('Impossible de joindre le jeu. Vérifie ta connexion.')
         resetStarting()
         return
       }
@@ -304,7 +304,7 @@ export default function RoomCreator({
         }
         socket.off('game:start', handleGameStarted)
         socket.off('error', handleError)
-        toast.error(`Erreur : ${message}`, { icon: '⚠️' })
+        toast.error(message || 'La partie n’a pas pu démarrer. Réessaie.')
         resetStarting()
       }
 
@@ -312,7 +312,7 @@ export default function RoomCreator({
         timeoutId = null
         socket.off('game:start', handleGameStarted)
         socket.off('error', handleError)
-        toast.error('Le serveur ne répond pas. Veuillez réessayer.', { icon: '⏱️' })
+        toast.error('Le jeu ne répond pas. Réessaie.')
         resetStarting()
       }, 5000)
 
@@ -330,7 +330,7 @@ export default function RoomCreator({
       })
     } catch (err) {
       console.error('Erreur au démarrage de la partie :', err)
-      toast.error('Erreur : impossible de démarrer la partie. Réessaie.', { icon: '⚠️' })
+      toast.error('La partie n’a pas pu démarrer. Réessaie.')
       resetStarting()
     }
   }
@@ -341,18 +341,19 @@ export default function RoomCreator({
 
   const getStartError = (): string | null => {
     if (selectedCategories.length === 0) return 'Choisis au moins un thème'
-    if (!currentPlayerName) return 'Vous devez définir votre nom pour démarrer'
-    if (players.length === 0) return "Attendez qu'au moins un joueur rejoigne"
+    if (!currentPlayerName) return 'Tu dois choisir ton nom pour lancer'
+    if (players.length === 0) return 'Attends qu’au moins un joueur arrive'
     if (!hostPlays && players.filter((p) => !p.isHost).length === 0)
       return 'Pour animer, il faut au moins un joueur'
     if (!teamsReady(players, teams)) return 'Il faut au moins deux équipes avec des joueurs'
-    if (availableQuestionsCount === 0) return 'Aucune question disponible'
+    if (availableQuestionsCount === 0) return 'Aucun extrait disponible'
     return null
   }
 
-  // « Lancer » ne bloque jamais sur le son (UX-02) : une ligne dit qui ne l'a pas testé
+  // « Lancer » ne bloque jamais sur le son (UX-02) : une ligne, près des joueurs, dit qui ne
+  // l'a pas testé
   const notChecked = players.filter((p) => p.connected !== false && !p.soundChecked)
-  const startNote =
+  const soundNote =
     players.length > 1 && notChecked.length > 0
       ? `${notChecked.map((p) => p.name).join(', ')} n’${notChecked.length > 1 ? 'ont' : 'a'} pas testé le son.`
       : null
@@ -362,13 +363,10 @@ export default function RoomCreator({
 
   return (
     <div className={styles.layout}>
+      {/* Le code ne s'écrit qu'une fois, dans la carte « Inviter » (UX-19) */}
       <SectionHeader
         level={1}
-        title={
-          <>
-            Salon <span className={styles.code}>{roomCode}</span>
-          </>
-        }
+        title="Ton salon"
         subtitle={`${host ? `Hôte : ${host.name} · ` : ''}${count} joueur${count > 1 ? 's' : ''}.`}
       />
 
@@ -395,6 +393,7 @@ export default function RoomCreator({
           roomCode={roomCode}
           onRemovePlayer={setRemoving}
           teams={teams}
+          soundNote={soundNote}
         />
 
         <RoomConfigPanel
@@ -419,7 +418,6 @@ export default function RoomCreator({
             availableQuestionsCount > 0
           }
           startError={getStartError()}
-          startNote={startNote}
           isStarting={isStartingGame}
           rules={rules}
           onRulesChange={setRules}

@@ -5,6 +5,11 @@
   gap: var(--space-3);
   width: 100%;
   max-width: 40rem;
+  /* Tient dans l'écran sans défilement de page : la liste des joueurs défile ici */
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
   margin: auto;
   padding: var(--space-8) var(--space-6);
   border: 1px solid var(--iozy-line);
@@ -58,4 +63,62 @@
   justify-content: center;
   gap: var(--space-2);
   margin-top: var(--space-2);
+}
+
+/* Réponse masquée tant que l'animateur ne la demande pas (écran projeté, UX-3) */
+.answerHidden {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+  color: var(--text-secondary);
+}
+
+/* Qui a trouvé, qui cherche encore (UX-21) */
+.players {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: min(100%, 24rem);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--iozy-surface2);
+  }
+
+  li[data-found='true'] {
+    background: var(--success-alpha);
+  }
+}
+
+.playerName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.playerState {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+
+  li[data-found='true'] & {
+    color: var(--success);
+    font-weight: 600;
+  }
 }

@@ -26,6 +26,7 @@ export default function EditorPage() {
   const [categoriesVersion, setCategoriesVersion] = useState(0)
 
   useEffect(() => {
+    document.title = 'Éditeur · IozyTest'
     loadQuestions()
   }, [])
 
@@ -52,7 +53,6 @@ export default function EditorPage() {
       const message = error instanceof Error ? error.message : 'Erreur inconnue'
       setLoadError(message)
       toast.error('Erreur lors du chargement des questions : édition désactivée', {
-        icon: '⚠️',
         description: message,
       })
     } finally {

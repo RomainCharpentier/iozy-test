@@ -22,14 +22,11 @@ function contentWidthFor(pathname: string): ContentWidth {
   return 'medium'
 }
 
-const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
-// Le commit construit, pour savoir si une correction est en ligne (F-01)
-const COMMIT = typeof __APP_COMMIT__ !== 'undefined' ? __APP_COMMIT__ : ''
-
 /**
  * La coquille : en-tête (bureau) ou en-tête compact + barre au pouce (mobile),
  * la grille de page, le pied de page. Un seul point de bascule, 1024 px, tenu
- * par le CSS de AppShell.module.scss.
+ * par le CSS de AppShell.module.scss. La version de l'app est dans les Réglages
+ * (UX-29), plus dans le pied de chaque page.
  */
 export default function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
@@ -44,21 +41,24 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={styles.shell}>
+      {/* Le premier arrêt de tabulation : sauter l'en-tête (P2-2) */}
+      <a href="#contenu" className={styles.skipLink}>
+        Aller au contenu
+      </a>
       <DesktopHeader />
       <MobileHeader />
-      <main data-width={contentWidthFor(pathname)} className={styles.main}>
+      <main
+        id="contenu"
+        tabIndex={-1}
+        data-width={contentWidthFor(pathname)}
+        className={styles.main}
+      >
         {children}
       </main>
       <footer className={styles.footer}>
         {/* Servie sous /test à côté d'IozyCore, l'app a la page d'accueil à la
             racine du même site ; seule et à la racine (Vercel, dev), elle n'en a pas. */}
-        {import.meta.env.BASE_URL !== '/' && (
-          <>
-            <a href="/">Toutes les apps</a> ·{' '}
-          </>
-        )}
-        IozyTest · version {VERSION}
-        {COMMIT && <> · {COMMIT}</>}
+        {import.meta.env.BASE_URL !== '/' && <a href="/">Toutes les apps</a>}
       </footer>
       <TabBar />
     </div>

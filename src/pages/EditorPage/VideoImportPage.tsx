@@ -18,6 +18,7 @@ import {
   cleanFields,
   composeHint,
   fieldKindFor,
+  type FieldKind,
 } from '@/lib/questionFields'
 import {
   isYouTubePlaylistUrl,
@@ -76,6 +77,25 @@ function defaultStartTimeText(url: string): string {
   return formatTimecode(normalizeStartTime(extractYouTubeStartTime(url) ?? 0))
 }
 
+/** Les fenêtres de confirmation : l'action dans le titre et dans le bouton (UX-14) */
+const CONFIRM_COPY = {
+  replace: { title: 'Remplacer les vidéos chargées ?', action: 'Remplacer' },
+  replaceVideo: { title: 'Remplacer cette vidéo ?', action: 'Remplacer' },
+  remove: { title: 'Retirer cette vidéo ?', action: 'Retirer' },
+  clear: { title: 'Effacer la liste ?', action: 'Effacer' },
+  import: { title: 'Importer sans ces vidéos ?', action: 'Importer' },
+} as const
+
+/** « Autres réponses acceptées » : un exemple du genre coché, pas une valeur toute faite (UX-33) */
+const ALIAS_EXAMPLES: Record<FieldKind, string> = {
+  song: 'ex. Billie Jean\nBilly Jean',
+  anime: 'ex. Attack on Titan\nL’Attaque des Titans',
+  series: 'ex. La casa de papel\nMoney Heist',
+  film: 'ex. Le Seigneur des anneaux\nThe Lord of the Rings',
+  game: 'ex. Pokémon Rouge\nPokemon Red',
+  other: 'ex. un autre titre\nune autre orthographe',
+}
+
 export default function VideoImportPage() {
   const navigate = useNavigate()
   // `?edit=<id>` : la même page modifie une question existante au lieu d'en ajouter
@@ -102,6 +122,8 @@ export default function VideoImportPage() {
     message: string
     onConfirm: () => void
   }>({ type: null, message: '', onConfirm: () => {} })
+  // Lien vide ou qui n'est pas YouTube : dit sous le champ, pas dans un toast (UX-24)
+  const [urlError, setUrlError] = useState<string | null>(null)
 
   useEffect(() => {
     loadCategoriesList()
@@ -188,8 +210,8 @@ export default function VideoImportPage() {
       if (videos.length > 0) {
         const isPlaylistUrl = isYouTubePlaylistUrl(url)
         const confirmMessage = isPlaylistUrl
-          ? 'Charger cette playlist va remplacer toutes les vidéos actuellement chargées. Continuer ?'
-          : 'Charger cette vidéo va remplacer toutes les vidéos actuellement chargées. Continuer ?'
+          ? 'Les vidéos chargées et leurs réponses partent de la liste : la playlist les remplace.'
+          : 'Les vidéos chargées et leurs réponses partent de la liste : cette vidéo les remplace.'
         setConfirmState({
           type: isPlaylistUrl ? 'replace' : 'replaceVideo',
           message: confirmMessage,
@@ -217,7 +239,7 @@ export default function VideoImportPage() {
 
           if (playlistVideos.length === 0) {
             toast.error(
-              'Cette playlist ne contient aucune vidéo ou est inaccessible. Vérifiez que la playlist est publique.'
+              'Cette playlist ne contient aucune vidéo ou est inaccessible. Vérifie qu’elle est publique.'
             )
             setLoading(false)
             return
@@ -246,7 +268,7 @@ export default function VideoImportPage() {
           const metadata = await getYouTubeMetadata(url)
           if (!metadata) {
             toast.error(
-              "Impossible de récupérer les informations de la vidéo. Vérifiez que l'URL est correcte et que la vidéo est accessible."
+              'Impossible de récupérer les informations de la vidéo. Vérifie que le lien est correct et que la vidéo est accessible.'
             )
             setLoading(false)
             return
@@ -258,7 +280,8 @@ export default function VideoImportPage() {
             setLoading(false)
             setConfirmState({
               type: 'replaceVideo',
-              message: `Cette vidéo est déjà présente dans la liste. Voulez-vous la remplacer ?`,
+              message:
+                'Elle est déjà dans la liste : la nouvelle remplace l’ancienne, avec sa réponse.',
               onConfirm: () => {
                 setConfirmState({ type: null, message: '', onConfirm: () => {} })
                 // Retirer l'ancienne vidéo et continuer
@@ -314,12 +337,14 @@ export default function VideoImportPage() {
 
   const handleLoadVideo = async () => {
     if (!videoUrl.trim()) {
-      toast.error('Veuillez entrer une URL YouTube')
+      setUrlError('Colle le lien d’une vidéo ou d’une playlist YouTube.')
       return
     }
 
     if (!isYouTubeUrl(videoUrl)) {
-      toast.error('URL YouTube invalide')
+      setUrlError(
+        'Ce lien n’est pas une adresse YouTube. Exemple : https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+      )
       return
     }
 
@@ -392,7 +417,7 @@ export default function VideoImportPage() {
     const video = videos[index]
     setConfirmState({
       type: 'remove',
-      message: `Êtes-vous sûr de vouloir retirer "${video.title}" de la liste ?`,
+      message: `« ${video.title} » et sa réponse partent de la liste. Rien n’est encore importé.`,
       onConfirm: () => {
         setConfirmState({ type: null, message: '', onConfirm: () => {} })
         setVideos((prev) => prev.filter((_, i) => i !== index))
@@ -403,7 +428,7 @@ export default function VideoImportPage() {
 
   const handleImport = async () => {
     if (selectedCategories.length === 0) {
-      toast.error('Veuillez sélectionner au moins une catégorie')
+      toast.error('Choisis au moins une catégorie.')
       return
     }
 
@@ -415,7 +440,7 @@ export default function VideoImportPage() {
     }
 
     if (videosToImport.length === 0) {
-      toast.error('Veuillez sélectionner au moins une vidéo avec une réponse')
+      toast.error('Choisis au moins une vidéo qui a une réponse.')
       return
     }
 
@@ -575,7 +600,7 @@ export default function VideoImportPage() {
       toast.error(
         error instanceof Error
           ? error.message.includes('Failed to fetch')
-            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
+            ? 'Erreur de connexion au serveur. Vérifie ta connexion internet.'
             : error.message
           : 'Erreur inconnue lors de la mise à jour de la question'
       )
@@ -625,7 +650,7 @@ export default function VideoImportPage() {
       const errorMessage =
         error instanceof Error
           ? error.message.includes('Failed to fetch')
-            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
+            ? 'Erreur de connexion au serveur. Vérifie ta connexion internet.'
             : error.message
           : "Erreur inconnue lors de l'import"
       toast.error(errorMessage)
@@ -643,7 +668,7 @@ export default function VideoImportPage() {
     if (videos.length > 0) {
       setConfirmState({
         type: 'clear',
-        message: 'Êtes-vous sûr de vouloir effacer toutes les vidéos chargées ?',
+        message: `${videos.length > 1 ? `Les ${videos.length} vidéos chargées` : 'La vidéo chargée'} et leurs réponses partent de la liste. Rien n’est encore importé.`,
         onConfirm: () => {
           setConfirmState({ type: null, message: '', onConfirm: () => {} })
           setVideos([])
@@ -763,7 +788,7 @@ export default function VideoImportPage() {
               rows={2}
               value={video.aliasesText}
               onChange={(e) => updateVideo(index, { aliasesText: e.target.value })}
-              placeholder={'Ex. Attack on Titan\nL’Attaque des Titans'}
+              placeholder={ALIAS_EXAMPLES[fieldKind]}
             />
           </div>
         )}
@@ -905,7 +930,12 @@ export default function VideoImportPage() {
                 type="text"
                 className={ds.input}
                 value={videoUrl}
-                onChange={(e) => setVideoUrl(e.target.value)}
+                onChange={(e) => {
+                  setVideoUrl(e.target.value)
+                  setUrlError(null)
+                }}
+                aria-invalid={!!urlError}
+                aria-describedby={urlError ? 'youtube-url-error' : undefined}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !loading && videoUrl.trim()) {
                     e.preventDefault()
@@ -939,10 +969,16 @@ export default function VideoImportPage() {
                 </button>
               )}
             </div>
-            {videos.length === 0 && (
-              <span className={styles.fieldHelp}>
-                Colle le lien : la vidéo se charge toute seule.
+            {urlError ? (
+              <span id="youtube-url-error" className={styles.fieldError} role="alert">
+                {urlError}
               </span>
+            ) : (
+              videos.length === 0 && (
+                <span className={styles.fieldHelp}>
+                  Colle le lien : la vidéo se charge toute seule.
+                </span>
+              )
             )}
           </section>
         )}
@@ -1107,23 +1143,11 @@ export default function VideoImportPage() {
 
       <ConfirmDialog
         isOpen={confirmState.type !== null}
-        title={
-          confirmState.type === 'clear'
-            ? 'Effacer les vidéos'
-            : confirmState.type === 'remove'
-              ? 'Retirer la vidéo'
-              : confirmState.type === 'import'
-                ? "Confirmer l'import"
-                : confirmState.type === 'replace' || confirmState.type === 'replaceVideo'
-                  ? 'Remplacer les vidéos'
-                  : 'Confirmation'
-        }
+        title={CONFIRM_COPY[confirmState.type ?? 'import'].title}
         message={confirmState.message}
-        confirmText="Confirmer"
-        cancelText="Annuler"
-        variant={
-          confirmState.type === 'clear' || confirmState.type === 'remove' ? 'warning' : 'info'
-        }
+        confirmText={CONFIRM_COPY[confirmState.type ?? 'import'].action}
+        cancelText="Garder"
+        variant={confirmState.type === 'import' ? 'info' : 'danger'}
         onConfirm={confirmState.onConfirm}
         onCancel={() => setConfirmState({ type: null, message: '', onConfirm: () => {} })}
       />

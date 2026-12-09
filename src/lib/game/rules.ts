@@ -70,13 +70,18 @@ export function describeGame({
   questionCount,
   themeNames,
   timeLimitSeconds,
+  totalThemes,
 }: {
   questionCount: number
   themeNames: string[]
   timeLimitSeconds: number
+  /** Nombre de thèmes de la banque : tous cochés, on écrit « tous les thèmes » */
+  totalThemes?: number
 }): string {
   const parts = [`${questionCount} extrait${questionCount > 1 ? 's' : ''}`]
-  if (themeNames.length > 0) {
+  if (totalThemes && totalThemes > 1 && themeNames.length >= totalThemes) {
+    parts.push('tous les thèmes')
+  } else if (themeNames.length > 0) {
     parts.push(
       themeNames.length > 3
         ? `${themeNames.slice(0, 3).join(', ')} et ${themeNames.length - 3} autre${themeNames.length - 3 > 1 ? 's' : ''}`
@@ -112,5 +117,6 @@ export function isHintVisible({
 
 /** « 3,4 s » */
 export function formatFoundAt(atMs: number): string {
+  if (atMs < 100) return 'moins de 0,1 s'
   return `${(atMs / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} s`
 }

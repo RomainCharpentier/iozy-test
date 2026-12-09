@@ -76,7 +76,9 @@ describe('On joue ?', () => {
     renderHome()
     expect(screen.getByRole('heading', { level: 1, name: 'On joue ?' })).toBeTruthy()
     expect(
-      await screen.findByText('10 extraits tirés parmi 24, tous thèmes, rien à régler.')
+      await screen.findByText(
+        '10 extraits tirés parmi 24, tous thèmes. Choisis une durée, on s’occupe du reste.'
+      )
     ).toBeTruthy()
   })
 
@@ -108,7 +110,9 @@ describe('On joue ?', () => {
     })
     renderHome()
     expect(
-      await screen.findByText('2 extraits tirés parmi 2, tous thèmes, rien à régler.')
+      await screen.findByText(
+        '2 extraits tirés parmi 2, tous thèmes. Choisis une durée, on s’occupe du reste.'
+      )
     ).toBeTruthy()
   })
 
@@ -127,11 +131,11 @@ describe('On joue ?', () => {
   it('banque injoignable : le clic retente puis prévient, sans ouvrir de salon', async () => {
     getAll.mockRejectedValue(new Error('réseau'))
     renderHome()
-    await screen.findByText('La banque de questions ne répond pas pour l’instant.')
+    await screen.findByText('La banque d’extraits ne répond pas pour l’instant.')
     fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
     await waitFor(() =>
       expect(toastError).toHaveBeenCalledWith(
-        'La banque de questions ne répond pas. Réessaie dans un instant.'
+        'La banque d’extraits ne répond pas. Réessaie dans un instant.'
       )
     )
     expect(getAll).toHaveBeenCalledTimes(2)
@@ -146,7 +150,11 @@ describe('On joue ?', () => {
     await screen.findByText(/parmi 12/)
     fireEvent.click(screen.getByRole('radio', { name: /Express/ }))
     expect(settingsService.getSetting('gameFormat')).toBe('express')
-    expect(screen.getByText('5 extraits tirés parmi 12, tous thèmes, rien à régler.')).toBeTruthy()
+    expect(
+      screen.getByText(
+        '5 extraits tirés parmi 12, tous thèmes. Choisis une durée, on s’occupe du reste.'
+      )
+    ).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
     await screen.findByText('Salon ouvert')
     expect(lastState?.questionCount).toBe(5)
@@ -168,6 +176,19 @@ describe('On joue ?', () => {
     expect(settingsService.getSetting('username')).toBe('Léa')
   })
 
+  it('fermer la feuille du nom rend le focus à « Partie rapide »', async () => {
+    settingsService.updateSetting('username', '')
+    getAll.mockResolvedValue({ films: [q('f1', 'films')] })
+    renderHome()
+    await screen.findByText(/parmi 1/)
+    const quick = screen.getByRole('button', { name: /Partie rapide/ })
+    quick.focus()
+    fireEvent.click(quick)
+    await screen.findByRole('textbox', { name: 'Ton nom de joueur' })
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
+    await waitFor(() => expect(document.activeElement).toBe(quick))
+  })
+
   it('rejoindre par code, sans souci de casse, mène à l’invitation', async () => {
     getAll.mockResolvedValue({ films: [q('f1', 'films')] })
     renderHome()
@@ -176,6 +197,29 @@ describe('On joue ?', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: 'Rejoindre' }))
     expect((await screen.findByTestId('where')).textContent).toBe('/rejoindre/K7QF2M')
+  })
+
+  it('code incomplet : « Rejoindre » attend les 6 lettres et dit combien il en manque', async () => {
+    getAll.mockResolvedValue({ films: [q('f1', 'films')] })
+    renderHome()
+    fireEvent.change(screen.getByRole('textbox', { name: 'Code du salon' }), {
+      target: { value: 'k7' },
+    })
+    const join = screen.getByRole('button', { name: 'Rejoindre' }) as HTMLButtonElement
+    expect(join.disabled).toBe(true)
+    expect(screen.getByText('Il manque 4 lettres.')).toBeTruthy()
+  })
+
+  it('formats : un seul arrêt de tabulation, les flèches changent le choix', async () => {
+    getAll.mockResolvedValue({ films: [q('f1', 'films')] })
+    renderHome()
+    const radios = screen.getAllByRole('radio')
+    expect(radios.map((r) => r.tabIndex)).toEqual([-1, 0, -1])
+    radios[1].focus()
+    fireEvent.keyDown(screen.getByRole('radiogroup', { name: 'Format de la partie' }), {
+      key: 'ArrowRight',
+    })
+    expect(settingsService.getSetting('gameFormat')).toBe('marathon')
   })
 
   it('ancien lien d’invitation (/?room=) : la page d’invitation', async () => {

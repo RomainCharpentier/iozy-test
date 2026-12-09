@@ -93,7 +93,7 @@ describe('Écran de fin (phase 3)', () => {
     expect(first).toContain('Léa · 1,9 s')
     expect(first).toContain('raté · « Furuba »')
     expect(rows[1].textContent).toContain('personne')
-    expect(rows[1].textContent).toContain('passé')
+    expect(rows[1].textContent).toContain('pas répondu')
   })
 
   it('« Ceux que j’ai ratés » filtre la liste', () => {

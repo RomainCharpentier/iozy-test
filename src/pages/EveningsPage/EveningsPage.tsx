@@ -44,9 +44,7 @@ export default function EveningsPage({ embedded = false }: { embedded?: boolean 
     try {
       const count = await eraseMyName()
       toast.success(
-        count > 0
-          ? `Ton nom est retiré de ${count} soirée${count > 1 ? 's' : ''}.`
-          : 'Ton nom n’apparaît dans aucune soirée.'
+        count > 0 ? 'Ton nom est retiré de tes parties.' : 'Ton nom n’apparaît dans aucune partie.'
       )
       load()
     } catch {
@@ -78,7 +76,7 @@ export default function EveningsPage({ embedded = false }: { embedded?: boolean 
 
       {evenings === null ? (
         <div className={styles.list} role="status">
-          <span className="iozy-sr-only">Chargement des soirées…</span>
+          <span className="iozy-sr-only">Chargement de tes parties…</span>
           {Array.from({ length: 3 }, (_, i) => (
             <div key={i} aria-hidden="true" className={`iozy-skeleton ${styles.skeleton}`} />
           ))}
@@ -133,15 +131,15 @@ export default function EveningsPage({ embedded = false }: { embedded?: boolean 
 
       <section className={`${ds.card} ${styles.privacy}`} aria-labelledby="erase-title">
         <h2 id="erase-title" className={styles.privacyTitle}>
-          Ton nom dans les soirées
+          Ton nom dans tes parties
         </h2>
         <p className={styles.privacyText}>
-          On garde les scores et qui a trouvé, jamais ce que tu as tapé de faux. Les soirées
+          On garde les scores et qui a trouvé, jamais ce que tu as tapé de faux. Les parties
           s’effacent au bout d’un an. Tu peux retirer ton nom dès maintenant : tu deviens «{' '}
           {ERASED_NAME} »
           {account
-            ? ' dans les soirées de ce compte et de cet appareil'
-            : ' dans les soirées jouées sur cet appareil'}
+            ? ' dans les parties de ce compte et de cet appareil'
+            : ' dans les parties jouées sur cet appareil'}
           .
         </p>
         <button
@@ -157,7 +155,7 @@ export default function EveningsPage({ embedded = false }: { embedded?: boolean 
       <ConfirmDialog
         isOpen={confirmErase}
         title="Effacer ton nom ?"
-        message={`Ton nom devient « ${ERASED_NAME} » dans toutes tes soirées, pour tout le monde. On ne pourra pas le remettre.`}
+        message={`Ton nom devient « ${ERASED_NAME} » dans toutes tes parties, pour tout le monde. On ne pourra pas le remettre.`}
         confirmText="Effacer mon nom"
         cancelText="Garder"
         variant="warning"

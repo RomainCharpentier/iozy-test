@@ -16,6 +16,8 @@ import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
 import { useRoomControl } from '@/pages/GamePage/useRoomControl'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import { teamStandings as computeTeamStandings } from '@/lib/game/teams'
+import { rankPlayers } from '@/lib/game/podium'
+import { guessFieldsOf } from '@/lib/questionFields'
 import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
 import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
@@ -88,12 +90,10 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
   const revealMsRef = useRef<number | null>(null)
   const [gamePlayers, setGamePlayers] = useState<Player[]>(players)
-  // Réactions en direct et annonces de séries (« en feu »)
-  const live = useLiveFeel({
-    roomCode: roomCode ?? null,
-    nameOf: (id) =>
-      id === getPlayerId() ? 'Toi' : (gamePlayers.find((p) => p.id === id)?.name ?? 'Quelqu’un'),
-  })
+  // Petit chat et annonces de séries (« en feu »)
+  const nameOfPlayer = (id: string) =>
+    id === getPlayerId() ? 'Toi' : (gamePlayers.find((p) => p.id === id)?.name ?? 'Quelqu’un')
+  const live = useLiveFeel({ roomCode: roomCode ?? null, nameOf: nameOfPlayer })
   // Équipes (N-04) : le serveur calcule les scores, on ne fait que classer (calcul léger)
   const teamRanking = computeTeamStandings(gamePlayers, control.teams, control.teamScores)
   const [showScore, setShowScore] = useState(false)
@@ -997,7 +997,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
           setFatalError(
             code === 'ROOM_NOT_FOUND'
               ? 'Ce salon n’existe plus : il a été fermé ou le serveur a redémarré.'
-              : 'Impossible de reprendre votre place dans ce salon.'
+              : 'Impossible de reprendre ta place dans ce salon.'
           )
           return
         }
@@ -1496,10 +1496,28 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   const myValidation = validatedAnswers[myId]
   const playerResult: PlayerResult =
     myValidation === true ? 'correct' : lastAnswerRef.current ? 'incorrect' : 'none'
+  // Rapidité : ce que le joueur a déjà trouvé, crédité au score à la révélation (P2-9)
+  const pendingPoints =
+    speed.isSpeed && !isRevealPhase && !showScore
+      ? [
+          speed.mainTarget,
+          ...guessFieldsOf(currentQuestion).map(({ key }) => speed.fieldTarget(key)),
+        ].reduce((sum, t) => sum + (t.found ? (t.points ?? 0) : 0), 0)
+      : 0
+  const myRank = showScore
+    ? rankPlayers(gamePlayers.filter((p) => !p.isAnimator)).find((r) => r.player.id === myId)?.rank
+    : undefined
+  // La pause recouvre l'écran : ce qui est dessous sort du clavier et des lecteurs d'écran
+  const behindPause = !!control.pause && !showScore
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={gameStyles.gameScreen} data-testid="game-screen">
+      <main className={gameStyles.gameScreen} data-testid="game-screen">
+        <h1 className={gameStyles.visuallyHidden}>
+          {showScore
+            ? 'Partie terminée'
+            : `Question ${currentQuestionIndex + 1} sur ${gameQuestions.length}`}
+        </h1>
         <GameAnnouncer
           questionKey={`${gameInstanceKeyRef.current}-${currentQuestionIndex}`}
           questionNumber={currentQuestionIndex + 1}
@@ -1509,11 +1527,12 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
           correctAnswer={currentRevealedAnswer}
           result={myValidation === undefined ? 'none' : playerResult}
           score={displayScore}
+          rank={myRank}
           isGameEnded={showScore}
         />
         {connectionLost && !showScore && (
           <div className={gameStyles.connectionBanner} role="status" data-testid="connection-lost">
-            Connexion perdue — reconnexion en cours… Votre réponse sera renvoyée automatiquement.
+            Connexion perdue — reconnexion en cours… Ta réponse sera renvoyée automatiquement.
           </div>
         )}
         <GameTopBar
@@ -1527,10 +1546,15 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
           onQuit={() => setShowQuitConfirm(true)}
           isGameEnded={showScore}
           onPause={isHost && !control.isAnimator && !control.pause ? control.pauseGame : undefined}
+          isReveal={isRevealPhase}
+          // Pendant l'écoute, le cadran du lecteur montre déjà le chrono (P3-1)
+          showTimer={isRevealPhase || waitingForGo || control.isAnimator || control.screenConnected}
+          pendingPoints={pendingPoints}
+          inert={behindPause}
         />
 
         {/* Main: Zone media/waveform centrée */}
-        <div className={gameStyles.gameMain} data-testid="game-main">
+        <div className={gameStyles.gameMain} data-testid="game-main" inert={behindPause}>
           <div className={gameStyles.gameInterfaceBody} id="game-interface-body">
             {showScore ? (
               <EndScreen
@@ -1556,8 +1580,8 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 waitingForGo={waitingForGo}
                 answer={control.animatorAnswer}
                 revealedAnswer={currentRevealedAnswer}
-                foundCount={speed.isSpeed ? speed.foundPlayerIds.length : correctPlayers.size}
-                playerCount={Math.max(0, gamePlayers.length - 1)}
+                players={gamePlayers.filter((p) => !p.isAnimator)}
+                foundIds={speed.isSpeed ? speed.foundPlayerIds : [...correctPlayers]}
                 paused={control.pause !== null}
                 onPause={control.pauseGame}
                 onResume={control.resumeGame}
@@ -1573,6 +1597,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 paused={control.pause !== null}
                 speed={speed}
                 live={live}
+                nameOf={nameOfPlayer}
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
@@ -1674,7 +1699,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
-      </div>
+      </main>
     </MotionConfig>
   )
 }

@@ -432,7 +432,7 @@ export function getRoomPreview(room) {
     code: room.code,
     phase: room.gameState,
     host: host ? { name: host.name, avatar: host.avatar || DEFAULT_AVATAR } : null,
-    players: room.players.map(p => ({ name: p.name, avatar: p.avatar || DEFAULT_AVATAR, isHost: !!p.isHost })),
+    players: room.players.map(p => ({ name: p.name, avatar: p.avatar || DEFAULT_AVATAR, look: p.look ?? null, isHost: !!p.isHost })),
     questionIndex: room.gameState === 'playing' ? room.game?.questionIndex ?? 0 : null,
     totalQuestions: room.gameState === 'playing' ? room.questions?.length ?? 0 : null,
     settings: {

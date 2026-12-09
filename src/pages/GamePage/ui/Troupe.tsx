@@ -1,11 +1,12 @@
+import { useEffect, useState } from 'react'
 import { Flame } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/Troupe.module.scss'
 import ChibiView from '@/components/avatar/ChibiView'
 import type { Pose } from '@/lib/avatar/manifest'
 import { chibiOf } from '@/lib/avatar/player'
 import { formatFoundAt } from '@/lib/game/rules'
-import { isOnFire, reactionLabel } from '@/lib/game/liveFeel'
-import type { LiveReaction } from '@/pages/GamePage/useLiveFeel'
+import { isOnFire } from '@/lib/game/liveFeel'
+import type { LiveBubble } from '@/pages/GamePage/useLiveFeel'
 import type { Player } from '@/lib/game/types'
 
 /** Au-delà, la scène ne montre que les têtes (et passe sur deux rangées) */
@@ -65,10 +66,9 @@ export function actorStateOf(playerId: string, round: TroupeRound): ActorState {
   return { pose: 'sad', bubble: answer || null, tone: answer ? 'ko' : 'none', points }
 }
 
-/** Une réaction en cours prend la bulle et fait sauter le personnage */
-export function withReaction(state: ActorState, live: LiveReaction | undefined): ActorState {
-  const label = live ? reactionLabel(live.reaction) : null
-  return label ? { ...state, bubble: label, tone: 'react' } : state
+/** Un message du chat prend la bulle et fait sauter le personnage */
+export function withBubble(state: ActorState, live: LiveBubble | undefined): ActorState {
+  return live?.text ? { ...state, bubble: live.text, tone: 'react' } : state
 }
 
 interface TroupeProps extends TroupeRound {
@@ -77,8 +77,10 @@ interface TroupeProps extends TroupeRound {
   questionIndex: number
   /** large : l'écran du salon, vu de loin */
   size?: 'normal' | 'large'
-  /** Réactions en direct, par joueur */
-  reactions?: Record<string, LiveReaction>
+  /** Derniers messages du chat, par joueur */
+  bubbles?: Record<string, LiveBubble>
+  /** Change à chaque essai raté du joueur local : déçu une seconde (UX-6) */
+  selfMissKey?: number
 }
 
 /**
@@ -91,9 +93,17 @@ export default function Troupe({
   selfId,
   questionIndex,
   size = 'normal',
-  reactions = {},
+  bubbles = {},
+  selfMissKey = 0,
   ...round
 }: TroupeProps) {
+  const [selfSad, setSelfSad] = useState(false)
+  useEffect(() => {
+    if (!selfMissKey) return
+    setSelfSad(true)
+    const timeoutId = window.setTimeout(() => setSelfSad(false), 1000)
+    return () => window.clearTimeout(timeoutId)
+  }, [selfMissKey])
   const actors = players.filter((p) => !p.isAnimator)
   if (actors.length === 0) return null
   const headsOnly = actors.length > TROUPE_FULL_BODY_MAX
@@ -106,8 +116,12 @@ export default function Troupe({
       aria-hidden="true"
     >
       {actors.map((player) => {
-        const live = reactions[player.id]
-        const state = withReaction(actorStateOf(player.id, round), live)
+        const live = bubbles[player.id]
+        const base = actorStateOf(player.id, round)
+        // Essai raté pendant l'écoute : son propre chibi fait la moue, puis revient
+        const missed =
+          player.id === selfId && selfSad && !round.isRevealPhase && base.pose === 'neutral'
+        const state = withBubble(missed ? { ...base, pose: 'sad' } : base, live)
         const found = state.tone === 'found' || state.tone === 'ok'
         const onFire = isOnFire(player.streak)
         return (
@@ -129,9 +143,9 @@ export default function Troupe({
               look={chibiOf(player.look)}
               pose={state.pose}
               crop={headsOnly ? 'head' : 'full'}
-              motion={found || live ? 'hop' : state.tone === 'ko' ? 'shake' : 'breath'}
-              // rejoue le mouvement à chaque trouvaille et à chaque réaction
-              motionKey={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${live?.seq ?? 0}`}
+              motion={found || live ? 'hop' : state.tone === 'ko' || missed ? 'shake' : 'breath'}
+              // rejoue le mouvement à chaque trouvaille, réaction et essai raté
+              motionKey={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${live?.seq ?? 0}-${missed ? selfMissKey : 0}`}
               label=""
               className={styles.body}
             />

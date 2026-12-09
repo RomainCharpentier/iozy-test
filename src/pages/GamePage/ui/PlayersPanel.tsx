@@ -53,9 +53,16 @@ export default function PlayersPanel({
   const topScore = sortedPlayers[0]?.score ?? 0
   const isUniqueWinner =
     topScore > 0 && (sortedPlayers.length < 2 || sortedPlayers[1].score < topScore)
+  // Vote « Passer » : combien le veulent, parmi les joueurs encore là (UX-25)
+  const connected = ranked.filter((p) => p.connected !== false)
+  const skipCount = connected.filter((p) => skipVotes.has(p.id)).length
 
   return (
-    <div className={gameStyles.gameInterfaceSidebar} data-testid="game-players-panel">
+    <aside
+      className={gameStyles.gameInterfaceSidebar}
+      aria-label={isGameEnded ? 'Classement final' : 'Classement'}
+      data-testid="game-players-panel"
+    >
       <div className={gameStyles.gameInterfaceSidebarHeader}>
         <div className={gameStyles.gameInterfaceSidebarTitleWrapper}>
           <span className={gameStyles.gameInterfaceSidebarTitle}>
@@ -65,6 +72,11 @@ export default function PlayersPanel({
             <span className={gameStyles.gameInterfaceSidebarCount}>{ranked.length}</span>
           )}
         </div>
+        {!isGameEnded && skipCount > 0 && (
+          <span className={gameStyles.gameInterfaceSidebarNote} data-testid="skip-count">
+            {skipCount} sur {connected.length} {skipCount > 1 ? 'veulent' : 'veut'} passer
+          </span>
+        )}
       </div>
       {teamStandings && teamStandings.length > 0 && (
         <TeamStandings standings={teamStandings} selfTeam={selfTeam} />
@@ -85,6 +97,7 @@ export default function PlayersPanel({
           return (
             <div
               key={player.id}
+              data-self={player.id === selfId ? 'true' : undefined}
               className={`${gameStyles.gameInterfacePlayer} ${hasFound ? gameStyles.gameInterfacePlayerCorrect : ''} ${index === 0 && isGameEnded && isUniqueWinner ? `${gameStyles.gameInterfacePlayerTop} ${gameStyles.gameInterfacePlayerWinner}` : index === 0 ? gameStyles.gameInterfacePlayerTop : ''} ${isCorrect ? gameStyles.gameInterfacePlayerCorrect : ''} ${isRevealPhase && isValidated && !isPlayerCorrect ? gameStyles.gameInterfacePlayerIncorrect : ''} ${isRequestingSkip ? gameStyles.gameInterfacePlayerSkipRequesting : ''}`}
             >
               {/* Vainqueur : la couronne prend la place du rang (pas de chevauchement du nom).
@@ -163,6 +176,6 @@ export default function PlayersPanel({
           )
         })}
       </div>
-    </div>
+    </aside>
   )
 }

@@ -1,4 +1,5 @@
 .panel {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -25,11 +26,18 @@
   color: var(--text-primary);
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--accent-text);
+/* L'adresse de la télé, en clair : à recopier dans son navigateur (UX-3) */
+.url {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--iozy-surface2);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  user-select: all;
 }
 
 .row {

@@ -2,7 +2,7 @@ import gameStyles from '@/pages/GamePage/Game.module.scss'
 import QuestionCard, { type FieldsReveal } from '@/pages/GamePage/question/QuestionCard'
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import Troupe from '@/pages/GamePage/ui/Troupe'
-import ReactionBar from '@/pages/GamePage/ui/ReactionBar'
+import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
 import type { LiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
@@ -42,8 +42,10 @@ interface RoundScreenProps {
   onMediaError?: () => void
   onRevealVideoStart?: () => void
   speed?: SpeedRound
-  /** Réactions en direct et séries */
+  /** Petit chat et séries */
   live?: LiveFeel
+  /** Nom affiché d'un joueur dans le chat (« Toi » pour soi) */
+  nameOf?: (playerId: string) => string
   revealDurationSeconds?: number
   /** Écran de salon relié : manette, sans lecteur (N-03) */
   mediaOnScreen?: boolean
@@ -88,6 +90,7 @@ export default function RoundScreen({
   onRevealVideoStart,
   speed,
   live,
+  nameOf,
   revealDurationSeconds,
   mediaOnScreen = false,
   paused = false,
@@ -141,15 +144,9 @@ export default function RoundScreen({
               validatedAnswers={validatedAnswers}
               roundPoints={speed?.roundPoints?.points}
               foundAt={speed?.roundPoints?.foundAt}
-              reactions={live?.reactions}
+              bubbles={live?.bubbles}
+              selfMissKey={speed?.lastGuess && !speed.lastGuess.correct ? speed.lastGuess.seq : 0}
             />
-            {live && isRevealPhase && (
-              <ReactionBar
-                onReact={live.react}
-                coolingDown={live.coolingDown}
-                news={live.news?.questionIndex === currentQuestionIndex ? live.news.text : null}
-              />
-            )}
           </>
         }
       />
@@ -176,6 +173,21 @@ export default function RoundScreen({
               : undefined
           }
         />
+        {live && nameOf && (
+          <ChatPanel
+            messages={live.messages}
+            nameOf={nameOf}
+            selfId={selfId}
+            onSend={live.send}
+            open={isRevealPhase || waitingForGo}
+            coolingDown={live.coolingDown}
+            news={
+              isRevealPhase && live.news?.questionIndex === currentQuestionIndex
+                ? live.news.text
+                : null
+            }
+          />
+        )}
       </div>
     </>
   )

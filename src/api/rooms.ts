@@ -7,7 +7,7 @@ export interface RoomPreview {
   code: string
   phase: 'waiting' | 'playing' | 'finished'
   host: { name: string; avatar: string } | null
-  players: { name: string; avatar: string; isHost: boolean }[]
+  players: { name: string; avatar: string; look?: PlayerLook | null; isHost: boolean }[]
   /** En partie : l'extrait en cours et le total */
   questionIndex: number | null
   totalQuestions: number | null

@@ -39,6 +39,18 @@ describe('règles de partie (phase 2)', () => {
         timeLimitSeconds: 20,
       })
     ).toBe('1 extrait · A, B, C et 2 autres · environ 1 min')
+    expect(
+      describeGame({
+        questionCount: 1,
+        themeNames: ['A', 'B', 'C', 'D', 'E'],
+        timeLimitSeconds: 20,
+        totalThemes: 5,
+      })
+    ).toBe('1 extrait · tous les thèmes · environ 1 min')
+  })
+
+  it('temps de trouvaille : « moins de 0,1 s » sous 100 ms', () => {
+    expect(formatFoundAt(40)).toBe('moins de 0,1 s')
   })
 
   it('règle annoncée en une ligne', () => {

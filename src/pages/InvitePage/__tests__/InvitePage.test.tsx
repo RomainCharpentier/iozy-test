@@ -80,6 +80,14 @@ describe('Invitation', () => {
     expect(await screen.findByText(/10 extraits/)).toBeTruthy()
   })
 
+  it('montre les têtes des chibis, pas les emojis des joueurs (P2-11)', async () => {
+    loadRoomPreview.mockResolvedValue(preview())
+    renderInvite()
+    await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })
+    expect(screen.queryByText('🎸')).toBeNull()
+    expect(screen.queryByText('🎮')).toBeNull()
+  })
+
   it('le nom au même endroit, puis le salon en invité', async () => {
     loadRoomPreview.mockResolvedValue(preview())
     renderInvite()

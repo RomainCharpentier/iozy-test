@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--iozy-scrim);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -107,14 +107,9 @@
   color: var(--error-text);
 }
 
-.iconWarning {
-  background: var(--warning-alpha);
-  color: var(--color-warning);
-}
-
 .iconInfo {
   background: var(--accent-alpha-1);
-  color: var(--color-primary);
+  color: var(--accent-text);
 }
 
 .message {
@@ -155,37 +150,19 @@
   border-color: var(--color-border-light);
 }
 
-.buttonConfirm {
-  color: var(--accent-ink);
-}
-
+/* Une seule couleur pour le danger (UX-14) : le jeton d'erreur et son encre. */
 .buttonDanger {
   background: var(--color-error);
   color: var(--error-ink);
 }
 
-.buttonDanger:hover {
-  background: var(--color-error-dark);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-.buttonWarning {
-  background: var(--color-warning);
-  color: var(--warning-ink);
-}
-
-.buttonWarning:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
 .buttonInfo {
   background: var(--color-primary);
+  color: var(--accent-ink);
 }
 
+.buttonDanger:hover,
 .buttonInfo:hover {
-  background: var(--color-primary-dark);
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }

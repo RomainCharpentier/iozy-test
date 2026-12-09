@@ -75,9 +75,11 @@
   color: var(--success);
 }
 
+// « Son ? » : une étiquette neutre, pas un bouton (P2-7 : 4,02:1 en rose sur rose)
 .tagSoundUnknown {
-  background: var(--bg-secondary);
-  color: var(--text-secondary);
+  background: var(--iozy-surface2);
+  border: 1px solid var(--iozy-line);
+  color: var(--iozy-text-dim);
 }
 
 .tagOffline {

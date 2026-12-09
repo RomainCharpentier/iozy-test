@@ -170,11 +170,26 @@
   height: 8rem;
 }
 
-/* Réaction en direct : la bulle prend l'accent, le temps que le personnage la joue */
+/* Message du chat : la bulle prend l'accent, sur deux lignes au plus (le fil a le texte entier) */
 .bubble[data-tone='react'] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  width: max-content;
+  max-width: 11rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
   background: var(--iozy-accent);
   color: var(--accent-ink);
   animation: react-pop 0.25s var(--ease-out-soft, ease-out);
+}
+
+/* Téléphone : la bulle tient dans la colonne du chibi, sans couvrir la voisine */
+@media (max-width: #{bp.$bp-sm - 1px}) {
+  .bubble[data-tone='react'] {
+    max-width: 5.25rem;
+    font-size: 0.6875rem;
+  }
 }
 
 @keyframes react-pop {

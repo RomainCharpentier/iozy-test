@@ -5,10 +5,17 @@ import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
-import { Headphones, Tv } from 'lucide-react'
+import { Headphones, Lightbulb, Tv } from 'lucide-react'
 import AnswerInput, { type RevealRow } from '@/pages/GamePage/question/AnswerInput'
 import ExtraAnswerField from '@/pages/GamePage/question/ExtraAnswerField'
-import { PUBLIC_FIELD_KEYS, fieldLabel, formatSongType, guessFieldsOf } from '@/lib/questionFields'
+import {
+  PUBLIC_FIELD_KEYS,
+  fieldKindFor,
+  fieldLabel,
+  formatSongType,
+  guessFieldsOf,
+  type FieldKind,
+} from '@/lib/questionFields'
 import MediaSyncOverlay from '@/pages/GamePage/question/MediaSyncOverlay'
 import { getReadyStatus } from '@/pages/GamePage/question/readyStatus'
 import { TIMING } from '@/services/gameService'
@@ -27,6 +34,15 @@ import type { AnswerSaveStatus } from '@/pages/GamePage/question/AnswerInput'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { CLASSIC_RULES, isHintVisible } from '@/lib/game/rules'
 import { useTypeToAnswer } from '@/pages/GamePage/question/useTypeToAnswer'
+
+/** Ce qu'il faut taper, selon le thème (UX-7) ; thème inconnu : « Ta réponse… » */
+const ANSWER_PLACEHOLDERS: Partial<Record<FieldKind, string>> = {
+  song: 'Titre de la chanson',
+  anime: 'Nom de l’anime',
+  series: 'Nom de la série',
+  film: 'Titre du film',
+  game: 'Nom du jeu',
+}
 
 interface QuestionCardProps {
   question: Question
@@ -365,6 +381,7 @@ export default function QuestionCard({
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
   const songType = formatSongType(question.publicFields)
+  const kindPlaceholder = ANSWER_PLACEHOLDERS[fieldKindFor([categoryInfo ?? categoryId])]
 
   // Résultat par champ : titre, champs à deviner, puis ceux qui ne sont qu'affichés (année…)
   const correctFields = fieldsReveal?.correct
@@ -526,7 +543,7 @@ export default function QuestionCard({
           isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
           correctAnswer={isRevealPhase ? revealedAnswer : undefined}
           label={extraFields.length > 0 ? 'Titre' : undefined}
-          placeholder={extraFields.length > 0 ? 'Titre' : undefined}
+          placeholder={kindPlaceholder ?? (extraFields.length > 0 ? 'Titre' : undefined)}
           revealRows={revealRows}
           extra={
             extraFields.length > 0
@@ -578,8 +595,10 @@ export default function QuestionCard({
         />
       </div>
 
-      {/* Indice à mi-chrono en règle « rapidité » (A-11) : absent du DOM avant */}
+      {/* Indice à mi-chrono en règle « rapidité » (A-11) : absent du DOM avant ; plus
+          rien à apporter une fois la réponse révélée */}
       {question.hint &&
+        !isRevealPhase &&
         isHintVisible({
           rules: speedOn ? rules : CLASSIC_RULES,
           isReveal: isRevealPhase,
@@ -591,9 +610,7 @@ export default function QuestionCard({
           totalSeconds: question.timeLimit || TIMING.DEFAULT_TIME_LIMIT,
         }) && (
           <p className={gameStyles.hint} role="note">
-            <span className={gameStyles.hintIcon} aria-hidden="true">
-              💡
-            </span>
+            <Lightbulb className={gameStyles.hintIcon} size={16} aria-hidden="true" />
             <span className={gameStyles.hintLabel}>Indice :</span> {question.hint}
           </p>
         )}

@@ -2,7 +2,7 @@
  * La scène des chibis : ce que chacun montre pendant la devinette (jamais la réponse) et
  * au reveal ; un joueur sans compte porte l'« Invité ».
  */
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import Troupe, { actorStateOf, TROUPE_FULL_BODY_MAX } from '@/pages/GamePage/ui/Troupe'
 import { chibiOf, GUEST_CHIBI } from '@/lib/avatar/player'
 import type { Player } from '@/lib/game/types'
@@ -63,6 +63,31 @@ describe('Troupe', () => {
     expect(actorStateOf('zoe', r)).toMatchObject({ pose: 'sad', bubble: null })
     render(<Troupe players={players} questionIndex={0} {...r} />)
     expect(screen.getByText('+92')).toBeTruthy()
+  })
+
+  it('essai raté : son chibi fait la moue une seconde, puis revient', () => {
+    vi.useFakeTimers()
+    try {
+      const { rerender } = render(
+        <Troupe players={players} selfId="paul" questionIndex={0} {...round()} />
+      )
+      const pose = (name: string) =>
+        screen
+          .getAllByTestId('troupe-actor')
+          .find((a) => a.textContent?.includes(name))
+          ?.getAttribute('data-pose')
+      rerender(
+        <Troupe players={players} selfId="paul" questionIndex={0} selfMissKey={1} {...round()} />
+      )
+      expect(pose('Toi')).toBe('sad')
+      expect(pose('Léa')).toBe('neutral')
+      act(() => {
+        vi.advanceTimersByTime(1000)
+      })
+      expect(pose('Toi')).toBe('neutral')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('au-delà de 8 joueurs, les têtes seules', () => {

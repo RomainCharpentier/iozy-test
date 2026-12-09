@@ -11,7 +11,7 @@ interface QuitGameDialogProps {
 
 /** Texte de la confirmation de sortie (exporté pour les tests) */
 export function getQuitConfirmMessage(isHost: boolean): string {
-  const base = "Vous ne pourrez revenir qu'avec le lien du salon."
+  const base = "Tu ne pourras revenir qu'avec le lien du salon."
   return isHost ? `${base} L'hôte sera transmis à un autre joueur.` : base
 }
 

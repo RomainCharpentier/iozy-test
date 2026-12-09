@@ -121,8 +121,13 @@
   composes: iozy-chip from global;
 }
 
+/* Choisi = neutre, action = rose (docs/CHARTE.md) : surface 2, bordure forte, graisse.
+   Plus l'aplat rose du kit (`iozy-chip--active`), qui se lisait comme un bouton. */
 .chipActive {
-  composes: iozy-chip--active from global;
+  border-color: var(--iozy-line-strong);
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+  font-weight: 700;
 }
 
 .spinner {

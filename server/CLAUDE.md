@@ -10,8 +10,8 @@
 
 ## Événements Socket.IO
 
-- Client → serveur (phase 7 : `deviceSecret` facultatif sur `room:create|join|rejoin`, `difficulty` sur `room:settings` et `game:start`) : `room:create|join|rejoin|leave|settings|sound-check|kick|team`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next|media-error|pause|resume|reveal-now|react`, `screen:hello|pair|rejoin|unpair`.
-- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined|kicked|taken-over`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|paused|resumed|animator-answer|reaction`, `screen:code|paired|paired-ok|released`, `account:progress` (au seul joueur, fin de partie).
+- Client → serveur (phase 7 : `deviceSecret` facultatif sur `room:create|join|rejoin`, `difficulty` sur `room:settings` et `game:start`) : `room:create|join|rejoin|leave|settings|sound-check|kick|team`, `update-player-name`, `game:start|restart|restart-with-categories|get-state|ready|answer|guess|skip-vote|next|media-error|pause|resume|reveal-now|chat`, `screen:hello|pair|rejoin|unpair`.
+- Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined|kicked|taken-over`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|paused|resumed|animator-answer|chat`, `screen:code|paired|paired-ok|released`, `account:progress` (au seul joueur, fin de partie).
 - Toute modification d'un nom ou d'un payload doit être répercutée côté client (`src/pages/GamePage/Game.tsx`, `src/hooks/useRoomSocket.ts`) : il n'y a pas de types partagés.
 
 ## Cycle d'une question
@@ -39,11 +39,11 @@ Fin de partie (phase 3) : `recordRound` (`domain/recap.js`) remplit `room.roundH
 
 Contestations : retirées le 2026-12-05 (plus de `game:contest`, de `room.eveningAliases` ni de `/api/review`). Un ancien `data/contests.json` n'est plus lu ; une autre réponse acceptée ne s'ajoute que dans l'éditeur.
 
-## Séries et réactions (2026-12-06)
+## Séries et chat (2026-12-06, chat le 2026-12-09)
 
 - **Séries** (`domain/streak.js`, pur) : `player.streak` = extraits trouvés d'affilée (titre), posé par `applyStreaks` dans `validateAnswers` (les deux règles), remis à 0 par un extrait manqué et par `resetGameMemory` (`resetStreaks`). L'animateur n'en a pas. À `STREAK_FIRE` (3) et plus, le joueur est « en feu » : à la rapidité, +`STREAK_BONUS` (15) par extrait trouvé, ajouté au score **et** à `roundPoints` avant `recordRound` et `scoreTeamRound` (récap et équipes le voient). Classique : la série compte, sans bonus. `toPublicPlayer` expose `streak` ; `game:answers-validated` ajoute `streaks` ({ id: n }), `streakBonus` ({ id: 15 }) et `streakEnded` ([{ playerId, length }], seulement les séries de 3 et plus qui s'éteignent).
-- **Réactions** (`domain/reactions.js`) : `game:react { roomCode, reaction }`, `reaction` ∈ `REACTION_IDS` (facile, savais, quoi, presque, bravo, rire ; jamais de texte libre : rien à souffler ni à modérer ; sinon `INVALID_PAYLOAD`). Seulement en partie et hors pause, une par joueur toutes les `REACTION_COOLDOWN_MS` (1,2 s, `player.lastReactionAt`), sinon ignorée sans erreur. Diffusée à la salle (écran compris) : `game:reaction { playerId, reaction }`.
-- Tests : `handlers/streakReactions.test.mjs`.
+- **Chat** (`domain/chat.js`, remplace les réactions toutes faites le 2026-12-09, demande du propriétaire) : `game:chat { roomCode, text }`, texte nettoyé par `normalizeChatMessage` (caractères de contrôle retirés, espaces resserrés, `CHAT_MAX_LENGTH` = 80 caractères, coupé au-delà ; vide ou pas une chaîne → `INVALID_PAYLOAD`). En partie seulement et **jamais pendant qu'on devine** (`isGuessing` : `startedAt` posé et pas encore validé, pause comprise) : sinon on souffle la réponse. Ouvert avant le « go », à la révélation et en pause de révélation. Un message par joueur toutes les `CHAT_COOLDOWN_MS` (1,2 s, `player.lastChatAt`) ; refusé = ignoré sans erreur. Diffusé à la salle (écran compris) : `game:chat { playerId, text }`. Pas d'autre modération que « Retirer » : à revoir si les salons publics en abusent.
+- Tests : `handlers/streakChat.test.mjs`.
 
 ## Phase 5 : la base
 

@@ -123,7 +123,7 @@ const players: Player[] = [
   { id: 'other', name: 'Autre', score: 0, connected: true },
 ]
 
-const input = () => screen.getByRole('combobox', { name: 'Votre réponse' }) as HTMLInputElement
+const input = () => screen.getByRole('combobox', { name: 'Ta réponse' }) as HTMLInputElement
 const skipButton = () => screen.getByTestId('skip-button') as HTMLButtonElement
 const answersSent = () =>
   fakeSocket.emitted.filter((e) => e.event === 'game:answer').map((e) => e.payload.answer)
@@ -351,9 +351,7 @@ describe('Réponse en ligne', () => {
     expect(banner.textContent).toContain('Raté !')
     expect(banner.textContent).toContain('Naruto')
     expect(banner.textContent).not.toContain('Bien joué')
-    expect(screen.getByTestId('game-announcer').textContent).toContain(
-      'Votre réponse est incorrecte.'
-    )
+    expect(screen.getByTestId('game-announcer').textContent).toContain('Ta réponse est fausse.')
 
     // Plus aucune modification ni envoi possible
     const sentBefore = answersSent().length

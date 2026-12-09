@@ -4,14 +4,14 @@ import ThemeButton from '@/components/layout/ThemeButton'
 import AccountLink from '@/components/layout/AccountLink'
 import styles from '@/components/layout/AppShell.module.scss'
 
-/** Les raccourcis de l'en-tête, dans une capsule de verre : le thème et les
+/** Les raccourcis de l'en-tête, dans une capsule neutre : le thème et les
  *  réglages ; puis l'avatar, commun à toutes les apps. L'éditeur est revenu
  *  dans les destinations de la barre (lot 234) : il n'est plus doublé ici. */
 export default function HeaderShortcuts() {
   const { pathname } = useLocation()
   return (
     <div className={styles.shortcuts}>
-      <div className={`iozy-verre ${styles.shortcutGroup}`}>
+      <div className={styles.shortcutGroup}>
         <ThemeButton />
         <Link
           to="/reglages"

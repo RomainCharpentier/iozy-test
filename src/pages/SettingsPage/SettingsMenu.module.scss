@@ -78,6 +78,19 @@
   cursor: pointer;
 }
 
+/* Choisi = neutre (ds.chipActive) : la graisse s'ajoute au fond et à la bordure. */
+.segmented button[aria-checked='true'] {
+  font-weight: 700;
+}
+
+/* La version de l'app (UX-29) : ici plutôt qu'au pied de chaque page. */
+.version {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
 /* La zone de danger : pas d'ombre ni de ligne, un fond teinté qui dit seul
    qu'on n'est plus dans le contenu ordinaire. */
 .dangerZone {

@@ -30,7 +30,7 @@
   border-radius: 50%;
   background: var(--iozy-surface2);
   border: 2px solid var(--iozy-surface);
-  font-size: 1.5rem;
+  overflow: hidden;
 
   & + & {
     margin-left: -10px;

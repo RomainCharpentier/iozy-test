@@ -80,7 +80,7 @@ export default function EndOfGame({
           data-testid="evening-link"
         >
           <CalendarHeart size={16} aria-hidden="true" />
-          Gardée dans « Soirées » : la fiche de la soirée
+          Gardée dans « Mes parties » : voir la fiche
         </a>
       )}
 

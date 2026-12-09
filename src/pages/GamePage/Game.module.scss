@@ -54,43 +54,6 @@
   justify-content: center;
 }
 
-.gameInterfaceBodySoloEnd {
-  justify-content: center;
-  align-items: center;
-}
-
-/*
- * Écran de fin, colonne de gauche (récapitulatif + actions) ; le classement final occupe
- * la colonne de droite comme pendant la partie. Le contenu est centré et défile dans le
- * panneau s'il ne tient pas (jamais de chevauchement avec la barre du haut).
- */
-.endScreenMain {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  overflow-y: auto;
-  box-sizing: border-box;
-  background:
-    radial-gradient(
-      120% 80% at 50% 0%,
-      color-mix(in srgb, var(--accent-primary) 14%, transparent),
-      transparent 70%
-    ),
-    color-mix(in srgb, var(--bg-tertiary) 88%, black);
-  border: var(--border-width-thin) solid
-    color-mix(in srgb, var(--border-color) 78%, var(--accent-primary));
-  border-radius: var(--radius-xl);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.26);
-}
-
-/* Solo : pas de classement, le récapitulatif est centré avec une largeur raisonnable */
-.gameInterfaceBodySoloEnd .endScreenMain {
-  flex: 0 1 820px;
-  max-height: 100%;
-}
-
 /* Colonne question : catégorie, zone média (flexible), réponse, indice */
 .questionCard {
   display: flex;
@@ -446,6 +409,18 @@
   color: var(--accent-text);
 }
 
+/* Rapidité : les points trouvés, crédités à la révélation (P2-9) */
+.gameInterfaceScorePending {
+  padding: 0 0.375rem;
+  border-radius: var(--radius-full);
+  background: var(--success-alpha);
+  color: var(--success);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* Petit « +N » qui monte au-dessus du score à chaque bonne réponse (voir
  * GameTopBar, qui pilote l'apparition/disparition via motion/react). */
 .gameInterfaceScorePop {
@@ -529,17 +504,9 @@
   border-color: var(--error);
 }
 
-/* Barre du haut de l'écran de fin : intitulé à la place de la progression */
-.gameInterfaceEndHeading {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  min-width: 0;
-  font-size: 0.95rem;
-  line-height: 38px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* Barre du haut de l'écran de fin : « Partie terminée » est sur le podium, reste Inviter */
+.gameInterfaceHeaderEnd {
+  justify-content: flex-end;
 }
 
 /* Classement : colonne de la hauteur du corps, la liste défile dans le panneau */
@@ -549,6 +516,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-sm);
 }
 
 .gameInterfaceSidebar {
@@ -597,6 +565,13 @@
   justify-content: center;
   border-radius: 999px;
   font-weight: 700;
+}
+
+.gameInterfaceSidebarNote {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--warning);
+  white-space: nowrap;
 }
 
 .gameInterfacePlayers {
@@ -815,13 +790,13 @@
   flex-shrink: 0;
   margin: 0;
   text-align: center;
-  color: var(--accent-ink);
+  /* Texte de la surface (l'encre d'accent ne se lit que sur un aplat rose plein : P1-1) */
+  color: var(--iozy-text);
   font-style: normal;
   padding: 0.4rem 0.85rem;
-  /* Teinte d'accent (l'orange est réservé à « Passer / Suivant ») */
-  background: color-mix(in srgb, var(--accent-primary) 14%, var(--bg-secondary));
+  background: var(--iozy-surface);
   border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, var(--border));
+  border: 1px solid var(--iozy-line-strong);
   font-size: 0.875rem;
   line-height: 1.35;
 }
@@ -831,179 +806,9 @@
 }
 
 .hintIcon {
-  font-size: 1rem;
-  margin-right: 0.5rem;
-}
-
-/* Récapitulatif de fin : compact pour tenir sans défilement dès 800×600 */
-.gameInterfaceGameEnd {
-  margin: auto;
-  width: 100%;
-  max-width: 40rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(var(--space-2), 2.2dvh, var(--space-5));
-  padding: clamp(var(--space-4), 3dvh, var(--space-8)) var(--space-6);
-  box-sizing: border-box;
-  text-align: center;
-}
-
-.gameInterfaceEndIcon {
-  font-size: clamp(2.25rem, 7dvh, 3.5rem);
-  line-height: 1;
-  animation: bounce 1s ease-in-out;
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-.gameInterfaceEndTitle {
-  margin: 0;
-  font-size: clamp(var(--font-size-2xl), 4.5dvh, var(--font-size-4xl));
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  color: var(--text-primary);
-}
-
-.gameInterfaceEndSubtitle {
-  margin: 0;
-  font-size: var(--font-size-base);
-  color: var(--text-secondary);
-}
-
-.gameInterfaceEndStats {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-4);
-  width: 100%;
-}
-
-.gameInterfaceEndStat {
-  flex: 0 1 11rem;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background: color-mix(in srgb, var(--bg-secondary) 80%, var(--accent-primary) 6%);
-  border: var(--border-width-thin) solid
-    color-mix(in srgb, var(--border-color) 80%, var(--accent-primary));
-  border-radius: var(--radius-lg);
-}
-
-.gameInterfaceEndStatLabel {
-  font-size: var(--font-size-xs);
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.gameInterfaceEndStatValue {
-  font-size: clamp(var(--font-size-xl), 4dvh, var(--font-size-3xl));
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  color: var(--text-primary);
-}
-
-/* Invité : la relance appartient à l'hôte */
-.gameInterfaceEndWaiting {
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  background: var(--accent-alpha-1);
-  border: var(--border-width-thin) dashed var(--accent-alpha-4);
-  border-radius: var(--radius-full);
-}
-
-.gameInterfaceEndWaitingDot {
-  width: 0.5rem;
-  height: 0.5rem;
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
-  background: var(--accent-primary);
-  animation: endWaitingPulse 1.4s ease-in-out infinite;
-}
-
-@keyframes endWaitingPulse {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.gameInterfaceEndActions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-.gameInterfaceEndBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-5);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
-  color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: var(--border-width-thin) solid var(--border-color);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition:
-    background var(--transition-base),
-    border-color var(--transition-base),
-    transform var(--transition-base);
-}
-
-.gameInterfaceEndBtn:hover {
-  background: var(--color-card-bg-hover);
-  border-color: var(--accent-primary);
-  transform: translateY(-1px);
-}
-
-.gameInterfaceEndBtn:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
-.gameInterfaceEndBtnPrimary {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: var(--accent-ink);
-}
-
-.gameInterfaceEndBtnPrimary:hover {
-  background: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
-}
-
-.gameInterfaceEndBtnDanger {
-  background: transparent;
-  border-color: color-mix(in srgb, var(--error) 55%, var(--border-color));
-  color: var(--error-text);
-}
-
-.gameInterfaceEndBtnDanger:hover {
-  background: var(--error-alpha);
-  border-color: var(--error);
+  margin-right: 0.4rem;
+  vertical-align: -0.2em;
+  color: var(--tone-amber);
 }
 
 .gameModalOverlay {
@@ -1070,6 +875,11 @@
   flex-direction: column;
   align-items: center;
   gap: 2rem;
+}
+
+.loadingTitle {
+  margin: 0;
+  font-size: var(--font-size-2xl);
 }
 
 .loadingSpinner {
@@ -1343,39 +1153,64 @@
     padding: var(--spacing-xs);
   }
 
+  /* Classement en bandeau compact au-dessus de la manche : les 3 premiers et toi (UX-9) */
+  /* Le panneau s'efface : le classement monte en tête, le chat descend sous la manche */
   .gamePlayersPanel {
+    display: contents;
+  }
+
+  .gameInterfaceSidebar {
     flex: none;
+    order: -1;
+    padding: var(--space-1) var(--space-2);
   }
 
-  .endScreenMain {
-    flex: none;
-    overflow-y: visible;
+  .gameInterfaceSidebarHeader {
+    margin-bottom: var(--space-1);
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 
-  /* Écran de fin compact : récapitulatif + classement tiennent en 375×812 */
-  .gameInterfaceGameEnd {
-    gap: var(--space-3);
-    padding: var(--space-4);
+  .gameInterfacePlayers {
+    flex-direction: row;
+    gap: var(--space-1);
+    overflow-x: auto;
   }
 
-  .gameInterfaceEndIcon {
-    font-size: 2.25rem;
+  /* Trois cases égales : le rang se lit dans l'ordre, le nom garde la place */
+  .gameInterfacePlayer {
+    flex: 1 1 0;
+    min-width: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.3rem;
+    padding: 0.2rem 0.4rem;
   }
 
-  .gameInterfaceEndTitle {
-    font-size: var(--font-size-2xl);
+  .gameInterfacePlayerRank {
+    display: none;
   }
 
-  .gameInterfaceEndSubtitle {
-    font-size: var(--font-size-sm);
+  .gameInterfacePlayerAvatar {
+    width: 26px;
+    height: 26px;
   }
 
-  .gameInterfaceEndStat {
-    padding: var(--space-2) var(--space-3);
+  .gameInterfacePlayerName {
+    font-size: 0.8125rem;
   }
 
-  .gameInterfaceEndBtn {
-    min-height: 40px;
+  /* Les suivants et le détail de la manche (déjà sur la scène des chibis) restent lus */
+  .gameInterfacePlayer:nth-child(n + 4):not([data-self]),
+  .gameInterfacePlayerAnswer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
@@ -1418,9 +1253,14 @@
     font-size: 1.05rem;
   }
 
+  /* Cibles de 44 px au pouce, 8 px entre elles (P2-8) */
+  .gameInterfaceHeaderActions {
+    gap: var(--space-2);
+  }
+
   .gameInterfaceActionBtn {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -1459,8 +1299,6 @@
 /* Animations décoratives coupées pour les utilisateurs qui préfèrent moins de mouvement
  * (le pulse du chrono critique est déjà conditionné à no-preference) */
 @media (prefers-reduced-motion: reduce) {
-  .gameInterfaceEndIcon,
-  .gameInterfaceEndWaitingDot,
   .gameModalOverlay,
   .gameModalContent,
   .gameInterfacePlayer,

@@ -1,16 +1,18 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
-import { ArrowLeft, Check, Play } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Play } from 'lucide-react'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { loadBankSummary } from '@/services/bankService'
 import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type CSSProperties } from 'react'
 import { type GameRules, ATTEMPT_CHOICES, describeGame, describeRules } from '@/lib/game/rules'
 import { DIFFICULTY_CHOICES, type GameDifficulty } from '@/services/eveningService'
 import { TEAM_COUNTS } from '@/lib/game/teams'
+import { GAME_FORMATS, describeFormat } from '@/lib/game/formats'
+import { radioGroupKeys } from '@/lib/radioGroupKeys'
 
 interface RoomConfigPanelProps {
   /** Thèmes cochés. */
@@ -26,8 +28,6 @@ interface RoomConfigPanelProps {
   onBack: () => void
   canStart: boolean
   startError: string | null
-  /** Une ligne qui informe sans bloquer, sous le bouton (UX-02 : qui n'a pas testé son son) */
-  startNote?: string | null
   isStarting?: boolean
   /** Règles de la partie en ligne ; absentes en solo */
   rules?: GameRules
@@ -72,7 +72,6 @@ export default function RoomConfigPanel({
   onBack,
   canStart,
   startError,
-  startNote = null,
   isStarting = false,
   rules,
   onRulesChange,
@@ -94,6 +93,10 @@ export default function RoomConfigPanel({
   // Nombre de questions par thème ; null tant qu'il n'est pas connu (ou si la banque ne
   // répond pas) : on ne montre alors que les thèmes cochés.
   const [countsByCategory, setCountsByCategory] = useState<Map<string, number> | null>(null)
+  // « Perso » choisi alors que les valeurs tombent sur un format : les curseurs restent
+  const [custom, setCustom] = useState(false)
+  // « Modifier les règles » : fermé au départ, reste comme l'hôte l'a laissé
+  const [moreOpen, setMoreOpen] = useState(false)
 
   // Constantes
   const MIN_COUNT = 1
@@ -204,15 +207,34 @@ export default function RoomConfigPanel({
 
   const setRules = (patch: Partial<GameRules>) => {
     if (!rules || !onRulesChange) return
-    soundManager.playClick()
     onRulesChange({ ...rules, ...patch })
   }
+
+  // Le format se déduit des valeurs : Express, Soirée, Marathon, sinon Perso (UX-1)
+  const activeFormat = GAME_FORMATS.find(
+    (f) => Math.min(f.questionCount, safeMax) === safeCount && f.timeLimit === timeLimit
+  )
+  const showSliders = custom || !activeFormat
+  const chooseFormat = (id: string) => {
+    const format = GAME_FORMATS.find((f) => f.id === id)
+    if (!format) {
+      setCustom(true)
+      return
+    }
+    setCustom(false)
+    onTimeLimitChange(format.timeLimit)
+    if (availableCount > 0) onQuestionCountChange(Math.min(format.questionCount, safeMax))
+  }
+
   // Ce que l'invité lira aussi (A-06) : « 10 extraits · Animes · environ 6 min »
+  const everyTheme = countsByCategory !== null && playableIds.length > 1 && allSelected
   const gameLine =
     availableCount > 0
       ? describeGame({
           questionCount: safeCount,
-          themeNames: selectedCategories.map((id) => getCategoryInfo(id).name),
+          themeNames: everyTheme
+            ? ['tous les thèmes']
+            : selectedCategories.map((id) => getCategoryInfo(id).name),
           timeLimitSeconds: timeLimit,
         })
       : null
@@ -223,10 +245,10 @@ export default function RoomConfigPanel({
         title={<span id="room-config">La partie</span>}
         subtitle={
           availableCount > 0
-            ? `${availableCount} question${availableCount > 1 ? 's' : ''} disponible${availableCount > 1 ? 's' : ''} dans ces thèmes.`
+            ? `${availableCount} extrait${availableCount > 1 ? 's' : ''} disponible${availableCount > 1 ? 's' : ''} dans ces thèmes.`
             : selectedCategories.length === 0
               ? 'Coche les thèmes de la partie.'
-              : 'Aucune question disponible dans ces thèmes.'
+              : 'Aucun extrait disponible dans ces thèmes.'
         }
       />
 
@@ -237,276 +259,73 @@ export default function RoomConfigPanel({
         </div>
       )}
 
-      {rules && onRulesChange && (
-        <div className={styles.section}>
-          <span className={styles.label} id="room-rules-label">
-            Règle
-          </span>
-          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-rules-label">
-            {(
-              [
-                ['speed', 'Rapidité', '3 essais, plus tu trouves vite, plus tu marques'],
-                ['classic', 'Classique', 'Une réponse modifiable, 1 point'],
-              ] as const
-            ).map(([mode, label, hint]) => (
-              <button
-                key={mode}
-                type="button"
-                role="radio"
-                aria-checked={rules.mode === mode}
-                className={`${styles.segment} ${rules.mode === mode ? styles.segmentSelected : ''}`}
-                onClick={() => setRules({ mode })}
-                title={hint}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <label className={styles.toggle}>
-            <input
-              type="checkbox"
-              checked={rules.typingHelp}
-              onChange={(e) => setRules({ typingHelp: e.target.checked })}
-            />
-            Aide à la saisie (suggestions dès 3 lettres)
-          </label>
-          {rules.mode === 'speed' && (
-            <div className={styles.subRow}>
-              <span className={styles.subLabel} id="room-attempts-label">
-                Essais par extrait
-              </span>
-              <div
-                className={`${styles.segmented} ${styles.segmentedSmall}`}
-                role="radiogroup"
-                aria-labelledby="room-attempts-label"
-              >
-                {ATTEMPT_CHOICES.map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    role="radio"
-                    aria-checked={rules.attempts === n}
-                    className={`${styles.segment} ${rules.attempts === n ? styles.segmentSelected : ''}`}
-                    onClick={() => setRules({ attempts: n })}
-                    data-testid={`attempts-${n}`}
-                  >
-                    {n === 1 ? '1 seul' : n}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          {rules.mode === 'speed' && (
-            <label className={styles.toggle}>
-              <input
-                type="checkbox"
-                checked={rules.hintAtStart}
-                onChange={(e) => setRules({ hintAtStart: e.target.checked })}
-              />
-              Indice dès le début (sinon à mi-chrono, et la réponse vaut 60 points au plus)
+      <Segmented
+        id="room-format"
+        label="Format"
+        grid={4}
+        value={showSliders || !activeFormat ? 'perso' : activeFormat.id}
+        onChange={chooseFormat}
+        options={[
+          ...GAME_FORMATS.map((f) => ({
+            value: f.id as string,
+            label: f.label,
+            hint: describeFormat(f, availableCount || undefined),
+          })),
+          { value: 'perso', label: 'Perso', hint: 'Choisis le chrono et le nombre d’extraits' },
+        ]}
+      />
+
+      {showSliders && (
+        <>
+          <div className={styles.section}>
+            <label className={styles.label} htmlFor="room-time-limit">
+              Chrono par extrait
             </label>
-          )}
-        </div>
-      )}
-
-      {onTeamsChange && (
-        <div className={styles.section}>
-          <span className={styles.label} id="room-teams-label">
-            Équipes
-          </span>
-          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-teams-label">
-            {TEAM_COUNTS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                role="radio"
-                aria-checked={teams === n}
-                className={`${styles.segment} ${teams === n ? styles.segmentSelected : ''}`}
-                onClick={() => {
-                  soundManager.playClick()
-                  onTeamsChange(n)
-                }}
-                data-testid={`teams-${n}`}
-              >
-                {n === 0 ? 'Chacun pour soi' : `${n} équipes`}
-              </button>
-            ))}
-          </div>
-          {teams > 0 && (
-            <p className={styles.startNote}>
-              Chacun choisit son équipe. Sur chaque extrait, l’équipe marque la meilleure réponse de
-              ses membres : être plus nombreux ne donne pas plus de points.
-            </p>
-          )}
-        </div>
-      )}
-
-      {onDifficultyChange && (
-        <div className={styles.section}>
-          <span className={styles.label} id="room-difficulty-label">
-            Niveau
-          </span>
-          <div
-            className={styles.segmented}
-            role="radiogroup"
-            aria-labelledby="room-difficulty-label"
-          >
-            {DIFFICULTY_CHOICES.map((choice) => (
-              <button
-                key={choice.id}
-                type="button"
-                role="radio"
-                aria-checked={difficulty === choice.id}
-                className={`${styles.segment} ${difficulty === choice.id ? styles.segmentSelected : ''}`}
-                onClick={() => {
-                  soundManager.playClick()
-                  onDifficultyChange(choice.id)
-                }}
-                title={choice.hint}
-              >
-                {choice.label}
-              </button>
-            ))}
-          </div>
-          {difficulty !== 'mixed' && (
-            <p className={styles.startNote}>
-              Selon les parties déjà jouées ; les extraits encore jamais joués complètent.
-            </p>
-          )}
-        </div>
-      )}
-
-      {onPublicChange && (
-        <div className={styles.section}>
-          <span className={styles.label} id="room-access-label">
-            Qui peut entrer
-          </span>
-          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-access-label">
-            {(
-              [
-                [false, 'Sur invitation', 'Seuls ceux qui ont le code ou le lien'],
-                [true, 'Public', 'Visible sur l’accueil de tous les joueurs'],
-              ] as const
-            ).map(([open, label, hint]) => (
-              <button
-                key={label}
-                type="button"
-                role="radio"
-                aria-checked={isPublic === open}
-                className={`${styles.segment} ${isPublic === open ? styles.segmentSelected : ''}`}
-                onClick={() => {
-                  soundManager.playClick()
-                  onPublicChange(open)
-                }}
-                title={hint}
-                data-testid={open ? 'room-public' : 'room-private'}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {isPublic && (
-            <p className={styles.startNote} data-testid="room-public-note">
-              Ton salon apparaît sur l’accueil : n’importe qui peut entrer,{' '}
-              {maxPlayers ?? PUBLIC_MAX_PLAYERS} joueurs au plus. Tu peux retirer un joueur à tout
-              moment.
-            </p>
-          )}
-          {onMaxPlayersChange && (
-            <div className={styles.subRow}>
-              <span className={styles.subLabel} id="room-places-label">
-                Places
-              </span>
-              <div
-                className={`${styles.segmented} ${styles.segmentedSmall}`}
-                role="radiogroup"
-                aria-labelledby="room-places-label"
-              >
-                {MAX_PLAYER_OPTIONS.map((n) => (
-                  <button
-                    key={n ?? 'libre'}
-                    type="button"
-                    role="radio"
-                    aria-checked={maxPlayers === n}
-                    className={`${styles.segment} ${maxPlayers === n ? styles.segmentSelected : ''}`}
-                    onClick={() => {
-                      soundManager.playClick()
-                      onMaxPlayersChange(n)
-                    }}
-                    title={
-                      n === null
-                        ? isPublic
-                          ? `${PUBLIC_MAX_PLAYERS} au plus en public`
-                          : 'Pas de limite'
-                        : `${n} joueurs au plus, toi compris`
-                    }
-                    data-testid={`places-${n ?? 'libre'}`}
-                  >
-                    {n === null ? (isPublic ? `Auto (${PUBLIC_MAX_PLAYERS})` : 'Sans limite') : n}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          {maxPlayers !== null && playerCount > maxPlayers && (
-            <p className={styles.startNote} data-testid="room-places-note">
-              Vous êtes déjà {playerCount} : personne n’est renvoyé, mais plus personne n’entre.
-            </p>
-          )}
-          {onLateJoinChange && (
-            <label className={styles.toggle}>
+            <div className={styles.sliderRow}>
               <input
-                type="checkbox"
-                checked={lateJoin}
+                id="room-time-limit"
+                type="range"
+                min={TIMING.MIN_TIME_LIMIT}
+                max={TIMING.MAX_TIME_LIMIT}
+                step={TIMING.TIME_LIMIT_STEP}
+                value={timeLimit}
                 onChange={(e) => {
+                  const value = parseInt(e.target.value)
+                  onTimeLimitChange(value)
                   soundManager.playClick()
-                  onLateJoinChange(e.target.checked)
                 }}
-                data-testid="room-late-join"
+                className={styles.slider}
               />
-              Accepter les arrivées en pleine partie
-            </label>
-          )}
-        </div>
-      )}
-
-      {onHostPlaysChange && (
-        <div className={styles.section}>
-          <span className={styles.label} id="room-host-label">
-            Toi
-          </span>
-          <div className={styles.segmented} role="radiogroup" aria-labelledby="room-host-label">
-            {(
-              [
-                [true, 'Je joue', 'Tu cherches comme les autres'],
-                [false, 'J’anime', 'Tu vois la réponse, tu mets en pause, tu révèles'],
-              ] as const
-            ).map(([plays, label, hint]) => (
-              <button
-                key={label}
-                type="button"
-                role="radio"
-                aria-checked={hostPlays === plays}
-                className={`${styles.segment} ${hostPlays === plays ? styles.segmentSelected : ''}`}
-                onClick={() => {
-                  soundManager.playClick()
-                  onHostPlaysChange(plays)
-                }}
-                title={hint}
-                data-testid={plays ? 'host-plays' : 'host-animates'}
-              >
-                {label}
-              </button>
-            ))}
+              <output className={styles.sliderValue} htmlFor="room-time-limit">
+                {timeLimit} s
+              </output>
+            </div>
           </div>
-          {!hostPlays && (
-            <p className={styles.startNote}>
-              Tu ne marques pas de points : tu vois la réponse et tu pilotes.
-            </p>
-          )}
-        </div>
+
+          <div className={styles.section}>
+            <label className={styles.label} htmlFor="room-question-count">
+              Nombre d’extraits
+            </label>
+            <div className={styles.sliderRow}>
+              <input
+                id="room-question-count"
+                type="range"
+                min={MIN_COUNT}
+                max={safeMax}
+                value={safeCount}
+                onChange={(e) => handleQuestionCountChange(parseInt(e.target.value, 10))}
+                disabled={availableCount === 0}
+                className={styles.slider}
+              />
+              <output className={styles.sliderValue} htmlFor="room-question-count">
+                {safeCount}
+              </output>
+            </div>
+          </div>
+        </>
       )}
 
+      {/* Les thèmes restent à portée : c'est le réglage qu'on touche le plus */}
       <div className={styles.section}>
         <div className={styles.labelRow}>
           <span className={styles.label} id="room-themes-label">
@@ -539,7 +358,7 @@ export default function RoomConfigPanel({
                   <span className={styles.themeCount}>
                     <span className="iozy-sr-only">, </span>
                     {count}
-                    <span className="iozy-sr-only"> question{count > 1 ? 's' : ''}</span>
+                    <span className="iozy-sr-only"> extrait{count > 1 ? 's' : ''}</span>
                   </span>
                 </button>
               )
@@ -560,51 +379,239 @@ export default function RoomConfigPanel({
         )}
       </div>
 
-      <div className={styles.section}>
-        <label className={styles.label} htmlFor="room-time-limit">
-          Chrono par question
-        </label>
-        <div className={styles.sliderRow}>
-          <input
-            id="room-time-limit"
-            type="range"
-            min={TIMING.MIN_TIME_LIMIT}
-            max={TIMING.MAX_TIME_LIMIT}
-            step={TIMING.TIME_LIMIT_STEP}
-            value={timeLimit}
-            onChange={(e) => {
-              const value = parseInt(e.target.value)
-              onTimeLimitChange(value)
-              soundManager.playClick()
-            }}
-            className={styles.slider}
-          />
-          <output className={styles.sliderValue} htmlFor="room-time-limit">
-            {timeLimit} s
-          </output>
-        </div>
-      </div>
+      <button
+        type="button"
+        className={styles.moreToggle}
+        aria-expanded={moreOpen}
+        aria-controls="room-more"
+        onClick={() => setMoreOpen((open) => !open)}
+      >
+        Modifier les règles
+        <ChevronDown size={16} aria-hidden="true" className={styles.moreChevron} />
+      </button>
 
-      <div className={styles.section}>
-        <label className={styles.label} htmlFor="room-question-count">
-          Nombre de questions
-        </label>
-        <div className={styles.sliderRow}>
-          <input
-            id="room-question-count"
-            type="range"
-            min={MIN_COUNT}
-            max={safeMax}
-            value={safeCount}
-            onChange={(e) => handleQuestionCountChange(parseInt(e.target.value, 10))}
-            disabled={availableCount === 0}
-            className={styles.slider}
-          />
-          <output className={styles.sliderValue} htmlFor="room-question-count">
-            {safeCount}
-          </output>
+      {moreOpen && (
+        <div id="room-more" className={styles.more}>
+          {(onDifficultyChange || onTeamsChange) && (
+            <Group id="room-group-game" title="Partie">
+              {onDifficultyChange && (
+                <Segmented
+                  id="room-difficulty"
+                  label="Niveau"
+                  value={difficulty}
+                  onChange={onDifficultyChange}
+                  options={DIFFICULTY_CHOICES.map((c) => ({
+                    value: c.id,
+                    label: c.label,
+                    hint: c.hint,
+                  }))}
+                  note={
+                    difficulty !== 'mixed'
+                      ? 'Selon les parties déjà jouées ; les extraits encore jamais joués complètent.'
+                      : null
+                  }
+                />
+              )}
+              {onTeamsChange && (
+                <Segmented
+                  id="room-teams"
+                  label="Équipes"
+                  grid={2}
+                  value={teams}
+                  onChange={onTeamsChange}
+                  options={TEAM_COUNTS.map((n) => ({
+                    value: n as number,
+                    label: n === 0 ? 'Chacun pour soi' : `${n} équipes`,
+                    testId: `teams-${n}`,
+                  }))}
+                  note={
+                    teams > 0
+                      ? 'Chacun choisit son équipe. Sur chaque extrait, l’équipe marque la meilleure réponse de ses membres : être plus nombreux ne donne pas plus de points.'
+                      : null
+                  }
+                />
+              )}
+            </Group>
+          )}
+
+          {rules && onRulesChange && (
+            <Group id="room-group-rules" title="Règles">
+              <Segmented
+                id="room-rules"
+                label="Règle"
+                value={rules.mode}
+                onChange={(mode) => setRules({ mode })}
+                options={[
+                  {
+                    value: 'speed' as const,
+                    label: 'Rapidité',
+                    hint: '3 essais, plus tu trouves vite, plus tu marques',
+                  },
+                  {
+                    value: 'classic' as const,
+                    label: 'Classique',
+                    hint: 'Une réponse modifiable, 1 point',
+                  },
+                ]}
+              />
+              {rules.mode === 'speed' && (
+                <Segmented
+                  id="room-attempts"
+                  label="Essais par extrait"
+                  small
+                  value={rules.attempts}
+                  onChange={(attempts) => setRules({ attempts })}
+                  options={ATTEMPT_CHOICES.map((n) => ({
+                    value: n,
+                    label: n === 1 ? '1 seul' : String(n),
+                    testId: `attempts-${n}`,
+                  }))}
+                />
+              )}
+              {rules.mode === 'speed' && (
+                <div className={styles.toggleBlock}>
+                  <label className={styles.toggle}>
+                    <input
+                      type="checkbox"
+                      checked={rules.hintAtStart}
+                      onChange={(e) => {
+                        soundManager.playClick()
+                        setRules({ hintAtStart: e.target.checked })
+                      }}
+                      aria-describedby="room-hint-help"
+                    />
+                    Indice dès le début
+                  </label>
+                  <p id="room-hint-help" className={styles.help}>
+                    Sinon, l’indice apparaît à mi-chrono, et une réponse trouvée après vaut 60
+                    points au plus.
+                  </p>
+                </div>
+              )}
+              <label className={styles.toggle}>
+                <input
+                  type="checkbox"
+                  checked={rules.typingHelp}
+                  onChange={(e) => {
+                    soundManager.playClick()
+                    setRules({ typingHelp: e.target.checked })
+                  }}
+                />
+                Aide à la saisie (suggestions dès 3 lettres)
+              </label>
+            </Group>
+          )}
+
+          {onPublicChange && (
+            <Group id="room-group-room" title="Salon">
+              <Segmented
+                id="room-access"
+                label="Qui peut entrer"
+                value={isPublic}
+                onChange={onPublicChange}
+                options={[
+                  {
+                    value: false,
+                    label: 'Sur invitation',
+                    hint: 'Seuls ceux qui ont le code ou le lien',
+                    testId: 'room-private',
+                  },
+                  {
+                    value: true,
+                    label: 'Public',
+                    hint: 'Visible sur l’accueil de tous les joueurs',
+                    testId: 'room-public',
+                  },
+                ]}
+              />
+              {isPublic && (
+                <p className={styles.help} data-testid="room-public-note">
+                  Ton salon apparaît sur l’accueil : n’importe qui peut entrer,{' '}
+                  {maxPlayers ?? PUBLIC_MAX_PLAYERS} joueurs au plus. Tu peux retirer un joueur à
+                  tout moment.
+                </p>
+              )}
+              {onMaxPlayersChange && (
+                <div className={styles.subRow}>
+                  <label className={styles.subLabel} htmlFor="room-places">
+                    Places, toi compris
+                  </label>
+                  <select
+                    id="room-places"
+                    className={`${ds.input} ${styles.select}`}
+                    value={maxPlayers ?? ''}
+                    onChange={(e) => {
+                      soundManager.playClick()
+                      onMaxPlayersChange(e.target.value === '' ? null : Number(e.target.value))
+                    }}
+                    data-testid="room-places"
+                  >
+                    {MAX_PLAYER_OPTIONS.map((n) => (
+                      <option key={n ?? 'libre'} value={n ?? ''}>
+                        {n === null
+                          ? isPublic
+                            ? `Auto (${PUBLIC_MAX_PLAYERS})`
+                            : 'Sans limite'
+                          : `${n} joueurs`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              {maxPlayers !== null && playerCount > maxPlayers && (
+                <p className={styles.help} data-testid="room-places-note">
+                  Il y a déjà {playerCount} joueurs : personne n’est renvoyé, mais plus personne
+                  n’entre.
+                </p>
+              )}
+              {onLateJoinChange && (
+                <label className={styles.toggle}>
+                  <input
+                    type="checkbox"
+                    checked={lateJoin}
+                    onChange={(e) => {
+                      soundManager.playClick()
+                      onLateJoinChange(e.target.checked)
+                    }}
+                    data-testid="room-late-join"
+                  />
+                  Accepter les arrivées en pleine partie
+                </label>
+              )}
+            </Group>
+          )}
+
+          {onHostPlaysChange && (
+            <Group id="room-group-host" title="Toi">
+              <Segmented
+                id="room-host"
+                label="Pendant la partie"
+                value={hostPlays}
+                onChange={onHostPlaysChange}
+                options={[
+                  {
+                    value: true,
+                    label: 'Je joue',
+                    hint: 'Tu cherches comme les autres',
+                    testId: 'host-plays',
+                  },
+                  {
+                    value: false,
+                    label: 'J’anime',
+                    hint: 'Tu vois la réponse, tu mets en pause, tu révèles',
+                    testId: 'host-animates',
+                  },
+                ]}
+                note={
+                  hostPlays
+                    ? null
+                    : 'Tu ne marques pas de points : tu vois la réponse et tu pilotes.'
+                }
+              />
+            </Group>
+          )}
         </div>
-      </div>
+      )}
 
       {startError && (
         <p className={styles.errorMessage} role="status">
@@ -612,22 +619,110 @@ export default function RoomConfigPanel({
         </p>
       )}
 
-      <div className={styles.actions}>
-        <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={onBack}>
-          <ArrowLeft size={15} />
-          Quitter le salon
-        </button>
+      {/* Toujours à l'écran : collée en bas du panneau, au-dessus de la barre au pouce en mobile */}
+      <div className={`iozy-verre ${styles.actions}`}>
+        <span className={styles.playerCount}>
+          {playerCount} joueur{playerCount > 1 ? 's' : ''}
+        </span>
         <button
           type="button"
           className={`${ds.btn} ${ds.btnPrimary}`}
           onClick={onStartGame}
           disabled={!canStart || isStarting}
         >
-          <Play size={16} />
+          <Play size={16} aria-hidden="true" />
           {isStarting ? 'Démarrage…' : 'Lancer la partie'}
         </button>
       </div>
-      {startNote && <p className={styles.startNote}>{startNote}</p>}
+      <button
+        type="button"
+        className={`${ds.btn} ${ds.btnTertiary} ${styles.leave}`}
+        onClick={onBack}
+      >
+        <ArrowLeft size={15} aria-hidden="true" />
+        Quitter le salon
+      </button>
     </section>
+  )
+}
+
+/** Un groupe titré de « Modifier les règles » */
+function Group({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className={styles.group} role="group" aria-labelledby={id}>
+      <h3 id={id} className={styles.groupTitle}>
+        {title}
+      </h3>
+      {children}
+    </div>
+  )
+}
+
+interface SegmentOption<T> {
+  value: T
+  label: string
+  hint?: string
+  testId?: string
+}
+
+/** Un choix unique au modèle « radio » d'ARIA : un arrêt de tabulation, les flèches pour choisir */
+function Segmented<T extends string | number | boolean>({
+  id,
+  label,
+  options,
+  value,
+  onChange,
+  small = false,
+  grid,
+  note = null,
+}: {
+  id: string
+  label: string
+  options: SegmentOption<T>[]
+  value: T
+  onChange: (value: T) => void
+  small?: boolean
+  /** Colonnes d'une grille au lieu d'une ligne qui se replie mal en mobile */
+  grid?: number
+  note?: string | null
+}) {
+  const anyChecked = options.some((o) => o.value === value)
+  return (
+    <div className={styles.section}>
+      <span className={styles.label} id={`${id}-label`}>
+        {label}
+      </span>
+      <div
+        className={`${styles.segmented} ${small ? styles.segmentedSmall : ''} ${grid ? styles.segmentedGrid : ''}`}
+        style={grid ? ({ '--cols': grid } as CSSProperties) : undefined}
+        role="radiogroup"
+        aria-labelledby={`${id}-label`}
+        onKeyDown={radioGroupKeys}
+      >
+        {options.map((option, i) => {
+          const checked = option.value === value
+          return (
+            <button
+              key={String(option.value)}
+              type="button"
+              role="radio"
+              aria-checked={checked}
+              tabIndex={checked || (!anyChecked && i === 0) ? 0 : -1}
+              className={`${styles.segment} ${checked ? styles.segmentSelected : ''}`}
+              onClick={() => {
+                if (checked) return
+                soundManager.playClick()
+                onChange(option.value)
+              }}
+              title={option.hint}
+              data-testid={option.testId}
+            >
+              {option.label}
+            </button>
+          )
+        })}
+      </div>
+      {note && <p className={styles.help}>{note}</p>}
+    </div>
   )
 }

@@ -72,8 +72,8 @@ beforeEach(() => {
 describe('RoomJoiner', () => {
   it('un invité devenu hôte lance la partie avec les réglages du salon', async () => {
     renderJoiner()
-    expect(screen.getByText("Vous êtes maintenant l'hôte.")).toBeTruthy()
-    expect(screen.queryByText("En attente que l'hôte démarre la partie…")).toBeNull()
+    expect(screen.getByText('Tu es maintenant l’hôte.')).toBeTruthy()
+    expect(screen.queryByText('En attente que l’hôte lance la partie…')).toBeNull()
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Démarrer la partie/ }))
@@ -102,7 +102,7 @@ describe('RoomJoiner', () => {
       hookState.onError?.('NO_QUESTIONS', 'Aucune question disponible')
     })
 
-    expect(toastError).toHaveBeenCalledWith('Erreur : Aucune question disponible')
+    expect(toastError).toHaveBeenCalledWith('Aucune question disponible')
     await waitFor(() =>
       expect(
         (screen.getByRole('button', { name: /Démarrer la partie/ }) as HTMLButtonElement).disabled
@@ -123,7 +123,7 @@ describe('RoomJoiner', () => {
         vi.advanceTimersByTime(5000)
       })
 
-      expect(toastError).toHaveBeenCalledWith('Le serveur ne répond pas. Veuillez réessayer.')
+      expect(toastError).toHaveBeenCalledWith('Le jeu ne répond pas. Réessaie.')
       expect(
         (screen.getByRole('button', { name: /Démarrer la partie/ }) as HTMLButtonElement).disabled
       ).toBe(false)
@@ -135,7 +135,13 @@ describe('RoomJoiner', () => {
   it("un invité qui n'est pas hôte attend, sans bouton de lancement", () => {
     hookState.isHost = false
     renderJoiner()
-    expect(screen.getByText("En attente que l'hôte démarre la partie…")).toBeTruthy()
+    expect(screen.getByText('En attente que l’hôte lance la partie…')).toBeTruthy()
     expect(screen.queryByRole('button', { name: /Démarrer la partie/ })).toBeNull()
+  })
+
+  it('un code d’erreur technique ne s’affiche pas tel quel', () => {
+    renderJoiner()
+    act(() => hookState.onError?.('INVALID_PAYLOAD', 'Payload invalide'))
+    expect(toastError).toHaveBeenCalledWith('Impossible de joindre le salon. Réessaie.')
   })
 })

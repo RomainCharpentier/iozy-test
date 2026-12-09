@@ -16,6 +16,7 @@ import {
 import { describeGame, describeRules, readRules, DEFAULT_RULES } from '@/lib/game/rules'
 import { soundManager } from '@/utils/sounds'
 import { TIMING } from '@/services/gameService'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
 
 /** Nouvelle tentative quand le serveur ne répond pas (UX-01, `lancement-injoignable`) */
 const RETRY_MS = 5000
@@ -165,10 +166,13 @@ export default function InvitePage() {
     <div className={styles.page}>
       <section className={`iozy-verre ${styles.card}`} aria-labelledby="invite-title">
         <div className={styles.avatars} aria-hidden="true">
+          {/* La tête du chibi (P2-11), l'« Invité » sans compte */}
           {preview.players.slice(0, 3).map((p, i) => (
-            <span key={i} className={styles.avatar}>
-              {p.avatar}
-            </span>
+            <PlayerAvatar
+              key={i}
+              className={styles.avatar}
+              look={p.look}
+            />
           ))}
           {preview.players.length > 3 && (
             <span className={`${styles.avatar} ${styles.avatarMore}`}>
@@ -192,6 +196,7 @@ export default function InvitePage() {
               {describeGame({
                 questionCount,
                 themeNames: preview.settings.categories.map((id) => themeNames[id] ?? id),
+                totalThemes: Object.keys(themeNames).length,
                 timeLimitSeconds: preview.settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
               })}
             </li>

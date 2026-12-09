@@ -40,24 +40,44 @@ const TAB_NAMES: Record<Tab, string> = {
 const ACCOUNT_TABS: Tab[] = ['cabine', 'succes', 'parties']
 const GUEST_TABS: Tab[] = ['compte', 'parties']
 
+/** Les erreurs du formulaire, chacune sous son champ ; `form` : celles sans champ */
+type FormErrors = Partial<Record<'pseudo' | 'password' | 'form', string>>
+
+/** Toutes les erreurs d'une inscription d'un coup (`checkSignup` s'arrête à la première) */
+function signupErrors(pseudo: string, password: string): FormErrors {
+  const first = checkSignup(pseudo, password)
+  if (!first) return {}
+  const errors: FormErrors = { [first.field ?? 'form']: first.message }
+  if (first.field === 'pseudo' && password.length < PASSWORD_MIN) {
+    errors.password = `Ton mot de passe fait au moins ${PASSWORD_MIN} caractères.`
+  }
+  return errors
+}
+
+/** Une erreur du serveur, rangée sous son champ */
+function errorsOf(error: AccountError): FormErrors {
+  const field = error.field === 'pseudo' || error.field === 'password' ? error.field : 'form'
+  return { [field]: error.message }
+}
+
 /** Se connecter ou créer un compte : pseudo et mot de passe, rien d'autre */
 function AccountForm() {
   const { login, signup } = useAccountActions()
   const [mode, setMode] = useState<Mode>('signup')
   const [pseudo, setPseudo] = useState(() => settingsService.getSetting('username') || '')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<AccountError | null>(null)
+  const [errors, setErrors] = useState<FormErrors>({})
   const [busy, setBusy] = useState(false)
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
-    const local = mode === 'signup' ? checkSignup(pseudo, password) : null
-    if (local) {
-      setError(local)
+    const local = mode === 'signup' ? signupErrors(pseudo, password) : {}
+    if (Object.keys(local).length > 0) {
+      setErrors(local)
       return
     }
     setBusy(true)
-    setError(null)
+    setErrors({})
     try {
       const account =
         mode === 'signup'
@@ -69,8 +89,12 @@ function AccountForm() {
           : `Content de te revoir, ${account.pseudo}.`
       )
     } catch (caught) {
-      setError(accountErrorOf(caught))
-      setPassword('')
+      const error = accountErrorOf(caught)
+      setErrors(errorsOf(error))
+      // Un pseudo pris ne rend pas le mot de passe faux : on ne le vide pas
+      if (error.field === 'password' || (mode === 'login' && error.field !== 'pseudo')) {
+        setPassword('')
+      }
     } finally {
       setBusy(false)
     }
@@ -78,7 +102,7 @@ function AccountForm() {
 
   const switchTo = (next: Mode) => {
     setMode(next)
-    setError(null)
+    setErrors({})
   }
 
   return (
@@ -90,14 +114,15 @@ function AccountForm() {
       <p className={styles.pitch} data-testid="account-pitch">
         Sans compte, tu joues avec l’avatar « Invité », le même pour tous. Avec un compte, tu
         choisis ton avatar et chaque partie rapporte de l’expérience : monte de niveau, décroche des
-        succès et ouvre des paquets de fonds, de cadres et de palettes.
+        succès et ouvre des paquets de fonds, de cadres et de skins.
       </p>
-      <div className={styles.modes} role="tablist" aria-label="Compte">
+      {/* Même dessin que les onglets du Profil : l'état choisi est neutre, 44 px de haut */}
+      <div className={styles.tabs} role="tablist" aria-label="Compte">
         <button
           type="button"
           role="tab"
           aria-selected={mode === 'signup'}
-          className={`${ds.chip} ${mode === 'signup' ? ds.chipActive : ''}`}
+          className={styles.tab}
           onClick={() => switchTo('signup')}
         >
           Créer un compte
@@ -106,44 +131,75 @@ function AccountForm() {
           type="button"
           role="tab"
           aria-selected={mode === 'login'}
-          className={`${ds.chip} ${mode === 'login' ? ds.chipActive : ''}`}
+          className={styles.tab}
           onClick={() => switchTo('login')}
         >
           J’ai déjà un compte
         </button>
       </div>
       <form className={styles.form} onSubmit={submit} noValidate data-testid="account-form">
-        <label className={styles.field}>
-          <span className={styles.label}>Pseudo</span>
+        <div className={styles.field}>
+          <label htmlFor="profile-pseudo" className={styles.label}>
+            Pseudo
+          </label>
           <input
+            id="profile-pseudo"
             className={ds.input}
             value={pseudo}
             onChange={(e) => setPseudo(e.target.value)}
             maxLength={PSEUDO_MAX}
             autoComplete="username"
-            aria-invalid={error?.field === 'pseudo' || undefined}
+            aria-invalid={errors.pseudo ? true : undefined}
+            aria-describedby={errors.pseudo ? 'profile-pseudo-error' : undefined}
             required
           />
-        </label>
-        <label className={styles.field}>
-          <span className={styles.label}>Mot de passe</span>
+          {errors.pseudo && (
+            <span
+              id="profile-pseudo-error"
+              className={styles.error}
+              role="alert"
+              data-testid="account-error-pseudo"
+            >
+              {errors.pseudo}
+            </span>
+          )}
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="profile-password" className={styles.label}>
+            Mot de passe
+          </label>
           <input
+            id="profile-password"
             className={ds.input}
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-            aria-invalid={error?.field === 'password' || undefined}
-            aria-describedby="profile-password-hint"
+            aria-invalid={errors.password ? true : undefined}
+            aria-describedby={
+              errors.password
+                ? 'profile-password-error profile-password-hint'
+                : 'profile-password-hint'
+            }
             required
           />
+          {errors.password && (
+            <span
+              id="profile-password-error"
+              className={styles.error}
+              role="alert"
+              data-testid="account-error-password"
+            >
+              {errors.password}
+            </span>
+          )}
           <span id="profile-password-hint" className={styles.hint}>
             {mode === 'signup' ? `Au moins ${PASSWORD_MIN} caractères.` : ' '}
           </span>
-        </label>
-        {error && (
+        </div>
+        {errors.form && (
           <p className={styles.error} role="alert" data-testid="account-error">
-            {error.message}
+            {errors.form}
           </p>
         )}
         <button type="submit" className={`${ds.btn} ${ds.btnPrimary}`} disabled={busy}>
@@ -345,7 +401,7 @@ export default function ProfilePage() {
     showTab(next)
   }
 
-  const name = account?.pseudo || settingsService.getSetting('username').trim() || 'Joueur sans nom'
+  const name = account?.pseudo || settingsService.getSetting('username').trim() || 'Invité'
 
   return (
     <div className={styles.page}>

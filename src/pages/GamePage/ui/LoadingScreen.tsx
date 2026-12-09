@@ -14,9 +14,9 @@ export default function LoadingScreen({
   onBack,
 }: LoadingScreenProps) {
   return (
-    <div className={gameStyles.noQuestions}>
+    <main className={gameStyles.noQuestions}>
       <div className={gameStyles.loadingState}>
-        <h2>{message}</h2>
+        <h1 className={gameStyles.loadingTitle}>{message}</h1>
         {subMessage && <p>{subMessage}</p>}
         {showSpinner && <div className={gameStyles.loadingSpinner}></div>}
         {onBack && (
@@ -25,6 +25,6 @@ export default function LoadingScreen({
           </button>
         )}
       </div>
-    </div>
+    </main>
   )
 }

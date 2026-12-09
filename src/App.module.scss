@@ -8,49 +8,6 @@
   overflow-x: hidden;
 }
 
-.appOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: var(--z-overlay);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  /* Hauteur fixe : l'écran de jeu réserve exactement cette place sous le bandeau */
-  height: var(--game-banner-height);
-  box-sizing: border-box;
-  padding: 0 20px;
-  /* Couleurs du thème (l'ancien dégradé bleu nuit codé en dur jurait en thème clair) */
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--bg-color, var(--bg-primary)) 98%, transparent) 0%,
-    color-mix(in srgb, var(--bg-color, var(--bg-primary)) 90%, transparent) 60%,
-    transparent 100%
-  );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  pointer-events: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 40%, transparent);
-}
-
-/* La marque : tuile « Onde » et « iozy » en encre, « test » en accent-texte. */
-.appOverlayContent {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-base);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.appOverlayAccent {
-  font-weight: 800;
-  color: var(--accent-text);
-}
-
 .spinner {
   animation: spin 1s linear infinite;
   display: inline-block;

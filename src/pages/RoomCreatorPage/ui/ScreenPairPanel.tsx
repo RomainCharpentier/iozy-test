@@ -1,7 +1,7 @@
 import styles from '@/pages/RoomCreatorPage/ui/ScreenPairPanel.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
-import { ExternalLink, TvMinimal } from 'lucide-react'
+import { TvMinimal } from 'lucide-react'
 import { getSocket } from '@/utils/socket'
 
 /**
@@ -52,7 +52,8 @@ export default function ScreenPairPanel({ roomCode }: { roomCode: string }) {
   }
 
   const unpair = () => getSocket()?.emit('screen:unpair', { roomCode })
-  const screenUrl = `${import.meta.env.BASE_URL}ecran`
+  // L'adresse à taper sur la télé, sous le préfixe de l'app, comme le lien d'invitation
+  const screenUrl = `${window.location.origin}${import.meta.env.BASE_URL}ecran`
 
   return (
     <div className={styles.panel} data-testid="screen-pair">
@@ -73,13 +74,11 @@ export default function ScreenPairPanel({ roomCode }: { roomCode: string }) {
         </>
       ) : (
         <>
-          <p className={styles.detail}>
-            Sur la télé, ouvre{' '}
-            <a href={screenUrl} target="_blank" rel="noreferrer" className={styles.link}>
-              la page Écran
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>{' '}
-            puis saisis ses 4 chiffres.
+          <p className={styles.detail} id="screen-url-help">
+            Ouvre cette adresse sur la télé, puis saisis ici ses 4 chiffres.
+          </p>
+          <p className={styles.url} data-testid="screen-url">
+            {screenUrl}
           </p>
           <form
             className={styles.row}

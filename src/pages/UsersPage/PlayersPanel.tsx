@@ -254,6 +254,7 @@ export default function PlayersPanel() {
                       type="button"
                       className={`${ds.btn} ${ds.btnTertiary} ${styles.icon}`}
                       aria-label="Annuler"
+                      title="Annuler"
                       onClick={() => setEditing(null)}
                     >
                       <X size={16} aria-hidden="true" />

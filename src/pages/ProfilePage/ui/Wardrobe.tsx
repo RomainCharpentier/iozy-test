@@ -1,6 +1,6 @@
 import styles from '@/pages/ProfilePage/ui/Wardrobe.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { Check, Eye, Gem, Sparkle, Sparkles, Star } from 'lucide-react'
+import { Check, Eye, Gem, Info, Lock, Sparkle, Sparkles, Star } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
@@ -23,15 +23,16 @@ type Category = 'avatar' | 'palette' | 'bg' | 'frame' | 'effect' | 'title'
 
 const CATEGORY_NAMES: Record<Category, string> = {
   avatar: 'Avatar',
-  palette: 'Palette',
+  palette: 'Skin',
   bg: 'Fond',
   frame: 'Cadre',
   effect: 'Effet',
   title: 'Titre',
 }
+// « Skins » : les palettes et les tenues repeintes, comme dans la charte des avatars (P2-14)
 const SECTION_NAMES: Record<Category, string> = {
   avatar: 'Avatars',
-  palette: 'Palettes',
+  palette: 'Skins',
   bg: 'Fonds',
   frame: 'Cadres',
   effect: 'Effets',
@@ -107,12 +108,16 @@ export default function Wardrobe({
     },
     frame: {
       value: labelOf('frame', look.frame),
-      preview: (
-        <PlayerAvatar
-          className={styles.catPreview}
-          look={{ bg: 'aucun', frame: look.frame, title: null, chibi }}
-        />
-      ),
+      // Sans cadre : une case vide, comme pour « Fond · Aucun »
+      preview:
+        look.frame === 'aucun' ? (
+          <span className={styles.catPreview} />
+        ) : (
+          <PlayerAvatar
+            className={styles.catPreview}
+            look={{ bg: 'aucun', frame: look.frame, title: null, chibi }}
+          />
+        ),
     },
     effect: {
       value: labelOf('effect', look.effect),
@@ -167,7 +172,7 @@ export default function Wardrobe({
       <section className={styles.section} aria-labelledby="wardrobe-section">
         <header className={styles.sectionHead}>
           <h2 id="wardrobe-section" className={styles.sectionTitle}>
-            {category === 'palette' ? `Palettes de ${avatar.name}` : SECTION_NAMES[category]}{' '}
+            {category === 'palette' ? `Skins de ${avatar.name}` : SECTION_NAMES[category]}{' '}
             <span className={styles.sectionCount}>
               {counts[category][0]} sur {counts[category][1]}
             </span>
@@ -175,7 +180,7 @@ export default function Wardrobe({
           <p className={styles.sectionHint}>
             {category === 'title'
               ? 'Chaque succès donne son titre.'
-              : 'Un clic la porte. Une pièce pas encore tirée s’essaie sur la scène.'}
+              : 'Clique pour la porter. Pas encore à toi ? Clique pour l’essayer.'}
           </p>
         </header>
 
@@ -204,7 +209,7 @@ export default function Wardrobe({
         )}
 
         {category === 'palette' && (
-          <div className={styles.grid} role="group" aria-label="Palette">
+          <div className={styles.grid} role="group" aria-label="Skin">
             {avatar.palettes.map((p) => (
               <Tile
                 key={p.id}
@@ -309,7 +314,7 @@ export default function Wardrobe({
                 <button
                   key={item.id}
                   type="button"
-                  className={`${ds.chip} ${item.id === (trial?.slot === 'title' ? trial.id : look.title) ? ds.chipActive : ''}`}
+                  className={`${ds.chip} ${styles.titleChip}`}
                   aria-pressed={item.id === (trial?.slot === 'title' ? trial.id : look.title)}
                   onClick={() => tryPiece('title', item.id)}
                 >
@@ -320,18 +325,26 @@ export default function Wardrobe({
         )}
       </section>
 
-      <p className={styles.odds}>
-        <span>Chances par pièce</span>
-        {(Object.keys(RARITY_NAMES) as Rarity[]).map((r) => (
-          <span key={r} className={styles.rarity} data-rarity={r}>
-            {RARITY_NAMES[r]} {progress.rules.odds[r]} %
-          </span>
-        ))}
-        <span className={styles.oddsNote}>
-          Doublon : {progress.rules.shards.commune}, {progress.rules.shards.rare},{' '}
-          {progress.rules.shards.legendaire} ou {progress.rules.shards.mythique} éclats
-        </span>
-      </p>
+      {/* Les chances et les doublons, repliés : on gagne tout en jouant, ce n'est pas une boutique */}
+      <details className={styles.odds}>
+        <summary className={styles.oddsToggle}>
+          <Info size={16} aria-hidden="true" />
+          Chances et doublons
+        </summary>
+        <p className={styles.oddsBody}>
+          <span>Chances par pièce</span>
+          {(Object.keys(RARITY_NAMES) as Rarity[]).map((r) => (
+            <span key={r} className={styles.rarity} data-rarity={r}>
+              {RARITY_NAMES[r]} {progress.rules.odds[r]} %
+            </span>
+          ))}
+        </p>
+        <p className={styles.oddsBody}>
+          Une pièce que tu as déjà est rendue en éclats : {progress.rules.shards.commune},{' '}
+          {progress.rules.shards.rare}, {progress.rules.shards.legendaire} ou{' '}
+          {progress.rules.shards.mythique} selon sa rareté.
+        </p>
+      </details>
     </div>
   )
 }
@@ -373,17 +386,25 @@ function Packs({
               : `${available} paquets à ouvrir`}
         </h2>
         <p className={styles.packsHint}>
-          3 pièces par paquet. Un de plus au niveau {progress.level + 1}, et à chaque succès.
+          3 pièces par paquet. Un paquet à chaque niveau et à chaque succès.
         </p>
-        <button
-          type="button"
-          className={`${ds.btn} ${ds.btnPrimary} ${styles.packsButton}`}
-          disabled={available === 0 || opening}
-          onClick={onOpen}
-        >
-          <Sparkles size={16} aria-hidden="true" />
-          {opening ? 'Ouverture…' : 'Ouvrir un paquet'}
-        </button>
+        {available === 0 ? (
+          // Pas de bouton grisé : ce qui rapporte le prochain (un paquet par niveau)
+          <p className={styles.packsNext} data-testid="packs-next">
+            Prochain paquet au niveau {progress.level + 1} : encore{' '}
+            {Math.max(0, progress.to - progress.xp)} XP.
+          </p>
+        ) : (
+          <button
+            type="button"
+            className={`${ds.btn} ${ds.btnPrimary} ${styles.packsButton}`}
+            disabled={opening}
+            onClick={onOpen}
+          >
+            <Sparkles size={16} aria-hidden="true" />
+            {opening ? 'Ouverture…' : 'Ouvrir un paquet'}
+          </button>
+        )}
       </div>
       <div className={styles.shards}>
         <span className={styles.shardsLabel}>Tes éclats</span>
@@ -432,12 +453,22 @@ function Tile({
   onClick: () => void
 }) {
   const state = tried ? 'à l’essai' : worn ? 'porté' : owned ? 'à toi' : 'pas encore tiré'
+  const showPrice = !owned && price != null
+  // Le nom lu commence par le texte visible, dans son ordre (« Toits, rare, 120 éclats, … »)
+  const label = [
+    name,
+    rarity && RARITY_NAMES[rarity].toLowerCase(),
+    showPrice && `${price} éclats`,
+    state,
+  ]
+    .filter(Boolean)
+    .join(', ')
   return (
     <button
       type="button"
       className={styles.tile}
       aria-pressed={tried || (worn && !tried)}
-      aria-label={`${name}${rarity ? `, ${RARITY_NAMES[rarity].toLowerCase()}` : ''}, ${state}`}
+      aria-label={label}
       data-rarity={rarity ?? undefined}
       data-owned={owned ? undefined : 'false'}
       data-tried={tried ? 'true' : undefined}
@@ -445,7 +476,12 @@ function Tile({
     >
       <span className={styles.art} aria-hidden="true">
         {art}
-        {!owned && <span className={styles.notYet}>Pas encore tiré</span>}
+        {!owned && (
+          <span className={styles.notYet}>
+            <Lock size={12} />
+            Pas encore tiré
+          </span>
+        )}
         {tried && (
           <span className={styles.mark}>
             <Eye size={13} />
@@ -464,7 +500,7 @@ function Tile({
             {RARITY_NAMES[rarity]}
           </span>
         )}
-        {!owned && price != null && (
+        {showPrice && (
           <span className={styles.price}>
             <Gem size={12} />
             {price} éclats

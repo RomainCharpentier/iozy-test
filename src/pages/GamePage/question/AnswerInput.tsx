@@ -167,11 +167,9 @@ function guessStatus({
     const { target, pending } = attempts
     if (target.found) {
       const at = typeof target.atMs === 'number' ? ` en ${formatFoundAt(target.atMs)}` : ''
-      const pts =
-        typeof target.points === 'number'
-          ? ` · +${target.points} point${target.points > 1 ? 's' : ''}`
-          : ''
-      return { tone: 'found', text: `Trouvé${at}${pts}. Les autres cherchent encore.` }
+      // Les points ne comptent au score qu'à la révélation (P2-9)
+      const pts = typeof target.points === 'number' ? ` · +${target.points} à la révélation` : ''
+      return { tone: 'found', text: `Trouvé${at}${pts}` }
     }
     if (pending) return { tone: 'pending', text: 'On vérifie…' }
     const left = target.attemptsLeft
@@ -339,6 +337,17 @@ export default function AnswerInput({
 
   // Règle « rapidité » : trouvé, plus d'essai, dernier essai raté
   const found = !isReveal && !!attempts?.target.found
+  // Trouvé : la réponse laisse place à « Trouvé ✓ » au bout d'une seconde, pour un écran
+  // projeté (UX-3) ; la ligne d'état dit la même chose aux lecteurs d'écran
+  const [foundMasked, setFoundMasked] = useState(false)
+  useEffect(() => {
+    if (!found) {
+      setFoundMasked(false)
+      return
+    }
+    const timeoutId = window.setTimeout(() => setFoundMasked(true), 1000)
+    return () => window.clearTimeout(timeoutId)
+  }, [found])
   const out = !isReveal && !!attempts && !attempts.target.found && attempts.target.attemptsLeft <= 0
   const missed = !!attempts?.shakeKey && !attempts.target.found
   // Jamais de suggestions pendant le reveal
@@ -417,7 +426,7 @@ export default function AnswerInput({
                 ? { marginBottom: `${3.4 + revealRows.length * 1.75}rem` }
                 : undefined
             }
-            className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? styles.answerActionsMiss : ''}`}
+            className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? `${styles.answerActionsMiss} ${styles.inputShake}` : ''}`}
             {...revealAnimation}
           >
             <div className={styles.inputWrapper}>
@@ -426,8 +435,9 @@ export default function AnswerInput({
                 ref={inputRef}
                 type="text"
                 role="combobox"
-                placeholder={isReveal ? 'Pas de réponse' : placeholder}
-                value={value}
+                // Au reveal, « Pas de réponse » est déjà le titre du résultat
+                placeholder={isReveal ? '' : placeholder}
+                value={found && foundMasked ? 'Trouvé ✓' : value}
                 onChange={(e) => {
                   const newValue = e.target.value
                   if (newValue.length <= 200) {
@@ -440,8 +450,8 @@ export default function AnswerInput({
                 readOnly={disabled}
                 aria-disabled={disabled || undefined}
                 maxLength={200}
-                className={`${styles.input} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && !attempts && saveStatus !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && attempts ? styles.inputWithAttempts : ''} ${!isReveal && attempts?.target.found ? styles.inputFound : ''} ${shaking ? styles.inputShake : ''}`}
-                aria-label={label ?? 'Votre réponse'}
+                className={`${styles.input} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && !attempts && saveStatus !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && attempts ? styles.inputWithAttempts : ''} ${!isReveal && attempts?.target.found ? styles.inputFound : ''}`}
+                aria-label={label ?? 'Ta réponse'}
                 aria-describedby={hintId}
                 aria-autocomplete="list"
                 aria-expanded={shouldOpen}

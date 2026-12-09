@@ -34,11 +34,11 @@
   color: var(--text-primary);
 }
 
+/* Choisi = neutre, action = rose (docs/CHARTE.md) */
 .editorTab.active,
 .editorTab.active:hover {
-  background: var(--bg-tertiary);
-  border-color: var(--border);
-  box-shadow: var(--shadow-sm);
+  background: var(--iozy-surface2);
+  border-color: var(--iozy-line-strong);
   color: var(--text-primary);
   font-weight: 600;
 }

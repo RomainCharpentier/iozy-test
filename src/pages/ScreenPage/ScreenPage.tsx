@@ -92,7 +92,7 @@ export default function ScreenPage() {
   } = useScreenSession()
   const standings = teamStandings(players, teams, teamScores)
   const now = useNow(stage === 'game' || stage === 'code')
-  // Réactions des joueurs et annonces de séries, jouées par la troupe
+  // Messages des joueurs et annonces de séries, jouées par la troupe
   const live = useLiveFeel({
     roomCode,
     nameOf: (id) => players.find((p) => p.id === id)?.name ?? 'Quelqu’un',
@@ -120,7 +120,7 @@ export default function ScreenPage() {
             </p>
           )}
           <p className={styles.lead}>
-            Dans le salon, sur le téléphone de l’hôte : « Écran de salon »
+            Sur le téléphone de l’hôte, dans le salon, touche « Écran de salon » et saisis ce code
           </p>
           <p className={styles.code} data-testid="screen-code" aria-live="polite">
             {code ? code.code.split('').join(' ') : '· · · ·'}
@@ -256,7 +256,7 @@ export default function ScreenPage() {
           validatedAnswers={round.validatedAnswers}
           roundPoints={round.roundPoints}
           foundAt={round.foundAt}
-          reactions={live.reactions}
+          bubbles={live.bubbles}
         />
       </footer>
 

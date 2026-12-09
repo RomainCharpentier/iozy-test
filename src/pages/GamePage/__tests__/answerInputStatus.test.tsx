@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import AnswerInput from '@/pages/GamePage/question/AnswerInput'
 import { matchRange, rankSuggestions } from '@/pages/GamePage/question/suggestionMatch'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
@@ -71,8 +71,27 @@ describe('saisie : la ligne d’état', () => {
       disabled: true,
       attempts: { target: target({ found: true, atMs: 1900, points: 112 }), pending: false },
     })
-    expect(status().textContent).toBe('Trouvé en 1,9 s · +112 points. Les autres cherchent encore.')
+    expect(status().textContent).toBe('Trouvé en 1,9 s · +112 à la révélation')
     expect(status().dataset.tone).toBe('found')
+  })
+
+  it('rapidité : trouvé, la réponse laisse place à « Trouvé ✓ » au bout d’une seconde', () => {
+    vi.useFakeTimers()
+    try {
+      renderInput({
+        value: 'Naruto',
+        disabled: true,
+        attempts: { target: target({ found: true, points: 112 }), pending: false },
+      })
+      const field = screen.getByRole('combobox') as HTMLInputElement
+      expect(field.value).toBe('Naruto')
+      act(() => {
+        vi.advanceTimersByTime(1000)
+      })
+      expect(field.value).toBe('Trouvé ✓')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('classique : la réponse s’enregistre toute seule', () => {

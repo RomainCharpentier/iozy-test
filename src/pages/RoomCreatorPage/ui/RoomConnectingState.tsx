@@ -1,6 +1,6 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConnectingState.module.scss'
-import { ArrowLeft, PlugZap } from 'lucide-react'
+import { ArrowLeft, PlugZap, RefreshCw } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
 
 interface RoomConnectingStateProps {
@@ -19,19 +19,34 @@ export default function RoomConnectingState({
       <div className={styles.container}>
         <EmptyState
           icon={PlugZap}
-          title="Le serveur ne répond pas"
+          title="Le salon n’a pas pu s’ouvrir"
           detail={
             <>
               {error}
-              <br />
-              Pour le démarrer en local : <code>npm run dev:server</code>
+              {/* Aide de développeur : jamais montrée à un joueur */}
+              {import.meta.env.DEV && (
+                <>
+                  <br />
+                  Pour le démarrer en local : <code>npm run dev:server</code>
+                </>
+              )}
             </>
           }
           action={
-            <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={onBack}>
-              <ArrowLeft size={15} />
-              Jouer
-            </button>
+            <>
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnPrimary}`}
+                onClick={() => window.location.reload()}
+              >
+                <RefreshCw size={15} aria-hidden="true" />
+                Réessayer
+              </button>
+              <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={onBack}>
+                <ArrowLeft size={15} aria-hidden="true" />
+                Jouer
+              </button>
+            </>
           }
         />
       </div>

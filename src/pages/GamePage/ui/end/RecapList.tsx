@@ -102,7 +102,7 @@ export default function RecapList({
               return (
                 <Fragment key={round.index}>
                   <tr
-                    className={self.kind === 'missed' ? styles.rowMissed : undefined}
+                    className={`${styles.row} ${self.kind === 'missed' ? styles.rowMissed : ''}`}
                     data-testid="recap-row"
                   >
                     <td className={styles.thumbCell}>
@@ -122,7 +122,7 @@ export default function RecapList({
                         </span>
                       )}
                     </td>
-                    <td>
+                    <td className={styles.findersCell} data-label="Trouvé par">
                       {round.found.length === 0 ? (
                         <span className={styles.muted}>personne</span>
                       ) : (
@@ -132,24 +132,20 @@ export default function RecapList({
                         >
                           {round.found.map((id) => (
                             <span key={id} title={playerOf(id).name} aria-hidden="true">
-                              <PlayerAvatar
-                                className={styles.finder}
-                               
-                                look={playerOf(id).look}
-                              />
+                              <PlayerAvatar className={styles.finder} look={playerOf(id).look} />
                             </span>
                           ))}
                         </span>
                       )}
                     </td>
                     {speed && (
-                      <td className={styles.fastest}>
+                      <td className={styles.fastest} data-label="Le plus rapide">
                         {fastest
                           ? `${playerOf(fastest.playerId).name} · ${formatFoundAt(fastest.atMs)}`
                           : '—'}
                       </td>
                     )}
-                    <td>
+                    <td className={styles.selfCell} data-label="Toi">
                       {self.kind === 'found' && (
                         <span className={`${styles.pill} ${styles.pillFound}`}>
                           {speed && typeof self.atMs === 'number'
@@ -157,7 +153,8 @@ export default function RecapList({
                             : 'trouvé'}
                         </span>
                       )}
-                      {self.kind === 'silent' && <span className={styles.pill}>passé</span>}
+                      {/* Rien proposé : on ne sait pas s'il a voté « Passer » (P2-12) */}
+                      {self.kind === 'silent' && <span className={styles.pill}>pas répondu</span>}
                       {self.kind === 'missed' && (
                         <span className={`${styles.pill} ${styles.pillMissed}`}>
                           raté · « {self.text} »

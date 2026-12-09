@@ -9,6 +9,11 @@ import ConfirmDialog from '@/components/common/ConfirmDialog'
 import BackLink from '@/components/common/BackLink'
 import SectionHeader from '@/components/common/SectionHeader'
 import { destinationLabelFor } from '@/components/layout/navItems'
+import { radioGroupKeys } from '@/lib/radioGroupKeys'
+
+const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
+// Le commit construit, pour savoir si une correction est en ligne (F-01)
+const COMMIT = typeof __APP_COMMIT__ !== 'undefined' ? __APP_COMMIT__ : ''
 
 /** Les réglages, comme la page Profil d'IozyCore : une colonne étroite, une
  *  carte par sujet, chaque changement enregistré aussitôt (pas de bouton
@@ -130,11 +135,17 @@ export default function SettingsMenu() {
           title={<span id="settings-appearance">Apparence</span>}
           subtitle="Le thème se change aussi depuis l'en-tête, en un clic."
         />
-        <div role="radiogroup" aria-label="Thème" className={styles.segmented}>
+        <div
+          role="radiogroup"
+          aria-label="Thème"
+          className={styles.segmented}
+          onKeyDown={radioGroupKeys}
+        >
           <button
             type="button"
             role="radio"
             aria-checked={settings.theme === 'dark'}
+            tabIndex={settings.theme === 'dark' ? 0 : -1}
             className={`${ds.chip} ${settings.theme === 'dark' ? ds.chipActive : ''}`}
             onClick={() => handleSettingChange('theme', 'dark')}
           >
@@ -145,6 +156,7 @@ export default function SettingsMenu() {
             type="button"
             role="radio"
             aria-checked={settings.theme === 'light'}
+            tabIndex={settings.theme === 'light' ? 0 : -1}
             className={`${ds.chip} ${settings.theme === 'light' ? ds.chipActive : ''}`}
             onClick={() => handleSettingChange('theme', 'light')}
           >
@@ -157,7 +169,7 @@ export default function SettingsMenu() {
       <section className={styles.dangerZone} aria-labelledby="settings-reset">
         <SectionHeader
           title={<span id="settings-reset">Réinitialiser</span>}
-          subtitle="Remet le nom, l'avatar, le son et le thème à leurs valeurs d'origine."
+          subtitle="Remet le nom de cet appareil, le son, le thème et le format de partie à leurs valeurs d'origine."
           action={
             <button
               type="button"
@@ -171,13 +183,17 @@ export default function SettingsMenu() {
         />
       </section>
 
+      <p className={styles.version}>
+        IozyTest · version {VERSION}
+        {COMMIT && <> · {COMMIT}</>}
+      </p>
+
       <ConfirmDialog
         isOpen={showResetDialog}
-        title="Réinitialiser les réglages"
-        message="Êtes-vous sûr de vouloir réinitialiser tous les réglages ? Cette action est irréversible."
+        title="Réinitialiser les réglages ?"
+        message="Le nom de joueur de cet appareil, le son, le thème et le format de partie reviennent à leurs valeurs d'origine. Ton compte et tes parties ne bougent pas."
         confirmText="Réinitialiser"
-        cancelText="Annuler"
-        variant="warning"
+        cancelText="Garder"
         onConfirm={confirmReset}
         onCancel={() => setShowResetDialog(false)}
       />

@@ -1,11 +1,11 @@
 /**
- * Séries (« en feu ») et réactions en direct.
+ * Séries (« en feu ») et petit chat de partie.
  */
 import { test, describe, before, after, beforeEach } from 'node:test'
 import assert from 'node:assert'
 import { startServer, createRoom, joinRoom, startGame, sleep, SPEED, CLASSIC } from './socketTestKit.mjs'
 import { applyStreaks, resetStreaks, STREAK_BONUS } from '../domain/streak.js'
-import { tryReact, REACTION_COOLDOWN_MS } from '../domain/reactions.js'
+import { tryChat, normalizeChatMessage, CHAT_COOLDOWN_MS, CHAT_MAX_LENGTH } from '../domain/chat.js'
 import { toPublicPlayer } from '../domain/room.js'
 
 const player = (id, extra = {}) => ({ id, score: 0, ...extra })
@@ -54,15 +54,25 @@ describe('Séries (calcul)', () => {
   })
 })
 
-describe('Réactions (calcul)', () => {
-  test('en partie seulement, hors pause, une à la fois', () => {
+describe('Chat (calcul)', () => {
+  test('en partie, jamais pendant qu’on devine, un message à la fois', () => {
     const p = player('a')
-    assert.strictEqual(tryReact({ gameState: 'waiting' }, p, 0), false)
-    assert.strictEqual(tryReact({ gameState: 'playing', pause: { reason: 'host' } }, p, 0), false)
-    const room = { gameState: 'playing', pause: null }
-    assert.strictEqual(tryReact(room, p, 1000), true)
-    assert.strictEqual(tryReact(room, p, 1000 + REACTION_COOLDOWN_MS - 1), false)
-    assert.strictEqual(tryReact(room, p, 1000 + REACTION_COOLDOWN_MS), true)
+    assert.strictEqual(tryChat({ gameState: 'waiting' }, p, 0), false)
+    const guessing = { gameState: 'playing', game: { startedAt: 1, validatedAnswers: {} } }
+    assert.strictEqual(tryChat(guessing, p, 0), false, 'on devine : fermé')
+    assert.strictEqual(tryChat({ ...guessing, pause: { reason: 'host' } }, p, 0), false, 'pause en devinette : fermé')
+    const reveal = { gameState: 'playing', game: { startedAt: 1, validatedAnswers: { _validated: true } } }
+    assert.strictEqual(tryChat(reveal, p, 1000), true)
+    assert.strictEqual(tryChat(reveal, p, 1000 + CHAT_COOLDOWN_MS - 1), false)
+    const between = { gameState: 'playing', game: { startedAt: null } }
+    assert.strictEqual(tryChat(between, p, 1000 + CHAT_COOLDOWN_MS), true, 'avant le « go » : ouvert')
+  })
+
+  test('le message est nettoyé et coupé', () => {
+    assert.strictEqual(normalizeChatMessage('  gg\n\u0007 bien   joué '), 'gg bien joué')
+    assert.strictEqual(normalizeChatMessage('   '), null)
+    assert.strictEqual(normalizeChatMessage(42), null)
+    assert.strictEqual(Array.from(normalizeChatMessage('é'.repeat(200))).length, CHAT_MAX_LENGTH)
   })
 })
 
@@ -82,25 +92,38 @@ describe('En partie', () => {
     server.roomRepository.rooms.clear()
   })
 
-  test('la réaction part à toute la salle, une liste fermée', async () => {
+  test('le message part à toute la salle, sauf pendant qu’on devine', async () => {
     const host = await server.connect()
     const roomCode = await createRoom(host)
     const paul = await server.connect()
     await joinRoom(paul, roomCode, 'Paul')
 
     // Pas avant la partie
-    paul.emit('game:react', { roomCode, reaction: 'bravo' })
+    paul.emit('game:chat', { roomCode, text: 'salut' })
     await sleep(100)
-    assert.strictEqual(host.received('game:reaction').length, 0)
+    assert.strictEqual(host.received('game:chat').length, 0)
 
-    await startGame(host, roomCode, CLASSIC)
-    paul.emit('game:react', { roomCode, reaction: 'bravo' })
-    const seen = await host.waitFor('game:reaction')
-    assert.deepStrictEqual(seen, { playerId: 'id-Paul', reaction: 'bravo' })
+    await startGame(host, roomCode, SPEED)
+    // Avant le « go » : ouvert
+    paul.emit('game:chat', { roomCode, text: ' salut ' })
+    assert.deepStrictEqual(await host.waitFor('game:chat'), { playerId: 'id-Paul', text: 'salut' })
 
-    paul.emit('game:react', { roomCode, reaction: 'La réponse est Naruto' })
+    paul.emit('game:chat', { roomCode, text: { naruto: true } })
     await sleep(100)
     assert.strictEqual(paul.errors().at(-1)?.code, 'INVALID_PAYLOAD')
+
+    for (const c of [host, paul]) c.emit('game:ready', { roomCode })
+    const go = await paul.waitFor('game:go')
+    await sleep(Math.max(0, go.goAt - Date.now()) + CHAT_COOLDOWN_MS)
+    paul.emit('game:chat', { roomCode, text: 'C’est le Roi Lion' })
+    await sleep(100)
+    assert.strictEqual(host.received('game:chat').length, 1, 'on devine : rien ne part')
+
+    host.emit('game:reveal-now', { roomCode })
+    await host.waitFor('game:answers-validated')
+    paul.emit('game:chat', { roomCode, text: 'trop facile' })
+    await sleep(100)
+    assert.strictEqual(host.received('game:chat').at(-1).text, 'trop facile')
   })
 
   test('une série de trois rapporte le bonus, annoncé avec la validation', async () => {

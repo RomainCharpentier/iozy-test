@@ -1,21 +1,29 @@
 /**
- * Réactions en direct et annonces de séries : leurs propres écouteurs socket, à part
+ * Petit chat de partie et annonces de séries : leurs propres écouteurs socket, à part
  * de Game.tsx (même principe que `useSpeedRound`). Sert au joueur et à l'écran du salon.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getSocket } from '@/utils/socket'
 import {
-  REACTION_COOLDOWN_MS,
-  REACTION_SHOW_MS,
+  CHAT_BUBBLE_MS,
+  CHAT_COOLDOWN_MS,
+  CHAT_LOG_MAX,
+  CHAT_MAX_LENGTH,
   streakNews,
-  type ReactionId,
   type StreakNewsInput,
 } from '@/lib/game/liveFeel'
 
-export interface LiveReaction {
-  reaction: string
-  /** Compteur : la même réaction deux fois de suite rejoue l'animation */
+/** Le dernier message d'un joueur, en bulle au-dessus de son personnage */
+export interface LiveBubble {
+  text: string
+  /** Compteur : le même message deux fois de suite rejoue l'animation */
   seq: number
+}
+
+export interface ChatMessage {
+  seq: number
+  playerId: string
+  text: string
 }
 
 export interface StreakNews {
@@ -31,7 +39,8 @@ export function useLiveFeel({
   /** Nom affiché d'un joueur (« Toi » pour soi) */
   nameOf: (playerId: string) => string
 }) {
-  const [reactions, setReactions] = useState<Record<string, LiveReaction>>({})
+  const [bubbles, setBubbles] = useState<Record<string, LiveBubble>>({})
+  const [messages, setMessages] = useState<ChatMessage[]>([])
   const [news, setNews] = useState<StreakNews | null>(null)
   const [coolingDown, setCoolingDown] = useState(false)
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map())
@@ -47,23 +56,24 @@ export function useLiveFeel({
     if (!socket) return
     const timers = timersRef.current
 
-    const onReaction = ({ playerId, reaction }: { playerId: string; reaction: string }) => {
-      if (typeof playerId !== 'string' || typeof reaction !== 'string') return
+    const onChat = ({ playerId, text }: { playerId: string; text: string }) => {
+      if (typeof playerId !== 'string' || typeof text !== 'string' || !text) return
       seqRef.current += 1
       const seq = seqRef.current
-      setReactions((prev) => ({ ...prev, [playerId]: { reaction, seq } }))
+      setMessages((prev) => [...prev, { seq, playerId, text }].slice(-CHAT_LOG_MAX))
+      setBubbles((prev) => ({ ...prev, [playerId]: { text, seq } }))
       const previous = timers.get(playerId)
       if (previous) clearTimeout(previous)
       timers.set(
         playerId,
         setTimeout(() => {
           timers.delete(playerId)
-          setReactions((prev) => {
+          setBubbles((prev) => {
             if (prev[playerId]?.seq !== seq) return prev
             const { [playerId]: _gone, ...rest } = prev
             return rest
           })
-        }, REACTION_SHOW_MS)
+        }, CHAT_BUBBLE_MS)
       )
     }
 
@@ -74,12 +84,12 @@ export function useLiveFeel({
 
     const onNewQuestion = () => setNews(null)
 
-    socket.on('game:reaction', onReaction)
+    socket.on('game:chat', onChat)
     socket.on('game:answers-validated', onValidated)
     socket.on('game:next', onNewQuestion)
     socket.on('game:start', onNewQuestion)
     return () => {
-      socket.off('game:reaction', onReaction)
+      socket.off('game:chat', onChat)
       socket.off('game:answers-validated', onValidated)
       socket.off('game:next', onNewQuestion)
       socket.off('game:start', onNewQuestion)
@@ -95,22 +105,25 @@ export function useLiveFeel({
     []
   )
 
-  const react = useCallback(
-    (reaction: ReactionId) => {
-      if (!roomCode || cooldownRef.current) return
+  /** Envoie un message ; false s'il n'est pas parti (vide, trop tôt, pas de connexion) */
+  const send = useCallback(
+    (text: string): boolean => {
+      const message = text.trim().slice(0, CHAT_MAX_LENGTH)
+      if (!roomCode || !message || cooldownRef.current) return false
       const socket = getSocket()
-      if (!socket) return
-      socket.emit('game:react', { roomCode, reaction })
+      if (!socket) return false
+      socket.emit('game:chat', { roomCode, text: message })
       setCoolingDown(true)
       cooldownRef.current = setTimeout(() => {
         cooldownRef.current = null
         setCoolingDown(false)
-      }, REACTION_COOLDOWN_MS)
+      }, CHAT_COOLDOWN_MS)
+      return true
     },
     [roomCode]
   )
 
-  return { reactions, news, react, coolingDown }
+  return { bubbles, messages, news, send, coolingDown }
 }
 
 export type LiveFeel = ReturnType<typeof useLiveFeel>

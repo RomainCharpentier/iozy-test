@@ -2,7 +2,7 @@ import styles from '@/pages/ProfilePage/ui/PackOpening.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import * as Dialog from '@radix-ui/react-dialog'
 import { Check, Gem, Sparkles, X } from 'lucide-react'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MutableRefObject } from 'react'
 import { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
@@ -18,7 +18,7 @@ const SLOT_NAMES: Record<PackPiece['slot'], string> = {
   bg: 'Fond',
   frame: 'Cadre',
   effect: 'Effet',
-  palette: 'Palette',
+  palette: 'Skin',
 }
 const RANK: Record<Rarity, number> = { commune: 0, rare: 1, legendaire: 2, mythique: 3 }
 
@@ -49,10 +49,17 @@ interface PackOpeningProps {
  * L'ouverture d'un paquet, en trois temps : le paquet flotte (sa lueur dit la meilleure rareté
  * qu'il cache), un toucher le fait trembler puis éclater, et trois cartes arrivent face cachée,
  * à retourner une à une (la plus rare en dernier). Sous mouvement réduit, tout est déjà ouvert.
+ * Le paquet est déjà tiré par le serveur : fermer avant d'avoir tout vu retourne d'abord les
+ * cartes (P1-2), la fenêtre ne se ferme qu'une fois les pièces montrées.
  */
 export default function PackOpening({ pieces, ...rest }: PackOpeningProps) {
+  // Rend vrai si la fermeture a servi à montrer les pièces encore cachées
+  const revealOnClose = useRef<() => boolean>(() => false)
   return (
-    <Dialog.Root open={pieces !== null} onOpenChange={(open) => !open && rest.onClose()}>
+    <Dialog.Root
+      open={pieces !== null}
+      onOpenChange={(open) => !open && !revealOnClose.current() && rest.onClose()}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay} />
         <Dialog.Content className={styles.dialog} data-testid="pack-opening">
@@ -63,7 +70,14 @@ export default function PackOpening({ pieces, ...rest }: PackOpeningProps) {
             </button>
           </Dialog.Close>
           {/* Une clé par paquet : le suivant repart du paquet fermé */}
-          {pieces && <Opening key={pieces.map((p) => p.id).join()} pieces={pieces} {...rest} />}
+          {pieces && (
+            <Opening
+              key={pieces.map((p) => p.id).join()}
+              pieces={pieces}
+              revealOnClose={revealOnClose}
+              {...rest}
+            />
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -77,7 +91,11 @@ function Opening({
   opening,
   onOpenNext,
   onWear,
-}: Omit<PackOpeningProps, 'pieces' | 'onClose'> & { pieces: PackPiece[] }) {
+  revealOnClose,
+}: Omit<PackOpeningProps, 'pieces' | 'onClose'> & {
+  pieces: PackPiece[]
+  revealOnClose: MutableRefObject<() => boolean>
+}) {
   const calm = reducedMotion()
   const [phase, setPhase] = useState<'sealed' | 'burst' | 'cards'>(calm ? 'cards' : 'sealed')
   const [flipped, setFlipped] = useState<boolean[]>(() => pieces.map(() => calm))
@@ -99,12 +117,23 @@ function Opening({
     timer.current = window.setTimeout(() => setPhase('cards'), BURST_MS)
   }
   const flip = (i: number) => setFlipped((f) => f.map((v, j) => v || j === i))
+  const revealAll = () => {
+    window.clearTimeout(timer.current)
+    setPhase('cards')
+    setFlipped(pieces.map(() => true))
+  }
+  // Fermer avant d'avoir tout vu : les pièces se montrent d'abord (elles sont déjà à toi)
+  revealOnClose.current = () => {
+    if (done) return false
+    revealAll()
+    return true
+  }
 
   return (
     <div className={styles.stage} data-best={best} data-phase={phase}>
       <Dialog.Description className={styles.lead} aria-live="polite">
         {phase !== 'cards'
-          ? 'Touche le paquet pour l’ouvrir.'
+          ? 'Ouvre le paquet pour découvrir tes trois pièces.'
           : !done
             ? 'Retourne les cartes. La plus rare est la dernière.'
             : shards > 0
@@ -151,11 +180,7 @@ function Opening({
 
       <footer className={styles.actions}>
         {phase === 'cards' && !done && (
-          <button
-            type="button"
-            className={`${ds.btn} ${ds.btnSecondary}`}
-            onClick={() => setFlipped(pieces.map(() => true))}
-          >
+          <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={revealAll}>
             Tout retourner
           </button>
         )}

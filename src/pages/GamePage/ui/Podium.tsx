@@ -128,7 +128,8 @@ export default function Podium({
         <ol className={`iozy-verre ${styles.rest}`} aria-label="Suite du classement">
           {rest.map(({ player, rank }) => (
             <li key={player.id} className={styles.restRow}>
-              <span className={styles.restRank}>{rankLabel(rank)}</span>
+              {/* Personne n'a marqué : pas de « 1er » à zéro point (P2-12) */}
+              <span className={styles.restRank}>{leaders.length > 0 ? rankLabel(rank) : ''}</span>
               <PlayerAvatar className={styles.restAvatar} look={player.look} />
               <span className={styles.restName} aria-hidden="true">
                 {nameOf(player)}
@@ -136,8 +137,10 @@ export default function Podium({
               <span className="iozy-sr-only">{spokenName(player)}</span>
               <span className={styles.restScore}>
                 {player.score}
-                {showTotal && totalQuestions > 0 && (
+                {showTotal && totalQuestions > 0 ? (
                   <span className={styles.restTotal}> / {totalQuestions}</span>
+                ) : (
+                  <span className={styles.restTotal}> point{player.score > 1 ? 's' : ''}</span>
                 )}
               </span>
             </li>
@@ -145,6 +148,7 @@ export default function Podium({
         </ol>
       )}
 
+      {/* Invité : rester est le chemin par défaut, l'attente passe devant la sortie (UX-11) */}
       {!isHost && (
         <p className={styles.waiting} role="status">
           <span className={styles.waitingDot} aria-hidden="true" />
@@ -152,8 +156,8 @@ export default function Podium({
         </p>
       )}
 
-      <div className={styles.actions}>
-        {isHost && (
+      {isHost && (
+        <div className={styles.actions}>
           <button
             type="button"
             className={styles.replay}
@@ -165,32 +169,33 @@ export default function Podium({
             <RotateCcw size={18} aria-hidden="true" />
             Rejouer
           </button>
-        )}
-        {isHost && onChangeThemes && (
-          <button
-            type="button"
-            className={`iozy-verre ${styles.secondary}`}
-            onClick={() => {
-              soundManager.playClick()
-              onChangeThemes()
-            }}
-          >
-            <LayoutGrid size={18} aria-hidden="true" />
-            Changer les thèmes
-          </button>
-        )}
-        <button
-          type="button"
-          className={`iozy-verre ${styles.secondary}`}
-          onClick={() => {
-            soundManager.playClick()
-            onQuit()
-          }}
-        >
-          <LogOut size={18} aria-hidden="true" />
-          Quitter le salon
-        </button>
-      </div>
+          {onChangeThemes && (
+            <button
+              type="button"
+              className={`iozy-verre ${styles.secondary}`}
+              onClick={() => {
+                soundManager.playClick()
+                onChangeThemes()
+              }}
+            >
+              <LayoutGrid size={18} aria-hidden="true" />
+              Changer les thèmes
+            </button>
+          )}
+        </div>
+      )}
+      {/* La seule sortie de l'écran de fin, en lien discret sous les actions */}
+      <button
+        type="button"
+        className={styles.quit}
+        onClick={() => {
+          soundManager.playClick()
+          onQuit()
+        }}
+      >
+        <LogOut size={16} aria-hidden="true" />
+        Quitter le salon
+      </button>
     </section>
   )
 }

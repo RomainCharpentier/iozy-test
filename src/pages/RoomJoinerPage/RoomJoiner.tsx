@@ -57,7 +57,12 @@ export default function RoomJoiner({
         onBack()
         return
       }
-      toast.error(`Erreur : ${message}`)
+      // Les codes techniques ne s'affichent pas tels quels au joueur
+      toast.error(
+        code.startsWith('INVALID_') || !message
+          ? 'Impossible de joindre le salon. Réessaie.'
+          : message
+      )
     },
     [onBack]
   )
@@ -102,7 +107,7 @@ export default function RoomJoiner({
   useEffect(() => {
     if (!isStarting || gameStarted) return
     const timeoutId = window.setTimeout(() => {
-      toast.error('Le serveur ne répond pas. Veuillez réessayer.')
+      toast.error('Le jeu ne répond pas. Réessaie.')
       setIsStarting(false)
     }, 5000)
     return () => clearTimeout(timeoutId)
@@ -115,13 +120,13 @@ export default function RoomJoiner({
     setIsStarting(true)
     try {
       if ((await countAvailable(settings.categories)) === 0) {
-        toast.error('Erreur : Aucune question disponible.')
+        toast.error('Aucun extrait disponible dans ces thèmes.')
         setIsStarting(false)
         return
       }
       const socket = getSocket()
       if (!socket?.connected) {
-        toast.error('Erreur : Socket non connecté. Veuillez rafraîchir la page.')
+        toast.error('Impossible de joindre le jeu. Vérifie ta connexion.')
         setIsStarting(false)
         return
       }
@@ -136,7 +141,7 @@ export default function RoomJoiner({
       })
     } catch (err) {
       console.error('Erreur au démarrage de la partie :', err)
-      toast.error('Erreur : impossible de démarrer la partie. Réessaie.')
+      toast.error('La partie n’a pas pu démarrer. Réessaie.')
       setIsStarting(false)
     }
   }
@@ -170,12 +175,12 @@ export default function RoomJoiner({
           }}
         >
           <label className={styles.field}>
-            <span className={styles.label}>Votre nom</span>
+            <span className={styles.label}>Ton nom</span>
             <input
               type="text"
               value={playerName}
               onChange={(e) => setPlayerName(e.target.value)}
-              placeholder="Entrez votre nom"
+              placeholder="Ton nom"
               maxLength={20}
               className={ds.input}
               autoFocus={!account}
@@ -191,7 +196,7 @@ export default function RoomJoiner({
               className={`${ds.btn} ${ds.btnPrimary}`}
               disabled={!playerName.trim()}
               aria-label={
-                !playerName.trim() ? 'Entrez votre nom pour rejoindre' : 'Rejoindre le salon'
+                !playerName.trim() ? 'Entre ton nom pour rejoindre' : 'Rejoindre le salon'
               }
             >
               Rejoindre
@@ -204,7 +209,10 @@ export default function RoomJoiner({
   }
 
   const connected = players.filter((p) => p.connected !== false).length
+  const soundChecked = players.some((p) => p.id === getPlayerId() && p.soundChecked)
 
+  // Salon de l'invité (UX-5) : où en est la partie, ce qui l'attend en deux lignes, qui est
+  // là ; « Tester le son » en action principale, « Quitter » en lien discret, en bas.
   return (
     <div className={styles.page}>
       <SectionHeader
@@ -215,27 +223,52 @@ export default function RoomJoiner({
           </>
         }
         subtitle={`${connected} joueur${connected > 1 ? 's' : ''} connecté${connected > 1 ? 's' : ''} sur ${players.length}.`}
-        action={
-          <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={handleBack}>
-            <ArrowLeft size={15} />
-            Quitter le salon
-          </button>
-        }
       />
 
-      {settings?.questionCount && (
+      {gameStarted ? (
+        <p className={`${styles.status} ${styles.statusStarting}`} role="status">
+          <Play size={16} aria-hidden="true" />
+          La partie démarre !
+        </p>
+      ) : isHost ? (
+        <div className={styles.hostStart}>
+          <p className={styles.status} role="status">
+            <Crown size={16} aria-hidden="true" />
+            Tu es maintenant l’hôte.
+          </p>
+          <button
+            type="button"
+            className={`${ds.btn} ${ds.btnPrimary}`}
+            onClick={handleStartAsHost}
+            disabled={!settings || isStarting}
+          >
+            <Play size={16} aria-hidden="true" />
+            {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
+          </button>
+        </div>
+      ) : (
+        <p className={styles.status} role="status">
+          <Hourglass size={16} aria-hidden="true" />
+          En attente que l’hôte lance la partie…
+        </p>
+      )}
+
+      {settings && (settings.questionCount || settings.rules) && (
         <section
           className={`${ds.card} ${styles.card}`}
           aria-label="La partie"
           data-testid="joiner-game-summary"
         >
-          <p className={styles.summaryLine}>
-            {describeGame({
-              questionCount: settings.questionCount,
-              themeNames: settings.categories.map((id) => themeNames[id] ?? id),
-              timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
-            })}
-          </p>
+          {settings.questionCount ? (
+            <p className={styles.summaryLine}>
+              {describeGame({
+                questionCount: settings.questionCount,
+                themeNames: settings.categories.map((id) => themeNames[id] ?? id),
+                totalThemes: Object.keys(themeNames).length,
+                timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
+              })}
+            </p>
+          ) : null}
           {settings.rules && (
             <p className={styles.summaryRule}>{describeRules(readRules(settings.rules))}</p>
           )}
@@ -253,39 +286,13 @@ export default function RoomJoiner({
             selfId={getPlayerId()}
           />
         ) : null}
-        <SoundCheckButton
-          roomCode={roomCode}
-          checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
-        />
+        <SoundCheckButton roomCode={roomCode} checked={soundChecked} primary />
       </section>
 
-      {gameStarted ? (
-        <p className={`${styles.status} ${styles.statusStarting}`} role="status">
-          <Play size={16} aria-hidden="true" />
-          La partie démarre !
-        </p>
-      ) : isHost ? (
-        <div className={styles.hostStart}>
-          <p className={styles.status} role="status">
-            <Crown size={16} aria-hidden="true" />
-            Vous êtes maintenant l'hôte.
-          </p>
-          <button
-            type="button"
-            className={`${ds.btn} ${ds.btnPrimary}`}
-            onClick={handleStartAsHost}
-            disabled={!settings || isStarting}
-          >
-            <Play size={16} aria-hidden="true" />
-            {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
-          </button>
-        </div>
-      ) : (
-        <p className={styles.status} role="status">
-          <Hourglass size={16} aria-hidden="true" />
-          En attente que l'hôte démarre la partie…
-        </p>
-      )}
+      <button type="button" className={styles.leave} onClick={handleBack}>
+        <ArrowLeft size={15} aria-hidden="true" />
+        Quitter le salon
+      </button>
     </div>
   )
 }

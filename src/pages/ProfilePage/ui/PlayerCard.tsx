@@ -3,7 +3,6 @@ import { Eye } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import ChibiEffect from '@/components/avatar/ChibiEffect'
 import ChibiView, { type ChibiMotion } from '@/components/avatar/ChibiView'
-import PlayerAvatar from '@/components/common/PlayerAvatar'
 import type { Pose } from '@/lib/avatar/manifest'
 import { chibiOf, sceneOf } from '@/lib/avatar/player'
 import type { PlayerLook } from '@/lib/game/types'
@@ -37,7 +36,7 @@ interface PlayerCardProps {
 
 /**
  * La scène du Profil (la cabine) : le chibi en pied devant le décor de son fond, sur une
- * plaque avec son nom, son titre et son niveau ; ses chiffres dessous. Une pièce essayée
+ * plaque avec son nom, son titre, son niveau et ses chiffres. Une pièce essayée
  * dans l'inventaire s'y voit avant d'être portée.
  */
 export default function PlayerCard({ name, status, look, progress, trial }: PlayerCardProps) {
@@ -86,24 +85,15 @@ export default function PlayerCard({ name, status, look, progress, trial }: Play
             </div>
           </div>
           <div className={styles.moves} role="group" aria-label="Revoir un mouvement">
+            <span className={styles.movesLabel} aria-hidden="true">
+              Revoir :
+            </span>
             {MOVES.map((m) => (
               <button key={m.label} type="button" className={styles.move} onClick={() => play(m)}>
                 {m.label}
               </button>
             ))}
           </div>
-          {/* La pastille des salons : le cadre et le décor s'y voient */}
-          <span className={styles.seen} title="Comme les autres te voient en partie">
-            <PlayerAvatar
-              className={styles.seenAvatar}
-              look={{
-                bg: look.bg,
-                frame: look.frame,
-                title: null,
-                chibi: look.chibi,
-              }}
-            />
-          </span>
           {trial && (
             <span className={styles.trialBadge} role="status">
               <Eye size={14} aria-hidden="true" />
@@ -130,11 +120,10 @@ export default function PlayerCard({ name, status, look, progress, trial }: Play
             </p>
           )}
           {progress && <Level progress={progress} />}
+          {progress && <Stats progress={progress} />}
           {trial && <div className={styles.trialActions}>{trial.actions}</div>}
         </div>
       </div>
-
-      {progress && <Stats progress={progress} />}
     </aside>
   )
 }

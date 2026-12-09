@@ -1,5 +1,5 @@
 import styles from '@/components/common/NameSheet.module.scss'
-import { useCallback, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useRef, useState, type ReactNode, type RefObject } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -30,13 +30,21 @@ interface NameSheetProps {
   purpose: string
   onSubmit: (name: string) => void
   onCancel: () => void
+  /** Le bouton qui a ouvert la feuille : il reprend le focus à la fermeture (P2-3) */
+  returnFocusRef?: RefObject<HTMLElement | null>
 }
 
 /**
  * La feuille « Ton nom » (UX-01, E3) : demandée au premier geste qui en a besoin
  * (créer, rejoindre), jamais avant. Remplace l'ancienne porte `/username`.
  */
-export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameSheetProps) {
+export default function NameSheet({
+  open,
+  purpose,
+  onSubmit,
+  onCancel,
+  returnFocusRef,
+}: NameSheetProps) {
   const [name, setName] = useState('')
   const [error, setError] = useState<string | null>(null)
 
@@ -57,6 +65,14 @@ export default function NameSheet({ open, purpose, onSubmit, onCancel }: NameShe
         <Dialog.Content
           className={`iozy-verre--fort ${styles.sheet}`}
           aria-describedby="name-sheet-desc"
+          onCloseAutoFocus={(e) => {
+            // Sans Dialog.Trigger, Radix rendrait le focus à <body>
+            const trigger = returnFocusRef?.current
+            if (trigger?.isConnected) {
+              e.preventDefault()
+              trigger.focus()
+            }
+          }}
         >
           <div className={styles.header}>
             <Dialog.Title className={styles.title}>Ton nom de joueur</Dialog.Title>
@@ -140,6 +156,7 @@ export function useEnsureName(): {
   const account = useAccount()
   const [purpose, setPurpose] = useState<string | null>(null)
   const pendingRef = useRef<((name: string) => void) | null>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
 
   const ensureName = useCallback(
     (nextPurpose: string, then: (name: string) => void) => {
@@ -149,6 +166,7 @@ export function useEnsureName(): {
         return
       }
       pendingRef.current = then
+      triggerRef.current = document.activeElement as HTMLElement | null
       setPurpose(nextPurpose)
     },
     [account]
@@ -158,6 +176,7 @@ export function useEnsureName(): {
     <NameSheet
       open={purpose !== null}
       purpose={purpose ?? ''}
+      returnFocusRef={triggerRef}
       onSubmit={(name) => {
         setPurpose(null)
         const then = pendingRef.current

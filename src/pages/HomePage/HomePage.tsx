@@ -30,6 +30,10 @@ export default function HomePage() {
   )
 
   useEffect(() => {
+    document.title = 'On joue ? · IozyTest'
+  }, [])
+
+  useEffect(() => {
     if (roomParam) return
     let cancelled = false
     loadQuestionBank().then((summary) => {
@@ -57,14 +61,14 @@ export default function HomePage() {
       // Banque injoignable à l'arrivée : on retente au clic.
       const summary = bank ?? (await loadQuestionBank())
       if (summary === null) {
-        toast.error('La banque de questions ne répond pas. Réessaie dans un instant.')
+        toast.error('La banque d’extraits ne répond pas. Réessaie dans un instant.')
         return
       }
       setBank(summary)
       const format = getFormat(formatId)
       const setup = buildQuickGame(summary, format.questionCount)
       if (!setup) {
-        toast.error('Aucune question dans la banque : ajoute des extraits dans l’éditeur.')
+        toast.error('Aucun extrait dans la banque : ajoute-en dans l’éditeur.')
         return
       }
       setGameState({
@@ -96,8 +100,8 @@ export default function HomePage() {
         formatId={formatId}
         onFormatChange={changeFormat}
         onQuickGame={() => ensureName('pour créer le salon', createRoom)}
+        aside={<PublicRooms />}
       />
-      <PublicRooms />
       {sheet}
     </>
   )

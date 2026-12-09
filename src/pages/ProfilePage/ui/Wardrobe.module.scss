@@ -1,7 +1,8 @@
 @use '../../../styles/breakpoints' as bp;
 
-// L'inventaire de la cabine. Raretés : commune en gris, rare en cyan, légendaire en ambre ;
-// le rose reste la couleur d'action (boutons, pièce choisie).
+// L'inventaire de la cabine. Raretés : commune en gris, rare en cyan, légendaire en ambre,
+// mythique au dégradé de la marque. Le rose reste aux boutons ; un choix est neutre
+// (surface 2, bordure forte, coche).
 
 .wardrobe {
   display: flex;
@@ -92,6 +93,12 @@
   margin-top: var(--space-2);
 }
 
+.packsNext {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
 .shards {
   display: flex;
   flex-direction: column;
@@ -143,16 +150,11 @@
 
 /* ---- Ce qui est porté, par case ---- */
 
+// Trois colonnes partout : en mobile aussi, les six cases restent en vue (3 × 2)
 .cats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
-
-  @media (max-width: #{bp.$bp-md - 1px}) {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
 }
 
 .cat {
@@ -180,12 +182,21 @@
   }
 
   &[aria-pressed='true'] {
-    border-color: var(--iozy-accent);
-    background: var(--accent-alpha-1);
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface2);
   }
 
-  @media (max-width: #{bp.$bp-md - 1px}) {
-    flex: none;
+  // Étroit : l'aperçu au-dessus du texte, pour tenir à trois de front
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    text-align: center;
+
+    .catText {
+      align-items: center;
+      width: 100%;
+    }
   }
 }
 
@@ -203,7 +214,7 @@
 .catIcon {
   display: grid;
   place-items: center;
-  color: var(--accent-text);
+  color: var(--text-secondary);
 }
 
 .catText {
@@ -304,8 +315,9 @@
   }
 
   &[aria-pressed='true'] {
-    border-color: var(--iozy-accent);
-    box-shadow: inset 0 0 0 1px var(--iozy-accent);
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface2);
+    box-shadow: inset 0 0 0 1px var(--iozy-line-strong);
   }
 }
 
@@ -330,8 +342,12 @@
   background: var(--iozy-surface2);
   overflow: hidden;
 
-  .tile[data-owned='false'] & > :first-child {
-    filter: grayscale(1) brightness(0.35);
+  // Pas encore tirée : la vignette garde ses couleurs, sous un voile léger et un cadenas
+  .tile[data-owned='false'] &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--iozy-bg) 22%, transparent);
   }
 }
 
@@ -354,6 +370,12 @@
 
 .notYet {
   position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-full);
   background: var(--iozy-bg);
@@ -370,12 +392,15 @@
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
+  z-index: 1;
+  border: 1px solid var(--iozy-line-strong);
   border-radius: var(--radius-full);
-  background: var(--iozy-accent);
-  color: var(--accent-ink);
+  background: var(--iozy-bg);
+  color: var(--text-primary);
 
   &[data-worn='true'] {
-    background: var(--success-color, var(--tone-green));
+    border-color: transparent;
+    background: var(--text-primary);
     color: var(--iozy-bg);
   }
 }
@@ -442,16 +467,57 @@
   gap: var(--space-2);
 }
 
+.titleChip {
+  min-height: var(--control-height);
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface2);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+}
+
+// Chances et doublons : repliés sous un (i)
 .odds {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  margin: 0;
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
 
-.oddsNote {
-  margin-left: auto;
+.oddsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm, 4px);
+  }
+}
+
+.oddsBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-2);
 }

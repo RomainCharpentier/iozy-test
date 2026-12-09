@@ -1,21 +1,25 @@
 import styles from '@/App.module.scss'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import {
   BrowserRouter,
   Routes,
   Route,
+  Link,
   Navigate,
   useLocation,
   useSearchParams,
 } from 'react-router-dom'
 import { Toaster } from 'sonner'
+import { MapPinOff } from 'lucide-react'
 import { GameProvider, useGameState } from '@/lib/game/GameContext'
 import { loadResume } from '@/lib/game/resume'
 import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
-import { LogoMark } from '@/components/common/Logo'
 import { AccountProvider } from '@/lib/account/GameAccount'
+import { useIsLightTheme } from '@/components/layout/ThemeButton'
+import EmptyState from '@/components/common/EmptyState'
+import ds from '@/styles/shared/DesignSystem.module.scss'
 
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
 const InvitePage = lazy(() => import('@/pages/InvitePage/InvitePage'))
@@ -54,21 +58,37 @@ function LegacyEditorImportRedirect() {
   return <Navigate to={`/editeur/importer${search}`} replace />
 }
 
-function GameOverlay() {
-  const isGamePage = useInGame()
-
-  if (!isGamePage) return null
-
+/** Une adresse inconnue le dit (UX-23), au lieu de renvoyer à l'accueil sans un mot. */
+function NotFoundPage() {
+  useEffect(() => {
+    document.title = 'Page introuvable · IozyTest'
+  }, [])
   return (
-    // Bandeau décoratif : la marque, pas « musique » (le jeu couvre aussi séries, films, jeux…)
-    <div className={styles.appOverlay} aria-hidden="true">
-      <div className={styles.appOverlayContent}>
-        <LogoMark size={22} />
-        <span>
-          iozy<span className={styles.appOverlayAccent}>test</span>
-        </span>
-      </div>
-    </div>
+    <EmptyState
+      icon={MapPinOff}
+      title="Cette page n’existe pas"
+      detail="L’adresse a peut-être changé, ou une lettre a glissé."
+      action={
+        <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>
+          Retour à l’accueil
+        </Link>
+      }
+    />
+  )
+}
+
+/** Les toasts suivent le thème de l'app ; leurs couleurs viennent de la charte
+ *  (styles/charte.css, « Toasts »). Posés sous l'en-tête, pas sur le compte (P1-5). */
+function AppToaster() {
+  const light = useIsLightTheme()
+  return (
+    <Toaster
+      theme={light ? 'light' : 'dark'}
+      position="top-right"
+      offset={{ top: 92, right: 24 }}
+      mobileOffset={{ top: 80, left: 12, right: 12 }}
+      closeButton
+    />
   )
 }
 
@@ -76,9 +96,8 @@ function App() {
   return (
     <GameProvider>
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
-        <Toaster position="top-right" richColors closeButton />
+        <AppToaster />
         <UpdateNotification />
-        <GameOverlay />
         {/* Qui est connecté (le compte du jeu), demandé une fois avant tout : son
             pseudo est le nom de joueur, son avatar celui des parties. */}
         <AccountProvider>
@@ -133,7 +152,7 @@ function App() {
                   <Route path="/packs/*" element={<Navigate to="/editeur" replace />} />
                   <Route path="/editor/import-video" element={<LegacyEditorImportRedirect />} />
                   <Route path="/settings" element={<Navigate to="/reglages" replace />} />
-                  <Route path="*" element={<Navigate to="/" replace />} />
+                  <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>
             </ErrorBoundary>

@@ -113,7 +113,7 @@ export default function CategorySelector({
           <span className={styles.errorIcon} style={{ fontSize: '1rem' }}>
             ⚠
           </span>
-          <span>Veuillez sélectionner au moins une catégorie</span>
+          <span>Choisis au moins une catégorie.</span>
         </div>
       )}
     </div>

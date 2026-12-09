@@ -32,6 +32,7 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
   const [originalCategoryName, setOriginalCategoryName] = useState<string>('')
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean
+    title?: string
     message: string
     onConfirm: () => void
   }>({
@@ -152,9 +153,7 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
           (c) => c.id === newId && c.id !== editingId
         )
         if (existingCategoryWithNewId) {
-          toast.error(
-            `Une catégorie avec l'ID "${newId}" existe déjà. Veuillez choisir un autre nom.`
-          )
+          toast.error(`Une catégorie avec l'ID "${newId}" existe déjà. Choisis un autre nom.`)
           return
         }
 
@@ -229,13 +228,17 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
         }
       }
 
-      let message = 'Êtes-vous sûr de vouloir supprimer cette catégorie ?'
-      if (questionsInCategory.length > 0) {
-        message = `Cette catégorie contient ${questionsInCategory.length} question${questionsInCategory.length > 1 ? 's' : ''}. La suppression supprimera également toutes les questions associées. Êtes-vous sûr de vouloir continuer ?`
-      }
+      const name = categories.find((c) => c.id === categoryId)?.name ?? categoryId
+      const n = questionsInCategory.length
+      // Ce qui est perdu, plutôt que « irréversible » (UX-14)
+      const message =
+        n > 0
+          ? `Elle contient ${n} question${n > 1 ? 's' : ''}, supprimée${n > 1 ? 's' : ''} avec elle.`
+          : 'Elle ne contient aucune question : seul le thème disparaît.'
 
       setConfirmDialog({
         isOpen: true,
+        title: `Supprimer la catégorie « ${name} » ?`,
         message,
         onConfirm: handleConfirm,
       })
@@ -300,9 +303,10 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
     <>
       <ConfirmDialog
         isOpen={confirmDialog.isOpen}
+        title={confirmDialog.title}
         message={confirmDialog.message}
         confirmText="Supprimer"
-        cancelText="Annuler"
+        cancelText="Garder"
         onConfirm={confirmDialog.onConfirm}
         onCancel={() => setConfirmDialog({ isOpen: false, message: '', onConfirm: () => {} })}
         variant="danger"
@@ -429,11 +433,7 @@ export default function CategoryManager({ onClose, onCategoriesChange }: Categor
                       type="submit"
                       className={styles.submitButton}
                       disabled={isSubmitting || !!errors.name || !!errors.emoji}
-                      title={
-                        errors.name || errors.emoji
-                          ? 'Veuillez corriger les erreurs dans le formulaire'
-                          : ''
-                      }
+                      title={errors.name || errors.emoji ? 'Corrige les erreurs du formulaire' : ''}
                     >
                       {isSubmitting ? (
                         <>

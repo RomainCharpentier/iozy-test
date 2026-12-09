@@ -96,6 +96,8 @@ describe('Profil', () => {
       if (url.endsWith('/api/account/me')) return reply(200, { account: null })
     })
     await renderProfile()
+    // Un seul mot pour le joueur sans compte : « Invité »
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Invité')
     expect(screen.getByTestId('profile-status').textContent).toMatch(/Invité/)
     expect(screen.queryByTestId('wardrobe')).toBeNull()
     expect(screen.queryByTestId('packs')).toBeNull()
@@ -120,7 +122,9 @@ describe('Profil', () => {
     fireEvent.change(pseudoInput(form), { target: { value: 'Léa' } })
     fireEvent.change(passwordInput(form), { target: { value: 'court' } })
     fireEvent.submit(form)
-    expect((await screen.findByTestId('account-error')).textContent).toMatch(/au moins 8/)
+    expect((await screen.findByTestId('account-error-password')).textContent).toMatch(/au moins 8/)
+    expect(passwordInput(form).getAttribute('aria-invalid')).toBe('true')
+    expect(passwordInput(form).getAttribute('aria-describedby')).toMatch(/profile-password-error/)
 
     fireEvent.change(passwordInput(form), { target: { value: 'motdepasse1' } })
     await act(async () => {
@@ -138,7 +142,7 @@ describe('Profil', () => {
     expect(screen.queryByTestId('account-form')).toBeNull()
   })
 
-  it('affiche l’erreur du serveur (pseudo pris) et vide le mot de passe', async () => {
+  it('pseudo pris : l’erreur sous le pseudo, le mot de passe gardé', async () => {
     mockServer((url) => {
       if (url.endsWith('/api/account/me')) return reply(200, { account: null })
       if (url.endsWith('/api/account/signup'))
@@ -151,8 +155,47 @@ describe('Profil', () => {
     await act(async () => {
       fireEvent.submit(form)
     })
-    expect((await screen.findByTestId('account-error')).textContent).toBe(
+    expect((await screen.findByTestId('account-error-pseudo')).textContent).toBe(
       'Ce pseudo est déjà pris.'
+    )
+    expect(pseudoInput(form).getAttribute('aria-invalid')).toBe('true')
+    expect(pseudoInput(form).getAttribute('aria-describedby')).toBe('profile-pseudo-error')
+    expect(screen.queryByTestId('account-error-password')).toBeNull()
+    expect(passwordInput(form).value).toBe('motdepasse1')
+  })
+
+  it('formulaire vide : toutes les erreurs d’un coup, chacune sous son champ', async () => {
+    mockServer((url) => {
+      if (url.endsWith('/api/account/me')) return reply(200, { account: null })
+    })
+    await renderProfile()
+    const form = screen.getByTestId('account-form')
+    fireEvent.change(pseudoInput(form), { target: { value: '' } })
+    fireEvent.submit(form)
+    expect((await screen.findByTestId('account-error-pseudo')).textContent).toMatch(/pseudo/)
+    expect(screen.getByTestId('account-error-password').textContent).toMatch(/au moins 8/)
+    // L'état choisi des onglets est neutre (pas la pastille rose du kit)
+    const chosen = screen.getByRole('tab', { name: 'Créer un compte' })
+    expect(chosen.getAttribute('aria-selected')).toBe('true')
+    expect(chosen.className).not.toMatch(/chipActive/)
+  })
+
+  it('connexion ratée : l’erreur sous le formulaire, le mot de passe vidé', async () => {
+    mockServer((url) => {
+      if (url.endsWith('/api/account/me')) return reply(200, { account: null })
+      if (url.endsWith('/api/account/login'))
+        return reply(401, { error: 'Pseudo ou mot de passe incorrect.' })
+    })
+    await renderProfile()
+    fireEvent.click(screen.getByRole('tab', { name: 'J’ai déjà un compte' }))
+    const form = screen.getByTestId('account-form')
+    fireEvent.change(pseudoInput(form), { target: { value: 'Léa' } })
+    fireEvent.change(passwordInput(form), { target: { value: 'motdepasse1' } })
+    await act(async () => {
+      fireEvent.submit(form)
+    })
+    expect((await screen.findByTestId('account-error')).textContent).toBe(
+      'Pseudo ou mot de passe incorrect.'
     )
     expect(passwordInput(form).value).toBe('')
   })
@@ -283,7 +326,10 @@ describe('Profil : la cabine', () => {
 
     // Pas encore tiré : il s'essaie, mais il manque des éclats ; rien ne part au compte
     const bgs = screen.getByRole('group', { name: 'Fond' })
-    fireEvent.click(within(bgs).getByRole('button', { name: 'Cyan, rare, pas encore tiré' }))
+    // Le nom lu commence par le texte visible : nom, rareté, prix, puis l'état
+    fireEvent.click(
+      within(bgs).getByRole('button', { name: 'Cyan, rare, 120 éclats, pas encore tiré' })
+    )
     expect(screen.getByRole('status').textContent).toMatch(/Essai : Cyan/)
     expect(screen.getByText(/Il te manque 70 éclats/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Revenir/ }))
@@ -319,10 +365,15 @@ describe('Profil : la cabine', () => {
     const cats = await screen.findByRole('group', { name: 'Pièces' })
     fireEvent.click(within(cats).getByRole('button', { name: /^Effet/ }))
     const effects = screen.getByRole('group', { name: 'Effet' })
-    expect(screen.getByText(/Mythique 1 %/)).toBeTruthy()
+    // Les chances sont repliées derrière « Chances et doublons »
+    const odds = screen.getByText('Chances et doublons').closest('details')!
+    expect(odds.open).toBe(false)
+    expect(within(odds).getByText(/Mythique 1 %/)).toBeTruthy()
 
     fireEvent.click(
-      within(effects).getByRole('button', { name: 'Prisme, mythique, pas encore tiré' })
+      within(effects).getByRole('button', {
+        name: 'Prisme, mythique, 1000 éclats, pas encore tiré',
+      })
     )
     expect(screen.getByRole('status').textContent).toMatch(/Essai : Prisme/)
     expect(patches(fetchMock)).toEqual([])
@@ -366,14 +417,12 @@ describe('Profil : la cabine', () => {
       look: { chibi: { avatar: 'groove', palette: 'origin' } },
     })
 
-    fireEvent.click(within(cats).getByRole('button', { name: /^Palette/ }))
-    const palettes = await screen.findByRole('group', { name: 'Palette' })
-    await waitFor(() =>
-      within(palettes).getByRole('button', { name: 'Lagon, commune, pas encore tiré' })
-    )
-    fireEvent.click(
-      within(palettes).getByRole('button', { name: 'Lagon, commune, pas encore tiré' })
-    )
+    fireEvent.click(within(cats).getByRole('button', { name: /^Skin/ }))
+    const palettes = await screen.findByRole('group', { name: 'Skin' })
+    await waitFor(() => screen.getByRole('heading', { name: /Skins de Groove/ }))
+    const lagon = 'Lagon, commune, 60 éclats, pas encore tiré'
+    await waitFor(() => within(palettes).getByRole('button', { name: lagon }))
+    fireEvent.click(within(palettes).getByRole('button', { name: lagon }))
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'L’avoir pour 60 éclats' }))
     })
@@ -425,7 +474,7 @@ describe('Profil : la cabine', () => {
     expect(within(dialog).queryByRole('button', { name: /Porter/ })).toBeNull()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Tout retourner' }))
     expect(within(dialog).getByText(/\+15 pour toi/)).toBeTruthy()
-    expect(within(dialog).getByText('Palette de Pulsar')).toBeTruthy()
+    expect(within(dialog).getByText('Skin de Pulsar')).toBeTruthy()
     expect(within(dialog).getByText('Effet')).toBeTruthy()
     expect(within(dialog).getByRole('button', { name: /Ouvrir le suivant \(1\)/ })).toBeTruthy()
 
@@ -434,6 +483,48 @@ describe('Profil : la cabine', () => {
     })
     await waitFor(() => expect(screen.queryByTestId('pack-opening')).toBeNull())
     expect(patches(fetchMock)).toEqual([{ look: { bg: 'cyan' } }])
+  })
+
+  it('fermer le paquet avant de l’ouvrir montre d’abord les pièces (déjà tirées)', async () => {
+    const PIECES = [
+      { slot: 'effect', id: 'halo', label: 'Halo', rarity: 'commune', isNew: false, shards: 15 },
+      { slot: 'bg', id: 'cyan', label: 'Cyan', rarity: 'rare', isNew: true, shards: 0 },
+    ]
+    serve(PROGRESS, (url, init) => {
+      if (url.endsWith('/api/account/packs/open') && init?.method === 'POST')
+        return reply(200, {
+          pieces: PIECES,
+          progress: { ...PROGRESS, packs: { earned: 3, opened: 2, available: 1 } },
+        })
+    })
+    await renderProfile()
+    await screen.findByTestId('packs')
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Ouvrir un paquet/ }))
+    })
+    const dialog = await screen.findByTestId('pack-opening')
+    expect(within(dialog).getByTestId('pack-seal')).toBeTruthy()
+
+    // Fermer sans toucher le paquet : la fenêtre reste, les cartes sont retournées
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Fermer' }))
+    expect(screen.getByTestId('pack-opening')).toBeTruthy()
+    expect(within(dialog).queryByTestId('pack-seal')).toBeNull()
+    expect(within(dialog).queryByRole('button', { name: 'Retourner la carte' })).toBeNull()
+    expect(within(dialog).getByRole('button', { name: 'Porter Cyan' })).toBeTruthy()
+
+    // Échap aussi : une fois tout vu, la fenêtre se ferme
+    fireEvent.keyDown(dialog, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByTestId('pack-opening')).toBeNull())
+  })
+
+  it('aucun paquet : pas de bouton grisé, le niveau qui en rapporte un', async () => {
+    serve({ ...PROGRESS, packs: { earned: 1, opened: 1, available: 0 } })
+    await renderProfile()
+    expect((await screen.findByTestId('packs')).textContent).toMatch(/Aucun paquet à ouvrir/)
+    expect(screen.queryByRole('button', { name: /Ouvrir un paquet/ })).toBeNull()
+    expect(screen.getByTestId('packs-next').textContent).toMatch(
+      /Prochain paquet au niveau 3 : encore 150 XP/
+    )
   })
 
   it('sans compte : l’invitation dit ce qu’un compte apporte', async () => {

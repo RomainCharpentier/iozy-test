@@ -2,7 +2,17 @@ import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Pencil, Plus, Search, Trash2, TriangleAlert, X } from 'lucide-react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Pencil,
+  Plus,
+  Search,
+  SearchX,
+  Trash2,
+  TriangleAlert,
+  X,
+} from 'lucide-react'
 import type { Category, Question, MediaType, CategoryInfo } from '@/types'
 import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/utils/youtube'
 import { formatTimecode, isValidStartTime } from '@/utils/timecode'
@@ -207,7 +217,7 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
       const errorMessage =
         error instanceof Error
           ? error.message.includes('Failed to fetch')
-            ? 'Erreur de connexion au serveur. Vérifiez votre connexion internet.'
+            ? 'Erreur de connexion au serveur. Vérifie ta connexion internet.'
             : error.message
           : 'Erreur inconnue lors de la suppression'
       toast.error(`Erreur lors de la suppression: ${errorMessage}`)
@@ -352,13 +362,11 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
 
             {filteredQuestions.length === 0 ? (
               <div className={styles.noQuestionsMessage}>
-                <span className={styles.noQuestionsIcon} style={{ fontSize: '48px' }}>
-                  🔍
-                </span>
+                <SearchX size={40} aria-hidden="true" className={styles.noQuestionsIcon} />
                 <p>Aucune question trouvée</p>
                 {debouncedSearchQuery && (
                   <p className={styles.noQuestionsHint}>
-                    Essayez de modifier votre recherche ou vos filtres
+                    Essaie une autre recherche ou un autre filtre.
                   </p>
                 )}
               </div>
@@ -482,10 +490,9 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
                       className={styles.paginationButton}
                       onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                       disabled={currentPage === 1}
-                      title="Page précédente"
-                      aria-label="Page précédente"
                     >
-                      <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>◀️</span> Précédent
+                      <ChevronLeft size={16} aria-hidden="true" />
+                      Précédent
                     </button>
                     <span className={styles.paginationInfo} aria-current="page">
                       Page {currentPage} sur {totalPages}
@@ -494,10 +501,9 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
                       className={styles.paginationButton}
                       onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
                       disabled={currentPage === totalPages}
-                      title="Page suivante"
-                      aria-label="Page suivante"
                     >
-                      Suivant <span style={{ marginLeft: '0.5rem', fontSize: '16px' }}>▶️</span>
+                      Suivant
+                      <ChevronRight size={16} aria-hidden="true" />
                     </button>
                   </div>
                 )}

@@ -1,12 +1,14 @@
 import styles from '@/pages/GamePage/ui/AnimatorPanel.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { useEffect, useRef } from 'react'
-import { Eye, Pause, Play, SkipForward } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, Eye, EyeOff, Pause, Play, SkipForward } from 'lucide-react'
 import type { AnimatorAnswer } from '@/pages/GamePage/useRoomControl'
+import type { Player } from '@/lib/game/types'
 import { fieldLabel } from '@/lib/questionFields'
 
 /**
- * L'hôte qui anime (DR-10) : il ne joue pas, il voit la réponse (lui seul), et pilote la
+ * L'hôte qui anime (DR-10) : il ne joue pas, il voit la réponse (lui seul, et cachée tant
+ * qu'il ne la demande pas : son écran peut être projeté, UX-3), qui a trouvé, et pilote la
  * manche — pause, révéler tout de suite, extrait suivant. Pas de lecteur : le son est
  * sur l'écran du salon ou sur les appareils des joueurs.
  */
@@ -18,8 +20,8 @@ export default function AnimatorPanel({
   waitingForGo,
   answer,
   revealedAnswer,
-  foundCount,
-  playerCount,
+  players,
+  foundIds,
   paused,
   onPause,
   onResume,
@@ -35,8 +37,10 @@ export default function AnimatorPanel({
   waitingForGo: boolean
   answer: AnimatorAnswer | null
   revealedAnswer?: string
-  foundCount: number
-  playerCount: number
+  /** Les joueurs classés (sans l'animateur) */
+  players: Player[]
+  /** Qui a trouvé l'extrait en cours */
+  foundIds: string[]
   paused: boolean
   onPause: () => void
   onResume: () => void
@@ -59,19 +63,38 @@ export default function AnimatorPanel({
   const current = answer?.questionIndex === questionIndex ? answer : null
   const shown = current?.answer ?? revealedAnswer
   const otherFields = Object.entries(current?.fields ?? {})
+  // Réponse cachée à chaque extrait, jusqu'à « Voir la réponse » ou la révélation
+  const [peekedIndex, setPeekedIndex] = useState<number | null>(null)
+  const visible = isRevealPhase || peekedIndex === questionIndex
+  const found = new Set(foundIds)
 
   return (
     <section className={styles.panel} aria-labelledby="animator-title">
-      <p className={styles.kicker}>
+      <h2 id="animator-title" className={styles.kicker}>
         Tu animes · extrait {questionIndex + 1} sur {totalQuestions}
-      </p>
-      <h2 id="animator-title" className={styles.answer}>
-        {shown ?? 'La réponse arrive avec l’extrait…'}
       </h2>
-      {current?.aliases && current.aliases.length > 0 && (
+      {!shown ? (
+        <p className={styles.answer}>La réponse arrive avec l’extrait…</p>
+      ) : visible ? (
+        <p className={styles.answer}>{shown}</p>
+      ) : (
+        <p className={styles.answerHidden}>Réponse cachée</p>
+      )}
+      {shown && !isRevealPhase && (
+        <button
+          type="button"
+          className={`${ds.btn} ${ds.btnSecondary}`}
+          aria-pressed={visible}
+          onClick={() => setPeekedIndex(visible ? null : questionIndex)}
+        >
+          {visible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+          {visible ? 'Cacher la réponse' : 'Voir la réponse'}
+        </button>
+      )}
+      {visible && current?.aliases && current.aliases.length > 0 && (
         <p className={styles.aliases}>Aussi accepté : {current.aliases.join(' · ')}</p>
       )}
-      {otherFields.length > 0 && (
+      {visible && otherFields.length > 0 && (
         <ul className={styles.fields}>
           {otherFields.map(([key, value]) => (
             <li key={key}>
@@ -87,8 +110,26 @@ export default function AnimatorPanel({
           ? 'Les joueurs chargent l’extrait…'
           : isRevealPhase
             ? `Révélation · ${Math.ceil(timeRemaining)} s`
-            : `${Math.ceil(timeRemaining)} s · ${foundCount} sur ${playerCount} ont trouvé`}
+            : `${Math.ceil(timeRemaining)} s · ${found.size} sur ${players.length} ${found.size > 1 ? 'ont' : 'a'} trouvé`}
       </p>
+      {players.length > 0 && (
+        <ul className={styles.players} aria-label="Les joueurs">
+          {players.map((player) => (
+            <li key={player.id} data-found={found.has(player.id) ? 'true' : undefined}>
+              <span className={styles.playerName}>{player.name}</span>
+              <span className={styles.playerState}>
+                {found.has(player.id) ? (
+                  <>
+                    <Check size={14} aria-hidden="true" />a trouvé
+                  </>
+                ) : (
+                  'cherche encore'
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className={styles.actions}>
         {paused ? (

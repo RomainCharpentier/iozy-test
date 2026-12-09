@@ -36,9 +36,12 @@
   }
 }
 
+// Choisie = neutre (surface 2, bordure forte, graisse, coche) : la carte « Rose » ne se
+// confond plus avec un bouton d'action ; le ton de l'équipe reste sur le point et le filet
 .mine {
-  background: var(--accent-alpha-1);
+  background: var(--iozy-surface2);
   border-color: var(--iozy-line-strong);
+  font-weight: var(--font-weight-bold, 700);
 }
 
 .name {
@@ -56,7 +59,24 @@
 }
 
 .members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
   font-size: var(--font-size-sm);
+  font-weight: 400;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
+}
+
+.member {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+// La tête du chibi : taille fixe, comme dans la liste des joueurs
+.head {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
 }

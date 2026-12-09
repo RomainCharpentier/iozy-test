@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { Flag, LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
+import { LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 
 interface GameTopBarProps {
@@ -18,6 +18,15 @@ interface GameTopBarProps {
   onToggleMute?: () => void
   /** Hôte seulement : met la partie en pause pour tous (F-05) */
   onPause?: () => void
+  /** Révélation : plus rien à faire, le chrono reste neutre (UX-10) */
+  isReveal?: boolean
+  /** Faux quand le cadran d'écoute montre déjà le chrono (P3-1) : la pastille n'est plus
+   *  que lue (les secondes du cadran ne le sont pas) */
+  showTimer?: boolean
+  /** Rapidité : points trouvés, crédités au score à la révélation (P2-9) */
+  pendingPoints?: number
+  /** Pause : la barre passe derrière le voile (UX-26) */
+  inert?: boolean
 }
 
 interface ActionButtonProps {
@@ -68,8 +77,8 @@ const formatTime = (seconds: number) => {
   return `${mins}:${secs.toString().padStart(2, '0')}`
 }
 
-// Seuils d'urgence du chrono (guess ET reveal, timeRemaining étant partagé entre les deux
-// phases) : au-delà de la couleur, le conteneur pulse sous le seuil critique (voir le CSS,
+// Seuils d'urgence du chrono pendant la devinette (au reveal, il reste neutre : plus rien à
+// faire) : au-delà de la couleur, le conteneur pulse sous le seuil critique (voir le CSS,
 // qui respecte prefers-reduced-motion).
 const TIMER_WARNING_THRESHOLD = 10
 const TIMER_DANGER_THRESHOLD = 5
@@ -91,6 +100,10 @@ export default function GameTopBar({
   muted = false,
   onToggleMute,
   onPause,
+  isReveal = false,
+  showTimer = true,
+  pendingPoints = 0,
+  inert,
 }: GameTopBarProps) {
   // Petit « +N » qui s'envole au-dessus du score à chaque gain de points. On compare au
   // score précédent plutôt que d'écouter un évènement dédié : ça marche quel que soit le
@@ -158,40 +171,39 @@ export default function GameTopBar({
           testId="pause-button"
         />
       )}
-      <ActionButton
-        icon={<LogOut size={17} />}
-        label="Quitter"
-        description={isGameEnded ? 'Quitter le salon' : 'Quitter la partie'}
-        onClick={() => {
-          soundManager.playClick()
-          onQuit()
-        }}
-        danger
-        testId="quit-button"
-      />
+      {/* Écran de fin : une seule sortie, « Quitter le salon » sous le podium (UX-11) */}
+      {!isGameEnded && (
+        <ActionButton
+          icon={<LogOut size={17} />}
+          label="Quitter"
+          description="Quitter la partie"
+          onClick={() => {
+            soundManager.playClick()
+            onQuit()
+          }}
+          danger
+          testId="quit-button"
+        />
+      )}
     </div>
   )
 
-  // Écran de fin : plus de chrono ni de score (affichés sur l'écran de fin), seulement les actions
+  // Écran de fin : « Partie terminée » est dit par le podium, la barre ne garde qu'Inviter
   if (isGameEnded) {
+    if (!inviteLink) return null
     return (
-      <div className={gameStyles.gameInterfaceHeader} data-testid="game-topbar">
-        <div className={gameStyles.gameInterfaceHeaderMain}>
-          <div className={gameStyles.gameInterfaceEndHeading}>
-            <Flag size={16} aria-hidden="true" />
-            <span className={gameStyles.gameInterfaceQuestion}>Partie terminée</span>
-            <span className={gameStyles.gameInterfaceTotal}>
-              {totalQuestions} question{totalQuestions > 1 ? 's' : ''}
-            </span>
-          </div>
-        </div>
+      <header
+        className={`${gameStyles.gameInterfaceHeader} ${gameStyles.gameInterfaceHeaderEnd}`}
+        data-testid="game-topbar"
+        inert={inert}
+      >
         {actions}
-      </div>
+      </header>
     )
   }
 
   return (
-    <div className={gameStyles.gameInterfaceHeader} data-testid="game-topbar">
+    <header className={gameStyles.gameInterfaceHeader} data-testid="game-topbar" inert={inert}>
       <div className={gameStyles.gameInterfaceHeaderMain}>
         <div className={gameStyles.gameInterfaceProgressSection}>
           <div className={gameStyles.gameInterfaceProgressHeader}>
@@ -227,7 +239,11 @@ export default function GameTopBar({
         </div>
         <div className={gameStyles.gameInterfaceMeta}>
           <div
-            className={`${gameStyles.gameInterfaceTimerSection} ${getTimerUrgencyClass(timeRemaining)}`}
+            className={
+              showTimer
+                ? `${gameStyles.gameInterfaceTimerSection} ${isReveal ? '' : getTimerUrgencyClass(timeRemaining)}`
+                : gameStyles.visuallyHidden
+            }
           >
             <div className={gameStyles.gameInterfaceTimerIcon} aria-hidden="true">
               <Timer size={16} />
@@ -237,6 +253,16 @@ export default function GameTopBar({
           <div className={gameStyles.gameInterfaceScoreSection}>
             <div className={gameStyles.gameInterfaceScoreLabel}>Score</div>
             <div className={gameStyles.gameInterfaceScoreValue}>{score}</div>
+            {pendingPoints > 0 && (
+              <div
+                className={gameStyles.gameInterfaceScorePending}
+                title={`+${pendingPoints} à la révélation`}
+                data-testid="score-pending"
+              >
+                +{pendingPoints}
+                <span className={gameStyles.visuallyHidden}> à la révélation</span>
+              </div>
+            )}
             <AnimatePresence>
               {scorePop && (
                 <motion.div
@@ -257,6 +283,6 @@ export default function GameTopBar({
         </div>
       </div>
       {actions}
-    </div>
+    </header>
   )
 }

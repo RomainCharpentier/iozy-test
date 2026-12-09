@@ -11,9 +11,12 @@ import { getSocket } from '@/utils/socket'
 export default function SoundCheckButton({
   roomCode,
   checked,
+  primary = false,
 }: {
   roomCode: string | null
   checked: boolean
+  /** Action principale de l'écran (salon de l'invité) tant que le son n'est pas testé */
+  primary?: boolean
 }) {
   const [played, setPlayed] = useState(false)
   const done = checked || played
@@ -21,7 +24,7 @@ export default function SoundCheckButton({
   return (
     <button
       type="button"
-      className={`${ds.btn} ${ds.btnSecondary}`}
+      className={`${ds.btn} ${primary && !done ? ds.btnPrimary : ds.btnSecondary}`}
       onClick={() => {
         soundManager.playSoundCheck()
         setPlayed(true)

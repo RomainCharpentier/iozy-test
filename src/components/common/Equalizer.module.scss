@@ -13,7 +13,7 @@
   border-radius: 999px;
   background: currentColor;
   transform-origin: center;
-  animation: bounce var(--duration-eq, 1.6s) ease-in-out infinite;
+  animation: eqPulse var(--duration-eq, 1.6s) var(--ease-out-soft) infinite;
 }
 
 .paused > span {
@@ -27,7 +27,7 @@
 }
 
 /* Défini ici : un module CSS renomme les animations qu'il cite. */
-@keyframes bounce {
+@keyframes eqPulse {
   0%,
   100% {
     transform: scaleY(0.35);

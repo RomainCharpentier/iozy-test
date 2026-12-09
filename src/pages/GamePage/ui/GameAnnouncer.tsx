@@ -1,5 +1,6 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useEffect, useRef, useState } from 'react'
+import { rankLabel } from '@/lib/game/podium'
 
 export type PlayerResult = 'correct' | 'incorrect' | 'none'
 
@@ -17,13 +18,15 @@ interface GameAnnouncerProps {
   correctAnswer?: string
   result: PlayerResult
   score: number
+  /** Rang final du joueur (1 = premier) ; absent : pas classé (animateur) */
+  rank?: number
   isGameEnded: boolean
 }
 
 const RESULT_TEXT: Record<PlayerResult, string> = {
-  correct: 'Votre réponse est correcte.',
-  incorrect: 'Votre réponse est incorrecte.',
-  none: 'Vous n’avez pas répondu.',
+  correct: 'Ta réponse est juste.',
+  incorrect: 'Ta réponse est fausse.',
+  none: 'Tu n’as pas répondu.',
 }
 
 /**
@@ -40,6 +43,7 @@ export default function GameAnnouncer({
   correctAnswer,
   result,
   score,
+  rank,
   isGameEnded,
 }: GameAnnouncerProps) {
   const [message, setMessage] = useState('')
@@ -73,8 +77,12 @@ export default function GameAnnouncer({
 
   useEffect(() => {
     if (!isGameEnded) return
-    announce(`end-${questionKey}`, `Partie terminée. Votre score : ${score} sur ${totalQuestions}.`)
-  }, [isGameEnded, questionKey, score, totalQuestions])
+    const pts = `${score} point${score > 1 ? 's' : ''}`
+    announce(
+      `end-${questionKey}`,
+      rank ? `Partie terminée. Tu finis ${rankLabel(rank)} avec ${pts}.` : 'Partie terminée.'
+    )
+  }, [isGameEnded, questionKey, score, rank])
 
   return (
     <div

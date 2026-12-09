@@ -5,6 +5,7 @@ import { pickPlayableStart, normalizeStartTime } from '@/utils/timecode'
 import { forceGenericIframeTitle, guardIframeTitle } from '@/utils/iframeTitle'
 import Soundwave from '@/components/media/Soundwave'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
+import { TriangleAlert } from 'lucide-react'
 
 // États du lecteur YouTube (YT.PlayerState)
 const YT_STATE = {
@@ -40,10 +41,10 @@ interface YouTubePlayerProps {
 function MediaUnavailable() {
   return (
     <div className={styles.mediaUnavailable} role="alert">
-      <span aria-hidden="true">⚠️</span>
+      <TriangleAlert size={28} aria-hidden="true" />
       <p>L’extrait ne peut pas être lu.</p>
       <p className={styles.mediaUnavailableHint}>
-        Vous pouvez quand même répondre, ou passer la question.
+        Tu peux quand même répondre, ou passer l’extrait.
       </p>
     </div>
   )

@@ -1,11 +1,11 @@
 /**
- * Réactions en direct et séries (« en feu ») : les annonces, la scène, la barre.
+ * Petit chat et séries (« en feu ») : les annonces, la scène, le fil.
  */
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { vi } from 'vitest'
 import Troupe from '@/pages/GamePage/ui/Troupe'
-import ReactionBar from '@/pages/GamePage/ui/ReactionBar'
-import { REACTIONS, isOnFire, reactionLabel, streakNews } from '@/lib/game/liveFeel'
+import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
+import { isOnFire, streakNews } from '@/lib/game/liveFeel'
 import type { Player } from '@/lib/game/types'
 
 const round = {
@@ -52,36 +52,54 @@ describe('Séries', () => {
   })
 })
 
-describe('Réactions', () => {
-  it('la réaction prend la bulle du personnage, le temps qu’elle dure', () => {
+describe('Chat', () => {
+  it('le message prend la bulle du personnage, le temps qu’il dure', () => {
     const players: Player[] = [{ id: 'lea', name: 'Léa', score: 0 }]
     const { rerender } = render(
       <Troupe
         players={players}
         questionIndex={0}
         {...round}
-        reactions={{ lea: { reaction: 'savais', seq: 1 } }}
+        bubbles={{ lea: { text: 'trop facile', seq: 1 } }}
       />
     )
-    expect(screen.getByText('Je le savais !')).toBeTruthy()
-    rerender(<Troupe players={players} questionIndex={0} {...round} reactions={{}} />)
-    expect(screen.queryByText('Je le savais !')).toBeNull()
+    expect(screen.getByText('trop facile')).toBeTruthy()
+    rerender(<Troupe players={players} questionIndex={0} {...round} bubbles={{}} />)
+    expect(screen.queryByText('trop facile')).toBeNull()
     expect(screen.getByText('Le Roi Lion')).toBeTruthy()
-    // Une réaction inconnue ne s'affiche pas
-    expect(reactionLabel('Naruto')).toBeNull()
   })
 
-  it('la barre propose les phrases toutes faites et annonce les séries', () => {
-    const onReact = vi.fn()
-    render(<ReactionBar onReact={onReact} news="Léa : 3 d’affilée, en feu (+15) !" />)
-    expect(screen.getAllByRole('button')).toHaveLength(REACTIONS.length)
-    fireEvent.click(screen.getByText('Trop facile !'))
-    expect(onReact).toHaveBeenCalledWith('facile')
-    expect(screen.getByRole('status').textContent).toMatch(/en feu/)
+  it('le fil montre les messages et les séries ; Entrée envoie et vide le champ', () => {
+    const onSend = vi.fn(() => true)
+    render(
+      <ChatPanel
+        messages={[
+          { seq: 1, playerId: 'lea', text: 'gg' },
+          { seq: 2, playerId: 'me', text: 'merci' },
+        ]}
+        nameOf={nameOf}
+        selfId="me"
+        onSend={onSend}
+        open
+        news="Léa : 3 d’affilée, en feu (+15) !"
+      />
+    )
+    const log = screen.getByRole('log')
+    expect(log.textContent).toContain('Léa gg')
+    expect(log.textContent).toContain('Toi merci')
+    expect(screen.getByTestId('streak-news').textContent).toMatch(/en feu/)
+    const input = screen.getByLabelText('Ton message') as HTMLInputElement
+    fireEvent.change(input, { target: { value: 'revanche ?' } })
+    fireEvent.submit(input.closest('form')!)
+    expect(onSend).toHaveBeenCalledWith('revanche ?')
+    expect(input.value).toBe('')
   })
 
-  it('juste après une réaction, les boutons attendent', () => {
-    render(<ReactionBar onReact={() => {}} coolingDown />)
-    for (const button of screen.getAllByRole('button')) expect(button).toHaveProperty('disabled', true)
+  it('fermé pendant qu’on devine : rien ne part', () => {
+    render(<ChatPanel messages={[]} nameOf={nameOf} onSend={() => true} open={false} />)
+    const input = screen.getByLabelText('Ton message') as HTMLInputElement
+    expect(input.disabled).toBe(true)
+    expect(input.placeholder).toBe('Le chat rouvre à la réponse')
+    expect(screen.getByRole('button', { name: 'Envoyer' })).toHaveProperty('disabled', true)
   })
 })

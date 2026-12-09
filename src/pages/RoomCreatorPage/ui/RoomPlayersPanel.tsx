@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
+import { VolumeX } from 'lucide-react'
 
 interface RoomPlayersPanelProps {
   players: Player[]
@@ -20,6 +21,8 @@ interface RoomPlayersPanelProps {
   onRemovePlayer?: (player: Player) => void
   /** Nombre d'équipes (N-04) ; 0 = chacun pour soi */
   teams?: number
+  /** Qui n'a pas testé son son : une ligne qui informe sans bloquer « Lancer » (UX-02) */
+  soundNote?: string | null
 }
 
 export default function RoomPlayersPanel({
@@ -31,6 +34,7 @@ export default function RoomPlayersPanel({
   roomCode = null,
   onRemovePlayer,
   teams = 0,
+  soundNote = null,
 }: RoomPlayersPanelProps) {
   const account = useAccount()
   const rename = useAccountRename()
@@ -58,6 +62,12 @@ export default function RoomPlayersPanel({
       />
 
       <PlayerList players={players} showSoundCheck onRemove={onRemovePlayer} />
+      {soundNote && (
+        <p className={styles.soundNote}>
+          <VolumeX size={16} aria-hidden="true" />
+          {soundNote}
+        </p>
+      )}
       {roomCode && teams > 0 && (
         <TeamPicker roomCode={roomCode} count={teams} players={players} selfId={getPlayerId()} />
       )}
@@ -69,7 +79,7 @@ export default function RoomPlayersPanel({
       {/* Avec un compte, le nom est son pseudo : le changer ici change le compte. */}
       <div className={styles.field}>
         <label className={styles.label} htmlFor="room-player-name">
-          {account ? 'Ton pseudo' : 'Votre nom'}
+          {account ? 'Ton pseudo' : 'Ton nom'}
           {currentPlayerName ? ` (actuellement ${currentPlayerName})` : ''}
         </label>
         <div className={styles.inputRow}>
@@ -78,7 +88,7 @@ export default function RoomPlayersPanel({
             type="text"
             value={playerName}
             onChange={(e) => onPlayerNameChange(e.target.value)}
-            placeholder={currentPlayerName || 'Entrez votre nom'}
+            placeholder={currentPlayerName || 'Ton nom'}
             maxLength={20}
             className={ds.input}
             onKeyDown={(e) => {

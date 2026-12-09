@@ -1,26 +1,14 @@
 /**
- * Réactions en direct et séries (« en feu ») : les mêmes valeurs que le serveur
- * (`server/domain/reactions.js`, `server/domain/streak.js`).
+ * Petit chat de partie et séries (« en feu ») : les mêmes valeurs que le serveur
+ * (`server/domain/chat.js`, `server/domain/streak.js`).
  */
 
-export type ReactionId = 'facile' | 'savais' | 'quoi' | 'presque' | 'bravo' | 'rire'
-
-export const REACTIONS: { id: ReactionId; label: string }[] = [
-  { id: 'facile', label: 'Trop facile !' },
-  { id: 'savais', label: 'Je le savais !' },
-  { id: 'presque', label: 'Presque !' },
-  { id: 'quoi', label: 'Hein ?!' },
-  { id: 'bravo', label: 'Bien joué !' },
-  { id: 'rire', label: 'Ha ha !' },
-]
-
-export const REACTION_COOLDOWN_MS = 1200
-/** Le temps que la bulle reste au-dessus du personnage */
-export const REACTION_SHOW_MS = 2600
-
-export function reactionLabel(id: string): string | null {
-  return REACTIONS.find((r) => r.id === id)?.label ?? null
-}
+export const CHAT_MAX_LENGTH = 80
+export const CHAT_COOLDOWN_MS = 1200
+/** Le temps que le message reste en bulle au-dessus du personnage */
+export const CHAT_BUBBLE_MS = 4000
+/** Messages gardés dans le fil */
+export const CHAT_LOG_MAX = 40
 
 /** Extraits trouvés d'affilée pour être « en feu » */
 export const STREAK_FIRE = 3

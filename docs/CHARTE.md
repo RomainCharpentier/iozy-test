@@ -38,6 +38,7 @@ Règles :
 
 - **Une seule couleur d'action.** Les boutons secondaires, la barre du haut de la partie et « Passer » restent neutres (surface + ligne).
 - Les tons (`--tone-cyan`, `--tone-violet`…) servent aux thèmes et aux états, jamais à un deuxième bouton principal.
+- **Choisi = neutre, action = rose.** Un état choisi (segment, onglet, carte de format, chip, tuile) prend la surface 2 et la ligne forte (`--iozy-surface2`, `--iozy-line-strong`), avec une graisse ou une coche, jamais l'aplat ni la bordure rose (`ds.chipActive` le fait). Le rose reste au bouton principal, au score et au focus.
 - **Pas de couleur en dur** dans les composants : toujours un jeton (voir `src/CLAUDE.md`, « Charte »).
 
 ## Fond

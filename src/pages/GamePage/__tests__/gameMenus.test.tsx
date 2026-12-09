@@ -145,7 +145,7 @@ describe('Barre du haut', () => {
     expect(screen.getByTestId('mute-button').getAttribute('aria-label')).toBe('Rétablir le son')
   })
 
-  it('écran de fin : seulement Inviter et Quitter', () => {
+  it('écran de fin : seulement Inviter (la sortie est sous le podium)', () => {
     render(
       <GameTopBar
         currentQuestionIndex={4}
@@ -159,9 +159,9 @@ describe('Barre du haut', () => {
       />
     )
     expect(screen.getByTestId('invite-button')).toBeTruthy()
-    expect(screen.getByTestId('quit-button')).toBeTruthy()
+    expect(screen.queryByTestId('quit-button')).toBeNull()
     expect(screen.queryByTestId('mute-button')).toBeNull()
-    expect(screen.getAllByRole('button')).toHaveLength(2)
+    expect(screen.getAllByRole('button')).toHaveLength(1)
   })
 
   it('Inviter copie le lien et affiche un toast', async () => {
@@ -249,6 +249,35 @@ describe('Barre du haut', () => {
     expect(timerSection()?.className).toContain(gameStyles.gameInterfaceTimerSectionDanger)
   })
 
+  it('chrono : neutre pendant la révélation, plus rien à faire', () => {
+    const { container } = render(
+      <GameTopBar
+        currentQuestionIndex={0}
+        totalQuestions={5}
+        timeRemaining={3}
+        score={0}
+        isReveal
+        onQuit={() => {}}
+      />
+    )
+    const timer = container.querySelector(`.${gameStyles.gameInterfaceTimerSection}`)
+    expect(timer?.className).not.toContain(gameStyles.gameInterfaceTimerSectionDanger)
+  })
+
+  it('rapidité : les points trouvés attendent la révélation à côté du score', () => {
+    render(
+      <GameTopBar
+        currentQuestionIndex={0}
+        totalQuestions={5}
+        timeRemaining={10}
+        score={0}
+        pendingPoints={109}
+        onQuit={() => {}}
+      />
+    )
+    expect(screen.getByTestId('score-pending').textContent).toBe('+109 à la révélation')
+  })
+
   it('score : un « +N » apparaît quand le score augmente', () => {
     const { rerender } = render(
       <GameTopBar
@@ -309,7 +338,7 @@ describe('Confirmation de sortie', () => {
 
     const dialog = screen.getByRole('dialog')
     expect(dialog.textContent).toContain('Quitter la partie ?')
-    expect(dialog.textContent).toContain("Vous ne pourrez revenir qu'avec le lien du salon.")
+    expect(dialog.textContent).toContain("Tu ne pourras revenir qu'avec le lien du salon.")
     expect(dialog.textContent).not.toContain("L'hôte sera transmis")
     expect(onLeaveRoom).not.toHaveBeenCalled()
     expect(onEndGame).not.toHaveBeenCalled()
@@ -344,9 +373,9 @@ describe('Confirmation de sortie', () => {
   })
 
   it('texte du message selon le rôle', () => {
-    expect(getQuitConfirmMessage(false)).toBe("Vous ne pourrez revenir qu'avec le lien du salon.")
+    expect(getQuitConfirmMessage(false)).toBe("Tu ne pourras revenir qu'avec le lien du salon.")
     expect(getQuitConfirmMessage(true)).toBe(
-      "Vous ne pourrez revenir qu'avec le lien du salon. L'hôte sera transmis à un autre joueur."
+      "Tu ne pourras revenir qu'avec le lien du salon. L'hôte sera transmis à un autre joueur."
     )
   })
 })
@@ -523,7 +552,7 @@ describe('Bouton Passer', () => {
 
   it('champ : combobox accessible, suggestions en listbox reliées au champ', () => {
     renderInput({ value: 'Nar', suggestionPool: ['Naruto', 'Nana'] })
-    const field = screen.getByRole('combobox', { name: 'Votre réponse' })
+    const field = screen.getByRole('combobox', { name: 'Ta réponse' })
     const listbox = screen.getByRole('listbox')
     expect(field.getAttribute('aria-controls')).toBe(listbox.id)
     expect(field.getAttribute('aria-expanded')).toBe('true')
@@ -736,8 +765,9 @@ describe('Écran de fin : le podium', () => {
     ])
     expect(screen.getByRole('heading', { name: 'Personne n’a marqué' })).toBeTruthy()
     expect(screen.queryByRole('list', { name: 'Podium' })).toBeNull()
-    expect(
-      screen.getByRole('list', { name: 'Suite du classement' }).querySelectorAll('li')
-    ).toHaveLength(2)
+    const rest = screen.getByRole('list', { name: 'Suite du classement' })
+    expect(rest.querySelectorAll('li')).toHaveLength(2)
+    // À zéro partout, pas de « 1er »
+    expect(rest.textContent).not.toContain('1er')
   })
 })

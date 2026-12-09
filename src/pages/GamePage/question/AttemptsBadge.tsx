@@ -1,10 +1,10 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
-import { MAX_ATTEMPTS } from '@/lib/game/rules'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
 /**
- * Règle « rapidité » (A-01) : où en est une cible (titre ou champ). Trois pastilles pour
- * les essais restants, « … » pendant le jugement, « ✓ +114 » une fois trouvée.
+ * Règle « rapidité » (A-01) : où en est une cible (titre ou champ). « 3 essais » restants
+ * (des pastilles se lisaient comme un chargement, UX-8), « … » pendant le jugement,
+ * « ✓ +114 » une fois trouvée.
  */
 export default function AttemptsBadge({
   target,
@@ -33,22 +33,21 @@ export default function AttemptsBadge({
       data-testid="attempts-left"
       data-left={left}
     >
-      {pending
-        ? '…'
-        : left === 0
-          ? 'Plus d’essai'
-          : Array.from({ length: target.max ?? MAX_ATTEMPTS }, (_, i) => (
-              <span
-                key={i}
-                aria-hidden="true"
-                className={`${styles.attemptDot} ${i < left ? styles.attemptDotLeft : ''}`}
-              />
-            ))}
-      <span className={styles.visuallyHidden}>
-        {left === 0
-          ? 'Plus d’essai.'
-          : `${left} essai${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''}.`}
-      </span>
+      {pending ? (
+        <>
+          <span aria-hidden="true">…</span>
+          <span className={styles.visuallyHidden}>
+            {left} essai{left > 1 ? 's' : ''} restant{left > 1 ? 's' : ''}.
+          </span>
+        </>
+      ) : left === 0 ? (
+        'Plus d’essai'
+      ) : (
+        <>
+          {left} essai{left > 1 ? 's' : ''}
+          <span className={styles.visuallyHidden}> restant{left > 1 ? 's' : ''}</span>
+        </>
+      )}
     </span>
   )
 }

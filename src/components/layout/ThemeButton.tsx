@@ -16,13 +16,18 @@ function isLightTheme(): boolean {
   return document.documentElement.classList.contains('light-theme')
 }
 
+/** Le thème courant de l'app (classe de <html>), pour qui doit le suivre : les toasts. */
+export function useIsLightTheme(): boolean {
+  return useSyncExternalStore(subscribe, isLightTheme, () => false)
+}
+
 /**
  * Clair ou sombre, en un clic, depuis l'en-tête (le thème se change selon la
  * lumière de la pièce, pas une fois pour toutes dans les réglages).
  * L'icône montre le mode COURANT ; le nom accessible dit l'ACTION.
  */
 export default function ThemeButton() {
-  const light = useSyncExternalStore(subscribe, isLightTheme, () => false)
+  const light = useIsLightTheme()
   const action = light ? 'Passer en thème sombre' : 'Passer en thème clair'
   const Icon = light ? Sun : Moon
 

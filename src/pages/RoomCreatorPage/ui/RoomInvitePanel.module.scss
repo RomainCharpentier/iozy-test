@@ -8,12 +8,10 @@
   text-align: center;
 }
 
-.title {
-  align-self: flex-start;
-  margin: 0;
-  font-size: var(--font-size-lg);
-  font-weight: 800;
-  color: var(--text-color);
+/* Même titre que « Joueurs » et « La partie » (SectionHeader), aligné à gauche */
+.header {
+  align-self: stretch;
+  text-align: left;
 }
 
 .codeLabel {
@@ -25,7 +23,7 @@
   color: var(--text-secondary);
 }
 
-/* Lisible de loin (UX-02) : grand, chasse fixe, accent */
+/* Lisible de loin (UX-02) : grand, chasse fixe ; en encre, le rose reste aux actions */
 .code {
   margin: 0;
   font-family: var(--font-family-mono);
@@ -33,7 +31,7 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
-  color: var(--accent-text);
+  color: var(--text-primary);
 }
 
 .hint {
@@ -47,4 +45,63 @@
   box-sizing: border-box;
   font-size: 0.75rem;
   color: var(--text-secondary);
+}
+
+/* Le QR en grand (UX-19) : plein écran, lisible depuis le canapé ; Échap ferme */
+.qrOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--iozy-bg);
+}
+
+.qrDialog {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal) + 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  text-align: center;
+
+  > span svg {
+    width: min(70vmin, 480px);
+    height: auto;
+  }
+}
+
+.qrTitle {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.qrCode {
+  font-family: var(--font-family-mono);
+  letter-spacing: 0.14em;
+}
+
+.qrClose {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--iozy-line);
+  border-radius: 50%;
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
 }

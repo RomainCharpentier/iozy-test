@@ -138,6 +138,7 @@ export function useRoomSocketJoin(
       room: { players?: Player[]; phase?: string; settings?: RoomSettings }
       sessionToken?: string
     }) => {
+      joined = true
       if (room.settings) setSettings(room.settings)
       setSessionToken(roomCode, sessionToken)
       // Room active : sera réintégrée automatiquement après une reconnexion
@@ -184,8 +185,11 @@ export function useRoomSocketJoin(
       joinTimeoutsRef.push(timeoutId)
     }
 
+    // Une jonction a abouti : un refus de session qui arrive ensuite vient d'un doublon
+    let joined = false
     const handleError = ({ code, message }: { code: string; message: string }) => {
       if (code === 'GAME_ALREADY_STARTED') return
+      if (code === 'INVALID_SESSION' && joined) return
       callbacksRef.current.onError?.(code, message)
     }
 
@@ -196,16 +200,23 @@ export function useRoomSocketJoin(
     socket.on('error', handleError)
 
     // La reconnexion (room:rejoin) est gérée de façon centralisée dans utils/socket.ts
-    socket.emit('room:join', {
-      roomCode,
-      playerId,
-      playerName: trimmedName,
-      playerAvatar: getLocalPlayerAvatar(),
-      sessionToken: getSessionToken(roomCode),
-      deviceSecret: getDeviceSecret(),
-    })
+    const join = () =>
+      socket.emit('room:join', {
+        roomCode,
+        playerId,
+        playerName: trimmedName,
+        playerAvatar: getLocalPlayerAvatar(),
+        sessionToken: getSessionToken(roomCode),
+        deviceSecret: getDeviceSecret(),
+      })
+    // Pas encore connecté : attendre la connexion plutôt que mettre l'envoi en file. Un
+    // envoi en file survit au nettoyage de l'effet (double effet de StrictMode, nom changé) :
+    // les deux room:join partaient ensemble, le second sans jeton, d'où un faux INVALID_SESSION.
+    if (socket.connected) join()
+    else socket.once('connect', join)
 
     return () => {
+      socket.off('connect', join)
       joinTimeoutsRef.forEach((id) => clearTimeout(id))
       socket.off('room:joined', handleRoomJoined)
       socket.off('room:rejoined', handleRoomJoined)
@@ -289,9 +300,7 @@ export function useRoomSocketCreate(
 
       const handleConnectError = () => {
         setIsConnecting(false)
-        setError(
-          'Impossible de se connecter au serveur. Assurez-vous que le serveur backend est démarré (port 3001).'
-        )
+        setError('Impossible de joindre le jeu. Vérifie ta connexion.')
       }
 
       const handleRoomCreated = ({
@@ -352,13 +361,13 @@ export function useRoomSocketCreate(
           setError('Ce salon n’existe plus. Retourne à l’accueil pour en ouvrir un autre.')
         } else if (code === 'ROOM_NOT_FOUND' && roomCodeRef.current) {
           setError(
-            'Le salon a été perdu (connexion interrompue). Cliquez sur Retour et recréez un salon.'
+            'Le salon a été perdu (connexion coupée). Reviens à l’accueil pour en ouvrir un autre.'
           )
           clearCurrentRoom(roomCodeRef.current)
           roomCodeRef.current = null
           setRoomCode(null)
         } else {
-          setError(`Erreur: ${message}`)
+          setError(message || 'Impossible de joindre le jeu. Vérifie ta connexion.')
         }
         setIsConnecting(false)
         callbacksRef.current.onError?.(code, message)
@@ -381,10 +390,7 @@ export function useRoomSocketCreate(
       timeoutId = window.setTimeout(() => {
         if (!roomCodeRef.current) {
           // Mise à jour fonctionnelle : ne pas écraser une erreur déjà affichée
-          setError(
-            (prev) =>
-              prev ?? 'Le serveur ne répond pas. Vérifiez que le serveur backend est démarré.'
-          )
+          setError((prev) => prev ?? 'Le jeu ne répond pas. Vérifie ta connexion, puis réessaie.')
           setIsConnecting(false)
         }
       }, TIMING.CONNECTION_TIMEOUT)
@@ -401,7 +407,7 @@ export function useRoomSocketCreate(
         // On quitte uniquement au démontage (voir effet ci-dessous).
       }
     } catch {
-      setError('Erreur lors de la connexion au serveur.')
+      setError('Impossible de joindre le jeu. Vérifie ta connexion.')
       setIsConnecting(false)
     }
   }, [enabled, categories, playerName, timeLimit, callbacksRef, existingRoomCode])

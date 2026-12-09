@@ -93,6 +93,11 @@
   padding-inline: var(--space-2);
 }
 
+// Supprimer, à part du menu de rôle (P2-20) : un écart avant la corbeille
+.danger {
+  margin-left: var(--space-3);
+}
+
 .danger:not(:disabled):hover {
   color: var(--error-text);
 }

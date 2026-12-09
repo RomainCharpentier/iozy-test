@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { AlertTriangle, Info, X } from 'lucide-react'
 import styles from '@/components/common/ConfirmDialog.module.scss'
 import * as Dialog from '@radix-ui/react-dialog'
 
@@ -10,6 +10,9 @@ interface ConfirmDialogProps {
   cancelText?: string
   onConfirm: () => void
   onCancel: () => void
+  /** `danger` (défaut) pour toute action destructive : une seule couleur, celle de l'erreur.
+   *  `warning` est gardé pour les anciens appels et se dessine comme `danger`.
+   *  `info` pour une confirmation sans perte (bouton d'action rose). */
   variant?: 'danger' | 'warning' | 'info'
 }
 
@@ -23,6 +26,8 @@ export default function ConfirmDialog({
   onCancel,
   variant = 'danger',
 }: ConfirmDialogProps) {
+  const tone = variant === 'info' ? 'Info' : 'Danger'
+  const Icon = tone === 'Info' ? Info : AlertTriangle
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onCancel()}>
       <Dialog.Portal>
@@ -41,11 +46,8 @@ export default function ConfirmDialog({
             </Dialog.Close>
           </div>
           <div className={styles.body}>
-            <div
-              className={`${styles.icon} ${styles[`icon${variant.charAt(0).toUpperCase() + variant.slice(1)}`]}`}
-              style={{ fontSize: '48px' }}
-            >
-              {variant === 'danger' ? '⚠️' : variant === 'warning' ? '⚠️' : 'ℹ️'}
+            <div className={`${styles.icon} ${styles[`icon${tone}`]}`} aria-hidden="true">
+              <Icon size={28} />
             </div>
             <Dialog.Description className={styles.message}>{message}</Dialog.Description>
           </div>
@@ -62,7 +64,7 @@ export default function ConfirmDialog({
             <Dialog.Close asChild>
               <button
                 type="button"
-                className={`${styles.button} ${styles.buttonConfirm} ${styles[`button${variant.charAt(0).toUpperCase() + variant.slice(1)}`]}`}
+                className={`${styles.button} ${styles[`button${tone}`]}`}
                 onClick={onConfirm}
               >
                 {confirmText}

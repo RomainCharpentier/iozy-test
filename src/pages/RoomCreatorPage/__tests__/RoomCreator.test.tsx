@@ -132,10 +132,7 @@ describe('RoomCreator', () => {
       handlers.error({ code: 'NO_QUESTIONS', message: 'Aucune question disponible' })
     })
 
-    expect(toastError).toHaveBeenCalledWith(
-      'Erreur : Aucune question disponible',
-      expect.anything()
-    )
+    expect(toastError).toHaveBeenCalledWith('Aucune question disponible')
     expect(
       (screen.getByRole('button', { name: /Lancer la partie/ }) as HTMLButtonElement).disabled
     ).toBe(false)
@@ -145,7 +142,7 @@ describe('RoomCreator', () => {
     getQuestionsForCategories.mockResolvedValue([])
     renderCreator()
     const start = await screen.findByRole('button', { name: /Lancer la partie/ })
-    await waitFor(() => expect(screen.getByText('Aucune question disponible')).toBeTruthy())
+    await waitFor(() => expect(screen.getByText('Aucun extrait disponible')).toBeTruthy())
     expect((start as HTMLButtonElement).disabled).toBe(true)
 
     await act(async () => {
@@ -244,6 +241,10 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     )
     const films = await screen.findByRole('button', { name: /Films/ })
     expect(films.getAttribute('aria-pressed')).toBe('true')
+    // Tous les thèmes cochés : le résumé ne les énumère pas (P3-7)
+    await waitFor(() =>
+      expect(screen.getByTestId('game-summary').textContent ?? '').toContain('tous les thèmes')
+    )
     // Les thèmes sans question ne sont pas proposés
     expect(screen.queryByRole('button', { name: /Chansons/ })).toBeNull()
 
@@ -252,7 +253,7 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     expect(films.getAttribute('aria-pressed')).toBe('false')
 
     const start = screen.getByRole('button', { name: /Lancer la partie/ })
-    await waitFor(() => expect(screen.getByText(/2 questions disponibles/)).toBeTruthy())
+    await waitFor(() => expect(screen.getByText(/2 extraits disponibles/)).toBeTruthy())
     await act(async () => {
       fireEvent.click(start)
     })
@@ -282,11 +283,27 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
 })
 
 describe('RoomCreator : salon en trois colonnes (UX-02)', () => {
-  it('montre le code, le QR et le lien d’invitation', async () => {
+  it('montre le code une seule fois, le QR et le lien d’invitation', async () => {
     renderCreator()
-    expect(await screen.findByRole('heading', { name: 'Inviter' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Ton salon' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Inviter' })).toBeTruthy()
     expect(screen.getByRole('img', { name: /QR code/ })).toBeTruthy()
     expect(screen.getByLabelText(/Code du salon : A B C 1 2 3/)).toBeTruthy()
+    expect(screen.getAllByText('ABC123')).toHaveLength(1)
+  })
+
+  it('le QR s’affiche en grand, Échap le ferme', async () => {
+    renderCreator()
+    fireEvent.click(await screen.findByRole('button', { name: 'Afficher le QR en grand' }))
+    const dialog = await screen.findByRole('dialog')
+    expect(dialog.textContent).toContain('ABC123')
+    fireEvent.keyDown(dialog, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  it('écran de salon : l’adresse à ouvrir sur la télé est écrite en clair', async () => {
+    renderCreator()
+    expect((await screen.findByTestId('screen-url')).textContent).toMatch(/\/ecran$/)
   })
 
   it('retirer un joueur : confirmation puis room:kick', async () => {
@@ -313,9 +330,24 @@ describe('RoomCreator : places, arrivées et essais', () => {
       | Record<string, unknown>
       | undefined
 
+  const openRules = async () =>
+    fireEvent.click(await screen.findByRole('button', { name: 'Modifier les règles' }))
+
+  it('les réglages moins fréquents sont repliés, en quatre groupes titrés', async () => {
+    renderCreator()
+    await openRules()
+    expect(screen.queryByTestId('room-places')).toBeTruthy()
+    for (const title of ['Partie', 'Règles', 'Salon', 'Toi']) {
+      expect(screen.getByRole('group', { name: title })).toBeTruthy()
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Modifier les règles' }))
+    expect(screen.queryByTestId('room-places')).toBeNull()
+  })
+
   it('envoie les places, les arrivées en pleine partie et le nombre d’essais', async () => {
     renderCreator()
-    fireEvent.click(await screen.findByTestId('places-8'))
+    await openRules()
+    fireEvent.change(screen.getByTestId('room-places'), { target: { value: '8' } })
     fireEvent.click(screen.getByTestId('room-late-join'))
     fireEvent.click(screen.getByTestId('attempts-5'))
     await waitFor(() =>
@@ -330,8 +362,55 @@ describe('RoomCreator : places, arrivées et essais', () => {
 
   it('moins de places que de joueurs : personne n’est renvoyé, on le dit', async () => {
     renderCreator()
+    await openRules()
     // Deux joueurs dans le salon : 4 places suffisent, aucune note
-    fireEvent.click(await screen.findByTestId('places-4'))
+    fireEvent.change(screen.getByTestId('room-places'), { target: { value: '4' } })
     expect(screen.queryByTestId('room-places-note')).toBeNull()
+  })
+
+  it('les flèches changent le choix dans un groupe radio, un seul arrêt de tabulation', async () => {
+    renderCreator()
+    await openRules()
+    const speed = screen.getByRole('radio', { name: 'Rapidité' })
+    const classic = screen.getByRole('radio', { name: 'Classique' })
+    expect(speed.tabIndex).toBe(0)
+    expect(classic.tabIndex).toBe(-1)
+    speed.focus()
+    fireEvent.keyDown(speed, { key: 'ArrowRight' })
+    await waitFor(() =>
+      expect(screen.getByRole('radio', { name: 'Classique' }).getAttribute('aria-checked')).toBe(
+        'true'
+      )
+    )
+  })
+})
+
+describe('RoomCreator : formats', () => {
+  const MANY = Array.from({ length: 40 }, (_, i) => ({ id: `q${i}`, answer: `A${i}` }))
+
+  it('le format se lit dans les valeurs, les curseurs n’apparaissent qu’en « Perso »', async () => {
+    getQuestionsForCategories.mockResolvedValue(MANY)
+    render(
+      <RoomCreator
+        categories={['anime']}
+        playerName="Hôte"
+        initialQuestionCount={10}
+        initialTimeLimit={20}
+        onRoomCreated={vi.fn()}
+        onBack={vi.fn()}
+      />
+    )
+    const soiree = await screen.findByRole('radio', { name: 'Soirée' })
+    await waitFor(() => expect(soiree.getAttribute('aria-checked')).toBe('true'))
+    expect(screen.queryByLabelText('Nombre d’extraits')).toBeNull()
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Express' }))
+    await waitFor(() =>
+      expect(screen.getByTestId('game-summary').textContent ?? '').toContain('5 extraits')
+    )
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Perso' }))
+    expect(screen.getByLabelText('Nombre d’extraits')).toBeTruthy()
+    expect(screen.getByLabelText('Chrono par extrait')).toBeTruthy()
   })
 })

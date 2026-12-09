@@ -1,57 +1,22 @@
-/* « On joue ? » : le texte et les actions à gauche, la marque qui respire à
-   droite (en haut sur mobile). Les lueurs du fond sont globales
+/* « On joue ? » : le texte et les actions à gauche, les parties publiques à
+   droite (dessous sur mobile). Les lueurs du fond sont globales
    (styles/charte.css) ; ici, rien que des surfaces calmes et une seule
    couleur d'action, le rose. */
 
 .home {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  grid-template-areas: 'hero stage';
+  grid-template-areas: 'hero aside';
   align-items: center;
   gap: 2rem;
   min-height: min(70vh, 640px);
   padding: 2rem 0 3rem;
 }
 
-/* ---- La marque dans ses anneaux ---- */
-.stage {
-  grid-area: stage;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
-  width: min(100%, 22rem);
-  justify-self: center;
-  animation: pop var(--duration-pop) var(--ease-out-soft) both;
-}
-
-.ringOuter,
-.ringInner {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid var(--iozy-line);
-}
-
-.ringOuter {
-  inset: 0;
-  background: radial-gradient(circle, var(--glow-1), transparent 68%);
-  animation: breathe 3.2s ease-in-out infinite;
-}
-
-.ringInner {
-  inset: 22%;
-}
-
-.tile {
-  position: relative;
-  display: flex;
-  border-radius: 28px;
-  box-shadow: var(--iozy-shadow-accent);
-
-  svg {
-    display: block;
-  }
+/* ---- À droite : les parties publiques, à la place de l'ancien décor ---- */
+.aside {
+  grid-area: aside;
+  min-width: 0;
 }
 
 /* ---- Le texte et les actions ---- */
@@ -254,6 +219,9 @@
 
 .joinInput::placeholder {
   font-weight: 600;
+  // « Code à 6 lettres » se lit comme une consigne, pas comme un code déjà saisi (UX-18)
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--iozy-text-faint);
 }
 
@@ -269,6 +237,16 @@
   cursor: pointer;
 }
 
+.joinHint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.joinHint:empty {
+  display: none;
+}
+
 .joinButton:disabled {
   background: var(--iozy-surface2);
   color: var(--iozy-text-faint);
@@ -279,24 +257,11 @@
   .home {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      'stage'
-      'hero';
+      'hero'
+      'aside';
     gap: 1.25rem;
     min-height: 0;
     padding: 0.5rem 0 2rem;
-  }
-
-  .stage {
-    width: 11rem;
-
-    .tile svg {
-      width: 64px;
-      height: 64px;
-    }
-  }
-
-  .tile {
-    border-radius: 20px;
   }
 
   .hero {
@@ -305,8 +270,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage,
-  .ringOuter,
   .hero > * {
     animation: none;
   }
@@ -329,29 +292,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.04);
   }
 }
 
@@ -380,7 +320,7 @@
 }
 
 .format:hover {
-  border-color: var(--accent-alpha-4);
+  border-color: var(--iozy-line-strong);
 }
 
 .format:focus-visible {
@@ -388,12 +328,17 @@
   outline-offset: 2px;
 }
 
+/* Choisi = neutre, action = rose (docs/CHARTE.md) : surface 2, bordure forte, coche. */
 .formatSelected {
-  border-color: var(--iozy-accent);
-  background: var(--accent-alpha-1);
+  border-color: var(--iozy-line-strong);
+  background: var(--iozy-surface2);
 }
 
 .formatLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
   font-weight: 800;
   font-size: 1rem;
 }

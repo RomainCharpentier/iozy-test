@@ -26,7 +26,7 @@ export const NUMBER_KEY = 'number'
 export const PUBLIC_FIELD_KEYS: readonly string[] = [TYPE_KEY, NUMBER_KEY]
 export const FIELD_VALUE_MAX = 120
 
-const YEAR: FieldDef = { key: 'year', label: 'Année', placeholder: '2017' }
+const YEAR: FieldDef = { key: 'year', label: 'Année', placeholder: 'ex. 1987' }
 
 export const FIELD_DEFS: Record<FieldKind, FieldDef[]> = {
   song: [
@@ -36,7 +36,7 @@ export const FIELD_DEFS: Record<FieldKind, FieldDef[]> = {
   anime: [
     { key: 'song', label: 'Chanson', placeholder: 'Nom du morceau', guessByDefault: true },
     { key: 'artist', label: 'Artiste', placeholder: 'Artiste ou groupe', guessByDefault: true },
-    { key: 'studio', label: 'Studio', placeholder: 'Pierrot' },
+    { key: 'studio', label: 'Studio', placeholder: 'ex. Pierrot' },
     YEAR,
   ],
   series: [{ key: 'creator', label: 'Créateur', placeholder: 'Créateur ou créatrice' }, YEAR],
@@ -45,8 +45,8 @@ export const FIELD_DEFS: Record<FieldKind, FieldDef[]> = {
     YEAR,
   ],
   game: [
-    { key: 'publisher', label: 'Éditeur', placeholder: 'Nintendo' },
-    { key: 'platform', label: 'Console', placeholder: 'Super Nintendo' },
+    { key: 'publisher', label: 'Éditeur', placeholder: 'ex. Nintendo' },
+    { key: 'platform', label: 'Console', placeholder: 'ex. Super Nintendo' },
     YEAR,
   ],
   other: [],
