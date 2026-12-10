@@ -6,6 +6,8 @@ services:
     name: iozytest
     runtime: docker
     plan: free
+    # Près des joueurs et de la base Upstash (créée en eu-central-1, Francfort)
+    region: frankfurt
     healthCheckPath: /api/health
     envVars:
       # À la racine du domaine (le Dockerfile vise /test, à côté d'IozyCore, par défaut).
