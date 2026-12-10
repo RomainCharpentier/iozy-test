@@ -5,8 +5,9 @@
  *   DELETE /api/skins/:avatar/:outfit      retire un skin (compte admin)
  *   POST   /api/skins/outfit               la tenue décrite en français → la partie « tenue » du
  *                                          prompt, en anglais (compte admin ; 503 sans IA)
- * Les images sont servies par config/server.js sous /api/skins/files.
+ *   GET    /api/skins/files/:avatar/:outfit/:rev/:file  une image (cache d'un an)
  */
+import path from 'path';
 import { applyCustomSkins, checkSkinRequest, toPublicSkin } from '../domain/customSkins.js';
 import { createSkinRepository } from '../infrastructure/skinRepository.js';
 import { createSkinOutfitWriter } from '../infrastructure/aiSkinOutfit.js';
@@ -14,6 +15,8 @@ import { isAiNamingAvailable } from '../infrastructure/aiNamer.js';
 import { accountOfRequest } from './accountHandlers.js';
 import { isAdmin } from '../domain/account.js';
 
+const SEGMENT_RE = /^[\w-]{1,40}$/;
+const FILE_RE = /^[\w-]{1,40}\.(webp|png)$/;
 const TEXT_MAX = { character: 40, colours: 200, accessories: 300, description: 1200 };
 
 /**
@@ -31,8 +34,8 @@ export function createSkinHandlers({
   outfitWriter = isAiNamingAvailable() ? createSkinOutfitWriter() : null,
 } = {}) {
   // Les palettes des skins doivent exister avant qu'un compte soit lu (sinon `normalizeOwned`
-  // les oublierait) : lecture synchrone à la création. Illisible = le serveur ne démarre pas.
-  applyCustomSkins(repository.readSync().skins);
+  // les oublierait) : index.js attend `ready` avant d'écouter. Illisible = le serveur ne démarre pas.
+  const ready = repository.read().then(({ skins }) => applyCustomSkins(skins));
 
   /** L'atelier est réservé aux admins (la page comme les écritures) */
   async function requireAdmin(req, res, next) {
@@ -114,5 +117,19 @@ export function createSkinHandlers({
     }
   }
 
-  return { dir: repository.dir, requireAdmin, writeOutfit, list, save, remove };
+  /** Une image d'une révision : jamais réécrite, donc cache d'un an */
+  async function image(req, res) {
+    const { avatar, outfit, rev, file } = req.params;
+    if (![avatar, outfit, rev].every(s => SEGMENT_RE.test(s)) || !FILE_RE.test(file)) return res.status(404).end();
+    try {
+      const bytes = await repository.readImage(avatar, outfit, rev, file);
+      if (!bytes) return res.status(404).end();
+      res.type(path.extname(file)).set('Cache-Control', 'public, max-age=31536000, immutable').send(bytes);
+    } catch (error) {
+      console.error('[skins] image illisible', error);
+      res.status(500).end();
+    }
+  }
+
+  return { ready, requireAdmin, writeOutfit, list, save, remove, image };
 }

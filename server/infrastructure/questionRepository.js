@@ -7,10 +7,10 @@
  * - l'écriture est atomique (fichier temporaire puis rename) ;
  * - les opérations lecture-modification-écriture sont sérialisées.
  */
-import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { randomUUID } from 'node:crypto';
+import { store } from './storage.js';
 import { isValidDuration, isValidEndTime, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
 import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
 import { ALIASES_MAX, ALIAS_MAX_LENGTH, isValidAliases } from '../domain/questionAliases.js';
@@ -167,21 +167,13 @@ function withWriteLock(task) {
  * Retourne {} uniquement si le fichier n'existe pas ; lève une erreur s'il est corrompu.
  */
 export async function loadQuestions() {
-  const file = getQuestionsFile();
-  let raw;
-  try {
-    raw = await fs.readFile(file, 'utf-8');
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      // Fichier n'existe pas, retourner structure vide
-      return {};
-    }
-    throw error;
-  }
+  const raw = await store.read(getQuestionsFile());
+  // Fichier absent : structure vide
+  if (raw === null) return {};
 
   let data;
   try {
-    data = JSON.parse(raw);
+    data = JSON.parse(raw.toString('utf-8'));
   } catch (error) {
     throw new CorruptedQuestionsFileError(
       `Fichier de questions corrompu : JSON invalide. Aucune écriture ne sera effectuée.`,
@@ -201,22 +193,13 @@ export async function loadQuestions() {
 }
 
 /**
- * Écrit le fichier de manière atomique (tmp + rename), après avoir donné un id
+ * Écrit le fichier de manière atomique (storage.js), après avoir donné un id
  * aux questions qui n'en ont pas
  */
 async function writeQuestionsFile(questionsData) {
   // Toute question écrite a un identifiant (A-09.2)
   assignMissingIds(questionsData);
-  const file = getQuestionsFile();
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  const tmpFile = `${file}.${process.pid}.${Date.now()}.tmp`;
-  try {
-    await fs.writeFile(tmpFile, JSON.stringify(questionsData, null, 2), 'utf-8');
-    await fs.rename(tmpFile, file);
-  } catch (error) {
-    await fs.rm(tmpFile, { force: true }).catch(() => {});
-    throw error;
-  }
+  await store.write(getQuestionsFile(), JSON.stringify(questionsData, null, 2));
 }
 
 /**

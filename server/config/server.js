@@ -74,7 +74,9 @@ export function createExpressApp({
   app.post(`${basePath}/api/skins`, skinHandlers.requireAdmin, express.json({ limit: '24mb' }), skinHandlers.save);
   app.use(express.json());
   // Les images des skins de l'atelier : une révision n'est jamais réécrite, cache long
-  app.use(`${basePath}/api/skins/files`, express.static(skinHandlers.dir, { immutable: true, maxAge: '365d', index: false, fallthrough: false }));
+  app.get(`${basePath}/api/skins/files/:avatar/:outfit/:rev/:file`, skinHandlers.image);
+  // Lu avant d'écouter (index.js) : le registre des skins, attendu par la lecture des comptes
+  app.locals.ready = skinHandlers.ready;
 
   // Les routes API, montées sous le préfixe : le front les appelle en relatif.
   const api = express.Router();

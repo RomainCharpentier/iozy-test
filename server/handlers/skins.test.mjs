@@ -76,7 +76,7 @@ test('atelier : enregistrer, lister, servir, refaire, retirer un skin', async ()
     applyCustomSkins([]);
     await post(body());
     applyCustomSkins([]);
-    createSkinHandlers({ repository: createSkinRepository({ dir }) });
+    await createSkinHandlers({ repository: createSkinRepository({ dir }) }).ready;
     assert.ok(kazoo.palettes.some(([id]) => id === 'pompier'));
   } finally {
     applyCustomSkins([]);

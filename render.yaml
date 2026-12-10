@@ -1,23 +1,22 @@
+# Render, offre gratuite : un seul service Docker (front, API et Socket.IO).
+# Les données de data/ vivent dans Upstash Redis (server/infrastructure/storage.js) :
+# régler UPSTASH_REDIS_REST_URL et UPSTASH_REDIS_REST_TOKEN dans Render, jamais ici.
 services:
-  # Backend - Web Service avec Socket.io
   - type: web
-    name: blindtest-backend
-    env: node
-    buildCommand: npm install
-    startCommand: node server/index.js
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: PORT
-        generateValue: true
+    name: iozytest
+    runtime: docker
+    plan: free
     healthCheckPath: /api/health
-
-  # Frontend - Static Site
-  - type: static
-    name: blindtest-frontend
-    buildCommand: npm run build
-    staticPublishPath: dist
     envVars:
-      - key: VITE_SOCKET_URL
-        value: https://blindtest-webapp-production.up.railway.app
-
+      # À la racine du domaine (le Dockerfile vise /test, à côté d'IozyCore, par défaut).
+      # Render passe les variables au build Docker ; « / » plutôt que vide, qu'il pourrait
+      # omettre : Vite et le serveur le ramènent tous deux à la racine.
+      - key: IOZYTEST_BASE_PATH
+        value: /
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      # Pseudo(s) admin, séparés par des virgules
+      - key: IOZYTEST_ADMINS
+        sync: false

@@ -1,13 +1,11 @@
 /**
- * Fichiers JSON de `data/` : mêmes garanties que `questionRepository` (corbeille,
- * contrôle des liens).
+ * Fichiers JSON de `data/`, lus et écrits par `storage.js` (disque, ou Redis en production).
  * - un fichier absent vaut la valeur vide ; un fichier illisible ou de mauvaise forme lève
  *   CorruptedDataFileError, et rien ne l'écrase ensuite ;
  * - l'écriture est atomique (fichier temporaire puis rename) ;
  * - les lectures-modifications-écritures d'un même fichier sont sérialisées (`createWriteLock`).
  */
-import fs from 'fs/promises';
-import path from 'path';
+import { store } from './storage.js';
 
 export class CorruptedDataFileError extends Error {
   constructor(message, options) {
@@ -21,16 +19,11 @@ export class CorruptedDataFileError extends Error {
  * invalide ou si `isValid(data)` est faux.
  */
 export async function readJsonFile(file, { empty, isValid, label }) {
-  let raw;
-  try {
-    raw = await fs.readFile(file, 'utf-8');
-  } catch (error) {
-    if (error.code === 'ENOENT') return empty();
-    throw error;
-  }
+  const raw = await store.read(file);
+  if (raw === null) return empty();
   let data;
   try {
-    data = JSON.parse(raw);
+    data = JSON.parse(raw.toString('utf-8'));
   } catch (error) {
     throw new CorruptedDataFileError(`${label} : JSON invalide. Aucune écriture ne sera effectuée.`, { cause: error });
   }
@@ -40,17 +33,9 @@ export async function readJsonFile(file, { empty, isValid, label }) {
   return data;
 }
 
-/** Écrit un fichier JSON de manière atomique (tmp + rename). */
-export async function writeJsonFile(file, data) {
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  const tmpFile = `${file}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`;
-  try {
-    await fs.writeFile(tmpFile, JSON.stringify(data, null, 2), 'utf-8');
-    await fs.rename(tmpFile, file);
-  } catch (error) {
-    await fs.rm(tmpFile, { force: true }).catch(() => {});
-    throw error;
-  }
+/** Écrit un fichier JSON de manière atomique (storage.js : tmp + rename sur disque, SET dans Redis). */
+export function writeJsonFile(file, data) {
+  return store.write(file, JSON.stringify(data, null, 2));
 }
 
 /** Une file d'attente : chaque tâche attend la précédente, un échec ne bloque pas la suite. */

@@ -1,14 +1,11 @@
 /**
- * Repository pour la gestion des catégories (persistance fichier)
+ * Repository pour la gestion des catégories (storage.js : disque ou Redis)
  */
-import fs from 'fs/promises';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { DATA_DIR } from './dataFile.js';
+import { readJsonFile, writeJsonFile } from './jsonFile.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const CATEGORIES_FILE = path.join(__dirname, '../../data/categories.json');
+const CATEGORIES_FILE = path.join(DATA_DIR, 'categories.json');
 
 // Catégories par défaut
 const DEFAULT_CATEGORIES = [
@@ -20,49 +17,27 @@ const DEFAULT_CATEGORIES = [
 ];
 
 /**
- * Charge les catégories depuis le fichier
+ * Charge les catégories (fichier absent : celles par défaut, enregistrées). Illisible = erreur,
+ * jamais les catégories par défaut : la prochaine écriture effacerait les personnalisées.
  */
 export async function loadCategories() {
-  try {
-    // Créer le dossier data s'il n'existe pas
-    const dataDir = path.dirname(CATEGORIES_FILE);
-    await fs.mkdir(dataDir, { recursive: true });
-    
-    const data = await fs.readFile(CATEGORIES_FILE, 'utf-8');
-    const categories = JSON.parse(data);
-    // S'assurer que les catégories par défaut existent
-    const defaultIds = DEFAULT_CATEGORIES.map(c => c.id);
-    const existingIds = categories.map(c => c.id);
-    const missingDefaults = DEFAULT_CATEGORIES.filter(c => !existingIds.includes(c.id));
-    return [...categories, ...missingDefaults];
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      // Fichier n'existe pas, retourner catégories par défaut
-      await saveCategories(DEFAULT_CATEGORIES);
-      return DEFAULT_CATEGORIES;
-    }
-    // Fichier illisible ou JSON corrompu : lever une erreur plutôt que renvoyer les
-    // catégories par défaut, sinon la prochaine écriture effacerait les catégories personnalisées
-    console.error('Erreur lors du chargement des catégories:', error);
-    throw error;
+  const categories = await readJsonFile(CATEGORIES_FILE, { empty: () => null, isValid: Array.isArray, label: 'Fichier des catégories' });
+  if (!categories) {
+    await saveCategories(DEFAULT_CATEGORIES);
+    return DEFAULT_CATEGORIES;
   }
+  // S'assurer que les catégories par défaut existent
+  const existingIds = categories.map(c => c.id);
+  const missingDefaults = DEFAULT_CATEGORIES.filter(c => !existingIds.includes(c.id));
+  return [...categories, ...missingDefaults];
 }
 
 /**
- * Sauvegarde les catégories dans le fichier
+ * Sauvegarde les catégories
  */
 export async function saveCategories(categories) {
-  try {
-    // Créer le dossier data s'il n'existe pas
-    const dataDir = path.dirname(CATEGORIES_FILE);
-    await fs.mkdir(dataDir, { recursive: true });
-    
-    await fs.writeFile(CATEGORIES_FILE, JSON.stringify(categories, null, 2), 'utf-8');
-    return true;
-  } catch (error) {
-    console.error('Erreur lors de la sauvegarde des catégories:', error);
-    throw error;
-  }
+  await writeJsonFile(CATEGORIES_FILE, categories);
+  return true;
 }
 
 /**
@@ -112,20 +87,3 @@ export async function deleteCategory(categoryId) {
   await saveCategories(filtered);
   return true;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

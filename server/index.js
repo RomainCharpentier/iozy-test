@@ -26,6 +26,7 @@ const staticDir = process.env.IOZYTEST_STATIC_DIR || null;
 
 // Créer l'application Express
 const app = createExpressApp({ basePath, staticDir });
+await app.locals.ready;
 const httpServer = createServer(app);
 
 // Créer le serveur Socket.io

@@ -1,54 +1,30 @@
 /**
- * Repository pour la gestion des profils de joueurs (persistance fichier)
+ * Repository pour la gestion des profils de joueurs (storage.js : disque ou Redis)
  */
-import fs from 'fs/promises';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { DATA_DIR } from './dataFile.js';
+import { readJsonFile, writeJsonFile } from './jsonFile.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const PROFILES_FILE = path.join(__dirname, '../../data/profiles.json');
+const PROFILES_FILE = path.join(DATA_DIR, 'profiles.json');
 
 /**
- * Charge les profils depuis le fichier
+ * Charge les profils (format : { playerId: profile, ... }). Illisible = erreur : avant,
+ * un fichier corrompu valait {} et la prochaine écriture effaçait tous les profils.
  */
-export async function loadProfiles() {
-  try {
-    // Créer le dossier data s'il n'existe pas
-    const dataDir = path.dirname(PROFILES_FILE);
-    await fs.mkdir(dataDir, { recursive: true });
-    
-    const data = await fs.readFile(PROFILES_FILE, 'utf-8');
-    const parsed = JSON.parse(data);
-    
-    // S'assurer que c'est un objet (format: { playerId: profile, ... })
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      // Fichier n'existe pas, retourner structure vide
-      return {};
-    }
-    console.error('Erreur lors du chargement des profils:', error);
-    return {};
-  }
+export function loadProfiles() {
+  return readJsonFile(PROFILES_FILE, {
+    empty: () => ({}),
+    isValid: data => !!data && typeof data === 'object' && !Array.isArray(data),
+    label: 'Fichier des profils',
+  });
 }
 
 /**
- * Sauvegarde les profils dans le fichier
+ * Sauvegarde les profils
  */
 export async function saveProfiles(profiles) {
-  try {
-    // Créer le dossier data s'il n'existe pas
-    const dataDir = path.dirname(PROFILES_FILE);
-    await fs.mkdir(dataDir, { recursive: true });
-    
-    await fs.writeFile(PROFILES_FILE, JSON.stringify(profiles, null, 2), 'utf-8');
-    return true;
-  } catch (error) {
-    console.error('Erreur lors de la sauvegarde des profils:', error);
-    throw error;
-  }
+  await writeJsonFile(PROFILES_FILE, profiles);
+  return true;
 }
 
 /**
