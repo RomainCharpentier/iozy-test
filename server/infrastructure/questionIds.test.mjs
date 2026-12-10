@@ -9,6 +9,7 @@ import os from 'os';
 import path from 'path';
 import {
   addQuestion,
+  DuplicateQuestionError,
   replaceQuestion,
   deleteQuestion,
   takeQuestion,
@@ -62,13 +63,19 @@ describe('Identifiant des extraits (A-09.2)', () => {
     assert.deepStrictEqual((await readBank()).animes.map(q => q.id), [a.id, b.id]);
   });
 
-  test('sans id, même plage : remplace et garde l’id', async () => {
+  test('sans id, même vidéo sur une plage qui chevauche : refusé, rien n’est écrasé', async () => {
     const a = await addQuestion(legacy({ category: 'animes', startTime: 10 }));
-    const again = await addQuestion(legacy({ category: 'animes', startTime: 10, answer: 'Boruto' }));
-    assert.strictEqual(again.id, a.id);
+    const id = 'vid00000001';
+    for (const mediaUrl of [a.mediaUrl, `https://youtu.be/${id}`, `https://www.youtube.com/watch?v=${id}&t=42s`]) {
+      await assert.rejects(
+        addQuestion({ category: 'films', mediaUrl, answer: 'Boruto', startTime: 0 }),
+        error => error instanceof DuplicateQuestionError && /Déjà dans la banque : « .+ » \(animes\)/.test(error.message)
+      );
+    }
     const bank = await readBank();
     assert.strictEqual(bank.animes.length, 1);
-    assert.strictEqual(bank.animes[0].answer, 'Boruto');
+    assert.strictEqual(bank.animes[0].answer, a.answer);
+    assert.strictEqual(bank.films, undefined);
   });
 
   test('avec id : remplace seulement la question de même id', async () => {

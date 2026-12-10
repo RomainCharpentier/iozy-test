@@ -14,6 +14,7 @@ import { store } from './storage.js';
 import { isValidDuration, isValidEndTime, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
 import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
 import { ALIASES_MAX, ALIAS_MAX_LENGTH, isValidAliases } from '../domain/questionAliases.js';
+import { extractYouTubeId } from '../domain/linkCheck.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -67,6 +68,28 @@ export class QuestionConflictError extends Error {
     this.name = 'QuestionConflictError';
     this.current = current;
   }
+}
+
+/** Un nouvel extrait qui reprend une vidéo déjà dans la banque, sur une plage qui chevauche */
+export class DuplicateQuestionError extends Error {
+  constructor(existing, category) {
+    super(`Déjà dans la banque : « ${existing.answer} » (${category}).`);
+    this.name = 'DuplicateQuestionError';
+    this.existing = existing;
+  }
+}
+
+/** Même vidéo, quelle que soit la forme du lien (watch?v=, youtu.be, &t=…) */
+function sameMedia(a, b) {
+  const idA = extractYouTubeId(a.mediaUrl);
+  return idA ? idA === extractYouTubeId(b.mediaUrl) : a.mediaUrl === b.mediaUrl;
+}
+
+/** Deux plages [début, fin) qui se chevauchent ; sans fin, jusqu'au bout de la vidéo */
+function rangesOverlap(a, b) {
+  const start = q => q.startTime ?? 0;
+  const end = q => q.endTime ?? Infinity;
+  return start(a) < end(b) && start(b) < end(a);
 }
 
 /** La version d'une question : posée à chaque écriture, comparée à chaque modification. */
@@ -324,11 +347,14 @@ export async function addQuestion(question) {
     const questionsData = assignMissingIds(await loadQuestions());
     let id = hasId(question) ? question.id : null;
     if (id === null) {
-      const key = rangeKey(question);
-      const sameRange = Object.values(questionsData)
-        .flatMap(list => (Array.isArray(list) ? list : []))
-        .find(q => rangeKey(q) === key);
-      id = sameRange?.id ?? randomUUID();
+      // Un nouvel extrait ne reprend jamais une vidéo déjà là sur une plage qui chevauche :
+      // refusé plutôt qu'ajouté en double ou écrasant l'ancien. Deux plages distinctes
+      // d'une même vidéo restent deux extraits (A-09.2).
+      for (const [category, list] of Object.entries(questionsData)) {
+        const existing = Array.isArray(list) ? list.find(q => sameMedia(q, question) && rangesOverlap(q, question)) : null;
+        if (existing) throw new DuplicateQuestionError(existing, category);
+      }
+      id = randomUUID();
     }
     const saved = stamp({ ...question, id });
     putQuestion(questionsData, saved, categories);

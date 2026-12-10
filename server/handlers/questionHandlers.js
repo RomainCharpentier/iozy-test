@@ -12,7 +12,8 @@ import {
   CorruptedQuestionsFileError,
   InvalidQuestionsDataError,
   QuestionNotFoundError,
-  QuestionConflictError
+  QuestionConflictError,
+  DuplicateQuestionError
 } from '../infrastructure/questionRepository.js';
 import { addToTrash, removeFromTrash } from '../infrastructure/trashRepository.js';
 import { questionKey } from '../domain/bank.js';
@@ -116,6 +117,9 @@ export async function createQuestion(req, res) {
     const savedQuestion = await addQuestion(question);
     res.status(201).json(savedQuestion);
   } catch (error) {
+    if (error instanceof DuplicateQuestionError) {
+      return res.status(409).json({ error: error.message, duplicate: true });
+    }
     console.error('Erreur lors de l\'ajout de la question:', error);
     sendRepositoryError(res, error, 'Erreur serveur lors de l\'ajout de la question');
   }

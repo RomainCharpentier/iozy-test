@@ -639,7 +639,12 @@ export default function VideoImportPage() {
           newQuestions.push(await QuestionService.addQuestion(newQuestion))
         } catch (error) {
           console.error(`Error importing video ${video.title}:`, error)
-          toast.error(`Erreur lors de l'import de "${video.title}"`)
+          // 409 à l'ajout : la vidéo est déjà dans la banque (le serveur dit laquelle)
+          toast.error(
+            QuestionService.isConflict(error) && error instanceof Error
+              ? `« ${video.title} » n'est pas ajoutée. ${error.message}`
+              : `Erreur lors de l'import de "${video.title}"`
+          )
         }
       }
 
