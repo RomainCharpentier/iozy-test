@@ -149,7 +149,9 @@ export class QuestionService {
       if (error instanceof ApiError) {
         throw error
       }
-      throw new Error(error instanceof Error ? error.message : 'Failed to add question')
+      throw new Error(error instanceof Error ? error.message : 'Failed to add question', {
+        cause: error,
+      })
     }
   }
 
@@ -166,7 +168,9 @@ export class QuestionService {
       if (error instanceof ApiError) {
         throw error
       }
-      throw new Error(error instanceof Error ? error.message : 'Failed to delete question')
+      throw new Error(error instanceof Error ? error.message : 'Failed to delete question', {
+        cause: error,
+      })
     }
   }
 

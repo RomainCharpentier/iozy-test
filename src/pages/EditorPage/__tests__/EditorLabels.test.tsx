@@ -132,10 +132,7 @@ describe("Libellés de l'éditeur", () => {
     render(
       <MemoryRouter>
         <Routes>
-          <Route
-            path="/"
-            element={<QuestionEditor questions={[question]} onSave={vi.fn()} onClose={vi.fn()} />}
-          />
+          <Route path="/" element={<QuestionEditor questions={[question]} onSave={vi.fn()} />} />
           <Route path="/editeur/importer" element={<LocationProbe />} />
         </Routes>
       </MemoryRouter>

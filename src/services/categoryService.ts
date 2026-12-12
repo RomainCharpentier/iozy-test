@@ -27,7 +27,9 @@ export async function createCategory(category: CategoryInfo): Promise<CategoryIn
     if (error instanceof ApiError) {
       throw error
     }
-    throw new Error(error instanceof Error ? error.message : 'Failed to create category')
+    throw new Error(error instanceof Error ? error.message : 'Failed to create category', {
+      cause: error,
+    })
   }
 }
 
@@ -45,7 +47,9 @@ export async function updateCategory(
     if (error instanceof ApiError) {
       throw error
     }
-    throw new Error(error instanceof Error ? error.message : 'Failed to update category')
+    throw new Error(error instanceof Error ? error.message : 'Failed to update category', {
+      cause: error,
+    })
   }
 }
 
@@ -60,6 +64,8 @@ export async function deleteCategory(categoryId: string): Promise<void> {
     if (error instanceof ApiError) {
       throw error
     }
-    throw new Error(error instanceof Error ? error.message : 'Failed to delete category')
+    throw new Error(error instanceof Error ? error.message : 'Failed to delete category', {
+      cause: error,
+    })
   }
 }

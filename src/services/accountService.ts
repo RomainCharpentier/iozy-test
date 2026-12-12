@@ -48,7 +48,7 @@ export interface AccountError {
 
 export function accountErrorOf(error: unknown): AccountError {
   if (error instanceof ApiError && error.status !== undefined) {
-    const field = error.response?.field
+    const field = (error.response as { field?: unknown } | undefined)?.field
     return {
       message: error.message,
       ...(field === 'pseudo' || field === 'password' || field === 'avatar' ? { field } : {}),
@@ -99,10 +99,7 @@ export function openPack() {
 }
 
 /** Échange des éclats contre une pièce choisie (une palette : `avatar:palette`) */
-export async function buyPiece(
-  slot: 'bg' | 'frame' | 'effect' | 'palette',
-  id: string
-) {
+export async function buyPiece(slot: 'bg' | 'frame' | 'effect' | 'palette', id: string) {
   return (await accountApi.buyPiece(slot, id)).progress
 }
 

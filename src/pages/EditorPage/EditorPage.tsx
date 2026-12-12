@@ -1,5 +1,4 @@
 import styles from '@/pages/EditorPage/EditorPage.module.scss'
-import { useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import { QuestionService } from '@/services/questionService'
@@ -15,7 +14,6 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 type EditorTab = 'questions' | 'categories'
 
 export default function EditorPage() {
-  const navigate = useNavigate()
   const [questions, setQuestions] = useState<Question[]>([])
   const [isLoading, setIsLoading] = useState(true)
   // Si le chargement échoue, l'éditeur n'est pas affiché : aucune sauvegarde possible
@@ -111,7 +109,6 @@ export default function EditorPage() {
         <div className={styles.editorContentWrapper}>
           {activeTab === 'categories' ? (
             <CategoryManager
-              onClose={() => setActiveTab('questions')}
               onCategoriesChange={() => {
                 setCategoriesVersion((v) => v + 1)
                 loadQuestions()
@@ -132,11 +129,7 @@ export default function EditorPage() {
               </button>
             </div>
           ) : (
-            <QuestionEditor
-              key={categoriesVersion}
-              questions={questions}
-              onClose={() => navigate('/')}
-            />
+            <QuestionEditor key={categoriesVersion} questions={questions} />
           )}
         </div>
       </div>

@@ -61,7 +61,7 @@ declare namespace YT {
   }
 
   interface OnApiChangeEvent extends PlayerEvent {
-    data: any
+    data: unknown
   }
 
   class Player {
@@ -83,10 +83,10 @@ declare namespace YT {
     getDuration(): number
     getVideoUrl(): string
     getVideoEmbedCode(): string
-    getOptions(): any[]
-    getOption(option: string): any
-    setOption(module: string, option: string, value: any): void
-    setOptions(options: any): void
+    getOptions(): string[]
+    getOption(option: string): unknown
+    setOption(module: string, option: string, value: unknown): void
+    setOptions(options: Record<string, unknown>): void
     getVolume(): number
     setVolume(volume: number): void
     isMuted(): boolean
@@ -103,8 +103,8 @@ declare namespace YT {
     setLoop(loopPlaylists: boolean): void
     setShuffle(shufflePlaylist: boolean): void
     getIframe(): HTMLIFrameElement
-    addEventListener(event: string, listener: (event: any) => void): void
-    removeEventListener(event: string, listener: (event: any) => void): void
+    addEventListener(event: string, listener: (event: PlayerEvent) => void): void
+    removeEventListener(event: string, listener: (event: PlayerEvent) => void): void
   }
 
   enum PlayerState {

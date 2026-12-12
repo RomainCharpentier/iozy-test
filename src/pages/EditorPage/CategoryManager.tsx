@@ -13,16 +13,15 @@ import {
 import { ALL_EMOJIS, EMOJI_CATEGORIES, getEmojisByGroup } from '@/utils/emojiList'
 import { QuestionService } from '@/services/questionService'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import type { CategoryInfo, Category } from '@/types'
+import type { CategoryInfo } from '@/types'
 import { DEFAULT_CATEGORIES } from '@/types'
 import { categorySchema, type CategoryFormData } from '@/schemas/categorySchema'
 
 interface CategoryManagerProps {
-  onClose: () => void
   onCategoriesChange: () => void
 }
 
-export default function CategoryManager({ onClose, onCategoriesChange }: CategoryManagerProps) {
+export default function CategoryManager({ onCategoriesChange }: CategoryManagerProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [showAddForm, setShowAddForm] = useState(false)

@@ -11,6 +11,7 @@ declare module '*.module.scss' {
 
 interface ImportMetaEnv {
   readonly VITE_SOCKET_URL?: string
+  readonly VITE_API_URL?: string
   // Ajoutez d'autres variables d'environnement ici si nécessaire
 }
 

@@ -4,6 +4,10 @@
 // Cooldown minimum entre deux jouages du même son (évite les boucles)
 const SOUND_COOLDOWN_MS = 500
 
+/** Ancien Safari : AudioContext préfixé */
+const legacyAudioContext = () =>
+  (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext!
+
 class SoundManager {
   private audioContext: AudioContext | null = null
   private enabled: boolean = true
@@ -18,7 +22,7 @@ class SoundManager {
         'click',
         () => {
           if (!this.audioContext) {
-            this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)()
+            this.audioContext = new (window.AudioContext || legacyAudioContext())()
           }
         },
         { once: true }
@@ -28,7 +32,7 @@ class SoundManager {
 
   private getAudioContext(): AudioContext | null {
     if (!this.audioContext && typeof window !== 'undefined') {
-      this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)()
+      this.audioContext = new (window.AudioContext || legacyAudioContext())()
     }
     return this.audioContext
   }

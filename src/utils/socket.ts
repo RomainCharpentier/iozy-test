@@ -29,7 +29,7 @@ let hasConnectedOnce = false
 // Sert à émettre `room:rejoin` automatiquement après une reconnexion.
 let currentRoomCode: string | null = null
 
-const eventQueue: Array<{ event: string; data: any; timestamp: number }> = []
+const eventQueue: Array<{ event: string; data: unknown; timestamp: number }> = []
 
 /**
  * Définit la room active. Appelé à la création, à la jonction et au chargement d'une partie.
@@ -137,7 +137,7 @@ export const connectSocket = (): Socket => {
   return s
 }
 
-export const emitWithQueue = (event: string, data: any) => {
+export const emitWithQueue = (event: string, data: unknown) => {
   const socket = getSocket()
   if (socket && socket.connected) {
     socket.emit(event, data)

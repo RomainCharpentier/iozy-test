@@ -13,7 +13,7 @@ import {
   TriangleAlert,
   X,
 } from 'lucide-react'
-import type { Category, Question, MediaType, CategoryInfo } from '@/types'
+import type { Category, Question, CategoryInfo } from '@/types'
 import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/utils/youtube'
 import { formatTimecode, isValidStartTime } from '@/utils/timecode'
 import { QuestionService } from '@/services/questionService'
@@ -28,10 +28,9 @@ import {
 
 interface QuestionEditorProps {
   questions: Question[]
-  onClose: () => void
 }
 
-export default function QuestionEditor({ questions, onClose }: QuestionEditorProps) {
+export default function QuestionEditor({ questions }: QuestionEditorProps) {
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -232,15 +231,6 @@ export default function QuestionEditor({ questions, onClose }: QuestionEditorPro
         return catInfo ? catInfo.name : cat
       })
       .join(', ')
-  }
-
-  const getTypeLabel = (type: MediaType) => {
-    const labels: Record<MediaType, string> = {
-      audio: 'Audio',
-      image: 'Image',
-      video: 'Vidéo',
-    }
-    return labels[type]
   }
 
   // Statistiques par catégorie

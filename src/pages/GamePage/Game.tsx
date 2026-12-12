@@ -22,7 +22,7 @@ import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
 import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
 import type { Category, Question } from '@/types'
-import type { GameMode, Player } from '@/lib/game/types'
+import type { Player } from '@/lib/game/types'
 import {
   leaveRoom as leaveRoomOnServer,
   reportMediaError,
@@ -679,7 +679,22 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
       }
     }
 
-    const handleRoomState = (state: any) => {
+    const handleRoomState = (state: {
+      phase?: string
+      players?: Player[]
+      questions?: Question[]
+      game?: {
+        step?: string
+        questionIndex?: number
+        readyPlayers?: string[]
+        correctAnswer?: string
+        correctFields?: Record<string, string>
+        validatedFields?: Record<string, Record<string, boolean>>
+        validatedAnswers?: Record<string, boolean>
+        playerAnswers?: Record<string, string>
+        durationMs?: number
+      }
+    }) => {
       if (state.players?.length) {
         setGamePlayers(state.players)
         const myPlayer = state.players.find((p: Player) => p.id === playerId)
@@ -1192,15 +1207,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     }
     socket.on('game:answers-validated', handleAnswersValidated)
 
-    const handleSkipVoteUpdated = ({
-      playerId,
-      skipVotes: votes,
-      allPlayersVoted,
-    }: {
-      playerId: string
-      skipVotes: string[]
-      allPlayersVoted: boolean
-    }) => {
+    const handleSkipVoteUpdated = ({ skipVotes: votes }: { skipVotes: string[] }) => {
       setSkipVotes(new Set(votes))
     }
     socket.on('game:skip-vote-updated', handleSkipVoteUpdated)

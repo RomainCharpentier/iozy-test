@@ -27,7 +27,6 @@ import {
   getYouTubeMetadata,
   extractYouTubeId,
   extractYouTubeStartTime,
-  type PlaylistVideo,
 } from '@/utils/youtube'
 import {
   formatTimecode,

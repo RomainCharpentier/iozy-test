@@ -1,6 +1,6 @@
 const getApiBaseUrl = () => {
-  if ((import.meta as any).env?.VITE_API_URL) {
-    return (import.meta as any).env.VITE_API_URL
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL
   }
   if (import.meta.env.VITE_SOCKET_URL) {
     return import.meta.env.VITE_SOCKET_URL
@@ -21,7 +21,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status?: number,
-    public response?: any
+    public response?: unknown
   ) {
     super(message)
     this.name = 'ApiError'
@@ -45,11 +45,11 @@ export async function apiRequest<T>(endpoint: string, options?: RequestInit): Pr
 
     if (!response.ok) {
       let errorMessage = 'API request failed'
-      let errorData: any = null
+      let errorData: Record<string, unknown> | null = null
 
       try {
         errorData = await response.json()
-        errorMessage = errorData.error || errorMessage
+        if (typeof errorData?.error === 'string' && errorData.error) errorMessage = errorData.error
       } catch {
         errorMessage = response.statusText || errorMessage
       }

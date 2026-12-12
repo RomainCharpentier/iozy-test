@@ -47,5 +47,10 @@ export default tseslint.config(
       '@typescript-eslint/no-use-before-define': 'off',
     },
   },
+  {
+    // Faux sockets et faux lecteurs : les tests ne sont pas typecheckés (tsconfig)
+    files: ['**/__tests__/**', 'src/test/**'],
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
   eslintConfigPrettier
 )

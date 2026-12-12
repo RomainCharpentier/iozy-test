@@ -38,7 +38,7 @@ const QUESTIONS = [q('a1', 'animes'), q('a2', 'animes'), q('f1', 'films')]
 function renderEditor() {
   return render(
     <MemoryRouter>
-      <QuestionEditor questions={QUESTIONS} onSave={vi.fn()} onClose={vi.fn()} />
+      <QuestionEditor questions={QUESTIONS} onSave={vi.fn()} />
     </MemoryRouter>
   )
 }

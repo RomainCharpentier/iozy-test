@@ -1,7 +1,7 @@
 /**
  * Configuration globale pour les tests
  */
-import { expect, afterEach } from 'vitest'
+import { afterEach } from 'vitest'
 import { cleanup } from '@testing-library/react'
 
 // Cleanup après chaque test

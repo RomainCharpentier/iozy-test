@@ -35,7 +35,7 @@ export function getPlayerId(): string {
     }
 
     return playerId
-  } catch (error) {
+  } catch {
     // Fallback si localStorage n'est pas disponible
     console.warn("localStorage non disponible, génération d'un ID temporaire")
     return generateUUID()
@@ -48,7 +48,7 @@ export function getPlayerId(): string {
 export function resetPlayerId(): void {
   try {
     localStorage.removeItem(PLAYER_ID_KEY)
-  } catch (error) {
+  } catch {
     console.warn('Impossible de réinitialiser le playerId')
   }
 }

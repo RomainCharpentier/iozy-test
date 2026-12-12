@@ -54,7 +54,7 @@ const q = (id: string): Question => ({
 function renderEditor() {
   return render(
     <MemoryRouter>
-      <QuestionEditor questions={[q('a1'), q('a2'), q('a3')]} onClose={vi.fn()} />
+      <QuestionEditor questions={[q('a1'), q('a2'), q('a3')]} />
     </MemoryRouter>
   )
 }

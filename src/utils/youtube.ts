@@ -156,7 +156,7 @@ export async function getPlaylistVideos(playlistUrl: string): Promise<PlaylistVi
       throw new Error('Format de réponse invalide')
     }
 
-    return data.videos.map((video: any) => ({
+    return data.videos.map((video: { videoId: string; title?: string }) => ({
       videoId: video.videoId,
       videoUrl: `https://www.youtube.com/watch?v=${video.videoId}`,
       title: video.title || 'Sans titre',
