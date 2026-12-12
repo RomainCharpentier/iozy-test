@@ -4,7 +4,7 @@
 
 Un **blindtest multijoueur en ligne** : un hôte ouvre un salon, partage un lien, les joueurs écoutent (ou regardent) un extrait YouTube et tapent le titre de la chanson, de la série, de l'anime, du film ou du jeu vidéo. Le serveur compte les points et affiche un podium.
 
-C'est l'une des deux apps « Iozy » du propriétaire, hébergées ensemble sur son NAS Synology : **IozyCore** (le catalogue de collection : mangas, jeux vidéo, jeux de société) sous `/core`, **IozyTest** (le jeu) sous `/test`. Elles partagent le domaine, le cookie de compte et une partie de la charte. *(Vérifié : `CLAUDE.md`, `iozycore-project_1/CLAUDE.md`.)*
+C'est l'une des deux apps « Iozy » du propriétaire, hébergées ensemble sur son NAS Synology : **IozyCore** (le catalogue de collection : mangas, jeux vidéo, jeux de société) à la racine, **IozyTest** (le jeu) sous `/test`. Elles partagent le domaine, le cookie de compte et une partie de la charte. *(Vérifié : `CLAUDE.md`, `iozycore-project_1/CLAUDE.md`.)*
 
 ## D'où il vient (vérifié dans l'historique git)
 
