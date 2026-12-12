@@ -7,7 +7,7 @@ import { compareAnswers, matchesAnswer, normalizeAnswer } from './answerUtils.js
 import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
-import { isSpeedRound, totalizeSpeedRound } from './round.js';
+import { isSpeedRound, totalizeSpeedRound, withVariants, guessDurationMs, classicPoints } from './round.js';
 import { buildRecap, recordEvening, recordRound } from './recap.js';
 import { refreshAnimators, isAnimator, playingPlayers } from './room.js';
 import { questionKey } from './bank.js';
@@ -57,7 +57,7 @@ function setQuestionPool(room, questions, questionCount, previous = []) {
     resetGameMemory(room);
     const selection = questionCount == null ? pool : drawQuestions(pool, questionCount, { previous, priority: drawPriority(room) });
     // Nouveau point de départ aléatoire pour chaque question, à chaque partie
-    room.questions = withStartFractions(selection);
+    room.questions = withVariants(withStartFractions(selection), room.rules);
     room.questionCount = room.questions.length;
 }
 
@@ -142,7 +142,7 @@ export function restartGame(room) {
     if (room.questions && room.questions.length > 0) {
         const pool = room.questionPool && room.questionPool.length > 0 ? room.questionPool : room.questions;
         const count = room.questionCount || room.questions.length;
-        room.questions = withStartFractions(drawQuestions(pool, count, { previous: room.questions, priority: drawPriority(room) }));
+        room.questions = withVariants(withStartFractions(drawQuestions(pool, count, { previous: room.questions, priority: drawPriority(room) })), room.rules);
     }
 
     room.currentQuestionIndex = 0;
@@ -196,7 +196,12 @@ export function storeAnswer(room, socketId, answer, fieldAnswers = null) {
     // Enregistrer la réponse sans la valider
     // `answer` absent : seuls des champs (artiste…) sont envoyés, la réponse principale reste
     if (room.game) {
-        if (answer !== undefined) room.game.answers[player.id] = answer;
+        if (answer !== undefined) {
+            room.game.answers[player.id] = answer;
+            // Instant de la dernière modification : le palier d'une manche par paliers
+            room.game.answeredAt = room.game.answeredAt || {};
+            room.game.answeredAt[player.id] = Math.max(0, Date.now() - room.game.startedAt);
+        }
         if (fieldAnswers) {
             // Seules les clés à deviner sont retenues, chaque envoi complète les précédents
             const allowed = new Set(guessKeys(currentQuestion));
@@ -283,10 +288,11 @@ export function validateAnswers(room) {
 
         validatedAnswers[playerId] = isCorrect;
 
-        // +1 point par champ juste (réponse principale comprise)
+        // +1 point par champ juste ; le titre vaut plus dans une manche spéciale
         const fieldResults = validateFieldAnswers(currentQuestion, fieldAnswers[playerId]);
         if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
-        const gained = (isCorrect ? 1 : 0) + Object.values(fieldResults).filter(Boolean).length;
+        const mainPoints = classicPoints(currentQuestion, room.game.answeredAt?.[playerId], room.game.durationMs);
+        const gained = (isCorrect ? mainPoints : 0) + Object.values(fieldResults).filter(Boolean).length;
         roundPoints[playerId] = gained;
 
         const player = room.players.find(p => p.id === playerId);
@@ -316,6 +322,8 @@ export function validateAnswers(room) {
         validatedAnswers,
         validatedFields,
         correctPlayers,
+        // Manche spéciale : les points de chacun, pour le « +3 » du champ
+        ...(currentQuestion.variant ? { roundPoints } : {}),
         ...streak,
         ...(teams || {}),
         players: room.players
@@ -443,7 +451,7 @@ export function nextQuestion(room) {
     // Initialiser l'état de la nouvelle question
     // TOUJOURS utiliser room.defaultTimeLimit pour garantir une durée cohérente
     // (le client devrait avoir appliqué applyDefaultTimeLimit, mais on force quand même)
-    const durationMs = room.defaultTimeLimit * 1000;
+    const durationMs = guessDurationMs(room.questions[room.currentQuestionIndex], room.defaultTimeLimit);
 
     room.game = {
         questionIndex: room.currentQuestionIndex,

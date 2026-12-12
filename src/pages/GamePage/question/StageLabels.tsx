@@ -19,6 +19,8 @@ interface StageLabelsProps {
   detail?: string
   /** Absent : la question n'a pas d'indice */
   hint?: { text: string; secondsLeft: number }
+  /** Manche « À l'image » : thème en haut et indice en bas de la scène, sur des voiles */
+  spread?: boolean
 }
 
 /**
@@ -26,14 +28,22 @@ interface StageLabelsProps {
  * autour du centre de la scène (`--dial-size`), ils ne déplacent rien. Le texte de
  * l'indice n'est dans la page qu'une fois ouvert ; avant, l'heure d'ouverture.
  */
-export default function StageLabels({ visible, icon, label, detail, hint }: StageLabelsProps) {
+export default function StageLabels({
+  visible,
+  icon,
+  label,
+  detail,
+  hint,
+  spread = false,
+}: StageLabelsProps) {
   const open = !!hint && hint.secondsLeft <= 0
+  const edge = spread ? styles.slotEdge : ''
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           key="theme"
-          className={`${styles.slot} ${styles.slotAbove}`}
+          className={`${styles.slot} ${styles.slotAbove} ${edge}`}
           exit={{ ...BLUR_OUT, y: -8, transition: { duration: 0.2 } }}
         >
           <motion.p
@@ -54,7 +64,7 @@ export default function StageLabels({ visible, icon, label, detail, hint }: Stag
       {visible && hint && (
         <motion.div
           key="hint"
-          className={`${styles.slot} ${styles.slotBelow}`}
+          className={`${styles.slot} ${styles.slotBelow} ${edge}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ ...BLUR_OUT, y: 8, transition: { duration: 0.2 } }}

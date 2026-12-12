@@ -24,6 +24,8 @@ interface MediaPlayerProps {
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
   mediaDuration?: number // Durée connue du média (relevée par l'éditeur), en secondes
   muted?: boolean // Son coupé localement (bouton « Son » de la barre du haut)
+  /** Manche « À l'image » : la vidéo montrée floutée pendant la devinette (px) */
+  veil?: number
 }
 
 export default function MediaPlayer({
@@ -44,6 +46,7 @@ export default function MediaPlayer({
   startFraction,
   mediaDuration,
   muted = false,
+  veil,
 }: MediaPlayerProps) {
   useEffect(() => {
     if (type === 'image' && onMediaReady) {
@@ -91,6 +94,7 @@ export default function MediaPlayer({
         startFraction={startFraction}
         mediaDuration={mediaDuration}
         muted={muted}
+        veil={veil}
       />
     )
   }

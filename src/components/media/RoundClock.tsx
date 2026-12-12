@@ -6,6 +6,8 @@ import { createContext, useContext } from 'react'
 export interface RoundClock {
   secondsRemaining: number
   totalSeconds: number
+  /** Manche par paliers : le palier en cours (0, 1, 2) */
+  step?: number
 }
 
 export const RoundClockContext = createContext<RoundClock | null>(null)

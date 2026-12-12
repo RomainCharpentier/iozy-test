@@ -21,6 +21,8 @@ export interface Question {
    * ou au lancement (solo), converti en secondes avec la durée du média (pickPlayableStart)
    */
   startFraction?: number
+  /** Manche spéciale tirée par le serveur (X-02) : par paliers, à l'image, éclair */
+  variant?: 'steps' | 'image' | 'flash'
   /** Durée du média en secondes, relevée par l'éditeur : départ calculable avant la lecture */
   duration?: number
   /**

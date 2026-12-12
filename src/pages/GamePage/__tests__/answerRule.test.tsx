@@ -468,6 +468,69 @@ describe('Réponse en ligne', () => {
     expect(screen.getByTestId('round-hint').textContent).toContain('Village caché')
   })
 
+  it('manche par paliers : silence entre deux paliers, la réponse garde la valeur de son palier', () => {
+    render(<Game categories={['animes']} players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    server('game:start', {
+      questions: [{ ...publicQuestions[0], variant: 'steps' }, publicQuestions[1]],
+      questionIndex: 0,
+      players,
+      rules: { mode: 'classic', hintAtStart: true, typingHelp: true },
+    })
+    expect(screen.getByTestId('round-variant').textContent).toContain('Par paliers')
+    server('game:go', { durationMs: DURATION_MS })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(500)
+    expect(mediaProps.current.shouldPause).toBe(false)
+    expect(screen.getByTestId('answer-worth').textContent).toBe('3 pts')
+    type('Naru')
+    advance(1000)
+    // 1,5 s : le premier palier se tait
+    expect(mediaProps.current.shouldPause).toBe(true)
+    // L'indice attend le troisième palier, même réglé « dès le début »
+    expect(screen.getByTestId('round-hint-wait')).toBeTruthy()
+    advance(6000)
+    // 7,5 s : deuxième palier, le son revient ; la réponse vaut toujours 3
+    expect(mediaProps.current.shouldPause).toBe(false)
+    expect(screen.getByTestId('answer-worth').textContent).toBe('3 pts')
+    type('Naruto')
+    expect(screen.getByTestId('answer-worth').textContent).toBe('2 pts')
+  })
+
+  it('manche éclair : annoncée, 2 points, sans indice', () => {
+    render(<Game categories={['animes']} players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    server('game:start', {
+      questions: [{ ...publicQuestions[0], variant: 'flash', timeLimit: 8 }, publicQuestions[1]],
+      questionIndex: 0,
+      players,
+      rules: { mode: 'classic', hintAtStart: true, typingHelp: true },
+    })
+    expect(screen.getByTestId('round-variant').textContent).toContain('Éclair')
+    server('game:go', { durationMs: 8000 })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(500)
+    expect(screen.getByTestId('answer-worth').textContent).toBe('2 pts')
+    expect(screen.queryByTestId('round-hint')).toBeNull()
+    expect(screen.queryByTestId('round-hint-wait')).toBeNull()
+    type('Naruto')
+    server('game:answers-validated', {
+      validatedAnswers: { me: true, _validated: true },
+      correctPlayers: ['me'],
+      players,
+      playerAnswers: { me: 'Naruto' },
+      questionIndex: 0,
+      correctAnswer: 'Naruto',
+      roundPoints: { me: 2 },
+    })
+    server('game:reveal', { questionIndex: 0, durationMs: DURATION_MS, correctAnswer: 'Naruto' })
+    expect(screen.getByTestId('reveal-points').textContent).toContain('+2 points')
+  })
+
   it('transition entre questions : écran « Question N sur M » puis signal sonore', () => {
     startOnlineGame()
     serverReveal({}, {})

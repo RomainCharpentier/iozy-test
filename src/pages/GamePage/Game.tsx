@@ -324,7 +324,11 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   useEffect(() => {
     const q = gameQuestions[currentQuestionIndex]
     if (q && phaseStartTimeRef.current === null && !showScore) {
-      const limit = GameService.validateTimeLimit(q.timeLimit)
+      // L'éclair a son chrono, sous le minimum d'un salon (8 s)
+      const limit =
+        q.variant === 'flash' && q.timeLimit
+          ? q.timeLimit
+          : GameService.validateTimeLimit(q.timeLimit)
       setTimeRemaining(limit)
     }
   }, [currentQuestionIndex, gameQuestions, showScore])

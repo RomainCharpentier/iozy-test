@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import type { Category } from '@/types'
 import type { Player } from '@/lib/game/types'
-import { DEFAULT_RULES, type GameRules } from '@/lib/game/rules'
+import { DEFAULT_RULES, readRules, type GameRules } from '@/lib/game/rules'
 import { getSocket } from '@/utils/socket'
 import { soundManager } from '@/utils/sounds'
 import { useRoomSocketCreate } from '@/hooks/useRoomSocket'
@@ -112,7 +112,7 @@ export default function RoomCreator({
         if (saved.categories?.length) handleCategoriesChange(saved.categories)
         if (saved.questionCount) setQuestionCount(saved.questionCount)
         if (saved.defaultTimeLimit) setTimeLimit(saved.defaultTimeLimit)
-        if (saved.rules) setRules(saved.rules)
+        if (saved.rules) setRules(readRules(saved.rules, DEFAULT_RULES))
         if (saved.hostPlays === false) setHostPlays(false)
         if (saved.difficulty) setDifficulty(saved.difficulty)
         if (typeof saved.teams === 'number') setTeams(saved.teams)

@@ -1,6 +1,7 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
 import { ArrowLeft, Check, ChevronDown, Play } from 'lucide-react'
+import { VARIANT_ICONS } from '@/lib/game/variantIcons'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { loadBankSummary } from '@/services/bankService'
@@ -8,7 +9,14 @@ import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
 import { useState, useEffect, type CSSProperties } from 'react'
-import { type GameRules, ATTEMPT_CHOICES, describeGame, describeRules } from '@/lib/game/rules'
+import {
+  type GameRules,
+  ATTEMPT_CHOICES,
+  VARIANTS,
+  VARIANT_INFO,
+  describeGame,
+  describeRules,
+} from '@/lib/game/rules'
 import { DIFFICULTY_CHOICES, type GameDifficulty } from '@/services/eveningService'
 import { TEAM_COUNTS } from '@/lib/game/teams'
 import { GAME_FORMATS, describeFormat } from '@/lib/game/formats'
@@ -467,6 +475,73 @@ export default function RoomConfigPanel({
                     testId: `attempts-${n}`,
                   }))}
                 />
+              )}
+              {rules.mode === 'classic' && (
+                <>
+                  <Segmented
+                    id="room-specials"
+                    label="Manches spéciales"
+                    small
+                    value={rules.specials}
+                    onChange={(specials) => setRules({ specials })}
+                    options={[
+                      { value: 'never' as const, label: 'Jamais', testId: 'specials-never' },
+                      {
+                        value: 'sometimes' as const,
+                        label: 'Parfois',
+                        hint: 'Une manche sur quatre environ',
+                        testId: 'specials-sometimes',
+                      },
+                      {
+                        value: 'often' as const,
+                        label: 'Souvent',
+                        hint: 'Une manche sur deux environ',
+                        testId: 'specials-often',
+                      },
+                    ]}
+                  />
+                  {rules.specials !== 'never' && (
+                    <div
+                      className={styles.chips}
+                      role="group"
+                      aria-label="Manches spéciales tirées"
+                    >
+                      {VARIANTS.map((variant) => {
+                        const selected = rules.variants.includes(variant)
+                        const Icon = VARIANT_ICONS[variant]
+                        return (
+                          <button
+                            key={variant}
+                            type="button"
+                            className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
+                            aria-pressed={selected}
+                            title={VARIANT_INFO[variant].rule}
+                            data-testid={`variant-${variant}`}
+                            onClick={() => {
+                              soundManager.playClick()
+                              setRules({
+                                variants: selected
+                                  ? rules.variants.filter((v) => v !== variant)
+                                  : VARIANTS.filter(
+                                      (v) => v === variant || rules.variants.includes(v)
+                                    ),
+                              })
+                            }}
+                          >
+                            <span className={styles.themeMark} aria-hidden="true">
+                              {selected ? (
+                                <Check size={14} strokeWidth={3} />
+                              ) : (
+                                <Icon size={14} strokeWidth={2.5} />
+                              )}
+                            </span>
+                            {VARIANT_INFO[variant].name}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
+                </>
               )}
               <div className={styles.toggleBlock}>
                 <label className={styles.toggle}>

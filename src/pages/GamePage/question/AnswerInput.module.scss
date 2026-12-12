@@ -121,6 +121,32 @@
 }
 
 /* Saisie pas encore enregistrée : indicateur neutre, distinct du ✓ */
+/* Manche spéciale : ce que vaut la réponse, à gauche de la coche ; rose une fois gardée */
+.worth {
+  position: absolute;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--iozy-surface2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.worthKept {
+  background: var(--accent-alpha-2);
+  color: var(--accent-text);
+}
+
+.inputWithWorth {
+  padding-right: 6.5rem;
+}
+
 .checkIconPending {
   background: color-mix(in srgb, var(--text-secondary) 18%, transparent);
   color: var(--text-secondary);

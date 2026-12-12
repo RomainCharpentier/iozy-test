@@ -4,6 +4,8 @@ import styles from '@/pages/GamePage/question/MediaSyncOverlay.module.scss'
 import { motion } from 'motion/react'
 import type { ReadyStatus } from '@/pages/GamePage/question/readyStatus'
 import { THEME_LAYOUT_ID } from '@/pages/GamePage/question/StageLabels'
+import { VARIANT_INFO, type RoundVariant } from '@/lib/game/rules'
+import { VARIANT_ICONS } from '@/lib/game/variantIcons'
 
 interface MediaSyncOverlayProps {
   gameStep: string
@@ -13,6 +15,8 @@ interface MediaSyncOverlayProps {
   categoryLabel?: string
   categoryIcon?: ReactNode
   readyStatus?: ReadyStatus // En ligne : qui la salle attend pendant le chargement
+  /** Manche spéciale : son nom et sa règle sous le thème */
+  variant?: RoundVariant
 }
 
 /**
@@ -27,7 +31,9 @@ export default function MediaSyncOverlay({
   categoryLabel,
   categoryIcon,
   readyStatus,
+  variant,
 }: MediaSyncOverlayProps) {
+  const VariantIcon = variant ? VARIANT_ICONS[variant] : null
   const getMessage = () => {
     if (gameStep === 'loading' && !mediaReady) return 'Chargement de l’extrait…'
     if (gameStep === 'loading' && mediaReady) {
@@ -70,6 +76,13 @@ export default function MediaSyncOverlay({
             )}
             {categoryLabel}
           </motion.p>
+        )}
+        {variant && VariantIcon && (
+          <p className={styles.variant} data-testid="round-variant">
+            <VariantIcon size={18} aria-hidden="true" />
+            {VARIANT_INFO[variant].name}
+            <span className={styles.variantRule}>· {VARIANT_INFO[variant].rule}</span>
+          </p>
         )}
         {!mediaReady && (
           <div className={gameStyles.loadingSpinner} style={{ margin: 'var(--spacing-sm) auto' }} />

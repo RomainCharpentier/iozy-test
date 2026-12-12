@@ -27,7 +27,20 @@ export const FIELD_POINTS = 30;
 export const HINT_CAP = 60;
 
 export const RULE_MODES = ['speed', 'classic'];
-export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, typingHelp: true });
+
+/**
+ * Manches spéciales (X-02, règle classique seulement) : de temps en temps, une manche
+ * change de règle. `steps` (par paliers : 1 s, 3 s puis le reste, 3/2/1 points selon le
+ * palier de la dernière modification), `image` (la vidéo floutée, sans le son), `flash`
+ * (8 s, 2 points, pas d'indice). Tirées par le serveur au départ de la partie, jamais sur
+ * la première manche ni deux de suite.
+ */
+export const VARIANTS = ['steps', 'image', 'flash'];
+export const SPECIAL_RATES = Object.freeze({ never: 0, sometimes: 0.25, often: 0.5 });
+export const FLASH_SECONDS = 8;
+export const FLASH_POINTS = 2;
+
+export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, typingHelp: true, specials: 'never', variants: VARIANTS });
 
 /**
  * Règles reçues d'un client : `mode`, `hintAtStart` (indice dès le début, sinon à
@@ -42,7 +55,59 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
     hintAtStart: typeof input.hintAtStart === 'boolean' ? input.hintAtStart : fallback.hintAtStart,
     typingHelp: typeof input.typingHelp === 'boolean' ? input.typingHelp : fallback.typingHelp,
     attempts: ATTEMPT_CHOICES.includes(input.attempts) ? input.attempts : (fallback.attempts ?? MAX_ATTEMPTS),
+    specials: Object.hasOwn(SPECIAL_RATES, input.specials) ? input.specials : (fallback.specials ?? 'never'),
+    variants: Array.isArray(input.variants)
+      ? VARIANTS.filter(v => input.variants.includes(v))
+      : [...(fallback.variants ?? VARIANTS)],
   };
+}
+
+/** Variantes jouables sur cette question : l'image et les paliers veulent une vidéo */
+function variantsFor(question, allowed) {
+  const isVideo = question?.type === 'video' || question?.type === 'youtube';
+  return allowed.filter(v => v === 'flash' || isVideo);
+}
+
+/**
+ * Tire la variante de chaque manche (copies des questions ; `variant` retiré des autres).
+ * Une manche éclair prend aussi son chrono (`timeLimit`).
+ */
+export function withVariants(questions, rules, random = Math.random) {
+  if (!Array.isArray(questions)) return questions;
+  const rate = rules?.mode === 'classic' ? (SPECIAL_RATES[rules.specials] ?? 0) : 0;
+  const allowed = Array.isArray(rules?.variants) ? rules.variants : [];
+  let previous = null;
+  return questions.map((question, index) => {
+    if (question === null || typeof question !== 'object') return question;
+    const { variant: _ignored, ...plain } = question;
+    const choices = variantsFor(plain, allowed);
+    if (index === 0 || previous || choices.length === 0 || random() >= rate) {
+      previous = null;
+      return plain;
+    }
+    previous = choices[Math.floor(random() * choices.length)];
+    return previous === 'flash'
+      ? { ...plain, variant: previous, timeLimit: FLASH_SECONDS }
+      : { ...plain, variant: previous };
+  });
+}
+
+/** Durée du chrono d'une manche (ms) : l'éclair a le sien */
+export function guessDurationMs(question, defaultTimeLimit) {
+  return (question?.variant === 'flash' ? FLASH_SECONDS : defaultTimeLimit) * 1000;
+}
+
+/** Palier (0, 1, 2) à `atMs` d'une manche par paliers : trois tiers du chrono */
+export function stepAt(atMs, durationMs) {
+  if (!(durationMs > 0)) return 0;
+  return Math.min(2, Math.max(0, Math.floor((3 * atMs) / durationMs)));
+}
+
+/** Points d'une bonne réponse sur le titre, en règle classique */
+export function classicPoints(question, answeredAtMs, durationMs) {
+  if (question?.variant === 'flash') return FLASH_POINTS;
+  if (question?.variant === 'steps') return 3 - stepAt(answeredAtMs ?? durationMs, durationMs);
+  return 1;
 }
 
 /** Essais par cible dans ce salon (3 par défaut) */

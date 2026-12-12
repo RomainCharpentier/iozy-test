@@ -50,6 +50,18 @@ export default function Soundwave({ isPlaying }: SoundwaveProps) {
           <LogoMark size={56} />
         )}
         <Equalizer bars={6} playing={isPlaying} className={styles.eq} />
+        {clock?.step !== undefined && (
+          <span className={styles.steps} data-testid="round-steps" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <i
+                key={i}
+                className={
+                  i < clock.step! ? styles.stepDone : i === clock.step ? styles.stepNow : undefined
+                }
+              />
+            ))}
+          </span>
+        )}
       </div>
     </div>
   )

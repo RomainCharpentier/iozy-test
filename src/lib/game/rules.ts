@@ -8,6 +8,18 @@
 
 export type RuleMode = 'speed' | 'classic'
 
+/** Manches spéciales (X-02, règle classique) : même liste que `server/domain/round.js` */
+export type RoundVariant = 'steps' | 'image' | 'flash'
+export const VARIANTS: RoundVariant[] = ['steps', 'image', 'flash']
+export type SpecialsRate = 'never' | 'sometimes' | 'often'
+export const SPECIALS_CHOICES: SpecialsRate[] = ['never', 'sometimes', 'often']
+/** Nom et règle en trois mots, pour le salon et l'annonce de la manche */
+export const VARIANT_INFO: Record<RoundVariant, { name: string; rule: string }> = {
+  steps: { name: 'Par paliers', rule: '1 s, 3 s, puis le reste' },
+  image: { name: 'À l’image', rule: 'sans le son' },
+  flash: { name: 'Éclair', rule: '8 s, 2 points' },
+}
+
 export interface GameRules {
   mode: RuleMode
   /** Indice affiché dès le début ; sinon à mi-chrono (A-11) */
@@ -16,6 +28,10 @@ export interface GameRules {
   typingHelp: boolean
   /** Essais par cible en règle « rapidité » : 1, 3 ou 5 */
   attempts: number
+  /** Fréquence des manches spéciales (classique seulement) */
+  specials: SpecialsRate
+  /** Variantes qui peuvent être tirées */
+  variants: RoundVariant[]
 }
 
 export const DEFAULT_RULES: GameRules = {
@@ -23,6 +39,8 @@ export const DEFAULT_RULES: GameRules = {
   hintAtStart: false,
   typingHelp: true,
   attempts: 3,
+  specials: 'sometimes',
+  variants: VARIANTS,
 }
 /** Ce que le serveur applique sans règles (client d'avant) : le comportement d'avant */
 export const CLASSIC_RULES: GameRules = {
@@ -30,6 +48,8 @@ export const CLASSIC_RULES: GameRules = {
   hintAtStart: true,
   typingHelp: true,
   attempts: 3,
+  specials: 'never',
+  variants: VARIANTS,
 }
 
 export const MAX_ATTEMPTS = 3
@@ -56,6 +76,12 @@ export function readRules(input: unknown, fallback: GameRules = CLASSIC_RULES): 
       (ATTEMPT_CHOICES as readonly number[]).includes(raw.attempts)
         ? raw.attempts
         : fallback.attempts,
+    specials: SPECIALS_CHOICES.includes(raw.specials as SpecialsRate)
+      ? (raw.specials as SpecialsRate)
+      : fallback.specials,
+    variants: Array.isArray(raw.variants)
+      ? VARIANTS.filter((v) => (raw.variants as unknown[]).includes(v))
+      : fallback.variants,
   }
 }
 
@@ -96,13 +122,39 @@ export function describeGame({
 export function describeRules(rules: GameRules): string {
   return rules.mode === 'speed'
     ? `Plus tu trouves vite, plus tu marques · ${rules.attempts === 1 ? '1 seul essai' : `${rules.attempts} essais`}`
-    : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point'
+    : rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
+      ? 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point · manches spéciales'
+      : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point'
 }
 
 /** Secondes avant l'ouverture de l'indice (0 : déjà ouvert) : dès le début si l'hôte
  *  le veut, sinon à mi-chrono (A-11) */
-export function secondsUntilHint(rules: GameRules, secondsRemaining: number, totalSeconds: number) {
+export function secondsUntilHint(
+  rules: GameRules,
+  secondsRemaining: number,
+  totalSeconds: number,
+  variant?: RoundVariant
+) {
+  // Par paliers : l'indice n'arrive qu'au troisième
+  if (variant === 'steps') return Math.max(0, Math.ceil(secondsRemaining - totalSeconds / 3))
   return rules.hintAtStart ? 0 : Math.max(0, Math.ceil(secondsRemaining - totalSeconds / 2))
+}
+
+/** Les paliers : trois tiers du chrono ; le son joue 1 s, puis 3 s, puis jusqu'au bout */
+const STEP_PLAY_SECONDS = [1, 3]
+
+/** Palier (0, 1, 2) et son état `elapsed` secondes après le départ */
+export function stepState(elapsed: number, totalSeconds: number) {
+  const third = totalSeconds / 3
+  const step = Math.min(2, Math.max(0, Math.floor(elapsed / third)))
+  const playing = step === 2 || elapsed - step * third < STEP_PLAY_SECONDS[step]
+  return { step, playing, worth: 3 - step }
+}
+
+/** Flou de l'image (px) à la manche « À l'image » : 22 au départ, 4 à la fin, jamais net */
+export function imageBlur(elapsed: number, totalSeconds: number) {
+  const ratio = totalSeconds > 0 ? Math.min(1, Math.max(0, elapsed / totalSeconds)) : 0
+  return Math.round(22 - 18 * ratio)
 }
 
 /** « 3,4 s » */

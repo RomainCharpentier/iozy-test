@@ -71,6 +71,8 @@ interface AnswerInputProps {
   attempts?: { target: TargetState; pending: boolean; shakeKey?: number; early?: boolean }
   /** Règle « rapidité » : points de la manche et instant de la bonne réponse, au reveal */
   revealPoints?: { points: number; atMs?: number }
+  /** Manche spéciale (classique) : ce que vaut la réponse maintenant, figé une fois gardée */
+  worth?: number
   /** Libellé du vote à la révélation quand la majorité suffit (A-05) */
   skipNeeded?: number
 }
@@ -229,6 +231,7 @@ export default function AnswerInput({
   revealDurationSeconds,
   attempts,
   revealPoints,
+  worth,
   skipNeeded,
 }: AnswerInputProps) {
   const [suggestions, setSuggestions] = useState<string[]>([])
@@ -456,7 +459,7 @@ export default function AnswerInput({
                 readOnly={disabled}
                 aria-disabled={disabled || undefined}
                 maxLength={200}
-                className={`${styles.input} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && !attempts && saveStatus !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && attempts ? styles.inputWithAttempts : ''} ${!isReveal && attempts?.target.found ? styles.inputFound : ''}`}
+                className={`${styles.input} ${worth !== undefined && !isReveal ? styles.inputWithWorth : ''} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && !attempts && saveStatus !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && attempts ? styles.inputWithAttempts : ''} ${!isReveal && attempts?.target.found ? styles.inputFound : ''}`}
                 aria-label={label ?? 'Ta réponse'}
                 aria-describedby={hintId}
                 aria-autocomplete="list"
@@ -480,6 +483,14 @@ export default function AnswerInput({
               )}
               {!isReveal && attempts && (
                 <AttemptsBadge target={attempts.target} pending={attempts.pending} />
+              )}
+              {!isReveal && !attempts && worth !== undefined && (
+                <span
+                  className={`${styles.worth} ${saveStatus === 'saved' ? styles.worthKept : ''}`}
+                  data-testid="answer-worth"
+                >
+                  {worth} pt{worth > 1 ? 's' : ''}
+                </span>
               )}
               {!isReveal && !attempts && saveStatus === 'saved' && (
                 <span

@@ -6,8 +6,10 @@ import {
   describeRules,
   estimateMinutes,
   formatFoundAt,
+  imageBlur,
   readRules,
   secondsUntilHint,
+  stepState,
 } from '@/lib/game/rules'
 import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
 
@@ -98,5 +100,36 @@ describe('nombre d’essais', () => {
     expect(describeRules({ ...DEFAULT_RULES, mode: 'speed', attempts: 1 })).toContain(
       '1 seul essai'
     )
+  })
+})
+
+describe('manches spéciales (X-02)', () => {
+  it('par paliers : le son joue 1 s, puis 3 s, puis jusqu’au bout ; 3, 2, puis 1 point', () => {
+    // 21 s : trois paliers de 7 s
+    expect([0.5, 1.5, 7, 9.5, 10.5, 14].map((t) => stepState(t, 21))).toEqual([
+      { step: 0, playing: true, worth: 3 },
+      { step: 0, playing: false, worth: 3 },
+      { step: 1, playing: true, worth: 2 },
+      { step: 1, playing: true, worth: 2 },
+      { step: 1, playing: false, worth: 2 },
+      { step: 2, playing: true, worth: 1 },
+    ])
+  })
+
+  it('l’indice d’une manche par paliers attend le troisième, même « dès le début »', () => {
+    expect(secondsUntilHint(DEFAULT_RULES, 20, 21, 'steps')).toBe(13)
+    expect(secondsUntilHint({ ...DEFAULT_RULES, hintAtStart: true }, 20, 21, 'steps')).toBe(13)
+  })
+
+  it('à l’image : de 22 px de flou à 4, jamais net', () => {
+    expect([0, 10, 20, 30].map((t) => imageBlur(t, 20))).toEqual([22, 13, 4, 4])
+  })
+
+  it('readRules garde la fréquence et les variantes connues', () => {
+    const rules = readRules({ mode: 'classic', specials: 'often', variants: ['image', 'envers'] })
+    expect(rules.specials).toBe('often')
+    expect(rules.variants).toEqual(['image'])
+    expect(readRules({ mode: 'classic' }).specials).toBe('never')
+    expect(describeRules(DEFAULT_RULES)).toContain('manches spéciales')
   })
 })

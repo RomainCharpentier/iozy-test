@@ -21,6 +21,24 @@
   top: calc(50% + var(--dial-size) / 2 + var(--stage-label-gap));
 }
 
+/* Manche « À l'image » : la vidéo prend la scène ; thème en haut, indice en bas, sur des
+   voiles sombres qui couvrent aussi le bandeau de YouTube */
+.slotAbove.slotEdge {
+  top: 0;
+  bottom: auto;
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-xl);
+  background: linear-gradient(180deg, var(--color-bg-overlay) 45%, transparent);
+}
+
+.slotBelow.slotEdge {
+  top: auto;
+  bottom: 0;
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-md);
+  background: linear-gradient(0deg, var(--color-bg-overlay) 45%, transparent);
+}
+
 .theme,
 .hint {
   margin: 0;

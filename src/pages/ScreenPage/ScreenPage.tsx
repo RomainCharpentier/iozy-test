@@ -9,6 +9,7 @@ import { chibiOf } from '@/lib/avatar/player'
 import Troupe from '@/pages/GamePage/ui/Troupe'
 import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
+import { imageBlur, stepState } from '@/lib/game/rules'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { ScreenPlayer } from '@/pages/ScreenPage/useScreenSession'
@@ -198,6 +199,12 @@ export default function ScreenPage() {
 
   const left = secondsLeft(round, now)
   const question = round.question
+  // Manche spéciale : la télé joue l'extrait, donc les paliers et le flou aussi
+  const total = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
+  const guessing = !round.waitingForGo && !round.isReveal && round.deadline !== null
+  const elapsed = guessing ? Math.max(0, total - (round.deadline! - now) / 1000) : 0
+  const silent = question.variant === 'steps' && guessing && !stepState(elapsed, total).playing
+  const veil = question.variant === 'image' && guessing ? imageBlur(elapsed, total) : undefined
   const playing = players.filter((p) => !p.isAnimator)
   return (
     <main className={`dark-theme ${styles.screen} ${styles.game}`} data-testid="screen-page">
@@ -219,7 +226,9 @@ export default function ScreenPage() {
           showVideo={round.isReveal}
           restartVideo={false}
           timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
-          shouldPause={round.waitingForGo || paused !== null}
+          shouldPause={round.waitingForGo || paused !== null || silent}
+          muted={veil !== undefined}
+          veil={veil}
           onMediaReady={mediaReady}
           startSeconds={getQuestionStartTime(question)}
           startFraction={question.startFraction}

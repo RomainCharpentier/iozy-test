@@ -33,7 +33,7 @@ import {
 } from '@/pages/GamePage/question/useAnswerAutoSend'
 import type { AnswerSaveStatus } from '@/pages/GamePage/question/AnswerInput'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
-import { CLASSIC_RULES, secondsUntilHint } from '@/lib/game/rules'
+import { CLASSIC_RULES, imageBlur, secondsUntilHint, stepState } from '@/lib/game/rules'
 import { useTypeToAnswer } from '@/pages/GamePage/question/useTypeToAnswer'
 
 /** Marge avant la fin de la devinette (serveur) pour proposer un texte resté dans un champ */
@@ -298,6 +298,25 @@ export default function QuestionCard({
   // Règle « rapidité » (A-01) : Entrée ou une suggestion = un essai jugé tout de suite
   const speedOn = !!speed?.isSpeed
   const rules = speed?.rules ?? CLASSIC_RULES
+
+  // Manche spéciale (X-02), tirée par le serveur en règle classique
+  const variant = speedOn ? undefined : question.variant
+  const guessing = !isRevealPhase && !waitingForGo
+  const roundSeconds = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
+  // Le chrono n'est parti qu'une fois qu'il décompte (avant, il vaut la durée ou 0)
+  const chronoStartedRef = useRef<string | undefined>(undefined)
+  if (guessing && timeRemaining > 0 && timeRemaining < roundSeconds) {
+    chronoStartedRef.current = question.id
+  }
+  const elapsed =
+    chronoStartedRef.current === question.id ? roundSeconds - Math.max(0, timeRemaining) : 0
+  const steps = variant === 'steps' && guessing ? stepState(elapsed, roundSeconds) : null
+  const veil = variant === 'image' && guessing ? imageBlur(elapsed, roundSeconds) : undefined
+  // Ce que vaut la réponse : figé au palier de sa dernière modification
+  const answerWorthRef = useRef<{ id?: string; worth: number } | null>(null)
+  const kept = answerWorthRef.current
+  const keptWorth = kept && kept.id === question.id && userAnswer.trim() ? kept.worth : undefined
+  const worth = variant === 'flash' ? 2 : steps ? (keptWorth ?? steps.worth) : undefined
   const mainLocked = speedOn && (speed!.mainTarget.found || speed!.mainTarget.attemptsLeft <= 0)
 
   // Sans souris : une lettre tapée n'importe où pendant la devinette va dans la réponse
@@ -349,6 +368,7 @@ export default function QuestionCard({
   const handleAnswerChange = (value: string) => {
     if (isRevealPhase || mainLocked) return
     setUserAnswer(value)
+    if (steps) answerWorthRef.current = { id: question.id, worth: steps.worth }
     if (!speedOn) autoSend.update(value)
   }
 
@@ -410,6 +430,7 @@ export default function QuestionCard({
       : {
           secondsRemaining: timeRemaining,
           totalSeconds: question.timeLimit || TIMING.DEFAULT_TIME_LIMIT,
+          ...(steps ? { step: steps.step } : {}),
         }
 
   const categoryId = getCategoryId(question.category)
@@ -472,6 +493,7 @@ export default function QuestionCard({
                 totalQuestions={totalQuestions}
                 categoryLabel={getCategoryLabel(question.category)}
                 categoryIcon={categoryIcon}
+                variant={variant}
                 readyStatus={
                   readyPlayerIds
                     ? getReadyStatus(players, readyPlayerIds, selfId, mediaReady)
@@ -481,7 +503,7 @@ export default function QuestionCard({
             )}
             {/* Scène du lecteur : passe en 16:9 contraint par la hauteur au reveal vidéo */}
             <div
-              className={`${gameStyles.mediaStage} ${isVideoReveal ? gameStyles.mediaStageVideo : ''} ${isRevealPhase ? gameStyles.mediaStageReveal : ''}`}
+              className={`${gameStyles.mediaStage} ${isVideoReveal || veil !== undefined ? gameStyles.mediaStageVideo : ''} ${isRevealPhase ? gameStyles.mediaStageReveal : ''}`}
             >
               {mediaOnScreen ? (
                 <div className={gameStyles.onScreen} role="status">
@@ -499,7 +521,8 @@ export default function QuestionCard({
                     timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
                     onVideoRestarted={() => {}}
                     // Pendant la transition, l'extrait se charge mais ne joue pas
-                    shouldPause={shouldPause || waitingForGo}
+                    // Par paliers : silence entre deux paliers
+                    shouldPause={shouldPause || waitingForGo || (steps !== null && !steps.playing)}
                     onRevealVideoStart={onRevealVideoStart}
                     onMediaReady={handleMediaReady}
                     onMediaStart={() => {
@@ -512,13 +535,18 @@ export default function QuestionCard({
                     startSeconds={getQuestionStartTime(question)}
                     startFraction={question.startFraction}
                     mediaDuration={getQuestionPlayableEnd(question)}
-                    muted={muted}
+                    muted={muted || veil !== undefined}
+                    veil={veil}
                   />
                 </RoundClockContext.Provider>
               )}
               {/* Révélation vidéo (UX-10) : un voile empêche le survol (qui montre le titre de
                   la vidéo, le partage et « Plus de vidéos ») et une carte IozyTest recouvre
                   le bandeau du haut de YouTube */}
+              {/* À l'image : le même voile pendant la devinette (survol, titre de la vidéo) */}
+              {veil !== undefined && !mediaOnScreen && (
+                <div className={gameStyles.revealShield} data-testid="image-shield" />
+              )}
               {isVideoReveal && !mediaOnScreen && (
                 <div className={gameStyles.revealShield} data-testid="reveal-shield">
                   {revealedAnswer && (
@@ -536,15 +564,17 @@ export default function QuestionCard({
               icon={categoryIcon}
               label={getCategoryLabel(question.category)}
               detail={songType ?? undefined}
+              spread={veil !== undefined}
               hint={
-                question.hint
+                question.hint && variant !== 'flash'
                   ? {
                       text: question.hint,
                       secondsLeft: secondsUntilHint(
                         rules,
                         // Chrono pas encore parti : l'indice attend
                         timeRemaining <= 0 ? totalSeconds : timeRemaining,
-                        totalSeconds
+                        totalSeconds,
+                        variant
                       ),
                     }
                   : undefined
@@ -580,13 +610,14 @@ export default function QuestionCard({
               : undefined
           }
           revealPoints={
-            speedOn && isRevealPhase && speed!.roundPoints && selfId
+            (speedOn || variant) && isRevealPhase && speed?.roundPoints && selfId
               ? {
-                  points: speed!.roundPoints.points[selfId] ?? 0,
-                  atMs: speed!.roundPoints.foundAt[selfId],
+                  points: speed.roundPoints.points[selfId] ?? 0,
+                  atMs: speed.roundPoints.foundAt[selfId],
                 }
               : undefined
           }
+          worth={worth}
           skipNeeded={
             speedOn
               ? Math.floor(players.filter((p) => p.connected !== false).length / 2) + 1

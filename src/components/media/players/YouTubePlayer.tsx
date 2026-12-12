@@ -35,6 +35,8 @@ interface YouTubePlayerProps {
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   muted?: boolean // Son coupé localement
+  /** Manche « À l'image » : la vidéo visible pendant la devinette, floutée de N px */
+  veil?: number
 }
 
 /** Message affiché quand l'extrait ne peut pas être lu (le jeu continue) */
@@ -66,7 +68,10 @@ export default function YouTubePlayer({
   startFraction,
   mediaDuration,
   muted = false,
+  veil,
 }: YouTubePlayerProps) {
+  // Visible : à la révélation, ou floutée pendant une manche « À l'image »
+  const visible = showVideo || veil !== undefined
   const { isReady, YT, error } = useYouTubeAPI()
   const playerRef = useRef<YT.Player | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -425,27 +430,29 @@ export default function YouTubePlayer({
         // d'accessibilité : il n'y a rien à voir, et cela limite les fuites d'informations
         aria-hidden={showVideo ? undefined : true}
         style={{
-          position: showVideo ? 'relative' : 'absolute',
-          top: showVideo ? 'auto' : 0,
-          left: showVideo ? 'auto' : 0,
-          width: showVideo ? '100%' : '1px',
-          height: showVideo ? '100%' : '1px',
-          overflow: showVideo ? 'visible' : 'hidden',
-          clip: showVideo ? 'auto' : 'rect(0, 0, 0, 0)',
-          whiteSpace: showVideo ? 'normal' : 'nowrap',
-          transition: showVideo ? 'opacity 0.5s ease-out, transform 0.5s ease-out' : 'none',
-          transform: showVideo ? 'scale(1)' : 'none',
-          flex: showVideo ? '1 1 auto' : 'none',
-          minHeight: showVideo ? 0 : 'auto',
-          minWidth: showVideo ? 0 : 'auto',
-          zIndex: showVideo ? 1 : 0,
+          position: visible ? 'relative' : 'absolute',
+          top: visible ? 'auto' : 0,
+          left: visible ? 'auto' : 0,
+          width: visible ? '100%' : '1px',
+          height: visible ? '100%' : '1px',
+          overflow: visible ? 'visible' : 'hidden',
+          clip: visible ? 'auto' : 'rect(0, 0, 0, 0)',
+          whiteSpace: visible ? 'normal' : 'nowrap',
+          // Le flou baisse avec le chrono, puis tombe à la révélation
+          filter: !showVideo && veil !== undefined ? `blur(${veil}px)` : 'none',
+          transition: visible ? 'filter 0.4s linear, opacity 0.5s ease-out' : 'none',
+          transform: visible ? 'scale(1)' : 'none',
+          flex: visible ? '1 1 auto' : 'none',
+          minHeight: visible ? 0 : 'auto',
+          minWidth: visible ? 0 : 'auto',
+          zIndex: visible ? 1 : 0,
         }}
       >
         <div id={playerIdRef.current} style={{ width: '100%', height: '100%' }} />
       </div>
       {playbackError && !showVideo && <MediaUnavailable />}
       {/* Soundwaves - affichées seulement si showVideo est false */}
-      {!showVideo && !playbackError && (
+      {!visible && !playbackError && (
         <div
           style={{
             width: '100%',

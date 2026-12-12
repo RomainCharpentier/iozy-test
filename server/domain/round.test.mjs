@@ -1,0 +1,67 @@
+import { test, describe } from 'node:test';
+import assert from 'node:assert';
+import { withVariants, normalizeRules, classicPoints, guessDurationMs, FLASH_SECONDS, VARIANTS } from './round.js';
+import { startGame, storeAnswer, validateAnswers, nextQuestion } from './game.js';
+import { createRoom, addPlayer } from './room.js';
+
+const videos = n => Array.from({ length: n }, (_, i) => ({ id: `q${i}`, answer: `Titre ${i}`, type: 'video', timeLimit: 20 }));
+const classic = (specials, variants = VARIANTS) => ({ mode: 'classic', hintAtStart: false, typingHelp: true, specials, variants });
+
+describe('Manches spéciales (X-02)', () => {
+  test('jamais sur la première manche ni deux de suite', () => {
+    // random toujours 0 : chaque manche qui le peut devient spéciale
+    const drawn = withVariants(videos(6), classic('often'), () => 0);
+    assert.deepStrictEqual(drawn.map(q => q.variant ?? null), [null, 'steps', null, 'steps', null, 'steps']);
+  });
+
+  test('« Jamais », la rapidité ou aucune variante cochée : aucune manche spéciale', () => {
+    for (const rules of [classic('never'), { ...classic('often'), mode: 'speed' }, classic('often', [])]) {
+      assert.ok(withVariants(videos(6), rules, () => 0).every(q => !q.variant));
+    }
+  });
+
+  test('une variante tirée la partie d\'avant ne reste pas', () => {
+    const drawn = withVariants([{ ...videos(1)[0], variant: 'flash' }], classic('never'));
+    assert.strictEqual(drawn[0].variant, undefined);
+  });
+
+  test('l\'éclair a son chrono ; l\'image et les paliers veulent une vidéo', () => {
+    const [, flash] = withVariants(videos(2), classic('often', ['flash']), () => 0);
+    assert.strictEqual(flash.variant, 'flash');
+    assert.strictEqual(flash.timeLimit, FLASH_SECONDS);
+    assert.strictEqual(guessDurationMs(flash, 20), FLASH_SECONDS * 1000);
+    const audio = [{ id: 'a', type: 'audio' }, { id: 'b', type: 'audio' }];
+    assert.strictEqual(withVariants(audio, classic('often', ['image', 'steps']), () => 0)[1].variant, undefined);
+  });
+
+  test('règles reçues : fréquence et variantes inconnues écartées', () => {
+    const rules = normalizeRules({ mode: 'classic', specials: 'parfois', variants: ['image', 'envers'] });
+    assert.strictEqual(rules.specials, 'never');
+    assert.deepStrictEqual(rules.variants, ['image']);
+    assert.strictEqual(normalizeRules({ specials: 'often' }).specials, 'often');
+  });
+
+  test('points du titre : 3, 2, 1 selon le palier ; 2 à l\'éclair ; 1 sinon', () => {
+    const steps = { variant: 'steps' };
+    assert.deepStrictEqual([0, 6000, 7000, 13000, 14000, 19999].map(t => classicPoints(steps, t, 20000)), [3, 3, 2, 2, 1, 1]);
+    assert.strictEqual(classicPoints({ variant: 'flash' }, 1000, 8000), 2);
+    assert.strictEqual(classicPoints({}, 1000, 20000), 1);
+  });
+
+  test('partie : la réponse gardée au premier palier vaut 3 points, modifiée plus tard 1', () => {
+    const room = createRoom('ABC123', 'p1', 's1', 'Léa', ['series'], 20);
+    addPlayer(room, 'p2', 's2', 'Romain');
+    room.rules = classic('often', ['steps']);
+    startGame(room, videos(2).map(q => ({ ...q, answer: 'How I Met Your Mother' })), 20);
+    room.questions[1] = { ...room.questions[1], variant: 'steps' }; // le tirage est aléatoire
+    nextQuestion(room);
+    room.game.startedAt = Date.now() - 2000; // premier palier
+    storeAnswer(room, 's1', 'How I met your mother');
+    storeAnswer(room, 's2', 'Friends');
+    room.game.startedAt = Date.now() - 15000; // troisième palier
+    storeAnswer(room, 's2', 'How I met your mother');
+    const result = validateAnswers(room);
+    assert.deepStrictEqual(result.roundPoints, { p1: 3, p2: 1 });
+    assert.deepStrictEqual(room.players.map(p => p.score), [3, 1]);
+  });
+});

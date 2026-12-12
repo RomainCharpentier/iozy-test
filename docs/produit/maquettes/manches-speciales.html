@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Manches spéciales — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .device.d900 { width: calc(1280px * var(--s-desktop)); height: calc(900px * var(--s-desktop)); }
+  .device.d900 > .screen { width: 1280px; height: 900px; }
+  .shot > img.cap { width: 640px; }
+
+  .gbar { position:absolute !important; top:12px; left:32px; right:32px; height:56px; display:flex; align-items:center; gap:10px; padding:0 14px 0 16px; border-radius:18px; }
+  .gbody { position:absolute !important; top:80px; left:32px; right:32px; bottom:14px; display:flex; gap:16px; }
+  .gleft { flex:1; display:flex; flex-direction:column; gap:12px; min-width:0; }
+
+  /* Courbes : sortie douce pour ce qui arrive, plus vive pour ce qui part */
+  .scene { --in: cubic-bezier(.2,.8,.2,1); --out: cubic-bezier(.4,0,1,1); }
+
+  /* La scène : tout y est posé en absolu, rien ne la redimensionne d'un état à l'autre. */
+  .gstage { flex:1; position:relative; border-radius:22px; border:1px solid var(--line); overflow:hidden;
+    background: radial-gradient(circle at 50% 50%, rgba(79,216,232,.08), transparent 55%), var(--surface); }
+  .gstage > * { position:absolute !important; }
+
+  /* Le bloc d'écoute : thème, cadran, indice, sur une même colonne centrée. Places fixes : rien ne bouge. */
+  .gstage { --gap:158px; }
+  .theme, .hline { left:50%; transform:translate(-50%,-50%); align-items:center; gap:8px; white-space:nowrap; font-size:17px; z-index:4; }
+  .theme { display:flex; }
+
+  /* Thème, dans le violet des thèmes ; à l'annonce en grand au centre, puis il monte à sa place */
+  .theme { top:calc(50% - var(--gap)); color:var(--violet); font-weight:800; letter-spacing:-.01em; transform-origin:center;
+    transition: top .6s var(--in), transform .6s var(--in), opacity .3s var(--in), filter .3s; }
+  .theme .emo { font-size:20px; line-height:1; }
+  .s-intro .theme { top:50%; transform:translate(-50%,-50%) scale(2.2); }
+  .s-reveal .theme { opacity:0; filter:blur(4px); transform:translate(-50%,-70%); transition: opacity .2s var(--out), transform .25s var(--out), filter .2s; }
+
+  .intro { inset:0; z-index:3; pointer-events:none; opacity:0; transition: opacity .25s var(--out); }
+  .intro .qn { position:absolute; left:50%; top:calc(50% - 64px); transform:translateX(-50%); font-size:14px; font-weight:700; color:var(--dim); white-space:nowrap; }
+  .intro .ready { position:absolute; left:50%; top:calc(50% + 52px); transform:translateX(-50%); display:flex; gap:6px; }
+  .intro .ready i { width:7px; height:7px; border-radius:99px; background:var(--line-strong); transition: background .3s; }
+  .intro .ready i.on { background:var(--cyan); }
+  .s-intro .intro { opacity:1; transition: opacity .3s var(--in) .1s; }
+
+  /* Cadran d'écoute (comme Soundwave) : halo qui respire, anneau, secondes, égaliseur */
+  .dial { inset:0; display:grid; place-items:center; transition: opacity .3s var(--in), transform .45s var(--in); }
+  .dial .halo { position:absolute; width:200px; height:200px; left:50%; top:50%; margin:-100px 0 0 -100px; border-radius:50%;
+    background: radial-gradient(circle, rgba(79,216,232,.22), transparent 70%); animation: breathe 3.2s ease-in-out infinite; }
+  .dial svg { position:relative; }
+  .dial .arc { transition: stroke-dashoffset 1s linear, stroke .4s; }
+  .dial .center { position:absolute; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .dial .dnum { font-size:60px; line-height:1; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .dial .eqbars i { animation: eq 1.6s ease-in-out infinite; transform-origin:bottom; }
+  .dial .eqbars i:nth-child(2n) { animation-delay:-.4s } .dial .eqbars i:nth-child(3n) { animation-delay:-.9s }
+  .s-intro .dial { opacity:0; transform:scale(.96); }
+  .s-reveal .dial { opacity:0; transform:scale(.96); transition: opacity .2s var(--out), transform .2s var(--out); }
+  @keyframes breathe { 0%,100% { opacity:.5; transform:scale(1) } 50% { opacity:.95; transform:scale(1.04) } }
+  @keyframes eq { 0%,100% { transform:scaleY(.45) } 50% { transform:scaleY(1) } }
+
+  /* Vidéo de la révélation */
+  .video { inset:12px; border-radius:14px; overflow:hidden; opacity:0; transform:scale(.96); transition: opacity .2s var(--out), transform .2s var(--out); }
+  .video .thumb { position:absolute; inset:0; aspect-ratio:auto; border-radius:14px; font-size:22px; }
+  .video .card-ans { position:absolute; left:0; right:0; top:0; padding:12px 16px; background:var(--glass-strong);
+    transform:translateY(-100%); transition: transform .35s var(--in); }
+  .video .card-ans span { display:block; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--dim); }
+  .video .card-ans b { font-size:20px; }
+  .s-reveal .video { opacity:1; transform:scale(1); transition: opacity .35s var(--in) .12s, transform .45s var(--in) .12s; }
+  .s-reveal .video .card-ans { transform:translateY(0); transition-delay:.4s; }
+
+  /* Indice : même ligne, même taille que le thème, sous le cadran. L'heure se floute et part, l'indice arrive à sa place. */
+  .hline { top:calc(50% + var(--gap)); color:var(--dim); font-weight:700; transition: opacity .3s var(--in), transform .3s var(--in), filter .3s; }
+  .hline { display:grid; justify-items:center; }
+  .hline .hl { grid-area:1/1; display:flex; align-items:center; gap:8px; transition: opacity .35s var(--in), filter .35s var(--in), transform .4s var(--in); }
+  .hline .wait .h-time { font-variant-numeric:tabular-nums; }
+  .hline .open { opacity:0; filter:blur(6px); transform:translateY(4px); color:var(--text); font-weight:800; }
+  .hline .open .i { color:var(--amber); }
+  .hint-open .hline .wait { opacity:0; filter:blur(6px); transform:translateY(-4px); }
+  .hint-open .hline .open { opacity:1; filter:none; transform:none; transition-delay:.12s; }
+  .s-intro .hline { opacity:0; }
+  .s-reveal .hline { opacity:0; filter:blur(4px); transform:translate(-50%,-30%); transition: opacity .2s var(--out), transform .25s var(--out), filter .2s; }
+
+  .troupe { height:214px; flex:none; border-radius:22px; border:1px solid var(--line); position:relative; overflow:hidden;
+    background: radial-gradient(ellipse at 50% 110%, rgba(255,92,154,.16), transparent 60%), var(--surface); }
+  .actor { position:absolute; bottom:12px; display:flex; flex-direction:column; align-items:center; transform:translateX(-50%); }
+  .actor img { height:150px; }
+  .actor .tag2 { font-size:11px; font-weight:800; padding:1px 8px; border-radius:99px; background:var(--surface2); margin-top:2px; }
+  .actor.me .tag2 { background:var(--accent); color:var(--accent-ink); }
+  .actor.hop img { animation: hop .5s var(--in); }
+  @keyframes hop { 0%,100% { transform:translateY(0) } 40% { transform:translateY(-18px) } }
+
+  /* Champ */
+  .arow { position:relative; flex:none; height:62px; display:flex; border-radius:17px; border:2px solid var(--line-strong); background:var(--surface); overflow:hidden;
+    transition: border-color .25s, box-shadow .25s, background .3s; }
+  .s-guess .arow { border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-tint); }
+  .arow .pref { width:62px; display:grid; place-items:center; font-size:24px; border-right:1px solid var(--line); flex:none; }
+  .arow .txt { flex:1; display:flex; align-items:center; padding:0 18px; font-size:20px; font-weight:600; }
+  .arow .txt .ph { color:var(--dim); font-weight:500; }
+  .arow .st { display:grid; place-items:center; width:34px; height:34px; border-radius:99px; margin:auto 12px; background:var(--surface2); color:var(--dim);
+    opacity:0; transform:scale(.6); transition: opacity .2s, transform .25s var(--in), background .25s, color .25s; }
+  .arow.saved .st { opacity:1; transform:scale(1); }
+  .arow .pts { font-size:20px; font-weight:800; color:var(--ok); align-self:center; opacity:0; transform:translateY(8px); transition: opacity .25s, transform .35s var(--in); }
+  .arow .skip { display:flex; align-items:center; gap:8px; padding:0 20px; border-left:1px solid var(--line); font-weight:800; font-size:15px; transition: background .2s; }
+  .arow .skip .n { font-size:12px; font-weight:800; padding:2px 8px; border-radius:99px; background:var(--accent-tint); color:var(--accent); display:none; }
+  .arow.voted .skip { background:var(--surface2); }
+  .arow.voted .skip .n { display:inline; }
+  .s-reveal .arow.ok { border-color:var(--ok); box-shadow:0 0 0 4px var(--ok-tint); background:color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+  .s-reveal .arow.ok .st { background:var(--ok); color:var(--bg); opacity:1; transform:scale(1); }
+  .s-reveal .arow.ok .pts { opacity:1; transform:none; transition-delay:.25s; }
+  .arow .rprog { position:absolute; left:0; bottom:0; height:4px; width:var(--rp, 0%); background:var(--cyan); opacity:0; }
+  .s-reveal .arow .rprog { opacity:1; }
+
+  .side { width:300px; flex:none; display:flex; flex-direction:column; gap:12px; }
+  .side .glass { padding:14px; }
+  .side .ttl { font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--dim); display:flex; gap:8px; align-items:center; }
+  .head { width:34px; height:34px; border-radius:99px; overflow:hidden; background:var(--surface2); flex:none; }
+  .head img { width:100%; height:210%; object-fit:cover; object-position:50% 10%; }
+  .prow { padding:8px 10px; }
+  .prow .sub { display:flex; gap:4px; align-items:center; }
+  .chat { flex:1; display:flex; flex-direction:column; }
+  .chat .in { margin-top:auto; height:40px; border-radius:99px; border:1px solid var(--line); display:flex; align-items:center; padding:0 14px; color:var(--dim); font-size:13px; }
+  .chat .msg { font-size:13px; margin-top:8px; }
+
+
+  /* --- Manches spéciales --- */
+  /* Annonce : la règle de la manche, sous le thème, en ambre (ce qui change) */
+  .intro .rule { position:absolute; left:50%; top:calc(50% + 58px); transform:translateX(-50%); display:flex; align-items:center; gap:8px;
+    font-size:16px; font-weight:800; color:var(--amber); white-space:nowrap; }
+  .intro .rule .d { color:var(--dim); font-weight:700; }
+  .s-intro.special .intro .ready { top:calc(50% + 100px); }
+
+  /* Paliers : trois marques sous les secondes ; la marque en cours bat quand le son joue */
+  .dial .steps { display:flex; gap:6px; }
+  .dial .steps i { width:22px; height:6px; border-radius:99px; background:var(--surface2); }
+  .dial .steps i.done { background:var(--cyan); }
+  .dial .steps i.now { background:var(--cyan); animation: pulse 1s ease-in-out infinite; }
+  .dial .flat i { animation:none !important; transform:scaleY(.25) !important; opacity:.5; }
+  @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:.45 } }
+
+  /* Ce que vaut la réponse, dans le champ : la valeur baisse de palier en palier, se fige quand la réponse est gardée */
+  .arow .worth { align-self:center; margin-right:4px; padding:4px 10px; border-radius:99px; font-size:14px; font-weight:800;
+    background:var(--surface2); color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .arow.saved .worth { background:var(--accent-tint); color:var(--accent); }
+
+  /* À l'image : la vidéo sans le son, floutée, qui se précise ; thème et indice sur des voiles */
+  .frame { inset:0; overflow:hidden; }
+  .frame .pic { position:absolute; inset:-40px; filter:blur(var(--blur, 22px)) saturate(1.15);
+    background:
+      radial-gradient(ellipse 18% 34% at 34% 62%, #f4c9a8 0 40%, transparent 41%),
+      radial-gradient(ellipse 9% 11% at 34% 36%, #3a2a24 0 60%, transparent 62%),
+      radial-gradient(ellipse 16% 30% at 62% 64%, #2d4f8f 0 45%, transparent 47%),
+      radial-gradient(ellipse 8% 10% at 62% 40%, #e9c08f 0 60%, transparent 62%),
+      radial-gradient(ellipse 30% 14% at 50% 92%, #6b3b2a 0 60%, transparent 62%),
+      linear-gradient(180deg, #6f86b8 0%, #b9a0c9 45%, #7a4f5c 46%, #4a2c36 100%); }
+  .frame .scrim-t { position:absolute; left:0; right:0; top:0; height:120px; background:linear-gradient(180deg, rgba(14,15,31,.85), transparent); }
+  .frame .scrim-b { position:absolute; left:0; right:0; bottom:0; height:120px; background:linear-gradient(0deg, rgba(14,15,31,.85), transparent); }
+  .frame .mute { position:absolute; left:18px; bottom:18px; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--dim); }
+  .img .theme { top:38px; }
+  .img .hline { top:auto; bottom:22px; transform:translateX(-50%); }
+  .img .dial { display:none; }
+  /* Petit chrono dans le coin : la scène est à l'image */
+  .mini { right:18px; top:16px; width:54px; height:54px; display:grid; place-items:center; z-index:5; }
+  .mini svg { position:absolute; inset:0; transform:rotate(-90deg); }
+  .mini b { font-size:18px; font-variant-numeric:tabular-nums; }
+
+  /* Salon : le réglage */
+  .salon { font-family:'PJS', system-ui, sans-serif; width:560px; padding:22px; border-radius:22px; background:var(--surface); border:1px solid var(--line); color:var(--text); }
+  .salon h4 { margin:0 0 14px; font-size:13px; letter-spacing:.08em; color:var(--dim); }
+  .salon .lab { font-weight:700; font-size:14px; margin:14px 0 8px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chips span { display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:12px; border:1px solid var(--line-strong); background:var(--surface2); font-weight:700; font-size:14px; }
+  .chips span.off { background:transparent; color:var(--dim); border-color:var(--line); }
+  .chips .i { color:var(--amber); }
+  .chips span.off .i { color:var(--dim); }
+
+  .still * { transition:none !important; animation:none !important; }
+  .compare h3 { margin:0 0 6px; font-size:14px; }
+  table.anim { border-collapse:collapse; font-size:13px; color:#cfd2ef; margin-top:14px; max-width:1100px; }
+  table.anim th { text-align:left; color:#a9adcf; font-weight:700; font-size:12px; padding:6px 12px; border-bottom:1px solid rgba(255,255,255,.1); }
+  table.anim td { padding:8px 12px; border-bottom:1px solid rgba(255,255,255,.06); vertical-align:top; }
+  table.anim td:first-child { color:#fff; font-weight:700; white-space:nowrap; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Manches spéciales</h1>
+<p>Demandé le 2026-12-12 (piste X-02) : de temps en temps, une manche change de règle pour casser la routine. Trois variantes, toutes jouables avec les extraits YouTube de la banque : <b>par paliers</b>, <b>à l'image</b>, <b>éclair</b>. L'extrait joué à l'envers est écarté : le lecteur YouTube ne donne pas accès au son. Le reste de la manche est celui de la règle classique (<a href="manche-classique.html">manche classique</a>).</p>
+
+<h2><span class="tag hf">Haute fidélité</span> Les variantes (bureau, 1 280 × 900)</h2>
+<div class="row" id="screens"></div>
+
+<h2><span class="tag hf">Haute fidélité</span> Dans le salon</h2>
+<div class="row" id="salon"></div>
+
+<h2><span class="tag etat">Animation</span> Ce qui bouge</h2>
+<table class="anim">
+  <tr><th>Moment</th><th>Ce qui bouge</th><th>Durée, courbe</th></tr>
+  <tr><td>Annonce</td><td>Comme une manche classique, plus une ligne ambre sous le thème : l'icône et le nom de la variante, sa règle en trois mots. Elle part avec l'annonce au « go ».</td><td>Fondu 300 ms, décalé de 150 ms</td></tr>
+  <tr><td>Palier</td><td>Le son joue : la marque du palier bat et l'égaliseur danse. Silence : l'égaliseur s'aplatit, le chrono continue. La valeur dans le champ passe de 3 à 2 au début du palier suivant (le chiffre glisse vers le haut).</td><td>Égaliseur 200 ms ; chiffre 250 ms</td></tr>
+  <tr><td>Réponse gardée</td><td>La valeur se fige et prend le rose du score, la coche grise apparaît.</td><td>250 ms</td></tr>
+  <tr><td>À l'image</td><td>Le flou baisse en continu, de 22 à 4 px sur le chrono ; jamais net avant la révélation. À la révélation, le flou tombe à 0 et le son revient.</td><td>Linéaire sur le chrono ; 400 ms au reveal</td></tr>
+  <tr><td>Éclair</td><td>Le cadran apparaît déjà presque plein de rose : 8 s, sous le seuil d'urgence pendant presque toute la manche.</td><td>Comme le cadran</td></tr>
+</table>
+
+<div class="compare">
+  <div><h3>Par paliers</h3><p>L'extrait joue 1 s, se tait, joue 3 s, se tait, puis joue jusqu'au bout. La réponse vaut 3 points si elle est gardée pendant le premier palier, 2 pendant le deuxième, 1 ensuite. La modifier lui redonne la valeur du palier en cours. L'indice n'arrive qu'au troisième palier.</p></div>
+  <div><h3>À l'image</h3><p>La vidéo joue sans le son, floutée, et se précise jusqu'à la fin du chrono. Thème en haut, indice en bas, sur des voiles sombres ; un petit chrono dans le coin. Le voile anti-survol et la carte du haut de la révélation (UX-10) couvrent aussi le titre de YouTube pendant la devinette.</p></div>
+  <div><h3>Éclair</h3><p>8 secondes, 2 points, pas d'indice. Rien d'autre ne change : le cadran, le champ, « Passer ».</p></div>
+</div>
+
+<div class="note"><b>Pour l'implémentation.</b> Le serveur tire la variante de chaque manche (comme il tire les extraits) et l'annonce dans <code>game:next</code> ; le client ne la devine pas. Par paliers : le serveur garde l'heure de la dernière modification de chaque réponse et en déduit le palier, le lecteur YouTube se met en pause entre les paliers (<code>pauseVideo</code>, même départ). À l'image : le lecteur est montré flouté (filtre CSS) sous <code>revealShield</code>, le son coupé. Éclair : un chrono et un barème propres à la manche. Une variante ne tombe jamais deux manches de suite ni sur la première.</div>
+</main>
+<script>
+(() => {
+  const AV = '../../../public/avatars/'
+  const R = 115, C = 2 * Math.PI * R
+  const head = (src) => `<span class="head"><img src="${AV}${src}" alt=""></span>`
+  const actor = (x, who, pose, name, me) => `<div class="actor${me ? ' me' : ''}" style="left:${x}%"><img src="${AV}${who}/${pose}.webp" alt=""><span class="tag2">${name}</span></div>`
+  const RULES = {
+    paliers: ['layers', 'Par paliers', '1 s, 3 s, puis le reste'],
+    image: ['eye', 'À l’image', 'sans le son'],
+    eclair: ['bolt', 'Éclair', '8 s, 2 points'],
+  }
+
+  // s : { state, variant, num, ring, steps:[...], playing, answer, worth, hint, blur, ok, pts, pins }
+  function scene(s) {
+    const v = s.variant
+    const cls = `scene s-${s.state}${s.hint ? ' hint-open' : ''}${s.state === 'intro' ? ' special' : ''}${v === 'image' && s.state === 'guess' ? ' img' : ''}`
+    const pose = s.state === 'reveal' ? 'happy' : 'neutral'
+    const rows = s.state === 'reveal'
+      ? [['pulsar/studio/happy.webp', 'Léa', 'a trouvé', '6', ' found'], ['orbit-7/pilote/happy.webp', 'Romain', 'a trouvé', '5', ' me found']]
+      : [['pulsar/studio/neutral.webp', 'Léa', s.answer ? 'a répondu' : '', '4', ''], ['orbit-7/pilote/neutral.webp', 'Romain', s.answer ? 'a répondu' : '', '2', ' me']]
+    const prows = rows.map(([src, n, sub, pts, c]) => `<div class="prow${c}">${head(src)}<div class="col"><b>${n}</b>${sub ? `<span class="sub"><i data-i="check" data-s="12"></i>${sub}</span>` : ''}</div><span class="pts">${pts}</span></div>`).join('')
+    const txt = s.answer ? s.answer : `<span class="ph">Nom de la série</span>`
+    const num = s.num ?? 20
+    const ring = `<svg width="240" height="240" style="transform:rotate(-90deg)"><circle cx="120" cy="120" r="${R}" stroke="var(--surface2)" stroke-width="10" fill="none"/><circle class="arc" cx="120" cy="120" r="${R}" stroke="${num <= 5 ? 'var(--accent)' : 'var(--cyan)'}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - (s.ring ?? 1))}"/></svg>`
+    const steps = s.steps ? `<span class="steps">${s.steps.map((c) => `<i class="${c}"></i>`).join('')}</span>` : ''
+    const r2 = 22, c2 = 2 * Math.PI * r2
+    const mini = v === 'image' && s.state === 'guess'
+      ? `<div class="mini"><svg width="54" height="54"><circle cx="27" cy="27" r="${r2}" stroke="rgba(255,255,255,.18)" stroke-width="5" fill="none"/><circle cx="27" cy="27" r="${r2}" stroke="var(--cyan)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="${c2}" stroke-dashoffset="${c2 * (1 - (s.ring ?? 1))}"/></svg><b>${num}</b></div>` : ''
+    const frame = v === 'image' && s.state === 'guess'
+      ? `<div class="frame" style="--blur:${s.blur ?? 22}px"><div class="pic"></div><div class="scrim-t"></div><div class="scrim-b"></div><span class="mute"><i data-i="mute" data-s="15"></i>Sans le son</span></div>` : ''
+    const [ic, name, rule] = RULES[v]
+    return `
+      <div class="${cls}" style="position:absolute;inset:0">
+        <span class="glow g1"></span><span class="glow g2"></span>
+        <div class="gbar glass">
+          <div class="col g4" style="width:520px"><span class="small"><b>Question 4</b> <span class="muted">sur 10</span></span><div class="segs"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="grow"></span>
+          <span class="badge neutral" style="font-size:14px;padding:7px 12px">Score <span class="accent num">&nbsp;${s.state === 'reveal' ? 2 + (s.pts ?? 0) : 2}</span></span>
+          <span class="btn sm"><i data-i="users" data-s="15"></i>Inviter</span><span class="btn sm"><i data-i="volume" data-s="15"></i>Son</span><span class="btn sm"><i data-i="pause" data-s="15"></i>Pause</span><span class="btn sm danger"><i data-i="logout" data-s="15"></i>Quitter</span>
+        </div>
+        <div class="gbody">
+          <div class="gleft">
+            <div class="gstage">
+              ${frame}
+              <div class="dial"><span class="halo"></span>${ring}<span class="center"><span class="dnum">${num}</span><span class="eqbars${s.playing === false ? ' flat' : ''}" data-n="5"></span>${steps}</span></div>
+              ${mini}
+              <div class="video"><div class="thumb t4">▶ vidéo de l'extrait</div><div class="card-ans"><span>LA RÉPONSE</span><b>How I Met Your Mother</b></div></div>
+              <div class="intro"><span class="qn">Question 4 sur 10</span><span class="rule"><i data-i="${ic}" data-s="18"></i>${name}<span class="d">· ${rule}</span></span><span class="ready"><i class="on"></i><i class="on"></i></span></div>
+              <div class="theme"><span class="emo">📺</span><span class="name">Série TV</span></div>
+              ${s.noHint ? '' : `<div class="hline"><span class="hl wait"><i data-i="bulb" data-s="19"></i><span class="h-time">${s.unlock ?? '0:10'}</span></span><span class="hl open"><i data-i="bulb" data-s="19"></i>New York</span></div>`}
+            </div>
+            <div class="troupe">${actor(38, 'pulsar/studio', pose, 'Léa')}${actor(62, 'orbit-7/pilote', pose, 'Toi', true)}</div>
+            <div class="arow${s.answer ? ' saved' : ''}${s.ok ? ' ok' : ''}" style="--rp:${s.rp ?? 0}%"><span class="pref">📺</span><span class="txt">${txt}</span>${s.worth && s.state !== 'reveal' ? `<span class="worth">${s.worth}</span>` : ''}<span class="pts">+${s.pts ?? 1}</span><span class="st"><i data-i="check" data-s="16"></i></span><span class="skip"><i data-i="skip" data-s="16"></i><span class="lbl">${s.state === 'reveal' ? 'Suivant' : 'Passer'}</span></span><span class="rprog"></span></div>
+          </div>
+          <div class="side">
+            <div class="glass"><div class="ttl">CLASSEMENT <span class="badge acc">2</span></div><div class="col g4 mt12 rows">${prows}</div></div>
+            <div class="glass chat"><div class="ttl">CHAT</div><div class="msg muted">Personne n’a encore écrit.</div><div class="in">${s.state === 'guess' ? '<i data-i="lock" data-s="13"></i>&nbsp;Chat fermé' : 'Écris un message…'}</div></div>
+          </div>
+        </div>
+        ${(s.pins || []).map(([x, y, n]) => `<span class="pin" style="left:${x}px;top:${y}px">${n}</span>`).join('')}
+      </div>`
+  }
+
+  const shot = (id, s, cap) => `<figure class="shot still" id="${id}"><div class="device desktop d900"><div class="screen">${scene(s)}</div></div><figcaption>${cap}</figcaption></figure>`
+
+  document.getElementById('screens').innerHTML = [
+    shot('variantes-annonce', { state: 'intro', variant: 'paliers', pins: [[440, 470, 1]] },
+      '<b>Annonce d’une manche spéciale.</b><ol><li>Sous le thème, en ambre : l’icône, le nom de la variante et sa règle en trois mots. Une manche ordinaire n’a pas cette ligne.</li></ol>'),
+    shot('variantes-paliers-1', { state: 'guess', variant: 'paliers', num: 19, ring: .95, steps: ['now', '', ''], worth: '3 pts', unlock: '0:12', pins: [[640, 400, 1], [820, 812, 2]] },
+      '<b>Par paliers, premier palier.</b><ol><li>Trois marques sous les secondes : le palier en cours bat pendant que le son joue (1 s).</li><li>Ce que vaut la réponse maintenant : 3 points.</li></ol>'),
+    shot('variantes-paliers-2', { state: 'guess', variant: 'paliers', num: 15, ring: .75, steps: ['done', 'now', ''], playing: false, answer: 'How I met your mother', worth: '3 pts', unlock: '0:08', pins: [[600, 400, 1], [830, 812, 2]] },
+      '<b>Entre deux paliers, réponse gardée.</b><ol><li>Silence avant le deuxième palier : l’égaliseur s’aplatit, le chrono continue.</li><li>Gardée pendant le premier palier, la réponse vaut 3 : la valeur se fige en rose, à côté de la coche.</li></ol>'),
+    shot('variantes-image', { state: 'guess', variant: 'image', num: 11, ring: .55, blur: 14, unlock: '0:01', pins: [[560, 30, 1], [1040, 30, 2], [560, 590, 3]] },
+      '<b>À l’image.</b><ol><li>La vidéo sans le son, floutée, qui se précise jusqu’à la fin ; le thème en haut sur un voile.</li><li>Un petit chrono dans le coin, le cadran laisse la place à l’image.</li><li>L’indice en bas, sur un voile.</li></ol>'),
+    shot('variantes-eclair', { state: 'guess', variant: 'eclair', num: 5, ring: .62, worth: '2 pts', noHint: true, pins: [[580, 380, 1], [820, 812, 2]] },
+      '<b>Éclair.</b><ol><li>8 s : l’anneau passe au rose presque tout de suite. Pas d’indice.</li><li>La réponse vaut 2 points.</li></ol>'),
+    shot('variantes-reveal', { state: 'reveal', variant: 'paliers', ok: true, pts: 3, answer: 'How I met your mother', rp: 40, pins: [[930, 812, 1]] },
+      '<b>Révélation après des paliers.</b><ol><li>Le verdict porte les points gagnés : « +3 », trouvé au premier palier.</li></ol>'),
+  ].join('')
+
+  document.getElementById('salon').innerHTML = `<figure class="shot still"><div class="salon tokens">
+      <h4>RÈGLES</h4>
+      <div class="lab">Manches spéciales</div>
+      <div class="seg"><span>Jamais</span><span class="on">Parfois</span><span>Souvent</span></div>
+      <div class="lab">Lesquelles</div>
+      <div class="chips"><span><i class="i" data-i="layers" data-s="16"></i>Par paliers</span><span><i class="i" data-i="eye" data-s="16"></i>À l’image</span><span class="off"><i class="i" data-i="bolt" data-s="16"></i>Éclair</span></div>
+    </div><figcaption><b>Dans « Modifier les règles ».</b> « Parfois » par défaut : une manche sur quatre environ, jamais la première ni deux de suite. « Souvent » : une sur deux. Les variantes se cochent comme les thèmes ; une décochée n’est jamais tirée. Le résumé de la partie dit « manches spéciales » quand elles sont actives.</figcaption></figure>`
+})()
+</script>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>
