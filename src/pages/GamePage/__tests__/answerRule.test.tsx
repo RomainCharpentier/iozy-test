@@ -104,6 +104,7 @@ const questions: Question[] = [
     type: 'audio',
     mediaUrl: 'https://example.com/q1.mp3',
     answer: 'Naruto',
+    hint: 'Village caché',
     timeLimit: 20,
   } as Question,
   {
@@ -443,6 +444,28 @@ describe('Réponse en ligne', () => {
     expect(input().readOnly).toBe(false)
     // Le chrono suit le serveur (~8 s, marge de sécurité incluse), pas la durée complète
     expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:0[6-8]/)
+  })
+
+  it('thème au-dessus du cadran, indice à mi-chrono', () => {
+    render(<Game categories={['animes']} players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    server('game:start', {
+      questions: publicQuestions,
+      questionIndex: 0,
+      players,
+      rules: { mode: 'classic', hintAtStart: false, typingHelp: true },
+    })
+    server('game:go', { durationMs: DURATION_MS })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(150)
+    expect(screen.getByTestId('round-theme').textContent).toContain('Animé')
+    // Avant mi-chrono : l'heure d'ouverture, jamais le texte de l'indice
+    expect(screen.getByTestId('round-hint-wait').textContent).toContain('0:10')
+    expect(screen.queryByText(/Village caché/)).toBeNull()
+    advance(10500)
+    expect(screen.getByTestId('round-hint').textContent).toContain('Village caché')
   })
 
   it('transition entre questions : écran « Question N sur M » puis signal sonore', () => {

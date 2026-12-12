@@ -19,7 +19,7 @@ export interface GameRules {
 }
 
 export const DEFAULT_RULES: GameRules = {
-  mode: 'speed',
+  mode: 'classic',
   hintAtStart: false,
   typingHelp: true,
   attempts: 3,
@@ -99,20 +99,10 @@ export function describeRules(rules: GameRules): string {
     : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point'
 }
 
-/** L'indice est-il visible à ce moment de la manche (A-11) ? */
-export function isHintVisible({
-  rules,
-  isReveal,
-  secondsRemaining,
-  totalSeconds,
-}: {
-  rules: GameRules
-  isReveal: boolean
-  secondsRemaining: number
-  totalSeconds: number
-}): boolean {
-  if (isReveal || rules.hintAtStart || rules.mode === 'classic') return true
-  return secondsRemaining <= totalSeconds / 2
+/** Secondes avant l'ouverture de l'indice (0 : déjà ouvert) : dès le début si l'hôte
+ *  le veut, sinon à mi-chrono (A-11) */
+export function secondsUntilHint(rules: GameRules, secondsRemaining: number, totalSeconds: number) {
+  return rules.hintAtStart ? 0 : Math.max(0, Math.ceil(secondsRemaining - totalSeconds / 2))
 }
 
 /** « 3,4 s » */

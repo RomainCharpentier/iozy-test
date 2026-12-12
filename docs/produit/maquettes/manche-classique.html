@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Manche classique — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .device.d900 { width: calc(1280px * var(--s-desktop)); height: calc(900px * var(--s-desktop)); }
+  .device.d900 > .screen { width: 1280px; height: 900px; }
+  .shot > img.cap { width: 640px; }
+
+  .gbar { position:absolute !important; top:12px; left:32px; right:32px; height:56px; display:flex; align-items:center; gap:10px; padding:0 14px 0 16px; border-radius:18px; }
+  .gbody { position:absolute !important; top:80px; left:32px; right:32px; bottom:14px; display:flex; gap:16px; }
+  .gleft { flex:1; display:flex; flex-direction:column; gap:12px; min-width:0; }
+
+  /* Courbes : sortie douce pour ce qui arrive, plus vive pour ce qui part */
+  .scene { --in: cubic-bezier(.2,.8,.2,1); --out: cubic-bezier(.4,0,1,1); }
+
+  /* La scène : tout y est posé en absolu, rien ne la redimensionne d'un état à l'autre. */
+  .gstage { flex:1; position:relative; border-radius:22px; border:1px solid var(--line); overflow:hidden;
+    background: radial-gradient(circle at 50% 50%, rgba(79,216,232,.08), transparent 55%), var(--surface); }
+  .gstage > * { position:absolute !important; }
+
+  /* Le bloc d'écoute : thème, cadran, indice, sur une même colonne centrée. Places fixes : rien ne bouge. */
+  .gstage { --gap:158px; }
+  .theme, .hline { left:50%; transform:translate(-50%,-50%); align-items:center; gap:8px; white-space:nowrap; font-size:17px; z-index:4; }
+  .theme { display:flex; }
+
+  /* Thème, dans le violet des thèmes ; à l'annonce en grand au centre, puis il monte à sa place */
+  .theme { top:calc(50% - var(--gap)); color:var(--violet); font-weight:800; letter-spacing:-.01em; transform-origin:center;
+    transition: top .6s var(--in), transform .6s var(--in), opacity .3s var(--in), filter .3s; }
+  .theme .emo { font-size:20px; line-height:1; }
+  .s-intro .theme { top:50%; transform:translate(-50%,-50%) scale(2.2); }
+  .s-reveal .theme { opacity:0; filter:blur(4px); transform:translate(-50%,-70%); transition: opacity .2s var(--out), transform .25s var(--out), filter .2s; }
+
+  .intro { inset:0; z-index:3; pointer-events:none; opacity:0; transition: opacity .25s var(--out); }
+  .intro .qn { position:absolute; left:50%; top:calc(50% - 64px); transform:translateX(-50%); font-size:14px; font-weight:700; color:var(--dim); white-space:nowrap; }
+  .intro .ready { position:absolute; left:50%; top:calc(50% + 52px); transform:translateX(-50%); display:flex; gap:6px; }
+  .intro .ready i { width:7px; height:7px; border-radius:99px; background:var(--line-strong); transition: background .3s; }
+  .intro .ready i.on { background:var(--cyan); }
+  .s-intro .intro { opacity:1; transition: opacity .3s var(--in) .1s; }
+
+  /* Cadran d'écoute (comme Soundwave) : halo qui respire, anneau, secondes, égaliseur */
+  .dial { inset:0; display:grid; place-items:center; transition: opacity .3s var(--in), transform .45s var(--in); }
+  .dial .halo { position:absolute; width:200px; height:200px; left:50%; top:50%; margin:-100px 0 0 -100px; border-radius:50%;
+    background: radial-gradient(circle, rgba(79,216,232,.22), transparent 70%); animation: breathe 3.2s ease-in-out infinite; }
+  .dial svg { position:relative; }
+  .dial .arc { transition: stroke-dashoffset 1s linear, stroke .4s; }
+  .dial .center { position:absolute; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .dial .dnum { font-size:60px; line-height:1; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .dial .eqbars i { animation: eq 1.6s ease-in-out infinite; transform-origin:bottom; }
+  .dial .eqbars i:nth-child(2n) { animation-delay:-.4s } .dial .eqbars i:nth-child(3n) { animation-delay:-.9s }
+  .s-intro .dial { opacity:0; transform:scale(.96); }
+  .s-reveal .dial { opacity:0; transform:scale(.96); transition: opacity .2s var(--out), transform .2s var(--out); }
+  @keyframes breathe { 0%,100% { opacity:.5; transform:scale(1) } 50% { opacity:.95; transform:scale(1.04) } }
+  @keyframes eq { 0%,100% { transform:scaleY(.45) } 50% { transform:scaleY(1) } }
+
+  /* Vidéo de la révélation */
+  .video { inset:12px; border-radius:14px; overflow:hidden; opacity:0; transform:scale(.96); transition: opacity .2s var(--out), transform .2s var(--out); }
+  .video .thumb { position:absolute; inset:0; aspect-ratio:auto; border-radius:14px; font-size:22px; }
+  .video .card-ans { position:absolute; left:0; right:0; top:0; padding:12px 16px; background:var(--glass-strong);
+    transform:translateY(-100%); transition: transform .35s var(--in); }
+  .video .card-ans span { display:block; font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--dim); }
+  .video .card-ans b { font-size:20px; }
+  .s-reveal .video { opacity:1; transform:scale(1); transition: opacity .35s var(--in) .12s, transform .45s var(--in) .12s; }
+  .s-reveal .video .card-ans { transform:translateY(0); transition-delay:.4s; }
+
+  /* Indice : même ligne, même taille que le thème, sous le cadran. L'heure se floute et part, l'indice arrive à sa place. */
+  .hline { top:calc(50% + var(--gap)); color:var(--dim); font-weight:700; transition: opacity .3s var(--in), transform .3s var(--in), filter .3s; }
+  .hline { display:grid; justify-items:center; }
+  .hline .hl { grid-area:1/1; display:flex; align-items:center; gap:8px; transition: opacity .35s var(--in), filter .35s var(--in), transform .4s var(--in); }
+  .hline .wait .h-time { font-variant-numeric:tabular-nums; }
+  .hline .open { opacity:0; filter:blur(6px); transform:translateY(4px); color:var(--text); font-weight:800; }
+  .hline .open .i { color:var(--amber); }
+  .hint-open .hline .wait { opacity:0; filter:blur(6px); transform:translateY(-4px); }
+  .hint-open .hline .open { opacity:1; filter:none; transform:none; transition-delay:.12s; }
+  .s-intro .hline { opacity:0; }
+  .s-reveal .hline { opacity:0; filter:blur(4px); transform:translate(-50%,-30%); transition: opacity .2s var(--out), transform .25s var(--out), filter .2s; }
+
+  .troupe { height:214px; flex:none; border-radius:22px; border:1px solid var(--line); position:relative; overflow:hidden;
+    background: radial-gradient(ellipse at 50% 110%, rgba(255,92,154,.16), transparent 60%), var(--surface); }
+  .actor { position:absolute; bottom:12px; display:flex; flex-direction:column; align-items:center; transform:translateX(-50%); }
+  .actor img { height:150px; }
+  .actor .tag2 { font-size:11px; font-weight:800; padding:1px 8px; border-radius:99px; background:var(--surface2); margin-top:2px; }
+  .actor.me .tag2 { background:var(--accent); color:var(--accent-ink); }
+  .actor.hop img { animation: hop .5s var(--in); }
+  @keyframes hop { 0%,100% { transform:translateY(0) } 40% { transform:translateY(-18px) } }
+
+  /* Champ */
+  .arow { position:relative; flex:none; height:62px; display:flex; border-radius:17px; border:2px solid var(--line-strong); background:var(--surface); overflow:hidden;
+    transition: border-color .25s, box-shadow .25s, background .3s; }
+  .s-guess .arow { border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-tint); }
+  .arow .pref { width:62px; display:grid; place-items:center; font-size:24px; border-right:1px solid var(--line); flex:none; }
+  .arow .txt { flex:1; display:flex; align-items:center; padding:0 18px; font-size:20px; font-weight:600; }
+  .arow .txt .ph { color:var(--dim); font-weight:500; }
+  .arow .st { display:grid; place-items:center; width:34px; height:34px; border-radius:99px; margin:auto 12px; background:var(--surface2); color:var(--dim);
+    opacity:0; transform:scale(.6); transition: opacity .2s, transform .25s var(--in), background .25s, color .25s; }
+  .arow.saved .st { opacity:1; transform:scale(1); }
+  .arow .pts { font-size:20px; font-weight:800; color:var(--ok); align-self:center; opacity:0; transform:translateY(8px); transition: opacity .25s, transform .35s var(--in); }
+  .arow .skip { display:flex; align-items:center; gap:8px; padding:0 20px; border-left:1px solid var(--line); font-weight:800; font-size:15px; transition: background .2s; }
+  .arow .skip .n { font-size:12px; font-weight:800; padding:2px 8px; border-radius:99px; background:var(--accent-tint); color:var(--accent); display:none; }
+  .arow.voted .skip { background:var(--surface2); }
+  .arow.voted .skip .n { display:inline; }
+  .s-reveal .arow.ok { border-color:var(--ok); box-shadow:0 0 0 4px var(--ok-tint); background:color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+  .s-reveal .arow.ok .st { background:var(--ok); color:var(--bg); opacity:1; transform:scale(1); }
+  .s-reveal .arow.ok .pts { opacity:1; transform:none; transition-delay:.25s; }
+  .arow .rprog { position:absolute; left:0; bottom:0; height:4px; width:var(--rp, 0%); background:var(--cyan); opacity:0; }
+  .s-reveal .arow .rprog { opacity:1; }
+
+  .side { width:300px; flex:none; display:flex; flex-direction:column; gap:12px; }
+  .side .glass { padding:14px; }
+  .side .ttl { font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--dim); display:flex; gap:8px; align-items:center; }
+  .head { width:34px; height:34px; border-radius:99px; overflow:hidden; background:var(--surface2); flex:none; }
+  .head img { width:100%; height:210%; object-fit:cover; object-position:50% 10%; }
+  .prow { padding:8px 10px; }
+  .prow .sub { display:flex; gap:4px; align-items:center; }
+  .chat { flex:1; display:flex; flex-direction:column; }
+  .chat .in { margin-top:auto; height:40px; border-radius:99px; border:1px solid var(--line); display:flex; align-items:center; padding:0 14px; color:var(--dim); font-size:13px; }
+  .chat .msg { font-size:13px; margin-top:8px; }
+
+  /* Les captures fixes ne bougent pas ; la démo, si */
+  .still * { transition:none !important; animation:none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .scene * { transition-property: opacity, background, border-color, color !important; animation:none !important; }
+  }
+
+  .demo-bar { display:flex; gap:12px; align-items:center; margin-top:10px; }
+  .demo-bar button { font:inherit; font-weight:700; font-size:13px; padding:7px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:#1d1f3a; color:#fff; cursor:pointer; }
+  .demo-bar .step { font-size:13px; color:#b9bddc; }
+  table.anim { border-collapse:collapse; font-size:13px; color:#cfd2ef; margin-top:14px; max-width:1100px; }
+  table.anim th { text-align:left; color:#a9adcf; font-weight:700; font-size:12px; padding:6px 12px; border-bottom:1px solid rgba(255,255,255,.1); }
+  table.anim td { padding:8px 12px; border-bottom:1px solid rgba(255,255,255,.06); vertical-align:top; }
+  .compare h3 { margin:0 0 6px; font-size:14px; }
+  table.anim td:first-child { color:#fff; font-weight:700; white-space:nowrap; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>La manche, règle classique</h1>
+<p>Demandé le 2026-12-12 : la règle <b>classique</b> par défaut (une réponse modifiable jusqu'à la fin, jugée au reveal, « Passer » à la majorité) ; le <b>thème</b> bien visible pendant la devinette, de la taille de l'indice ; l'<b>indice</b> sans effet sur la taille de l'écran et absent de la révélation ; des <b>transitions</b> pensées d'un état à l'autre. La rapidité reste au choix de l'hôte dans le salon.</p>
+
+<h2><span class="tag avant">Avant</span> Ce qui existe (capture du 2026-12-12, 1 280 × 900)</h2>
+<div class="row">
+  <figure class="shot"><img class="cap" src="actuel/manche-sans-indice.png" alt="Manche sans indice"><figcaption><b>Avant l'indice.</b> Le thème est une pastille au-dessus du cadran, loin du champ où l'on tape. Rapidité par défaut : « Proposer », « 3 essais » et une ligne d'aide sous le champ.</figcaption></figure>
+  <figure class="shot"><img class="cap" src="actuel/manche-avec-indice.png" alt="Manche avec indice"><figcaption><b>À mi-chrono.</b> L'indice arrive sous le champ : le cadran perd 46 px et la troupe comme le champ remontent d'autant, en pleine écoute.</figcaption></figure>
+</div>
+
+<h2><span class="tag hf">Haute fidélité</span> Les quatre états (bureau, 1 280 × 900)</h2>
+<div class="row" id="screens"></div>
+
+<h2><span class="tag etat">Animation</span> Une manche en entier</h2>
+<p>La démo enchaîne une manche raccourcie : annonce, devinette, ouverture de l'indice, révélation, puis l'extrait suivant. Sous « réduire les animations », seuls les fondus restent.</p>
+<div class="row" id="demo"></div>
+<table class="anim">
+  <tr><th>Moment</th><th>Ce qui bouge</th><th>Durée, courbe</th></tr>
+  <tr><td>Annonce</td><td>« Question 3 sur 10 » et le thème en grand au centre de la scène, les points des joueurs prêts. Le cadran attend, éteint.</td><td>Fondu 300 ms</td></tr>
+  <tr><td>« Go »</td><td>Le thème rapetisse et monte au-dessus du cadran : c'est le même texte, l'œil le suit. Le cadran apparaît de 96 à 100 %, l'heure de l'indice dessous, le champ s'allume en rose.</td><td>600 ms, sortie douce ; cadran 450 ms</td></tr>
+  <tr><td>Saisie</td><td>La coche « gardée » apparaît en grandissant après l'envoi automatique.</td><td>250 ms</td></tr>
+  <tr><td>Indice</td><td>L'ampoule s'allume en ambre ; l'heure se floute en montant, l'indice se défloute en arrivant, au même endroit. Rien d'autre ne bouge.</td><td>350 ms, décalés de 120 ms</td></tr>
+  <tr><td>Révélation</td><td>Thème et indice se floutent et s'effacent, le cadran s'efface en rétrécissant ; puis la vidéo apparaît, le bandeau « La réponse » descend dessus. Le champ passe au vert, « +1 » monte, la troupe saute. La barre cyan compte les 8 s.</td><td>Départs 200 ms ; arrivées 350 à 450 ms, décalées de 120 et 400 ms</td></tr>
+  <tr><td>Extrait suivant</td><td>Retour à l'annonce : le thème suivant arrive au centre, le champ se vide et s'éteint.</td><td>Comme l'annonce</td></tr>
+</table>
+
+<div class="compare">
+  <div><h3>Thème</h3><p>Au-dessus du cadran, en texte violet (la couleur des thèmes dans la charte), 17 px gras : il est dans le regard, sans pastille ni cadre. À l'annonce il est en grand au centre, puis monte à sa place au « go ». Il part à la révélation, comme l'indice. Le champ reprend l'icône et son texte d'attente dit quoi taper (« Nom de la série »).</p></div>
+  <div><h3>Indice</h3><p>Sous le cadran, à la même taille que le thème : thème, cadran et indice forment une seule colonne. Une ampoule éteinte et l'heure d'ouverture ; à l'ouverture l'ampoule s'allume en ambre et l'indice remplace l'heure. Il n'apparaît ni à l'annonce ni à la révélation. Son texte reste absent de la page avant l'heure.</p></div>
+  <div><h3>Classique par défaut</h3><p>Ni « Proposer » ni essais : on tape, la réponse est gardée (coche grise), modifiable jusqu'au bout. « Passer » est un vote, avec son compteur. À la révélation, le champ donne le verdict : vert et « +1 », ou rouge barré. Dans le salon, « Classique » est coché d'office.</p></div>
+</div>
+
+<div class="note"><b>Pour l'implémentation.</b> L'annonce existe déjà (<code>MediaSyncOverlay</code>, animée avec <code>motion</code>) : le thème y passera en grand, et le passage à sa place se fera avec un <code>layoutId</code> partagé. Ce qui ne change pas : la barre du haut, la troupe, le classement et le chat. La maquette téléphone viendra avec l'implémentation.</div>
+</main>
+<script>
+(() => {
+  const AV = '../../../public/avatars/'
+  const R = 115, C = 2 * Math.PI * R
+  const head = (src) => `<span class="head"><img src="${AV}${src}" alt=""></span>`
+  const actor = (x, who, pose, name, me) => `<div class="actor${me ? ' me' : ''}" data-who="${who}" style="left:${x}%"><img src="${AV}${who}/${pose}.webp" alt=""><span class="tag2">${name}</span></div>`
+
+  // s : { state: intro|guess|reveal, hint: bool, ring, num, fill, answer, voted, ok }
+  function scene(s) {
+    const cls = `scene s-${s.state}${s.hint ? ' hint-open' : ''}`
+    const pose = s.state === 'reveal' ? 'happy' : 'neutral'
+    const rows = s.state === 'reveal'
+      ? [['pulsar/studio/happy.webp', 'Léa', 'a trouvé', '4', ' found'], ['orbit-7/pilote/happy.webp', 'Romain', 'a trouvé', '3', ' me found']]
+      : [['pulsar/studio/neutral.webp', 'Léa', s.state === 'guess' ? 'a répondu' : '', '3', ''], ['orbit-7/pilote/neutral.webp', 'Romain', s.answer ? 'a répondu' : '', '2', ' me']]
+    const prows = rows.map(([src, n, sub, pts, c]) => `<div class="prow${c}">${head(src)}<div class="col"><b>${n}</b>${sub ? `<span class="sub"><i data-i="check" data-s="12"></i>${sub}</span>` : ''}</div><span class="pts">${pts}</span></div>`).join('')
+    const txt = s.answer ? s.answer : `<span class="ph">Nom de la série</span>`
+    return `
+      <div class="${cls}" style="position:absolute;inset:0">
+        <span class="glow g1"></span><span class="glow g2"></span>
+        <div class="gbar glass">
+          <div class="col g4" style="width:520px"><span class="small"><b>Question 3</b> <span class="muted">sur 10</span></span><div class="segs"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="grow"></span>
+          <span class="badge neutral" style="font-size:14px;padding:7px 12px">Score <span class="accent num">&nbsp;<span class="score">${s.state === 'reveal' ? 3 : 2}</span></span></span>
+          <span class="btn sm"><i data-i="users" data-s="15"></i>Inviter</span><span class="btn sm"><i data-i="volume" data-s="15"></i>Son</span><span class="btn sm"><i data-i="pause" data-s="15"></i>Pause</span><span class="btn sm danger"><i data-i="logout" data-s="15"></i>Quitter</span>
+        </div>
+        <div class="gbody">
+          <div class="gleft">
+            <div class="gstage">
+              <div class="dial"><span class="halo"></span><svg width="240" height="240" style="transform:rotate(-90deg)"><circle cx="120" cy="120" r="${R}" stroke="var(--surface2)" stroke-width="10" fill="none"/><circle class="arc" cx="120" cy="120" r="${R}" stroke="${(s.num ?? 20) <= 5 ? 'var(--accent)' : 'var(--cyan)'}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - (s.ring ?? 1))}"/></svg><span class="center"><span class="dnum">${s.num ?? 20}</span><span class="eqbars" data-n="5"></span></span></div>
+              <div class="video"><div class="thumb t4">▶ vidéo de l'extrait</div><div class="card-ans"><span>LA RÉPONSE</span><b>How I Met Your Mother</b></div></div>
+              <div class="intro"><span class="qn">Question 3 sur 10</span><span class="ready"><i class="on"></i><i class="${s.ready === false ? '' : 'on'}"></i></span></div>
+              <div class="theme"><span class="emo">📺</span><span class="name">Série TV</span></div>
+              <div class="hline"><span class="hl wait"><i data-i="bulb" data-s="19"></i><span class="h-time">${s.unlock ?? '0:10'}</span></span><span class="hl open"><i data-i="bulb" data-s="19"></i>New York</span></div>
+            </div>
+            <div class="troupe">${actor(38, 'pulsar/studio', pose, 'Léa')}${actor(62, 'orbit-7/pilote', pose, 'Toi', true)}</div>
+            <div class="arow${s.answer ? ' saved' : ''}${s.voted ? ' voted' : ''}${s.ok ? ' ok' : ''}" style="--rp:${s.rp ?? 0}%"><span class="pref">📺</span><span class="txt">${txt}</span><span class="pts">+1</span><span class="st"><i data-i="check" data-s="16"></i></span><span class="skip"><i data-i="skip" data-s="16"></i><span class="lbl">${s.state === 'reveal' ? 'Suivant' : 'Passer'}</span><span class="n">1/2</span></span><span class="rprog"></span></div>
+          </div>
+          <div class="side">
+            <div class="glass"><div class="ttl">CLASSEMENT <span class="badge acc">2</span></div><div class="col g4 mt12 rows">${prows}</div></div>
+            <div class="glass chat"><div class="ttl">CHAT</div>${s.state === 'reveal' ? '<div class="msg"><b>Léa</b> trop facile</div>' : '<div class="msg muted">Personne n’a encore écrit.</div>'}<div class="in">${s.state === 'guess' ? '<i data-i="lock" data-s="13"></i>&nbsp;Chat fermé' : 'Écris un message…'}</div></div>
+          </div>
+        </div>
+        ${(s.pins || []).map(([x, y, n]) => `<span class="pin" style="left:${x}px;top:${y}px">${n}</span>`).join('')}
+      </div>`
+  }
+
+  const shot = (id, s, cap) => `<figure class="shot still" id="${id}"><div class="device desktop d900"><div class="screen">${scene(s)}</div></div><figcaption>${cap}</figcaption></figure>`
+
+  document.getElementById('screens').innerHTML = [
+    shot('classique-annonce', { state: 'intro', ready: false, pins: [[600, 300, 1], [520, 410, 2]] },
+      '<b>Annonce, entre deux extraits.</b><ol><li>Le thème en grand au centre, sous le numéro de la question, dans le violet des thèmes.</li><li>Les joueurs prêts. Le champ attend, éteint.</li></ol>'),
+    shot('classique-debut', { state: 'guess', ring: .8, num: 16, fill: 40, unlock: '0:06', pins: [[580, 160, 1], [560, 478, 2], [80, 812, 3]] },
+      '<b>Devinette.</b><ol><li>Le thème au-dessus du cadran, en violet.</li><li>L’indice à venir sous le cadran, même taille : ampoule éteinte et heure d’ouverture.</li><li>Ni « Proposer » ni essais : on tape, « Passer » est un vote.</li></ol>'),
+    shot('classique-indice', { state: 'guess', hint: true, ring: .4, num: 8, answer: 'How I met y', voted: true, pins: [[580, 478, 1], [800, 812, 2], [1130, 812, 3]] },
+      '<b>Indice ouvert, réponse tapée.</b><ol><li>L’ampoule s’allume en ambre, l’heure se floute et part, l’indice arrive à sa place ; rien d’autre ne bouge.</li><li>Coche grise : la réponse est gardée, modifiable jusqu’à la fin.</li><li>Vote « Passer » : 1 sur 2.</li></ol>'),
+    shot('classique-reveal', { state: 'reveal', ok: true, answer: 'How I met your mother', rp: 55, pins: [[560, 120, 1], [700, 812, 2], [1130, 812, 3]] },
+      '<b>Révélation.</b><ol><li>Thème et indice sont partis : la vidéo prend toute la scène.</li><li>Le champ donne le verdict : vert, « +1 ». Raté : rouge, la réponse barrée.</li><li>« Suivant » à la majorité, la barre cyan compte les 8 s.</li></ol>'),
+  ].join('')
+
+  // Démo : une manche raccourcie (12 s de chrono, indice à 6 s, révélation de 5 s)
+  const demo = document.getElementById('demo')
+  demo.innerHTML = `<figure class="shot"><div class="device desktop d900"><div class="screen" id="demo-screen">${scene({ state: 'intro' })}</div></div>
+    <div class="demo-bar"><button id="demo-replay">Rejouer</button><span class="step" id="demo-step"></span></div></figure>`
+  const root = () => document.querySelector('#demo-screen > .scene')
+  const $ = (sel) => root().querySelector(sel)
+  let timers = []
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms))
+  const step = (t) => { document.getElementById('demo-step').textContent = t }
+  const pose = (p, hop) => root().querySelectorAll('.actor').forEach((a) => {
+    a.querySelector('img').src = `${AV}${a.dataset.who}/${p}.webp`
+    a.classList.remove('hop'); if (hop) { void a.offsetWidth; a.classList.add('hop') }
+  })
+  const setState = (st) => { const r = root(); r.classList.remove('s-intro', 's-guess', 's-reveal'); r.classList.add('s-' + st) }
+
+  function run() {
+    timers.forEach(clearTimeout); timers = []
+    const r = root(); const arc = $('.arc'); const num = $(".dnum"); const row = $('.arow'); const txt = $('.txt'); const hs = $('.hline')
+    // Remise à zéro, sans transition
+    r.classList.add('still'); setState('intro'); r.classList.remove('hint-open')
+    row.className = 'arow'; row.style.setProperty('--rp', '0%'); txt.innerHTML = '<span class="ph">Nom de la série</span>'
+    $('.lbl').textContent = 'Passer'; $('.h-time').textContent = '0:06'
+    arc.style.strokeDashoffset = 0; arc.style.stroke = 'var(--cyan)'; num.textContent = 12; $('.score').textContent = 2
+    $('.ready').innerHTML = '<i class="on"></i><i></i>'; pose('neutral')
+    void r.offsetWidth; r.classList.remove('still')
+    step('Annonce')
+    at(900, () => { $('.ready').innerHTML = '<i class="on"></i><i class="on"></i>' })
+    at(2000, () => { step('« Go » : le thème monte à sa place'); setState('guess'); $('.chat .in').textContent = 'Chat fermé'; })
+    for (let i = 1; i <= 12; i++) at(2000 + i * 1000, () => {
+      num.textContent = 12 - i; arc.style.strokeDashoffset = C * (i / 12); arc.style.stroke = 12 - i <= 5 ? 'var(--accent)' : 'var(--cyan)'
+      if (i <= 6) $('.h-time').textContent = `0:0${6 - i}`
+    })
+    const typed = 'How I met your mother'
+    for (let i = 1; i <= typed.length; i++) at(3600 + i * 110, () => { txt.textContent = typed.slice(0, i) })
+    at(3600 + typed.length * 110 + 300, () => { row.classList.add('saved'); step('Réponse gardée') })
+    at(8000, () => { step('L’indice s’ouvre'); r.classList.add('hint-open') })
+    at(10200, () => { row.classList.add('voted'); step('Vote « Passer »') })
+    at(14000, () => {
+      step('Révélation'); setState('reveal'); $('.chat .in').textContent = 'Écris un message…'; row.classList.add('ok'); $('.lbl').textContent = 'Suivant'
+      $('.score').textContent = 3; pose('happy', true)
+      $('.rprog').style.transition = 'width 5s linear'; void row.offsetWidth; row.style.setProperty('--rp', '100%')
+    })
+    at(19400, () => { step('Extrait suivant'); r.classList.add('still'); run() })
+  }
+  // Après le dessin des icônes par maquettes.js
+  window.addEventListener('load', () => { setTimeout(run, 300) })
+  demo.querySelector('#demo-replay').addEventListener('click', run)
+})()
+</script>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

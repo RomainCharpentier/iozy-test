@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import styles from '@/pages/GamePage/question/MediaSyncOverlay.module.scss'
 import { motion } from 'motion/react'
 import type { ReadyStatus } from '@/pages/GamePage/question/readyStatus'
+import { THEME_LAYOUT_ID } from '@/pages/GamePage/question/StageLabels'
 
 interface MediaSyncOverlayProps {
   gameStep: string
@@ -9,6 +11,7 @@ interface MediaSyncOverlayProps {
   questionNumber?: number
   totalQuestions?: number
   categoryLabel?: string
+  categoryIcon?: ReactNode
   readyStatus?: ReadyStatus // En ligne : qui la salle attend pendant le chargement
 }
 
@@ -22,6 +25,7 @@ export default function MediaSyncOverlay({
   questionNumber,
   totalQuestions,
   categoryLabel,
+  categoryIcon,
   readyStatus,
 }: MediaSyncOverlayProps) {
   const getMessage = () => {
@@ -42,8 +46,8 @@ export default function MediaSyncOverlay({
     <div className={styles.overlay} data-testid="question-intro">
       <motion.div
         className={styles.content}
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
       >
         {questionNumber !== undefined && (
@@ -52,8 +56,24 @@ export default function MediaSyncOverlay({
             {totalQuestions ? <span className={styles.total}> sur {totalQuestions}</span> : null}
           </p>
         )}
-        {categoryLabel && <p className={styles.category}>{categoryLabel}</p>}
-        <div className={gameStyles.loadingSpinner} style={{ margin: 'var(--spacing-sm) auto' }} />
+        {/* Au « go », le thème glisse d'ici jusqu'au-dessus du cadran (StageLabels) */}
+        {categoryLabel && (
+          <motion.p
+            layoutId={THEME_LAYOUT_ID}
+            className={styles.category}
+            transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            {categoryIcon && (
+              <span className={styles.categoryIcon} aria-hidden="true">
+                {categoryIcon}
+              </span>
+            )}
+            {categoryLabel}
+          </motion.p>
+        )}
+        {!mediaReady && (
+          <div className={gameStyles.loadingSpinner} style={{ margin: 'var(--spacing-sm) auto' }} />
+        )}
         <p className={styles.message} role="status">
           {getMessage()}
         </p>

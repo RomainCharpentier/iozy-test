@@ -349,7 +349,9 @@ describe('RoomCreator : places, arrivées et essais', () => {
     await openRules()
     fireEvent.change(screen.getByTestId('room-places'), { target: { value: '8' } })
     fireEvent.click(screen.getByTestId('room-late-join'))
-    fireEvent.click(screen.getByTestId('attempts-5'))
+    // Les essais ne se règlent qu'en « Rapidité », qui n'est plus la règle par défaut
+    fireEvent.click(screen.getByRole('radio', { name: 'Rapidité' }))
+    fireEvent.click(await screen.findByTestId('attempts-5'))
     await waitFor(() =>
       expect(lastSettings()).toMatchObject({
         maxPlayers: 8,
@@ -373,12 +375,13 @@ describe('RoomCreator : places, arrivées et essais', () => {
     await openRules()
     const speed = screen.getByRole('radio', { name: 'Rapidité' })
     const classic = screen.getByRole('radio', { name: 'Classique' })
-    expect(speed.tabIndex).toBe(0)
-    expect(classic.tabIndex).toBe(-1)
-    speed.focus()
-    fireEvent.keyDown(speed, { key: 'ArrowRight' })
+    // Classique par défaut
+    expect(classic.tabIndex).toBe(0)
+    expect(speed.tabIndex).toBe(-1)
+    classic.focus()
+    fireEvent.keyDown(classic, { key: 'ArrowRight' })
     await waitFor(() =>
-      expect(screen.getByRole('radio', { name: 'Classique' }).getAttribute('aria-checked')).toBe(
+      expect(screen.getByRole('radio', { name: 'Rapidité' }).getAttribute('aria-checked')).toBe(
         'true'
       )
     )

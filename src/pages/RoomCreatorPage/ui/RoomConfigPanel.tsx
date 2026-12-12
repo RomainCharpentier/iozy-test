@@ -443,14 +443,14 @@ export default function RoomConfigPanel({
                 onChange={(mode) => setRules({ mode })}
                 options={[
                   {
-                    value: 'speed' as const,
-                    label: 'Rapidité',
-                    hint: '3 essais, plus tu trouves vite, plus tu marques',
-                  },
-                  {
                     value: 'classic' as const,
                     label: 'Classique',
                     hint: 'Une réponse modifiable, 1 point',
+                  },
+                  {
+                    value: 'speed' as const,
+                    label: 'Rapidité',
+                    hint: '3 essais, plus tu trouves vite, plus tu marques',
                   },
                 ]}
               />
@@ -468,26 +468,25 @@ export default function RoomConfigPanel({
                   }))}
                 />
               )}
-              {rules.mode === 'speed' && (
-                <div className={styles.toggleBlock}>
-                  <label className={styles.toggle}>
-                    <input
-                      type="checkbox"
-                      checked={rules.hintAtStart}
-                      onChange={(e) => {
-                        soundManager.playClick()
-                        setRules({ hintAtStart: e.target.checked })
-                      }}
-                      aria-describedby="room-hint-help"
-                    />
-                    Indice dès le début
-                  </label>
-                  <p id="room-hint-help" className={styles.help}>
-                    Sinon, l’indice apparaît à mi-chrono, et une réponse trouvée après vaut 60
-                    points au plus.
-                  </p>
-                </div>
-              )}
+              <div className={styles.toggleBlock}>
+                <label className={styles.toggle}>
+                  <input
+                    type="checkbox"
+                    checked={rules.hintAtStart}
+                    onChange={(e) => {
+                      soundManager.playClick()
+                      setRules({ hintAtStart: e.target.checked })
+                    }}
+                    aria-describedby="room-hint-help"
+                  />
+                  Indice dès le début
+                </label>
+                <p id="room-hint-help" className={styles.help}>
+                  {rules.mode === 'speed'
+                    ? 'Sinon, l’indice apparaît à mi-chrono, et une réponse trouvée après vaut 60 points au plus.'
+                    : 'Sinon, l’indice apparaît à mi-chrono.'}
+                </p>
+              </div>
               <label className={styles.toggle}>
                 <input
                   type="checkbox"

@@ -5,7 +5,7 @@ import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
-import { Headphones, Lightbulb, Tv } from 'lucide-react'
+import { Tv } from 'lucide-react'
 import AnswerInput, { type RevealRow } from '@/pages/GamePage/question/AnswerInput'
 import ExtraAnswerField from '@/pages/GamePage/question/ExtraAnswerField'
 import {
@@ -17,6 +17,7 @@ import {
   type FieldKind,
 } from '@/lib/questionFields'
 import MediaSyncOverlay from '@/pages/GamePage/question/MediaSyncOverlay'
+import StageLabels from '@/pages/GamePage/question/StageLabels'
 import { getReadyStatus } from '@/pages/GamePage/question/readyStatus'
 import { TIMING } from '@/services/gameService'
 import { getPlayerId } from '@/utils/playerId'
@@ -32,7 +33,7 @@ import {
 } from '@/pages/GamePage/question/useAnswerAutoSend'
 import type { AnswerSaveStatus } from '@/pages/GamePage/question/AnswerInput'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
-import { CLASSIC_RULES, isHintVisible } from '@/lib/game/rules'
+import { CLASSIC_RULES, secondsUntilHint } from '@/lib/game/rules'
 import { useTypeToAnswer } from '@/pages/GamePage/question/useTypeToAnswer'
 
 /** Marge avant la fin de la devinette (serveur) pour proposer un texte resté dans un champ */
@@ -414,6 +415,10 @@ export default function QuestionCard({
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
   const songType = formatSongType(question.publicFields)
+  const categoryIcon = (
+    <CategoryIcon categoryId={categoryId} iconId={categoryInfo?.emoji} size={20} />
+  )
+  const totalSeconds = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
   const kindPlaceholder = ANSWER_PLACEHOLDERS[fieldKindFor([categoryInfo ?? categoryId])]
 
   // Résultat par champ : titre, champs à deviner, puis ceux qui ne sont qu'affichés (année…)
@@ -452,26 +457,6 @@ export default function QuestionCard({
 
   return (
     <div className={`${gameStyles.questionCard} ${gameStyles.questionCardGameInterfaceGame}`}>
-      <div className={gameStyles.gameInterfaceGameHeader}>
-        <div className={gameStyles.gameInterfaceCategory}>
-          <span className={gameStyles.gameInterfaceCategoryIcon} aria-hidden="true">
-            <CategoryIcon categoryId={categoryId} iconId={categoryInfo?.emoji} size={20} />
-          </span>
-          <span className={gameStyles.gameInterfaceCategoryText}>
-            <span className={gameStyles.visuallyHidden}>Catégorie : </span>
-            {getCategoryLabel(question.category)}
-          </span>
-        </div>
-        {songType && (
-          <div className={gameStyles.gameInterfaceCategory} data-testid="song-type">
-            <span className={gameStyles.gameInterfaceCategoryIcon} aria-hidden="true">
-              <Headphones size={18} />
-            </span>
-            <span className={gameStyles.gameInterfaceCategoryText}>{songType}</span>
-          </div>
-        )}
-      </div>
-
       <div
         className={`${gameStyles.mediaContainer} ${gameStyles.gameInterfaceMedia}`}
         data-testid="media-container"
@@ -486,6 +471,7 @@ export default function QuestionCard({
                 questionNumber={questionNumber}
                 totalQuestions={totalQuestions}
                 categoryLabel={getCategoryLabel(question.category)}
+                categoryIcon={categoryIcon}
                 readyStatus={
                   readyPlayerIds
                     ? getReadyStatus(players, readyPlayerIds, selfId, mediaReady)
@@ -544,6 +530,26 @@ export default function QuestionCard({
                 </div>
               )}
             </div>
+            {/* Thème au-dessus du cadran, indice dessous : pendant la devinette seulement */}
+            <StageLabels
+              visible={!isRevealPhase && !waitingForGo}
+              icon={categoryIcon}
+              label={getCategoryLabel(question.category)}
+              detail={songType ?? undefined}
+              hint={
+                question.hint
+                  ? {
+                      text: question.hint,
+                      secondsLeft: secondsUntilHint(
+                        rules,
+                        // Chrono pas encore parti : l'indice attend
+                        timeRemaining <= 0 ? totalSeconds : timeRemaining,
+                        totalSeconds
+                      ),
+                    }
+                  : undefined
+              }
+            />
           </>
         )}
       </div>
@@ -644,26 +650,6 @@ export default function QuestionCard({
           }
         />
       </div>
-
-      {/* Indice à mi-chrono en règle « rapidité » (A-11) : absent du DOM avant ; plus
-          rien à apporter une fois la réponse révélée */}
-      {question.hint &&
-        !isRevealPhase &&
-        isHintVisible({
-          rules: speedOn ? rules : CLASSIC_RULES,
-          isReveal: isRevealPhase,
-          // Chrono pas encore parti (transition, chargement) : l'indice attend
-          secondsRemaining:
-            waitingForGo || timeRemaining <= 0
-              ? question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
-              : timeRemaining,
-          totalSeconds: question.timeLimit || TIMING.DEFAULT_TIME_LIMIT,
-        }) && (
-          <p className={gameStyles.hint} role="note">
-            <Lightbulb className={gameStyles.hintIcon} size={16} aria-hidden="true" />
-            <span className={gameStyles.hintLabel}>Indice :</span> {question.hint}
-          </p>
-        )}
     </div>
   )
 }

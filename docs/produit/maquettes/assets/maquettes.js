@@ -6,6 +6,7 @@
     ['lancement.html', 'Lancer'],
     ['salon.html', 'Salon'],
     ['manche.html', 'Manche'],
+    ['manche-classique.html', 'Manche classique'],
     ['ecran-salon.html', 'Écran de salon'],
     ['fin.html', 'Fin de partie'],
     ['packs.html', 'Packs'],
