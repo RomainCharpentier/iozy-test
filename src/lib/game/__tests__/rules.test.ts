@@ -6,8 +6,8 @@ import {
   describeRules,
   estimateMinutes,
   formatFoundAt,
-  isHintVisible,
   readRules,
+  secondsUntilHint,
 } from '@/lib/game/rules'
 import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
 
@@ -54,18 +54,19 @@ describe('règles de partie (phase 2)', () => {
   })
 
   it('règle annoncée en une ligne', () => {
-    expect(describeRules(DEFAULT_RULES)).toContain('3 essais')
+    expect(describeRules({ ...DEFAULT_RULES, mode: 'speed' })).toContain('3 essais')
     expect(describeRules(CLASSIC_RULES)).toContain('1 point')
   })
 
-  it('indice : à mi-chrono en rapidité, dès le début sinon, toujours au reveal', () => {
-    const at = (secondsRemaining: number, rules = DEFAULT_RULES, isReveal = false) =>
-      isHintVisible({ rules, isReveal, secondsRemaining, totalSeconds: 20 })
-    expect(at(15)).toBe(false)
-    expect(at(10)).toBe(true)
-    expect(at(15, { ...DEFAULT_RULES, hintAtStart: true })).toBe(true)
-    expect(at(15, CLASSIC_RULES)).toBe(true)
-    expect(at(20, DEFAULT_RULES, true)).toBe(true)
+  it('règle par défaut : classique, indice à mi-chrono', () => {
+    expect(DEFAULT_RULES.mode).toBe('classic')
+    expect(DEFAULT_RULES.hintAtStart).toBe(false)
+  })
+
+  it('compte à rebours avant l’indice', () => {
+    expect(secondsUntilHint(DEFAULT_RULES, 15.3, 20)).toBe(6)
+    expect(secondsUntilHint(DEFAULT_RULES, 9, 20)).toBe(0)
+    expect(secondsUntilHint({ ...DEFAULT_RULES, hintAtStart: true }, 20, 20)).toBe(0)
   })
 
   it('temps de réponse à la française', () => {
@@ -94,6 +95,8 @@ describe('nombre d’essais', () => {
   it('readRules garde 1, 3 ou 5, sinon la valeur de repli', () => {
     expect(readRules({ mode: 'speed', attempts: 5 }).attempts).toBe(5)
     expect(readRules({ mode: 'speed', attempts: 4 }).attempts).toBe(3)
-    expect(describeRules({ ...DEFAULT_RULES, attempts: 1 })).toContain('1 seul essai')
+    expect(describeRules({ ...DEFAULT_RULES, mode: 'speed', attempts: 1 })).toContain(
+      '1 seul essai'
+    )
   })
 })

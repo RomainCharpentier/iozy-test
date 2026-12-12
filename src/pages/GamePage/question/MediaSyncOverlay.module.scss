@@ -11,39 +11,49 @@
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
   text-align: center;
   color: var(--text-primary);
-  background: var(--bg-secondary);
-  padding: var(--spacing-xl);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-xl);
+  padding: var(--spacing-md);
 }
 
 .message {
+  margin: 0;
   font-size: var(--font-size-sm);
-  opacity: 0.9;
-  margin-top: var(--spacing-sm);
+  color: var(--text-secondary);
 }
 
 .questionNumber {
   margin: 0;
-  font-size: var(--font-size-xl, 1.5rem);
-  font-weight: 800;
-  color: var(--accent-primary);
-}
-
-.total {
-  font-size: var(--font-size-base, 1rem);
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
   color: var(--text-secondary);
 }
 
-.category {
-  margin: 0.25rem 0 0;
-  font-size: var(--font-size-sm);
+.total {
   font-weight: 600;
-  color: var(--text-primary);
+}
+
+/* Le thème en grand : le même élément que celui posé au-dessus du cadran pendant la manche */
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0 var(--spacing-sm);
+  font-size: clamp(1.75rem, 6cqmin, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--tone-violet);
+}
+
+.categoryIcon {
+  display: inline-flex;
+  font-size: 1.1em;
+  line-height: 1;
 }
 
 .waitingFor {

@@ -1,0 +1,89 @@
+@use '../../../styles/breakpoints' as bp;
+
+/* Posés autour du centre de la scène : au-dessus et au-dessous du cadran
+   (`--dial-size`, défini sur `.gameInterfaceMedia`). Ils ne prennent aucune place. */
+.slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--spacing-md);
+  pointer-events: none;
+}
+
+.slotAbove {
+  bottom: calc(50% + var(--dial-size) / 2 + var(--stage-label-gap));
+}
+
+.slotBelow {
+  top: calc(50% + var(--dial-size) / 2 + var(--stage-label-gap));
+}
+
+.theme,
+.hint {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Le thème, dans le violet que la charte donne aux thèmes */
+.theme {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--tone-violet);
+}
+
+.icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.detail {
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* L'heure d'ouverture et l'indice se superposent : l'un part, l'autre arrive au même endroit */
+.hint {
+  display: grid;
+  justify-items: center;
+}
+
+.hintLine {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.hintOpen {
+  font-weight: 800;
+  color: var(--iozy-text);
+}
+
+.bulb {
+  flex-shrink: 0;
+  color: var(--tone-amber);
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .theme,
+  .hint {
+    font-size: 0.9375rem;
+  }
+}
