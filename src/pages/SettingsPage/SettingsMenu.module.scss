@@ -166,3 +166,10 @@
 }
 
 /* Le choix de l'avatar : une grille de chips carrées, une seule cochée. */
+
+// Compte : effacer son nom des parties, se déconnecter
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

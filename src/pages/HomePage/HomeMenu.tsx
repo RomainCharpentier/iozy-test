@@ -31,7 +31,7 @@ export function quickGameSubtitle(bankSize: BankSize, questionCount = 10): strin
   if (bankSize === null) return 'La banque d’extraits ne répond pas pour l’instant.'
   if (bankSize === 0) return 'La banque est vide : ajoute des extraits dans l’éditeur.'
   const count = Math.min(questionCount, bankSize)
-  return `${count} extrait${count > 1 ? 's' : ''} tiré${count > 1 ? 's' : ''} parmi ${bankSize}, tous thèmes. Choisis une durée, on s’occupe du reste.`
+  return `${count} extrait${count > 1 ? 's' : ''} tiré${count > 1 ? 's' : ''} parmi ${bankSize}`
 }
 
 /**

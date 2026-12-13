@@ -6,15 +6,14 @@
   gap: var(--space-8);
 }
 
-// La cabine : la scène du joueur à gauche (elle reste en vue), l'inventaire à droite
+// La carte du joueur à gauche (elle reste en vue), sa vue d'ensemble ou l'inventaire à droite
 .locker {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   align-items: start;
 
   @media (min-width: #{bp.$bp-lg}) {
-    grid-template-columns: minmax(22rem, 28rem) minmax(0, 1fr);
-    gap: var(--space-8);
+    grid-template-columns: minmax(22rem, 31rem) minmax(0, 1fr);
 
     > aside {
       position: sticky;
@@ -26,17 +25,55 @@
 .choices {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-4);
   min-width: 0;
 }
 
-// Les onglets, et « Se déconnecter » au bout de la ligne
-.tabsRow {
-  display: flex;
-  flex-wrap: wrap;
+// Les boutons posés sur la carte : en verre, lisibles sur n'importe quel décor
+.glassBtn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-control);
+  background: color-mix(in srgb, var(--iozy-bg) 72%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+
+  &:hover {
+    border-color: var(--text-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.glassAmber {
+  border-color: color-mix(in srgb, var(--tone-amber) 45%, transparent);
+  color: var(--tone-amber);
+}
+
+.glassCount {
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--tone-amber);
+  color: var(--accent-ink);
+  font-size: var(--font-size-xs);
+  font-weight: 800;
 }
 
 // Les onglets : des pastilles comme la navigation, la courante surélevée (même dessin que l'Éditeur)
@@ -91,14 +128,15 @@
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
   min-width: 0;
+}
 
-  // Le formulaire de compte garde son filet de section : pas sous les onglets
-  > :first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
+.panelTitle {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
 }
 
 .lead {
@@ -151,11 +189,4 @@
   margin: 0;
   font-size: var(--font-size-sm);
   color: var(--error-text);
-}
-
-.pitch {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  max-width: 40rem;
 }

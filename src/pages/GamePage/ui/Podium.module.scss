@@ -136,6 +136,25 @@
   font-size: calc(var(--avatar) * 0.3);
 }
 
+.stepName,
+.restWho {
+  padding: 0.125rem 0.375rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--bg-tertiary);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
 .stepName {
   max-width: 12rem;
   overflow: hidden;
@@ -212,6 +231,17 @@
   width: 2.5rem;
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+/* Avatar et nom : un seul bouton, qui ouvre la carte */
+.restWho {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: inherit;
+  text-align: left;
 }
 
 .restAvatar {

@@ -13,7 +13,10 @@ import { createWriteGuard } from './writeGuard.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
 import { createEveningHandlers } from '../handlers/eveningHandlers.js';
-import { createAccountHandlers } from '../handlers/accountHandlers.js';
+import { accountOfRequest, createAccountHandlers } from '../handlers/accountHandlers.js';
+import { findAccountById } from '../infrastructure/accountRepository.js';
+import { loadEvenings } from '../infrastructure/eveningRepository.js';
+import { toPlayerCard, versusOf } from '../domain/playerCard.js';
 import { createAdminHandlers } from '../handlers/adminHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
 import { createLinkHandlers } from '../handlers/linkHandlers.js';
@@ -157,6 +160,32 @@ export function createExpressApp({
       return;
     }
     res.json(getRoomPreview(room));
+  });
+
+  // La carte d'un joueur du salon (profil-simple) : niveau, chiffres, thèmes forts, succès,
+  // et le score face à qui regarde (cookie). Un invité sans compte n'en a pas.
+  api.get('/rooms/:code/players/:playerId/card', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const code = normalizeRoomCodeInput(req.params.code);
+    const room = isValidRoomCode(code) ? roomRepository.get(code) : null;
+    const player = room?.players.find(p => p.id === req.params.playerId);
+    if (!player?.accountId) {
+      res.status(404).json({ error: 'Pas de carte pour ce joueur.' });
+      return;
+    }
+    try {
+      const account = await findAccountById(player.accountId);
+      if (!account) {
+        res.status(404).json({ error: 'Pas de carte pour ce joueur.' });
+        return;
+      }
+      const viewer = await accountOfRequest(req);
+      const versus = viewer ? versusOf(await loadEvenings(), viewer.id, account.id) : null;
+      res.json(toPlayerCard(player, account, versus));
+    } catch (error) {
+      console.error('[carte] Lecture impossible', error);
+      res.status(500).json({ error: 'Carte illisible pour le moment.' });
+    }
   });
 
   // Catégories

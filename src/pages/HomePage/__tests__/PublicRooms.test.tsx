@@ -109,10 +109,10 @@ describe('Parties publiques', () => {
     expect(await screen.findByText('invitation ABCDEF')).toBeTruthy()
   })
 
-  it('aucun salon : dit comment ouvrir le sien ; serveur muet : le dit', async () => {
+  it('aucun salon : le dit ; serveur muet : le dit', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ rooms: [] }))
     renderList()
-    expect(await screen.findByText(/Aucun salon public pour l’instant/)).toBeTruthy()
+    expect(await screen.findByText('Aucun salon public')).toBeTruthy()
     fetchMock.mockRejectedValue(new Error('réseau'))
     fireEvent.click(screen.getByRole('button', { name: 'Actualiser la liste' }))
     expect(await screen.findByText('La liste ne répond pas pour l’instant.')).toBeTruthy()

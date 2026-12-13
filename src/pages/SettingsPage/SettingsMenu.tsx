@@ -1,28 +1,54 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/SettingsPage/SettingsMenu.module.scss'
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { Moon, RotateCcw, Sun, Volume2 } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
+import { LogOut, RotateCcw, UserX, Volume2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { settingsService, UserSettings } from '@/services/settingsService'
 import { soundManager } from '@/utils/sounds'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import BackLink from '@/components/common/BackLink'
 import SectionHeader from '@/components/common/SectionHeader'
 import { destinationLabelFor } from '@/components/layout/navItems'
-import { radioGroupKeys } from '@/lib/radioGroupKeys'
+import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
+import { ERASED_NAME, eraseMyName } from '@/services/eveningService'
 
 const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
 // Le commit construit, pour savoir si une correction est en ligne (F-01)
 const COMMIT = typeof __APP_COMMIT__ !== 'undefined' ? __APP_COMMIT__ : ''
 
-/** Les réglages, comme la page Profil d'IozyCore : une colonne étroite, une
- *  carte par sujet, chaque changement enregistré aussitôt (pas de bouton
- *  « Enregistrer »), et la zone de danger à part, teintée. */
+/** Les réglages : une colonne étroite, une carte par sujet (Son, Compte), chaque
+ *  changement enregistré aussitôt, la zone de danger à part, teintée. Le thème se
+ *  change dans l'en-tête ; le nom et l'avatar, dans le Profil. */
 export default function SettingsMenu() {
   // Le lien retour NOMME d'où l'on vient (l'en-tête passe son origine en state).
   const back = destinationLabelFor((useLocation().state as { from?: string } | null)?.from)
   const [settings, setSettings] = useState<UserSettings>(settingsService.getSettings())
   const [showResetDialog, setShowResetDialog] = useState(false)
+  const [confirmErase, setConfirmErase] = useState(false)
+  const account = useAccount()
+  const { logout } = useAccountActions()
+
+  const erase = async () => {
+    setConfirmErase(false)
+    try {
+      const count = await eraseMyName()
+      toast.success(
+        count > 0 ? 'Ton nom est retiré de tes parties.' : 'Ton nom n’apparaît dans aucune partie.'
+      )
+    } catch {
+      toast.error('Impossible d’effacer ton nom pour l’instant. Réessaie dans un moment.')
+    }
+  }
+
+  const signOut = async () => {
+    try {
+      await logout()
+      toast.success('Tu es déconnecté. Tes parties restent sur ton compte.')
+    } catch {
+      toast.error('Impossible de te déconnecter pour l’instant.')
+    }
+  }
 
   const handleSettingChange = <K extends keyof UserSettings>(key: K, value: UserSettings[K]) => {
     const newSettings = { ...settings, [key]: value }
@@ -52,29 +78,10 @@ export default function SettingsMenu() {
   return (
     <div className={styles.page}>
       <BackLink to={back.to} label={back.label} />
-      <SectionHeader
-        level={1}
-        title="Réglages"
-        subtitle="Ces réglages restent sur cet appareil et s'appliquent aussitôt."
-      />
-
-      <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-account">
-        <SectionHeader
-          title={<span id="settings-account">Ton nom et ton avatar</span>}
-          subtitle="Ils se règlent dans ton profil, avec ou sans compte."
-          action={
-            <Link to="/profil" className={`${ds.btn} ${ds.btnSecondary}`}>
-              Ouvrir mon profil
-            </Link>
-          }
-        />
-      </section>
+      <SectionHeader level={1} title="Réglages" />
 
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-sound">
-        <SectionHeader
-          title={<span id="settings-sound">Son</span>}
-          subtitle="Les sons de l'interface : clics, départ de manche, bonne réponse."
-        />
+        <SectionHeader title={<span id="settings-sound">Son</span>} />
         <div className={styles.row}>
           <label htmlFor="soundEnabled" className={styles.rowLabel}>
             Activer les sons
@@ -130,46 +137,29 @@ export default function SettingsMenu() {
         </div>
       </section>
 
-      <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-appearance">
-        <SectionHeader
-          title={<span id="settings-appearance">Apparence</span>}
-          subtitle="Le thème se change aussi depuis l'en-tête, en un clic."
-        />
-        <div
-          role="radiogroup"
-          aria-label="Thème"
-          className={styles.segmented}
-          onKeyDown={radioGroupKeys}
-        >
+      <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-account">
+        <SectionHeader title={<span id="settings-account">Compte</span>} />
+        <div className={styles.actions}>
           <button
             type="button"
-            role="radio"
-            aria-checked={settings.theme === 'dark'}
-            tabIndex={settings.theme === 'dark' ? 0 : -1}
-            className={`${ds.chip} ${settings.theme === 'dark' ? ds.chipActive : ''}`}
-            onClick={() => handleSettingChange('theme', 'dark')}
+            className={`${ds.btn} ${ds.btnSecondary}`}
+            onClick={() => setConfirmErase(true)}
           >
-            <Moon size={14} aria-hidden="true" />
-            Sombre
+            <UserX size={16} aria-hidden="true" />
+            Effacer mon nom des parties
           </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={settings.theme === 'light'}
-            tabIndex={settings.theme === 'light' ? 0 : -1}
-            className={`${ds.chip} ${settings.theme === 'light' ? ds.chipActive : ''}`}
-            onClick={() => handleSettingChange('theme', 'light')}
-          >
-            <Sun size={14} aria-hidden="true" />
-            Clair
-          </button>
+          {account && (
+            <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={signOut}>
+              <LogOut size={16} aria-hidden="true" />
+              Se déconnecter
+            </button>
+          )}
         </div>
       </section>
 
       <section className={styles.dangerZone} aria-labelledby="settings-reset">
         <SectionHeader
           title={<span id="settings-reset">Réinitialiser</span>}
-          subtitle="Remet le nom de cet appareil, le son, le thème et le format de partie à leurs valeurs d'origine."
           action={
             <button
               type="button"
@@ -196,6 +186,16 @@ export default function SettingsMenu() {
         cancelText="Garder"
         onConfirm={confirmReset}
         onCancel={() => setShowResetDialog(false)}
+      />
+      <ConfirmDialog
+        isOpen={confirmErase}
+        title="Effacer ton nom ?"
+        message={`On garde les scores, jamais ce que tu as tapé de faux. Ton nom devient « ${ERASED_NAME} » dans toutes tes parties, pour tout le monde. On ne pourra pas le remettre.`}
+        confirmText="Effacer mon nom"
+        cancelText="Garder"
+        variant="warning"
+        onConfirm={erase}
+        onCancel={() => setConfirmErase(false)}
       />
     </div>
   )

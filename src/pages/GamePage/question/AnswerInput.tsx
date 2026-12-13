@@ -163,7 +163,7 @@ function guessStatus({
 }): { tone: StatusTone; text: string } {
   const locked = !!attempts && (attempts.target.found || attempts.target.attemptsLeft <= 0)
   if (listOpen && !locked) {
-    return { tone: 'info', text: 'Entrée complète avec la suggestion · Échap garde ta saisie' }
+    return { tone: 'info', text: '' }
   }
   if (attempts) {
     const { target, pending } = attempts
@@ -191,7 +191,7 @@ function guessStatus({
     return { tone: 'saved', text: 'Réponse enregistrée, modifiable jusqu’à la fin du chrono.' }
   }
   if (saveStatus === 'pending') return { tone: 'pending', text: 'Enregistrement…' }
-  return { tone: 'info', text: 'Ta réponse s’enregistre toute seule.' }
+  return { tone: 'info', text: '' }
 }
 
 // Constante : un `[]` par défaut, neuf à chaque rendu, relancerait l'effet des suggestions

@@ -1,11 +1,11 @@
 import styles from '@/pages/ProfilePage/Profile.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
-import type { FormEvent, KeyboardEvent } from 'react'
+import type { FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Gem, LogIn, LogOut, Undo2, UserPlus } from 'lucide-react'
+import { Gem, LogIn, Pencil, Sparkles, Undo2, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
-import SectionHeader from '@/components/common/SectionHeader'
+import BackLink from '@/components/common/BackLink'
 import EveningsPage from '@/pages/EveningsPage/EveningsPage'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
 import { settingsService } from '@/services/settingsService'
@@ -23,22 +23,15 @@ import {
   type PackPiece,
 } from '@/services/accountService'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
-import Achievements from '@/pages/ProfilePage/ui/Achievements'
+import Overview, { RecentGames } from '@/pages/ProfilePage/ui/Overview'
 import PlayerCard from '@/pages/ProfilePage/ui/PlayerCard'
 import PackOpening from '@/pages/ProfilePage/ui/PackOpening'
 import Wardrobe, { type Trial } from '@/pages/ProfilePage/ui/Wardrobe'
 
 type Mode = 'login' | 'signup'
 
-type Tab = 'cabine' | 'succes' | 'parties' | 'compte'
-const TAB_NAMES: Record<Tab, string> = {
-  cabine: 'Personnaliser',
-  succes: 'Succès',
-  parties: 'Mes parties',
-  compte: 'Compte',
-}
-const ACCOUNT_TABS: Tab[] = ['cabine', 'succes', 'parties']
-const GUEST_TABS: Tab[] = ['compte', 'parties']
+/** Ce que montre la droite du Profil (`?onglet=`) : la carte par défaut, l'inventaire, toutes les parties */
+type View = 'carte' | 'cabine' | 'parties'
 
 /** Les erreurs du formulaire, chacune sous son champ ; `form` : celles sans champ */
 type FormErrors = Partial<Record<'pseudo' | 'password' | 'form', string>>
@@ -106,17 +99,8 @@ function AccountForm() {
   }
 
   return (
-    <section className={`${ds.card} ${styles.card}`} aria-labelledby="profile-account">
-      <SectionHeader
-        title={<span id="profile-account">Ton compte</span>}
-        subtitle="Facultatif : ton pseudo, ton avatar et tes parties te suivent sur tous tes appareils."
-      />
-      <p className={styles.pitch} data-testid="account-pitch">
-        Sans compte, tu joues avec l’avatar « Invité », le même pour tous. Avec un compte, tu
-        choisis ton avatar et chaque partie rapporte de l’expérience : monte de niveau, décroche des
-        succès et ouvre des paquets de fonds, de cadres et de skins.
-      </p>
-      {/* Même dessin que les onglets du Profil : l'état choisi est neutre, 44 px de haut */}
+    <section className={`${ds.card} ${styles.card}`} aria-label="Compte">
+      {/* L'état choisi est neutre, 44 px de haut */}
       <div className={styles.tabs} role="tablist" aria-label="Compte">
         <button
           type="button"
@@ -235,13 +219,14 @@ function trialInfo(progress: AccountProgress, trial: Trial) {
 }
 
 /**
- * `/profil` : la cabine du joueur. Avec un compte, sa scène (chibi en pied devant son fond)
- * et son inventaire : paquets à ouvrir, éclats, pièces à essayer puis porter. Sans compte,
- * l'« Invité » et de quoi créer un compte. Puis « Succès » et « Mes parties ».
+ * `/profil` (profil-simple, 2026-12-13) : à gauche la carte du joueur, à droite ses chiffres,
+ * thèmes, succès et dernières parties. « Personnaliser » remplace la droite par l'inventaire
+ * (paquets, éclats, pièces à essayer puis porter) ; la carte reste en aperçu. Sans compte,
+ * l'« Invité » et de quoi créer un compte.
  */
 export default function ProfilePage() {
   const account = useAccount()
-  const { update, logout } = useAccountActions()
+  const { update } = useAccountActions()
   const [progress, setProgress] = useState<AccountProgress | null>(null)
   const [trial, setTrial] = useState<Trial | null>(null)
   const [pack, setPack] = useState<PackPiece[] | null>(null)
@@ -276,12 +261,12 @@ export default function ProfilePage() {
   const worn = {
     bg: progress?.look.bg ?? account?.look?.bg ?? 'aucun',
     frame: progress?.look.frame ?? account?.look?.frame ?? 'aucun',
-    // l'effet ne se montre que sur la scène du Profil : le look public ne le porte pas
+    // l'effet ne se montre que sur la carte du Profil : le look public ne le porte pas
     effect: progress?.look.effect ?? 'aucun',
     title: progress?.look.title ?? account?.look?.title ?? 'aucun',
     chibi: wornChibi,
   }
-  // La scène montre ce qui est porté, la pièce à l'essai par-dessus
+  // La carte montre ce qui est porté, la pièce à l'essai par-dessus
   const shown = {
     ...worn,
     ...(trial?.slot === 'chibi' ? { chibi: trial.chibi } : trial ? { [trial.slot]: trial.id } : {}),
@@ -292,7 +277,7 @@ export default function ProfilePage() {
       : (progress?.catalog.title.find((t) => t.id === shown.title)?.label ?? null)
 
   /**
-   * Porte une pièce à soi tout de suite : la scène et l'inventaire changent avant la réponse du
+   * Porte une pièce à soi tout de suite : la carte et l'inventaire changent avant la réponse du
    * serveur ; en cas de refus, la progression est relue.
    */
   const wear = async (next: Trial) => {
@@ -318,7 +303,7 @@ export default function ProfilePage() {
     }
   }
 
-  /** Un clic dans l'inventaire : une pièce à soi se porte, une autre s'essaie sur la scène */
+  /** Un clic dans l'inventaire : une pièce à soi se porte, une autre s'essaie sur la carte */
   const pick = (next: Trial | null) => {
     if (!next || !progress) return setTrial(null)
     if (trialInfo(progress, next).owned) void wear(next)
@@ -369,46 +354,23 @@ export default function ProfilePage() {
     }
   }
 
-  const signOut = async () => {
-    try {
-      await logout()
-      toast.success('Tu es déconnecté. Tes parties restent sur ton compte.')
-    } catch {
-      toast.error('Impossible de te déconnecter pour l’instant.')
-    }
-  }
-
-  // L'onglet ouvert vit dans l'URL (`?onglet=parties`) : un lien peut y mener, le retour y revient
+  // La vue vit dans l'URL (`?onglet=cabine`, `?onglet=parties`) : un lien y mène, le retour y revient
   const [params, setParams] = useSearchParams()
-  const tabs = account ? ACCOUNT_TABS : GUEST_TABS
-  const asked = params.get('onglet') as Tab | null
-  const tab = asked && tabs.includes(asked) ? asked : tabs[0]
-  const showTab = (next: Tab) => {
-    setParams(next === tabs[0] ? {} : { onglet: next }, { replace: true })
-    document.getElementById(`profile-tab-${next}`)?.focus()
-  }
-  // Flèches, Début, Fin : le motif d'onglets de l'ARIA APG (activation automatique)
-  const moveTab = (event: KeyboardEvent) => {
-    const at = tabs.indexOf(tab)
-    const next = {
-      ArrowRight: tabs[(at + 1) % tabs.length],
-      ArrowLeft: tabs[(at - 1 + tabs.length) % tabs.length],
-      Home: tabs[0],
-      End: tabs[tabs.length - 1],
-    }[event.key]
-    if (!next) return
-    event.preventDefault()
-    showTab(next)
+  const asked = params.get('onglet')
+  const view: View = asked === 'parties' || (asked === 'cabine' && account) ? asked : 'carte'
+  const showView = (next: View) => {
+    setTrial(null)
+    setParams(next === 'carte' ? {} : { onglet: next }, { replace: true })
   }
 
   const name = account?.pseudo || settingsService.getSetting('username').trim() || 'Invité'
+  const packs = progress?.packs.available ?? 0
 
   return (
     <div className={styles.page}>
       <div className={styles.locker}>
         <PlayerCard
           name={name}
-          status={account ? undefined : 'Sans compte : avatar « Invité », le même pour tous'}
           look={{
             bg: shown.bg,
             frame: shown.frame,
@@ -417,6 +379,31 @@ export default function ProfilePage() {
             chibi: shown.chibi,
           }}
           progress={progress}
+          actions={
+            progress && view !== 'cabine' ? (
+              <>
+                {packs > 0 && (
+                  <button
+                    type="button"
+                    className={`${styles.glassBtn} ${styles.glassAmber}`}
+                    disabled={busy}
+                    onClick={() => void open()}
+                  >
+                    <Sparkles size={16} aria-hidden="true" />
+                    Paquets <span className={styles.glassCount}>{packs}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={styles.glassBtn}
+                  onClick={() => showView('cabine')}
+                >
+                  <Pencil size={16} aria-hidden="true" />
+                  Personnaliser
+                </button>
+              </>
+            ) : null
+          }
           trial={
             trial && progress
               ? {
@@ -436,55 +423,34 @@ export default function ProfilePage() {
         />
 
         <div className={styles.choices}>
-          <div className={styles.tabsRow}>
-            <div className={styles.tabs} role="tablist" aria-label="Profil" onKeyDown={moveTab}>
-              {tabs.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  role="tab"
-                  id={`profile-tab-${t}`}
-                  aria-selected={t === tab}
-                  aria-controls="profile-panel"
-                  tabIndex={t === tab ? 0 : -1}
-                  className={styles.tab}
-                  onClick={() => showTab(t)}
-                >
-                  {TAB_NAMES[t]}
-                </button>
-              ))}
-            </div>
-            {account && (
-              <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={signOut}>
-                <LogOut size={16} aria-hidden="true" />
-                Se déconnecter
-              </button>
-            )}
-          </div>
-
-          <div
-            id="profile-panel"
-            role="tabpanel"
-            aria-labelledby={`profile-tab-${tab}`}
-            className={styles.panel}
-          >
-            {tab === 'compte' && <AccountForm />}
-            {tab === 'parties' && <EveningsPage embedded />}
-            {tab === 'cabine' &&
-              (progress && wornChibi ? (
-                <Wardrobe
-                  progress={progress}
-                  chibi={wornChibi}
-                  trial={trial}
-                  onPick={pick}
-                  onOpenPack={() => void open()}
-                  opening={busy}
-                />
-              ) : (
-                <Loading />
-              ))}
-            {tab === 'succes' && (progress ? <Achievements progress={progress} /> : <Loading />)}
-          </div>
+          {view === 'parties' ? (
+            <section className={styles.panel} aria-labelledby="profile-all-games">
+              <BackLink to="/profil" label="Profil" />
+              <h2 id="profile-all-games" className={styles.panelTitle}>
+                Mes parties
+              </h2>
+              <EveningsPage embedded />
+            </section>
+          ) : !account ? (
+            <>
+              <AccountForm />
+              <RecentGames />
+            </>
+          ) : !progress || !wornChibi ? (
+            <Loading />
+          ) : view === 'cabine' ? (
+            <Wardrobe
+              progress={progress}
+              chibi={wornChibi}
+              trial={trial}
+              onPick={pick}
+              onOpenPack={() => void open()}
+              opening={busy}
+              onDone={() => showView('carte')}
+            />
+          ) : (
+            <Overview progress={progress} />
+          )}
         </div>
       </div>
 

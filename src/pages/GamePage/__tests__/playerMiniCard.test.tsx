@@ -1,6 +1,7 @@
 /**
  * La mini-carte d'un joueur, sur sa ligne du classement.
  */
+import { vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import type { Player } from '@/lib/game/types'
@@ -54,4 +55,39 @@ it('à 0 point, pas de rang', async () => {
   const card = await screen.findByTestId('player-mini-card')
   expect(card.textContent).toContain('0 point')
   expect(card.textContent).not.toContain('1er')
+})
+
+it('avec un compte et le salon : ses chiffres, ses thèmes forts, ses succès, vos parties', async () => {
+  const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+    const url = String(input)
+    const body = url.includes('/players/lea/card')
+      ? {
+          name: 'Léa',
+          level: 7,
+          stats: { games: 38, wins: 9, bestMs: 1400 },
+          themes: [
+            { id: 'animes', found: 82 },
+            { id: 'series', found: 51 },
+          ],
+          achievements: ['Oreille affûtée', 'Éclair', 'Otaku'],
+          versus: { me: 1, them: 3, games: 4 },
+        }
+      : [
+          { id: 'animes', name: 'Animes', emoji: '🎌' },
+          { id: 'series', name: 'Séries TV', emoji: '📺' },
+        ]
+    return { ok: true, status: 200, headers: new Headers(), json: async () => body } as Response
+  })
+  render(<PlayersPanel players={players} selfId="me" roomCode="ABC123" />)
+  fireEvent.click(screen.getByRole('button', { name: /Léa/ }))
+  const card = await screen.findByTestId('player-mini-card')
+  expect((await within(card).findByTestId('player-versus')).textContent).toContain('1 – 3')
+  expect(card.textContent).toContain('38')
+  expect(card.textContent).toContain('1,4 s')
+  expect(await within(card).findByText('Animes')).toBeTruthy()
+  expect(within(card).getByText('Otaku')).toBeTruthy()
+  expect(
+    fetchMock.mock.calls.some(([u]) => String(u).includes('/rooms/ABC123/players/lea/card'))
+  ).toBe(true)
+  fetchMock.mockRestore()
 })

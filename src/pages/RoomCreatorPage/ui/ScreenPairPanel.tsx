@@ -14,6 +14,8 @@ export default function ScreenPairPanel({ roomCode }: { roomCode: string }) {
   const [screen, setScreen] = useState<{ connected: boolean } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
+  // Replié : un lien « Relier une télé » ; déplié, l'adresse et le code
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const socket = getSocket()
@@ -57,10 +59,22 @@ export default function ScreenPairPanel({ roomCode }: { roomCode: string }) {
 
   return (
     <div className={styles.panel} data-testid="screen-pair">
-      <p className={styles.title}>
-        <TvMinimal size={18} aria-hidden="true" />
-        Écran de salon
-      </p>
+      {!screen && !open ? (
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={false}
+          onClick={() => setOpen(true)}
+        >
+          <TvMinimal size={18} aria-hidden="true" />
+          Relier une télé
+        </button>
+      ) : (
+        <p className={styles.title}>
+          <TvMinimal size={18} aria-hidden="true" />
+          Écran de salon
+        </p>
+      )}
       {screen ? (
         <>
           <p className={styles.status} role="status">
@@ -72,11 +86,8 @@ export default function ScreenPairPanel({ roomCode }: { roomCode: string }) {
             Détacher la télé
           </button>
         </>
-      ) : (
+      ) : !open ? null : (
         <>
-          <p className={styles.detail} id="screen-url-help">
-            Ouvre cette adresse sur la télé, puis saisis ici ses 4 chiffres.
-          </p>
           <p className={styles.url} data-testid="screen-url">
             {screenUrl}
           </p>

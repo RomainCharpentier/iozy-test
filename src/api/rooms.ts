@@ -44,8 +44,25 @@ export interface PublicRoom {
   }
 }
 
+/** La carte d'un joueur d'un salon (avec un compte) : ce qu'un autre joueur voit en la touchant */
+export interface PlayerCardData {
+  name: string
+  level: number
+  stats: { games: number; wins: number; bestMs: number | null }
+  /** Ses deux thèmes forts (id du thème, extraits trouvés) */
+  themes: { id: string; found: number }[]
+  /** Ses trois derniers succès (noms) */
+  achievements: string[]
+  /** Le score de vos parties ensemble, vu par qui regarde ; null s'il n'y en a pas */
+  versus: { me: number; them: number; games: number } | null
+}
+
 export const roomsApi = {
   preview: async (code: string): Promise<RoomPreview> =>
     apiRequest<RoomPreview>(`/api/rooms/${encodeURIComponent(code)}`),
   listPublic: async (): Promise<{ rooms: PublicRoom[] }> => apiRequest('/api/rooms/public'),
+  playerCard: async (code: string, playerId: string): Promise<PlayerCardData> =>
+    apiRequest<PlayerCardData>(
+      `/api/rooms/${encodeURIComponent(code)}/players/${encodeURIComponent(playerId)}/card`
+    ),
 }

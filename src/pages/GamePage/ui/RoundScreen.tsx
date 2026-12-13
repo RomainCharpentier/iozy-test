@@ -10,6 +10,8 @@ import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 import type { TeamStanding } from '@/lib/game/teams'
 
 interface RoundScreenProps {
+  /** Le salon : la carte d'un joueur du classement se lit avec */
+  roomCode?: string | null
   question: Question
   instanceKey: number
   currentQuestionIndex: number
@@ -56,6 +58,7 @@ interface RoundScreenProps {
 }
 
 export default function RoundScreen({
+  roomCode = null,
   question,
   instanceKey,
   currentQuestionIndex,
@@ -153,6 +156,7 @@ export default function RoundScreen({
 
       <div className={gameStyles.gamePlayersPanel}>
         <PlayersPanel
+          roomCode={roomCode}
           players={players}
           teamStandings={teamStandings}
           selfId={selfId}

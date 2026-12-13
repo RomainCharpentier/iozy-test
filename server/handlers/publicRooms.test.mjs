@@ -124,3 +124,13 @@ describe('Salons publics', () => {
     assert.deepStrictEqual(list.map(r => r.code), ['CCCCCC', 'BBBBBB', 'AAAAAA'])
   })
 })
+
+describe('Carte d’un joueur', () => {
+  test('un invité sans compte n’a pas de carte ; un salon inconnu non plus', async () => {
+    const { host, roomCode } = await hostRoom('Inès')
+    const res = await fetch(`${api.url}/api/rooms/${roomCode}/players/id-Inès/card`)
+    assert.strictEqual(res.status, 404)
+    assert.strictEqual((await fetch(`${api.url}/api/rooms/ZZZZZZ/players/x/card`)).status, 404)
+    host.close()
+  })
+})

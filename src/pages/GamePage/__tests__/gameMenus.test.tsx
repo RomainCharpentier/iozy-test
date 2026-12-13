@@ -711,7 +711,11 @@ describe('Écran de fin : le podium', () => {
 
   it('hôte : Rejouer en un clic, Changer les thèmes et Quitter le salon', () => {
     const handlers = renderEnd(true)
-    const labels = screen.getAllByRole('button').map((b) => b.textContent?.trim())
+    // Les noms du classement ouvrent leur carte : seules comptent les actions
+    const labels = screen
+      .getAllByRole('button')
+      .filter((b) => !b.closest('li'))
+      .map((b) => b.textContent?.trim())
     expect(labels).toEqual(['Rejouer', 'Changer les thèmes', 'Quitter le salon'])
     fireEvent.click(screen.getByRole('button', { name: 'Rejouer' }))
     fireEvent.click(screen.getByRole('button', { name: 'Changer les thèmes' }))
@@ -725,7 +729,11 @@ describe('Écran de fin : le podium', () => {
   it('invité : message d’attente et Quitter le salon seulement', () => {
     const handlers = renderEnd(false)
     expect(screen.getByText(/En attente de l'hôte pour une nouvelle partie…/)).toBeTruthy()
-    const labels = screen.getAllByRole('button').map((b) => b.textContent?.trim())
+    // Les noms du classement ouvrent leur carte : seules comptent les actions
+    const labels = screen
+      .getAllByRole('button')
+      .filter((b) => !b.closest('li'))
+      .map((b) => b.textContent?.trim())
     expect(labels).toEqual(['Quitter le salon'])
     fireEvent.click(screen.getByRole('button', { name: 'Quitter le salon' }))
     expect(handlers.onQuit).toHaveBeenCalledTimes(1)
@@ -735,6 +743,21 @@ describe('Écran de fin : le podium', () => {
     renderEnd(false)
     expect(screen.getByRole('heading', { name: 'Tu l’emportes' })).toBeTruthy()
     expect(screen.getByText('Partie terminée · 5 extraits')).toBeTruthy()
+  })
+
+  it('un nom sur une marche ou dans la suite ouvre la carte du joueur', async () => {
+    renderEnd(false, [
+      { id: 'a', name: 'Max', score: 4 },
+      { id: 'me', name: 'Moi', score: 3 },
+      { id: 'c', name: 'Julien', score: 1 },
+      { id: 'd', name: 'Léa', score: 0 },
+    ])
+    const steps = screen.getByRole('list', { name: 'Podium' })
+    fireEvent.click(within(steps).getByRole('button', { name: 'Max' }))
+    expect((await screen.findByTestId('player-mini-card')).textContent).toContain('Max')
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' })
+    const rest = screen.getByRole('list', { name: 'Suite du classement' })
+    expect(within(rest).getByRole('button', { name: 'Léa' })).toBeTruthy()
   })
 
   it('le podium dans l’ordre des rangs, scores compris', () => {

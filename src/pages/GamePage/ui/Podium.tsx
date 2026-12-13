@@ -7,6 +7,7 @@ import { buildPodium, rankLabel, type PodiumStep } from '@/lib/game/podium'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf } from '@/lib/avatar/player'
+import PlayerMiniCard from '@/components/common/PlayerMiniCard'
 
 interface PodiumProps {
   players: Player[]
@@ -17,6 +18,8 @@ interface PodiumProps {
   gameNumber?: number
   /** Le joueur de cet écran (marqué « toi »). */
   selfId: string
+  /** Le salon : un nom ouvre la carte du joueur */
+  roomCode?: string | null
   isHost: boolean
   shouldPlaySound: boolean
   onRestart: () => void
@@ -46,6 +49,7 @@ export default function Podium({
   showTotal = true,
   gameNumber,
   selfId,
+  roomCode,
   isHost,
   shouldPlaySound,
   onRestart,
@@ -83,7 +87,7 @@ export default function Podium({
       data-rank={Math.min(step.rank, 3)}
       aria-label={`${rankLabel(step.rank)} : ${step.players.map(spokenName).join(', ')}, ${points(step.score)}`}
     >
-      <div className={styles.stepPlayers} aria-hidden="true">
+      <div className={styles.stepPlayers}>
         {step.players.map((player) => (
           <div key={player.id} className={styles.stepPlayer}>
             {/* Le podium montre les chibis en pied : le premier exulte, le deuxième saute */}
@@ -94,8 +98,18 @@ export default function Podium({
               label=""
               className={styles.figure}
             />
-            <span className={styles.stepName}>{nameOf(player)}</span>
-            {player.look?.title && <span className={styles.stepTitle}>{player.look.title}</span>}
+            {/* Le nom ouvre sa carte ; le rang et les points se lisent sur la marche */}
+            <PlayerMiniCard player={player} roomCode={roomCode} isSelf={player.id === selfId}>
+              <button type="button" className={styles.stepName}>
+                <span aria-hidden="true">{nameOf(player)}</span>
+                <span className="iozy-sr-only">{spokenName(player)}</span>
+              </button>
+            </PlayerMiniCard>
+            {player.look?.title && (
+              <span className={styles.stepTitle} aria-hidden="true">
+                {player.look.title}
+              </span>
+            )}
           </div>
         ))}
       </div>
@@ -130,11 +144,15 @@ export default function Podium({
             <li key={player.id} className={styles.restRow}>
               {/* Personne n'a marqué : pas de « 1er » à zéro point (P2-12) */}
               <span className={styles.restRank}>{leaders.length > 0 ? rankLabel(rank) : ''}</span>
-              <PlayerAvatar className={styles.restAvatar} look={player.look} />
-              <span className={styles.restName} aria-hidden="true">
-                {nameOf(player)}
-              </span>
-              <span className="iozy-sr-only">{spokenName(player)}</span>
+              <PlayerMiniCard player={player} roomCode={roomCode} isSelf={player.id === selfId}>
+                <button type="button" className={styles.restWho}>
+                  <PlayerAvatar className={styles.restAvatar} look={player.look} />
+                  <span className={styles.restName} aria-hidden="true">
+                    {nameOf(player)}
+                  </span>
+                  <span className="iozy-sr-only">{spokenName(player)}</span>
+                </button>
+              </PlayerMiniCard>
               <span className={styles.restScore}>
                 {player.score}
                 {showTotal && totalQuestions > 0 ? (

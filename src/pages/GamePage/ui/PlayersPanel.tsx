@@ -3,7 +3,7 @@ import type { Player } from '@/lib/game/types'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { formatFoundAt } from '@/lib/game/rules'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
-import PlayerMiniCard from '@/pages/GamePage/ui/PlayerMiniCard'
+import PlayerMiniCard from '@/components/common/PlayerMiniCard'
 import type { TeamStanding } from '@/lib/game/teams'
 
 interface PlayersPanelProps {
@@ -25,6 +25,8 @@ interface PlayersPanelProps {
   /** Équipes (N-04) : classement des équipes au-dessus des joueurs */
   teamStandings?: TeamStanding[]
   selfId?: string
+  /** Le salon : la carte d'un joueur se lit avec */
+  roomCode?: string | null
 }
 
 export default function PlayersPanel({
@@ -40,6 +42,7 @@ export default function PlayersPanel({
   speedRound,
   teamStandings,
   selfId,
+  roomCode = null,
 }: PlayersPanelProps) {
   // L'animateur ne joue pas : il n'est pas classé
   const ranked = players.filter((p) => !p.isAnimator)
@@ -103,6 +106,7 @@ export default function PlayersPanel({
               player={player}
               rank={rank}
               isSelf={player.id === selfId}
+              roomCode={roomCode}
             >
               <button
                 type="button"

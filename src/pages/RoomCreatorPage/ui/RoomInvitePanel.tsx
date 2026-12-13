@@ -10,6 +10,8 @@ interface RoomInvitePanelProps {
   shareLink: string
   copied: boolean
   onCopyLink: () => void
+  /** Le lien en clair, à sélectionner : seulement quand la copie a échoué (http sur le réseau local) */
+  showLink?: boolean
   /** Place pour « Ouvrir l'écran de salon » (phase 6) */
   extra?: ReactNode
 }
@@ -24,6 +26,7 @@ export default function RoomInvitePanel({
   shareLink,
   copied,
   onCopyLink,
+  showLink = false,
   extra,
 }: RoomInvitePanelProps) {
   return (
@@ -32,12 +35,10 @@ export default function RoomInvitePanel({
         className={styles.header}
         title={<span id="room-invite-title">Inviter</span>}
       />
-      <p className={styles.codeLabel}>Code du salon</p>
       <p className={styles.code} aria-label={`Code du salon : ${roomCode.split('').join(' ')}`}>
         {roomCode}
       </p>
       <InviteQr value={shareLink} />
-      <p className={styles.hint}>Scanne avec l’appareil photo du téléphone.</p>
       <Dialog.Root>
         <Dialog.Trigger asChild>
           <button type="button" className="iozy-btn iozy-btn--ghost">
@@ -52,7 +53,6 @@ export default function RoomInvitePanel({
               Salon <span className={styles.qrCode}>{roomCode}</span>
             </Dialog.Title>
             <InviteQr value={shareLink} size={480} />
-            <p className={styles.hint}>Scanne avec l’appareil photo du téléphone.</p>
             <Dialog.Close asChild>
               <button type="button" className={styles.qrClose} aria-label="Fermer">
                 <X size={22} aria-hidden="true" />
@@ -65,14 +65,17 @@ export default function RoomInvitePanel({
         {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
         {copied ? 'Lien copié' : 'Copier le lien'}
       </button>
-      <input
-        id="room-share-link"
-        className={`iozy-field ${styles.link}`}
-        value={shareLink}
-        readOnly
-        aria-label="Lien d’invitation"
-        onFocus={(e) => e.currentTarget.select()}
-      />
+      {showLink && (
+        <input
+          id="room-share-link"
+          className={`iozy-field ${styles.link}`}
+          value={shareLink}
+          readOnly
+          aria-label="Lien d’invitation"
+          autoFocus
+          onFocus={(e) => e.currentTarget.select()}
+        />
+      )}
       {extra}
     </section>
   )

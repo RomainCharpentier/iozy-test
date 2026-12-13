@@ -4,12 +4,6 @@
   gap: var(--space-6);
 }
 
-.lead {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-}
-
 .list {
   display: flex;
   flex-direction: column;
@@ -83,24 +77,6 @@
 
 .chevron {
   flex-shrink: 0;
-  color: var(--text-secondary);
-}
-
-.privacy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
-
-.privacyTitle {
-  margin: 0;
-  font-size: var(--font-size-lg);
-}
-
-.privacyText {
-  margin: 0;
-  max-width: 42rem;
   color: var(--text-secondary);
 }
 

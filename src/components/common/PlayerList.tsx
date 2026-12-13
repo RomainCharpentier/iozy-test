@@ -1,19 +1,28 @@
-import { Crown, UserMinus, Volume2, WifiOff } from 'lucide-react'
+import { Crown, Pencil, UserMinus, Volume2, VolumeX, WifiOff } from 'lucide-react'
 import type { Player } from '@/lib/game/types'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import PlayerMiniCard from '@/components/common/PlayerMiniCard'
 import { teamById } from '@/lib/game/teams'
 import styles from '@/components/common/PlayerList.module.scss'
 
-/** Les joueurs d'un salon, en lignes de liste : avatar, nom, et l'étiquette
- *  « Hôte » ou « Déconnecté » quand elle s'applique. Partagée par le salon de
+/** Les joueurs d'un salon, en lignes de liste : avatar, nom (qui ouvre sa carte), une couronne
+ *  pour l'hôte, le haut-parleur du test du son, « Déconnecté ». Partagée par le salon de
  *  l'hôte et celui de l'invité, pour qu'ils ne divergent pas. */
 export default function PlayerList({
   players,
   emptyLabel = "Personne pour l'instant.",
   showSoundCheck = false,
   onRemove,
+  roomCode = null,
+  selfId,
+  onRename,
 }: {
   players: Player[]
+  /** Le salon : la carte d'un joueur se lit avec */
+  roomCode?: string | null
+  selfId?: string
+  /** Un crayon sur sa propre ligne (`selfId`) : changer son nom */
+  onRename?: () => void
   emptyLabel?: string
   /** Salon : pastille « son testé » ou « son pas testé » par joueur (A-14) */
   showSoundCheck?: boolean
@@ -32,11 +41,15 @@ export default function PlayerList({
             key={player.id}
             className={`${styles.row} ${player.isHost ? styles.host : ''} ${offline ? styles.offline : ''}`.trim()}
           >
-            <PlayerAvatar className={styles.avatar} look={player.look} />
-            <span className={styles.name}>
-              {player.name}
-              {player.look?.title && <span className={styles.title}>{player.look.title}</span>}
-            </span>
+            <PlayerMiniCard player={player} roomCode={roomCode} isSelf={player.id === selfId}>
+              <button type="button" className={styles.who}>
+                <PlayerAvatar className={styles.avatar} look={player.look} />
+                <span className={styles.name}>
+                  {player.name}
+                  {player.look?.title && <span className={styles.title}>{player.look.title}</span>}
+                </span>
+              </button>
+            </PlayerMiniCard>
             {teamById(player.team) && (
               <span
                 className={`${styles.tag} ${styles.tagTeam}`}
@@ -47,18 +60,28 @@ export default function PlayerList({
               </span>
             )}
             {player.isHost && (
-              <span className={styles.tag}>
-                <Crown size={13} aria-hidden="true" />
-                Hôte
+              <span
+                className={`${styles.icon} ${styles.iconHost}`}
+                role="img"
+                aria-label="Hôte"
+                title="Hôte"
+              >
+                <Crown size={16} aria-hidden="true" />
               </span>
             )}
             {showSoundCheck && !offline && (
               <span
-                className={`${styles.tag} ${player.soundChecked ? styles.tagSoundOk : styles.tagSoundUnknown}`}
+                className={`${styles.icon} ${player.soundChecked ? styles.iconSoundOk : ''}`}
+                role="img"
+                aria-label={player.soundChecked ? 'Son testé' : 'Son pas encore testé'}
                 title={player.soundChecked ? 'Son testé' : 'Son pas encore testé'}
+                data-testid="sound-check"
               >
-                <Volume2 size={13} aria-hidden="true" />
-                {player.soundChecked ? 'Entend' : 'Son ?'}
+                {player.soundChecked ? (
+                  <Volume2 size={16} aria-hidden="true" />
+                ) : (
+                  <VolumeX size={16} aria-hidden="true" />
+                )}
               </span>
             )}
             {offline && (
@@ -66,6 +89,17 @@ export default function PlayerList({
                 <WifiOff size={13} aria-hidden="true" />
                 Déconnecté
               </span>
+            )}
+            {onRename && player.id === selfId && (
+              <button
+                type="button"
+                className={styles.remove}
+                onClick={onRename}
+                aria-label="Changer ton nom"
+                title="Changer ton nom"
+              >
+                <Pencil size={15} aria-hidden="true" />
+              </button>
             )}
             {onRemove && !player.isHost && (
               <button

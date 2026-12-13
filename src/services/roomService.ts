@@ -3,9 +3,21 @@
  * de demander quoi que ce soit, et les adresses d'un salon.
  */
 import { ApiError, roomsApi, type RoomPreview } from '@/api'
-import type { PublicRoom } from '@/api/rooms'
+import type { PlayerCardData, PublicRoom } from '@/api/rooms'
 
-export type { PublicRoom, RoomPreview }
+export type { PlayerCardData, PublicRoom, RoomPreview }
+
+/** La carte d'un joueur du salon ; null pour un invité sans compte ou si le serveur ne répond pas */
+export async function loadPlayerCard(
+  code: string,
+  playerId: string
+): Promise<PlayerCardData | null> {
+  try {
+    return await roomsApi.playerCard(code, playerId)
+  } catch {
+    return null
+  }
+}
 
 /** Les salons publics ouverts, pour l'accueil ; null si le serveur ne répond pas */
 export async function loadPublicRooms(): Promise<PublicRoom[] | null> {

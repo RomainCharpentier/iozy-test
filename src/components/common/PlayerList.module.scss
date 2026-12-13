@@ -29,6 +29,43 @@
   opacity: 0.6;
 }
 
+/* Avatar et nom : le bouton qui ouvre la carte du joueur */
+.who {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm, 6px);
+  }
+}
+
+/* Hôte (couronne ambre), son testé (vert) ou pas (gris) : une icône */
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.iconHost {
+  color: var(--tone-amber);
+}
+
+.iconSoundOk {
+  color: var(--success);
+}
+
 /* La tête du personnage : taille fixe, sinon le dessin prend toute la ligne */
 .avatar {
   flex: none;

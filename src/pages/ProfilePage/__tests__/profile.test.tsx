@@ -1,6 +1,7 @@
 /**
  * Profil : avatar « Invité » sans compte (rien à composer), création d'un compte, erreurs
- * du serveur, déconnexion. Le serveur est simulé (fetch) : jamais de réseau.
+ * du serveur ; connecté, la carte et sa vue d'ensemble, « Personnaliser » (l'inventaire),
+ * les paquets. Le serveur est simulé (fetch) : jamais de réseau.
  */
 import { vi, afterEach, beforeEach } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -98,10 +99,10 @@ describe('Profil', () => {
     await renderProfile()
     // Un seul mot pour le joueur sans compte : « Invité »
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Invité')
-    expect(screen.getByTestId('profile-status').textContent).toMatch(/Invité/)
     expect(screen.queryByTestId('wardrobe')).toBeNull()
     expect(screen.queryByTestId('packs')).toBeNull()
-    expect(screen.getByTestId('account-pitch').textContent).toMatch(/avatar « Invité »/)
+    expect(screen.queryByRole('button', { name: /Personnaliser/ })).toBeNull()
+    expect(screen.getByTestId('account-form')).toBeTruthy()
     expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/api/account/progress'))).toBe(
       false
     )
@@ -130,7 +131,7 @@ describe('Profil', () => {
     await act(async () => {
       fireEvent.submit(form)
     })
-    await waitFor(() => expect(screen.queryByTestId('profile-status')).toBeNull())
+    await waitFor(() => expect(screen.queryByTestId('account-form')).toBeNull())
     const signup = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/signup'))!
     expect(JSON.parse(String(signup[1]?.body))).toMatchObject({
       pseudo: 'Léa',
@@ -200,24 +201,15 @@ describe('Profil', () => {
     expect(passwordInput(form).value).toBe('')
   })
 
-  it('connecté : le pseudo en titre ; se déconnecter retire le nom du compte', async () => {
+  it('connecté : le pseudo en titre ; « Se déconnecter » est passé aux Réglages', async () => {
     mockServer((url) => {
       if (url.endsWith('/api/account/me'))
         return reply(200, { account: { pseudo: 'Léa', avatar: '🎸', createdAt: 'x' } })
-      if (url.endsWith('/api/account/logout'))
-        return { ok: true, status: 204, headers: new Headers() } as unknown as Response
     })
     await renderProfile()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Léa')
     expect(screen.queryByLabelText('Pseudo')).toBeNull()
-
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Se déconnecter/ }))
-    })
-    await waitFor(() =>
-      expect(screen.getByTestId('profile-status').textContent).toMatch(/Sans compte/)
-    )
-    expect(settingsService.getSetting('username')).toBe('')
+    expect(screen.queryByRole('button', { name: /Se déconnecter/ })).toBeNull()
   })
 })
 
@@ -303,6 +295,9 @@ describe('Profil : la cabine', () => {
       if (url.endsWith('/api/account/me')) return reply(200, { account })
     })
   }
+  /** « Personnaliser » : l'inventaire remplace la vue d'ensemble */
+  const toCabine = async () =>
+    fireEvent.click(await screen.findByRole('button', { name: /Personnaliser/ }))
   const patches = (fetchMock: ReturnType<typeof mockServer>) =>
     fetchMock.mock.calls
       .filter(([, init]) => init?.method === 'PATCH')
@@ -313,15 +308,23 @@ describe('Profil : la cabine', () => {
     settingsService.resetSettings()
   })
 
-  it('niveau, onglets au clavier ; un fond pas tiré s’essaie, un fond à soi se porte d’un clic', async () => {
+  it('la carte, ses chiffres ; un fond pas tiré s’essaie, un fond à soi se porte d’un clic', async () => {
     const fetchMock = serve(PROGRESS)
     await renderProfile()
-    expect((await screen.findByTestId('profile-level')).textContent).toBe('Niveau 2')
-    expect(screen.getByText('50 / 200 XP vers le niveau 3')).toBeTruthy()
-    expect(screen.getByRole('tab', { name: 'Personnaliser' }).getAttribute('aria-selected')).toBe(
-      'true'
+    expect((await screen.findByTestId('profile-level')).getAttribute('aria-label')).toBe(
+      'Niveau 2, 50 sur 200 XP vers le niveau 3'
     )
-    expect((await screen.findByTestId('packs')).textContent).toMatch(/2 paquets à ouvrir/)
+    // La vue d'ensemble : chiffres, succès (le gagné en pastille, le reste derrière « +1 »)
+    expect(screen.getByText('victoires').closest('div')?.textContent).toMatch(/1/)
+    const medals = screen.getByTestId('profile-achievements')
+    expect(within(medals).getByText('Première partie')).toBeTruthy()
+    expect(within(medals).queryByText(/Champion/)).toBeNull()
+    fireEvent.click(within(medals).getByRole('button', { name: 'Voir les 1 autres succès' }))
+    expect(within(medals).getByText(/Champion/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Paquets 2/ })).toBeTruthy()
+
+    await toCabine()
+    expect((await screen.findByTestId('packs')).textContent).toMatch(/2 paquets/)
     expect(screen.getByTestId('shards').textContent).toBe('50')
 
     // Pas encore tiré : il s'essaie, mais il manque des éclats ; rien ne part au compte
@@ -345,23 +348,16 @@ describe('Profil : la cabine', () => {
     expect(within(bgs).getByRole('button', { name: 'Rose, porté' })).toBeTruthy()
     expect(screen.queryByText(/Essai :/)).toBeNull()
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Succès' }))
-    expect(screen.getByText('1 sur 2')).toBeTruthy()
-    // Clavier : les flèches passent d'un onglet à l'autre, en boucle
-    const tablist = screen.getByRole('tablist', { name: 'Profil' })
-    fireEvent.keyDown(tablist, { key: 'End' })
-    expect(screen.getByRole('tab', { name: 'Mes parties' }).getAttribute('aria-selected')).toBe(
-      'true'
-    )
-    fireEvent.keyDown(tablist, { key: 'ArrowRight' })
-    expect(screen.getByRole('tab', { name: 'Personnaliser' }).getAttribute('aria-selected')).toBe(
-      'true'
-    )
+    // « Terminé » revient à la carte
+    fireEvent.click(screen.getByRole('button', { name: /Terminé/ }))
+    expect(screen.queryByTestId('wardrobe')).toBeNull()
+    expect(screen.getByTestId('profile-achievements')).toBeTruthy()
   })
 
-  it('effets : une pièce à soi se porte, une autre s’essaie ; les mouvements se rejouent', async () => {
+  it('effets : une pièce à soi se porte, une autre s’essaie', async () => {
     const fetchMock = serve(PROGRESS)
     await renderProfile()
+    await toCabine()
     const cats = await screen.findByRole('group', { name: 'Pièces' })
     fireEvent.click(within(cats).getByRole('button', { name: /^Effet/ }))
     const effects = screen.getByRole('group', { name: 'Effet' })
@@ -386,15 +382,6 @@ describe('Profil : la cabine', () => {
 
     // Plus de case « Accessoire » : les lunettes viennent avec des palettes (skins)
     expect(within(cats).queryByRole('button', { name: /^Accessoire/ })).toBeNull()
-
-    // Revoir les mouvements du chibi sur la scène
-    const moves = screen.getByRole('group', { name: 'Revoir un mouvement' })
-    expect(
-      within(moves)
-        .getAllByRole('button')
-        .map((b) => b.textContent)
-    ).toEqual(['Victoire', 'Défaite'])
-    fireEvent.click(within(moves).getByRole('button', { name: 'Victoire' }))
   })
 
   it('chibi : un autre avatar se porte ; une palette pas tirée s’échange contre des éclats', async () => {
@@ -406,6 +393,7 @@ describe('Profil : la cabine', () => {
       }
     })
     await renderProfile()
+    await toCabine()
     const cats = await screen.findByRole('group', { name: 'Pièces' })
     fireEvent.click(within(cats).getByRole('button', { name: /^Avatar/ }))
     const avatars = screen.getByRole('group', { name: 'Avatar' })
@@ -456,9 +444,10 @@ describe('Profil : la cabine', () => {
         })
     })
     await renderProfile()
+    await toCabine()
     await screen.findByTestId('packs')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Ouvrir un paquet/ }))
+      fireEvent.click(screen.getByRole('button', { name: 'Ouvrir' }))
     })
     const dialog = await screen.findByTestId('pack-opening')
     expect(screen.getByTestId('shards').textContent).toBe('65')
@@ -498,9 +487,10 @@ describe('Profil : la cabine', () => {
         })
     })
     await renderProfile()
+    await toCabine()
     await screen.findByTestId('packs')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Ouvrir un paquet/ }))
+      fireEvent.click(screen.getByRole('button', { name: 'Ouvrir' }))
     })
     const dialog = await screen.findByTestId('pack-opening')
     expect(within(dialog).getByTestId('pack-seal')).toBeTruthy()
@@ -517,22 +507,22 @@ describe('Profil : la cabine', () => {
     await waitFor(() => expect(screen.queryByTestId('pack-opening')).toBeNull())
   })
 
-  it('aucun paquet : pas de bouton grisé, le niveau qui en rapporte un', async () => {
+  it('aucun paquet : ni bouton « Paquets » sur la carte, ni « Ouvrir » grisé', async () => {
     serve({ ...PROGRESS, packs: { earned: 1, opened: 1, available: 0 } })
     await renderProfile()
-    expect((await screen.findByTestId('packs')).textContent).toMatch(/Aucun paquet à ouvrir/)
-    expect(screen.queryByRole('button', { name: /Ouvrir un paquet/ })).toBeNull()
-    expect(screen.getByTestId('packs-next').textContent).toMatch(
-      /Prochain paquet au niveau 3 : encore 150 XP/
-    )
+    await toCabine()
+    expect((await screen.findByTestId('packs')).textContent).toMatch(/Aucun paquet/)
+    expect(screen.queryByRole('button', { name: 'Ouvrir' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /Terminé/ }))
+    expect(screen.queryByRole('button', { name: /Paquets/ })).toBeNull()
   })
 
-  it('sans compte : l’invitation dit ce qu’un compte apporte', async () => {
+  it('sans compte : pas de niveau, le formulaire de compte', async () => {
     mockServer((url) =>
       url.endsWith('/api/account/me') ? reply(200, { account: null }) : undefined
     )
     await renderProfile()
-    expect(screen.getByTestId('account-pitch').textContent).toMatch(/paquets/)
-    expect(screen.queryByTestId('profile-progress')).toBeNull()
+    expect(screen.getByTestId('account-form')).toBeTruthy()
+    expect(screen.queryByTestId('profile-level')).toBeNull()
   })
 })

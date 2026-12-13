@@ -22,6 +22,7 @@ DOMAINES = [
      "Règle classique par défaut, thème au-dessus du cadran, indice dessous à place fixe.",
      'Proposition du 2026-12-12'),
     ('manches-speciales.html', 'Manches spéciales', 'variantes-paliers-2', "Une manche de temps en temps change de règle : par paliers, à l'image, éclair.", 'Proposition du 2026-12-12'),
+    ('profil-simple.html', 'Profil allégé', 'profil-carte', "Le Profil devient une carte de joueur, la même pour les autres ; les phrases d'explication partent.", 'Proposition du 2026-12-13'),
     ('ecran-salon.html', 'Écran de salon', 'ecran-manche',
      "La télé montre, les téléphones jouent : jumelage, manette, animateur, coupure.",
      "A + B · l'onglet ouvert, puis le code"),

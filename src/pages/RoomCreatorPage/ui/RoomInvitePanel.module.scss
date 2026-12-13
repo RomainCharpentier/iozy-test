@@ -14,15 +14,6 @@
   text-align: left;
 }
 
-.codeLabel {
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
 /* Lisible de loin (UX-02) : grand, chasse fixe ; en encre, le rose reste aux actions */
 .code {
   margin: 0;
@@ -32,12 +23,6 @@
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);
-}
-
-.hint {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
 }
 
 .link {

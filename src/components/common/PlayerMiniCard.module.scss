@@ -2,7 +2,7 @@
 
 .card {
   z-index: 50;
-  width: 15rem;
+  width: 17rem;
   overflow: hidden;
   border: 1px solid var(--iozy-line);
   border-radius: var(--radius-xl);
@@ -102,6 +102,113 @@
     padding: 2px var(--space-2);
     border-radius: var(--radius-full);
     background: var(--iozy-surface2);
+  }
+}
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: var(--space-2) 0 0;
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dt {
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.themes {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+
+  li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr 1.75rem;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  li > span:first-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.track {
+  height: 0.4rem;
+  border-radius: var(--radius-full);
+  background: var(--iozy-surface2);
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+  }
+}
+
+.found {
+  color: var(--text-secondary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--iozy-surface2);
+  }
+
+  svg {
+    color: var(--tone-amber);
+  }
+}
+
+.versus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--iozy-line);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+
+  strong {
+    color: var(--text-primary);
+    font-size: var(--font-size-base, 1rem);
+    font-variant-numeric: tabular-nums;
   }
 }
 

@@ -360,7 +360,7 @@ export function toPublicProgress(progressIn, look, { allUnlocked = false } = {})
     packs: packsOf(p, level),
     shards: p.shards,
     rules: { odds: ODDS, shards: SHARDS, prices: PRICES },
-    stats: { games: p.games, wins: p.wins, podiums: p.podiums, found: p.found, bestMs: p.bestMs },
+    stats: { games: p.games, wins: p.wins, podiums: p.podiums, found: p.found, bestMs: p.bestMs, byTheme: { ...p.foundByCategory } },
     achievements: ACHIEVEMENTS.map(a => ({
       id: a.id, name: a.name, description: a.description, unlockedAt: p.achievements[a.id] ?? null,
     })),

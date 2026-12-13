@@ -8,6 +8,7 @@
     ['manche.html', 'Manche'],
     ['manche-classique.html', 'Manche classique'],
     ['manches-speciales.html', 'Manches spéciales'],
+    ['profil-simple.html', 'Profil allégé'],
     ['ecran-salon.html', 'Écran de salon'],
     ['fin.html', 'Fin de partie'],
     ['packs.html', 'Packs'],

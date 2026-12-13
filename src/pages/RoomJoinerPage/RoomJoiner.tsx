@@ -290,7 +290,7 @@ export default function RoomJoiner({
 
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="joiner-players">
         <SectionHeader title={<span id="joiner-players">Joueurs</span>} />
-        <PlayerList players={players} showSoundCheck />
+        <PlayerList players={players} showSoundCheck roomCode={roomCode} selfId={getPlayerId()} />
         {roomCode && settings?.teams ? (
           <TeamPicker
             roomCode={roomCode}

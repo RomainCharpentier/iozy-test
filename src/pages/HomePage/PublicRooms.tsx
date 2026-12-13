@@ -65,7 +65,7 @@ export default function PublicRooms() {
       : rooms === null
         ? 'La liste ne répond pas pour l’instant.'
         : rooms.length === 0
-          ? 'Aucun salon public pour l’instant. Ouvre le tien : « Public » dans les réglages du salon.'
+          ? 'Aucun salon public'
           : `${rooms.length} salon${rooms.length > 1 ? 's' : ''} ouvert${rooms.length > 1 ? 's' : ''} à tous.`
 
   return (

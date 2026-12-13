@@ -5,6 +5,7 @@ import {
   describeGame,
   describeRules,
   estimateMinutes,
+  rulesBrief,
   formatFoundAt,
   imageBlur,
   readRules,
@@ -58,6 +59,21 @@ describe('règles de partie (phase 2)', () => {
   it('règle annoncée en une ligne', () => {
     expect(describeRules({ ...DEFAULT_RULES, mode: 'speed' })).toContain('3 essais')
     expect(describeRules(CLASSIC_RULES)).toContain('1 point')
+  })
+
+  it('règles en quelques mots, sur la ligne repliée du salon', () => {
+    expect(rulesBrief({ ...DEFAULT_RULES, specials: 'never' })).toBe(
+      'Classique, indice à mi-chrono'
+    )
+    expect(rulesBrief({ ...DEFAULT_RULES, specials: 'often', variants: ['steps'] })).toBe(
+      'Classique, manches spéciales, indice à mi-chrono'
+    )
+    expect(rulesBrief({ ...DEFAULT_RULES, specials: 'often', variants: [] })).toBe(
+      'Classique, indice à mi-chrono'
+    )
+    expect(rulesBrief({ ...DEFAULT_RULES, mode: 'speed', attempts: 1, hintAtStart: true })).toBe(
+      'Rapidité, 1 essai, indice dès le début'
+    )
   })
 
   it('règle par défaut : classique, indice à mi-chrono', () => {

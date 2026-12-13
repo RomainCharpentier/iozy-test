@@ -66,6 +66,7 @@ export default function RoomCreator({
     onCategoriesChange?.(next)
   }
   const [copied, setCopied] = useState(false)
+  const [showLink, setShowLink] = useState(false)
   const [playerName, setPlayerName] = useState<string>(
     () => initialPlayerName || settingsService.getSetting('username') || ''
   )
@@ -234,6 +235,8 @@ export default function RoomCreator({
         description: shareLink,
         duration: 15000,
       })
+      // Le champ apparaît et prend le focus (autoFocus) ; s'il est déjà là, on l'y remet
+      setShowLink(true)
       document.getElementById('room-share-link')?.focus()
     }
   }
@@ -376,6 +379,7 @@ export default function RoomCreator({
           shareLink={shareLink}
           copied={copied}
           onCopyLink={handleCopyLink}
+          showLink={showLink}
           extra={
             <>
               {inviteExtra?.(roomCode)}
@@ -433,7 +437,7 @@ export default function RoomCreator({
           onMaxPlayersChange={setMaxPlayers}
           lateJoin={lateJoin}
           onLateJoinChange={setLateJoin}
-          playerCount={players.length}
+          players={players}
         />
       </div>
 

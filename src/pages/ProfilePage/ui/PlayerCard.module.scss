@@ -1,36 +1,28 @@
 @use '../../../styles/breakpoints' as bp;
 
-// La scène du Profil (cabine) : le décor peint, le chibi debout sur la plaque, ses chiffres dedans.
+// La carte du joueur : le décor peint en grand, le chibi debout dessus, nom, titre et niveau en
+// bas sur une ombre. Le décor (carré) couvre toute la hauteur, rogné sur les côtés ; le chibi est
+// posé toujours au même endroit : pieds au centre, à 80 % de la hauteur du décor, la ligne de sol
+// de la charte des décors (docs/avatar-chibi/decors/PROMPTS.txt).
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   min-width: 0;
 }
 
-.stage {
-  display: flex;
-  flex-direction: column;
+.scene {
+  position: relative;
+  height: max(30rem, calc(100dvh - 8.5rem));
   border: 1px solid var(--iozy-line);
   border-radius: var(--iozy-radius-sheet, var(--iozy-radius-card-lg));
   background: var(--iozy-surface2);
-  overflow: hidden;
-}
-
-// La scène : une fenêtre sur le décor. Le décor (carré) en couvre toute la hauteur, rogné sur les
-// côtés ; le chibi est posé dedans, toujours au même endroit : pieds au centre, à 80 % de la
-// hauteur du décor, la ligne de sol de la charte des décors (docs/avatar-chibi/decors/PROMPTS.txt).
-.scene {
-  position: relative;
-  height: min(34rem, calc(100dvh - 19rem));
-  min-height: 24rem;
   container-type: size;
   overflow: hidden;
 
   @media (max-width: #{bp.$bp-lg - 1px}) {
     height: auto;
-    min-height: 0;
     aspect-ratio: 4 / 5;
   }
 }
@@ -63,48 +55,6 @@
   inset: 0;
 }
 
-// Revoir les mouvements du chibi : à gauche, au-dessus de la plaque
-.moves {
-  position: absolute;
-  left: var(--space-3);
-  bottom: calc(1.5rem + var(--space-3));
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.movesLabel {
-  padding: 0.15rem 0.6rem;
-  border-radius: var(--radius-full);
-  background: var(--iozy-bg);
-  color: var(--text-secondary);
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-}
-
-.move {
-  min-height: 2.25rem;
-  padding: 0.3rem 0.85rem;
-  border: 1px solid var(--iozy-line);
-  border-radius: var(--radius-full);
-  background: var(--iozy-bg);
-  color: var(--text-primary);
-  font: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color var(--transition-fast);
-
-  &:hover {
-    border-color: var(--iozy-line-strong);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--iozy-accent);
-    outline-offset: 2px;
-  }
-}
-
 // Sans fond : un sol discret sous le chibi
 .spot {
   position: absolute;
@@ -117,10 +67,21 @@
   transform: translateX(-50%);
 }
 
+// Paquets, Personnaliser : en haut à droite, en verre
+.actions {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
 .trialBadge {
   position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
+  top: var(--space-4);
+  left: var(--space-4);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -132,101 +93,107 @@
   font-weight: 700;
 }
 
-// La plaque, sous la scène ; elle mord à peine sur le bas du décor, sous les pieds
+// Nom, titre, niveau : en bas, sur une ombre qui monte du bord
 .plate {
-  position: relative;
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: -1.5rem var(--space-3) var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--iozy-line);
-  border-radius: var(--iozy-radius-card);
-  background: var(--iozy-surface);
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding: 6rem var(--space-6) var(--space-5);
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--iozy-bg) 96%, transparent) 40%,
+    transparent
+  );
 }
 
 .who {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
 }
 
 .name {
   margin: 0;
-  min-width: 0;
   font-family: var(--iozy-font-display);
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-4xl, 2.5rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
-// Niveau et titre : neutres, le rose reste aux actions
-.levelBadge {
-  flex: none;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--iozy-line-strong);
-  border-radius: var(--radius-full);
-  background: var(--iozy-surface2);
-  color: var(--text-primary);
-  font-size: var(--font-size-xs);
-  font-weight: 800;
-}
-
+// Le titre : en violet, la couleur des récompenses (charte)
 .title {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: 800;
-  color: var(--text-secondary);
-}
-
-.status {
-  margin: 0;
-  font-size: var(--font-size-xs);
-  color: var(--text-secondary);
-}
-
-.progress {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin-top: var(--space-1);
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  color: var(--tone-violet);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
 }
 
-.levelText {
-  font-size: var(--font-size-xs);
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
+.level {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.875rem;
+  height: 4.875rem;
+  flex: none;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  b {
+    position: relative;
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-secondary);
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 }
 
-.bar {
-  height: 0.5rem;
-  border-radius: var(--radius-full);
-  background: var(--iozy-surface2);
-  overflow: hidden;
+.ringTrack,
+.ringFill {
+  fill: none;
+  stroke-width: 6;
 }
 
-.fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--text-primary);
-  transition: width 0.6s var(--ease-out-soft, ease-out);
+.ringTrack {
+  stroke: var(--iozy-surface2);
+}
+
+.ringFill {
+  stroke: var(--tone-cyan);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s var(--ease-out-soft, ease-out);
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
 }
 
-// Porter / l'avoir / revenir : dans la plaque ; en une colonne, au-dessus de la barre au pouce
+// L'avoir / revenir : sous la carte ; en une colonne, au-dessus de la barre au pouce
 .trialActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-2);
 
   > :first-child {
     flex: 1 1 auto;
@@ -238,39 +205,10 @@
     right: var(--space-3);
     bottom: calc(max(12px, env(safe-area-inset-bottom)) + 4.5rem);
     z-index: var(--z-sticky, 30);
-    margin: 0;
     padding: var(--space-3);
     border: 1px solid var(--iozy-line-strong);
     border-radius: var(--iozy-radius-card-lg);
     background: var(--iozy-surface);
     box-shadow: var(--iozy-shadow-lg, var(--iozy-shadow-md));
-  }
-}
-
-// Les chiffres, dans la plaque, sous la barre d'XP
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-3);
-  margin: var(--space-2) 0 0;
-  padding: var(--space-3) 0 0;
-  border-top: 1px solid var(--iozy-line);
-
-  div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0.125rem;
-  }
-
-  dt {
-    font-size: var(--font-size-xs);
-    color: var(--text-secondary);
-  }
-
-  dd {
-    margin: 0;
-    font-size: var(--font-size-xl);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
   }
 }

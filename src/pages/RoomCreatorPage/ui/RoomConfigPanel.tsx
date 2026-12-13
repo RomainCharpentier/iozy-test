@@ -1,6 +1,8 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
-import { ArrowLeft, Check, ChevronDown, Play } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Play, SlidersHorizontal } from 'lucide-react'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
+import type { Player } from '@/lib/game/types'
 import { VARIANT_ICONS } from '@/lib/game/variantIcons'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
@@ -15,7 +17,7 @@ import {
   VARIANTS,
   VARIANT_INFO,
   describeGame,
-  describeRules,
+  rulesBrief,
 } from '@/lib/game/rules'
 import { DIFFICULTY_CHOICES, type GameDifficulty } from '@/services/eveningService'
 import { TEAM_COUNTS } from '@/lib/game/teams'
@@ -58,9 +60,12 @@ interface RoomConfigPanelProps {
   /** Un nouveau joueur peut entrer en pleine partie */
   lateJoin?: boolean
   onLateJoinChange?: (lateJoin: boolean) => void
-  /** Joueurs déjà là : une limite plus basse ne renvoie personne */
-  playerCount?: number
+  /** Joueurs déjà là : leurs têtes près de « Lancer » ; une limite plus basse ne renvoie personne */
+  players?: Pick<Player, 'id' | 'name' | 'look'>[]
 }
+
+/** Têtes montrées près de « Lancer » ; au-delà, « +N » */
+const HEADS_SHOWN = 5
 
 /** Les places proposées dans le salon (le serveur accepte aussi 2 et 10) */
 export const MAX_PLAYER_OPTIONS: (number | null)[] = [null, 4, 6, 8, 12, 16, 20]
@@ -95,8 +100,9 @@ export default function RoomConfigPanel({
   onMaxPlayersChange,
   lateJoin = true,
   onLateJoinChange,
-  playerCount = 0,
+  players = [],
 }: RoomConfigPanelProps) {
+  const playerCount = players.length
   const [categoryInfos, setCategoryInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
   // Nombre de questions par thème ; null tant qu'il n'est pas connu (ou si la banque ne
   // répond pas) : on ne montre alors que les thèmes cochés.
@@ -253,17 +259,16 @@ export default function RoomConfigPanel({
         title={<span id="room-config">La partie</span>}
         subtitle={
           availableCount > 0
-            ? `${availableCount} extrait${availableCount > 1 ? 's' : ''} disponible${availableCount > 1 ? 's' : ''} dans ces thèmes.`
+            ? undefined
             : selectedCategories.length === 0
-              ? 'Coche les thèmes de la partie.'
-              : 'Aucun extrait disponible dans ces thèmes.'
+              ? 'Aucun thème coché'
+              : 'Aucun extrait dans ces thèmes'
         }
       />
 
       {gameLine && (
         <div className={styles.summary} data-testid="game-summary">
           <p className={styles.summaryLine}>{gameLine}</p>
-          {rules && <p className={styles.summaryRule}>{describeRules(rules)}</p>}
         </div>
       )}
 
@@ -394,7 +399,13 @@ export default function RoomConfigPanel({
         aria-controls="room-more"
         onClick={() => setMoreOpen((open) => !open)}
       >
-        Modifier les règles
+        <SlidersHorizontal size={16} aria-hidden="true" />
+        Règles
+        {rules && (
+          <span className={styles.moreValue} data-testid="rules-brief">
+            {rulesBrief(rules)}
+          </span>
+        )}
         <ChevronDown size={16} aria-hidden="true" className={styles.moreChevron} />
       </button>
 
@@ -695,8 +706,17 @@ export default function RoomConfigPanel({
 
       {/* Toujours à l'écran : collée en bas du panneau, au-dessus de la barre au pouce en mobile */}
       <div className={`iozy-verre ${styles.actions}`}>
-        <span className={styles.playerCount}>
-          {playerCount} joueur{playerCount > 1 ? 's' : ''}
+        <span
+          className={styles.heads}
+          role="img"
+          aria-label={`${playerCount} joueur${playerCount > 1 ? 's' : ''}`}
+        >
+          {players.slice(0, HEADS_SHOWN).map((p) => (
+            <PlayerAvatar key={p.id} className={styles.head} look={p.look} />
+          ))}
+          {playerCount > HEADS_SHOWN && (
+            <span className={styles.headsMore}>+{playerCount - HEADS_SHOWN}</span>
+          )}
         </span>
         <button
           type="button"

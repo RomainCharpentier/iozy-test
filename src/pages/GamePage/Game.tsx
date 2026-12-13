@@ -1570,6 +1570,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
             {showScore ? (
               <EndScreen
                 pointsMode={speed.isSpeed}
+                roomCode={roomCode ?? null}
                 end={endOfGame}
                 defaultTimeLimit={getCurrentTimeLimit()}
                 totalQuestions={gameQuestions.length}
@@ -1603,6 +1604,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
               />
             ) : (
               <RoundScreen
+                roomCode={roomCode ?? null}
                 question={currentQuestion}
                 mediaOnScreen={control.screenConnected}
                 paused={control.pause !== null}

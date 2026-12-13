@@ -12,14 +12,17 @@ export default function EmptyState({
   title,
   detail,
   action,
+  plain = false,
 }: {
   icon: LucideIcon
   title: string
   detail?: ReactNode
   action?: ReactNode
+  /** Sans cadre : déjà posé dans une carte */
+  plain?: boolean
 }) {
   return (
-    <div className={`${ds.card} ${styles.empty}`}>
+    <div className={plain ? styles.empty : `${ds.card} ${styles.empty}`}>
       <IconPill icon={icon} />
       <p className={styles.title}>{title}</p>
       {detail && <p className={styles.detail}>{detail}</p>}

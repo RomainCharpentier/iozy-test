@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profil et interface allégée — maquettes IozyTest</title>
+<link rel="stylesheet" href="assets/maquettes.css">
+<style>
+  .device.d900 { width: calc(1280px * var(--s-desktop)); height: calc(900px * var(--s-desktop)); }
+  .device.d900 > .screen { width: 1280px; height: 900px; }
+  .device.m1180 { width: calc(375px * var(--s-mobile)); height: calc(1180px * var(--s-mobile)); }
+  .device.m1180 > .screen { width: 375px; height: 1180px; }
+  .shot > img.cap { width: 640px; }
+
+  .screen { font-family:'PJS', system-ui, sans-serif; color:var(--text); background:var(--bg); position:relative; overflow:hidden; }
+  .screen > .glow { position:absolute; border-radius:99px; filter:blur(70px); opacity:.5; pointer-events:none; }
+  .screen > .g1 { width:520px; height:520px; left:-160px; top:260px; background:#1f5866; }
+  .screen > .g2 { width:620px; height:620px; right:-200px; top:-220px; background:#5a2346; }
+  .screen > * { position:relative; }
+  .screen > .glow { position:absolute; }
+
+  /* En-tête de l'app : pastille de navigation à gauche, raccourcis à droite */
+  .ahead { display:flex; align-items:center; justify-content:space-between; padding:20px 24px 0; }
+  .navp { display:flex; align-items:center; gap:4px; padding:5px 6px 5px 10px; border-radius:99px; }
+  .navp .logo { display:flex; align-items:center; gap:8px; font-weight:800; font-size:17px; margin-right:10px; }
+  .navp .logo i.t { width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg, var(--brand-from), var(--brand-to)); display:grid; place-items:center; color:#fff; }
+  .navp .logo b { color:var(--accent); }
+  .navp a { padding:8px 14px; border-radius:99px; font-weight:700; font-size:14px; color:var(--text); text-decoration:none; }
+  .navp a.on { background:var(--text); color:var(--bg); }
+  .short { display:flex; align-items:center; gap:10px; }
+  .short .pill { display:flex; gap:2px; padding:5px; border-radius:99px; }
+  .short .pill span { width:34px; height:34px; display:grid; place-items:center; color:var(--dim); }
+
+  /* Têtes de chibi recadrées dans une pastille */
+  .hd { width:40px; height:40px; border-radius:99px; overflow:hidden; flex:none; background:var(--surface2) center/380% no-repeat; position:relative; }
+  .hd img { position:absolute; }
+  .hd.ring { box-shadow:0 0 0 2px var(--accent); }
+
+  /* ---------- Profil : la carte ---------- */
+  .pwrap { position:absolute !important; top:84px; left:24px; right:24px; bottom:20px; display:grid; grid-template-columns:500px 1fr; gap:20px; }
+  .hero { position:relative; border-radius:26px; overflow:hidden; border:1px solid var(--line); background:center/cover no-repeat; }
+  .hero .chibi { position:absolute; left:50%; transform:translateX(-50%); bottom:150px; height:470px; }
+  .hero .shade { position:absolute; inset:auto 0 0 0; height:300px; background:linear-gradient(0deg, rgba(14,15,31,.96) 35%, transparent); }
+  .hero .plate { position:absolute; left:26px; right:26px; bottom:24px; display:flex; align-items:flex-end; gap:18px; }
+  .hero .who { flex:1; min-width:0; }
+  .hero .who h3 { margin:0; font-size:40px; font-weight:800; letter-spacing:-.02em; line-height:1.05; }
+  .hero .who .title { font-size:15px; font-weight:700; color:var(--violet); margin-top:4px; display:flex; align-items:center; gap:6px; }
+  .lvl { width:78px; height:78px; position:relative; display:grid; place-items:center; flex:none; }
+  .lvl svg { position:absolute; inset:0; transform:rotate(-90deg); }
+  .lvl b { font-size:28px; font-weight:800; line-height:1; text-align:center; }
+  .lvl b small { display:block; font-size:10px; letter-spacing:.08em; color:var(--dim); font-weight:800; margin-bottom:2px; }
+  .hero .acts { position:absolute; top:18px; right:18px; display:flex; gap:8px; }
+  .gbtn { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 14px; border-radius:var(--r-control); background:var(--glass-strong); border:1px solid var(--line-strong); backdrop-filter:blur(12px); font-weight:700; font-size:14px; color:var(--text); }
+  .gbtn.amb { color:var(--amber); border-color:rgba(255,207,92,.4); }
+  .gbtn .n { background:var(--amber); color:var(--accent-ink); border-radius:99px; font-size:11.5px; font-weight:800; padding:1px 7px; }
+  .hero .xp { position:absolute; left:26px; right:26px; bottom:12px; height:0; }
+
+  .pcol { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .pcard { border-radius:22px; padding:18px 20px; }
+  .pcard h4 { margin:0 0 12px; font-size:12.5px; letter-spacing:.08em; color:var(--dim); font-weight:800; display:flex; align-items:center; gap:8px; }
+  .pcard h4 .r { margin-left:auto; letter-spacing:0; font-size:13px; color:var(--text); font-weight:700; display:flex; align-items:center; gap:4px; }
+  .nums { display:grid; grid-template-columns:repeat(4, 1fr); }
+  .nums div { padding:2px 0 2px 16px; border-left:1px solid var(--line); }
+  .nums div:first-child { border-left:0; padding-left:0; }
+  .nums b { display:block; font-size:32px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .nums span { font-size:13px; color:var(--dim); font-weight:600; }
+  .bars { display:grid; gap:10px; }
+  .bar { display:grid; grid-template-columns:118px 1fr 40px; align-items:center; gap:12px; font-size:14px; font-weight:700; }
+  .bar .lab { display:flex; align-items:center; gap:8px; }
+  .bar .tr { height:10px; border-radius:99px; background:var(--surface2); overflow:hidden; }
+  .bar .tr i { display:block; height:100%; border-radius:99px; }
+  .bar .v { text-align:right; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .medals { display:flex; flex-wrap:wrap; gap:8px; }
+  .medal { display:inline-flex; align-items:center; gap:7px; padding:7px 12px 7px 8px; border-radius:99px; background:var(--surface2); border:1px solid var(--line); font-size:13.5px; font-weight:700; }
+  .medal i.m { width:24px; height:24px; border-radius:99px; display:grid; place-items:center; color:var(--accent-ink); background:var(--amber); }
+  .medal.more { color:var(--dim); padding-left:12px; }
+  .games { display:grid; gap:2px; }
+  .game { display:grid; grid-template-columns:1fr 92px 120px 70px; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--line); font-size:14px; }
+  .game:first-child { border-top:0; }
+  .game b { font-weight:700; }
+  .game .when { color:var(--dim); font-size:12.5px; display:block; font-weight:600; }
+  .rank { justify-self:start; font-weight:800; font-size:13px; padding:4px 10px; border-radius:99px; background:var(--surface2); }
+  .rank.gold { color:var(--accent-ink); background:var(--amber); }
+  .heads { display:flex; }
+  .heads .hd { width:30px; height:30px; margin-left:-8px; box-shadow:0 0 0 2px var(--surface); }
+  .heads .hd:first-child { margin-left:0; }
+  .game .ex { color:var(--dim); font-size:13px; text-align:right; }
+
+  /* ---------- Personnaliser ---------- */
+  .packbar { display:flex; align-items:center; gap:14px; padding:12px 14px 12px 12px; border-radius:20px; }
+  .packbar .pk { width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg, var(--brand-from), var(--brand-to)); display:grid; place-items:center; color:#fff; flex:none; }
+  .packbar .t { font-weight:800; font-size:16px; }
+  .packbar .sh { display:flex; align-items:center; gap:6px; color:var(--violet); font-weight:800; font-size:16px; margin-left:auto; padding-right:6px; }
+  .slots { display:flex; gap:4px; padding:4px; border-radius:16px; background:var(--surface2); }
+  .slots span { flex:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:9px 0; border-radius:12px; font-weight:700; font-size:14px; color:var(--dim); }
+  .slots span.on { background:var(--surface); color:var(--text); box-shadow:0 0 0 1px var(--line-strong); }
+  .tiles3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+  .dt { border-radius:16px; overflow:hidden; border:1px solid var(--line); background:var(--surface); position:relative; }
+  .dt .img { height:112px; background:center/cover no-repeat; }
+  .dt .img.none { background:var(--surface2); }
+  .dt .meta { display:flex; align-items:center; gap:8px; padding:9px 12px; font-weight:700; font-size:14px; }
+  .dt .meta .rar { margin-left:auto; display:flex; align-items:center; gap:5px; font-size:12px; font-weight:800; }
+  .dt.worn { border-color:var(--text); box-shadow:0 0 0 1px var(--text); }
+  .dt .ck { position:absolute; top:8px; right:8px; width:26px; height:26px; border-radius:99px; background:var(--text); color:var(--bg); display:grid; place-items:center; }
+  .dt.lockd .img { filter:saturate(.35) brightness(.6); }
+  .dt .price { position:absolute; top:8px; left:8px; display:flex; align-items:center; gap:5px; padding:4px 9px; border-radius:99px; background:rgba(14,15,31,.8); font-size:12.5px; font-weight:800; color:var(--violet); }
+  .r-c { color:var(--dim); } .r-r { color:var(--cyan); } .r-l { color:var(--amber); }
+
+  /* ---------- Salon allégé ---------- */
+  .swrap { position:absolute !important; top:84px; left:24px; right:24px; bottom:20px; display:grid; grid-template-columns:300px 1fr 1.25fr; gap:16px; }
+  .scol { border-radius:24px; padding:20px; display:flex; flex-direction:column; gap:14px; min-height:0; }
+  .scol h3 { margin:0; font-size:22px; font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; }
+  .code { font-size:40px; font-weight:800; letter-spacing:.14em; text-align:center; margin:4px 0 0; }
+  .qrbox { align-self:center; width:180px; height:180px; border-radius:18px; background:#fff; padding:14px; }
+  .qrbox div { width:100%; height:100%; background:
+      linear-gradient(90deg, #0e0f1f 0 22%, transparent 22% 78%, #0e0f1f 78%) top/100% 22% no-repeat,
+      linear-gradient(90deg, #0e0f1f 0 22%, transparent 22%) bottom/100% 22% no-repeat,
+      repeating-conic-gradient(#0e0f1f 0 25%, #fff 0 50%) 0 0/18px 18px; }
+  .row2 { display:flex; gap:8px; }
+  .row2 .btn { flex:1; }
+  .tvlink { margin-top:auto; display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px; color:var(--dim); padding-top:12px; border-top:1px solid var(--line); }
+  .plist { display:flex; flex-direction:column; gap:8px; }
+  .prw { display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:16px; background:var(--surface2); font-weight:700; font-size:15px; }
+  .prw.me { box-shadow:inset 0 0 0 1px var(--line-strong); }
+  .prw .grow { flex:1; display:flex; align-items:center; gap:8px; }
+  .prw .ic { color:var(--dim); display:flex; }
+  .prw .ok { color:var(--ok); display:flex; }
+  .prw .host { color:var(--amber); display:flex; }
+  .sum { padding:14px 16px; border-radius:16px; background:var(--surface2); font-weight:800; font-size:15px; }
+  .sum span { display:block; color:var(--dim); font-weight:600; font-size:13.5px; margin-top:3px; }
+  .lab2 { font-weight:700; font-size:13.5px; color:var(--dim); margin-bottom:-6px; }
+  .tchips { display:flex; flex-wrap:wrap; gap:8px; }
+  .tchips span { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; background:var(--surface2); border:1px solid var(--line-strong); font-weight:700; font-size:14px; }
+  .tchips span em { font-style:normal; color:var(--dim); font-size:12px; }
+  .tchips span i.c { width:18px; height:18px; border-radius:99px; background:var(--text); color:var(--bg); display:grid; place-items:center; }
+  .rules { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); font-weight:700; font-size:14px; }
+  .rules span { color:var(--dim); font-weight:600; }
+  .rules .chev { margin-left:auto; color:var(--dim); display:flex; }
+  .launch { margin-top:auto; display:flex; align-items:center; gap:12px; padding:10px 10px 10px 16px; border-radius:18px; background:var(--surface2); }
+  .launch .heads { flex:1; }
+  .quit { display:flex; align-items:center; gap:6px; color:var(--dim); font-weight:700; font-size:13.5px; align-self:center; }
+
+  /* ---------- Fiche d'un autre joueur ---------- */
+  .dim { position:absolute !important; inset:0; background:rgba(8,9,20,.66); backdrop-filter:blur(3px); }
+  .fiche { position:absolute !important; left:50%; top:50%; transform:translate(-50%,-50%); width:440px; border-radius:26px; overflow:hidden; background:var(--surface); border:1px solid var(--line-strong); box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .fiche .band { height:250px; position:relative; overflow:hidden; background:center/cover no-repeat; }
+  .fiche .band .chibi { position:absolute; left:50%; transform:translateX(-50%); bottom:-4px; height:250px; }
+  .fiche .band .shade { position:absolute; inset:auto 0 0 0; height:120px; background:linear-gradient(0deg, var(--surface) 10%, transparent); }
+  .fiche .band .x { position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:99px; background:rgba(14,15,31,.7); display:grid; place-items:center; color:var(--text); }
+  .fiche .body { padding:4px 22px 22px; display:flex; flex-direction:column; gap:14px; }
+  .fiche .top { display:flex; align-items:center; gap:14px; }
+  .fiche .top .who { flex:1; }
+  .fiche h3 { margin:0; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  .fiche .title { color:var(--violet); font-weight:700; font-size:14px; display:flex; align-items:center; gap:6px; }
+  .fiche .lvl { width:62px; height:62px; }
+  .fiche .lvl b { font-size:22px; }
+  .fiche .nums b { font-size:24px; }
+  .fiche .nums span { font-size:12px; }
+  .vs { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:var(--surface2); font-weight:700; font-size:14px; }
+  .vs .score { margin-left:auto; font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .vs .score em { font-style:normal; color:var(--dim); font-weight:700; padding:0 4px; }
+
+  /* ---------- Mobile ---------- */
+  .m .ahead { padding:14px 14px 0; }
+  .m .mhero { position:relative; margin:12px 12px 0; height:440px; border-radius:24px; overflow:hidden; background:center/cover no-repeat; border:1px solid var(--line); }
+  .m .mhero .chibi { position:absolute; left:50%; transform:translateX(-50%); bottom:96px; height:330px; }
+  .m .mhero .shade { position:absolute; inset:auto 0 0 0; height:200px; background:linear-gradient(0deg, rgba(14,15,31,.96) 35%, transparent); }
+  .m .mhero .plate { position:absolute; left:18px; right:18px; bottom:16px; display:flex; align-items:flex-end; gap:12px; }
+  .m .mhero h3 { margin:0; font-size:30px; font-weight:800; letter-spacing:-.02em; }
+  .m .mhero .title { font-size:13.5px; font-weight:700; color:var(--violet); display:flex; align-items:center; gap:6px; }
+  .m .mhero .lvl { width:60px; height:60px; }
+  .m .mhero .lvl b { font-size:21px; }
+  .m .mhero .acts { position:absolute; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; }
+  .m .mstack { padding:12px; display:flex; flex-direction:column; gap:12px; }
+  .m .pcard { padding:16px; }
+  .m .nums b { font-size:24px; }
+  .m .nums span { font-size:12px; }
+  .m .nums div { padding-left:10px; }
+  .m .bar { grid-template-columns:100px 1fr 30px; font-size:13px; gap:8px; }
+  .tabbar2 { position:absolute !important; left:12px; right:12px; bottom:14px; height:62px; border-radius:24px; display:flex; padding:6px; gap:6px; }
+  .tabbar2 span { flex:1; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11.5px; font-weight:700; color:var(--dim); }
+  .tabbar2 span.on { background:var(--text); color:var(--bg); }
+
+  table.cut { border-collapse:collapse; font-size:13px; color:#cfd2ef; margin-top:14px; max-width:1180px; }
+  table.cut th { text-align:left; color:#a9adcf; font-weight:700; font-size:12px; padding:6px 12px; border-bottom:1px solid rgba(255,255,255,.1); }
+  table.cut td { padding:8px 12px; border-bottom:1px solid rgba(255,255,255,.06); vertical-align:top; }
+  table.cut td:first-child { color:#fff; font-weight:700; white-space:nowrap; }
+  table.cut td s { color:#8c90b4; }
+</style>
+</head>
+<body class="gallery">
+<header class="g-head"></header>
+<main class="g-main">
+<h1>Profil et interface allégée</h1>
+<p>Demandé le 2026-12-13 : simplifier l'interface et améliorer les profils. Constat sur le jeu actuel (captures du 13 décembre) : le Profil est un formulaire à onglets, ses chiffres sont quatre zéros et des phrases expliquent chaque case ; on ne voit rien des autres joueurs, à part une mini-carte au survol. Proposition : le Profil devient une <b>carte de joueur</b> qu'on a envie de montrer, la même carte s'ouvre sur <b>n'importe quel joueur</b> du salon ou du classement, et les phrases d'explication partent partout.</p>
+
+<h2><span class="tag hf">Haute fidélité</span> Le Profil (bureau, 1 280 × 900)</h2>
+<div class="row" id="profil"></div>
+
+<h2><span class="tag hf">Haute fidélité</span> La carte d'un autre joueur</h2>
+<div class="row" id="fiche"></div>
+
+<h2><span class="tag hf">Haute fidélité</span> Téléphone (375 px)</h2>
+<div class="row" id="mobile"></div>
+
+<h2><span class="tag hf">Haute fidélité</span> Le salon, allégé</h2>
+<div class="row" id="salon"></div>
+
+<h2><span class="tag etat">Texte</span> Ce qui part</h2>
+<table class="cut">
+  <tr><th>Écran</th><th>Retiré</th><th>Remplacé par</th></tr>
+  <tr><td>Accueil</td><td><s>« Choisis une durée, on s’occupe du reste. »</s> · <s>« Ouvre le tien : « Public » dans les réglages du salon. »</s></td><td>« 10 extraits tirés parmi 231 » · « Aucun salon public »</td></tr>
+  <tr><td>Profil (invité)</td><td><s>Deux paragraphes sur le compte</s> · <s>« Sans compte : avatar « Invité », le même pour tous »</s></td><td>La carte grise de l’Invité et le formulaire « Créer un compte »</td></tr>
+  <tr><td>Profil</td><td><s>Onglets Personnaliser / Succès / Mes parties</s> · <s>« Revoir : Victoire, Défaite »</s> · <s>« 3 pièces par paquet… »</s> · <s>« Clique pour la porter. Pas encore à toi ? Clique pour l’essayer. »</s> · <s>« chacun débloque le titre du même nom »</s> · <s>« Chaque partie terminée entre ici… »</s></td><td>Une seule page : chiffres, thèmes, succès, dernières parties. « Personnaliser » ouvre la cabine.</td></tr>
+  <tr><td>Profil → Réglages</td><td><s>« Ton nom dans tes parties » et son paragraphe</s> · <s>« Se déconnecter » en tête du Profil</s></td><td>Dans les Réglages, section « Compte » : « Effacer mon nom des parties », « Se déconnecter »</td></tr>
+  <tr><td>Réglages</td><td><s>« Ton nom et ton avatar — Ouvrir mon profil »</s> · <s>« Apparence » (le même bouton est dans l’en-tête)</s> · <s>les sous-titres de section</s></td><td>Son, Compte, Réinitialiser</td></tr>
+  <tr><td>Salon</td><td><s>« CODE DU SALON »</s> · <s>« Scanne avec l’appareil photo du téléphone. »</s> · <s>l’adresse en clair</s> · <s>« Écran de salon » et ses instructions</s> · <s>« Tu es seul pour l’instant… »</s> · <s>le champ « Ton pseudo (actuellement X) »</s></td><td>Le code, le QR, « Copier le lien », « Relier une télé » · un crayon sur sa propre ligne</td></tr>
+  <tr><td>Manche</td><td><s>« Ta réponse s’enregistre toute seule. »</s> · <s>« Entrée complète avec la suggestion · Échap garde ta saisie »</s></td><td>La coche grise du champ</td></tr>
+</table>
+
+<div class="compare">
+  <div><h3>La carte</h3><p>Le décor porté remplit la moitié gauche, le chibi y est en grand, le nom et le titre dessous, le niveau dans un anneau qui se remplit avec l’expérience. « Personnaliser » et les paquets à ouvrir sont posés sur la carte. Plus de boutons « Victoire » et « Défaite ».</p></div>
+  <div><h3>Ce qui la remplit</h3><p>Quatre chiffres (parties, victoires, trouvés, meilleur temps), les extraits trouvés par thème en barres aux couleurs des thèmes, les succès gagnés en pastilles (« +9 » pour le reste, qui ouvre la liste), les trois dernières parties avec le rang et qui était là.</p></div>
+  <div><h3>Les autres</h3><p>Toucher un joueur, dans le salon, le classement ou le podium, ouvre sa carte : son décor et son chibi, ses chiffres, ses thèmes forts, trois succès, et vos parties ensemble (« 3 – 1 »). Un invité sans compte n’a que son nom et la manche en cours.</p></div>
+</div>
+
+<div class="note"><b>Pour l'implémentation.</b> Tout ce que montre le Profil existe déjà côté serveur (<code>account.progress</code> : parties, victoires, trouvés, <code>bestMs</code>, <code>foundByCategory</code>, succès ; « Mes parties » pour les trois dernières). La carte d’un autre joueur demande une route publique, par exemple <code>GET /api/rooms/:code/players/:playerId/card</code> : le serveur retrouve le compte par <code>player.accountId</code> (jamais exposé), rend le look, le niveau, les chiffres, les deux thèmes forts et trois succès, et le face-à-face tiré des soirées où les deux comptes ont joué (<code>accountKey</code>). Rien pour un invité. La cabine actuelle (<code>Wardrobe</code>) reste, ouverte par « Personnaliser », sans ses phrases ; ses cases deviennent une barre d’onglets. Les sections déplacées dans les Réglages gardent leurs actions et leur <code>ConfirmDialog</code>.</div>
+</main>
+<script>
+(() => {
+  const AV = '../../../public/avatars/', DE = '../../../public/decors/'
+  // Cadrage « head » des manifestes (pixels de l'image 512 × 768), comme les pastilles du jeu
+  const HEAD = { 'pulsar/studio': [94, 80, 291], 'orbit-7/pilote': [122, 124, 272], 'miso/arcade': [138, 310, 190], 'kazoo/jazz': [109, 116, 275], 'groove/street': [112, 101, 282], 'pulsar/rock': [94, 80, 291] }
+  const hd = (src, cls = '') => { const [x, y, w] = HEAD[src]; const k = 100 / w
+    return `<span class="hd ${cls}"><img src="${AV}${src}/neutral.webp" alt="" style="width:${512 * k}%;left:${-x * k}%;top:${-y * k}%"></span>` }
+  const ring = (size, stroke, ratio, color) => {
+    const r = size / 2 - stroke / 2 - 1, c = 2 * Math.PI * r
+    return `<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="rgba(255,255,255,.14)" stroke-width="${stroke}" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${color}" stroke-width="${stroke}" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - ratio)}"/></svg>`
+  }
+  const lvl = (n, ratio, size = 78) => `<div class="lvl">${ring(size, 6, ratio, 'var(--cyan)')}<b><small>NIV.</small>${n}</b></div>`
+  const head = (on) => `<div class="ahead"><div class="navp glass"><span class="logo"><i class="t"><i data-i="music" data-s="14"></i></i>iozy<b>test</b></span><a${on === 'jouer' ? ' class="on"' : ''}>Jouer</a><a${on === 'profil' ? ' class="on"' : ''}>Profil</a></div><div class="short"><span class="pill glass"><span><i data-i="moon" data-s="16"></i></span><span><i data-i="gear" data-s="16"></i></span></span>${hd('pulsar/studio', 'ring')}</div></div>`
+  const glows = '<span class="glow g1"></span><span class="glow g2"></span>'
+
+  const THEMES = [['📺', 'Séries TV', 51, 'var(--violet)'], ['🎌', 'Animes', 82, 'var(--accent)'], ['🎵', 'Chansons', 44, 'var(--cyan)'], ['🎬', 'Films', 23, 'var(--amber)'], ['🎮', 'Jeux vidéo', 14, 'var(--ok)']]
+  const bars = (list) => { const max = Math.max(...list.map((t) => t[2])); return `<div class="bars">${list.map(([e, n, v, c]) => `<div class="bar"><span class="lab">${e} ${n}</span><span class="tr"><i style="width:${v / max * 100}%;background:${c}"></i></span><span class="v">${v}</span></div>`).join('')}</div>` }
+  const nums = (list) => `<div class="nums">${list.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`
+  const medals = (list, more) => `<div class="medals">${list.map((n) => `<span class="medal"><i class="m"><i data-i="trophy" data-s="13"></i></i>${n}</span>`).join('')}${more ? `<span class="medal more">+${more}</span>` : ''}</div>`
+  const GAMES = [['Soirée du 12 décembre', 'hier, 21 h', '1er', true, ['orbit-7/pilote', 'groove/street', 'miso/arcade', 'kazoo/jazz'], 10],
+    ['Soirée du 12 décembre', 'hier, 20 h 40', '2e', false, ['orbit-7/pilote', 'groove/street', 'miso/arcade'], 10],
+    ['Soirée du 6 décembre', 'il y a 7 jours', '3e', false, ['groove/street', 'kazoo/jazz', 'miso/arcade', 'orbit-7/pilote', 'pulsar/rock'], 20]]
+  const games = `<div class="games">${GAMES.map(([t, w, r, g, hs, n]) => `<div class="game"><span><b>${t}</b><span class="when">${w}</span></span><span class="rank${g ? ' gold' : ''}">${r}</span><span class="heads">${hs.map((h) => hd(h)).join('')}</span><span class="ex">${n} extraits</span></div>`).join('')}</div>`
+
+  const hero = (acts = true) => `<div class="hero" style="background-image:url(${DE}aurore.webp)">
+      <img class="chibi" src="${AV}pulsar/studio/happy.webp" alt="">
+      <div class="shade"></div>
+      ${acts ? `<div class="acts"><span class="gbtn amb"><i data-i="sparkle" data-s="16"></i>Paquets <span class="n">2</span></span><span class="gbtn"><i data-i="edit" data-s="16"></i>Personnaliser</span></div>` : ''}
+      <div class="plate"><div class="who"><h3>Léa</h3><div class="title"><i data-i="trophy" data-s="15"></i>Oreille affûtée</div></div>${lvl(7, .7)}</div>
+    </div>`
+
+  const profil = `<div class="screen">${glows}${head('profil')}
+    <div class="pwrap">${hero()}
+      <div class="pcol">
+        <div class="pcard glass">${nums([[38, 'parties'], [9, 'victoires'], [214, 'trouvés'], ['1,4 s', 'record']])}</div>
+        <div class="pcard glass"><h4>THÈMES <span class="r">214 trouvés</span></h4>${bars(THEMES.slice().sort((a, b) => b[2] - a[2]))}</div>
+        <div class="pcard glass"><h4>SUCCÈS <span class="r">7 / 16</span></h4>${medals(['Oreille affûtée', 'Éclair', 'Otaku', 'Première victoire', 'Habitué', 'Dans le mille', 'Première partie'], 9)}</div>
+        <div class="pcard glass"><h4>DERNIÈRES PARTIES <span class="r">Tout voir <i data-i="right" data-s="14"></i></span></h4>${games}</div>
+      </div>
+    </div></div>`
+
+  const DECORS = [['Aucun', null, 'c', true, false], ['Club', 'rose', 'c', true, false], ['Grande scène', 'aurore', 'l', true, true], ['Studio', 'violet', 'c', false, false, 60], ['Disquaire', 'ambre', 'c', true, false], ['Toits', 'cyan', 'r', false, false, 120], ['Arcade', 'vert', 'r', false, false, 120]]
+  const RAR = { c: ['Commune', 'r-c'], r: ['Rare', 'r-r'], l: ['Légendaire', 'r-l'] }
+  const cabine = `<div class="screen">${glows}${head('profil')}
+    <div class="pwrap">${hero(false)}
+      <div class="pcol">
+        <div class="packbar glass"><span class="pk"><i data-i="sparkle" data-s="22"></i></span><span class="t">2 paquets</span><span class="btn primary sm">Ouvrir</span><span class="sh"><i data-i="star" data-s="16"></i>340</span><span class="btn sm">Terminé</span></div>
+        <div class="slots"><span>Avatar</span><span>Couleurs</span><span class="on">Fond</span><span>Cadre</span><span>Effet</span><span>Titre</span></div>
+        <div class="tiles3">${DECORS.map(([n, d, r, own, worn, price]) => `<div class="dt${worn ? ' worn' : ''}${own ? '' : ' lockd'}"><div class="img${d ? '' : ' none'}" style="${d ? `background-image:url(${DE}${d}.webp)` : ''}"></div>${worn ? '<span class="ck"><i data-i="check" data-s="15"></i></span>' : ''}${price ? `<span class="price"><i data-i="star" data-s="12"></i>${price}</span>` : ''}<div class="meta">${own ? '' : '<i data-i="lock" data-s="14"></i>'}${n}<span class="rar ${RAR[r][1]}">${RAR[r][0]}</span></div></div>`).join('')}</div>
+      </div>
+    </div></div>`
+
+  const salonBody = (dimmed) => `<div class="screen">${glows}${head('jouer')}
+    <div class="swrap">
+      <div class="scol glass">
+        <h3>Inviter</h3>
+        <div class="code">YLCXT9</div>
+        <div class="qrbox"><div></div></div>
+        <div class="row2"><span class="btn sm"><i data-i="link" data-s="16"></i>Copier le lien</span><span class="btn sm" style="flex:none;width:44px;padding:0"><i data-i="qr" data-s="16"></i></span></div>
+        <div class="tvlink"><i data-i="tv" data-s="16"></i>Relier une télé</div>
+      </div>
+      <div class="scol glass">
+        <h3>Joueurs <span class="badge acc">4</span></h3>
+        <div class="plist">
+          <div class="prw me">${hd('pulsar/studio')}<span class="grow">Léa <span class="ic"><i data-i="edit" data-s="14"></i></span></span><span class="host"><i data-i="crown" data-s="16"></i></span><span class="ok"><i data-i="volume" data-s="16"></i></span></div>
+          <div class="prw">${hd('orbit-7/pilote')}<span class="grow">Romain</span><span class="ok"><i data-i="volume" data-s="16"></i></span></div>
+          <div class="prw">${hd('miso/arcade')}<span class="grow">Inès</span><span class="ic"><i data-i="mute" data-s="16"></i></span></div>
+          <div class="prw">${hd('kazoo/jazz')}<span class="grow">Sam</span><span class="ok"><i data-i="volume" data-s="16"></i></span></div>
+        </div>
+        <span class="btn sm" style="align-self:flex-start"><i data-i="volume" data-s="16"></i>Tester le son</span>
+      </div>
+      <div class="scol glass">
+        <h3>La partie</h3>
+        <div class="sum">10 extraits · tous les thèmes<span>Classique · manches spéciales · ≈ 5 min</span></div>
+        <div class="seg" style="align-self:flex-start"><span>Express</span><span class="on">Soirée</span><span>Marathon</span><span>Perso</span></div>
+        <div class="lab2">Thèmes</div>
+        <div class="tchips">${THEMES.map(([e, n, , ]) => `<span><i class="c"><i data-i="check" data-s="11"></i></i>${e} ${n}</span>`).join('')}</div>
+        <div class="rules"><i data-i="filter" data-s="16"></i>Règles <span>Classique, indice à mi-chrono</span><span class="chev"><i data-i="chev" data-s="16"></i></span></div>
+        <div class="launch"><span class="heads">${['pulsar/studio', 'orbit-7/pilote', 'miso/arcade', 'kazoo/jazz'].map((h) => hd(h)).join('')}</span><span class="btn primary"><i data-i="play" data-s="16"></i>Lancer la partie</span></div>
+        <span class="quit"><i data-i="left" data-s="14"></i>Quitter le salon</span>
+      </div>
+    </div>
+    ${dimmed ? `<div class="dim"></div>
+      <div class="fiche">
+        <div class="band" style="background-image:url(${DE}cyan.webp)"><img class="chibi" src="${AV}orbit-7/pilote/neutral.webp" alt=""><div class="shade"></div><span class="x"><i data-i="x" data-s="16"></i></span></div>
+        <div class="body">
+          <div class="top"><div class="who"><h3>Romain</h3><div class="title"><i data-i="trophy" data-s="14"></i>Manette d’or</div></div>${lvl(12, .35, 62)}</div>
+          <div class="nums">${[[61, 'parties'], [17, 'victoires'], ['1,1 s', 'record']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+          ${bars([['🎮', 'Jeux vidéo', 96, 'var(--ok)'], ['🎬', 'Films', 41, 'var(--amber)']])}
+          ${medals(['Manette d’or', 'Réflexes', 'Champion'], 0)}
+          <div class="vs"><span class="heads">${hd('pulsar/studio')}${hd('orbit-7/pilote')}</span>Vos parties<span class="score">1<em>–</em>3</span></div>
+        </div>
+      </div>` : ''}
+  </div>`
+
+  const mobile = `<div class="screen m">${glows}
+    <div class="ahead"><span class="navp" style="padding:0;background:none;border:0"><span class="logo"><i class="t"><i data-i="music" data-s="14"></i></i>iozy<b>test</b></span></span><div class="short"><span class="pill glass"><span><i data-i="moon" data-s="16"></i></span><span><i data-i="gear" data-s="16"></i></span></span></div></div>
+    <div class="mhero" style="background-image:url(${DE}aurore.webp)"><img class="chibi" src="${AV}pulsar/studio/happy.webp" alt=""><div class="shade"></div>
+      <div class="acts"><span class="gbtn amb"><i data-i="sparkle" data-s="16"></i><span class="n">2</span></span><span class="gbtn"><i data-i="edit" data-s="16"></i>Personnaliser</span></div>
+      <div class="plate"><div style="flex:1"><h3>Léa</h3><div class="title"><i data-i="trophy" data-s="14"></i>Oreille affûtée</div></div>${lvl(7, .7, 60)}</div></div>
+    <div class="mstack">
+      <div class="pcard glass">${nums([[38, 'parties'], [9, 'victoires'], [214, 'trouvés'], ['1,4 s', 'record']])}</div>
+      <div class="pcard glass"><h4>THÈMES</h4>${bars(THEMES.slice().sort((a, b) => b[2] - a[2]))}</div>
+      <div class="pcard glass"><h4>SUCCÈS <span class="r">7 / 16</span></h4>${medals(['Oreille affûtée', 'Éclair', 'Otaku'], 13)}</div>
+    </div>
+    <div class="tabbar2 glass"><span><i data-i="play" data-s="18"></i>Jouer</span><span class="on"><i data-i="users" data-s="18"></i>Profil</span></div>
+  </div>`
+
+  const fig = (id, cls, html, cap) => `<figure class="shot" id="${id}"><div class="device ${cls}">${html}</div><figcaption>${cap}</figcaption></figure>`
+  document.getElementById('profil').innerHTML = [
+    fig('profil-carte', 'desktop d900', profil, '<b>Le Profil, une seule page.</b> À gauche la carte : décor porté, chibi en grand, nom, titre, niveau dans l’anneau d’expérience ; « Paquets 2 » et « Personnaliser » posés dessus. À droite : quatre chiffres, les extraits trouvés par thème, les succès gagnés, les trois dernières parties.'),
+    fig('profil-cabine', 'desktop d900', cabine, '<b>« Personnaliser ».</b> La carte reste à gauche et montre la pièce choisie. En haut les paquets et les éclats, puis une barre d’onglets (Avatar, Couleurs, Fond, Cadre, Effet, Titre) et une grille. Une pièce à soi se porte au clic ; une pièce verrouillée montre son prix en éclats et s’essaie au clic. « Terminé » revient à la carte.'),
+  ].join('')
+  document.getElementById('fiche').innerHTML = fig('profil-autre', 'desktop d900', salonBody(true), '<b>Toucher Romain dans le salon.</b> Sa carte : son décor, son chibi, son titre, son niveau, trois chiffres, ses deux thèmes forts, trois succès et le score de vos parties ensemble. Même carte depuis le classement en partie et le podium.')
+  document.getElementById('mobile').innerHTML = fig('profil-mobile', 'mobile m1180', mobile, '<b>Le Profil sur téléphone.</b> La carte en haut, les boutons posés dessus, puis chiffres, thèmes, succès, dernières parties en défilant.')
+  document.getElementById('salon').innerHTML = fig('salon-simple', 'desktop d900', salonBody(false), '<b>Salon de l’hôte, sans phrase.</b> Inviter : le code, le QR, « Copier le lien » et le QR en grand ; « Relier une télé » en bas. Joueurs : la tête, le nom, la couronne de l’hôte, le haut-parleur vert ou barré du test du son ; un crayon pour renommer sa propre ligne. La partie : le résumé, le format, les thèmes, les règles repliées sur une ligne, « Lancer » avec les têtes des joueurs.')
+})()
+</script>
+<script src="assets/maquettes.js"></script>
+</body>
+</html>

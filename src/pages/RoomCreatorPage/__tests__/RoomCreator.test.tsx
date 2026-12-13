@@ -253,7 +253,9 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     expect(films.getAttribute('aria-pressed')).toBe('false')
 
     const start = screen.getByRole('button', { name: /Lancer la partie/ })
-    await waitFor(() => expect(screen.getByText(/2 extraits disponibles/)).toBeTruthy())
+    await waitFor(() =>
+      expect(screen.getByTestId('game-summary').textContent ?? '').toMatch(/^2 extraits/)
+    )
     await act(async () => {
       fireEvent.click(start)
     })
@@ -301,9 +303,11 @@ describe('RoomCreator : salon en trois colonnes (UX-02)', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
-  it('écran de salon : l’adresse à ouvrir sur la télé est écrite en clair', async () => {
+  it('écran de salon : replié, « Relier une télé » montre l’adresse à ouvrir', async () => {
     renderCreator()
-    expect((await screen.findByTestId('screen-url')).textContent).toMatch(/\/ecran$/)
+    expect(screen.queryByTestId('screen-url')).toBeNull()
+    fireEvent.click(await screen.findByRole('button', { name: 'Relier une télé' }))
+    expect(screen.getByTestId('screen-url').textContent).toMatch(/\/ecran$/)
   })
 
   it('retirer un joueur : confirmation puis room:kick', async () => {
@@ -331,7 +335,7 @@ describe('RoomCreator : places, arrivées et essais', () => {
       | undefined
 
   const openRules = async () =>
-    fireEvent.click(await screen.findByRole('button', { name: 'Modifier les règles' }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Règles/ }))
 
   it('les réglages moins fréquents sont repliés, en quatre groupes titrés', async () => {
     renderCreator()
@@ -340,7 +344,7 @@ describe('RoomCreator : places, arrivées et essais', () => {
     for (const title of ['Partie', 'Règles', 'Salon', 'Toi']) {
       expect(screen.getByRole('group', { name: title })).toBeTruthy()
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Modifier les règles' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Règles/ }))
     expect(screen.queryByTestId('room-places')).toBeNull()
   })
 
@@ -359,7 +363,7 @@ describe('RoomCreator : places, arrivées et essais', () => {
         rules: expect.objectContaining({ attempts: 5 }),
       })
     )
-    expect(screen.getByTestId('game-summary').textContent ?? '').toContain('5 essais')
+    expect(screen.getByTestId('rules-brief').textContent ?? '').toContain('5 essais')
   })
 
   it('moins de places que de joueurs : personne n’est renvoyé, on le dit', async () => {

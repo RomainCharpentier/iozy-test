@@ -127,6 +127,16 @@ export function describeRules(rules: GameRules): string {
       : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point'
 }
 
+/** Les règles en quelques mots, sur la ligne repliée « Règles » du salon :
+ *  « Classique, manches spéciales, indice à mi-chrono » */
+export function rulesBrief(rules: GameRules): string {
+  const hint = rules.hintAtStart ? 'indice dès le début' : 'indice à mi-chrono'
+  if (rules.mode === 'speed')
+    return `Rapidité, ${rules.attempts === 1 ? '1 essai' : `${rules.attempts} essais`}, ${hint}`
+  const specials = rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
+  return ['Classique', specials && 'manches spéciales', hint].filter(Boolean).join(', ')
+}
+
 /** Secondes avant l'ouverture de l'indice (0 : déjà ouvert) : dès le début si l'hôte
  *  le veut, sinon à mi-chrono (A-11) */
 export function secondsUntilHint(

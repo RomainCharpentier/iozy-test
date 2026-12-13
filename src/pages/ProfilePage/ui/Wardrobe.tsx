@@ -1,6 +1,6 @@
 import styles from '@/pages/ProfilePage/ui/Wardrobe.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { Check, Eye, Gem, Info, Lock, Sparkle, Sparkles, Star } from 'lucide-react'
+import { Check, Eye, Gem, Info, Lock, Sparkles } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
@@ -49,6 +49,8 @@ interface WardrobeProps {
   onPick: (trial: Trial | null) => void
   onOpenPack: () => void
   opening: boolean
+  /** « Terminé » : revenir à la carte */
+  onDone: () => void
 }
 
 /**
@@ -63,15 +65,12 @@ export default function Wardrobe({
   onPick,
   onOpenPack,
   opening,
+  onDone,
 }: WardrobeProps) {
   const [category, setCategory] = useState<Category>('bg')
   const { look, catalog } = progress
   const shownChibi = trial?.slot === 'chibi' ? trial.chibi : chibi
   const avatar = progress.chibi.find((a) => a.id === shownChibi.avatar) ?? progress.chibi[0]
-  const wornAvatar = progress.chibi.find((a) => a.id === chibi.avatar)
-  const wornPalette = wornAvatar?.palettes.find((p) => p.id === chibi.palette)
-  const labelOf = (slot: PieceSlot, id: string) =>
-    catalog[slot].find((i) => i.id === id)?.label ?? id
 
   const tryChibi = (next: ChibiChoice) =>
     onPick(
@@ -81,62 +80,6 @@ export default function Wardrobe({
     )
   const tryPiece = (slot: PieceSlot, id: string) => onPick(id === look[slot] ? null : { slot, id })
   const isTried = (slot: PieceSlot, id: string) => trial?.slot === slot && trial.id === id
-
-  const summaries: Record<Category, { value: string; preview: ReactNode }> = {
-    avatar: {
-      value: wornAvatar?.name ?? '',
-      preview: (
-        <PlayerAvatar
-          className={styles.catPreview}
-          look={{ bg: 'aucun', frame: 'aucun', title: null, chibi }}
-        />
-      ),
-    },
-    palette: {
-      value: wornPalette?.name ?? '',
-      preview: (
-        <ChibiView look={chibi} crop="head" motion={null} label="" className={styles.catPreview} />
-      ),
-    },
-    bg: {
-      value: labelOf('bg', look.bg),
-      preview: (
-        <span
-          className={styles.catPreview}
-          style={sceneOf(look.bg) ? { backgroundImage: `url(${sceneOf(look.bg)})` } : undefined}
-        />
-      ),
-    },
-    frame: {
-      value: labelOf('frame', look.frame),
-      // Sans cadre : une case vide, comme pour « Fond · Aucun »
-      preview:
-        look.frame === 'aucun' ? (
-          <span className={styles.catPreview} />
-        ) : (
-          <PlayerAvatar
-            className={styles.catPreview}
-            look={{ bg: 'aucun', frame: look.frame, title: null, chibi }}
-          />
-        ),
-    },
-    effect: {
-      value: labelOf('effect', look.effect),
-      preview: (
-        <span className={`${styles.catPreview} ${styles.catIcon}`}>
-          <Sparkle size={16} />
-        </span>
-      ),
-    },
-    title: {
-      value: labelOf('title', look.title),
-      preview: (
-        <span className={`${styles.catPreview} ${styles.catIcon}`}>
-          <Star size={16} />
-        </span>
-      ),
-    },
-  }
 
   // Combien de pièces de la case sont à soi (« aucun » ne compte pas)
   // Skins rangés en « Couleurs » et « Tenues » (P2-14) : une tenue repeinte porte `outfit`
@@ -173,7 +116,7 @@ export default function Wardrobe({
 
   return (
     <div className={styles.wardrobe} data-testid="wardrobe">
-      <Packs progress={progress} onOpen={onOpenPack} opening={opening} />
+      <Packs progress={progress} onOpen={onOpenPack} opening={opening} onDone={onDone} />
 
       <div className={styles.cats} role="group" aria-label="Pièces">
         {(Object.keys(CATEGORY_NAMES) as Category[]).map((c) => (
@@ -184,11 +127,7 @@ export default function Wardrobe({
             aria-pressed={category === c}
             onClick={() => setCategory(c)}
           >
-            <span aria-hidden="true">{summaries[c].preview}</span>
-            <span className={styles.catText}>
-              <span className={styles.catName}>{CATEGORY_NAMES[c]}</span>
-              <span className={styles.catValue}>{summaries[c].value}</span>
-            </span>
+            {CATEGORY_NAMES[c]}
           </button>
         ))}
       </div>
@@ -201,11 +140,6 @@ export default function Wardrobe({
               {counts[category][0]} sur {counts[category][1]}
             </span>
           </h2>
-          <p className={styles.sectionHint}>
-            {category === 'title'
-              ? 'Chaque succès donne son titre.'
-              : 'Clique pour la porter. Pas encore à toi ? Clique pour l’essayer.'}
-          </p>
         </header>
 
         {category === 'avatar' && (
@@ -382,80 +316,45 @@ function countOf(items: AccountProgress['catalog']['bg']): [number, number] {
   return [real.filter((i) => i.unlocked).length, real.length]
 }
 
-/** Les paquets à ouvrir, et les éclats vers une pièce rare au choix */
+/** La barre des paquets : combien à ouvrir, « Ouvrir », les éclats, « Terminé » */
 function Packs({
   progress,
   onOpen,
   opening,
+  onDone,
 }: {
   progress: AccountProgress
   onOpen: () => void
   opening: boolean
+  onDone: () => void
 }) {
   const { available } = progress.packs
-  const rarePrice = progress.rules.prices.rare
   return (
     <section className={styles.packs} aria-labelledby="packs-title" data-testid="packs">
       <span className={styles.pack} aria-hidden="true">
-        <span className={styles.packBars}>
-          <i style={{ height: '40%' }} />
-          <i style={{ height: '100%' }} />
-          <i style={{ height: '65%' }} />
-          <i style={{ height: '85%' }} />
-        </span>
-        {available > 0 && <span className={styles.packCount}>{available}</span>}
+        <Sparkles size={20} />
       </span>
-      <div className={styles.packsText}>
-        <h2 id="packs-title" className={styles.packsTitle}>
-          {available === 0
-            ? 'Aucun paquet à ouvrir'
-            : available === 1
-              ? '1 paquet à ouvrir'
-              : `${available} paquets à ouvrir`}
-        </h2>
-        <p className={styles.packsHint}>
-          3 pièces par paquet. Un paquet à chaque niveau et à chaque succès.
-        </p>
-        {available === 0 ? (
-          // Pas de bouton grisé : ce qui rapporte le prochain (un paquet par niveau)
-          <p className={styles.packsNext} data-testid="packs-next">
-            Prochain paquet au niveau {progress.level + 1} : encore{' '}
-            {Math.max(0, progress.to - progress.xp)} XP.
-          </p>
-        ) : (
-          <button
-            type="button"
-            className={`${ds.btn} ${ds.btnPrimary} ${styles.packsButton}`}
-            disabled={opening}
-            onClick={onOpen}
-          >
-            <Sparkles size={16} aria-hidden="true" />
-            {opening ? 'Ouverture…' : 'Ouvrir un paquet'}
-          </button>
-        )}
-      </div>
-      <div className={styles.shards}>
-        <span className={styles.shardsLabel}>Tes éclats</span>
-        <span className={styles.shardsValue} data-testid="shards">
-          <Gem size={16} aria-hidden="true" />
-          {progress.shards}
-        </span>
-        <span
-          className={styles.shardsBar}
-          role="progressbar"
-          aria-label="Éclats vers une pièce rare au choix"
-          aria-valuemin={0}
-          aria-valuemax={rarePrice}
-          aria-valuenow={Math.min(progress.shards, rarePrice)}
+      <h2 id="packs-title" className={styles.packsTitle}>
+        {available === 0 ? 'Aucun paquet' : available === 1 ? '1 paquet' : `${available} paquets`}
+      </h2>
+      {available > 0 && (
+        <button
+          type="button"
+          className={`${ds.btn} ${ds.btnPrimary}`}
+          disabled={opening}
+          onClick={onOpen}
         >
-          <i style={{ width: `${Math.min(100, (progress.shards / rarePrice) * 100)}%` }} />
-        </span>
-        <span className={styles.shardsHint}>
-          {progress.shards >= rarePrice
-            ? 'De quoi prendre une rare au choix'
-            : `${rarePrice} pour une rare au choix`}
-        </span>
-      </div>
+          {opening ? 'Ouverture…' : 'Ouvrir'}
+        </button>
+      )}
+      <span className={styles.shards} aria-label={`${progress.shards} éclats`}>
+        <Gem size={16} aria-hidden="true" />
+        <span data-testid="shards">{progress.shards}</span>
+      </span>
+      <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={onDone}>
+        <Check size={16} aria-hidden="true" />
+        Terminé
+      </button>
     </section>
   )
 }

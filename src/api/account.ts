@@ -56,7 +56,15 @@ export interface AccountProgress {
   xp: number
   from: number
   to: number
-  stats: { games: number; wins: number; podiums: number; found: number; bestMs: number | null }
+  stats: {
+    games: number
+    wins: number
+    podiums: number
+    found: number
+    bestMs: number | null
+    /** Extraits trouvés par thème (id du thème) */
+    byTheme?: Record<string, number>
+  }
   achievements: Achievement[]
   catalog: Record<'base' | LookSlot, CatalogItem[]>
   look: LookChoice & { chibi: ChibiChoice | null }

@@ -75,11 +75,7 @@ describe('On joue ?', () => {
     })
     renderHome()
     expect(screen.getByRole('heading', { level: 1, name: 'On joue ?' })).toBeTruthy()
-    expect(
-      await screen.findByText(
-        '10 extraits tirés parmi 24, tous thèmes. Choisis une durée, on s’occupe du reste.'
-      )
-    ).toBeTruthy()
+    expect(await screen.findByText('10 extraits tirés parmi 24')).toBeTruthy()
   })
 
   it('Partie rapide : un clic ouvre le salon, tous thèmes, 10 extraits, le joueur en hôte', async () => {
@@ -109,11 +105,7 @@ describe('On joue ?', () => {
       autres: [q('x', '')],
     })
     renderHome()
-    expect(
-      await screen.findByText(
-        '2 extraits tirés parmi 2, tous thèmes. Choisis une durée, on s’occupe du reste.'
-      )
-    ).toBeTruthy()
+    expect(await screen.findByText('2 extraits tirés parmi 2')).toBeTruthy()
   })
 
   it('banque vide : pas de partie rapide, l’éditeur est proposé', async () => {
@@ -150,11 +142,7 @@ describe('On joue ?', () => {
     await screen.findByText(/parmi 12/)
     fireEvent.click(screen.getByRole('radio', { name: /Express/ }))
     expect(settingsService.getSetting('gameFormat')).toBe('express')
-    expect(
-      screen.getByText(
-        '5 extraits tirés parmi 12, tous thèmes. Choisis une durée, on s’occupe du reste.'
-      )
-    ).toBeTruthy()
+    expect(screen.getByText('5 extraits tirés parmi 12')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
     await screen.findByText('Salon ouvert')
     expect(lastState?.questionCount).toBe(5)

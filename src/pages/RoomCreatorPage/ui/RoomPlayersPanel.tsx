@@ -9,6 +9,7 @@ import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
 import { VolumeX } from 'lucide-react'
+import { useState } from 'react'
 
 interface RoomPlayersPanelProps {
   players: Player[]
@@ -38,6 +39,8 @@ export default function RoomPlayersPanel({
 }: RoomPlayersPanelProps) {
   const account = useAccount()
   const rename = useAccountRename()
+  // Le champ du nom ne s'ouvre qu'au crayon de sa ligne (ou tant qu'on n'a pas de nom)
+  const [editing, setEditing] = useState(false)
 
   // Avec un compte, le pseudo change d'abord sur le compte (unicité vérifiée), puis au salon
   const submitName = async () => {
@@ -47,6 +50,7 @@ export default function RoomPlayersPanel({
       return
     }
     onSetName()
+    setEditing(false)
   }
   const connected = players.filter((p) => p.connected !== false).length
 
@@ -55,13 +59,20 @@ export default function RoomPlayersPanel({
       <SectionHeader
         title={<span id="room-players">Joueurs</span>}
         subtitle={
-          players.length <= 1
-            ? 'Tu es seul pour l’instant : montre le QR ou envoie le lien.'
-            : `${connected} connecté${connected > 1 ? 's' : ''} sur ${players.length}.`
+          players.length > 1
+            ? `${connected} connecté${connected > 1 ? 's' : ''} sur ${players.length}.`
+            : undefined
         }
       />
 
-      <PlayerList players={players} showSoundCheck onRemove={onRemovePlayer} />
+      <PlayerList
+        players={players}
+        showSoundCheck
+        onRemove={onRemovePlayer}
+        roomCode={roomCode}
+        selfId={getPlayerId()}
+        onRename={() => setEditing((e) => !e)}
+      />
       {soundNote && (
         <p className={styles.soundNote}>
           <VolumeX size={16} aria-hidden="true" />
@@ -77,37 +88,39 @@ export default function RoomPlayersPanel({
       />
 
       {/* Avec un compte, le nom est son pseudo : le changer ici change le compte. */}
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor="room-player-name">
-          {account ? 'Ton pseudo' : 'Ton nom'}
-          {currentPlayerName ? ` (actuellement ${currentPlayerName})` : ''}
-        </label>
-        <div className={styles.inputRow}>
-          <input
-            id="room-player-name"
-            type="text"
-            value={playerName}
-            onChange={(e) => onPlayerNameChange(e.target.value)}
-            placeholder={currentPlayerName || 'Ton nom'}
-            maxLength={20}
-            className={ds.input}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && playerName.trim()) {
-                e.preventDefault()
-                void submitName()
-              }
-            }}
-          />
-          <button
-            type="button"
-            className={`${ds.btn} ${ds.btnSecondary}`}
-            onClick={() => void submitName()}
-            disabled={!playerName.trim() || playerName.trim() === currentPlayerName}
-          >
-            {currentPlayerName ? 'Modifier' : 'Valider'}
-          </button>
+      {(editing || !currentPlayerName) && (
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="room-player-name">
+            {account ? 'Ton pseudo' : 'Ton nom'}
+          </label>
+          <div className={styles.inputRow}>
+            <input
+              id="room-player-name"
+              type="text"
+              value={playerName}
+              onChange={(e) => onPlayerNameChange(e.target.value)}
+              placeholder={currentPlayerName || 'Ton nom'}
+              maxLength={20}
+              className={ds.input}
+              autoFocus={editing}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && playerName.trim()) {
+                  e.preventDefault()
+                  void submitName()
+                }
+              }}
+            />
+            <button
+              type="button"
+              className={`${ds.btn} ${ds.btnSecondary}`}
+              onClick={() => void submitName()}
+              disabled={!playerName.trim() || playerName.trim() === currentPlayerName}
+            >
+              {currentPlayerName ? 'Modifier' : 'Valider'}
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   )
 }
