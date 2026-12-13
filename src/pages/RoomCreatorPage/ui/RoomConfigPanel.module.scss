@@ -176,11 +176,16 @@
 
 .moreValue {
   min-width: 0;
-  overflow: hidden;
   color: var(--text-secondary);
   font-weight: 600;
-  text-overflow: ellipsis;
+}
+
+.rule {
   white-space: nowrap;
+}
+
+.moreIcon {
+  flex-shrink: 0;
 }
 
 .moreChevron {

@@ -10,7 +10,7 @@ import { loadBankSummary } from '@/services/bankService'
 import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
-import { useState, useEffect, type CSSProperties } from 'react'
+import { Fragment, useState, useEffect, type CSSProperties } from 'react'
 import {
   type GameRules,
   ATTEMPT_CHOICES,
@@ -399,11 +399,19 @@ export default function RoomConfigPanel({
         aria-controls="room-more"
         onClick={() => setMoreOpen((open) => !open)}
       >
-        <SlidersHorizontal size={16} aria-hidden="true" />
+        <SlidersHorizontal size={16} aria-hidden="true" className={styles.moreIcon} />
         Règles
         {rules && (
           <span className={styles.moreValue} data-testid="rules-brief">
-            {rulesBrief(rules)}
+            {/* Une règle ne se coupe jamais en deux (« mi-chrono ») : la ligne passe entre deux */}
+            {rulesBrief(rules)
+              .split(', ')
+              .map((rule, i) => (
+                <Fragment key={rule}>
+                  {i > 0 && ', '}
+                  <span className={styles.rule}>{rule}</span>
+                </Fragment>
+              ))}
           </span>
         )}
         <ChevronDown size={16} aria-hidden="true" className={styles.moreChevron} />
