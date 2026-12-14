@@ -25,7 +25,7 @@ describe('PauseOverlay (F-05)', () => {
       />
     )
     expect(screen.queryByRole('button')).toBeNull()
-    expect(screen.getByText(/L’hôte reprendra/)).toBeTruthy()
+    expect(screen.getByText(/En attente de l’hôte/)).toBeTruthy()
   })
 
   it('écran perdu : continuer sans lui', () => {

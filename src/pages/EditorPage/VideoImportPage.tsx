@@ -866,13 +866,10 @@ export default function VideoImportPage() {
               id={`${fieldId}-end-help`}
               className={endTimeInvalid ? styles.fieldError : styles.fieldHelp}
             >
-              {endTimeInvalid ? 'Après le début, en mm:ss ou secondes.' : 'Vide : jusqu’au bout.'}
+              {endTimeInvalid ? 'Après le début, en mm:ss ou secondes.' : null}
             </span>
           </div>
         </div>
-        <p className={styles.fieldHelp}>
-          Chaque partie tire au hasard un départ entre le début et la fin de l’extrait.
-        </p>
       </div>
     )
   }

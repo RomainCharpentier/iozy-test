@@ -207,10 +207,7 @@ export default function ExtractRangePicker({
         </p>
       )}
       {extractLength > 0 && extractLength < TIMING.DEFAULT_TIME_LIMIT && (
-        <p className={styles.warning}>
-          Plus court qu’une manche ({TIMING.DEFAULT_TIME_LIMIT} s par défaut) : la lecture
-          commencera un peu avant le début choisi.
-        </p>
+        <p className={styles.warning}>Plus court qu’une manche ({TIMING.DEFAULT_TIME_LIMIT} s)</p>
       )}
     </div>
   )

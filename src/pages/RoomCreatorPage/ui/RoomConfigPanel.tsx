@@ -661,13 +661,11 @@ export default function RoomConfigPanel({
                   {
                     value: true,
                     label: 'Je joue',
-                    hint: 'Tu cherches comme les autres',
                     testId: 'host-plays',
                   },
                   {
                     value: false,
                     label: 'J’anime',
-                    hint: 'Tu vois la réponse, tu mets en pause, tu révèles',
                     testId: 'host-animates',
                   },
                 ]}

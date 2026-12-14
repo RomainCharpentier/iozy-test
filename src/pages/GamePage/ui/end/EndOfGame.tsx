@@ -80,7 +80,7 @@ export default function EndOfGame({
           data-testid="evening-link"
         >
           <CalendarHeart size={16} aria-hidden="true" />
-          Gardée dans « Mes parties » : voir la fiche
+          Fiche de la soirée
         </a>
       )}
 
@@ -91,7 +91,7 @@ export default function EndOfGame({
           onClick={() => document.getElementById('recap')?.scrollIntoView({ block: 'start' })}
         >
           <ChevronDown size={16} aria-hidden="true" />
-          Les {recap.rounds.length} extraits, en dessous
+          Les {recap.rounds.length} extraits
         </button>
       )}
 

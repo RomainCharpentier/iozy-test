@@ -164,11 +164,6 @@ export default function RoomJoiner({
               Rejoindre le salon <span className={styles.code}>{roomCode}</span>
             </>
           }
-          subtitle={
-            account
-              ? 'Tu rejoins sous le pseudo de ton compte ; le changer ici change ton compte.'
-              : 'Le nom que les autres joueurs verront pendant la partie.'
-          }
         />
         <form
           className={`${ds.card} ${styles.card}`}

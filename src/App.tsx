@@ -67,7 +67,6 @@ function NotFoundPage() {
     <EmptyState
       icon={MapPinOff}
       title="Cette page n’existe pas"
-      detail="L’adresse a peut-être changé, ou une lettre a glissé."
       action={
         <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>
           Retour à l’accueil

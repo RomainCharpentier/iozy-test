@@ -197,9 +197,6 @@ export default function QuestionFieldsEditor({
               }
             />
           </div>
-          <p className={styles.help}>
-            Affiché aux joueurs pendant la devinette (« Opening 1 »), jamais à deviner.
-          </p>
         </div>
       )}
 
@@ -231,12 +228,7 @@ export default function QuestionFieldsEditor({
         )
       })}
 
-      <p className={styles.help}>
-        {pointsPossible > 1
-          ? `${pointsPossible} points possibles en partie : le titre et les champs « à deviner ». `
-          : ''}
-        Les autres champs s’affichent au résultat.
-      </p>
+      {pointsPossible > 1 && <p className={styles.help}>{pointsPossible} points possibles</p>}
     </div>
   )
 }

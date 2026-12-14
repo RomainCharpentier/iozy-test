@@ -117,11 +117,11 @@ export default function InvitePage() {
           <h1 id="invite-error-title" className={styles.title}>
             {unreachable ? 'Le serveur ne répond pas' : `Aucun salon avec le code ${code}`}
           </h1>
-          <p className={styles.lead} role={unreachable ? 'status' : 'alert'}>
-            {unreachable
-              ? 'Nouvelle tentative toutes les 5 secondes.'
-              : 'Le salon a peut-être fermé, ou une lettre a glissé. Vérifie le code, ou demande le QR à l’hôte.'}
-          </p>
+          {unreachable && (
+            <p className={styles.lead} role="status">
+              Nouvelle tentative toutes les 5 secondes.
+            </p>
+          )}
           {!unreachable && (
             <form
               className={styles.codeRow}
@@ -214,8 +214,7 @@ export default function InvitePage() {
           )}
           {preview.full && (
             <li className={styles.playing} role="status" data-testid="invite-full">
-              Ce salon est complet ({preview.players.length} joueurs). Essaie un autre salon public
-              depuis l’accueil.
+              Complet · {preview.players.length} joueurs
             </li>
           )}
         </ul>

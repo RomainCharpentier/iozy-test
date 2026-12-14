@@ -26,9 +26,6 @@ export default function ProgressPanel({ gain }: { gain: ProgressGain | null }) {
         <header className={styles.panelHeader}>
           <h3 className={styles.panelTitle}>Ta progression</h3>
         </header>
-        <p className={styles.progressText}>
-          Avec un compte, cette partie t’aurait rapporté de l’expérience et peut-être un succès.
-        </p>
         <a href={PROFILE_URL} target="_blank" rel="noreferrer" className={styles.progressLink}>
           <UserPlus size={16} aria-hidden="true" />
           Créer mon compte

@@ -177,18 +177,18 @@ function guessStatus({
     if (attempts.early) {
       return {
         tone: 'miss',
-        text: 'Trop tôt : l’extrait n’a pas commencé. Entrée dès qu’il démarre.',
+        text: 'Trop tôt',
       }
     }
     const left = target.attemptsLeft
     if (left <= 0) {
-      return { tone: 'out', text: 'Plus d’essai : la réponse arrive à la fin du chrono.' }
+      return { tone: 'out', text: 'Plus d’essai' }
     }
     if (missed) return { tone: 'miss', text: `Pas ça. Encore ${essais(left)}.` }
     return { tone: 'info', text: `Entrée pour proposer · ${essais(left)}` }
   }
   if (saveStatus === 'saved') {
-    return { tone: 'saved', text: 'Réponse enregistrée, modifiable jusqu’à la fin du chrono.' }
+    return { tone: 'saved', text: 'Réponse enregistrée' }
   }
   if (saveStatus === 'pending') return { tone: 'pending', text: 'Enregistrement…' }
   return { tone: 'info', text: '' }
@@ -495,7 +495,7 @@ export default function AnswerInput({
               {!isReveal && !attempts && saveStatus === 'saved' && (
                 <span
                   className={styles.checkIcon}
-                  title="Réponse enregistrée (modifiable jusqu’à la fin du temps)"
+                  title="Réponse enregistrée"
                   aria-hidden="true"
                   data-testid="answer-status-saved"
                 >

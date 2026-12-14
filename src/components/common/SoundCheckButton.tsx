@@ -30,7 +30,6 @@ export default function SoundCheckButton({
         setPlayed(true)
         if (roomCode) getSocket()?.emit('room:sound-check', { roomCode })
       }}
-      title="Joue deux secondes de son : si tu les entends, tu entendras les extraits"
     >
       {done ? <Check size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
       {done ? 'Son testé · rejouer' : 'Tester le son'}

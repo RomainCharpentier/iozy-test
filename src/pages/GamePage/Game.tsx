@@ -1543,7 +1543,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
         />
         {connectionLost && !showScore && (
           <div className={gameStyles.connectionBanner} role="status" data-testid="connection-lost">
-            Connexion perdue — reconnexion en cours… Ta réponse sera renvoyée automatiquement.
+            Connexion perdue · reconnexion…
           </div>
         )}
         <GameTopBar

@@ -130,9 +130,7 @@ export default function HomeMenu({
               <span className={styles.quickLabel}>
                 {isPreparing ? 'Préparation…' : 'Partie rapide'}
               </span>
-              <span className={styles.quickHint}>
-                {format.label} · le salon s’ouvre, prêt à partager
-              </span>
+              <span className={styles.quickHint}>{format.label}</span>
             </span>
             <Equalizer bars={5} className={styles.quickEq} />
           </button>

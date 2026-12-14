@@ -33,12 +33,7 @@ export default function PauseOverlay({
         <h2 id="pause-title" className={styles.title}>
           {screenLost ? 'L’écran du salon s’est coupé' : 'Pause'}
         </h2>
-        <p className={styles.detail}>
-          {screenLost
-            ? 'Le chrono est arrêté pour tout le monde. L’écran reprend sa place dès qu’il se reconnecte.'
-            : 'Le chrono est arrêté pour tout le monde.'}
-          {!isHost && ' L’hôte reprendra la partie.'}
-        </p>
+        {!isHost && <p className={styles.detail}>En attente de l’hôte…</p>}
         {isHost && (
           <div className={styles.actions}>
             {screenLost && (

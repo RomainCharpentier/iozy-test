@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom'
 import { CalendarHeart, ChevronRight, Trophy } from 'lucide-react'
 import SectionHeader from '@/components/common/SectionHeader'
 import EmptyState from '@/components/common/EmptyState'
-import { useAccount } from '@/lib/account/GameAccount'
 import {
   describeEveningSize,
   formatEveningDate,
@@ -26,7 +25,6 @@ export default function EveningsPage({
   embedded?: boolean
   limit?: number
 }) {
-  const account = useAccount()
   const [evenings, setEvenings] = useState<EveningSummary[] | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -46,9 +44,7 @@ export default function EveningsPage({
       ? 'Chargement de tes parties…'
       : evenings.length === 0
         ? undefined
-        : `${evenings.length} soirée${evenings.length > 1 ? 's' : ''} ${
-            account ? 'sur ton compte et cet appareil' : 'sur cet appareil'
-          }, gardées un an.`
+        : `${evenings.length} soirée${evenings.length > 1 ? 's' : ''}`
 
   return (
     <div className={styles.page}>

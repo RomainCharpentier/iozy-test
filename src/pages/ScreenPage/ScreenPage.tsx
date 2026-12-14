@@ -120,17 +120,11 @@ export default function ScreenPage() {
               {notice}
             </p>
           )}
-          <p className={styles.lead}>
-            Sur le téléphone de l’hôte, dans le salon, touche « Relier une télé » et saisis ce code
-          </p>
+          <p className={styles.lead}>Relier une télé</p>
           <p className={styles.code} data-testid="screen-code" aria-live="polite">
             {code ? code.code.split('').join(' ') : '· · · ·'}
           </p>
-          {minutes !== null && (
-            <p className={styles.detail}>
-              Valable encore {minutes} min, un nouveau code viendra tout seul.
-            </p>
-          )}
+          {minutes !== null && <p className={styles.detail}>Valable {minutes} min</p>}
           {error && <p className={styles.detail}>{error}</p>}
         </div>
       </main>
