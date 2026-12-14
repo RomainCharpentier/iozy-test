@@ -67,11 +67,13 @@ function sameOrder(a, b) {
  * - `previous` (questions de la partie précédente) : on évite autant que possible
  *   de les reprendre. S'il faut en réutiliser (pool trop petit), on complète avec
  *   elles, et si la sélection est identique on garantit au moins un nouvel ordre.
+ * - `avoid` (parties plus anciennes de la soirée, la plus ancienne d'abord) : évitées comme
+ *   `previous` ; s'il faut resservir, les extraits joués il y a le plus longtemps d'abord.
  * - `priority(question)` (facultatif, D-02) : rang de tirage, le plus petit d'abord
  *   (difficulté demandée, puis extraits pas encore classés, puis les autres). À rang égal,
  *   les questions non jouées passent d'abord. Sans `priority`, tirage inchangé.
  */
-export function drawQuestions(pool, count, { previous = [], random = Math.random, priority = null } = {}) {
+export function drawQuestions(pool, count, { previous = [], avoid = [], random = Math.random, priority = null } = {}) {
   const unique = dedupeQuestions(pool);
   if (unique.length === 0) return [];
 
@@ -80,17 +82,22 @@ export function drawQuestions(pool, count, { previous = [], random = Math.random
     : unique.length;
   const size = Math.min(unique.length, Math.max(1, requested));
 
-  const previousKeys = new Set((previous || []).flatMap(questionKeys));
-  const isPrevious = question => questionKeys(question).some(key => previousKeys.has(key));
-  const fresh = unique.filter(question => !isPrevious(question));
-  const reused = unique.filter(isPrevious);
+  // Âge de chaque extrait déjà joué : numéro de la dernière partie où il est sorti
+  const games = [...(avoid || []), previous || []];
+  const playedIn = new Map();
+  games.forEach((game, age) => (game || []).flatMap(questionKeys).forEach(key => playedIn.set(key, age)));
+  const ageOf = question => Math.max(-1, ...questionKeys(question).map(key => playedIn.get(key) ?? -1));
+  const fresh = unique.filter(question => ageOf(question) < 0);
+  const reused = unique.filter(question => ageOf(question) >= 0);
+  // Mélangés, puis les plus anciens d'abord (tri stable : l'aléa reste à âge égal)
+  const oldestFirst = questions => shuffle(questions, random).sort((a, b) => ageOf(a) - ageOf(b));
 
-  // Priorité aux questions non jouées, complétées si besoin par des questions déjà jouées ;
+  // Priorité aux questions non jouées, complétées si besoin par les plus anciennes ;
   // avec `priority`, rang par rang
   const ranks = priority ? [...new Set(unique.map(priority))].sort((a, b) => a - b) : [null];
   const ordered = ranks.flatMap(rank => {
     const inRank = question => rank === null || priority(question) === rank;
-    return [...shuffle(fresh.filter(inRank), random), ...shuffle(reused.filter(inRank), random)];
+    return [...shuffle(fresh.filter(inRank), random), ...oldestFirst(reused.filter(inRank))];
   });
   const selection = ordered.slice(0, size);
 

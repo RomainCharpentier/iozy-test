@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
-import { startGame, checkAnswer, nextQuestion, voteSkip, restartGame } from './game.js'
+import { startGame, checkAnswer, nextQuestion, voteSkip, restartGame, restartGameWithCategories } from './game.js'
 import { createRoom, addPlayer } from './room.js'
 
 // Question sans la fraction de départ aléatoire tirée à chaque partie
@@ -144,5 +144,42 @@ describe('Départ aléatoire des extraits', () => {
     const second = room.questions.map((q) => q.startFraction)
     assert.ok(second.every((f) => typeof f === 'number' && f >= 0 && f < 1))
     assert.notDeepStrictEqual(second, first)
+  })
+})
+
+describe('Soirée sans redite', () => {
+  const pool = Array.from({ length: 30 }, (_, i) => ({ id: `e${i}`, answer: `E${i}` }))
+  const keys = room => room.questions.map(q => q.id)
+
+  test('trois parties de 10 dans 30 extraits : aucun extrait ne revient', () => {
+    for (let run = 0; run < 20; run++) {
+      const room = createRoom('ABC123', 'player1', 'socket1', 'Host', ['films'], 20)
+      startGame(room, pool, 20, 10)
+      const first = keys(room)
+      restartGame(room)
+      const second = keys(room)
+      restartGameWithCategories(room, pool, ['films'], 20, 10)
+      const third = keys(room)
+      assert.strictEqual(new Set([...first, ...second, ...third]).size, 30)
+    }
+  })
+
+  test('un nouveau « Lancer » dans le même salon garde la mémoire de la soirée', () => {
+    const room = createRoom('ABC123', 'player1', 'socket1', 'Host', ['films'], 20)
+    startGame(room, pool, 20, 15)
+    const first = keys(room)
+    startGame(room, pool, 20, 15)
+    assert.strictEqual(new Set([...first, ...keys(room)]).size, 30)
+  })
+
+  test('banque épuisée : on rejoue d’abord les extraits les plus anciens', () => {
+    const small = pool.slice(0, 20)
+    const room = createRoom('ABC123', 'player1', 'socket1', 'Host', ['films'], 20)
+    startGame(room, small, 20, 10)
+    const first = keys(room)
+    restartGame(room)
+    restartGame(room)
+    // Les 20 ont été joués : la troisième partie reprend ceux de la première
+    assert.deepStrictEqual(keys(room).sort(), [...first].sort())
   })
 })

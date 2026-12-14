@@ -59,6 +59,20 @@ describe('dedupeQuestions', () => {
 })
 
 describe('drawQuestions', () => {
+  test('avoid : écarte les extraits déjà joués dans la soirée tant qu’il en reste de neufs', () => {
+    const pool = pool14()
+    const old = pool.slice(0, 5)
+    const recent = pool.slice(5, 10)
+    for (let i = 0; i < 20; i++) {
+      const result = drawQuestions(pool, 4, { avoid: [old, recent] })
+      assert.deepStrictEqual(ids(result).sort(), ['q10', 'q11', 'q12', 'q13'])
+      // Plus que de neufs : on complète avec les plus anciens
+      const more = drawQuestions(pool, 6, { avoid: [old, recent] })
+      assert.deepStrictEqual(more.filter(x => !pool.slice(10).includes(x)).length, 2)
+      assert.ok(more.every(x => !recent.includes(x)))
+    }
+  })
+
   test('respecte le nombre demandé, sans doublon, sans muter le pool', () => {
     const pool = pool14()
     const copy = structuredClone(pool)

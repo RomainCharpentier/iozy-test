@@ -51,11 +51,26 @@ function drawPriority(room) {
     return ranks ? question => rankOf(ranks, questionKey(question)) : null;
 }
 
-function setQuestionPool(room, questions, questionCount, previous = []) {
+// Parties gardées en mémoire par un salon pour éviter les redites (largement assez pour une soirée)
+const PLAYED_GAMES_MAX = 30;
+
+/**
+ * Tirage d'une nouvelle partie de la soirée : la partie qui vient d'être jouée rejoint
+ * `room.playedGames`, et le tirage évite tous les extraits de la soirée tant qu'il en reste
+ * de neufs (les plus anciens reviennent d'abord).
+ */
+function drawForEvening(room, pool, count) {
+    const played = room.playedGames ?? (room.playedGames = []);
+    if (room.questions?.length) played.push(room.questions);
+    if (played.length > PLAYED_GAMES_MAX) played.splice(0, played.length - PLAYED_GAMES_MAX);
+    return drawQuestions(pool, count, { avoid: played.slice(0, -1), previous: played.at(-1) ?? [], priority: drawPriority(room) });
+}
+
+function setQuestionPool(room, questions, questionCount) {
     const pool = dedupeQuestions(questions);
     room.questionPool = pool;
     resetGameMemory(room);
-    const selection = questionCount == null ? pool : drawQuestions(pool, questionCount, { previous, priority: drawPriority(room) });
+    const selection = questionCount == null ? pool : drawForEvening(room, pool, questionCount);
     // Nouveau point de départ aléatoire pour chaque question, à chaque partie
     room.questions = withVariants(withStartFractions(selection), room.rules);
     room.questionCount = room.questions.length;
@@ -98,8 +113,8 @@ export function startGame(room, questions, defaultTimeLimit, questionCount = nul
 export function restartGameWithCategories(room, questions, categories, defaultTimeLimit, questionCount = null) {
     if (!room) return null;
 
-    // Comme « Rejouer » : on évite autant que possible les questions de la partie précédente
-    setQuestionPool(room, questions, questionCount, room.questions || []);
+    // Comme « Rejouer » : on évite autant que possible les extraits déjà joués dans la soirée
+    setQuestionPool(room, questions, questionCount);
     room.categories = categories;
     room.currentQuestionIndex = 0;
     room.gameState = 'playing';
@@ -132,7 +147,7 @@ export function restartGameWithCategories(room, questions, categories, defaultTi
 
 /**
  * Relance une partie dans les mêmes catégories, avec un nouveau tirage :
- * même nombre de questions, en évitant autant que possible celles de la partie précédente,
+ * même nombre de questions, en évitant autant que possible celles déjà jouées dans la soirée,
  * et au minimum dans un nouvel ordre.
  */
 export function restartGame(room) {
@@ -142,7 +157,7 @@ export function restartGame(room) {
     if (room.questions && room.questions.length > 0) {
         const pool = room.questionPool && room.questionPool.length > 0 ? room.questionPool : room.questions;
         const count = room.questionCount || room.questions.length;
-        room.questions = withVariants(withStartFractions(drawQuestions(pool, count, { previous: room.questions, priority: drawPriority(room) })), room.rules);
+        room.questions = withVariants(withStartFractions(drawForEvening(room, pool, count)), room.rules);
     }
 
     room.currentQuestionIndex = 0;
