@@ -4,6 +4,15 @@ import { API_BASE_URL } from '@/api/client'
  */
 
 /**
+ * Erreurs du lecteur YouTube qui disent que le lien est cassé : 2 (identifiant invalide),
+ * 100 (vidéo supprimée ou privée), 101 et 150 (intégration refusée). Les autres (5 : lecture
+ * impossible sur cet appareil) ne disent rien de l'extrait et ne se signalent pas (A-08).
+ */
+export function isBrokenLinkError(code: number): boolean {
+  return code === 2 || code === 100 || code === 101 || code === 150
+}
+
+/**
  * Vérifie si une chaîne est un format URL valide
  * @param url La chaîne à vérifier
  * @returns true si c'est un format URL valide

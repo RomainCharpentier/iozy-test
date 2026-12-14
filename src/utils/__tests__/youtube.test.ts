@@ -8,9 +8,15 @@ import {
   getYouTubeThumbnailUrl,
   getYouTubeThumbnailFromUrl,
   extractYouTubeStartTime,
+  isBrokenLinkError,
 } from '@/utils/youtube'
 
 describe('YouTube utilities', () => {
+  it('ne signale que les erreurs de lien cassé, pas une lecture ratée sur l’appareil', () => {
+    expect([2, 100, 101, 150].every(isBrokenLinkError)).toBe(true)
+    expect([5, 153, 0].some(isBrokenLinkError)).toBe(false)
+  })
+
   describe('isValidUrlFormat', () => {
     it('should validate correct URLs', () => {
       expect(isValidUrlFormat('https://example.com')).toBe(true)

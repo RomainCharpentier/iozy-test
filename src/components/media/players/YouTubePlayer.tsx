@@ -1,6 +1,6 @@
 import styles from '@/components/media/MediaPlayer.module.scss'
 import { useEffect, useRef, useState } from 'react'
-import { extractYouTubeId } from '@/utils/youtube'
+import { extractYouTubeId, isBrokenLinkError } from '@/utils/youtube'
 import { pickPlayableStart, normalizeStartTime } from '@/utils/timecode'
 import { forceGenericIframeTitle, guardIframeTitle } from '@/utils/iframeTitle'
 import Soundwave from '@/components/media/Soundwave'
@@ -191,7 +191,8 @@ export default function YouTubePlayer({
         onError: (event: YT.OnErrorEvent) => {
           console.error('YouTube Player Error:', event.data)
           setPlaybackError(true)
-          callbacksRef.current.onMediaError?.(Number(event.data))
+          const code = Number(event.data)
+          if (isBrokenLinkError(code)) callbacksRef.current.onMediaError?.(code)
           // Même en cas d'erreur, signaler que le média est "prêt" pour ne pas bloquer
           callbacksRef.current.onMediaReady?.()
         },
