@@ -1874,12 +1874,16 @@
       "duration": 82
     },
     {
-      "id": "https://www.youtube.com/watch?v=exQIatKQyQk",
+      "id": "53a7ffe0-8441-4f23-9a9e-0f7487de6933",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=exQIatKQyQk",
+      "mediaUrl": "https://www.youtube.com/watch?v=Swigi7tgqOM",
       "answer": "Zelda",
-      "duration": 90
+      "hint": "Nintendo",
+      "aliases": [
+        "The Legend of Zelda"
+      ],
+      "duration": 250
     },
     {
       "id": "https://www.youtube.com/watch?v=NdJQopRuH1E",
