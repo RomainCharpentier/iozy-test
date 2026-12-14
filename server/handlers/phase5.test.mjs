@@ -166,23 +166,28 @@ describe('Contrôle des liens (REST et tâche)', () => {
     });
   });
 
-  test('POST /api/links/check : une requête par vidéo, morts enregistrés, inconnus ignorés', async () => {
+  test('POST /api/links/check : une requête par vidéo, morts enregistrés, illisibles signalés, inconnus ignorés', async () => {
     const calls = [];
     const linkFetch = async url => {
       calls.push(String(url));
       if (url.includes('aaaaaaaaaaa')) return { status: 404 };
       if (url.includes('ccccccccccc')) return { status: 503 };
-      return { status: 200 };
+      if (url.startsWith('https://www.youtube.com/watch?v=bbbbbbbbbbb')) {
+        return { status: 200, text: async () => '{"playabilityStatus":{"status":"UNPLAYABLE","reason":"Vidéo non disponible"}}' };
+      }
+      return { status: 200, text: async () => '{"playabilityStatus":{"status":"OK"}}' };
     };
     await withApps(async ({ editor, player }) => {
       assert.strictEqual((await player('POST', '/api/links/check')).status, 401);
       const response = await editor('POST', '/api/links/check');
       assert.strictEqual(response.status, 200);
-      assert.deepStrictEqual(await response.json(), { checked: 4, dead: 1 });
-      // q4 et q5 : la même vidéo, une seule requête
-      assert.strictEqual(calls.length, 4);
+      assert.deepStrictEqual(await response.json(), { checked: 4, dead: 1, unplayable: 1 });
+      // q4 et q5 : la même vidéo, une seule requête oEmbed ; la page n'est lue qu'après un 200
+      assert.strictEqual(calls.filter(u => u.includes('oembed')).length, 4);
+      assert.strictEqual(calls.filter(u => u.startsWith('https://www.youtube.com/watch')).length, 2);
       const checks = await readJson(process.env.LINK_CHECKS_FILE);
       assert.strictEqual(checks.q1.status, 'dead');
+      assert.strictEqual(checks.q2.status, 'reported');
       assert.strictEqual(checks.q4.status, 'ok');
       assert.strictEqual(checks.q5.status, 'ok');
       assert.strictEqual(checks.q3, undefined);
@@ -199,7 +204,7 @@ describe('Contrôle des liens (REST et tâche)', () => {
       assert.strictEqual(second.status, 409);
       assert.deepStrictEqual(await second.json(), { error: 'Une vérification est déjà en cours.' });
       release();
-      assert.deepStrictEqual(await first, { checked: 4, dead: 0 });
+      assert.deepStrictEqual(await first, { checked: 4, dead: 0, unplayable: 0 });
     });
   });
 

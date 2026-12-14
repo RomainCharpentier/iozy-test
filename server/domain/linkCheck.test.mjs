@@ -31,10 +31,26 @@ describe('Contrôle des liens - domaine', () => {
     assert.strictEqual(await checkYouTubeLink('dQw4w9WgXcQ', slow, { timeoutMs: 20 }), 'unknown');
   });
 
-  test('l’URL interrogée est celle d’oEmbed', async () => {
+  test('oEmbed d’abord, puis la page de la vidéo', async () => {
     const { fetchImpl, calls } = answering(200);
     await checkYouTubeLink('dQw4w9WgXcQ', fetchImpl);
-    assert.deepStrictEqual(calls, ['https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ&format=json']);
+    assert.deepStrictEqual(calls, [
+      'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ&format=json',
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+    ]);
+  });
+
+  test('oEmbed 200 mais page UNPLAYABLE → illisible ; page muette, 429 ou consentement → ok', async () => {
+    const page = (status, body) => async (url) =>
+      String(url).includes('oembed') ? { status: 200 } : { status, text: async () => body };
+    const unplayable = '{"playabilityStatus":{"status":"UNPLAYABLE","reason":"Vidéo non disponible"}}';
+    assert.strictEqual(await checkYouTubeLink('dQw4w9WgXcQ', page(200, unplayable)), 'unplayable');
+    assert.strictEqual(await checkYouTubeLink('dQw4w9WgXcQ', page(200, '{"playabilityStatus":{"status":"ERROR"}}')), 'unplayable');
+    assert.strictEqual(await checkYouTubeLink('dQw4w9WgXcQ', page(200, '{"playabilityStatus":{"status":"OK"}}')), 'ok');
+    // depuis un serveur, « prouve que tu n'es pas un robot » : rien n'est conclu
+    assert.strictEqual(await checkYouTubeLink('dQw4w9WgXcQ', page(200, '{"playabilityStatus":{"status":"LOGIN_REQUIRED"}}')), 'ok');
+    assert.strictEqual(await checkYouTubeLink('dQw4w9WgXcQ', page(200, '<html>consent.youtube.com</html>')), 'ok');
+    assert.strictEqual(await checkYouTubeLink('dQw4w9WgXcQ', page(429, unplayable)), 'ok');
   });
 
   test('identifiant de vidéo extrait des formes courantes', () => {

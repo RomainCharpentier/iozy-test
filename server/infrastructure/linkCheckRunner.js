@@ -45,6 +45,7 @@ async function checkAll({ fetchImpl, delayMs, sleep }) {
   const results = {};
   let checked = 0;
   let dead = 0;
+  let unplayable = 0;
   let first = true;
   for (const [videoId, keys] of keysByVideo) {
     if (!first) await sleep(delayMs);
@@ -54,10 +55,11 @@ async function checkAll({ fetchImpl, delayMs, sleep }) {
     if (status === 'unknown') continue;
     for (const key of keys) results[key] = status;
     if (status === 'dead') dead += keys.length;
+    if (status === 'unplayable') unplayable += keys.length;
   }
   if (Object.keys(results).length > 0) await applyCheckResults(results);
-  // checked : vidéos interrogées ; dead : extraits marqués morts
-  return { checked, dead };
+  // checked : vidéos interrogées ; dead : extraits marqués morts ; unplayable : signalés
+  return { checked, dead, unplayable };
 }
 
 /**
@@ -97,7 +99,8 @@ export function startLinkChecks({
   const run = () => {
     if (isLinkCheckRunning()) return;
     runLinkChecks({ fetchImpl })
-      .then(({ checked, dead }) => log.log(`🔗 Liens vérifiés : ${checked} vidéo(s), ${dead} extrait(s) mort(s)`))
+      .then(({ checked, dead, unplayable }) =>
+        log.log(`🔗 Liens vérifiés : ${checked} vidéo(s), ${dead} extrait(s) mort(s), ${unplayable} illisible(s)`))
       .catch(error => log.error('Contrôle des liens : échec', error?.message || error));
   };
   let interval = null;

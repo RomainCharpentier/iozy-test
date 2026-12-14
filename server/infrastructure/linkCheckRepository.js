@@ -32,9 +32,10 @@ export async function loadLinkChecks() {
 }
 
 /**
- * Enregistre les résultats d'une vérification : `{ [clé]: 'ok' | 'dead' }`.
- * 'dead' remplace tout ; 'ok' ne retire pas un signalement de joueur (l'éditeur
- * tranche), il remet seulement en état un extrait qui était mort.
+ * Enregistre les résultats d'une vérification : `{ [clé]: 'ok' | 'unplayable' | 'dead' }`.
+ * 'dead' remplace tout ; 'unplayable' signale l'extrait comme un joueur (encore tiré) ;
+ * 'ok' ne retire pas un signalement (l'éditeur tranche), il remet seulement en état
+ * un extrait qui était mort.
  */
 export function applyCheckResults(results, now = Date.now()) {
   return withWriteLock(async () => {
@@ -44,6 +45,8 @@ export function applyCheckResults(results, now = Date.now()) {
       const current = checks[key];
       if (status === 'dead') {
         checks[key] = { ...current, status: 'dead', checkedAt };
+      } else if (status === 'unplayable') {
+        checks[key] = { ...current, status: 'reported', checkedAt };
       } else if (status === 'ok') {
         checks[key] = current?.status === 'reported'
           ? { ...current, checkedAt }
