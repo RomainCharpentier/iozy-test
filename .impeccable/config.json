@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/pages/ProfilePage/ui/PackOpening.module.scss"
+        ],
+        "createdAt": "2026-12-09T11:41:05.959Z",
+        "reason": "src/CLAUDE.md: mythique = dégradé de la marque en background-clip ; brief du coordinateur: garder ce cas"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/pages/ProfilePage/ui/Wardrobe.module.scss"
+        ],
+        "createdAt": "2026-12-09T11:41:06.027Z",
+        "reason": "src/CLAUDE.md: mythique = dégradé de la marque en background-clip ; brief du coordinateur: garder ce cas"
+      }
+    ]
+  }
+}

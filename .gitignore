@@ -48,3 +48,6 @@ data/extract-stats.json
 data/accounts.json
 # Skins de l’atelier (/atelier-skins) : images et registre propres à chaque installation
 data/skins/
+
+# Cache de session du détecteur Impeccable (chemins locaux)
+.impeccable/hook.cache.json
