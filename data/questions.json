@@ -810,6 +810,129 @@
       "answer": "Twin Peaks",
       "hint": "Laura Palmer",
       "duration": 97
+    },
+    {
+      "id": "e01d2669-9192-4dc8-be1e-b768a65d1cc7",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=USOsp5yQhZY",
+      "answer": "Vikings",
+      "hint": "Fever Ray",
+      "duration": 231
+    },
+    {
+      "id": "99694e04-d67f-4ae3-9d65-03c4f4c315fb",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rYelEUVQ50g",
+      "answer": "Westworld",
+      "hint": "Ramin Djawadi",
+      "duration": 102
+    },
+    {
+      "id": "b1aad293-074a-4388-918a-5a7b712d6703",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QaBY9K2qK-o",
+      "answer": "Magnum",
+      "hint": "Mike Post",
+      "aliases": [
+        "Magnum P.I."
+      ],
+      "duration": 207
+    },
+    {
+      "id": "5bb4ba96-6f0b-4729-b757-e44d370db077",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3O9g5WN554A",
+      "answer": "L'Agence tous risques",
+      "hint": "Mike Post",
+      "aliases": [
+        "The A-Team"
+      ],
+      "duration": 82
+    },
+    {
+      "id": "e0f4f5bb-2abb-41d8-8d8e-6c82c5a81883",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lxhWxv_5bQ0",
+      "answer": "K2000",
+      "hint": "Stu Phillips",
+      "aliases": [
+        "Knight Rider"
+      ],
+      "duration": 80
+    },
+    {
+      "id": "11d12270-8816-4e53-9b52-060531123578",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PNbBDrceCy8",
+      "answer": "Les Experts",
+      "hint": "The Who",
+      "aliases": [
+        "CSI"
+      ],
+      "duration": 313
+    },
+    {
+      "id": "76c27bbf-2c79-4fcd-8ee2-f76066055b6f",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=w9_isl1jjHc",
+      "answer": "Orange Is the New Black",
+      "hint": "Regina Spektor",
+      "duration": 188
+    },
+    {
+      "id": "d680771b-1cac-465d-9840-0ad105d08154",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ChU_W9LfgZo",
+      "answer": "Succession",
+      "hint": "Nicholas Britell",
+      "duration": 122
+    },
+    {
+      "id": "47ac9e3e-82dc-41e4-8019-ee9ecad97338",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qgLvyFcRqPc",
+      "answer": "The White Lotus",
+      "hint": "Cristobal Tapia de Veer",
+      "duration": 79
+    },
+    {
+      "id": "532e9564-3053-4fef-930b-887095b686aa",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RWak0i_iqnM",
+      "answer": "Seinfeld",
+      "hint": "Jonathan Wolff",
+      "duration": 53
+    },
+    {
+      "id": "e46e1301-8361-4dd3-87cc-86cd6290d42b",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VORhdeTPXq0",
+      "answer": "Les Feux de l'amour",
+      "hint": "Barry De Vorzon",
+      "aliases": [
+        "The Young and the Restless"
+      ],
+      "duration": 182
+    },
+    {
+      "id": "3ad1e8a7-345d-4821-b371-1feac894355f",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=waMkFIzvDpE",
+      "answer": "The Witcher",
+      "hint": "Netflix",
+      "duration": 191
     }
   ],
   "animes": [
@@ -1855,6 +1978,187 @@
       "answer": "Mission impossible",
       "hint": "Lalo Schifrin",
       "duration": 267
+    },
+    {
+      "id": "e96561ce-fb4d-430b-a1bb-6a57c72ba8e2",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LaI5jYU-sPw",
+      "answer": "Le Parrain",
+      "hint": "Nino Rota",
+      "aliases": [
+        "The Godfather"
+      ],
+      "duration": 215
+    },
+    {
+      "id": "719fe565-244d-4116-8763-e44938c4bb00",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uda5h-JOy2o",
+      "answer": "E.T. l'extra-terrestre",
+      "hint": "John Williams",
+      "aliases": [
+        "E.T.",
+        "ET"
+      ],
+      "duration": 224
+    },
+    {
+      "id": "6c8990cf-9a7c-410d-846a-6ab9e819ba07",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ghxzLw2wRis",
+      "answer": "Gladiator",
+      "hint": "Hans Zimmer",
+      "duration": 254
+    },
+    {
+      "id": "8041e123-346b-4e6d-91a0-95308a11cf33",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c56t7upa8Bk",
+      "answer": "Inception",
+      "hint": "Hans Zimmer",
+      "duration": 276
+    },
+    {
+      "id": "4f5a78f2-1f6f-432f-b7b1-ffe54442e86d",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XNCQZ0wxphY",
+      "answer": "Avengers",
+      "hint": "Alan Silvestri",
+      "aliases": [
+        "The Avengers"
+      ],
+      "duration": 127
+    },
+    {
+      "id": "0d3696f0-29ad-4995-ae42-b8fd460b2324",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KwVbcjJYctM",
+      "answer": "Matrix",
+      "hint": "Rob Dougan",
+      "aliases": [
+        "The Matrix"
+      ],
+      "duration": 243
+    },
+    {
+      "id": "9f7bb1d6-f902-4a12-a01b-72aea9e1ef83",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ehu2PsWgl0A",
+      "answer": "Forrest Gump",
+      "hint": "Alan Silvestri",
+      "duration": 163
+    },
+    {
+      "id": "2b565acd-b4bf-47f5-9e55-8ab3f650a263",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cZAw8qxn0ZE",
+      "answer": "La La Land",
+      "hint": "Ryan Gosling",
+      "duration": 116
+    },
+    {
+      "id": "4328529a-887f-4b5e-8b87-ad602eaa30a7",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2Yq9Ebipbb8",
+      "answer": "Mary Poppins",
+      "hint": "Disney · 1964",
+      "duration": 129
+    },
+    {
+      "id": "d67a96ca-3eb6-4e05-aa4c-2d16d0ae415e",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BTPTKOoMX24",
+      "answer": "Toy Story",
+      "hint": "CharlElie Couture",
+      "duration": 128
+    },
+    {
+      "id": "ac25286c-3dc9-4453-a414-b6e34a599c56",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RR-IGipxXI8",
+      "answer": "Le Grand Bleu",
+      "hint": "Éric Serra",
+      "aliases": [
+        "The Big Blue"
+      ],
+      "duration": 291
+    },
+    {
+      "id": "c0a4ce5d-5e6d-4e0b-ba2b-dced2b6ca41d",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5LRwYKpV-6A",
+      "answer": "Intouchables",
+      "hint": "Ludovico Einaudi",
+      "aliases": [
+        "Les Intouchables"
+      ],
+      "duration": 281
+    },
+    {
+      "id": "9730d210-a6c8-4e3e-a138-383f06d2b5ce",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=66u3OPuiA1I",
+      "answer": "La Boum",
+      "hint": "Richard Sanderson",
+      "duration": 289
+    },
+    {
+      "id": "96ee22f0-3132-42df-907c-f1a11828cd94",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Lc1h4kfj4B4",
+      "answer": "Il était une fois dans l'Ouest",
+      "hint": "Ennio Morricone",
+      "aliases": [
+        "Once Upon a Time in the West"
+      ],
+      "duration": 187
+    },
+    {
+      "id": "1f30d6d9-90f8-47b9-971c-30c73e6032ff",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gSigplXJPh8",
+      "answer": "Le Livre de la jungle",
+      "hint": "Disney",
+      "aliases": [
+        "The Jungle Book"
+      ],
+      "duration": 282
+    },
+    {
+      "id": "88bbb524-1d0e-4760-b5b7-218bec47e3ad",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YTfpcJpa2-o",
+      "answer": "Les Choristes",
+      "hint": "Bruno Coulais",
+      "duration": 139
+    },
+    {
+      "id": "97f635b6-da3d-4fdc-a27c-eed4e52de8b8",
+      "category": "films",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CnQm2_cAZvo",
+      "answer": "Terminator 2",
+      "hint": "Brad Fiedel",
+      "aliases": [
+        "Terminator"
+      ],
+      "duration": 117
     }
   ],
   "jeux": [
@@ -2248,6 +2552,162 @@
       "answer": "Super Mario 64",
       "hint": "Nintendo 64",
       "duration": 176
+    },
+    {
+      "id": "fc141ac9-8538-4acc-a471-ea16763e1738",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EhgDibw7vB4",
+      "answer": "Super Smash Bros.",
+      "hint": "Nintendo",
+      "aliases": [
+        "Smash Bros"
+      ],
+      "duration": 229
+    },
+    {
+      "id": "96c21789-f8a8-4a54-84ea-ea2d4dc247d4",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QzG5QWcKTSc",
+      "answer": "Crash Bandicoot",
+      "hint": "PlayStation",
+      "duration": 49
+    },
+    {
+      "id": "67996150-a853-453f-96c5-5602937c1195",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wV-w6crl3-c",
+      "answer": "Rayman Legends",
+      "hint": "Ubisoft",
+      "aliases": [
+        "Rayman"
+      ],
+      "duration": 136
+    },
+    {
+      "id": "5ac3dd9e-91e0-4141-83a7-5f82d7c7505e",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UZbF6D1yakQ",
+      "answer": "Uncharted",
+      "hint": "PlayStation",
+      "duration": 107
+    },
+    {
+      "id": "b1749e9b-6390-40ce-a8ae-cf57512823d9",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jpyVfd8TyoI",
+      "answer": "God of War",
+      "hint": "PlayStation",
+      "duration": 248
+    },
+    {
+      "id": "26c759c3-5b72-40db-a94b-a424604f4a39",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Y2o8h0LUgU0",
+      "answer": "Age of Empires II",
+      "hint": "Microsoft",
+      "aliases": [
+        "Age of Empires"
+      ],
+      "duration": 108
+    },
+    {
+      "id": "e931458a-e6c1-4278-b78a-a542afa44705",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GYlpoteRT6o",
+      "answer": "Professeur Layton",
+      "hint": "Nintendo DS",
+      "aliases": [
+        "Professor Layton"
+      ],
+      "duration": 131
+    },
+    {
+      "id": "38349708-8c3f-4ca2-9807-e0c17072594c",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=18_hi9kugDs",
+      "answer": "Diablo II",
+      "hint": "Blizzard",
+      "aliases": [
+        "Diablo"
+      ],
+      "duration": 461
+    },
+    {
+      "id": "900a7e14-c35e-435b-a564-13ea0db75f69",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=A5zPmAKlPds",
+      "answer": "Super Mario Odyssey",
+      "hint": "Nintendo Switch",
+      "duration": 101
+    },
+    {
+      "id": "6aed7c26-f206-476b-9a18-f6ebceb96228",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ys4rkcMbtjY",
+      "answer": "Fall Guys",
+      "hint": "Mediatonic",
+      "duration": 197
+    },
+    {
+      "id": "881d59a0-903b-4a95-80b2-1324559d0637",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PwT2Ceiyt0Q",
+      "answer": "Ori and the Blind Forest",
+      "hint": "Gareth Coker",
+      "aliases": [
+        "Ori"
+      ],
+      "duration": 120
+    },
+    {
+      "id": "b21e849b-b91c-46a3-82f2-f7764a536171",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1rwAvUvvQzQ",
+      "answer": "Celeste",
+      "hint": "Lena Raine",
+      "duration": 579
+    },
+    {
+      "id": "baac5fc9-6772-43a8-a21a-505cd7eb8a5c",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Yco-B4BSaj4",
+      "answer": "Hades",
+      "hint": "Supergiant Games",
+      "duration": 179
+    },
+    {
+      "id": "3fb32c53-a5e6-4607-9c66-25a3bb1dea9b",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JYC8aINHFxc",
+      "answer": "Cyberpunk 2077",
+      "hint": "CD Projekt",
+      "aliases": [
+        "Cyberpunk"
+      ],
+      "duration": 154
+    },
+    {
+      "id": "24fd1df3-6561-4924-a2cd-6af0c1eb0fe7",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KBP1zYwBzOE",
+      "answer": "Elden Ring",
+      "hint": "FromSoftware",
+      "duration": 98
     }
   ]
 }
