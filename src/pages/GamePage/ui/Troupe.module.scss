@@ -170,6 +170,17 @@
   height: 8rem;
 }
 
+/* Télé en 720p : la troupe laisse sa place à l'extrait (ScreenPage) */
+@media (max-height: 800px) {
+  .troupe[data-size='large'] {
+    padding-top: 2.5rem;
+  }
+
+  .troupe[data-size='large'] .body {
+    height: 9rem;
+  }
+}
+
 /* Message du chat : la bulle prend l'accent, sur deux lignes au plus (le fil a le texte entier) */
 .bubble[data-tone='react'] {
   display: -webkit-box;
