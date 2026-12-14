@@ -74,6 +74,21 @@
   min-width: 0;
 }
 
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--tone-violet);
+}
+
 .fieldRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

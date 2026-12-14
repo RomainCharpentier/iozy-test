@@ -252,6 +252,14 @@ export function getYouTubeThumbnailFromUrl(url: string): string | null {
 /**
  * Interface pour les métadonnées YouTube
  */
+/**
+ * Vidéo sans image à deviner, d'après son titre (piste audio, paroles, visualiseur) :
+ * valeur de départ de « Image fixe » à l'import, que l'éditeur peut changer
+ */
+export function looksStill(title: string): boolean {
+  return /official audio|audio only|\(audio\)|\[audio\]|lyrics?\b|paroles|visuali[sz]er/i.test(title)
+}
+
 export interface YouTubeMetadata {
   title: string
   thumbnailUrl: string

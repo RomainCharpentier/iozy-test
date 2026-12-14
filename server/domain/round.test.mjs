@@ -34,6 +34,15 @@ describe('Manches spéciales (X-02)', () => {
     assert.strictEqual(withVariants(audio, classic('often', ['image', 'steps']), () => 0)[1].variant, undefined);
   });
 
+  test('une vidéo à l\'image fixe n\'a jamais la manche à l\'image, mais garde les paliers', () => {
+    const still = videos(6).map(q => ({ ...q, still: true }));
+    for (let i = 0; i < 50; i++) {
+      assert.ok(withVariants(still, classic('often', ['image']), Math.random).every(q => !q.variant));
+      assert.ok(withVariants(still, classic('often', ['image', 'steps']), Math.random).every(q => q.variant !== 'image'));
+    }
+    assert.strictEqual(withVariants(still, classic('often', ['image', 'steps']), () => 0)[1].variant, 'steps');
+  });
+
   test('règles reçues : fréquence et variantes inconnues écartées', () => {
     const rules = normalizeRules({ mode: 'classic', specials: 'parfois', variants: ['image', 'envers'] });
     assert.strictEqual(rules.specials, 'never');

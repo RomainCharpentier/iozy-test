@@ -156,6 +156,10 @@ function assertValidStartTime(question) {
       `aliases doit être une liste de ${ALIASES_MAX} textes au plus (${ALIAS_MAX_LENGTH} caractères)`
     );
   }
+  // Image fixe (pochette, paroles) : jamais de manche à l'image
+  if (question.still !== undefined && typeof question.still !== 'boolean') {
+    throw new InvalidQuestionsDataError('still doit être vrai ou faux');
+  }
   // Fin de l'extrait (choisie dans l'éditeur) : après le début, dans les mêmes bornes
   if (question.endTime !== undefined && !isValidEndTime(question.endTime, question.startTime)) {
     throw new InvalidQuestionsDataError(

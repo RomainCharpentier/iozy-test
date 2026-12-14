@@ -430,7 +430,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=MHi9mKq0slA",
       "answer": "Don't Stop Me Now",
       "hint": "Queen",
-      "duration": 211
+      "duration": 211,
+      "still": true
     }
   ],
   "series": [
@@ -448,7 +449,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=S8PNXgLhkT0",
       "answer": "Friends",
-      "duration": 187
+      "duration": 187,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=F1HNuAE9WdU",
@@ -473,7 +475,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=uyIVAm9PVrI",
       "answer": "The Office",
-      "duration": 32
+      "duration": 32,
+      "still": true
     },
     {
       "id": "81be7263-f0f0-438d-aa15-8eb9dc031855",
@@ -560,7 +563,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=XCBwM9vbSXc",
       "answer": "Kaamelott",
       "hint": "Arthur",
-      "duration": 91
+      "duration": 91,
+      "still": true
     },
     {
       "id": "be6eabe0-7384-4626-96f2-fb351707d203",
@@ -755,7 +759,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=asQNnQmOVCE",
       "answer": "Squid Game",
       "hint": "Netflix",
-      "duration": 152
+      "duration": 152,
+      "still": true
     },
     {
       "id": "9eaf320c-ced9-40a3-b206-23f4b539cef6",
@@ -818,7 +823,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=USOsp5yQhZY",
       "answer": "Vikings",
       "hint": "Fever Ray",
-      "duration": 231
+      "duration": 231,
+      "still": true
     },
     {
       "id": "99694e04-d67f-4ae3-9d65-03c4f4c315fb",
@@ -827,7 +833,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=rYelEUVQ50g",
       "answer": "Westworld",
       "hint": "Ramin Djawadi",
-      "duration": 102
+      "duration": 102,
+      "still": true
     },
     {
       "id": "b1aad293-074a-4388-918a-5a7b712d6703",
@@ -839,7 +846,8 @@
       "aliases": [
         "Magnum P.I."
       ],
-      "duration": 207
+      "duration": 207,
+      "still": true
     },
     {
       "id": "5bb4ba96-6f0b-4729-b757-e44d370db077",
@@ -863,7 +871,8 @@
       "aliases": [
         "Knight Rider"
       ],
-      "duration": 80
+      "duration": 80,
+      "still": true
     },
     {
       "id": "11d12270-8816-4e53-9b52-060531123578",
@@ -884,7 +893,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=w9_isl1jjHc",
       "answer": "Orange Is the New Black",
       "hint": "Regina Spektor",
-      "duration": 188
+      "duration": 188,
+      "still": true
     },
     {
       "id": "d680771b-1cac-465d-9840-0ad105d08154",
@@ -893,7 +903,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ChU_W9LfgZo",
       "answer": "Succession",
       "hint": "Nicholas Britell",
-      "duration": 122
+      "duration": 122,
+      "still": true
     },
     {
       "id": "47ac9e3e-82dc-41e4-8019-ee9ecad97338",
@@ -902,7 +913,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=qgLvyFcRqPc",
       "answer": "The White Lotus",
       "hint": "Cristobal Tapia de Veer",
-      "duration": 79
+      "duration": 79,
+      "still": true
     },
     {
       "id": "532e9564-3053-4fef-930b-887095b686aa",
@@ -911,7 +923,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=RWak0i_iqnM",
       "answer": "Seinfeld",
       "hint": "Jonathan Wolff",
-      "duration": 53
+      "duration": 53,
+      "still": true
     },
     {
       "id": "e46e1301-8361-4dd3-87cc-86cd6290d42b",
@@ -923,7 +936,8 @@
       "aliases": [
         "The Young and the Restless"
       ],
-      "duration": 182
+      "duration": 182,
+      "still": true
     },
     {
       "id": "3ad1e8a7-345d-4821-b371-1feac894355f",
@@ -932,7 +946,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=waMkFIzvDpE",
       "answer": "The Witcher",
       "hint": "Netflix",
-      "duration": 191
+      "duration": 191,
+      "still": true
     }
   ],
   "animes": [
@@ -969,7 +984,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=IHhNTt3oxtY",
       "answer": "One Piece",
       "hint": "Pirates",
-      "duration": 240
+      "duration": 240,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=qQmTdijhjD4",
@@ -985,7 +1001,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EtGhFQ88mjc",
       "answer": "Death Note",
-      "duration": 229
+      "duration": 229,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=JuYeHPFR3f0",
@@ -1223,7 +1240,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ZGM90Bo3zH0",
       "answer": "Steins;Gate",
       "hint": "Kanako Itō",
-      "duration": 257
+      "duration": 257,
+      "still": true
     },
     {
       "id": "b23f1061-aa37-4b66-8e53-59c7f59af4f5",
@@ -1361,7 +1379,8 @@
       "aliases": [
         "Yakusoku no Neverland"
       ],
-      "duration": 90
+      "duration": 90,
+      "still": true
     },
     {
       "id": "0b25008a-f257-40a8-973c-4a0ce0e8e434",
@@ -1382,7 +1401,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=q6rj0VSGHwg",
       "answer": "Gintama",
       "hint": "Tommy heavenly6",
-      "duration": 273
+      "duration": 273,
+      "still": true
     },
     {
       "id": "f04c39ea-2df7-4b44-89bd-21ad27a7a563",
@@ -1514,7 +1534,8 @@
       "aliases": [
         "Ao no Exorcist"
       ],
-      "duration": 259
+      "duration": 259,
+      "still": true
     },
     {
       "id": "d1d5d3e6-0f3d-4784-94dd-91a138b06fd1",
@@ -1590,7 +1611,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_D0ZQPqeJkk",
       "answer": "Star Wars",
-      "duration": 351
+      "duration": 351,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=-NqaupGcCpw",
@@ -1606,7 +1628,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wtHra9tFISY",
       "answer": "Harry Potter",
-      "duration": 309
+      "duration": 309,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=yRh-dzrI4Z4",
@@ -1614,7 +1637,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=yRh-dzrI4Z4",
       "answer": "Pirates des Caraïbes",
-      "duration": 884
+      "duration": 884,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=GibiNy4d4gc",
@@ -1846,7 +1870,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=bC77czRbjd0",
       "answer": "Indiana Jones",
       "hint": "John Williams",
-      "duration": 306
+      "duration": 306,
+      "still": true
     },
     {
       "id": "f98ee662-9cb0-48ca-af1e-04e6c33dcc41",
@@ -1873,7 +1898,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=1hLIXrlpRe8",
       "answer": "Pulp Fiction",
       "hint": "Dick Dale",
-      "duration": 137
+      "duration": 137,
+      "still": true
     },
     {
       "id": "1aa99716-0364-4df8-af61-dc3ba370b585",
@@ -1915,7 +1941,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=azRcFRhREUo",
       "answer": "Aladdin",
       "hint": "Disney",
-      "duration": 178
+      "duration": 178,
+      "still": true
     },
     {
       "id": "fd7a5b00-0336-41f3-bb9a-505bcf28f448",
@@ -1924,7 +1951,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=HV1CMDhemt0",
       "answer": "Interstellar",
       "hint": "Hans Zimmer",
-      "duration": 108
+      "duration": 108,
+      "still": true
     },
     {
       "id": "c2d2505a-54f8-4cc6-a81f-40dd8ed25c89",
@@ -1950,7 +1978,8 @@
         "Amélie Poulain",
         "Amélie"
       ],
-      "duration": 141
+      "duration": 141,
+      "still": true
     },
     {
       "id": "ffb6fef0-5fc1-4ecd-8967-35ef0d82a59e",
@@ -1989,7 +2018,8 @@
       "aliases": [
         "The Godfather"
       ],
-      "duration": 215
+      "duration": 215,
+      "still": true
     },
     {
       "id": "719fe565-244d-4116-8763-e44938c4bb00",
@@ -2002,7 +2032,8 @@
         "E.T.",
         "ET"
       ],
-      "duration": 224
+      "duration": 224,
+      "still": true
     },
     {
       "id": "6c8990cf-9a7c-410d-846a-6ab9e819ba07",
@@ -2011,7 +2042,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ghxzLw2wRis",
       "answer": "Gladiator",
       "hint": "Hans Zimmer",
-      "duration": 254
+      "duration": 254,
+      "still": true
     },
     {
       "id": "8041e123-346b-4e6d-91a0-95308a11cf33",
@@ -2020,7 +2052,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=c56t7upa8Bk",
       "answer": "Inception",
       "hint": "Hans Zimmer",
-      "duration": 276
+      "duration": 276,
+      "still": true
     },
     {
       "id": "4f5a78f2-1f6f-432f-b7b1-ffe54442e86d",
@@ -2044,7 +2077,8 @@
       "aliases": [
         "The Matrix"
       ],
-      "duration": 243
+      "duration": 243,
+      "still": true
     },
     {
       "id": "9f7bb1d6-f902-4a12-a01b-72aea9e1ef83",
@@ -2053,7 +2087,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ehu2PsWgl0A",
       "answer": "Forrest Gump",
       "hint": "Alan Silvestri",
-      "duration": 163
+      "duration": 163,
+      "still": true
     },
     {
       "id": "2b565acd-b4bf-47f5-9e55-8ab3f650a263",
@@ -2092,7 +2127,8 @@
       "aliases": [
         "The Big Blue"
       ],
-      "duration": 291
+      "duration": 291,
+      "still": true
     },
     {
       "id": "c0a4ce5d-5e6d-4e0b-ba2b-dced2b6ca41d",
@@ -2104,7 +2140,8 @@
       "aliases": [
         "Les Intouchables"
       ],
-      "duration": 281
+      "duration": 281,
+      "still": true
     },
     {
       "id": "9730d210-a6c8-4e3e-a138-383f06d2b5ce",
@@ -2137,7 +2174,8 @@
       "aliases": [
         "The Jungle Book"
       ],
-      "duration": 282
+      "duration": 282,
+      "still": true
     },
     {
       "id": "88bbb524-1d0e-4760-b5b7-218bec47e3ad",
@@ -2146,7 +2184,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YTfpcJpa2-o",
       "answer": "Les Choristes",
       "hint": "Bruno Coulais",
-      "duration": 139
+      "duration": 139,
+      "still": true
     },
     {
       "id": "97f635b6-da3d-4fdc-a27c-eed4e52de8b8",
@@ -2158,7 +2197,8 @@
       "aliases": [
         "Terminator"
       ],
-      "duration": 117
+      "duration": 117,
+      "still": true
     }
   ],
   "jeux": [
@@ -2168,7 +2208,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=NmCCQxVBfyM",
       "answer": "Tetris",
-      "duration": 84
+      "duration": 84,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=NTa6Xbzfq1U",
@@ -2176,7 +2217,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=NTa6Xbzfq1U",
       "answer": "Super Mario Bros.",
-      "duration": 82
+      "duration": 82,
+      "still": true
     },
     {
       "id": "53a7ffe0-8441-4f23-9a9e-0f7487de6933",
@@ -2197,7 +2239,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=NdJQopRuH1E",
       "answer": "Pokémon Rouge et Bleu",
       "hint": "Game Boy",
-      "duration": 115
+      "duration": 115,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=G-i8HYi1QH0",
@@ -2205,7 +2248,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=G-i8HYi1QH0",
       "answer": "Sonic",
-      "duration": 142
+      "duration": 142,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=aBkTkxKDduc",
@@ -2213,7 +2257,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=aBkTkxKDduc",
       "answer": "Minecraft",
-      "duration": 216
+      "duration": 216,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=8avMLHvLwRQ",
@@ -2242,7 +2287,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=KK3KXAECte4",
       "answer": "Undertale",
       "hint": "Toby Fox",
-      "duration": 161
+      "duration": 161,
+      "still": true
     },
     {
       "id": "e0f650d3-ac51-4368-b451-1c6d53d427ef",
@@ -2263,7 +2309,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=0jXTBAGv9ZQ",
       "answer": "Halo",
       "hint": "Master Chief",
-      "duration": 182
+      "duration": 182,
+      "still": true
     },
     {
       "id": "c9853a69-b2d8-4f5b-af68-144352e15962",
@@ -2275,7 +2322,8 @@
       "aliases": [
         "Street Fighter"
       ],
-      "duration": 168
+      "duration": 168,
+      "still": true
     },
     {
       "id": "035c5196-ce5e-4c5d-8ca6-84503e4251ec",
@@ -2284,7 +2332,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YWkbfwTN46Y",
       "answer": "Mario Kart",
       "hint": "Nintendo",
-      "duration": 262
+      "duration": 262,
+      "still": true
     },
     {
       "id": "23d479f5-e38f-4e93-8921-a107761e4e2f",
@@ -2320,7 +2369,8 @@
       "aliases": [
         "The Witcher"
       ],
-      "duration": 190
+      "duration": 190,
+      "still": true
     },
     {
       "id": "32421644-4407-4948-8d02-b663a3527382",
@@ -2329,7 +2379,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=o7oKN3IkO4M",
       "answer": "Among Us",
       "hint": "Imposteur",
-      "duration": 368
+      "duration": 368,
+      "still": true
     },
     {
       "id": "c195de13-76dc-4bf2-a379-c2b203386371",
@@ -2347,7 +2398,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=GqRmqV6qDB4",
       "answer": "Kingdom Hearts",
       "hint": "Utada Hikaru",
-      "duration": 276
+      "duration": 276,
+      "still": true
     },
     {
       "id": "93ad481a-78c8-475e-8789-7eec7891df68",
@@ -2356,7 +2408,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Y6ljFaKRTrI",
       "answer": "Portal",
       "hint": "GLaDOS",
-      "duration": 185
+      "duration": 185,
+      "still": true
     },
     {
       "id": "5971287a-3e6e-4d81-aa3d-7ff8a0026148",
@@ -2368,7 +2421,8 @@
       "aliases": [
         "Grand Theft Auto"
       ],
-      "duration": 98
+      "duration": 98,
+      "still": true
     },
     {
       "id": "24523da2-cf44-406c-b38b-8df44791245c",
@@ -2377,7 +2431,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=WWZ6wOo19WQ",
       "answer": "Metal Gear Solid",
       "hint": "Snake",
-      "duration": 393
+      "duration": 393,
+      "still": true
     },
     {
       "id": "1c87b31d-6be3-415d-8403-23c4b41f46ea",
@@ -2407,7 +2462,8 @@
       "aliases": [
         "Assassin's Creed"
       ],
-      "duration": 240
+      "duration": 240,
+      "still": true
     },
     {
       "id": "46318033-78d1-4c69-8309-c39c06a16907",
@@ -2425,7 +2481,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=fLvVKLkqRpU",
       "answer": "Spyro",
       "hint": "Dragon",
-      "duration": 194
+      "duration": 194,
+      "still": true
     },
     {
       "id": "1bac273c-6c01-4e4a-ad2f-3d7d93ea4183",
@@ -2434,7 +2491,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=PDanWcodhOQ",
       "answer": "Overwatch",
       "hint": "Blizzard",
-      "duration": 115
+      "duration": 115,
+      "still": true
     },
     {
       "id": "74197b2c-03c6-470f-90d8-62e32322d7b8",
@@ -2443,7 +2501,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=wMdxqyAjFNw",
       "answer": "Hollow Knight",
       "hint": "Christopher Larkin",
-      "duration": 181
+      "duration": 181,
+      "still": true
     },
     {
       "id": "29b1dbb2-5313-475c-b14c-7c7add0adde3",
@@ -2470,7 +2529,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Pt1pOY3_W64",
       "answer": "The Last of Us",
       "hint": "Gustavo Santaolalla",
-      "duration": 186
+      "duration": 186,
+      "still": true
     },
     {
       "id": "53ffc5c8-2a7f-40c4-8762-b480d8361c32",
@@ -2482,7 +2542,8 @@
       "aliases": [
         "Fallout 3"
       ],
-      "duration": 185
+      "duration": 185,
+      "still": true
     },
     {
       "id": "acfba6e8-20c4-4c8c-b299-4621bd003abf",
@@ -2491,7 +2552,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=btgi3TPL3AE",
       "answer": "Castlevania",
       "hint": "Konami",
-      "duration": 181
+      "duration": 181,
+      "still": true
     },
     {
       "id": "39d2b9ec-aca8-4323-af53-1ad18e1f68dd",
@@ -2503,7 +2565,8 @@
       "aliases": [
         "FFX"
       ],
-      "duration": 185
+      "duration": 185,
+      "still": true
     },
     {
       "id": "709a1e8d-f075-4317-ad59-c3670f4c1724",
@@ -2515,7 +2578,8 @@
       "aliases": [
         "The Sims"
       ],
-      "duration": 165
+      "duration": 165,
+      "still": true
     },
     {
       "id": "498ad7dd-bd8d-4318-98b6-3ae186a9ba54",
@@ -2524,7 +2588,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=DehK_Y0TUbE",
       "answer": "Angry Birds",
       "hint": "Rovio",
-      "duration": 69
+      "duration": 69,
+      "still": true
     },
     {
       "id": "376f9675-5cfd-426a-a5fd-cf19e0ac5833",
@@ -2542,7 +2607,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=2qvAxPqy2wA",
       "answer": "Wii Sports",
       "hint": "Nintendo",
-      "duration": 145
+      "duration": 145,
+      "still": true
     },
     {
       "id": "d1696a44-bc70-4adb-bfc7-f25cc901a866",
@@ -2551,7 +2617,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=bmP3UHXYi28",
       "answer": "Super Mario 64",
       "hint": "Nintendo 64",
-      "duration": 176
+      "duration": 176,
+      "still": true
     },
     {
       "id": "fc141ac9-8538-4acc-a471-ea16763e1738",
@@ -2563,7 +2630,8 @@
       "aliases": [
         "Smash Bros"
       ],
-      "duration": 229
+      "duration": 229,
+      "still": true
     },
     {
       "id": "96c21789-f8a8-4a54-84ea-ea2d4dc247d4",
@@ -2572,7 +2640,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=QzG5QWcKTSc",
       "answer": "Crash Bandicoot",
       "hint": "PlayStation",
-      "duration": 49
+      "duration": 49,
+      "still": true
     },
     {
       "id": "67996150-a853-453f-96c5-5602937c1195",
@@ -2593,7 +2662,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=UZbF6D1yakQ",
       "answer": "Uncharted",
       "hint": "PlayStation",
-      "duration": 107
+      "duration": 107,
+      "still": true
     },
     {
       "id": "b1749e9b-6390-40ce-a8ae-cf57512823d9",
@@ -2602,7 +2672,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=jpyVfd8TyoI",
       "answer": "God of War",
       "hint": "PlayStation",
-      "duration": 248
+      "duration": 248,
+      "still": true
     },
     {
       "id": "26c759c3-5b72-40db-a94b-a424604f4a39",
@@ -2614,7 +2685,8 @@
       "aliases": [
         "Age of Empires"
       ],
-      "duration": 108
+      "duration": 108,
+      "still": true
     },
     {
       "id": "e931458a-e6c1-4278-b78a-a542afa44705",
@@ -2626,7 +2698,8 @@
       "aliases": [
         "Professor Layton"
       ],
-      "duration": 131
+      "duration": 131,
+      "still": true
     },
     {
       "id": "38349708-8c3f-4ca2-9807-e0c17072594c",
@@ -2638,7 +2711,8 @@
       "aliases": [
         "Diablo"
       ],
-      "duration": 461
+      "duration": 461,
+      "still": true
     },
     {
       "id": "900a7e14-c35e-435b-a564-13ea0db75f69",
@@ -2656,7 +2730,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ys4rkcMbtjY",
       "answer": "Fall Guys",
       "hint": "Mediatonic",
-      "duration": 197
+      "duration": 197,
+      "still": true
     },
     {
       "id": "881d59a0-903b-4a95-80b2-1324559d0637",
@@ -2668,7 +2743,8 @@
       "aliases": [
         "Ori"
       ],
-      "duration": 120
+      "duration": 120,
+      "still": true
     },
     {
       "id": "b21e849b-b91c-46a3-82f2-f7764a536171",
@@ -2677,7 +2753,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=1rwAvUvvQzQ",
       "answer": "Celeste",
       "hint": "Lena Raine",
-      "duration": 579
+      "duration": 579,
+      "still": true
     },
     {
       "id": "baac5fc9-6772-43a8-a21a-505cd7eb8a5c",
@@ -2686,7 +2763,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Yco-B4BSaj4",
       "answer": "Hades",
       "hint": "Supergiant Games",
-      "duration": 179
+      "duration": 179,
+      "still": true
     },
     {
       "id": "3fb32c53-a5e6-4607-9c66-25a3bb1dea9b",
@@ -2698,7 +2776,8 @@
       "aliases": [
         "Cyberpunk"
       ],
-      "duration": 154
+      "duration": 154,
+      "still": true
     },
     {
       "id": "24fd1df3-6561-4924-a2cd-6af0c1eb0fe7",
@@ -2707,7 +2786,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=KBP1zYwBzOE",
       "answer": "Elden Ring",
       "hint": "FromSoftware",
-      "duration": 98
+      "duration": 98,
+      "still": true
     }
   ]
 }

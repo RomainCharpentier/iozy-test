@@ -62,10 +62,13 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
   };
 }
 
-/** Variantes jouables sur cette question : l'image et les paliers veulent une vidéo */
+/**
+ * Variantes jouables sur cette question : l'image et les paliers veulent une vidéo, et
+ * l'image une vidéo qui bouge (`still` : pochette fixe, paroles, rien à deviner à l'œil)
+ */
 function variantsFor(question, allowed) {
   const isVideo = question?.type === 'video' || question?.type === 'youtube';
-  return allowed.filter(v => v === 'flash' || isVideo);
+  return allowed.filter(v => v === 'flash' || (isVideo && !(v === 'image' && question.still === true)));
 }
 
 /**

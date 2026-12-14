@@ -25,6 +25,8 @@ export interface Question {
   variant?: 'steps' | 'image' | 'flash'
   /** Durée du média en secondes, relevée par l'éditeur : départ calculable avant la lecture */
   duration?: number
+  /** Image fixe (pochette, paroles) : jamais de manche à l'image (X-02) */
+  still?: boolean
   /**
    * Fin de l'extrait en secondes (entier > startTime), choisie dans l'éditeur : les départs
    * sont tirés entre `startTime` et « endTime − chrono ». Absent : jusqu'à la fin du média.

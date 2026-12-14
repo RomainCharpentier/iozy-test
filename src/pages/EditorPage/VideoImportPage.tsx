@@ -27,6 +27,7 @@ import {
   getYouTubeMetadata,
   extractYouTubeId,
   extractYouTubeStartTime,
+  looksStill,
 } from '@/utils/youtube'
 import {
   formatTimecode,
@@ -53,6 +54,7 @@ interface VideoWithAnswer {
   startTimeText: string // Début de l'extrait saisi en « mm:ss » ou en secondes
   endTimeText: string // Fin de l'extrait, même format ; vide = jusqu'à la fin de la vidéo
   duration?: number // Durée lue par le lecteur de l'éditeur (secondes)
+  still: boolean // Image fixe (pochette, paroles) : pas de manche à l'image
   selected: boolean
   /** Réponse proposée par l'aide en lot (A-10) : d'où elle vient, et si elle est sûre */
   proposal?: { source: string; sure: boolean }
@@ -179,6 +181,7 @@ export default function VideoImportPage() {
             startTimeText: formatTimecode(getQuestionStartTime(question)),
             endTimeText: isValidStartTime(question.endTime) ? formatTimecode(question.endTime) : '',
             duration: question.duration,
+            still: question.still === true,
             selected: true,
           },
         ])
@@ -248,6 +251,7 @@ export default function VideoImportPage() {
             ...video,
             answer: video.title,
             selected: true,
+            still: looksStill(video.title),
             hint: undefined,
             fields: {},
             guess: [],
@@ -299,6 +303,7 @@ export default function VideoImportPage() {
             // Vide : la suggestion la remplit dès qu'une catégorie est choisie
             answer: '',
             selected: true,
+            still: looksStill(metadata.title),
             hint: undefined,
             fields: {},
             guess: [],
@@ -565,6 +570,7 @@ export default function VideoImportPage() {
         fields: _oldFields,
         guess: _oldGuess,
         aliases: _oldAliases,
+        still: _oldStill,
         ...rest
       } = original
       const aliases = parseAliases(video.aliasesText, video.answer)
@@ -580,6 +586,7 @@ export default function VideoImportPage() {
         ...((video.duration ?? original.duration)
           ? { duration: (video.duration ?? original.duration) as number }
           : {}),
+        ...(video.still ? { still: true } : {}),
       }
       await QuestionService.updateQuestion(original.id || original.mediaUrl, updated)
       navigate('/editeur', { state: { updated: true } })
@@ -634,6 +641,7 @@ export default function VideoImportPage() {
             startTime: parseTimecode(video.startTimeText) ?? 0,
             ...(parseEndTime(video) ? { endTime: parseEndTime(video) as number } : {}),
             ...(video.duration ? { duration: video.duration } : {}),
+            ...(video.still ? { still: true } : {}),
           }
           newQuestions.push(await QuestionService.addQuestion(newQuestion))
         } catch (error) {
@@ -870,6 +878,15 @@ export default function VideoImportPage() {
             </span>
           </div>
         </div>
+
+        <label className={styles.toggle}>
+          <input
+            type="checkbox"
+            checked={video.still}
+            onChange={(e) => updateVideo(index, { still: e.target.checked })}
+          />
+          Image fixe
+        </label>
       </div>
     )
   }

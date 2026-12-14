@@ -9,9 +9,25 @@ import {
   getYouTubeThumbnailFromUrl,
   extractYouTubeStartTime,
   isBrokenLinkError,
+  looksStill,
 } from '@/utils/youtube'
 
 describe('YouTube utilities', () => {
+  it('devine une image fixe d’après le titre (audio, paroles, visualiseur)', () => {
+    for (const title of [
+      'Hans Zimmer - Time (Official Audio)',
+      'Queen - Don\'t Stop Me Now (Official Lyric Video)',
+      'One Piece OP 1 - We Are! Lyrics',
+      'Ludovico Einaudi - Einaudi: Fly (Official Visualiser)',
+      'Ce rêve bleu (De "Aladdin"/Audio Only)',
+    ]) {
+      expect(looksStill(title)).toBe(true)
+    }
+    for (const title of ['Michael Jackson - Billie Jean (Official Video)', 'Rayman Legends - Castle Rock']) {
+      expect(looksStill(title)).toBe(false)
+    }
+  })
+
   it('ne signale que les erreurs de lien cassé, pas une lecture ratée sur l’appareil', () => {
     expect([2, 100, 101, 150].every(isBrokenLinkError)).toBe(true)
     expect([5, 153, 0].some(isBrokenLinkError)).toBe(false)

@@ -34,6 +34,7 @@ vi.mock('@/utils/youtube', () => ({
   extractYouTubeId: () => null,
   getYouTubeMetadata: vi.fn().mockResolvedValue(null),
   extractYouTubeStartTime: () => null,
+  looksStill: () => false,
 }))
 
 vi.mock('sonner', () => ({
