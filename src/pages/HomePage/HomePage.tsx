@@ -99,7 +99,7 @@ export default function HomePage() {
         isPreparing={isPreparing}
         formatId={formatId}
         onFormatChange={changeFormat}
-        onQuickGame={() => ensureName('pour créer le salon', createRoom)}
+        onQuickGame={() => ensureName(createRoom)}
         aside={<PublicRooms />}
       />
       {sheet}

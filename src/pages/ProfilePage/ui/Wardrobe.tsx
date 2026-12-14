@@ -302,9 +302,12 @@ export default function Wardrobe({
           ))}
         </p>
         <p className={styles.oddsBody}>
-          Une pièce que tu as déjà est rendue en éclats : {progress.rules.shards.commune},{' '}
-          {progress.rules.shards.rare}, {progress.rules.shards.legendaire} ou{' '}
-          {progress.rules.shards.mythique} selon sa rareté.
+          <span>Doublon</span>
+          {(Object.keys(RARITY_NAMES) as Rarity[]).map((r) => (
+            <span key={r} className={styles.rarity} data-rarity={r}>
+              {RARITY_NAMES[r]} {progress.rules.shards[r]} éclats
+            </span>
+          ))}
         </p>
       </details>
     </div>

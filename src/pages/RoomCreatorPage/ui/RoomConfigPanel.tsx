@@ -432,11 +432,6 @@ export default function RoomConfigPanel({
                     label: c.label,
                     hint: c.hint,
                   }))}
-                  note={
-                    difficulty !== 'mixed'
-                      ? 'Selon les parties déjà jouées ; les extraits encore jamais joués complètent.'
-                      : null
-                  }
                 />
               )}
               {onTeamsChange && (
@@ -451,11 +446,6 @@ export default function RoomConfigPanel({
                     label: n === 0 ? 'Chacun pour soi' : `${n} équipes`,
                     testId: `teams-${n}`,
                   }))}
-                  note={
-                    teams > 0
-                      ? 'Chacun choisit son équipe. Sur chaque extrait, l’équipe marque la meilleure réponse de ses membres : être plus nombreux ne donne pas plus de points.'
-                      : null
-                  }
                 />
               )}
             </Group>
@@ -571,15 +561,9 @@ export default function RoomConfigPanel({
                       soundManager.playClick()
                       setRules({ hintAtStart: e.target.checked })
                     }}
-                    aria-describedby="room-hint-help"
                   />
                   Indice dès le début
                 </label>
-                <p id="room-hint-help" className={styles.help}>
-                  {rules.mode === 'speed'
-                    ? 'Sinon, l’indice apparaît à mi-chrono, et une réponse trouvée après vaut 60 points au plus.'
-                    : 'Sinon, l’indice apparaît à mi-chrono.'}
-                </p>
               </div>
               <label className={styles.toggle}>
                 <input
@@ -590,7 +574,7 @@ export default function RoomConfigPanel({
                     setRules({ typingHelp: e.target.checked })
                   }}
                 />
-                Aide à la saisie (suggestions dès 3 lettres)
+                Aide à la saisie
               </label>
             </Group>
           )}
@@ -617,13 +601,6 @@ export default function RoomConfigPanel({
                   },
                 ]}
               />
-              {isPublic && (
-                <p className={styles.help} data-testid="room-public-note">
-                  Ton salon apparaît sur l’accueil : n’importe qui peut entrer,{' '}
-                  {maxPlayers ?? PUBLIC_MAX_PLAYERS} joueurs au plus. Tu peux retirer un joueur à
-                  tout moment.
-                </p>
-              )}
               {onMaxPlayersChange && (
                 <div className={styles.subRow}>
                   <label className={styles.subLabel} htmlFor="room-places">
@@ -653,8 +630,7 @@ export default function RoomConfigPanel({
               )}
               {maxPlayers !== null && playerCount > maxPlayers && (
                 <p className={styles.help} data-testid="room-places-note">
-                  Il y a déjà {playerCount} joueurs : personne n’est renvoyé, mais plus personne
-                  n’entre.
+                  Complet : {playerCount} joueurs déjà là
                 </p>
               )}
               {onLateJoinChange && (
@@ -695,11 +671,6 @@ export default function RoomConfigPanel({
                     testId: 'host-animates',
                   },
                 ]}
-                note={
-                  hostPlays
-                    ? null
-                    : 'Tu ne marques pas de points : tu vois la réponse et tu pilotes.'
-                }
               />
             </Group>
           )}

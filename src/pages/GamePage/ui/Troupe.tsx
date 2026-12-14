@@ -112,6 +112,7 @@ export default function Troupe({
       className={styles.troupe}
       data-heads={headsOnly ? 'true' : undefined}
       data-size={size}
+      data-reveal={round.isRevealPhase ? 'true' : undefined}
       data-testid="troupe"
       aria-hidden="true"
     >

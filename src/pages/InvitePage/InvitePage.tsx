@@ -168,11 +168,7 @@ export default function InvitePage() {
         <div className={styles.avatars} aria-hidden="true">
           {/* La tête du chibi (P2-11), l'« Invité » sans compte */}
           {preview.players.slice(0, 3).map((p, i) => (
-            <PlayerAvatar
-              key={i}
-              className={styles.avatar}
-              look={p.look}
-            />
+            <PlayerAvatar key={i} className={styles.avatar} look={p.look} />
           ))}
           {preview.players.length > 3 && (
             <span className={`${styles.avatar} ${styles.avatarMore}`}>
@@ -208,16 +204,12 @@ export default function InvitePage() {
               {preview.questionIndex !== null && preview.totalQuestions
                 ? ` (extrait ${preview.questionIndex + 1} sur ${preview.totalQuestions})`
                 : ''}
-              . Tu entres dans la partie en cours, sans les points des extraits déjà joués.
             </li>
           )}
-          {preview.phase === 'finished' && (
-            <li>La partie vient de finir : tu seras là pour la suivante.</li>
-          )}
+          {preview.phase === 'finished' && <li>La partie vient de finir</li>}
           {lateClosed && !preview.full && (
             <li className={styles.playing} role="status" data-testid="invite-late-closed">
-              L’hôte n’accepte plus de nouveaux joueurs pendant cette partie. Reviens pour la
-              suivante.
+              Arrivées fermées pendant la partie
             </li>
           )}
           {preview.full && (

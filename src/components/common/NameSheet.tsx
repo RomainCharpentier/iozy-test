@@ -26,8 +26,6 @@ export function knownPlayerName(accountPseudo?: string | null): string {
 
 interface NameSheetProps {
   open: boolean
-  /** Ce que le nom va permettre : « pour créer le salon », « pour entrer dans le salon » */
-  purpose: string
   onSubmit: (name: string) => void
   onCancel: () => void
   /** Le bouton qui a ouvert la feuille : il reprend le focus à la fermeture (P2-3) */
@@ -38,13 +36,7 @@ interface NameSheetProps {
  * La feuille « Ton nom » (UX-01, E3) : demandée au premier geste qui en a besoin
  * (créer, rejoindre), jamais avant. Remplace l'ancienne porte `/username`.
  */
-export default function NameSheet({
-  open,
-  purpose,
-  onSubmit,
-  onCancel,
-  returnFocusRef,
-}: NameSheetProps) {
+export default function NameSheet({ open, onSubmit, onCancel, returnFocusRef }: NameSheetProps) {
   const [name, setName] = useState('')
   const [error, setError] = useState<string | null>(null)
 
@@ -83,7 +75,6 @@ export default function NameSheet({
             </Dialog.Close>
           </div>
           <Dialog.Description id="name-sheet-desc" className={styles.description}>
-            Il s’affiche aux autres joueurs, {purpose}. Il reste sur cet appareil.{' '}
             <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
               J’ai un compte
             </Link>
@@ -125,10 +116,6 @@ export default function NameSheet({
               />
               <div className={styles.characterText}>
                 <span className={styles.avatarLabel}>Avatar « Invité »</span>
-                <span className={styles.characterHint}>
-                  Le même pour tous les joueurs sans compte. Avec un compte, tu choisis ton avatar
-                  et tu débloques des pièces en jouant.
-                </span>
                 <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
                   Créer un compte
                 </Link>
@@ -145,21 +132,21 @@ export default function NameSheet({
 }
 
 /**
- * `ensureName(purpose, then)` : appelle `then(nom)` tout de suite si le nom est connu
+ * `ensureName(then)` : appelle `then(nom)` tout de suite si le nom est connu
  * (compte, réglages), sinon ouvre la feuille et l'appelle à la validation.
  * Rendre `sheet` dans la page.
  */
 export function useEnsureName(): {
-  ensureName: (purpose: string, then: (name: string) => void) => void
+  ensureName: (then: (name: string) => void) => void
   sheet: ReactNode
 } {
   const account = useAccount()
-  const [purpose, setPurpose] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
   const pendingRef = useRef<((name: string) => void) | null>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
 
   const ensureName = useCallback(
-    (nextPurpose: string, then: (name: string) => void) => {
+    (then: (name: string) => void) => {
       const known = knownPlayerName(account?.pseudo)
       if (known && !checkPlayerName(known)) {
         then(known)
@@ -167,24 +154,23 @@ export function useEnsureName(): {
       }
       pendingRef.current = then
       triggerRef.current = document.activeElement as HTMLElement | null
-      setPurpose(nextPurpose)
+      setOpen(true)
     },
     [account]
   )
 
   const sheet = (
     <NameSheet
-      open={purpose !== null}
-      purpose={purpose ?? ''}
+      open={open}
       returnFocusRef={triggerRef}
       onSubmit={(name) => {
-        setPurpose(null)
+        setOpen(false)
         const then = pendingRef.current
         pendingRef.current = null
         then?.(name)
       }}
       onCancel={() => {
-        setPurpose(null)
+        setOpen(false)
         pendingRef.current = null
       }}
     />

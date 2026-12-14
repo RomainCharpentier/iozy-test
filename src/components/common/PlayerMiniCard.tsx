@@ -135,10 +135,13 @@ export default function PlayerMiniCard({
                     <dt>victoires</dt>
                     <dd>{details.stats.wins}</dd>
                   </div>
-                  <div>
-                    <dt>record</dt>
-                    <dd>{details.stats.bestMs === null ? '—' : seconds(details.stats.bestMs)}</dd>
-                  </div>
+                  {/* Pas de record en Classique : la case n'apparaît qu'avec un temps */}
+                  {details.stats.bestMs !== null && (
+                    <div>
+                      <dt>record</dt>
+                      <dd>{seconds(details.stats.bestMs)}</dd>
+                    </div>
+                  )}
                 </dl>
                 {details.themes.length > 0 && (
                   <ul className={styles.themes} aria-label="Thèmes forts">

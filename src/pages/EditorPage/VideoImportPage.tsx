@@ -740,11 +740,9 @@ export default function VideoImportPage() {
           )
         })}
       </div>
-      {selectedCategories.length === 0 && (
+      {selectedCategories.length === 0 && isPlaylist && (
         <span className={styles.fieldHelp}>
-          {isPlaylist
-            ? 'Choisis au moins une catégorie pour pouvoir importer.'
-            : 'Choisis une catégorie : la réponse sera proposée automatiquement.'}
+          Choisis au moins une catégorie pour pouvoir importer.
         </span>
       )}
     </div>
@@ -977,13 +975,7 @@ export default function VideoImportPage() {
               <span id="youtube-url-error" className={styles.fieldError} role="alert">
                 {urlError}
               </span>
-            ) : (
-              videos.length === 0 && (
-                <span className={styles.fieldHelp}>
-                  Colle le lien : la vidéo se charge toute seule.
-                </span>
-              )
-            )}
+            ) : null}
           </section>
         )}
 

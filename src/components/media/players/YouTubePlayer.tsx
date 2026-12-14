@@ -45,9 +45,6 @@ function MediaUnavailable() {
     <div className={styles.mediaUnavailable} role="alert">
       <TriangleAlert size={28} aria-hidden="true" />
       <p>L’extrait ne peut pas être lu.</p>
-      <p className={styles.mediaUnavailableHint}>
-        Tu peux quand même répondre, ou passer l’extrait.
-      </p>
     </div>
   )
 }

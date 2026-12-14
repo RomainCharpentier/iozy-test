@@ -155,19 +155,44 @@
     font-size: 1.75rem;
   }
 
+  /* Une bulle ne déborde pas sur la colonne voisine : deux lignes plutôt qu'un chevauchement */
   .bubble {
-    max-width: 18rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    width: max-content;
+    max-width: calc(100% + 1.5rem);
     padding: 0.3rem 0.9rem;
     font-size: 1.6rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
+}
+
+/* Révélation sur la télé : les personnages rapetissent, la vidéo prend la place */
+.troupe[data-size='large'][data-reveal]:not([data-heads]) .body {
+  height: 10rem;
 }
 
 .troupe[data-size='large']:not([data-heads]) .bubble {
   bottom: calc(100% - 2.5rem);
 }
 
-.troupe[data-size='large'][data-heads] .body {
-  height: 8rem;
+.troupe[data-size='large'][data-heads] {
+  /* Plusieurs rangées : la bulle d'une rangée ne couvre pas les noms de celle du dessus */
+  row-gap: 2.75rem;
+
+  .body {
+    height: 8rem;
+  }
+
+  .bubble {
+    -webkit-line-clamp: 1;
+  }
+}
+
+.troupe[data-size='large'][data-heads][data-reveal] .body {
+  height: 6rem;
 }
 
 /* Télé en 720p : la troupe laisse sa place à l'extrait (ScreenPage) */
@@ -178,6 +203,14 @@
 
   .troupe[data-size='large'] .body {
     height: 9rem;
+  }
+
+  .troupe[data-size='large'][data-reveal]:not([data-heads]) .body {
+    height: 7rem;
+  }
+
+  .troupe[data-size='large'][data-heads] .body {
+    height: 4.5rem;
   }
 }
 

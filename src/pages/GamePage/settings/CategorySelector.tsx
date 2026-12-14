@@ -78,9 +78,7 @@ export default function CategorySelector({ onStartGame }: CategorySelectorProps)
     ? 'Chargement des thèmes…'
     : categories.length === 0
       ? "Aucun thème ne contient de question pour l'instant."
-      : count === 0
-        ? `Choisis un ou plusieurs thèmes parmi ${categories.length}.`
-        : `${count} thème${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''} sur ${categories.length}.`
+      : `${count} thème${count > 1 ? 's' : ''} sélectionné${count > 1 ? 's' : ''} sur ${categories.length}.`
 
   return (
     <div className={styles.selector}>
