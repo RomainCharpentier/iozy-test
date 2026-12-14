@@ -432,6 +432,265 @@
       "hint": "Queen",
       "duration": 211,
       "still": true
+    },
+    {
+      "id": "4a434e8a-eb77-4949-9053-54503a4927d0",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0J2QdDbelmY",
+      "answer": "Seven Nation Army",
+      "hint": "The White Stripes",
+      "duration": 238
+    },
+    {
+      "id": "15358b07-5b3a-4989-a5d2-7a0ce4fc6ba9",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gGdGFtwCNBE",
+      "answer": "Mr. Brightside",
+      "hint": "The Killers",
+      "duration": 228
+    },
+    {
+      "id": "70e84a8c-ff0d-4055-bf10-5ba23afcf9a2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PWgvGjAhvIw",
+      "answer": "Hey Ya!",
+      "hint": "OutKast",
+      "duration": 304
+    },
+    {
+      "id": "5421f884-0e43-4557-93d7-61715037f177",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lDK9QqIzhwk",
+      "answer": "Livin' on a Prayer",
+      "hint": "Bon Jovi",
+      "duration": 249
+    },
+    {
+      "id": "4f059b03-0e3e-4a2e-b9ab-db719c386a3b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6hzrDeceEKc",
+      "answer": "Wonderwall",
+      "hint": "Oasis",
+      "duration": 279
+    },
+    {
+      "id": "92074432-3883-4ea9-8ecb-fa3fa1884ce7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rk7ITikbhs4",
+      "answer": "Rasputin",
+      "hint": "Boney M.",
+      "duration": 259
+    },
+    {
+      "id": "320a67a2-20f5-4bd5-b4e8-976f26a96806",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5NV6Rdv1a3I",
+      "answer": "Get Lucky",
+      "hint": "Daft Punk",
+      "duration": 249,
+      "still": true
+    },
+    {
+      "id": "59a53a67-2968-4d35-9b42-7bda197be27e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6dYWe1c3OyU",
+      "answer": "I Will Survive",
+      "hint": "Gloria Gaynor",
+      "duration": 194
+    },
+    {
+      "id": "bf860d8d-748c-4521-b790-3f08a0a3ea8f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=09839DpTctU",
+      "answer": "Hotel California",
+      "hint": "Eagles",
+      "duration": 405
+    },
+    {
+      "id": "631e1a8f-587b-4410-b4ab-69a9e913de90",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Gs069dndIYk",
+      "answer": "September",
+      "hint": "Earth, Wind & Fire",
+      "duration": 215
+    },
+    {
+      "id": "7538b92a-30b7-4074-8ce7-cd9cf24a618a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rYEDA3JcQqw",
+      "answer": "Rolling in the Deep",
+      "hint": "Adele",
+      "duration": 234
+    },
+    {
+      "id": "cc603580-32e0-4e20-aa78-2503d291415f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fWNaR-rxAic",
+      "answer": "Call Me Maybe",
+      "hint": "Carly Rae Jepsen",
+      "duration": 199
+    },
+    {
+      "id": "b5034ba0-d2a5-4b6e-bba3-bf259ed9786d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zWaymcVmJ-A",
+      "answer": "Macarena",
+      "hint": "Los del Río",
+      "duration": 222
+    },
+    {
+      "id": "eefc2710-9ad8-4744-a306-1042ff56dcfd",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gJLIiF15wjQ",
+      "answer": "Wannabe",
+      "hint": "Spice Girls",
+      "duration": 236
+    },
+    {
+      "id": "14e46f37-dcdd-489a-95bb-b1432bbb5931",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZyhrYis509A",
+      "answer": "Barbie Girl",
+      "hint": "Aqua",
+      "duration": 201
+    },
+    {
+      "id": "089a745e-85c2-4662-8998-9b2492f81553",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6Ejga4kJUts",
+      "answer": "Zombie",
+      "hint": "The Cranberries",
+      "duration": 307
+    },
+    {
+      "id": "a1627737-7c3c-4327-8afe-f5cc1137ff93",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=G7KNmW9a75Y",
+      "answer": "Flowers",
+      "hint": "Miley Cyrus",
+      "duration": 202
+    },
+    {
+      "id": "3f3eb047-9bf6-4283-a111-5c16cde145cc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=p47fEXGabaY",
+      "answer": "Livin' la Vida Loca",
+      "hint": "Ricky Martin",
+      "duration": 223
+    },
+    {
+      "id": "b53c140b-6c4a-4c51-9a7c-30c79ed9c0c9",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=M7X6oYg6iro",
+      "answer": "L'Aventurier",
+      "hint": "Indochine",
+      "duration": 233
+    },
+    {
+      "id": "83128d90-7ddf-4c5a-bc6f-7b581b3a930d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QpbHdIrtpNo",
+      "answer": "Moi... Lolita",
+      "hint": "Alizée",
+      "aliases": [
+        "Moi Lolita"
+      ],
+      "duration": 286
+    },
+    {
+      "id": "3af66287-ed1f-4b82-9004-66634fe4ddfe",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gzlHucbD76U",
+      "answer": "Aïcha",
+      "hint": "Khaled",
+      "duration": 259
+    },
+    {
+      "id": "df9b76c9-5c02-4020-98a5-a70b14247739",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=85m-Qgo9_nE",
+      "answer": "La Grenade",
+      "hint": "Clara Luciani",
+      "duration": 195
+    },
+    {
+      "id": "00155bd2-6949-48ae-bd99-7a7c9471bf48",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FndmvPkI1Ms",
+      "answer": "Andalouse",
+      "hint": "Kendji Girac",
+      "duration": 203
+    },
+    {
+      "id": "349454a4-7a38-4be4-bd67-4407256aa2dc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rMltoD1jCGI",
+      "answer": "Bella",
+      "hint": "Maître Gims",
+      "duration": 282
+    },
+    {
+      "id": "427536ed-7f4b-4146-9fb2-1048c975c95a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=woFTMwLJilI",
+      "answer": "Les Champs-Élysées",
+      "hint": "Joe Dassin",
+      "aliases": [
+        "Aux Champs-Élysées"
+      ],
+      "duration": 165
+    },
+    {
+      "id": "18aa1e62-c18b-494d-be02-662f2a22fd80",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aW3e2knvaE0",
+      "answer": "Le Sud",
+      "hint": "Nino Ferrer",
+      "duration": 276
+    },
+    {
+      "id": "180dc017-b724-443f-af70-2fa396823fad",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-TkrMyXYbik",
+      "answer": "Je te promets",
+      "hint": "Johnny Hallyday",
+      "duration": 206
+    },
+    {
+      "id": "50a2c079-5dfc-4809-a212-db12bafbadd7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8AF-Sm8d8yk",
+      "answer": "Dommage",
+      "hint": "Bigflo & Oli",
+      "duration": 203
     }
   ],
   "series": [
