@@ -4,8 +4,8 @@
   "framework": "vite",
   "redirects": [
     {
-      "source": "/:path*",
-      "destination": "https://iozy-test.onrender.com/:path*",
+      "source": "/(.*)",
+      "destination": "https://iozy-test.onrender.com/$1",
       "permanent": false
     }
   ]
