@@ -429,7 +429,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=MHi9mKq0slA",
       "answer": "Don't Stop Me Now",
-      "hint": "Queen"
+      "hint": "Queen",
+      "duration": 211
     }
   ],
   "series": [
