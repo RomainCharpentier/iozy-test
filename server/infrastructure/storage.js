@@ -107,3 +107,6 @@ export function storeFromEnv(env = process.env) {
 }
 
 export const store = storeFromEnv();
+
+/** 'redis' ou 'disk' (perdu au redéploiement chez un hébergeur au disque éphémère) */
+export const storageKind = (target = store) => (target === diskStore ? 'disk' : 'redis');

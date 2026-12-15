@@ -22,6 +22,7 @@ import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHa
 import { createLinkHandlers } from '../handlers/linkHandlers.js';
 import { createSkinHandlers } from '../handlers/skinHandlers.js';
 import { appVersion } from './version.js';
+import { storageKind } from '../infrastructure/storage.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { getRoomPreview, listPublicRooms, normalizeRoomCodeInput } from '../domain/room.js';
 import { isValidRoomCode } from '../handlers/validation.js';
@@ -84,7 +85,7 @@ export function createExpressApp({
   // Les routes API, montées sous le préfixe : le front les appelle en relatif.
   const api = express.Router();
   api.get('/health', (req, res) => {
-    res.json({ status: 'ok', ...appVersion() });
+    res.json({ status: 'ok', ...appVersion(), storage: storageKind() });
   });
 
   // La banque entière (avec les réponses) : réservée à qui peut l'éditer (F-02).

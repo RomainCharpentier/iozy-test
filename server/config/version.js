@@ -1,7 +1,7 @@
 /**
  * La version servie (F-01) : celle de package.json et le commit construit.
  * Le commit vient de IOZYTEST_COMMIT (posé par le Dockerfile, où .git n'est pas
- * copié), sinon de git quand le dépôt est là (dev), sinon il reste inconnu.
+ * copié), de RENDER_GIT_COMMIT (posé par Render), sinon de git quand le dépôt est là (dev), sinon il reste inconnu.
  */
 import { execFileSync } from 'child_process';
 import { readFileSync } from 'fs';
@@ -18,8 +18,8 @@ function readVersion() {
   }
 }
 
-function readCommit(env) {
-  const fromEnv = (env.IOZYTEST_COMMIT || '').trim();
+export function readCommit(env) {
+  const fromEnv = (env.IOZYTEST_COMMIT || env.RENDER_GIT_COMMIT || '').trim();
   if (fromEnv) return fromEnv.slice(0, 12);
   try {
     return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
