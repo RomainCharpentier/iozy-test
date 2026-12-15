@@ -64,6 +64,11 @@
   text-overflow: ellipsis;
 }
 
+/* Téléphone verrouillé, onglet fermé : sa place attend, personne ne l'attend */
+.actor[data-away] {
+  opacity: 0.5;
+}
+
 .actor[data-self] .name {
   background: var(--iozy-accent);
   color: var(--accent-ink);

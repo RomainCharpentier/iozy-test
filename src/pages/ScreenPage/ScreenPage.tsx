@@ -205,7 +205,11 @@ export default function ScreenPage() {
   const elapsed = guessing ? Math.max(0, total - (round.deadline! - now) / 1000) : 0
   const silent = question.variant === 'steps' && guessing && !stepState(elapsed, total).playing
   const veil = question.variant === 'image' && guessing ? imageBlur(elapsed, total) : undefined
-  const playing = players.filter((p) => !p.isAnimator)
+  const doneIds = isSpeed ? round.foundIds : round.answeredIds
+  // Un absent ne compte que s'il avait déjà répondu
+  const expected = players.filter(
+    (p) => !p.isAnimator && (p.connected !== false || doneIds.includes(p.id))
+  ).length
   return (
     <main className={`dark-theme ${styles.screen} ${styles.game}`} data-testid="screen-page">
       <header className={styles.gameHeader}>
@@ -244,9 +248,7 @@ export default function ScreenPage() {
           </p>
         ) : (
           <p className={styles.lead}>
-            {isSpeed
-              ? `${round.foundIds.length} sur ${playing.length} ont trouvé`
-              : `${round.answeredIds.length} sur ${playing.length} ont répondu`}
+            {doneIds.length} sur {expected} ont {isSpeed ? 'trouvé' : 'répondu'}
           </p>
         )}
         {round.isReveal && live.news?.questionIndex === round.questionIndex && (

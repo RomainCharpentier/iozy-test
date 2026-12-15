@@ -111,6 +111,7 @@ export default function PlayersPanel({
               <button
                 type="button"
                 data-self={player.id === selfId ? 'true' : undefined}
+                data-away={!isGameEnded && player.connected === false ? 'true' : undefined}
                 className={`${gameStyles.gameInterfacePlayer} ${hasFound ? gameStyles.gameInterfacePlayerCorrect : ''} ${index === 0 && isGameEnded && isUniqueWinner ? `${gameStyles.gameInterfacePlayerTop} ${gameStyles.gameInterfacePlayerWinner}` : index === 0 ? gameStyles.gameInterfacePlayerTop : ''} ${isCorrect ? gameStyles.gameInterfacePlayerCorrect : ''} ${isRevealPhase && isValidated && !isPlayerCorrect ? gameStyles.gameInterfacePlayerIncorrect : ''} ${isRequestingSkip ? gameStyles.gameInterfacePlayerSkipRequesting : ''}`}
               >
                 {/* Vainqueur : la couronne prend la place du rang (pas de chevauchement du nom).

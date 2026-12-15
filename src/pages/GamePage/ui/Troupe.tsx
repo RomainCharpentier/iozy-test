@@ -131,6 +131,7 @@ export default function Troupe({
             className={styles.actor}
             data-tone={state.tone}
             data-self={player.id === selfId ? 'true' : undefined}
+            data-away={player.connected === false ? 'true' : undefined}
             data-fire={onFire ? 'true' : undefined}
             data-testid="troupe-actor"
             data-pose={state.pose}

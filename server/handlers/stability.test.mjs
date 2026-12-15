@@ -4,9 +4,12 @@
  */
 import { test, describe, before, after, beforeEach } from 'node:test'
 import assert from 'node:assert'
-import { startServer, createRoom, joinRoom, sleep, SPEED, QUESTIONS } from './socketTestKit.mjs'
+import { startServer, createRoom, joinRoom, sleep, SPEED, CLASSIC, QUESTIONS } from './socketTestKit.mjs'
 
 const Q3 = [...QUESTIONS, { id: 'q3', category: 'pop', mediaUrl: 'https://youtu.be/ccccccccccc', answer: 'Trois', timeLimit: 10 }]
+
+// Lu à l'import des handlers, par startServer
+process.env.IOZYTEST_GAME_GRACE_MS = '150'
 
 describe('Robustesse en ligne', () => {
   let server
@@ -67,5 +70,69 @@ describe('Robustesse en ligne', () => {
     await tabB.waitFor('room:state', s => s.settings.isPublic === true)
     await sleep(100)
     assert.strictEqual(tabA.received('room:state').length, before, 'l’ancien onglet ne reçoit plus rien')
+  })
+
+  describe('téléphone verrouillé plus longtemps que la grâce', () => {
+    const scoreOf = (room, id) => room.players.find(p => p.id === id)?.score
+
+    /** Paul trouve le premier extrait, puis son téléphone se verrouille */
+    async function pausedPhone() {
+      const host = await server.connect()
+      const paul = await server.connect()
+      const roomCode = await createRoom(host)
+      const { sessionToken } = await joinRoom(paul, roomCode, 'Paul')
+      host.emit('game:start', { roomCode, questions: Q3, defaultTimeLimit: 10, rules: CLASSIC })
+      await host.waitFor('game:start')
+      for (const c of [host, paul]) c.emit('game:ready', { roomCode })
+      await host.waitFor('game:go')
+      paul.emit('game:answer', { roomCode, answer: 'Le Roi Lion' })
+      await paul.waitFor('game:answer-stored')
+      host.emit('game:reveal-now', { roomCode })
+      await host.waitFor('game:reveal')
+      const room = server.roomRepository.get(roomCode)
+      assert.ok(scoreOf(room, 'id-Paul') > 0)
+      return { host, paul, roomCode, sessionToken, room, score: scoreOf(room, 'id-Paul') }
+    }
+
+    test('il revient avec sa place et son score, même si les arrivées sont fermées', async () => {
+      const { host, paul, roomCode, sessionToken, room, score } = await pausedPhone()
+      host.emit('room:settings', { roomCode, lateJoin: false })
+      paul.close()
+      await sleep(400)
+      assert.strictEqual(scoreOf(room, 'id-Paul'), score, 'sa place attend')
+
+      const back = await server.connect()
+      back.emit('room:rejoin', { roomCode, playerId: 'id-Paul', sessionToken })
+      const { room: state } = await back.waitFor('room:rejoined')
+      assert.strictEqual(scoreOf(state, 'id-Paul'), score)
+      await sleep(300)
+      assert.strictEqual(room.players.find(p => p.id === 'id-Paul').connected, true)
+    })
+
+    test('l’hôte verrouillé passe la main mais garde son score', async () => {
+      const { host, paul, room } = await pausedPhone()
+      host.close()
+      await paul.waitFor('room:state', s => s.hostPlayerId === 'id-Paul')
+      assert.deepStrictEqual(room.players.map(p => [p.id, p.isHost]), [['id-Hugo', false], ['id-Paul', true]])
+    })
+
+    test('la partie finie, ou une autre lancée : la place se libère', async () => {
+      const { host, paul, roomCode, room } = await pausedPhone()
+      paul.close()
+      await sleep(200)
+      host.emit('game:restart', { roomCode })
+      await host.waitFor('game:start')
+      await host.waitFor('room:state', s => s.players.length === 1)
+      assert.strictEqual(room.gameState, 'playing')
+    })
+
+    test('plus personne : le salon ferme', async () => {
+      const { host, paul, roomCode } = await pausedPhone()
+      paul.close()
+      await sleep(200)
+      host.close()
+      await sleep(500)
+      assert.strictEqual(server.roomRepository.get(roomCode), undefined)
+    })
   })
 })

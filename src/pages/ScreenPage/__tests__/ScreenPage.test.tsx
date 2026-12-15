@@ -61,6 +61,15 @@ describe('la page de la télé', () => {
     expect(screen.getByText('0 sur 2 ont répondu')).toBeTruthy()
   })
 
+  it('un absent n’est plus attendu, sauf s’il a déjà répondu', () => {
+    play('classic')
+    const away = { ...player('Karim'), connected: false }
+    receive('room:state', { players: [player('Léa'), away] })
+    expect(screen.getByText('0 sur 1 ont répondu')).toBeTruthy()
+    receive('game:answer-stored', { playerId: 'Karim' })
+    expect(screen.getByText('1 sur 2 ont répondu')).toBeTruthy()
+  })
+
   it('rapidité : compte ceux qui ont trouvé', () => {
     play('speed')
     receive('game:player-found', { playerId: 'Karim', questionIndex: 0 })
