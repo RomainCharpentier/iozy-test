@@ -98,7 +98,7 @@ export default function PlayersPanel({
           const gained = isRevealPhase ? speedRound?.roundPoints?.[player.id] : undefined
           const foundAt = isRevealPhase ? speedRound?.foundAt?.[player.id] : undefined
 
-          // Rang de compétition pour la mini-carte : égalités au même rang
+          // Rang de compétition : égalités au même rang, aucun rang tant que personne n'a marqué
           const rank = 1 + sortedPlayers.filter((p) => p.score > player.score).length
           return (
             <PlayerMiniCard
@@ -125,7 +125,9 @@ export default function PlayersPanel({
                     👑
                   </div>
                 ) : (
-                  <div className={gameStyles.gameInterfacePlayerRank}>#{index + 1}</div>
+                  <div className={gameStyles.gameInterfacePlayerRank}>
+                    {sortedPlayers[0].score > 0 ? `#${rank}` : ''}
+                  </div>
                 )}
                 <PlayerAvatar
                   className={gameStyles.gameInterfacePlayerAvatar}

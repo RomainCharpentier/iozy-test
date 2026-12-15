@@ -1,0 +1,78 @@
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import ScreenPage from '@/pages/ScreenPage/ScreenPage'
+
+const { handlers, socket } = vi.hoisted(() => {
+  const handlers = new Map<string, Set<(payload: unknown) => void>>()
+  return {
+    handlers,
+    socket: {
+      connected: true,
+      emit: vi.fn(),
+      on: (event: string, fn: (payload: unknown) => void) => {
+        if (!handlers.has(event)) handlers.set(event, new Set())
+        handlers.get(event)!.add(fn)
+      },
+      off: (event: string, fn: (payload: unknown) => void) => handlers.get(event)?.delete(fn),
+    },
+  }
+})
+vi.mock('@/utils/socket', () => ({ connectSocket: () => socket, getSocket: () => socket }))
+vi.mock('@/components/media/MediaPlayer', () => ({ default: () => null }))
+vi.mock('@/components/avatar/ChibiView', () => ({ default: () => null }))
+
+const receive = (event: string, payload: unknown) =>
+  act(() => [...(handlers.get(event) ?? [])].forEach((fn) => fn(payload)))
+const player = (name: string, score = 0) => ({ id: name, name, score, connected: true })
+
+/** Une télé reliée, un extrait lancé, dans la règle donnée */
+function play(mode: 'classic' | 'speed') {
+  render(<ScreenPage />)
+  const state = {
+    phase: 'playing',
+    players: [player('Léa'), player('Karim')],
+    settings: { rules: { mode } },
+  }
+  receive('screen:paired', { roomCode: 'ABCDEF', screenToken: 't', state })
+  receive('game:start', {
+    questionIndex: 0,
+    questions: [
+      { id: '1', type: 'video', mediaUrl: 'https://youtu.be/aaaaaaaaaaa', category: 'films' },
+    ],
+  })
+  receive('game:go', { startedAt: 0, durationMs: 20000, serverTime: 0 })
+}
+
+describe('la page de la télé', () => {
+  beforeEach(() => handlers.clear())
+  afterEach(cleanup)
+
+  it('classique : compte les réponses, personne n’a encore « trouvé »', () => {
+    play('classic')
+    expect(screen.getByText('0 sur 2 ont répondu')).toBeTruthy()
+    receive('game:answer-stored', { playerId: 'Léa' })
+    receive('game:answer-stored', { playerId: 'Léa' })
+    expect(screen.getByText('1 sur 2 ont répondu')).toBeTruthy()
+    receive('game:next', {
+      questionIndex: 1,
+      questions: [],
+      currentQuestion: { id: '2', type: 'video', mediaUrl: 'x', category: 'films' },
+    })
+    expect(screen.getByText('0 sur 2 ont répondu')).toBeTruthy()
+  })
+
+  it('rapidité : compte ceux qui ont trouvé', () => {
+    play('speed')
+    receive('game:player-found', { playerId: 'Karim', questionIndex: 0 })
+    expect(screen.getByText('1 sur 2 ont trouvé')).toBeTruthy()
+  })
+
+  it('égalité en tête : les deux premiers sont 1ers, personne sur la marche à zéro point', () => {
+    play('classic')
+    receive('game:end', { players: [player('Léa', 5), player('Karim', 5), player('Zoé', 0)] })
+    expect(screen.getByText('Égalité en tête')).toBeTruthy()
+    const steps = screen.getAllByRole('listitem')
+    expect(steps.map((s) => s.getAttribute('data-rank'))).toEqual(['1', '1'])
+    expect(screen.queryByText('Zoé')).toBeNull()
+  })
+})

@@ -37,6 +37,8 @@ export interface ScreenRound {
   frozenMs: number | null
   revealedAnswer: string | null
   foundIds: string[]
+  /** Règle « classique » : qui a répondu (jamais quoi) */
+  answeredIds: string[]
   /** Au reveal (`game:answers-validated`) : ce que chacun a tapé, juste ou faux, ses points */
   playerAnswers: Record<string, string>
   validatedAnswers: Record<string, boolean>
@@ -54,6 +56,7 @@ const EMPTY_ROUND: ScreenRound = {
   frozenMs: null,
   revealedAnswer: null,
   foundIds: [],
+  answeredIds: [],
   playerAnswers: {},
   validatedAnswers: {},
 }
@@ -80,6 +83,7 @@ export function useScreenSession() {
   const [players, setPlayers] = useState<ScreenPlayer[]>([])
   // Équipes (N-04) : nombre réglé dans le salon, cumul calculé par le serveur
   const [teams, setTeams] = useState(0)
+  const [isSpeed, setIsSpeed] = useState(false)
   const [teamScores, setTeamScores] = useState<Record<string, number> | null>(null)
   const [round, setRound] = useState<ScreenRound>(EMPTY_ROUND)
   const [paused, setPaused] = useState<string | null>(null)
@@ -103,11 +107,14 @@ export function useScreenSession() {
       players?: ScreenPlayer[]
       phase?: string
       pause?: { reason: string } | null
-      settings?: { teams?: number }
+      settings?: { teams?: number; rules?: { mode?: string } }
       teamScores?: Record<string, number> | null
     }) => {
       if (state.players) setPlayers(state.players)
-      if (state.settings) setTeams(state.settings.teams ?? 0)
+      if (state.settings) {
+        setTeams(state.settings.teams ?? 0)
+        setIsSpeed(state.settings.rules?.mode === 'speed')
+      }
       if (state.teamScores !== undefined) setTeamScores(state.teamScores ?? null)
       if (state.pause !== undefined) setPaused(state.pause?.reason ?? null)
       if (state.phase === 'waiting') setStage((s) => (s === 'end' ? s : 'lobby'))
@@ -203,6 +210,10 @@ export function useScreenSession() {
           : r
       )
     }
+    const onAnswered = ({ playerId }: { playerId: string }) =>
+      setRound((r) =>
+        r.answeredIds.includes(playerId) ? r : { ...r, answeredIds: [...r.answeredIds, playerId] }
+      )
     // Règle « classique » : qui a trouvé n'est connu qu'à la validation
     const onValidated = (payload: {
       correctPlayers?: string[]
@@ -270,6 +281,7 @@ export function useScreenSession() {
     socket.on('game:sync', onSync)
     socket.on('game:reveal', onReveal)
     socket.on('game:player-found', onFound)
+    socket.on('game:answer-stored', onAnswered)
     socket.on('game:answers-validated', onValidated)
     socket.on('game:paused', onPausedEvt)
     socket.on('game:resumed', onResumed)
@@ -289,6 +301,7 @@ export function useScreenSession() {
       socket.off('game:sync', onSync)
       socket.off('game:reveal', onReveal)
       socket.off('game:player-found', onFound)
+      socket.off('game:answer-stored', onAnswered)
       socket.off('game:answers-validated', onValidated)
       socket.off('game:paused', onPausedEvt)
       socket.off('game:resumed', onResumed)
@@ -319,6 +332,7 @@ export function useScreenSession() {
     players,
     teams,
     teamScores,
+    isSpeed,
     round,
     paused,
     error,

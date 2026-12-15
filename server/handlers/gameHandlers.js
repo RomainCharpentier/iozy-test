@@ -853,6 +853,10 @@ export function setupGameHandlers(socket, io) {
     socket.emit('game:answer-stored', {
       playerId: player.id
     });
+    // La télé compte les réponses (règle classique), sans jamais les voir
+    if (room.screen?.connected) {
+      io.to(room.screen.socketId).emit('game:answer-stored', { playerId: player.id });
+    }
   }));
 
   // Règle « rapidité » (A-01) : chaque essai est jugé tout de suite, par le serveur

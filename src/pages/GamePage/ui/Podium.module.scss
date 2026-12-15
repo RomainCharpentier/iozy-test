@@ -98,6 +98,11 @@
   --chiffre: 3rem;
 }
 
+/* Une égalité : la marche s'élargit, les ex æquo se tiennent côte à côte */
+.step:has(.stepPlayer + .stepPlayer) {
+  flex-basis: 26rem;
+}
+
 .stepPlayers {
   display: flex;
   flex-wrap: wrap;

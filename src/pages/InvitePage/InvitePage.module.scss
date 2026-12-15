@@ -17,6 +17,18 @@
   gap: var(--space-4);
 }
 
+/* Petit téléphone : « Entrer » reste au-dessus de la barre au pouce sans défiler */
+@media (max-width: 480px) and (max-height: 640px) {
+  .page {
+    padding-top: 0;
+  }
+
+  .card {
+    padding: var(--space-4);
+    gap: var(--space-2);
+  }
+}
+
 .avatars {
   display: flex;
   gap: 0;

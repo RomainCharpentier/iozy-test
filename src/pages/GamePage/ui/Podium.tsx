@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { LayoutGrid, LogOut, RotateCcw } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 import type { Player } from '@/lib/game/types'
-import { buildPodium, rankLabel, type PodiumStep } from '@/lib/game/podium'
+import { buildPodium, podiumTitle, rankLabel, type PodiumStep } from '@/lib/game/podium'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf } from '@/lib/avatar/player'
@@ -29,13 +29,6 @@ interface PodiumProps {
 }
 
 const points = (n: number) => `${n} point${n > 1 ? 's' : ''}`
-
-/** Le titre : qui l'emporte, en une phrase. */
-export function podiumTitle(leaders: Player[], selfId: string): string {
-  if (leaders.length === 0) return 'Personne n’a marqué'
-  if (leaders.length > 1) return 'Égalité en tête'
-  return leaders[0].id === selfId ? 'Tu l’emportes' : `${leaders[0].name} l’emporte`
-}
 
 /**
  * Fin de partie (maquette GA-Podium) : le premier au centre, sur la plus haute

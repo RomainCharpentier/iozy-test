@@ -87,6 +87,25 @@ describe('Écran de salon (N-03)', () => {
     await screen.waitFor('room:state', s => s.settings.questionCount === 7)
   })
 
+  test('classique : l’écran sait qui a répondu, jamais quoi ; les autres joueurs ne le savent pas', async () => {
+    const host = await server.connect()
+    const paul = await server.connect()
+    const tv = await server.connect()
+    const roomCode = await createRoom(host)
+    await joinRoom(paul, roomCode, 'Paul')
+    await pairScreen(host, tv, roomCode)
+    await startGame(host, roomCode, { mode: 'classic' })
+    await tv.waitFor('game:start')
+    for (const client of [host, paul, tv]) client.emit('game:ready', { roomCode })
+    await tv.waitFor('game:go')
+
+    paul.emit('game:answer', { roomCode, answer: 'Le Roi Lion' })
+    const own = await paul.waitFor('game:answer-stored')
+    assert.deepStrictEqual(await tv.waitFor('game:answer-stored'), { playerId: own.playerId })
+    await sleep(50)
+    assert.strictEqual(host.received('game:answer-stored').length, 0)
+  })
+
   test('un second écran remplace le premier, qui reçoit screen:released', async () => {
     const host = await server.connect()
     const tv1 = await server.connect()

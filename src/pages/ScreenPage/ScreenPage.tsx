@@ -13,6 +13,7 @@ import { imageBlur, stepState } from '@/lib/game/rules'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { ScreenPlayer } from '@/pages/ScreenPage/useScreenSession'
+import { buildPodium, podiumTitle } from '@/lib/game/podium'
 import { teamById, teamStandings, type TeamStanding } from '@/lib/game/teams'
 
 /** Horloge de l'écran : un rendu par quart de seconde suffit à un chrono en secondes */
@@ -85,6 +86,7 @@ export default function ScreenPage() {
     players,
     teams,
     teamScores,
+    isSpeed,
     round,
     paused,
     error,
@@ -132,12 +134,14 @@ export default function ScreenPage() {
   }
 
   if (stage === 'end') {
-    const podium = rankPlayers(players).slice(0, 3)
+    const { steps, leaders } = buildPodium(players.filter((p) => !p.isAnimator))
     return (
       <main className={`dark-theme ${styles.screen}`} data-testid="screen-page">
         <div className={styles.center}>
           <p className={styles.kicker}>Fin de la partie</p>
-          {standings.length > 0 && (
+          {standings.length === 0 ? (
+            <p className={styles.lead}>{podiumTitle(leaders)}</p>
+          ) : (
             <>
               <p className={styles.lead} data-testid="screen-team-winner">
                 {standings.filter((s) => s.rank === 1).length === 1 && standings[0].score > 0
@@ -148,20 +152,22 @@ export default function ScreenPage() {
             </>
           )}
           <ol className={styles.podium}>
-            {podium.map((p, i) => (
-              <li key={p.id} className={styles.podiumStep} data-rank={i + 1}>
-                <span className={styles.podiumRank}>{i + 1}</span>
-                <ChibiView
-                  look={chibiOf(p.look)}
-                  pose={i <= 1 ? 'happy' : 'neutral'}
-                  motion={i === 0 ? 'cheer' : i === 1 ? 'hop' : 'breath'}
-                  label=""
-                  className={styles.podiumFigure}
-                />
-                <span className={styles.podiumName}>{p.name}</span>
-                <span className={styles.playerScore}>{p.score}</span>
-              </li>
-            ))}
+            {steps.flatMap(({ rank, players: tied }) =>
+              tied.map((p) => (
+                <li key={p.id} className={styles.podiumStep} data-rank={rank}>
+                  <span className={styles.podiumRank}>{rank}</span>
+                  <ChibiView
+                    look={chibiOf(p.look)}
+                    pose={rank <= 2 ? 'happy' : 'neutral'}
+                    motion={rank === 1 ? 'cheer' : rank === 2 ? 'hop' : 'breath'}
+                    label=""
+                    className={styles.podiumFigure}
+                  />
+                  <span className={styles.podiumName}>{p.name}</span>
+                  <span className={styles.playerScore}>{p.score}</span>
+                </li>
+              ))
+            )}
           </ol>
           <p className={styles.detail}>Salon {roomCode} · l’hôte relance quand il veut.</p>
         </div>
@@ -238,7 +244,9 @@ export default function ScreenPage() {
           </p>
         ) : (
           <p className={styles.lead}>
-            {round.foundIds.length} sur {playing.length} ont trouvé
+            {isSpeed
+              ? `${round.foundIds.length} sur ${playing.length} ont trouvé`
+              : `${round.answeredIds.length} sur ${playing.length} ont répondu`}
           </p>
         )}
         {round.isReveal && live.news?.questionIndex === round.questionIndex && (
@@ -254,7 +262,7 @@ export default function ScreenPage() {
           questionIndex={round.questionIndex}
           isRevealPhase={round.isReveal}
           foundPlayerIds={round.foundIds}
-          answeredPlayers={new Set()}
+          answeredPlayers={new Set(round.answeredIds)}
           playerAnswers={round.playerAnswers}
           validatedAnswers={round.validatedAnswers}
           roundPoints={round.roundPoints}

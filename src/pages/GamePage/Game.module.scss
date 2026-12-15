@@ -1152,6 +1152,12 @@
     aspect-ratio: 16 / 9;
     min-height: 12rem;
     padding: var(--spacing-xs);
+    order: -2;
+  }
+
+  /* La réponse avant la scène des chibis : dès six joueurs, elle passait sous l'écran */
+  .gameInterfaceAnswer {
+    order: -1;
   }
 
   /* Classement en bandeau compact au-dessus de la manche : les 3 premiers et toi (UX-9) */

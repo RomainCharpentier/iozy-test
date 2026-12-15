@@ -74,3 +74,10 @@ export function buildPodium(players: Player[]): Podium {
 export function rankLabel(rank: number): string {
   return rank === 1 ? '1er' : `${rank}e`
 }
+
+/** Le titre : qui l'emporte, en une phrase. */
+export function podiumTitle(leaders: Player[], selfId?: string): string {
+  if (leaders.length === 0) return 'Personne n’a marqué'
+  if (leaders.length > 1) return 'Égalité en tête'
+  return leaders[0].id === selfId ? 'Tu l’emportes' : `${leaders[0].name} l’emporte`
+}
