@@ -1,6 +1,7 @@
 /**
  * Domaine métier pur - Paramètres de lecture du média d'une question
  */
+import { extractYouTubeId } from './linkCheck.js';
 
 // Borne haute du point de départ d'un extrait (24 h), alignée sur le client (src/utils/timecode.ts)
 export const START_TIME_MAX = 86400;
@@ -103,4 +104,17 @@ export function withStartFractions(questions, random = Math.random) {
     const fraction = Math.min(0.9999, Math.max(0, Math.floor(random() * 10000) / 10000));
     return { ...question, startFraction: fraction };
   });
+}
+
+/** Même vidéo, quelle que soit la forme du lien (watch?v=, youtu.be, &t=…) */
+export function sameMedia(a, b) {
+  const idA = extractYouTubeId(a.mediaUrl);
+  return idA ? idA === extractYouTubeId(b.mediaUrl) : a.mediaUrl === b.mediaUrl;
+}
+
+/** Deux plages [début, fin) qui se chevauchent ; sans fin, jusqu'au bout de la vidéo */
+export function rangesOverlap(a, b) {
+  const start = q => q.startTime ?? 0;
+  const end = q => q.endTime ?? Infinity;
+  return start(a) < end(b) && start(b) < end(a);
 }

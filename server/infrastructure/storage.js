@@ -68,10 +68,17 @@ export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA
     return body.result;
   }
 
+  /** Ce qui a été écrit dans Redis, sans repli sur le jeu de données livré */
+  async function readSaved(file) {
+    const value = await command('GET', keyOf(file, dataDir));
+    return value === null ? null : Buffer.from(value, 'base64');
+  }
+
   return {
+    readSaved,
+    readShipped: readDisk,
     async read(file) {
-      const value = await command('GET', keyOf(file, dataDir));
-      return value === null ? readDisk(file) : Buffer.from(value, 'base64');
+      return (await readSaved(file)) ?? readDisk(file);
     },
     async write(file, data) {
       await command('SET', keyOf(file, dataDir), Buffer.from(data).toString('base64'));

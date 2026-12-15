@@ -9,6 +9,7 @@ import { setupRoomHandlers } from './handlers/roomHandlers.js';
 import { setupGameHandlers } from './handlers/gameHandlers.js';
 import { setupScreenHandlers } from './handlers/screenHandlers.js';
 import { startLinkChecks } from './infrastructure/linkCheckRunner.js';
+import { syncShippedQuestions } from './infrastructure/questionRepository.js';
 
 /** '' pour la racine ; sinon un seul `/` devant, aucun derrière : `test`, `/test/` et `/test` valent `/test`. */
 function normaliserPrefixe(valeur) {
@@ -27,6 +28,8 @@ const staticDir = process.env.IOZYTEST_STATIC_DIR || null;
 // Créer l'application Express
 const app = createExpressApp({ basePath, staticDir });
 await app.locals.ready;
+// Un échec n'empêche pas de jouer : la banque en ligne reste telle quelle, réessai au prochain démarrage
+await syncShippedQuestions().catch(error => console.error('Banque livrée non fusionnée :', error.message));
 const httpServer = createServer(app);
 
 // Créer le serveur Socket.io

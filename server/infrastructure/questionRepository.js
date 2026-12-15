@@ -10,11 +10,12 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { store } from './storage.js';
-import { isValidDuration, isValidEndTime, isValidStartTime, START_TIME_MAX } from '../domain/questionMedia.js';
+import { isValidDuration, isValidEndTime, isValidStartTime, rangesOverlap, sameMedia, START_TIME_MAX } from '../domain/questionMedia.js';
 import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
 import { ALIASES_MAX, ALIAS_MAX_LENGTH, isValidAliases } from '../domain/questionAliases.js';
-import { extractYouTubeId } from '../domain/linkCheck.js';
+import { mergeBanks } from '../domain/bankMerge.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -77,19 +78,6 @@ export class DuplicateQuestionError extends Error {
     this.name = 'DuplicateQuestionError';
     this.existing = existing;
   }
-}
-
-/** Même vidéo, quelle que soit la forme du lien (watch?v=, youtu.be, &t=…) */
-function sameMedia(a, b) {
-  const idA = extractYouTubeId(a.mediaUrl);
-  return idA ? idA === extractYouTubeId(b.mediaUrl) : a.mediaUrl === b.mediaUrl;
-}
-
-/** Deux plages [début, fin) qui se chevauchent ; sans fin, jusqu'au bout de la vidéo */
-function rangesOverlap(a, b) {
-  const start = q => q.startTime ?? 0;
-  const end = q => q.endTime ?? Infinity;
-  return start(a) < end(b) && start(b) < end(a);
 }
 
 /** La version d'une question : posée à chaque écriture, comparée à chaque modification. */
@@ -194,7 +182,10 @@ function withWriteLock(task) {
  * Retourne {} uniquement si le fichier n'existe pas ; lève une erreur s'il est corrompu.
  */
 export async function loadQuestions() {
-  const raw = await store.read(getQuestionsFile());
+  return parseQuestions(await store.read(getQuestionsFile()));
+}
+
+function parseQuestions(raw) {
   // Fichier absent : structure vide
   if (raw === null) return {};
 
@@ -226,7 +217,40 @@ export async function loadQuestions() {
 async function writeQuestionsFile(questionsData) {
   // Toute question écrite a un identifiant (A-09.2)
   assignMissingIds(questionsData);
-  await store.write(getQuestionsFile(), JSON.stringify(questionsData, null, 2));
+  const file = getQuestionsFile();
+  // Première modification en ligne : retenir la banque livrée dont elle part
+  if (store.readSaved && (await store.readSaved(file)) === null) {
+    const shipped = await store.readShipped(file);
+    if (shipped !== null) await store.write(shippedCopyFile(), shipped);
+  }
+  await store.write(file, JSON.stringify(questionsData, null, 2));
+}
+
+/** La dernière banque livrée déjà fusionnée : dans Redis seulement */
+function shippedCopyFile() {
+  return path.join(path.dirname(getQuestionsFile()), 'questions.shipped.json');
+}
+
+/**
+ * Au démarrage : apporte à la banque modifiée en ligne (Redis) ce que le dépôt a changé
+ * depuis la dernière fusion (`domain/bankMerge.js`). Rien à faire sur disque, ni tant que
+ * personne n'a modifié la banque en ligne. La banque est écrite avant la copie : une panne
+ * entre les deux se rattrape au démarrage suivant.
+ */
+export async function syncShippedQuestions() {
+  if (!store.readSaved) return;
+  await withWriteLock(async () => {
+    const file = getQuestionsFile();
+    const rawSaved = await store.readSaved(file);
+    const rawShipped = await store.readShipped(file);
+    if (rawSaved === null || rawShipped === null) return;
+    const rawBase = await store.readSaved(shippedCopyFile());
+    if (rawBase?.equals(rawShipped)) return;
+    const saved = parseQuestions(rawSaved);
+    const merged = mergeBanks({ base: parseQuestions(rawBase), shipped: parseQuestions(rawShipped), saved });
+    if (!isDeepStrictEqual(merged, saved)) await writeQuestionsFile(merged);
+    await store.write(shippedCopyFile(), rawShipped);
+  });
 }
 
 /**
