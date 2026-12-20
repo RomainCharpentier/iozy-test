@@ -2922,6 +2922,2890 @@
       ],
       "duration": 99,
       "endTime": 88
+    },
+    {
+      "id": "3f2aa2fb-aac8-4775-b0d5-8b5a72fbcc6b",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9TOWvpAhu4g",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "3"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "b945249d-ba12-4318-b40b-be4f6754a8a2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gO2z86PoQRY",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "6",
+        "song": "No Boy, No Cry",
+        "artist": "Stance Punks"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "3f1f8e42-dc1e-4519-90d2-c5a3d0db10b2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MkN--nO5G1g",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "5"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "cba537dd-2143-4877-a2f1-1e0a57aa9e1e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RiQrbSuLrsU",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Haruka Kanata",
+        "artist": "Asian Kung-Fu Generation"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "c696e920-3e7e-4da4-92fd-531d44fe6c5a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GU5aRZdqcC8",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "7"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "bef784cc-cd92-4ee6-865f-423bbd5e99f7",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EBNl8bwdVcA",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Hero's Come Back!!",
+        "artist": "nobodyknows+"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "bde7d0ab-3e27-47f8-b083-3c1a2068d4e2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FvTjwbKsO9g",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "8",
+        "song": "Re:member",
+        "artist": "FLOW"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "ea292874-8228-4848-9f99-84b404c0a04d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=r6EPMvIhtyA",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Distance",
+        "artist": "Long Shot Party"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "a227f3fa-499a-4835-b8b3-ef5dcba787f8",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=06EjEq_7RJY",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "7"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "c9aca0de-b4cf-45e3-ae9c-26e3a230a6b8",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=miFqf3Zedpw",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "5"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "b883f707-65fb-48fc-ab0e-522b3c3b79fa",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=P1yJ51DH-18",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "8",
+        "song": "Diver",
+        "artist": "NICO Touches the Walls"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "8af6a18a-8eb4-4eaf-98e9-7e759d2ce85e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Oim_0n0nSWM",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "9",
+        "song": "Lovers",
+        "artist": "7!!"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "2359fa36-a081-46f7-b49c-a8f1039b5cbb",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VijSxQ27-mw",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "10",
+        "song": "Newsong",
+        "artist": "tacica"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "21653b1c-7834-46d6-8f54-c186151fba80",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=a5l2OF1byrE",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "15"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "bdd9759a-7a0e-4f50-878f-59ad2fc5989a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YxR3D_a7jUU",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "14"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "a1b16b75-c6e7-4df0-9f14-2e972321036a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BylkQHFemTw",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "13",
+        "song": "Not Even Sudden Rain Can Defeat Me",
+        "artist": "NICO Touches the Walls"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "140d7e50-58a2-47c5-9483-5f395268ac11",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PZ5jBl3yJ0s",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "17"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "0f97347a-f856-4628-bedf-ff9668094037",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eiaca1Oy9m8",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 110,
+      "fields": {
+        "type": "Opening",
+        "song": "Believe",
+        "artist": "Folder5"
+      },
+      "endTime": 102
+    },
+    {
+      "id": "ad5b3b90-5268-473b-a745-ff29ba082b14",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=v8OhPW-Yb0k",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "20"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "e41d1314-9f3d-416e-adce-e3088ea01d6a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=unR1h10HPsk",
+      "answer": "Boruto",
+      "hint": "Le fils du Hokage",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Baton Road",
+        "artist": "KANA-BOON"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "327051ea-214c-4055-8971-ace592aa52f8",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AwnT23djebo",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 110,
+      "fields": {
+        "type": "Opening",
+        "song": "Hikari e",
+        "artist": "The Babystars"
+      },
+      "endTime": 102
+    },
+    {
+      "id": "9d0957af-36f4-49f1-a9d8-a20d9ed423bd",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TApFCt9m0ug",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 110,
+      "fields": {
+        "type": "Opening",
+        "song": "Bon Voyage!",
+        "artist": "Bon-Bon Blanco"
+      },
+      "endTime": 102
+    },
+    {
+      "id": "ab4ab7c3-6cee-49e3-954b-42768a6463cc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2AfIQX8YUVw",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 215,
+      "fields": {
+        "type": "Opening",
+        "song": "Share the World",
+        "artist": "TVXQ"
+      }
+    },
+    {
+      "id": "4a1ec595-28bf-4d82-bb73-6d458e1ce2e2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CFWku15Nlps",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 196,
+      "fields": {
+        "type": "Opening",
+        "song": "Jungle P",
+        "artist": "5050"
+      },
+      "still": true
+    },
+    {
+      "id": "325d50e8-0e25-47a4-b421-a1a57be6b598",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8QHmMwqY5Lc",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 277,
+      "fields": {
+        "type": "Opening",
+        "song": "One Day",
+        "artist": "The Rootless"
+      }
+    },
+    {
+      "id": "286129a8-2986-421a-af82-021b1bdd9d72",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wykx9MzjL-8",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 250,
+      "fields": {
+        "type": "Opening",
+        "song": "Wake up!",
+        "artist": "AAA"
+      }
+    },
+    {
+      "id": "9b87fec5-908d-45e1-8c75-923c9f813758",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UGvJ9aUD3Gs",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 163,
+      "fields": {
+        "type": "Opening",
+        "song": "Hands Up!",
+        "artist": "Kota Shinzato"
+      }
+    },
+    {
+      "id": "6a033028-d6ce-4f98-8dda-569fde66f120",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JHuX1qCLK-4",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 328,
+      "fields": {
+        "type": "Opening",
+        "song": "Hard Knock Days",
+        "artist": "Generations"
+      }
+    },
+    {
+      "id": "2f7feafb-7f3e-4f83-88e0-d81ffd3aa3df",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=t7xHamn5inQ",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 150,
+      "fields": {
+        "type": "Opening",
+        "number": "21",
+        "song": "Super Powers",
+        "artist": "V6"
+      }
+    },
+    {
+      "id": "d5de359e-9640-4ef1-af27-963747000247",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XPT91f5vU-k",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 267,
+      "fields": {
+        "type": "Opening",
+        "song": "Dreamin' On",
+        "artist": "Da-iCE"
+      }
+    },
+    {
+      "id": "51b120f9-9841-4c27-97fa-16c5704b4fbf",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PwVT67T5Xt4",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 120,
+      "fields": {
+        "type": "Opening",
+        "number": "22",
+        "song": "Over the Top",
+        "artist": "Hiroshi Kitadani"
+      },
+      "endTime": 112
+    },
+    {
+      "id": "537f5119-0cf1-420f-8c5d-3d8e09a36ea2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eYh7prKmMio",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 215,
+      "fields": {
+        "type": "Opening",
+        "song": "Paint",
+        "artist": "I Don't Like Mondays"
+      }
+    },
+    {
+      "id": "39a2c916-fac3-48be-99c7-1db7708c543a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YUDbl9qBihk",
+      "answer": "Dragon Ball Daima",
+      "hint": "Goku redevient petit",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Jaka Jaan",
+        "artist": "Zedd"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "77445542-fae5-41ad-b88c-afa843f83767",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PbWFpzi8C94",
+      "answer": "L'Attaque des Titans",
+      "hint": "Murs et géants",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 89,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Jiyuu no Tsubasa",
+        "artist": "Linked Horizon"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "985618be-cb91-4610-8d28-77f869bb2130",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CID-sYQNCew",
+      "answer": "L'Attaque des Titans",
+      "hint": "Murs et géants",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Shinzou wo Sasageyo!",
+        "artist": "Linked Horizon"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "79fc1b73-2bb5-4f6d-9c00-34de9f980299",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=goXKlOozyx8",
+      "answer": "L'Attaque des Titans",
+      "hint": "Murs et géants",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 279,
+      "fields": {
+        "type": "Opening",
+        "song": "My War",
+        "artist": "Shinsei Kamattechan"
+      }
+    },
+    {
+      "id": "7b9371dd-e02e-472a-9ec9-cdc938dba902",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9l9Wa-5ph6o",
+      "answer": "L'Attaque des Titans",
+      "hint": "Murs et géants",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "song": "The Rumbling",
+        "artist": "SiM"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "7f032f5d-093a-422c-914b-f4e5ebaeac63",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Jb6Zlg30rgk",
+      "answer": "Demon Slayer",
+      "hint": "Pourfendeurs de démons",
+      "aliases": [
+        "Kimetsu no Yaiba"
+      ],
+      "duration": 225,
+      "fields": {
+        "type": "Opening",
+        "song": "Kizuna no Kiseki",
+        "artist": "MAN WITH A MISSION x milet"
+      }
+    },
+    {
+      "id": "6fc235d7-c3fc-48c7-96ae-e1a065c592f1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ORzMeG-RxzE",
+      "answer": "Demon Slayer",
+      "hint": "Pourfendeurs de démons",
+      "aliases": [
+        "Kimetsu no Yaiba"
+      ],
+      "duration": 92,
+      "fields": {
+        "type": "Opening",
+        "song": "Mugen",
+        "artist": "MY FIRST STORY x HYDE"
+      },
+      "endTime": 84
+    },
+    {
+      "id": "9714c816-5839-46cd-8b1b-734b059efff0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LFTE4W--Htk",
+      "answer": "Jujutsu Kaisen",
+      "hint": "Exorcistes",
+      "aliases": [
+        "JJK"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "VIVID VICE",
+        "artist": "Who-ya Extended"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "f122e896-6da2-4a56-b8f8-ce1251917b0c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5yb2N3pnztU",
+      "answer": "Jujutsu Kaisen",
+      "hint": "Exorcistes",
+      "aliases": [
+        "JJK"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "SPECIALZ",
+        "artist": "King Gnu"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "ca8409b5-74d0-4930-8741-792ca26a97c6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yu0HjPzFYnY",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "The Day",
+        "artist": "Porno Graffitti"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "65ab1227-7f64-460c-9fc0-562f32ac2c5d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FNgZ72EV9ls",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "song": "Odd Future",
+        "artist": "UVERworld"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "57ccb4d3-0a7c-411e-9b6e-3c62ff705565",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WUDWBg4cFiw",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "song": "Make my Story",
+        "artist": "Lenny code fiction"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "671724e9-b899-4153-974f-f7c4fd0ed545",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6OJxjAefwXc",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "6",
+        "song": "Polaris",
+        "artist": "BLUE ENCOUNT"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "7a9661bc-56f2-4cdd-adca-6f515af29c30",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C9vAUfSEh8Q",
+      "answer": "Spy x Family",
+      "hint": "Espion, tueuse et télépathe",
+      "duration": 274,
+      "fields": {
+        "type": "Opening",
+        "song": "Souvenir",
+        "artist": "BUMP OF CHICKEN"
+      }
+    },
+    {
+      "id": "c5039136-f41d-4e2a-abc8-d587ca78b273",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8tQiWHXSGN0",
+      "answer": "Oshi no Ko",
+      "hint": "Idoles",
+      "aliases": [
+        "My Star"
+      ],
+      "duration": 218,
+      "fields": {
+        "type": "Opening",
+        "song": "Fatal",
+        "artist": "GEMN"
+      }
+    },
+    {
+      "id": "4baabb03-d3fd-40d2-859f-7a647acc0b14",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NZdjDUjzUiQ",
+      "answer": "Fullmetal Alchemist",
+      "hint": "Alchimie (2003)",
+      "aliases": [
+        "Hagane no Renkinjutsushi"
+      ],
+      "duration": 240,
+      "fields": {
+        "type": "Opening",
+        "song": "Ready Steady Go",
+        "artist": "L'Arc~en~Ciel"
+      }
+    },
+    {
+      "id": "15ee63df-5b0f-4672-a203-6fb61a79f9c6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=o71vyLnNtBo",
+      "answer": "Fullmetal Alchemist: Brotherhood",
+      "hint": "Alchimie",
+      "aliases": [
+        "Fullmetal Alchemist",
+        "FMA"
+      ],
+      "duration": 249,
+      "fields": {
+        "type": "Opening",
+        "song": "Hologram",
+        "artist": "NICO Touches the Walls"
+      }
+    },
+    {
+      "id": "b3bd89f1-a2a4-4f53-8882-b3bad9dfacbc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xslAjvvlJkE",
+      "answer": "Fullmetal Alchemist: Brotherhood",
+      "hint": "Alchimie",
+      "aliases": [
+        "Fullmetal Alchemist",
+        "FMA"
+      ],
+      "duration": 228,
+      "fields": {
+        "type": "Opening",
+        "song": "Period",
+        "artist": "Chemistry"
+      }
+    },
+    {
+      "id": "79872d9a-1c71-42b3-9c37-0f265049fa6a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=h1MoLQ9Wcv0",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "D-tecnoLife",
+        "artist": "UVERworld"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "3367109c-de6d-4989-a36c-ad1c631e275a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eIm0dpBjQPg",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "Ichirin no Hana",
+        "artist": "High and Mighty Color"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "800f09e2-6642-4e37-ab61-c525f8f7241d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WEN4qOcVKeM",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "6",
+        "song": "Alones",
+        "artist": "Aqua Timez"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "52aeb911-ae28-495d-aa3a-21a9721b16e4",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5emM3JGI5JA",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 94,
+      "fields": {
+        "type": "Opening",
+        "number": "13",
+        "song": "Ranbu no Melody",
+        "artist": "SID"
+      },
+      "endTime": 86
+    },
+    {
+      "id": "1839f9e3-e708-4909-b2de-d0f34c581d66",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pb_fwnVamdI",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 260,
+      "fields": {
+        "type": "Opening",
+        "song": "Scar",
+        "artist": "Tatsuya Kitani"
+      }
+    },
+    {
+      "id": "fb6410bd-560b-4343-88d4-ef90f6999521",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aqRuzjIBkxY",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "15",
+        "song": "Masayume Chasing",
+        "artist": "BoA"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "28b6052a-4092-4e4c-a53b-bcb97654a5c0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2QpeSCXP2t0",
+      "answer": "Haikyu!!",
+      "hint": "Volley",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "duration": 180,
+      "fields": {
+        "type": "Opening",
+        "song": "Imagination",
+        "artist": "SPYAIR"
+      }
+    },
+    {
+      "id": "dfb01be6-51bb-42a2-9c2a-1c9e7ef78747",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HxTQF1bCyag",
+      "answer": "Haikyu!!",
+      "hint": "Volley",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "duration": 307,
+      "fields": {
+        "type": "Opening",
+        "song": "Ah Yeah!!",
+        "artist": "Sukima Switch"
+      }
+    },
+    {
+      "id": "78002606-3dff-487d-b160-7ef9d9c5ce42",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dfMb37KGqdE",
+      "answer": "Haikyu!!",
+      "hint": "Volley",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "duration": 282,
+      "fields": {
+        "type": "Opening",
+        "song": "Hikari Are",
+        "artist": "BURNOUT SYNDROMES"
+      }
+    },
+    {
+      "id": "c1606bd8-355f-4ac5-8680-3ef4a3ba78fd",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=m_eZs7Ix9-s",
+      "answer": "Kuroko's Basket",
+      "hint": "Basket",
+      "aliases": [
+        "Kuroko no Basket"
+      ],
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "The Other Self",
+        "artist": "GRANRODEO"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "f3981c4c-039d-4982-9959-4d24a09e53df",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vdPPA-2ErW8",
+      "answer": "Sword Art Online",
+      "hint": "Prisonniers du jeu",
+      "aliases": [
+        "SAO"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Innocence",
+        "artist": "Eir Aoi"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "db30c9af-14c7-49dd-a8b6-dfc3acb2c4d7",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=v2tmzEuVEz8",
+      "answer": "Sword Art Online",
+      "hint": "Prisonniers du jeu",
+      "aliases": [
+        "SAO"
+      ],
+      "duration": 223,
+      "fields": {
+        "type": "Opening",
+        "song": "ADAMAS",
+        "artist": "LiSA"
+      }
+    },
+    {
+      "id": "a2f631de-c5be-438f-b5b4-0ac30f1d7dbc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qM8wxM_mcRw",
+      "answer": "Tokyo Ghoul",
+      "hint": "Goules",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Munou",
+        "artist": "österreich"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "6b8bc2af-5813-4f6b-b7d4-e34f70665f1d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=koX7Bua4WZs",
+      "answer": "Code Geass",
+      "hint": "Lelouch",
+      "duration": 188,
+      "fields": {
+        "type": "Opening",
+        "song": "Kaidoku Funou",
+        "artist": "Jinn"
+      },
+      "still": true
+    },
+    {
+      "id": "81fc2569-1881-47b7-aa76-e4de8d12382c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kXyRLrPWU_E",
+      "answer": "Tokyo Ghoul",
+      "hint": "Goules",
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "song": "Asphyxia",
+        "artist": "Cö shu Nie"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "d3921eca-0ed2-42eb-8009-b1349c9fa62f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=n-3SrDQiFU4",
+      "answer": "Code Geass",
+      "hint": "Lelouch",
+      "duration": 263,
+      "fields": {
+        "type": "Opening",
+        "song": "O2",
+        "artist": "ORANGE RANGE"
+      }
+    },
+    {
+      "id": "84811406-aab6-418e-8398-0401428e59c2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dUiDZJMPh-s",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "Black Rover",
+        "artist": "Vickeblanka"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "f6e8a23c-4360-43b5-957d-f8bcbf39e9cb",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=URwMxNidO-8",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 89,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "Guess Who Is Back",
+        "artist": "Koda Kumi"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "8e821daf-526d-488b-a80b-6b1459ad2628",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XMeQeIG_rQg",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "10",
+        "song": "Black Catcher",
+        "artist": "Vickeblanka"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "253856f1-9a17-4779-895f-3360edc7502f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C0zMWogztQs",
+      "answer": "Solo Leveling",
+      "hint": "Chasseur de rang E",
+      "aliases": [
+        "Ore dake Level Up na Ken"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "ReawakeR",
+        "artist": "LiSA feat. Felix of Stray Kids"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "284a7171-69c8-4043-a6a2-b937be2a2e0d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iu_0kOfMGD0",
+      "answer": "Re:Zero",
+      "hint": "Retour par la mort",
+      "aliases": [
+        "Re Zero"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Paradisus-Paradoxum",
+        "artist": "MYTH & ROID"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "12c01096-d097-4381-8596-40108b1d0923",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fkAL_LeCsZs",
+      "answer": "Dr. Stone",
+      "hint": "Monde pétrifié",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Rakuen",
+        "artist": "Fujifabric"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "5778f7b4-3232-4248-bc98-37915ebf45b1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BC4zaaiXNMI",
+      "answer": "Kaguya-sama: Love Is War",
+      "hint": "Conseil des élèves",
+      "aliases": [
+        "Kaguya-sama",
+        "Kaguya sama wa Kokurasetai"
+      ],
+      "duration": 264,
+      "fields": {
+        "type": "Opening",
+        "song": "Love Dramatic",
+        "artist": "Masayuki Suzuki"
+      }
+    },
+    {
+      "id": "be98107b-dc3d-4798-986e-55bde9911d05",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_ciQX22n9NE",
+      "answer": "Tokyo Revengers",
+      "hint": "Gangs et voyage dans le temps",
+      "duration": 254,
+      "fields": {
+        "type": "Opening",
+        "song": "White Noise",
+        "artist": "Official HIGE DANDism"
+      }
+    },
+    {
+      "id": "e4fb5300-951a-4feb-8627-8bc82b50a1bc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hmpJqJLsR48",
+      "answer": "JoJo's Bizarre Adventure",
+      "hint": "Stands",
+      "aliases": [
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
+      ],
+      "duration": 262,
+      "fields": {
+        "type": "Opening",
+        "song": "Bloody Stream",
+        "artist": "Coda"
+      },
+      "still": true
+    },
+    {
+      "id": "c3ea49fb-fcd5-4757-b902-65c52594eacc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oAzNQKbncxA",
+      "answer": "JoJo's Bizarre Adventure",
+      "hint": "Stands",
+      "aliases": [
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
+      ],
+      "duration": 278,
+      "fields": {
+        "type": "Opening",
+        "song": "Stand Proud",
+        "artist": "Jin Hashimoto"
+      },
+      "still": true
+    },
+    {
+      "id": "c1f7baf2-d4c9-4c8e-ab26-78a03db882d4",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UztXN2rKQNc",
+      "answer": "JoJo's Bizarre Adventure",
+      "hint": "Stands",
+      "aliases": [
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
+      ],
+      "duration": 243,
+      "fields": {
+        "type": "Opening",
+        "song": "Great Days",
+        "artist": "Karen Aoki & Daisuke Hasegawa"
+      }
+    },
+    {
+      "id": "032e226c-d9ee-4d70-98ac-4ac53bc057b2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=z6nbRXdDfN8",
+      "answer": "JoJo's Bizarre Adventure",
+      "hint": "Stands",
+      "aliases": [
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
+      ],
+      "duration": 210,
+      "fields": {
+        "type": "Opening",
+        "song": "Stone Ocean",
+        "artist": "ichigo"
+      }
+    },
+    {
+      "id": "694895d3-a01f-4ba9-a47f-63cc5dec3a0f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aZenmeRytEM",
+      "answer": "Noragami",
+      "hint": "Dieu errant",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Kyouran Hey Kids!!",
+        "artist": "THE ORAL CIGARETTES"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "1d601f74-0be1-459f-99ad-3f7894b0f1de",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tNZ-6xLUoCA",
+      "answer": "Assassination Classroom",
+      "hint": "Prof poulpe",
+      "aliases": [
+        "Ansatsu Kyoushitsu"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Jiriki Hongan Revolution",
+        "artist": "3-nen E-gumi Utatan"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "cd23d7c8-a810-4846-b136-276f3af8292f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DnWCcJ7OTtA",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "5",
+        "song": "Donten",
+        "artist": "DOES"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "d91833c5-0999-41b4-a318-fee95dfb9b35",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c0Va228UhRs",
+      "answer": "Sailor Moon",
+      "hint": "Guerrières en jupette",
+      "aliases": [
+        "Sailor Moon Crystal"
+      ],
+      "duration": 220,
+      "fields": {
+        "type": "Opening",
+        "song": "Moon Pride",
+        "artist": "Momoiro Clover Z"
+      }
+    },
+    {
+      "id": "a2f7b6af-77bf-4f2f-a9e9-a0d04a3ae66d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HVWdnEklf00",
+      "answer": "Lupin III",
+      "hint": "Gentleman cambrioleur",
+      "aliases": [
+        "Edgar de la Cambriole",
+        "Lupin"
+      ],
+      "duration": 86,
+      "fields": {
+        "type": "Opening",
+        "song": "Theme from Lupin III",
+        "artist": "Yuji Ohno"
+      },
+      "endTime": 78
+    },
+    {
+      "id": "ccba0b62-3601-4041-a0a9-be696f799b67",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-P_B2AC5WJM",
+      "answer": "Fate/stay night: Unlimited Blade Works",
+      "hint": "Guerre du Graal",
+      "aliases": [
+        "Fate",
+        "Fate/stay night",
+        "Unlimited Blade Works"
+      ],
+      "duration": 260,
+      "fields": {
+        "type": "Opening",
+        "song": "ideal white",
+        "artist": "Mashiro Ayano"
+      }
+    },
+    {
+      "id": "a26a4dab-c81f-4500-b4cb-6b73644ff1f7",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iEcOzINHOUE",
+      "answer": "Bungo Stray Dogs",
+      "hint": "Agence de détectives",
+      "aliases": [
+        "Bungou Stray Dogs"
+      ],
+      "duration": 236,
+      "fields": {
+        "type": "Opening",
+        "song": "Reason Living",
+        "artist": "SCREEN mode"
+      }
+    },
+    {
+      "id": "ddd69611-aab0-4644-adab-b0bded40e621",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=A7cp6OVa0Qc",
+      "answer": "Blue Box",
+      "hint": "Badminton et basket",
+      "aliases": [
+        "Ao no Hako"
+      ],
+      "duration": 254,
+      "fields": {
+        "type": "Opening",
+        "song": "Same Blue",
+        "artist": "Official HIGE DANDism"
+      }
+    },
+    {
+      "id": "302e2494-830f-44dd-bc24-09be647c311b",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DCCRNzKvWRg",
+      "answer": "Dandadan",
+      "hint": "Fantômes et aliens",
+      "aliases": [
+        "Dan Da Dan"
+      ],
+      "duration": 103,
+      "fields": {
+        "type": "Opening",
+        "song": "On the Way",
+        "artist": "Aina The End"
+      },
+      "endTime": 95
+    },
+    {
+      "id": "c427f53f-e1b2-4de3-a12f-a29f6fc897cc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=M-Eyhjkepy0",
+      "answer": "Medalist",
+      "hint": "Patinage",
+      "duration": 198,
+      "fields": {
+        "type": "Opening",
+        "song": "BOW AND ARROW",
+        "artist": "Kenshi Yonezu"
+      }
+    },
+    {
+      "id": "cabd3830-f283-4e7d-af64-8657480d026e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2p8ig-TrYPY",
+      "answer": "Vivy: Fluorite Eye's Song",
+      "hint": "IA chanteuse",
+      "aliases": [
+        "Vivy"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Sing My Pleasure",
+        "artist": "Kairi Yagi"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "e84b6986-bd6a-41b9-9950-e4f205108a7a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FKIT6G_lw7c",
+      "answer": "The Quintessential Quintuplets",
+      "hint": "Cinq sœurs",
+      "aliases": [
+        "Gotoubun no Hanayome"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Gotoubun no Kimochi",
+        "artist": "Nakano Family Sisters"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "ff7f55cc-0f9b-4fd4-91ad-0401b637f305",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cM1WSovcn4I",
+      "answer": "Rent-a-Girlfriend",
+      "hint": "Petite amie à louer",
+      "aliases": [
+        "Kanojo Okarishimasu"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Centimeter",
+        "artist": "the peggies"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "e5f459cc-ebd9-4b09-bc23-935a92aa229c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hsfBOwAIhOw",
+      "answer": "Classroom of the Elite",
+      "hint": "Lycée d'élite",
+      "aliases": [
+        "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Caste Room",
+        "artist": "ZAQ"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "bafd40c5-3f3b-4590-8cd2-3b30e219f15f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=U_Ry2dM0B34",
+      "answer": "To Your Eternity",
+      "hint": "Un orbe immortel",
+      "aliases": [
+        "Fumetsu no Anata e"
+      ],
+      "duration": 199,
+      "fields": {
+        "type": "Opening",
+        "song": "Pink Blood",
+        "artist": "Hikaru Utada"
+      }
+    },
+    {
+      "id": "0fd7de55-0405-4f65-b2f4-afeb3f58bc7d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cQ6iK6IcwaI",
+      "answer": "Black Butler",
+      "hint": "Majordome démoniaque",
+      "aliases": [
+        "Kuroshitsuji"
+      ],
+      "duration": 92,
+      "fields": {
+        "type": "Opening",
+        "song": "Monochrome no Kiss",
+        "artist": "SID"
+      },
+      "endTime": 84
+    },
+    {
+      "id": "ecf4be97-5de3-4ffe-b67b-5b3195e6a2f1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CpDpUewAgpE",
+      "answer": "Kamisama Kiss",
+      "hint": "Déesse malgré elle",
+      "aliases": [
+        "Kamisama Hajimemashita"
+      ],
+      "duration": 205,
+      "fields": {
+        "type": "Opening",
+        "song": "Kamisama Hajimemashita",
+        "artist": "Hanae"
+      }
+    },
+    {
+      "id": "bf8f1842-677b-4c59-8dd2-cd5909139f9b",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QahFijEd3hY",
+      "answer": "Golden Kamuy",
+      "hint": "Or des Aïnous",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Winding Road",
+        "artist": "MAN WITH A MISSION"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "0f48ae4e-0b3a-4c19-80fc-8912c31b277d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jCdEliFRJ3Q",
+      "answer": "Free!",
+      "hint": "Natation",
+      "aliases": [
+        "Free"
+      ],
+      "duration": 97,
+      "fields": {
+        "type": "Opening",
+        "song": "Rage On",
+        "artist": "OLDCODEX"
+      },
+      "endTime": 89
+    },
+    {
+      "id": "6ec0c67a-c864-475e-8923-a55e17efd287",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5mU66mU_Pw8",
+      "answer": "Little Witch Academia",
+      "hint": "École de sorcières",
+      "duration": 232,
+      "fields": {
+        "type": "Opening",
+        "song": "Shiny Ray",
+        "artist": "YURiKA"
+      }
+    },
+    {
+      "id": "8ea27098-31d6-41ab-aad1-5de681e7bc47",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7-EwChG1WTA",
+      "answer": "Laid-Back Camp",
+      "hint": "Camping",
+      "aliases": [
+        "Yuru Camp"
+      ],
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "song": "Shiny Days",
+        "artist": "Asaka"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "eb2d1db9-3fce-43cf-be2d-b1f0f1ee1022",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KbT3JsJmd14",
+      "answer": "Rascal Does Not Dream of Bunny Girl Senpai",
+      "hint": "Bunny girl",
+      "aliases": [
+        "Seishun Buta Yarou",
+        "Bunny Girl Senpai"
+      ],
+      "duration": 263,
+      "fields": {
+        "type": "Opening",
+        "song": "Kimi no Sei",
+        "artist": "the peggies"
+      }
+    },
+    {
+      "id": "3d8f3645-791f-448b-be57-e39b16c37c78",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GuAcdIqcanA",
+      "answer": "Heavenly Delusion",
+      "hint": "Le paradis",
+      "aliases": [
+        "Tengoku Daimakyou"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Innocent Arrogance",
+        "artist": "BiSH"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "1acf5924-e096-4a53-9412-dfe7572289f6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Y0z_2C2LFfE",
+      "answer": "Shaman King",
+      "hint": "Chamans",
+      "duration": 232,
+      "fields": {
+        "type": "Opening",
+        "song": "Soul Salvation",
+        "artist": "Megumi Hayashibara"
+      }
+    },
+    {
+      "id": "d3c1ce6e-2ef7-4fd5-83f7-9fb5bfafd561",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uqZ9tCxq9Yw",
+      "answer": "Gundam : The Witch from Mercury",
+      "hint": "Mechas au lycée",
+      "aliases": [
+        "Gundam",
+        "The Witch from Mercury",
+        "Suisei no Majo"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Shukufuku",
+        "artist": "YOASOBI"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "b658ccd4-fa2b-4859-8904-d0017e1e7134",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oNJ4aBoRipg",
+      "answer": "Gundam Wing",
+      "hint": "Mechas",
+      "aliases": [
+        "Gundam"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Just Communication",
+        "artist": "TWO-MIX"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "633868df-7b02-4549-ad61-13b672209940",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=93RSEzVlgBs",
+      "answer": "Gundam SEED",
+      "hint": "Mechas",
+      "aliases": [
+        "Gundam"
+      ],
+      "duration": 260,
+      "fields": {
+        "type": "Opening",
+        "song": "INVOKE",
+        "artist": "T.M.Revolution"
+      }
+    },
+    {
+      "id": "3cf9ab5f-99ac-4b34-9d90-54d3bcd76677",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VUOgmg0RXrE",
+      "answer": "Gundam 00",
+      "hint": "Mechas",
+      "aliases": [
+        "Gundam"
+      ],
+      "duration": 254,
+      "fields": {
+        "type": "Opening",
+        "song": "Daybreak's Bell",
+        "artist": "L'Arc~en~Ciel"
+      }
+    },
+    {
+      "id": "a9a2b46c-cc4d-4421-9f53-08eec79251d5",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=t0WClcc-aVs",
+      "answer": "Fire Force",
+      "hint": "Pompiers",
+      "aliases": [
+        "Enen no Shouboutai"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "MAYDAY",
+        "artist": "coldrain"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "4c171e65-ab0e-4263-80e7-6163b538bdb1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BTLFZ2DCjn0",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "Closer",
+        "artist": "Joe Inoue"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "6bf94edb-4465-4249-bab1-67695952942f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VO-df6nkLhc",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "11"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "22874a0e-13c3-4462-83ce-c036fa2a588f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ta48lV6pnok",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "12"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "ed937192-b7b4-4628-96c3-d47b3c7d1606",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LIz1rcHwUZk",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 231,
+      "fields": {
+        "type": "Opening",
+        "song": "Blood Circulator",
+        "artist": "ASIAN KUNG-FU GENERATION"
+      }
+    },
+    {
+      "id": "3cb89e71-72f9-46b3-8971-ba257bb5c77c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PSDIaaRC3jc",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 96,
+      "fields": {
+        "type": "Opening",
+        "number": "5",
+        "song": "Rolling Star",
+        "artist": "YUI"
+      },
+      "endTime": 88
+    },
+    {
+      "id": "eeac213f-d779-4973-be8d-ecd412917881",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oi3wY1-EwDs",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "Tonight, Tonight, Tonight",
+        "artist": "BEAT CRUSADERS"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "13495cf7-15c5-41dc-b183-07735108989e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Rv5V-5CErRE",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 94,
+      "fields": {
+        "type": "Opening",
+        "number": "7",
+        "song": "After Dark",
+        "artist": "ASIAN KUNG-FU GENERATION"
+      },
+      "endTime": 86
+    },
+    {
+      "id": "97b4d0ea-92d5-4950-8638-d6838d754372",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cZ8Xpej1hXo",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 96,
+      "fields": {
+        "type": "Opening",
+        "number": "8"
+      },
+      "endTime": 88
+    },
+    {
+      "id": "3460da6b-4090-46d4-8f57-8fffaf2ec962",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=almG54sVBuw",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "9",
+        "song": "Velonica",
+        "artist": "Aqua Timez"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "9e5f0ad9-c564-48cc-bd8d-44cdde141ab2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8z5YOOLDJAU",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 100,
+      "fields": {
+        "type": "Opening"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "3c272972-be99-41a5-aff0-57a173daba00",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bdU0J4_TCLQ",
+      "answer": "Dragon Ball Kai",
+      "hint": "Saiyans, version remontée",
+      "aliases": [
+        "Dragon Ball Z Kai",
+        "DBZ Kai"
+      ],
+      "duration": 266,
+      "fields": {
+        "type": "Opening",
+        "song": "Dragon Soul",
+        "artist": "Takayoshi Tanimoto"
+      },
+      "still": true
+    },
+    {
+      "id": "9ff21263-4e46-4e20-b9d9-2223095f1bfd",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2snm79cxw_8",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 228,
+      "fields": {
+        "type": "Opening",
+        "song": "Strike Back",
+        "artist": "BACK-ON"
+      }
+    },
+    {
+      "id": "b25414c6-7fe8-4eb9-aac2-12ec01f61420",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-eYK3YP524A",
+      "answer": "Soul Eater",
+      "hint": "Faucheuse",
+      "duration": 89,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Papermoon",
+        "artist": "Tommy heavenly6"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "968239d5-460b-4359-987c-af21876e9ba6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jJaW8NUdUUc",
+      "answer": "Darker than Black",
+      "hint": "Contractants",
+      "duration": 282,
+      "fields": {
+        "type": "Opening",
+        "song": "HOWLING",
+        "artist": "abingdon boys school"
+      },
+      "still": true
+    },
+    {
+      "id": "893131d9-be7b-40b7-9aac-521fa3bcaff1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rqsHvAq4R40",
+      "answer": "Psycho-Pass",
+      "hint": "Sibyl",
+      "aliases": [
+        "Psycho Pass"
+      ],
+      "duration": 276,
+      "fields": {
+        "type": "Opening",
+        "song": "Out of Control",
+        "artist": "Nothing's Carved in Stone"
+      }
+    },
+    {
+      "id": "93efce3e-9aa6-4382-af95-532f418e82d1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AuwxFEXhALU",
+      "answer": "Sword Art Online",
+      "hint": "Prisonniers du jeu",
+      "aliases": [
+        "SAO"
+      ],
+      "duration": 253,
+      "fields": {
+        "type": "Opening",
+        "song": "Courage",
+        "artist": "Haruka Tomatsu"
+      },
+      "still": true
+    },
+    {
+      "id": "294a7058-6e69-4efa-a0aa-23f913ec98bc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7wkj5NCSzbU",
+      "answer": "Nisekoi",
+      "hint": "Fausse petite amie",
+      "duration": 272,
+      "fields": {
+        "type": "Opening",
+        "song": "Click",
+        "artist": "ClariS"
+      }
+    },
+    {
+      "id": "e65acf42-65f2-41a7-ad03-79ef5ff52d50",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-5M4lbEpn6c",
+      "answer": "Beastars",
+      "hint": "Animaux au lycée",
+      "duration": 112,
+      "fields": {
+        "type": "Opening",
+        "song": "Kaibutsu",
+        "artist": "YOASOBI"
+      },
+      "endTime": 104
+    },
+    {
+      "id": "6ccc1199-1d37-4264-888d-f1d255130b60",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oDdysk3bDdw",
+      "answer": "Charlotte",
+      "hint": "Pouvoirs adolescents",
+      "duration": 329,
+      "fields": {
+        "type": "Opening",
+        "song": "Bravely You",
+        "artist": "Lia"
+      }
+    },
+    {
+      "id": "13c40fde-4e78-413d-9701-4dfd63de5024",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T3bxbVGWy5k",
+      "answer": "Anohana",
+      "hint": "Le fantôme d'une amie",
+      "aliases": [
+        "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai"
+      ],
+      "duration": 338,
+      "fields": {
+        "type": "Opening",
+        "song": "Aoi Shiori",
+        "artist": "Galileo Galilei"
+      }
+    },
+    {
+      "id": "8be94855-d64a-4848-bada-20559490a2ed",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=L8m0NZyMXhA",
+      "answer": "Olive et Tom",
+      "hint": "Football",
+      "aliases": [
+        "Captain Tsubasa"
+      ],
+      "duration": 181,
+      "fields": {
+        "type": "Opening",
+        "song": "Moete Hero",
+        "artist": "Ichiro Mizuki"
+      },
+      "still": true
+    },
+    {
+      "id": "c9f934bd-2471-4e8f-80ce-c5282dc837de",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aNgT6MxOURQ",
+      "answer": "Seraph of the End",
+      "hint": "Vampires",
+      "aliases": [
+        "Owari no Seraph"
+      ],
+      "duration": 89,
+      "fields": {
+        "type": "Opening",
+        "song": "X.U.",
+        "artist": "SawanoHiroyuki[nZk]:Gemie"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "bb84abd6-7011-4495-9119-e0caac3765f3",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BpAZbM6FYkE",
+      "answer": "Kabaneri of the Iron Fortress",
+      "hint": "Train blindé",
+      "aliases": [
+        "Koutetsujou no Kabaneri"
+      ],
+      "duration": 294,
+      "fields": {
+        "type": "Opening",
+        "song": "Kabaneri of the Iron Fortress",
+        "artist": "EGOIST"
+      }
+    },
+    {
+      "id": "31a5d32b-8934-4878-a92e-3d1e6e8fdecc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xt_EJXhrLOc",
+      "answer": "Sound! Euphonium",
+      "hint": "Orchestre d'harmonie",
+      "aliases": [
+        "Hibike! Euphonium"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "DREAM SOLISTER",
+        "artist": "TRUE"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "6bf0d8c4-638e-4606-928f-56fac2fcfac6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ku5fgOHy1JY",
+      "answer": "Miss Kobayashi's Dragon Maid",
+      "hint": "Dragonne domestique",
+      "aliases": [
+        "Kobayashi-san Chi no Maid Dragon",
+        "Dragon Maid"
+      ],
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "number": "1"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "954d386b-1e63-4806-ab21-9f073e92a381",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xHlx3rx5Bew",
+      "answer": "Komi Can't Communicate",
+      "hint": "Timide",
+      "aliases": [
+        "Komi-san wa Komyushou desu"
+      ],
+      "duration": 119,
+      "fields": {
+        "type": "Opening",
+        "song": "Cinderella",
+        "artist": "Cidergirl"
+      },
+      "endTime": 111
+    },
+    {
+      "id": "ed0068c3-a625-4840-b78e-ef1f1e8e0312",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=evtoG-4dLM4",
+      "answer": "Witch Watch",
+      "hint": "Sorcière et ogre",
+      "duration": 186,
+      "fields": {
+        "type": "Opening",
+        "song": "Watch Me!",
+        "artist": "YOASOBI"
+      }
+    },
+    {
+      "id": "8b587606-5fe0-4ac5-954d-c8d2f2179273",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PyFQzoJJz_8",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 237,
+      "fields": {
+        "type": "Opening",
+        "song": "No.1",
+        "artist": "DISH//"
+      }
+    },
+    {
+      "id": "74d5e4c5-3797-48ee-8e8f-285b9f2b22aa",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5zSx8QD-fkA",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "PAiNT it BLACK",
+        "artist": "BiSH"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "64c17ab4-e792-49ba-9b59-17f0c85b76ed",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=b5lsuPxMFmw",
+      "answer": "Haikyu!!",
+      "hint": "Volley",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "duration": 248,
+      "fields": {
+        "type": "Opening",
+        "song": "Phoenix",
+        "artist": "BURNOUT SYNDROMES"
+      }
+    },
+    {
+      "id": "bb6c78cc-6b3d-47df-a009-ff2862b73fb0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iqsnJJK8GA4",
+      "answer": "Frieren",
+      "hint": "Elfe magicienne",
+      "aliases": [
+        "Sousou no Frieren"
+      ],
+      "duration": 93,
+      "fields": {
+        "type": "Opening",
+        "number": "2"
+      },
+      "endTime": 85
+    },
+    {
+      "id": "e67d91f6-a21e-4fc3-aa20-4154a129c6e4",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hCxZx7uHO1I",
+      "answer": "Re:Zero",
+      "hint": "Retour par la mort",
+      "aliases": [
+        "Re Zero"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Reweave",
+        "artist": "Konomi Suzuki"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "7d959c22-8c9e-4d00-b7e8-1102dbf53672",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qlaRFRA4qFU",
+      "answer": "JoJo's Bizarre Adventure",
+      "hint": "Stands",
+      "aliases": [
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
+      ],
+      "duration": 187,
+      "fields": {
+        "type": "Opening",
+        "song": "Crazy Noisy Bizarre Town",
+        "artist": "THE DU"
+      },
+      "still": true
+    },
+    {
+      "id": "5c701749-61c4-4a43-8d01-91b618a4d11d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=umqzznKblJ0",
+      "answer": "Mob Psycho 100",
+      "hint": "Pouvoirs psychiques",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "1",
+        "artist": "MOB CHOIR feat. sajou no hana"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "8d74b03a-4435-45d5-b54a-f83e15b58b64",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tSLRBe_F9qU",
+      "answer": "JoJo's Bizarre Adventure",
+      "hint": "Stands",
+      "aliases": [
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
+      ],
+      "duration": 264,
+      "fields": {
+        "type": "Opening",
+        "song": "Sono Chi no Kioku",
+        "artist": "JO☆STARS"
+      },
+      "still": true
+    },
+    {
+      "id": "30ea653d-501a-4f35-894b-b69439cc7511",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GQRMESLHVc0",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "13",
+        "song": "Sakura Mitsutsuki",
+        "artist": "SPYAIR"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "b57a849c-e948-4a10-ab7f-2b1740951d21",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T6wo7bfYYu4",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "15"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "aa98f0b7-1c6a-49ae-a0e9-498ef67990d7",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hoxUfOTE5II",
+      "answer": "Sword Art Online",
+      "hint": "Prisonniers du jeu",
+      "aliases": [
+        "SAO"
+      ],
+      "duration": 248,
+      "fields": {
+        "type": "Opening",
+        "song": "IGNITE",
+        "artist": "Eir Aoi"
+      }
+    },
+    {
+      "id": "24574fff-379f-4db2-9362-a9139ab73cb2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZmeudwRMrsU",
+      "answer": "Fullmetal Alchemist: Brotherhood",
+      "hint": "Alchimie",
+      "aliases": [
+        "Fullmetal Alchemist",
+        "FMA"
+      ],
+      "duration": 227,
+      "fields": {
+        "type": "Opening",
+        "song": "Rewrite",
+        "artist": "ASIAN KUNG-FU GENERATION"
+      }
+    },
+    {
+      "id": "1d603ecb-864f-4c4e-8e2c-a18360113928",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QFgNsLrlds0",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "9"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "c672df69-b54b-4d6d-9cbd-4f435115c568",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wa52F28rtZw",
+      "answer": "Boruto",
+      "hint": "Le fils du Hokage",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "OVER",
+        "artist": "Little Glee Monster"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "72e3181c-3442-4b15-b2e8-f82e548b3de6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=inQhCCsBNpQ",
+      "answer": "Overlord",
+      "hint": "Squelette tout-puissant",
+      "duration": 219,
+      "fields": {
+        "type": "Opening",
+        "song": "GO CRY GO",
+        "artist": "OxT"
+      }
+    },
+    {
+      "id": "53cd2b3c-9212-4768-8f1c-c313366e89ab",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j3p6sXq_uUM",
+      "answer": "Kaguya-sama: Love Is War",
+      "hint": "Conseil des élèves",
+      "aliases": [
+        "Kaguya-sama",
+        "Kaguya sama wa Kokurasetai"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "GIRI GIRI",
+        "artist": "Masayuki Suzuki feat. Suu"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "d4e0a25f-cc43-4344-bc60-ffdb591dae84",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dWZAH5w8jkQ",
+      "answer": "Ranking of Kings",
+      "hint": "Prince sourd",
+      "aliases": [
+        "Ousama Ranking"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "2"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "555b2e3c-c001-4ee0-8366-ed00c978a1e4",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T9MLjIsfUOU",
+      "answer": "The Eminence in Shadow",
+      "hint": "Éminence de l'ombre",
+      "aliases": [
+        "Kage no Jitsuryokusha ni Naritakute"
+      ],
+      "duration": 217,
+      "fields": {
+        "type": "Opening",
+        "song": "HIGHEST",
+        "artist": "OxT"
+      },
+      "still": true
+    },
+    {
+      "id": "a0983da8-688e-44af-bf7c-e6df7179c763",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zI_cLtW3PnA",
+      "answer": "Odd Taxi",
+      "hint": "Chauffeur morse",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "ODDTAXI",
+        "artist": "Skirt & PUNPEE"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "80e1faaa-11d8-4463-a7be-b8f28e84224b",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZWre4Mde13I",
+      "answer": "Golden Time",
+      "hint": "Amnésie à la fac",
+      "duration": 223,
+      "fields": {
+        "type": "Opening",
+        "song": "Golden Time",
+        "artist": "Yui Horie"
+      }
+    },
+    {
+      "id": "ea728fed-35dd-444c-b302-b84cba602ae5",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DaTzRcSyEWc",
+      "answer": "A Place Further Than the Universe",
+      "hint": "Antarctique",
+      "aliases": [
+        "Sora yori mo Tooi Basho"
+      ],
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "song": "The Girls Are Alright!",
+        "artist": "saya"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "1ea3fb6a-6970-48d9-9403-4ddc45ea2a90",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gz--GkzpAf8",
+      "answer": "Spy x Family",
+      "hint": "Espion, tueuse et télépathe",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Kura Kura",
+        "artist": "Ado"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "aa475bee-a61b-4434-bc98-efcaffdf6918",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=K55ktT_rxVg",
+      "answer": "Tokyo Ghoul",
+      "hint": "Goules",
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "song": "katharsis",
+        "artist": "TK from Ling tosite sigure"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "3846a7f1-a5ae-4faf-8748-f9fd2697a9cb",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c2L6D1-Dif8",
+      "answer": "Vinland Saga",
+      "hint": "Vikings",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Dark Crow",
+        "artist": "MAN WITH A MISSION"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "db952253-13b4-4b31-ae3c-e3cb5596aa49",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UfI2gE0-Gc0",
+      "answer": "Re:Zero",
+      "hint": "Retour par la mort",
+      "aliases": [
+        "Re Zero"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "song": "Realize",
+        "artist": "Konomi Suzuki"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "7b8ca8a5-4ccc-4ec3-a83b-73ef6c15734d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vci9YwpFFcA",
+      "answer": "Overlord",
+      "hint": "Squelette tout-puissant",
+      "duration": 104,
+      "fields": {
+        "type": "Opening",
+        "song": "VORACITY",
+        "artist": "MYTH & ROID"
+      },
+      "endTime": 96
+    },
+    {
+      "id": "c3065d6a-5470-43f5-8d18-5b6fb5145021",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_NIp8wvNXmM",
+      "answer": "Mushoku Tensei",
+      "hint": "Réincarné sans emploi",
+      "aliases": [
+        "Jobless Reincarnation",
+        "Mushoku Tensei: Jobless Reincarnation"
+      ],
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "song": "Spiral",
+        "artist": "LONGMAN"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "735bc7c6-6600-4ac5-ace1-9bf55792bbef",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tA0EEJj4hU0",
+      "answer": "86",
+      "hint": "Pilotes sacrifiés",
+      "aliases": [
+        "Eighty-Six",
+        "86 Eighty-Six"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "2"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "40032baf-e50f-4a07-aa10-c27716ef55a2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YX74EyoEVKc",
+      "answer": "Haikyu!!",
+      "hint": "Volley",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "duration": 244,
+      "fields": {
+        "type": "Opening",
+        "song": "Fly High!!",
+        "artist": "BURNOUT SYNDROMES"
+      }
+    },
+    {
+      "id": "dbc446f6-f3fe-4b65-81a6-ed3efcb86798",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HN_-WaTLD_A",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "10"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "44f45efb-3111-43cd-9747-8b59e1c7dcdc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=i0we6am_25g",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "12"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "7253c735-ed82-40ad-a9f1-81b5cbc4610b",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vEklaDCExSQ",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "number": "5"
+      },
+      "endTime": 97
+    },
+    {
+      "id": "cafa5c53-f16a-4a1f-9230-572fbfe676a8",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6edby9ExKOE",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 89,
+      "fields": {
+        "type": "Opening",
+        "number": "6"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "65c9685c-f30b-4e4a-b7cd-d1ac47057b0e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ROJx29cyQmg",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "8"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "46b6c44d-8907-4518-ae41-0de10ed121ee",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uFDkYBKUc3Y",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "12"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "cde88f4d-6511-4940-94e0-2d597e6c4b6d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aaZq6SXXNt4",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "13"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "7a4257d1-8c25-40d1-b662-5fb7d35f6bcb",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KQNBhCHL2TY",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 88,
+      "fields": {
+        "type": "Opening",
+        "number": "5"
+      },
+      "endTime": 80
+    },
+    {
+      "id": "62890e46-1f1d-432b-b7a8-afe65954a46e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VK4PzsjNCRE",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "3"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "31f0e2e6-3078-4bbd-b0f8-5bf008a1424b",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=J06HEGJNcD8",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "4"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "382af0b0-79b6-4aa1-ba6d-76f8ba837d5b",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Oe9Y57CGWT8",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 102,
+      "fields": {
+        "type": "Opening",
+        "number": "6"
+      },
+      "endTime": 94
     }
   ],
   "animes-endings": [
@@ -3880,6 +6764,1032 @@
         "Kaiju n°8"
       ],
       "duration": 90
+    },
+    {
+      "id": "6919c5ae-b30a-4700-9a24-3c8d5ab1018d",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cluT6HNO1bI",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 101,
+      "fields": {
+        "type": "Ending",
+        "number": "3",
+        "song": "Viva Rock",
+        "artist": "ORANGE RANGE"
+      },
+      "endTime": 93
+    },
+    {
+      "id": "670b7b09-d842-46f7-b7a0-9cc5db96b386",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EJm-wpvWY3g",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 102,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "Harmonia",
+        "artist": "Rythem"
+      },
+      "endTime": 94
+    },
+    {
+      "id": "8bac6084-870c-4496-9c91-6e4e57269a02",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UdnjEeE75GQ",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 282,
+      "fields": {
+        "type": "Ending",
+        "song": "Ima made Nando mo",
+        "artist": "The Mass Missile"
+      },
+      "still": true
+    },
+    {
+      "id": "0668300a-047c-4a64-b792-479b7c4af210",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jufVjjtiDko",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "2"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "1982790a-a61e-4b4e-97a9-cdda0a688a64",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rHB2vlTFEiA",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "6",
+        "song": "Broken Youth",
+        "artist": "NICO Touches the Walls"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "88748e8e-fd5c-45df-995d-ad0c879708d7",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=K7Ql4jcciEY",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "7",
+        "song": "Long Kiss Good Bye",
+        "artist": "HALCALI"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "8a98e8b7-5d52-45c2-9ac6-7eab66b901cb",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oaLO9BwX4RE",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 223,
+      "fields": {
+        "type": "Ending",
+        "song": "My Answer",
+        "artist": "SEAMO"
+      },
+      "still": true
+    },
+    {
+      "id": "a44cf060-a63e-404f-b394-3aee06633d52",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qAm4I-6LkYA",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "13"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "b8ef3be6-30f8-4f5e-b5bf-a78d68ab0e65",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lBES1aPv9yQ",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 99,
+      "fields": {
+        "type": "Ending",
+        "number": "9"
+      },
+      "endTime": 91
+    },
+    {
+      "id": "3e0bdc7d-978f-4620-9209-4b383f4a624d",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vu7RJo-44S0",
+      "answer": "Naruto Shippuden",
+      "hint": "Ninja, la suite",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "40"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "e0f66e75-248c-449e-becc-78cc8cde75a7",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yB8f6pPN0l8",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 71,
+      "fields": {
+        "type": "Ending",
+        "song": "Shining Ray",
+        "artist": "Janne Da Arc"
+      },
+      "endTime": 63
+    },
+    {
+      "id": "94ac434d-97a8-4141-a832-f6424912e9b6",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=S3LewztPuZU",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 70,
+      "fields": {
+        "type": "Ending",
+        "song": "Run! Run! Run!",
+        "artist": "Maki Otsuki"
+      },
+      "endTime": 62
+    },
+    {
+      "id": "00b77830-ee37-453c-aaa9-7d094ba1c57b",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EEh_fsD7-ZM",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 65,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "Thank You!!",
+        "artist": "Home Made Kazoku"
+      },
+      "endTime": 57
+    },
+    {
+      "id": "d673e173-ddd0-4f86-837f-7f8188207c4b",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VQLjUZ2bm24",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 275,
+      "fields": {
+        "type": "Ending",
+        "song": "Hanabi",
+        "artist": "Ikimono-gakari"
+      }
+    },
+    {
+      "id": "58599cbb-e75b-4b45-aa95-3067a8aeb4e3",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rb0cTo_aVKA",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 197,
+      "fields": {
+        "type": "Ending",
+        "song": "Houkiboshi",
+        "artist": "Younha"
+      }
+    },
+    {
+      "id": "958673e4-99e4-4a1c-b71f-af7389a1e81b",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=u2YSzzXb2I4",
+      "answer": "L'Attaque des Titans",
+      "hint": "Murs et géants",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 205,
+      "fields": {
+        "type": "Ending",
+        "song": "Great Escape",
+        "artist": "cinema staff"
+      }
+    },
+    {
+      "id": "a304127b-94ee-4c9a-b47e-42cc2e6b5e11",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=sUW4dDWiz-A",
+      "answer": "L'Attaque des Titans",
+      "hint": "Murs et géants",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 303,
+      "fields": {
+        "type": "Ending",
+        "song": "Yuugure no Tori",
+        "artist": "Shinsei Kamattechan"
+      }
+    },
+    {
+      "id": "350e1c69-a2fc-4c14-9620-041c4bb0ce40",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LE2_BeKcG4E",
+      "answer": "L'Attaque des Titans",
+      "hint": "Murs et géants",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 253,
+      "fields": {
+        "type": "Ending",
+        "song": "Itterasshai",
+        "artist": "Ai Higuchi"
+      }
+    },
+    {
+      "id": "93a8ce2e-fef9-4167-b80b-f5463a7bdc32",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5whFTc6SaI8",
+      "answer": "Demon Slayer",
+      "hint": "Pourfendeurs de démons",
+      "aliases": [
+        "Kimetsu no Yaiba"
+      ],
+      "duration": 274,
+      "fields": {
+        "type": "Ending",
+        "song": "Shirogane",
+        "artist": "LiSA"
+      }
+    },
+    {
+      "id": "731ec094-b6dd-4d73-8f6c-74ee9d5ce5f3",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pBM3hfZgIak",
+      "answer": "Demon Slayer",
+      "hint": "Pourfendeurs de démons",
+      "aliases": [
+        "Kimetsu no Yaiba"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "Koi Kogare",
+        "artist": "milet"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "e64a3a6f-6111-4495-8d73-3610160f792d",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=f8JWhakG2Pc",
+      "answer": "Jujutsu Kaisen",
+      "hint": "Exorcistes",
+      "aliases": [
+        "JJK"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "give it back",
+        "artist": "Cö shu Nie"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "90e5ac1c-9b5c-446f-bd10-ff28965582fb",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4jWzGkRsHw8",
+      "answer": "Jujutsu Kaisen",
+      "hint": "Exorcistes",
+      "aliases": [
+        "JJK"
+      ],
+      "duration": 249,
+      "fields": {
+        "type": "Ending",
+        "song": "Akari",
+        "artist": "Soushi Sakiyama"
+      }
+    },
+    {
+      "id": "92cb7e4f-c87f-437e-a0c9-2c26a1df6285",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fR0tqhqM7Yg",
+      "answer": "Jujutsu Kaisen",
+      "hint": "Exorcistes",
+      "aliases": [
+        "JJK"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "more than words",
+        "artist": "Hitsujibungaku"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "0eb2f512-5c18-45df-a603-97f787fcd5ff",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eW620xcBnVE",
+      "answer": "Chainsaw Man",
+      "hint": "Tronçonneuse",
+      "duration": 206,
+      "fields": {
+        "type": "Ending",
+        "song": "In the Back Room",
+        "artist": "syudou"
+      }
+    },
+    {
+      "id": "3c75f1a3-e866-4073-b666-facfe6c6c109",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FKq_vltq-Vs",
+      "answer": "Chainsaw Man",
+      "hint": "Tronçonneuse",
+      "duration": 248,
+      "fields": {
+        "type": "Ending",
+        "song": "first death",
+        "artist": "TK from Ling tosite sigure"
+      }
+    },
+    {
+      "id": "60f3086b-595c-4594-8b59-0c1679222019",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=D_Oyplmhhv0",
+      "answer": "Spy x Family",
+      "hint": "Espion, tueuse et télépathe",
+      "duration": 275,
+      "fields": {
+        "type": "Ending",
+        "song": "Comedy",
+        "artist": "Gen Hoshino"
+      }
+    },
+    {
+      "id": "5ff2cdda-8734-4e1d-9f88-1e1e55646c92",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C0AcfFDbXQA",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Ending"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "84a6225c-ed2b-493d-a6dc-8713c92c7944",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Co06YzyUYTA",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 89,
+      "fields": {
+        "type": "Ending",
+        "song": "Long Hope Philia",
+        "artist": "Masaki Suda"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "a5d159d1-d798-4273-802b-58fa177df732",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=K5hVDpq6SFA",
+      "answer": "Hunter x Hunter",
+      "hint": "Chasseurs",
+      "duration": 304,
+      "fields": {
+        "type": "Ending",
+        "song": "Hunting for Your Dream",
+        "artist": "Galneryus"
+      }
+    },
+    {
+      "id": "3832fb1d-4048-4662-b71a-27d43ad8f2aa",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mIeX2nU03C4",
+      "answer": "Sword Art Online",
+      "hint": "Prisonniers du jeu",
+      "aliases": [
+        "SAO"
+      ],
+      "duration": 91,
+      "fields": {
+        "type": "Ending",
+        "song": "Yume Sekai",
+        "artist": "Haruka Tomatsu"
+      },
+      "endTime": 83,
+      "still": true
+    },
+    {
+      "id": "b6cf5dfb-a757-464d-ba1d-dab7a595a606",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=D1Cx8Zr3tfg",
+      "answer": "Fullmetal Alchemist: Brotherhood",
+      "hint": "Alchimie",
+      "aliases": [
+        "Fullmetal Alchemist",
+        "FMA"
+      ],
+      "duration": 261,
+      "fields": {
+        "type": "Ending",
+        "song": "Let It Out",
+        "artist": "Miho Fukuhara"
+      }
+    },
+    {
+      "id": "ac53c632-30f7-47d3-b8d3-9e592aaaddbd",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=b5Nud2MMRo4",
+      "answer": "Re:Zero",
+      "hint": "Retour par la mort",
+      "aliases": [
+        "Re Zero"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "Stay Alive",
+        "artist": "Rie Takahashi"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "de774b9c-c1c2-48ac-a132-2c495a9f8bff",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nf-L5R8U-Q0",
+      "answer": "Your Lie in April",
+      "hint": "Piano et violon",
+      "aliases": [
+        "Shigatsu wa Kimi no Uso",
+        "Ton mensonge en avril"
+      ],
+      "duration": 151,
+      "fields": {
+        "type": "Ending",
+        "song": "Orange",
+        "artist": "7!!"
+      }
+    },
+    {
+      "id": "f34dfe0c-ce1b-4a1a-800a-1e1ca51e78ef",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IwHwv-lcxi4",
+      "answer": "Bocchi the Rock!",
+      "hint": "Groupe de rock",
+      "aliases": [
+        "Bocchi"
+      ],
+      "duration": 264,
+      "fields": {
+        "type": "Ending",
+        "song": "Karakara",
+        "artist": "Kessoku Band"
+      },
+      "still": true
+    },
+    {
+      "id": "f80afd5d-0824-4563-b1eb-becfa8701a4c",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ug0Mc94Ye1I",
+      "answer": "Great Pretender",
+      "hint": "Arnaqueurs",
+      "duration": 120,
+      "fields": {
+        "type": "Ending",
+        "song": "The Great Pretender",
+        "artist": "Freddie Mercury"
+      },
+      "endTime": 112
+    },
+    {
+      "id": "6d7db952-225e-43dd-9daa-83de2285f6b7",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=asM87MlnnVg",
+      "answer": "Death Parade",
+      "hint": "Bar de l'au-delà",
+      "duration": 168,
+      "fields": {
+        "type": "Ending",
+        "song": "Last Theater",
+        "artist": "NoisyCell"
+      }
+    },
+    {
+      "id": "7827c68f-3d95-42dc-bf3f-2b940e665373",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LnMA-BrpDCg",
+      "answer": "Fate/Zero",
+      "hint": "Guerre du Graal",
+      "aliases": [
+        "Fate Zero",
+        "Fate"
+      ],
+      "duration": 314,
+      "fields": {
+        "type": "Ending",
+        "song": "MEMORIA",
+        "artist": "Eir Aoi"
+      }
+    },
+    {
+      "id": "7d6a7c85-5e8e-4c8a-a581-1bcbda17c2cb",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ChayFwyFvPk",
+      "answer": "Overlord",
+      "hint": "Squelette tout-puissant",
+      "duration": 89,
+      "fields": {
+        "type": "Ending",
+        "song": "L.L.L.",
+        "artist": "MYTH & ROID"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "0a4368ef-13d3-4139-bc41-c2830bcd1901",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yetBsgViVvM",
+      "answer": "Hellsing",
+      "hint": "Vampire",
+      "duration": 226,
+      "fields": {
+        "type": "Ending",
+        "song": "Shine",
+        "artist": "Mr. Big"
+      }
+    },
+    {
+      "id": "494cb8fc-8e50-4adb-8a8f-818a67c3e884",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NBfpKsOwk1c",
+      "answer": "Inuyasha",
+      "hint": "Demi-démon",
+      "duration": 323,
+      "fields": {
+        "type": "Ending",
+        "song": "My Will",
+        "artist": "Dream"
+      },
+      "still": true
+    },
+    {
+      "id": "a791ff7b-d70f-4079-9ca8-abae4af535d1",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=D3IDK_R1LTg",
+      "answer": "Inuyasha",
+      "hint": "Demi-démon",
+      "duration": 278,
+      "fields": {
+        "type": "Ending",
+        "song": "Every Heart",
+        "artist": "BoA"
+      }
+    },
+    {
+      "id": "ddf3ea7d-b2c3-41a1-8bf0-d1352cdb47b7",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=H-KFEnX4LWk",
+      "answer": "Yu Yu Hakusho",
+      "hint": "Détective de l'au-delà",
+      "duration": 95,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Homework ga Owaranai",
+        "artist": "Matsuko Mawatari"
+      },
+      "endTime": 87
+    },
+    {
+      "id": "fa5c8988-8e5d-4fc2-b0c6-ab14bff5911a",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C83_rZh_QS4",
+      "answer": "Moi, quand je me réincarne en Slime",
+      "hint": "Réincarné en slime",
+      "aliases": [
+        "That Time I Got Reincarnated as a Slime",
+        "Tensura",
+        "Tensei Shitara Slime Datta Ken"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Another colony",
+        "artist": "TRUE"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "a7e5ab26-2dea-42da-bcb1-cf187ed125d8",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=k4HlfCR2Wvk",
+      "answer": "86",
+      "hint": "Pilotes sacrifiés",
+      "aliases": [
+        "Eighty-Six",
+        "86 Eighty-Six"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Avid",
+        "artist": "SawanoHiroyuki[nZk]:mizuki"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "66dec6c8-2308-4333-908d-a604d23e0d19",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Pvt4zgNmz80",
+      "answer": "Steins;Gate",
+      "hint": "Micro-ondes temporel",
+      "aliases": [
+        "Steins Gate"
+      ],
+      "duration": 272,
+      "fields": {
+        "type": "Ending",
+        "song": "Another Heaven",
+        "artist": "Kanako Ito"
+      },
+      "still": true
+    },
+    {
+      "id": "9ee33f66-50f2-42e8-91d8-7f064ef35828",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j3xN-tJj-W8",
+      "answer": "Haikyu!!",
+      "hint": "Volley",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "duration": 190,
+      "fields": {
+        "type": "Ending",
+        "song": "Climber",
+        "artist": "SPYAIR"
+      }
+    },
+    {
+      "id": "4e760b35-4a92-4913-b1d9-0694c692db31",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AhNYcpN1pEU",
+      "answer": "Dandadan",
+      "hint": "Fantômes et aliens",
+      "aliases": [
+        "Dan Da Dan"
+      ],
+      "duration": 102,
+      "fields": {
+        "type": "Ending",
+        "song": "Doukashiteru",
+        "artist": "WurtS"
+      },
+      "endTime": 94
+    },
+    {
+      "id": "44138cc2-9a32-408d-8637-2a3a523ec4c2",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=K8i5pevvJjM",
+      "answer": "Les Carnets de l'apothicaire",
+      "hint": "Poisons au palais",
+      "aliases": [
+        "The Apothecary Diaries",
+        "Kusuriya no Hitorigoto"
+      ],
+      "duration": 280,
+      "fields": {
+        "type": "Ending",
+        "song": "Ai wa Kusuri",
+        "artist": "Hana Hope"
+      }
+    },
+    {
+      "id": "95f8ad4e-aed9-4c7b-8915-0586f1fce1c5",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KxeHOxO3A3I",
+      "answer": "Solo Leveling",
+      "hint": "Chasseur de rang E",
+      "aliases": [
+        "Ore dake Level Up na Ken"
+      ],
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "song": "UN-APEX",
+        "artist": "TK from Ling tosite sigure"
+      },
+      "endTime": 92
+    },
+    {
+      "id": "45860534-8375-46a8-97b1-a9a71fd37485",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=R5AHlP2cny0",
+      "answer": "Kaiju No. 8",
+      "hint": "Monstres",
+      "aliases": [
+        "Kaiju n°8",
+        "Kaijuu 8-gou"
+      ],
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "Beautiful Colors",
+        "artist": "OneRepublic"
+      },
+      "endTime": 82
+    },
+    {
+      "id": "ef67c69b-2b61-41fb-aa42-43af9f7b842f",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=K4_Qzx-E2LQ",
+      "answer": "FLCL",
+      "hint": "Guitare basse et robots",
+      "aliases": [
+        "Fooly Cooly"
+      ],
+      "duration": 149,
+      "fields": {
+        "type": "Ending",
+        "song": "Ride on Shooting Star",
+        "artist": "the pillows"
+      }
+    },
+    {
+      "id": "41ec365a-71e3-4fa7-bd52-3e2a691f606e",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=x-LtuzwUfpQ",
+      "answer": "Miss Kobayashi's Dragon Maid",
+      "hint": "Dragonne domestique",
+      "aliases": [
+        "Kobayashi-san Chi no Maid Dragon",
+        "Dragon Maid"
+      ],
+      "duration": 104,
+      "fields": {
+        "type": "Ending",
+        "song": "Ishukan Communication",
+        "artist": "Chorogonzu"
+      },
+      "endTime": 96
+    },
+    {
+      "id": "9bf343e8-491c-46d1-b4d7-8565bf427d3d",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zK3YHKYM6PQ",
+      "answer": "K-On!",
+      "hint": "Club de musique",
+      "aliases": [
+        "K-On"
+      ],
+      "duration": 227,
+      "fields": {
+        "type": "Ending",
+        "song": "Listen!!",
+        "artist": "Ho-kago Tea Time"
+      },
+      "still": true
+    },
+    {
+      "id": "cbd1960f-69f0-4c7d-a2c2-33ff31ae6038",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=94k03l8yKIA",
+      "answer": "Psycho-Pass",
+      "hint": "Sibyl",
+      "aliases": [
+        "Psycho Pass"
+      ],
+      "duration": 357,
+      "fields": {
+        "type": "Ending",
+        "song": "All Alone With You",
+        "artist": "EGOIST"
+      }
+    },
+    {
+      "id": "215b755b-c8e5-44a0-aa04-acd6d3817608",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xdY-nijUawg",
+      "answer": "Darker than Black",
+      "hint": "Contractants",
+      "duration": 268,
+      "fields": {
+        "type": "Ending",
+        "song": "Tsukiakari",
+        "artist": "Rie fu"
+      }
+    },
+    {
+      "id": "81e1bcc5-d8ff-4de8-b360-1455eeb53296",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LIdpJtJPAbg",
+      "answer": "Seraph of the End",
+      "hint": "Vampires",
+      "aliases": [
+        "Owari no Seraph"
+      ],
+      "duration": 89,
+      "fields": {
+        "type": "Ending",
+        "song": "scaPEGoat",
+        "artist": "SawanoHiroyuki[nZk]:Yosh"
+      },
+      "endTime": 81
+    },
+    {
+      "id": "26e5165c-ba26-49f0-a564-b780316323c8",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gN24W_psMpE",
+      "answer": "Kabaneri of the Iron Fortress",
+      "hint": "Train blindé",
+      "aliases": [
+        "Koutetsujou no Kabaneri"
+      ],
+      "duration": 274,
+      "fields": {
+        "type": "Ending",
+        "song": "ninelie",
+        "artist": "Aimer with chelly"
+      }
+    },
+    {
+      "id": "0f07a983-558c-49a3-a5b2-0d9b20958c63",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_8u_r7xIKz8",
+      "answer": "Seven Deadly Sins",
+      "hint": "Péchés capitaux",
+      "aliases": [
+        "Nanatsu no Taizai"
+      ],
+      "duration": 269,
+      "fields": {
+        "type": "Ending",
+        "song": "7-Seven",
+        "artist": "Flow x Granrodeo"
+      }
+    },
+    {
+      "id": "7de052b5-7392-4e54-8589-ef4e2e41d941",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ww8oxgqDQSs",
+      "answer": "My Hero Academia",
+      "hint": "Super-héros",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "duration": 287,
+      "fields": {
+        "type": "Ending",
+        "song": "Shout Baby",
+        "artist": "Ryokuoushoku Shakai"
+      }
+    },
+    {
+      "id": "d5fbf135-968a-4e97-874f-f010056bde0a",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qhSoRLe4juU",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 71,
+      "fields": {
+        "type": "Ending",
+        "song": "Watashi ga Iru Yo",
+        "artist": "TOMATO CUBE"
+      },
+      "endTime": 63
+    },
+    {
+      "id": "071bd842-d3dc-4bdc-926f-8c0463107500",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C74JE0h83hY",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "3"
+      },
+      "endTime": 92
     }
   ],
   "films": [
@@ -5081,6 +8991,431 @@
       "answer": "Elden Ring",
       "hint": "FromSoftware",
       "duration": 98,
+      "still": true
+    }
+  ],
+  "animes": [
+    {
+      "id": "fe97e3bc-a72d-4a6a-b6de-203549bad883",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TK1Ij_-mank",
+      "answer": "Le Voyage de Chihiro",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "Spirited Away",
+        "Sen to Chihiro no Kamikakushi",
+        "Chihiro"
+      ],
+      "duration": 245
+    },
+    {
+      "id": "7dcbda24-a097-4a34-a9aa-1fe066fbb053",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=f7SS57LFPco",
+      "answer": "Le Château ambulant",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "Howl's Moving Castle",
+        "Hauru no Ugoku Shiro"
+      ],
+      "duration": 311
+    },
+    {
+      "id": "3a5ade24-1c55-4b2c-8fef-b5d21cba72b4",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BF3JGIvK71I",
+      "answer": "Mon voisin Totoro",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "My Neighbor Totoro",
+        "Tonari no Totoro",
+        "Totoro"
+      ],
+      "duration": 248
+    },
+    {
+      "id": "36a8d1f1-2d8b-4f7a-857f-caa17688895d",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Sh7TxTiGeRk",
+      "answer": "Princesse Mononoké",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "Princess Mononoke",
+        "Mononoke Hime"
+      ],
+      "duration": 514
+    },
+    {
+      "id": "2a0a7d26-2f9c-4029-93f4-055e8d008c71",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pR4iCWB-VVQ",
+      "answer": "Kiki la petite sorcière",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "Kiki's Delivery Service",
+        "Majo no Takkyuubin",
+        "Kiki"
+      ],
+      "duration": 241
+    },
+    {
+      "id": "5c9b2053-37b6-4064-a6be-6c70e695982c",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ld02uYVAW18",
+      "answer": "Le Château dans le ciel",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "Castle in the Sky",
+        "Laputa",
+        "Tenkuu no Shiro Laputa"
+      ],
+      "duration": 272
+    },
+    {
+      "id": "4e39932e-1069-4ddc-acf5-94971d6d7723",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=U0V5GdEGd-4",
+      "answer": "Nausicaä de la Vallée du Vent",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "Nausicaa",
+        "Kaze no Tani no Nausicaa"
+      ],
+      "duration": 128
+    },
+    {
+      "id": "28062ddb-45ff-4242-81cc-f12617d937dc",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vlBBwAVleg4",
+      "answer": "Porco Rosso",
+      "hint": "Studio Ghibli",
+      "aliases": [
+        "Kurenai no Buta"
+      ],
+      "duration": 267
+    },
+    {
+      "id": "3ec85638-5c9d-4c2f-a3b1-ffb283fc9c1a",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VUsURj_OYdA",
+      "answer": "Le Garçon et le Héron",
+      "hint": "Studio Ghibli, 2023",
+      "aliases": [
+        "The Boy and the Heron",
+        "Kimitachi wa Dou Ikiru ka"
+      ],
+      "duration": 306
+    },
+    {
+      "id": "05098914-0f89-4ec6-a31b-5e1dd02f979f",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PDSkFeMVNFs",
+      "answer": "Your Name",
+      "hint": "Makoto Shinkai",
+      "aliases": [
+        "Kimi no Na wa"
+      ],
+      "duration": 292
+    },
+    {
+      "id": "a85dc49d-a181-4905-be71-8970524d1e79",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=saDmN2f3HI0",
+      "answer": "Les Enfants du temps",
+      "hint": "Makoto Shinkai",
+      "aliases": [
+        "Weathering with You",
+        "Tenki no Ko"
+      ],
+      "duration": 339
+    },
+    {
+      "id": "c053d51f-7712-4b3c-8ba8-3054048cd085",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5mJUmxEUkm0",
+      "answer": "Ghost in the Shell",
+      "hint": "Mamoru Oshii, 1995",
+      "aliases": [
+        "Koukaku Kidoutai"
+      ],
+      "duration": 270,
+      "still": true
+    },
+    {
+      "id": "03c1f8b2-d103-4729-8132-2f2a4d69827b",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=H76_uW1Fnso",
+      "answer": "L'Attaque des Titans",
+      "hint": "Bande originale",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 380
+    },
+    {
+      "id": "d6142d6c-b438-4509-ac09-05946e5908b0",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vy63u2hKoPE",
+      "answer": "L'Attaque des Titans",
+      "hint": "Bande originale",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "duration": 359
+    },
+    {
+      "id": "ccbe79e0-d24f-49d7-ad96-4b0cd8464530",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=J51JnY6rtMM",
+      "answer": "Fullmetal Alchemist",
+      "hint": "Bande originale",
+      "aliases": [
+        "Hagane no Renkinjutsushi"
+      ],
+      "duration": 247,
+      "still": true
+    },
+    {
+      "id": "f37c52fa-92c8-4e1b-a078-46774e3cc9d2",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GBC4azvwEVM",
+      "answer": "Death Note",
+      "hint": "Bande originale",
+      "duration": 184,
+      "still": true
+    },
+    {
+      "id": "080bc10b-8ba6-4005-b831-eb439e60cf5f",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4u6V6UisBz8",
+      "answer": "Neon Genesis Evangelion",
+      "hint": "Bande originale",
+      "aliases": [
+        "Evangelion"
+      ],
+      "duration": 145,
+      "still": true
+    },
+    {
+      "id": "82fa2753-5b53-41da-b169-118d186b2bd5",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lf901W4KUjw",
+      "answer": "Fairy Tail",
+      "hint": "Bande originale",
+      "duration": 152,
+      "still": true
+    },
+    {
+      "id": "15326de1-5265-4089-9d50-b37bfe93726e",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7JEjQG4-tpU",
+      "answer": "Bleach",
+      "hint": "Bande originale",
+      "duration": 277,
+      "still": true
+    },
+    {
+      "id": "857bebf0-5bc0-4115-8c95-13d7685f7aa7",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1_PWdjym25g",
+      "answer": "Kill la Kill",
+      "hint": "Bande originale",
+      "duration": 248
+    },
+    {
+      "id": "0bc58ddd-a5e1-4d64-8586-93a6bda92e5e",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jUuknk81n2w",
+      "answer": "Sword Art Online",
+      "hint": "Bande originale",
+      "aliases": [
+        "SAO"
+      ],
+      "duration": 198
+    },
+    {
+      "id": "d8b8c91a-46ce-48c5-b25c-0f47a00bc983",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2Q9MqL83FeE",
+      "answer": "Steins;Gate",
+      "hint": "Bande originale",
+      "aliases": [
+        "Steins Gate"
+      ],
+      "duration": 228,
+      "still": true
+    },
+    {
+      "id": "5d699692-aa0b-4f67-bc26-5ac54e97d7ad",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bzlHPlq8hIs",
+      "answer": "Puella Magi Madoka Magica",
+      "hint": "Bande originale",
+      "aliases": [
+        "Madoka Magica",
+        "Madoka"
+      ],
+      "duration": 169
+    },
+    {
+      "id": "e9ecbd05-05cc-45de-8d8d-a2eb27f4b1a1",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZGXOWPZ64DA",
+      "answer": "Solo Leveling",
+      "hint": "Bande originale",
+      "aliases": [
+        "Ore dake Level Up na Ken"
+      ],
+      "duration": 145
+    },
+    {
+      "id": "8865ac41-6f6b-4ef5-ad54-abfb59fe5396",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Fgqb-sA6y-I",
+      "answer": "Frieren",
+      "hint": "Bande originale",
+      "aliases": [
+        "Sousou no Frieren"
+      ],
+      "duration": 206,
+      "still": true
+    },
+    {
+      "id": "ac3ed480-8293-4109-836f-d4ca8c3c97d1",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IqkZZZ6X8mQ",
+      "answer": "Your Lie in April",
+      "hint": "Bande originale",
+      "aliases": [
+        "Shigatsu wa Kimi no Uso",
+        "Ton mensonge en avril"
+      ],
+      "duration": 190,
+      "still": true
+    },
+    {
+      "id": "589e9451-ffaf-403e-9303-f5c732034893",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=R3V4sAXUJ-g",
+      "answer": "Belle",
+      "hint": "Mamoru Hosoda",
+      "aliases": [
+        "Ryu to Sobakasu no Hime"
+      ],
+      "duration": 205
+    },
+    {
+      "id": "daacb853-6d96-45de-9a3c-77b2c5002a8f",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=V9_ZpqfqHFI",
+      "answer": "One Piece Film Red",
+      "hint": "Uta",
+      "aliases": [
+        "One Piece",
+        "Film Red"
+      ],
+      "duration": 201
+    },
+    {
+      "id": "935c755d-3b08-4368-8540-5439a4d59f17",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hm1na9R2uYA",
+      "answer": "Jujutsu Kaisen 0",
+      "hint": "Film, 2021",
+      "aliases": [
+        "Jujutsu Kaisen",
+        "JJK"
+      ],
+      "duration": 190
+    },
+    {
+      "id": "7be6fca5-1222-4f54-9a3d-98633ab00263",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4DxL6IKmXx4",
+      "answer": "Demon Slayer : Le Train de l'Infini",
+      "hint": "Film, 2020",
+      "aliases": [
+        "Demon Slayer",
+        "Kimetsu no Yaiba",
+        "Mugen Train"
+      ],
+      "duration": 301
+    },
+    {
+      "id": "8eaf810b-0bf5-487e-bea5-c87df5000c9f",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=sAzNLC1Lu7Q",
+      "answer": "Silent Voice",
+      "hint": "Kyoto Animation",
+      "aliases": [
+        "A Silent Voice",
+        "Koe no Katachi"
+      ],
+      "duration": 355
+    },
+    {
+      "id": "a013e4b0-036c-46a3-b1a2-0462ca71153d",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=V2sfnICU2j4",
+      "answer": "Hunter x Hunter",
+      "hint": "Bande originale",
+      "duration": 85,
+      "still": true
+    },
+    {
+      "id": "23403920-cf30-461f-8d6d-d6bb4d6032a5",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XtxsYF4e3uM",
+      "answer": "Cowboy Bebop",
+      "hint": "Yoko Kanno",
+      "duration": 214,
+      "still": true
+    },
+    {
+      "id": "a884165b-36ed-452b-89f2-786bddbc98e9",
+      "category": "animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lllu4TZ_-M4",
+      "answer": "Violet Evergarden",
+      "hint": "Bande originale",
+      "duration": 173,
       "still": true
     }
   ],
