@@ -705,6 +705,1425 @@
       "answer": "Dommage",
       "hint": "Bigflo & Oli",
       "duration": 203
+    },
+    {
+      "id": "cdf7e05a-4509-4e7d-b9fa-b74b43480b44",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CAMWdvo71ls",
+      "answer": "Tous les mêmes",
+      "hint": "Stromae",
+      "duration": 217
+    },
+    {
+      "id": "828aa127-e649-42e4-ac5a-d6afff5661f7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=S_xH7noaqTA",
+      "answer": "Formidable",
+      "hint": "Stromae",
+      "duration": 293
+    },
+    {
+      "id": "775b6632-6c60-4281-aa9f-a8cddb503c2b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Fy1xQSiLx8U",
+      "answer": "Tout oublier",
+      "hint": "Angèle et Roméo Elvis",
+      "duration": 217
+    },
+    {
+      "id": "ba83600c-00d7-4aa2-85cb-e89f83dc891f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_bPa-VG0AWo",
+      "answer": "Pookie",
+      "hint": "Aya Nakamura",
+      "duration": 182
+    },
+    {
+      "id": "15fb3578-ce7a-4f8a-98bf-f53a2aec4a25",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4bPGxLxogvw",
+      "answer": "Sapés comme jamais",
+      "hint": "Maître Gims",
+      "duration": 205
+    },
+    {
+      "id": "894c5050-274b-4cef-b2a5-9a89a02c9b3f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6TpyRE_juyA",
+      "answer": "Est-ce que tu m'aimes ?",
+      "hint": "Maître Gims",
+      "aliases": [
+        "Est ce que tu m'aimes"
+      ],
+      "duration": 242
+    },
+    {
+      "id": "c27572f5-4c42-47ea-8adf-a8d7d248ff41",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l9fX2JmtFII",
+      "answer": "Comme des enfants",
+      "hint": "Cœur de pirate",
+      "duration": 166
+    },
+    {
+      "id": "900187eb-f296-4e1e-bc82-5a0c38c82071",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rs40yxHjTxQ",
+      "answer": "Christine",
+      "hint": "Christine and the Queens",
+      "aliases": [
+        "Tilted"
+      ],
+      "duration": 237
+    },
+    {
+      "id": "70a91a58-cab6-402e-9258-b8a8cad93d35",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8qfM7offtiA",
+      "answer": "Femme Like U",
+      "hint": "K-Maro",
+      "aliases": [
+        "Femme Like You"
+      ],
+      "duration": 236
+    },
+    {
+      "id": "3d0e2c8b-2c9d-409e-83f3-8cbce6cf1d2a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ulay2FvUEd8",
+      "answer": "Joe le taxi",
+      "hint": "Vanessa Paradis",
+      "duration": 236
+    },
+    {
+      "id": "3a386cce-e778-4911-9288-cb124dfb2681",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4y4D-evzDTo",
+      "answer": "Tomber la chemise",
+      "hint": "Zebda",
+      "duration": 262
+    },
+    {
+      "id": "1270fc2e-9046-4f81-8e03-e74605931b18",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=80hMEKlLVgQ",
+      "answer": "La Tribu de Dana",
+      "hint": "Manau",
+      "duration": 226
+    },
+    {
+      "id": "5e18bb85-26ee-4e38-a4ab-de10a803f6f2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=D38EUIll1pM",
+      "answer": "Ma philosophie",
+      "hint": "Amel Bent",
+      "duration": 181
+    },
+    {
+      "id": "6f895f8a-f05e-4639-9dcd-3103bf4be5d5",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WRHZoMq3TXc",
+      "answer": "Je l'aime à mourir",
+      "hint": "Francis Cabrel",
+      "duration": 164
+    },
+    {
+      "id": "88c93f97-9797-4538-b35a-ce5317b0edc6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hDsjgqGB_D8",
+      "answer": "Ella, elle l'a",
+      "hint": "France Gall",
+      "aliases": [
+        "Ella elle l'a"
+      ],
+      "duration": 291,
+      "still": true
+    },
+    {
+      "id": "31b1c383-0649-4c91-9e09-4b15faa3aa9c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kjVeown7umM",
+      "answer": "Les Démons de minuit",
+      "hint": "Images",
+      "duration": 224
+    },
+    {
+      "id": "7a96db33-5ffc-4250-913a-c2119ced285e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=s3O1Xro7oAI",
+      "answer": "Allumer le feu",
+      "hint": "Johnny Hallyday",
+      "duration": 259
+    },
+    {
+      "id": "b4eb0a0e-ba65-47cc-8c92-7e3ec77a253c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=V_SNDGwwGFM",
+      "answer": "Foule sentimentale",
+      "hint": "Alain Souchon",
+      "duration": 312
+    },
+    {
+      "id": "f5e2bec1-48b5-4f4b-92e2-0777a904f5a9",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xqnZPHo6qx4",
+      "answer": "Un autre monde",
+      "hint": "Téléphone",
+      "duration": 274
+    },
+    {
+      "id": "669a89bc-ff16-4efa-ae5e-8f00c34a9869",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KAOmC5qT02w",
+      "answer": "J'ai demandé à la lune",
+      "hint": "Indochine",
+      "duration": 210
+    },
+    {
+      "id": "38016be0-40a4-4493-97b8-b40ca93a19df",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=a2_ss9y-VjE",
+      "answer": "Sous le vent",
+      "hint": "Garou et Céline Dion",
+      "duration": 228
+    },
+    {
+      "id": "05aa8fad-0e37-4d35-92cf-4208f0b8d4ea",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZRaOzXS1slI",
+      "answer": "Alexandrie Alexandra",
+      "hint": "Claude François",
+      "duration": 262
+    },
+    {
+      "id": "ad7fdd67-7b39-4a45-b655-909b0e0c4d3c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HXdP15Ubu6M",
+      "answer": "Le Chanteur",
+      "hint": "Daniel Balavoine",
+      "duration": 234
+    },
+    {
+      "id": "42c8864b-49e3-49f3-a1b8-e865fe1f8f2c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=O4ACXQxCgc8",
+      "answer": "L'Aziza",
+      "hint": "Daniel Balavoine",
+      "duration": 271
+    },
+    {
+      "id": "8705b235-028e-4d1f-89d0-42f3ee0ffaa4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-boDeijWuOY",
+      "answer": "Quand la musique est bonne",
+      "hint": "Jean-Jacques Goldman",
+      "duration": 218
+    },
+    {
+      "id": "941b444e-2e7c-439f-aea9-ec90e5f13c42",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oltptNDHocw",
+      "answer": "Envole-moi",
+      "hint": "Jean-Jacques Goldman",
+      "duration": 218
+    },
+    {
+      "id": "52843c85-23b4-4a1f-88c5-7d0dbfe0e689",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=493R05ifNsI",
+      "answer": "Je te donne",
+      "hint": "Goldman et Michael Jones",
+      "duration": 239
+    },
+    {
+      "id": "5f0a9298-6ffa-4067-9904-7b8c563d896f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VV5oVYVGfNc",
+      "answer": "On écrit sur les murs",
+      "hint": "Kids United",
+      "duration": 179
+    },
+    {
+      "id": "309d78f9-df85-4d52-ade4-f28c3ea8990e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vtNJMAyeP0s",
+      "answer": "Tourner dans le vide",
+      "hint": "Indila",
+      "duration": 251
+    },
+    {
+      "id": "eda481d8-d729-4754-8f96-244b56795b2b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SnG9XBDZCms",
+      "answer": "Elle me contrôle",
+      "hint": "M. Pokora",
+      "duration": 226
+    },
+    {
+      "id": "a2e6ad43-fc6b-4899-b57f-cb968a2cde03",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Wz86pFtHZqI",
+      "answer": "Ça va ça vient",
+      "hint": "Vitaa et Slimane",
+      "duration": 213
+    },
+    {
+      "id": "996524aa-2306-44d9-a4fc-bfe6d4643fbc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=37StRy0LEbI",
+      "answer": "La Pluie",
+      "hint": "Orelsan et Stromae",
+      "duration": 177
+    },
+    {
+      "id": "169b95f8-8681-4ba6-b1bc-e731ce456cf6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dq6G2YWoRqA",
+      "answer": "Tout va bien",
+      "hint": "Orelsan",
+      "duration": 158
+    },
+    {
+      "id": "a08a6a5d-ac9a-44b0-8a94-358422d0c2cb",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2bjk26RwjyU",
+      "answer": "Basique",
+      "hint": "Orelsan",
+      "duration": 163
+    },
+    {
+      "id": "4402e608-641f-4fab-86d4-f8ad110c07d1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eLYyCFuPCX8",
+      "answer": "Je m'en vais",
+      "hint": "Vianney",
+      "duration": 194
+    },
+    {
+      "id": "7c7b0c31-595a-4c36-aaf4-9a68bc7b46b3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nBI0bDH8W28",
+      "answer": "Pas là",
+      "hint": "Vianney",
+      "duration": 217
+    },
+    {
+      "id": "8d21ac1b-701b-47d2-83f3-8ff38e0ce611",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PI9yKr39vGI",
+      "answer": "Fous ta cagoule",
+      "hint": "Fatal Bazooka",
+      "duration": 239
+    },
+    {
+      "id": "91399739-88d4-40b2-b21c-872207e5cfff",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oRVivXC83hA",
+      "answer": "DJ",
+      "hint": "Diam's",
+      "duration": 212
+    },
+    {
+      "id": "164c88b9-8d28-45da-b52e-ed0e480d6cf5",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OC2R5fvJsxo",
+      "answer": "La Boulette",
+      "hint": "Diam's",
+      "duration": 219
+    },
+    {
+      "id": "c94f7ce7-b583-496b-9912-a36f3c4978a4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7ceNf9qJjgc",
+      "answer": "Je danse le mia",
+      "hint": "IAM",
+      "duration": 241
+    },
+    {
+      "id": "e3e38cb8-a229-4634-b84c-b24c59fdd784",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=INuD2D7R8bk",
+      "answer": "Petit frère",
+      "hint": "IAM",
+      "duration": 284
+    },
+    {
+      "id": "e3cc459a-069b-4b04-b6d3-0dfafa6f7b1d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iOxzG3jjFkY",
+      "answer": "Ego",
+      "hint": "Willy William",
+      "duration": 204
+    },
+    {
+      "id": "5c6b8f3a-a3ea-4b8e-9549-cee3185d9a67",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QzoBB9NO9Dc",
+      "answer": "Pour ceux",
+      "hint": "Mafia K'1 Fry",
+      "duration": 383
+    },
+    {
+      "id": "3f04c9ca-e433-4d33-b4f6-dfc5aab28675",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bSi8w6xJwVc",
+      "answer": "Jolie nana",
+      "hint": "Aya Nakamura",
+      "duration": 418
+    },
+    {
+      "id": "341b4b3c-e914-4de8-b451-9dd917ff9f69",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UKftOH54iNU",
+      "answer": "Carmen",
+      "hint": "Stromae",
+      "duration": 217
+    },
+    {
+      "id": "00ef9370-256e-45e4-a348-ea5cc42d6def",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=P3QS83ubhHE",
+      "answer": "Santé",
+      "hint": "Stromae",
+      "duration": 205
+    },
+    {
+      "id": "17e5e3c5-e791-4955-a4aa-84ba4b7238d7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pjJ2w1FX_Wg",
+      "answer": "Bim Bam toi",
+      "hint": "Carla",
+      "duration": 172
+    },
+    {
+      "id": "bc73c507-a3b0-4b7c-a650-44334d2119f7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UR1GZrzizXM",
+      "answer": "La Lettre",
+      "hint": "Renan Luce",
+      "duration": 194
+    },
+    {
+      "id": "0b3a2277-26a9-4235-8fbe-190883af294b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-uNZWO7Tc04",
+      "answer": "Tes yeux noirs",
+      "hint": "Indochine",
+      "duration": 263
+    },
+    {
+      "id": "7880fbf4-7d4f-4820-87e8-f153adcb4a80",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PA3P1-aSvKQ",
+      "answer": "Les Sardines",
+      "hint": "Patrick Sébastien",
+      "duration": 235
+    },
+    {
+      "id": "0e00bb65-4e51-46da-9b26-9bda4229ce4a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oRdxUFDoQe0",
+      "answer": "Beat It",
+      "hint": "Michael Jackson",
+      "duration": 299
+    },
+    {
+      "id": "ea83a620-518d-4de6-b1e8-098e24fe0330",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=h_D3VFfhvs4",
+      "answer": "Smooth Criminal",
+      "hint": "Michael Jackson",
+      "duration": 566
+    },
+    {
+      "id": "7893a643-fed8-4d6f-b89e-cde3d7ad2fb1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EDwb9jOVRtU",
+      "answer": "Hung Up",
+      "hint": "Madonna",
+      "duration": 334
+    },
+    {
+      "id": "e6bfbd46-54d2-4c84-bef2-913672b29aee",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GuJQSAiODqI",
+      "answer": "Vogue",
+      "hint": "Madonna",
+      "duration": 293
+    },
+    {
+      "id": "103abc15-769c-4b14-bbba-888f1cf76b92",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ViwtNLUqkMY",
+      "answer": "Crazy in Love",
+      "hint": "Beyoncé",
+      "duration": 237
+    },
+    {
+      "id": "90dacacd-af0e-4957-81ac-f9848f4dc4cf",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bnVUHWCynig",
+      "answer": "Halo",
+      "hint": "Beyoncé",
+      "duration": 225
+    },
+    {
+      "id": "954a7ec4-9b50-4abb-be2e-d4952dcbc9e9",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KUmZp8pR1uc",
+      "answer": "Rehab",
+      "hint": "Amy Winehouse",
+      "duration": 213
+    },
+    {
+      "id": "a80e1c03-5d06-414c-9c94-3e53ca896047",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DUT5rEU6pqM",
+      "answer": "Hips Don't Lie",
+      "hint": "Shakira",
+      "duration": 218
+    },
+    {
+      "id": "2d4d2780-3ef3-4f19-af1d-ce761df04beb",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bixuI_GV5I0",
+      "answer": "Valerie",
+      "hint": "Mark Ronson et Amy Winehouse",
+      "duration": 281
+    },
+    {
+      "id": "debd0fb2-abe3-4077-b944-8c4c32a183e7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=weRHyjj34ZE",
+      "answer": "Whenever, Wherever",
+      "hint": "Shakira",
+      "duration": 196
+    },
+    {
+      "id": "347cd0be-f9f7-4966-813f-bace986581e3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CduA0TULnow",
+      "answer": "Oops!... I Did It Again",
+      "hint": "Britney Spears",
+      "aliases": [
+        "Oops I Did It Again"
+      ],
+      "duration": 252
+    },
+    {
+      "id": "46cdf30e-404e-4fc3-b864-8b309a565779",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bESGLojNYSo",
+      "answer": "Poker Face",
+      "hint": "Lady Gaga",
+      "duration": 214
+    },
+    {
+      "id": "0c7dab3c-e1a2-4f15-9bb4-7d801ae7d337",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nfWlot6h_JM",
+      "answer": "Shake It Off",
+      "hint": "Taylor Swift",
+      "duration": 242
+    },
+    {
+      "id": "7c866daf-cb90-4731-81ab-98bacbe1b7df",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8xg3vE8Ie_E",
+      "answer": "Love Story",
+      "hint": "Taylor Swift",
+      "duration": 237
+    },
+    {
+      "id": "7bd953d7-b683-490f-ad5b-3eb203437e2a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=b1kbLwvqugk",
+      "answer": "Anti-Hero",
+      "hint": "Taylor Swift",
+      "duration": 309
+    },
+    {
+      "id": "2862a68b-5714-4610-914a-71221b300ab2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QGJuMBdaqIw",
+      "answer": "Firework",
+      "hint": "Katy Perry",
+      "duration": 233
+    },
+    {
+      "id": "b6b41c37-3e84-4053-bfaf-669ad30b4288",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CevxZvSJLk8",
+      "answer": "Roar",
+      "hint": "Katy Perry",
+      "duration": 269
+    },
+    {
+      "id": "2c97e7ac-168d-4c75-be51-f881a70c5b10",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=k2qgadSvNyU",
+      "answer": "New Rules",
+      "hint": "Dua Lipa",
+      "duration": 224
+    },
+    {
+      "id": "be147300-eea2-43c5-9bb8-8abbb41f938c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=34Na4j8AVgA",
+      "answer": "Starboy",
+      "hint": "The Weeknd",
+      "duration": 273
+    },
+    {
+      "id": "9bf6e56f-e427-48fb-8653-32d7371eb09a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TUVcZfQe-Kw",
+      "answer": "Levitating",
+      "hint": "Dua Lipa",
+      "duration": 230
+    },
+    {
+      "id": "4b51ecd9-af00-474f-bc0d-0352171058f1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fRh_vgS2dFE",
+      "answer": "Sorry",
+      "hint": "Justin Bieber",
+      "duration": 205
+    },
+    {
+      "id": "52a01506-8f63-405f-8427-eadf6531fc59",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KEI4qSrkPAs",
+      "answer": "Can't Feel My Face",
+      "hint": "The Weeknd",
+      "duration": 218
+    },
+    {
+      "id": "f350d0be-ad66-49b5-a7fe-15a3733182ed",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kffacxfA7G4",
+      "answer": "Baby",
+      "hint": "Justin Bieber",
+      "duration": 219
+    },
+    {
+      "id": "f77ad5ab-8ca3-4448-b7f5-09188a2e9aea",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=E07s5ZYygMg",
+      "answer": "Watermelon Sugar",
+      "hint": "Harry Styles",
+      "duration": 189
+    },
+    {
+      "id": "b2a15367-c4dd-4b9d-85f1-a94e006b2251",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hLQl3WQQoQ0",
+      "answer": "Someone Like You",
+      "hint": "Adele",
+      "duration": 285
+    },
+    {
+      "id": "fc2210b4-e7d0-43b3-81f2-d7b0250e7425",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
+      "answer": "Chandelier",
+      "hint": "Sia",
+      "duration": 231
+    },
+    {
+      "id": "8c2e337d-1c4f-4d32-9959-6105cc3a4b96",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JRfuAukYTKg",
+      "answer": "Titanium",
+      "hint": "David Guetta et Sia",
+      "duration": 245
+    },
+    {
+      "id": "625b0334-8947-41e8-8b63-3dfd20734c13",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YqeW9_5kURI",
+      "answer": "Lean On",
+      "hint": "Major Lazer et DJ Snake",
+      "duration": 179
+    },
+    {
+      "id": "f346c155-882e-40f1-ac69-d9b366a15ffd",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IPYTxAHeR_o",
+      "answer": "Animals",
+      "hint": "Martin Garrix",
+      "duration": 187
+    },
+    {
+      "id": "3c796a7c-ce1a-4f1f-a331-6a228ba0b593",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_ovdm2yX4MA",
+      "answer": "Levels",
+      "hint": "Avicii",
+      "duration": 198
+    },
+    {
+      "id": "e2b54bbe-db15-46a7-bd96-1f05d4b3d4d1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IHNzOHi8sJs",
+      "answer": "DDU-DU DDU-DU",
+      "hint": "BLACKPINK",
+      "aliases": [
+        "Ddu Du Ddu Du"
+      ],
+      "duration": 215
+    },
+    {
+      "id": "85a6287f-be6c-45b6-8f0f-151e81c46c83",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ioNng23DkIM",
+      "answer": "How You Like That",
+      "hint": "BLACKPINK",
+      "duration": 183
+    },
+    {
+      "id": "76d1be4d-ee77-4e07-8e00-4b66d4114bfe",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ekr2nIex040",
+      "answer": "APT.",
+      "hint": "Rosé et Bruno Mars",
+      "aliases": [
+        "APT",
+        "Apateu"
+      ],
+      "duration": 173
+    },
+    {
+      "id": "d3647f81-80e4-4b80-93c8-e5cb7a8392e7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ICqWk9cl9Is",
+      "answer": "Gee",
+      "hint": "Girls' Generation",
+      "duration": 201
+    },
+    {
+      "id": "c29a1ecf-2171-4d19-be1f-f0d5a069a4d0",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=n7ePZLn9_lQ",
+      "answer": "Super Shy",
+      "hint": "NewJeans",
+      "duration": 155
+    },
+    {
+      "id": "0c606b85-2ba8-47f3-a695-63b13919c97b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rY0WxgSXdEE",
+      "answer": "Another One Bites the Dust",
+      "hint": "Queen",
+      "duration": 219
+    },
+    {
+      "id": "ae0d702e-69d6-4d28-9c0d-0cb448ff0239",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=v2AC41dglnM",
+      "answer": "Thunderstruck",
+      "hint": "AC/DC",
+      "duration": 293
+    },
+    {
+      "id": "9804c93c-f753-49b5-9ce8-1e3a6f43ceca",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CD-E-LDc384",
+      "answer": "Enter Sandman",
+      "hint": "Metallica",
+      "duration": 331
+    },
+    {
+      "id": "3df82559-0ffc-4522-a381-4cc68f4793cc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l482T0yNkeo",
+      "answer": "Highway to Hell",
+      "hint": "AC/DC",
+      "duration": 207
+    },
+    {
+      "id": "046c7eea-21ef-4c00-b1e2-29f87b6d742f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tAGnKpE4NCI",
+      "answer": "Nothing Else Matters",
+      "hint": "Metallica",
+      "duration": 386
+    },
+    {
+      "id": "37dc1af2-67fc-44ba-9965-882ef99fcbec",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VOgFZfRVaww",
+      "answer": "Imagine",
+      "hint": "John Lennon",
+      "duration": 194
+    },
+    {
+      "id": "5ec87ed2-bea4-4754-834b-0fa67518673f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eVTXPUF4Oz4",
+      "answer": "In the End",
+      "hint": "Linkin Park",
+      "duration": 218
+    },
+    {
+      "id": "afb250d7-6a66-42cc-aefa-c565a605d1dc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kXYiU_JCYtU",
+      "answer": "Numb",
+      "hint": "Linkin Park",
+      "duration": 187
+    },
+    {
+      "id": "0b347936-728e-4081-8dcf-12d734ed7a81",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CSvFpBOe8eY",
+      "answer": "Chop Suey!",
+      "hint": "System of a Down",
+      "aliases": [
+        "Chop Suey"
+      ],
+      "duration": 209
+    },
+    {
+      "id": "edd585c5-84a2-46a6-a3b0-d8ab1964f467",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Soa3gO7tL-c",
+      "answer": "Boulevard of Broken Dreams",
+      "hint": "Green Day",
+      "duration": 288
+    },
+    {
+      "id": "1199e964-eeb3-48c4-83f2-cdad53d77b4f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NUTGr5t3MoY",
+      "answer": "Basket Case",
+      "hint": "Green Day",
+      "duration": 194
+    },
+    {
+      "id": "c9940d45-4ab4-4fc0-927c-137e88491a44",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YlUKcNNmywk",
+      "answer": "Californication",
+      "hint": "Red Hot Chili Peppers",
+      "duration": 321
+    },
+    {
+      "id": "8fdd7d10-c174-43e5-ab5b-78465d39c754",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8DyziWtkfBw",
+      "answer": "Can't Stop",
+      "hint": "Red Hot Chili Peppers",
+      "duration": 278
+    },
+    {
+      "id": "c5b0ad3b-95de-4b0e-9aa7-2d3a19f14cea",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RF0HhrwIwp0",
+      "answer": "Sex on Fire",
+      "hint": "Kings of Leon",
+      "duration": 207
+    },
+    {
+      "id": "5fbf3a27-6f58-4974-b09e-9bbf0909d242",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RB-RcX5DS5A",
+      "answer": "The Scientist",
+      "hint": "Coldplay",
+      "duration": 265
+    },
+    {
+      "id": "1438769a-10bb-4ef9-9026-f35c1fedff09",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yKNxeF4KMsY",
+      "answer": "Yellow",
+      "hint": "Coldplay",
+      "duration": 272
+    },
+    {
+      "id": "461b5962-37a4-4514-8fe0-d263b2b8f7a4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ktvTqknDobU",
+      "answer": "Radioactive",
+      "hint": "Imagine Dragons",
+      "duration": 261
+    },
+    {
+      "id": "a2ffe215-d924-437c-bb82-b749c249a314",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HyHNuVaZJ-k",
+      "answer": "Feel Good Inc.",
+      "hint": "Gorillaz",
+      "aliases": [
+        "Feel Good Inc"
+      ],
+      "duration": 255
+    },
+    {
+      "id": "68434c3a-ee65-48f5-94cd-fbbd2e1f828b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1V_xRb0x9aw",
+      "answer": "Clint Eastwood",
+      "hint": "Gorillaz",
+      "duration": 267
+    },
+    {
+      "id": "868b0989-52a1-4c13-866b-ea3eae9f21b6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xFYQQPAOz7Y",
+      "answer": "Lose Yourself",
+      "hint": "Eminem",
+      "duration": 328
+    },
+    {
+      "id": "dc73366a-89a6-46c1-b3e5-2efc37224982",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YVkUvmDQ3HY",
+      "answer": "Without Me",
+      "hint": "Eminem",
+      "duration": 298
+    },
+    {
+      "id": "2b763461-5efc-448a-96cb-a13b73ee6007",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eJO5HU_7_1w",
+      "answer": "The Real Slim Shady",
+      "hint": "Eminem",
+      "duration": 268
+    },
+    {
+      "id": "3f7c0bcd-93b3-4a49-a469-2899c696e205",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5qm8PH4xAss",
+      "answer": "In Da Club",
+      "hint": "50 Cent",
+      "duration": 248
+    },
+    {
+      "id": "00ca6d99-aefa-4242-9239-fcf783468c7a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tvTRZJ-4EyI",
+      "answer": "HUMBLE.",
+      "hint": "Kendrick Lamar",
+      "aliases": [
+        "Humble"
+      ],
+      "duration": 184
+    },
+    {
+      "id": "0362f227-5cc9-47fa-9d95-2dac2e9b84cf",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6vwNcNOTVzY",
+      "answer": "Gold Digger",
+      "hint": "Kanye West",
+      "duration": 221
+    },
+    {
+      "id": "6359c4ce-6af4-4e56-b9b4-0d04bcd71515",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6ONRf7h3Mdk",
+      "answer": "SICKO MODE",
+      "hint": "Travis Scott",
+      "aliases": [
+        "Sicko Mode"
+      ],
+      "duration": 323
+    },
+    {
+      "id": "e69dee19-3da4-4832-8704-386be7b89542",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=r7qovpFAGrQ",
+      "answer": "Old Town Road",
+      "hint": "Lil Nas X",
+      "duration": 157
+    },
+    {
+      "id": "5d7b8bbc-35da-4c18-8cde-e6ec9d76daad",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uxpDa-c-4Mc",
+      "answer": "Hotline Bling",
+      "hint": "Drake",
+      "duration": 296
+    },
+    {
+      "id": "d09db3e3-f9b6-4e6b-bc85-526d7fe2a6dc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lWA2pjMjpBs",
+      "answer": "Diamonds",
+      "hint": "Rihanna",
+      "duration": 283
+    },
+    {
+      "id": "bc308197-14a7-45b1-8383-843d3ae4f3e5",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tg00YEETFzg",
+      "answer": "We Found Love",
+      "hint": "Rihanna et Calvin Harris",
+      "duration": 276
+    },
+    {
+      "id": "a9b1b535-f2f2-445b-9dd0-aa4a075f54d3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XEjLoHdbVeE",
+      "answer": "Gimme! Gimme! Gimme!",
+      "hint": "ABBA",
+      "aliases": [
+        "Gimme Gimme Gimme"
+      ],
+      "duration": 196
+    },
+    {
+      "id": "936bf2c5-af2b-4d33-99b3-6e6c9b7ace1e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=I_izvAbhExY",
+      "answer": "Stayin' Alive",
+      "hint": "Bee Gees",
+      "aliases": [
+        "Staying Alive"
+      ],
+      "duration": 250
+    },
+    {
+      "id": "c7a83460-5f5a-472e-ab91-0c8d25a82e93",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=unfzfe8f9NI",
+      "answer": "Mamma Mia",
+      "hint": "ABBA",
+      "duration": 210
+    },
+    {
+      "id": "7557b3ba-3142-41db-8240-7c4f992a49f7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CdqoNKCCt7A",
+      "answer": "Don't You (Forget About Me)",
+      "hint": "Simple Minds",
+      "aliases": [
+        "Don't You Forget About Me"
+      ],
+      "duration": 263
+    },
+    {
+      "id": "382d29d5-81e8-43f0-8906-e84417609e81",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XZVpR3Pk-r8",
+      "answer": "Tainted Love",
+      "hint": "Soft Cell",
+      "duration": 181
+    },
+    {
+      "id": "59758454-9514-47e0-bebe-bf61dcfde4fc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OMOGaugKpzs",
+      "answer": "Every Breath You Take",
+      "hint": "The Police",
+      "duration": 229
+    },
+    {
+      "id": "7a1a72bb-2b79-4734-9c3e-1e80e6534955",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9jK-NcRmVcw",
+      "answer": "The Final Countdown",
+      "hint": "Europe",
+      "aliases": [
+        "Final Countdown"
+      ],
+      "duration": 296
+    },
+    {
+      "id": "02ae9a50-20f4-496e-ba0f-95923afb1070",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SwYN7mTi6HM",
+      "answer": "Jump",
+      "hint": "Van Halen",
+      "duration": 242
+    },
+    {
+      "id": "fd2c9a63-dfc7-41c6-93ef-393eb77dc7d2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lcOxhH8N3Bo",
+      "answer": "Total Eclipse of the Heart",
+      "hint": "Bonnie Tyler",
+      "duration": 334
+    },
+    {
+      "id": "355f7e3c-d386-4a14-a64f-c2afb3aff262",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=izGwDsrQ1eQ",
+      "answer": "Careless Whisper",
+      "hint": "George Michael",
+      "duration": 301
+    },
+    {
+      "id": "33afc917-58af-449e-9680-ba1292c9b24a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pIgZ7gMze7A",
+      "answer": "Wake Me Up Before You Go-Go",
+      "hint": "Wham!",
+      "duration": 233
+    },
+    {
+      "id": "75162dd1-e104-4047-8e9b-47e5a6dc2ec4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=E8gmARGvPlI",
+      "answer": "Last Christmas",
+      "hint": "Wham!",
+      "duration": 278
+    },
+    {
+      "id": "cef39944-b621-4173-a381-4940af19d239",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yXQViqx6GMY",
+      "answer": "All I Want for Christmas Is You",
+      "hint": "Mariah Carey",
+      "aliases": [
+        "All I Want for Christmas"
+      ],
+      "duration": 235
+    },
+    {
+      "id": "a4f5a998-7ae0-4a52-9cdc-f9cba6a7020d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SQCSxqScSVQ",
+      "answer": "Gangsta's Paradise",
+      "hint": "Coolio",
+      "duration": 255
+    },
+    {
+      "id": "1d9b647a-b0af-4f2c-94aa-428fed6c21ac",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kyzIQKuSqBs",
+      "answer": "Blue (Da Ba Dee)",
+      "hint": "Eiffel 65",
+      "aliases": [
+        "Blue",
+        "Da Ba Dee"
+      ],
+      "duration": 220
+    },
+    {
+      "id": "bcfaa798-0a47-4e32-a505-093986e9d2fa",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Qvu033SBMYU",
+      "answer": "Freed from Desire",
+      "hint": "Gala",
+      "duration": 213
+    },
+    {
+      "id": "6d6d344d-fc51-417e-81ae-157176dfd75d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JYIaWeVL1JM",
+      "answer": "Rhythm Is a Dancer",
+      "hint": "Snap!",
+      "duration": 222
+    },
+    {
+      "id": "ac46bf00-1276-462e-8122-84344124154b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=y6120QOlsfU",
+      "answer": "Sandstorm",
+      "hint": "Darude",
+      "duration": 232
+    },
+    {
+      "id": "79f4aaa4-3034-4b50-8e67-905055569899",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pwPkWV9ObwY",
+      "answer": "The Rhythm of the Night",
+      "hint": "Corona",
+      "duration": 225
+    },
+    {
+      "id": "30a61030-f977-47c8-aa10-39833401fccd",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Lgs9QUtWc3M",
+      "answer": "Better Off Alone",
+      "hint": "Alice Deejay",
+      "duration": 175
+    },
+    {
+      "id": "da7511b0-4b98-4bd8-b261-ad45691e9d00",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mOYZaiDZ7BM",
+      "answer": "Cotton Eye Joe",
+      "hint": "Rednex",
+      "duration": 194
+    },
+    {
+      "id": "58a89e8d-31e6-456d-bbfe-a0f472373f99",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EK_LN3XEcnw",
+      "answer": "Mambo No. 5",
+      "hint": "Lou Bega",
+      "aliases": [
+        "Mambo Number 5"
+      ],
+      "duration": 221
+    },
+    {
+      "id": "20c3f16d-ec6b-4da9-a11a-ab326c09dd99",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NUsoVlDFqZg",
+      "answer": "Bailando",
+      "hint": "Enrique Iglesias",
+      "duration": 287
+    },
+    {
+      "id": "06ad54c8-6f9d-48dd-b746-664204be43e0",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uukQ7hGygRc",
+      "answer": "Dragostea Din Tei",
+      "hint": "O-Zone",
+      "aliases": [
+        "Numa Numa"
+      ],
+      "duration": 215
+    },
+    {
+      "id": "3d935035-e7de-4751-85fe-c40789e45d34",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jULlUasuxQk",
+      "answer": "Danza Kuduro",
+      "hint": "Don Omar",
+      "duration": 239
+    },
+    {
+      "id": "64ab7ee6-5f5e-42e3-ad75-e83cf0f5e09d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CCF1_jI8Prk",
+      "answer": "Gasolina",
+      "hint": "Daddy Yankee",
+      "duration": 254
+    },
+    {
+      "id": "7dd1baba-29b1-4117-ab80-1f665bc4f9ef",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YXnjy5YlDwk",
+      "answer": "Vivir Mi Vida",
+      "hint": "Marc Anthony",
+      "duration": 327
+    },
+    {
+      "id": "d42f9404-97e2-46dd-bf42-394e68ceb111",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eVli-tstM5E",
+      "answer": "Espresso",
+      "hint": "Sabrina Carpenter",
+      "duration": 201
+    },
+    {
+      "id": "f4a86229-ced9-4b10-a97f-e719b64e891e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kPa7bsKwL-c",
+      "answer": "Die With A Smile",
+      "hint": "Lady Gaga et Bruno Mars",
+      "duration": 252
+    },
+    {
+      "id": "a08ba4d0-f50e-43ba-b490-2876bed1c246",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
+      "answer": "BIRDS OF A FEATHER",
+      "hint": "Billie Eilish",
+      "aliases": [
+        "Birds of a Feather"
+      ],
+      "duration": 231
+    },
+    {
+      "id": "6254013b-7498-4da2-8d55-2198f145361d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tbneQDc2H3I",
+      "answer": "Tusa",
+      "hint": "Karol G et Nicki Minaj",
+      "duration": 204
+    },
+    {
+      "id": "56b446c5-369b-4b54-ae3b-a1efb0a6fd78",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZmDBbnmKpqQ",
+      "answer": "drivers license",
+      "hint": "Olivia Rodrigo",
+      "aliases": [
+        "Drivers License"
+      ],
+      "duration": 247
+    },
+    {
+      "id": "ca93bce3-bfbd-4730-aea4-8a7ed7e93815",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gNi_6U5Pm_o",
+      "answer": "good 4 u",
+      "hint": "Olivia Rodrigo",
+      "aliases": [
+        "Good for You"
+      ],
+      "duration": 199
+    },
+    {
+      "id": "44dfb3a5-66ca-465c-ad51-7dafba943de9",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mRD0-GxqHVo",
+      "answer": "Heat Waves",
+      "hint": "Glass Animals",
+      "duration": 235
+    },
+    {
+      "id": "382a09c2-7a03-4aca-a6d4-acc26ec2e800",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bo_efYhYU2A",
+      "answer": "Shallow",
+      "hint": "Lady Gaga et Bradley Cooper",
+      "duration": 216
     }
   ],
   "series": [
