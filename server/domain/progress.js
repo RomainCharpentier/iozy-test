@@ -279,7 +279,9 @@ export function gameSummaryFor(room, player, teamRanks = {}) {
       if (ms < FAST_MS) summary.fastFinds += 1;
       if (summary.bestMs === null || ms < summary.bestMs) summary.bestMs = Math.round(ms);
     }
-    for (const cat of categoriesOf(room.questions?.[round.questionIndex])) {
+    // Openings et endings sont des sous-thèmes : ils comptent comme « animes » (succès Otaku)
+    const cats = categoriesOf(room.questions?.[round.questionIndex]).map(c => c.replace(/^animes-.*/, 'animes'));
+    for (const cat of new Set(cats)) {
       summary.foundByCategory[cat] = (summary.foundByCategory[cat] || 0) + 1;
     }
   }

@@ -74,3 +74,25 @@
     margin: 0;
   }
 }
+
+/* Lecture refusée par le navigateur : un geste du joueur la débloque */
+.playButton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+
+  &:focus-visible {
+    outline: 3px solid var(--text-primary);
+    outline-offset: 3px;
+  }
+}

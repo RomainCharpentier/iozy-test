@@ -12,9 +12,22 @@ const DEFAULT_CATEGORIES = [
   { id: 'chansons', name: 'Chansons', emoji: '🎵' },
   { id: 'series', name: 'Séries TV', emoji: '📺' },
   { id: 'animes', name: 'Animes', emoji: '🎌' },
+  { id: 'animes-openings', name: 'Animes openings', emoji: '🌅' },
+  { id: 'animes-endings', name: 'Animes endings', emoji: '🌙' },
   { id: 'films', name: 'Films', emoji: '🎬' },
   { id: 'jeux', name: 'Jeux vidéo', emoji: '🎮' },
 ];
+
+/** Les catégories par défaut existent toujours ; une nouvelle se range après celle qui la précède */
+export function withDefaultCategories(categories) {
+  const merged = [...categories];
+  DEFAULT_CATEGORIES.forEach((category, i) => {
+    if (merged.some(c => c.id === category.id)) return;
+    const before = DEFAULT_CATEGORIES[i - 1]?.id;
+    merged.splice(merged.findIndex(c => c.id === before) + 1, 0, category);
+  });
+  return merged;
+}
 
 /**
  * Charge les catégories (fichier absent : celles par défaut, enregistrées). Illisible = erreur,
@@ -26,10 +39,7 @@ export async function loadCategories() {
     await saveCategories(DEFAULT_CATEGORIES);
     return DEFAULT_CATEGORIES;
   }
-  // S'assurer que les catégories par défaut existent
-  const existingIds = categories.map(c => c.id);
-  const missingDefaults = DEFAULT_CATEGORIES.filter(c => !existingIds.includes(c.id));
-  return [...categories, ...missingDefaults];
+  return withDefaultCategories(categories);
 }
 
 /**

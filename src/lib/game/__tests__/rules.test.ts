@@ -78,6 +78,8 @@ describe('règles de partie (phase 2)', () => {
 
   it('règle par défaut : classique, indice à mi-chrono', () => {
     expect(DEFAULT_RULES.mode).toBe('classic')
+    // Chaque extrait dure le chrono choisi et garde son son : les manches spéciales se demandent
+    expect(DEFAULT_RULES.specials).toBe('never')
     expect(DEFAULT_RULES.hintAtStart).toBe(false)
   })
 
@@ -146,6 +148,6 @@ describe('manches spéciales (X-02)', () => {
     expect(rules.specials).toBe('often')
     expect(rules.variants).toEqual(['image'])
     expect(readRules({ mode: 'classic' }).specials).toBe('never')
-    expect(describeRules(DEFAULT_RULES)).toContain('manches spéciales')
+    expect(describeRules({ ...DEFAULT_RULES, specials: 'often' })).toContain('manches spéciales')
   })
 })

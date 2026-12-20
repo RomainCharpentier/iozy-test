@@ -93,6 +93,11 @@ describe('Une partie', () => {
       extracts: 2, found: 2, fastFinds: 2, bestMs: 1200, foundByCategory: { films: 2, animes: 1 },
       rank: 1, players: 2, score: 150, teamWin: true,
     })
+    const anime = { ...room, questions: [{ category: 'animes-openings' }, { category: ['animes', 'animes-endings'] }] }
+    assert.deepStrictEqual(
+      gameSummaryFor(anime, room.players[0]).foundByCategory, { animes: 2 },
+      'openings et endings comptent ensemble, une fois par extrait'
+    )
     assert.strictEqual(gameSummaryFor(room, room.players[1]).rank, 1, 'égalité : même rang, animateur hors classement')
     assert.strictEqual(gameSummaryFor(room, room.players[1]).teamWin, false)
   })

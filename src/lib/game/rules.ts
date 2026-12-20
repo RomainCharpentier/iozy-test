@@ -39,7 +39,9 @@ export const DEFAULT_RULES: GameRules = {
   hintAtStart: false,
   typingHelp: true,
   attempts: 3,
-  specials: 'sometimes',
+  // Éclair (8 s), à l'image (sans son) et par paliers (son haché) se demandent : personne ne
+  // s'attend à les voir tomber après avoir choisi un chrono
+  specials: 'never',
   variants: VARIANTS,
 }
 /** Ce que le serveur applique sans règles (client d'avant) : le comportement d'avant */

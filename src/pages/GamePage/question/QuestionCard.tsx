@@ -193,8 +193,9 @@ export default function QuestionCard({
     // pour que onMediaReady soit appelé et que game:ready soit envoyé
     setShouldStartMedia(true)
 
-    // Fallback : si le média ne charge pas après 3 secondes, envoyer quand même game:ready
-    // pour éviter que le joueur reste bloqué
+    // Fallback : si le média ne charge pas après 8 secondes (comme READY_WAIT_MS du serveur),
+    // envoyer quand même game:ready pour éviter que le joueur reste bloqué. Plus court, la
+    // manche partait avant l'extrait, qui perdait autant de secondes d'écoute.
     timeoutRef.current = setTimeout(() => {
       if (!mediaReadySentRef.current && onMediaReady) {
         mediaReadySentRef.current = true
@@ -202,7 +203,7 @@ export default function QuestionCard({
         onMediaReady()
       }
       timeoutRef.current = null
-    }, 3000)
+    }, 8000)
 
     if (previousQuestionIdRef.current !== question.id) {
       previousQuestionIdRef.current = question.id
@@ -403,6 +404,8 @@ export default function QuestionCard({
     const labels: Record<string, string> = {
       series: 'Série TV',
       animes: 'Animé',
+      'animes-openings': 'Opening d’animé',
+      'animes-endings': 'Ending d’animé',
       chansons: 'Chanson',
       films: 'Film',
       jeux: 'Jeu vidéo',

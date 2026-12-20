@@ -216,11 +216,12 @@ describe('getQuestionPlayableEnd', () => {
     expect(getQuestionPlayableEnd({ mediaUrl: url, endTime: 300, duration: 200 })).toBe(200)
   })
 
-  it('fin absente ou avant le début : la durée du média', () => {
-    expect(getQuestionPlayableEnd({ mediaUrl: url, duration: 200 })).toBe(200)
+  it('fin absente ou avant le début : la durée du média, moins le silence de fin', () => {
+    expect(getQuestionPlayableEnd({ mediaUrl: url, duration: 200 })).toBe(195)
     expect(
       getQuestionPlayableEnd({ mediaUrl: url, startTime: 60, endTime: 30, duration: 200 })
-    ).toBe(200)
+    ).toBe(195)
+    expect(getQuestionPlayableEnd({ mediaUrl: url, duration: 3 })).toBe(3)
     expect(getQuestionPlayableEnd({ mediaUrl: url })).toBeUndefined()
   })
 

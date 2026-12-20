@@ -3,7 +3,7 @@
  * (l'API IFrame est remplacée par un faux lecteur)
  */
 import { vi } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render, act, screen, fireEvent } from '@testing-library/react'
 import { GENERIC_PLAYER_TITLE } from '@/utils/iframeTitle'
 
 const VIDEO_TITLE = 'One Piece OP 1 - We Are! Lyrics'
@@ -112,6 +112,39 @@ describe('YouTubePlayer - point de départ', () => {
     expect(player.seekTo).toHaveBeenCalledWith(30, true)
     expect(player.playVideo).toHaveBeenCalledTimes(1)
     expect(onMediaStart).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('YouTubePlayer - lecture bloquée par le navigateur', () => {
+  afterEach(() => vi.useRealTimers())
+
+  it('relance la lecture, puis propose un bouton qui disparaît dès que le son part', () => {
+    vi.useFakeTimers()
+    const { player, rerender, baseProps, onMediaStart } = setup(30)
+    // Lecture automatique refusée : playVideo ne change rien
+    player.playVideo.mockImplementation(() => {})
+    rerender(<YouTubePlayer {...baseProps} autoPlay shouldPause={false} showVideo={false} />)
+    expect(screen.queryByRole('button', { name: 'Lancer le son' })).toBeNull()
+
+    act(() => vi.advanceTimersByTime(2500))
+    expect(player.playVideo).toHaveBeenCalledTimes(2)
+    // Le lecteur, transparent, couvre le bouton pour recevoir le toucher
+    const box = player.iframe.parentElement as HTMLElement
+    expect(box.style.opacity).toBe('0.01')
+    expect(box.style.clipPath).toBe('circle(3.5rem)')
+    expect(box.style.width).toBe('100%')
+    // Le bouton reste au clavier
+    player.playVideo.mockImplementation(() => player.setState(1))
+    fireEvent.click(screen.getByRole('button', { name: 'Lancer le son' }))
+    expect(onMediaStart).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('button', { name: 'Lancer le son' })).toBeNull()
+  })
+
+  it('ne propose rien tant que la manche attend le départ', () => {
+    vi.useFakeTimers()
+    setup(30)
+    act(() => vi.advanceTimersByTime(5000))
+    expect(screen.queryByRole('button', { name: 'Lancer le son' })).toBeNull()
   })
 })
 

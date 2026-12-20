@@ -5,7 +5,7 @@ import { pickPlayableStart, normalizeStartTime } from '@/utils/timecode'
 import { forceGenericIframeTitle, guardIframeTitle } from '@/utils/iframeTitle'
 import Soundwave from '@/components/media/Soundwave'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
-import { TriangleAlert } from 'lucide-react'
+import { Play, TriangleAlert } from 'lucide-react'
 
 // États du lecteur YouTube (YT.PlayerState)
 const YT_STATE = {
@@ -16,6 +16,9 @@ const YT_STATE = {
   BUFFERING: 3,
   CUED: 5,
 } as const
+
+/** Sans lecture après ce délai, le navigateur a sans doute refusé le son automatique */
+const STALLED_MS = 2500
 
 interface YouTubePlayerProps {
   mediaUrl: string
@@ -81,6 +84,7 @@ export default function YouTubePlayer({
   // Extrait illisible (vidéo supprimée, privée, intégration interdite…) : message lisible
   // pour le joueur, la manche continue (le chrono démarre via les replis de Game)
   const [playbackError, setPlaybackError] = useState(false)
+  const [needsGesture, setNeedsGesture] = useState(false)
   const videoId = extractYouTubeId(mediaUrl)
   const startAt = normalizeStartTime(startSeconds)
 
@@ -333,6 +337,22 @@ export default function YouTubePlayer({
     }
   }, [shouldPause, autoPlay, isPlayerReady])
 
+  // Lecture qui ne part pas (son automatique refusé : page rechargée, téléphone) : la
+  // relancer, puis laisser le joueur la lancer d'un geste
+  const isStalled =
+    autoPlay && !shouldPause && isPlayerReady && !isPlaying && !playbackError && !visible
+  useEffect(() => {
+    if (!isStalled) return
+    const timer = window.setTimeout(() => {
+      playerRef.current?.playVideo()
+      setNeedsGesture(true)
+    }, STALLED_MS)
+    return () => {
+      clearTimeout(timer)
+      setNeedsGesture(false)
+    }
+  }, [isStalled])
+
   // Couper / rétablir le son localement (sans toucher à la lecture)
   useEffect(() => {
     if (!isPlayerReady || !playerRef.current) return
@@ -378,6 +398,11 @@ export default function YouTubePlayer({
       revealVideoStartCalledRef.current = false // Réinitialiser aussi ce flag
     }
   }, [videoId, isPlayerReady])
+
+  // Un téléphone n'accepte que le geste fait sur le lecteur lui-même : le temps du blocage,
+  // il couvre le bouton ▶, transparent (rien de la vidéo ne se voit), et reçoit le toucher.
+  // Pas 0 : Chrome ne transmet pas le toucher à une iframe d'opacité nulle
+  const spread = visible || needsGesture
 
   if (!videoId) {
     return <MediaUnavailable />
@@ -431,10 +456,13 @@ export default function YouTubePlayer({
           position: visible ? 'relative' : 'absolute',
           top: visible ? 'auto' : 0,
           left: visible ? 'auto' : 0,
-          width: visible ? '100%' : '1px',
-          height: visible ? '100%' : '1px',
+          width: spread ? '100%' : '1px',
+          height: spread ? '100%' : '1px',
           overflow: visible ? 'visible' : 'hidden',
-          clip: visible ? 'auto' : 'rect(0, 0, 0, 0)',
+          clip: spread ? 'auto' : 'rect(0, 0, 0, 0)',
+          opacity: visible ? undefined : 0.01,
+          // Réduit au rond du bouton : à 1 %, le titre de la vidéo se devinait en haut
+          clipPath: visible || !needsGesture ? undefined : 'circle(3.5rem)',
           whiteSpace: visible ? 'normal' : 'nowrap',
           // Le flou baisse avec le chrono, puis tombe à la révélation
           filter: !showVideo && veil !== undefined ? `blur(${veil}px)` : 'none',
@@ -443,7 +471,7 @@ export default function YouTubePlayer({
           flex: visible ? '1 1 auto' : 'none',
           minHeight: visible ? 0 : 'auto',
           minWidth: visible ? 0 : 'auto',
-          zIndex: visible ? 1 : 0,
+          zIndex: visible ? 1 : needsGesture ? 3 : 0,
         }}
       >
         <div id={playerIdRef.current} style={{ width: '100%', height: '100%' }} />
@@ -467,6 +495,16 @@ export default function YouTubePlayer({
           }}
         >
           <Soundwave isPlaying={isPlaying && !shouldPause} />
+          {needsGesture && (
+            <button
+              type="button"
+              className={styles.playButton}
+              aria-label="Lancer le son"
+              onClick={() => playerRef.current?.playVideo()}
+            >
+              <Play size={32} fill="currentColor" aria-hidden="true" />
+            </button>
+          )}
         </div>
       )}
     </div>

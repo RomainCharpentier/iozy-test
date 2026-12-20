@@ -15,6 +15,16 @@
     "emoji": "🎌"
   },
   {
+    "id": "animes-openings",
+    "name": "Animes openings",
+    "emoji": "🌅"
+  },
+  {
+    "id": "animes-endings",
+    "name": "Animes endings",
+    "emoji": "🌙"
+  },
+  {
     "id": "films",
     "name": "Films",
     "emoji": "🎬"

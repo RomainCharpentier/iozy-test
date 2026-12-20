@@ -90,9 +90,9 @@ describe('récapitulatif de fin de partie (A-04)', () => {
   })
 
   it('réécouter au départ joué : même calcul que la partie', () => {
-    // Début minimal 5 s, média de 90 s, chrono 20 s : départ entre 5 et 70
+    // Début minimal 5 s, média de 90 s (85 sans la fin), chrono 20 s : départ entre 5 et 65
     const r = round(0, { startTime: 5, duration: 90, timeLimit: 20, startFraction: 0.5 })
-    expect(replayStartOf(r)).toBe(5 + Math.floor(0.5 * 66))
+    expect(replayStartOf(r)).toBe(5 + Math.floor(0.5 * 61))
     // Durée inconnue : le début minimal
     expect(replayStartOf(round(0, { startTime: 12, startFraction: 0.5 }))).toBe(12)
   })
