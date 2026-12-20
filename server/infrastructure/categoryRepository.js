@@ -16,6 +16,7 @@ const DEFAULT_CATEGORIES = [
   { id: 'animes-endings', name: 'Animes endings', emoji: '🌙' },
   { id: 'films', name: 'Films', emoji: '🎬' },
   { id: 'jeux', name: 'Jeux vidéo', emoji: '🎮' },
+  { id: 'disney', name: 'Disney', emoji: '🏰' },
 ];
 
 /** Les catégories par défaut existent toujours ; une nouvelle se range après celle qui la précède */

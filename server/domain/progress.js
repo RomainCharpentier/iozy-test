@@ -279,8 +279,8 @@ export function gameSummaryFor(room, player, teamRanks = {}) {
       if (ms < FAST_MS) summary.fastFinds += 1;
       if (summary.bestMs === null || ms < summary.bestMs) summary.bestMs = Math.round(ms);
     }
-    // Openings et endings sont des sous-thèmes : ils comptent comme « animes » (succès Otaku)
-    const cats = categoriesOf(room.questions?.[round.questionIndex]).map(c => c.replace(/^animes-.*/, 'animes'));
+    // Openings et endings comptent comme « animes » (succès Otaku), Disney comme « films » (Cinéphile)
+    const cats = categoriesOf(room.questions?.[round.questionIndex]).map(c => c.replace(/^animes-.*/, 'animes').replace(/^disney$/, 'films'));
     for (const cat of new Set(cats)) {
       summary.foundByCategory[cat] = (summary.foundByCategory[cat] || 0) + 1;
     }

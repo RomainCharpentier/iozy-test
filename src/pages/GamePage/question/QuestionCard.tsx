@@ -409,6 +409,7 @@ export default function QuestionCard({
       chansons: 'Chanson',
       films: 'Film',
       jeux: 'Jeu vidéo',
+      disney: 'Disney',
     }
     return labels[categoryStr] || getCategoryInfo(categoryStr)?.name || 'Média'
   }

@@ -5083,5 +5083,641 @@
       "duration": 98,
       "still": true
     }
+  ],
+  "disney": [
+    {
+      "id": "bb1a43d5-499c-470c-aea1-aa7fe4a08026",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QzSWsKA0bT8",
+      "answer": "La Reine des Neiges",
+      "hint": "Je voudrais un bonhomme de neige",
+      "aliases": [
+        "Frozen"
+      ],
+      "duration": 206,
+      "fields": {
+        "song": "Je voudrais un bonhomme de neige"
+      }
+    },
+    {
+      "id": "288cd9f9-1f06-4020-a279-0827bc7a9867",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-2oAWJ8D6gc",
+      "answer": "La Reine des Neiges",
+      "hint": "L'amour est un cadeau",
+      "aliases": [
+        "Frozen"
+      ],
+      "duration": 120,
+      "fields": {
+        "song": "L'amour est un cadeau"
+      }
+    },
+    {
+      "id": "d4dd19ee-e4ba-4e81-af7d-89d4ab3c8d62",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AJ5SbhJKxu0",
+      "answer": "La Reine des Neiges II",
+      "hint": "Dans un autre monde",
+      "aliases": [
+        "Frozen II",
+        "Frozen 2",
+        "La Reine des Neiges 2"
+      ],
+      "duration": 209,
+      "fields": {
+        "song": "Dans un autre monde"
+      }
+    },
+    {
+      "id": "06794600-e34a-4b1f-895f-28c9632ecb34",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FUyB9zWxrG4",
+      "answer": "La Reine des Neiges",
+      "hint": "En été",
+      "aliases": [
+        "Frozen"
+      ],
+      "duration": 112,
+      "fields": {
+        "song": "En été"
+      }
+    },
+    {
+      "id": "59f64fc9-80b9-426e-b9f5-906cc0217586",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=p0ynMfQ7758",
+      "answer": "Le Roi Lion",
+      "hint": "Hakuna Matata",
+      "aliases": [
+        "The Lion King"
+      ],
+      "duration": 247,
+      "fields": {
+        "song": "Hakuna Matata"
+      }
+    },
+    {
+      "id": "d4778b61-6391-4c85-bde3-ffcd38a3c8fd",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=V6HRvViYk8o",
+      "answer": "Le Roi Lion",
+      "hint": "L'histoire de la vie",
+      "aliases": [
+        "The Lion King"
+      ],
+      "duration": 247,
+      "fields": {
+        "song": "L'histoire de la vie"
+      }
+    },
+    {
+      "id": "df20bc5c-9f19-4ef9-bad9-5db6c08cd245",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=J2nMd3r5N_c",
+      "answer": "Le Roi Lion",
+      "hint": "Je voudrais déjà être roi",
+      "aliases": [
+        "The Lion King"
+      ],
+      "duration": 208,
+      "fields": {
+        "song": "Je voudrais déjà être roi"
+      },
+      "still": true
+    },
+    {
+      "id": "4a69a124-61bf-4bab-969f-dd1bee6277a7",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=D1EAVGbHYTc",
+      "answer": "Le Roi Lion",
+      "hint": "L'amour brille sous les étoiles",
+      "aliases": [
+        "The Lion King"
+      ],
+      "duration": 169,
+      "fields": {
+        "song": "L'amour brille sous les étoiles"
+      }
+    },
+    {
+      "id": "b5d063ea-f1ec-4c8f-9f78-a20517f84d44",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=a4PcQMiq1zc",
+      "answer": "Le Roi Lion",
+      "hint": "Soyez prêtes",
+      "aliases": [
+        "The Lion King"
+      ],
+      "duration": 126,
+      "fields": {
+        "song": "Soyez prêtes"
+      },
+      "still": true
+    },
+    {
+      "id": "1e50306e-317d-4b59-a47a-98d6fc12bbe2",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pnHj4jJyWnU",
+      "answer": "La Petite Sirène",
+      "hint": "Sous l'océan",
+      "aliases": [
+        "The Little Mermaid"
+      ],
+      "duration": 251,
+      "fields": {
+        "song": "Sous l'océan"
+      }
+    },
+    {
+      "id": "54848eed-c20f-404c-a374-5a3e4a9e96b0",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0-pJK3nVYNg",
+      "answer": "La Petite Sirène",
+      "hint": "Partir là-bas",
+      "aliases": [
+        "The Little Mermaid"
+      ],
+      "duration": 214,
+      "fields": {
+        "song": "Partir là-bas"
+      }
+    },
+    {
+      "id": "c6b91c57-4a78-46ac-a312-ad74f2d7b91a",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rU8S6NYX0HE",
+      "answer": "La Petite Sirène",
+      "hint": "Embrasse-la",
+      "aliases": [
+        "The Little Mermaid"
+      ],
+      "duration": 200,
+      "fields": {
+        "song": "Embrasse-la"
+      },
+      "still": true
+    },
+    {
+      "id": "9c909881-197a-4dde-9082-8df4c91987f5",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gx2bhE-kMKs",
+      "answer": "Aladdin",
+      "hint": "Ce rêve bleu",
+      "aliases": [
+        "Aladin"
+      ],
+      "duration": 248,
+      "fields": {
+        "song": "Ce rêve bleu"
+      }
+    },
+    {
+      "id": "1939b2ca-1463-4af7-acbe-d9674bf4953e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5BvGDoeZ3is",
+      "answer": "Aladdin",
+      "hint": "Je suis ton meilleur ami",
+      "aliases": [
+        "Aladin"
+      ],
+      "duration": 157,
+      "fields": {
+        "song": "Je suis ton meilleur ami"
+      },
+      "still": true
+    },
+    {
+      "id": "1cb176d2-0dea-4442-94a2-3c775ca80db2",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mHEK5kpbowg",
+      "answer": "Aladdin",
+      "hint": "Nuits d'Arabie",
+      "aliases": [
+        "Aladin"
+      ],
+      "duration": 195,
+      "fields": {
+        "song": "Nuits d'Arabie"
+      },
+      "still": true
+    },
+    {
+      "id": "f4fec81a-dd8f-4efc-86ed-a08957dc9606",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=heDZOlfFbFg",
+      "answer": "Aladdin",
+      "hint": "Parler",
+      "aliases": [
+        "Aladin"
+      ],
+      "duration": 145,
+      "fields": {
+        "song": "Parler"
+      },
+      "still": true
+    },
+    {
+      "id": "791fc3b4-a235-47a0-bd93-3403b751e00f",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jlXB9DpaeNk",
+      "answer": "La Belle et la Bête",
+      "hint": "Histoire éternelle",
+      "aliases": [
+        "Beauty and the Beast"
+      ],
+      "duration": 203,
+      "fields": {
+        "song": "Histoire éternelle"
+      },
+      "still": true
+    },
+    {
+      "id": "c8e94a79-df85-423d-b06f-116f02d8ac45",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7EvEMurzDyc",
+      "answer": "La Belle et la Bête",
+      "hint": "C'est la fête",
+      "aliases": [
+        "Beauty and the Beast"
+      ],
+      "duration": 291,
+      "fields": {
+        "song": "C'est la fête"
+      },
+      "still": true
+    },
+    {
+      "id": "e50ee4f3-32db-4b01-8b80-29343142edbb",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XQinHicKz_Q",
+      "answer": "La Belle et la Bête",
+      "hint": "Belle",
+      "aliases": [
+        "Beauty and the Beast"
+      ],
+      "duration": 338,
+      "fields": {
+        "song": "Belle"
+      },
+      "still": true
+    },
+    {
+      "id": "5e659e38-b071-4578-a6ef-19f185451b42",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=t9NqBT3AHz4",
+      "answer": "La Belle et la Bête",
+      "hint": "Gaston",
+      "aliases": [
+        "Beauty and the Beast"
+      ],
+      "duration": 269,
+      "fields": {
+        "song": "Gaston"
+      },
+      "still": true
+    },
+    {
+      "id": "30bb40e5-6c3f-4cb0-b8e7-6c886bbf223e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pNk0AzU9WVQ",
+      "answer": "Mulan",
+      "hint": "Comme un homme",
+      "duration": 200,
+      "fields": {
+        "song": "Comme un homme"
+      }
+    },
+    {
+      "id": "fe997084-c4b9-4068-8404-e98e76ba00c4",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MZXXdPO71VA",
+      "answer": "Pocahontas",
+      "hint": "L'air du vent",
+      "duration": 256,
+      "fields": {
+        "song": "L'air du vent"
+      },
+      "still": true
+    },
+    {
+      "id": "f1e81601-23c9-492a-8c87-37dee6eff1c5",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iIXZdKszubo",
+      "answer": "Tarzan",
+      "hint": "Enfant de l'homme",
+      "duration": 166,
+      "fields": {
+        "song": "Enfant de l'homme"
+      }
+    },
+    {
+      "id": "2228448b-9233-40ef-b509-a025e0f83f75",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2XkOArg1TDs",
+      "answer": "Tarzan",
+      "hint": "Entre deux mondes",
+      "duration": 200,
+      "fields": {
+        "song": "Entre deux mondes"
+      }
+    },
+    {
+      "id": "cb53d4ce-cda3-44ee-8829-d8136ed3b4ef",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VIQJvHO35bA",
+      "answer": "Le Bossu de Notre-Dame",
+      "hint": "Infernal",
+      "aliases": [
+        "The Hunchback of Notre Dame"
+      ],
+      "duration": 324,
+      "fields": {
+        "song": "Infernal"
+      }
+    },
+    {
+      "id": "79f956cb-5d87-41f4-aebc-447ca1bddf8e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xToFG3ULgwY",
+      "answer": "Le Bossu de Notre-Dame",
+      "hint": "Rien qu'un jour",
+      "aliases": [
+        "The Hunchback of Notre Dame"
+      ],
+      "duration": 265,
+      "fields": {
+        "song": "Rien qu'un jour"
+      }
+    },
+    {
+      "id": "22e9f29a-d755-4780-b567-ee0262cff3cf",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mI5UHZdz-oU",
+      "answer": "Raiponce",
+      "hint": "Où est la vraie vie",
+      "aliases": [
+        "Tangled"
+      ],
+      "duration": 147,
+      "fields": {
+        "song": "Où est la vraie vie"
+      }
+    },
+    {
+      "id": "91c70553-b5fc-412c-ba18-f02eaaf0c3df",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HGS-gLEPuNA",
+      "answer": "Raiponce",
+      "hint": "J'ai un rêve",
+      "aliases": [
+        "Tangled"
+      ],
+      "duration": 208,
+      "fields": {
+        "song": "J'ai un rêve"
+      }
+    },
+    {
+      "id": "6ed37c40-e196-47f7-916e-d6cf2394b40e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZbTp2ZGgODc",
+      "answer": "Vaiana",
+      "hint": "Le bleu lumière",
+      "aliases": [
+        "Moana"
+      ],
+      "duration": 179,
+      "fields": {
+        "song": "Le bleu lumière"
+      }
+    },
+    {
+      "id": "61e2ce89-74d3-44f7-9fc4-3edabc79370e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FjIrqHunmfU",
+      "answer": "Vaiana",
+      "hint": "Pour les hommes",
+      "aliases": [
+        "Moana"
+      ],
+      "duration": 158,
+      "fields": {
+        "song": "Pour les hommes"
+      }
+    },
+    {
+      "id": "83737e5b-4502-4069-8d62-d10e7c0be551",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TPqQg15P-lU",
+      "answer": "Vaiana",
+      "hint": "L'explorateur",
+      "aliases": [
+        "Moana"
+      ],
+      "duration": 137,
+      "fields": {
+        "song": "L'explorateur"
+      }
+    },
+    {
+      "id": "5f736f92-7263-426d-8ae2-fdc68fcf8a09",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2qfUIF-qGZA",
+      "answer": "Vaiana",
+      "hint": "Bling-bling",
+      "aliases": [
+        "Moana"
+      ],
+      "duration": 201,
+      "fields": {
+        "song": "Bling-bling"
+      }
+    },
+    {
+      "id": "c80fc5f4-3d4c-4cf7-8005-324de534677b",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=h74mTuZvRxc",
+      "answer": "Encanto",
+      "hint": "Ne parlons pas de Bruno",
+      "aliases": [
+        "Encanto, la fantastique famille Madrigal"
+      ],
+      "duration": 217,
+      "fields": {
+        "song": "Ne parlons pas de Bruno"
+      }
+    },
+    {
+      "id": "e23b4961-0d89-469f-a518-56b833744818",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AS_8aArpYw8",
+      "answer": "Encanto",
+      "hint": "La famille Madrigal",
+      "aliases": [
+        "Encanto, la fantastique famille Madrigal"
+      ],
+      "duration": 293,
+      "fields": {
+        "song": "La famille Madrigal"
+      }
+    },
+    {
+      "id": "8ffa2259-5868-4bc5-8b65-07ff618b596b",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7G93QfoOAkk",
+      "answer": "Coco",
+      "hint": "Ne m'oublie pas",
+      "duration": 71,
+      "fields": {
+        "song": "Ne m'oublie pas"
+      }
+    },
+    {
+      "id": "caa19956-e4eb-4926-90ca-a998c3b2dac6",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nDRCOf-o8VY",
+      "answer": "Coco",
+      "hint": "Un poco loco",
+      "duration": 138,
+      "fields": {
+        "song": "Un poco loco"
+      }
+    },
+    {
+      "id": "04f7bdf5-c24e-432c-a142-39ffae99eb63",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YRBpiMWVJqU",
+      "answer": "La Princesse et la Grenouille",
+      "hint": "Au bout du rêve",
+      "aliases": [
+        "The Princess and the Frog"
+      ],
+      "duration": 147,
+      "fields": {
+        "song": "Au bout du rêve"
+      }
+    },
+    {
+      "id": "11b9dea2-ee89-423d-b471-a414789b9722",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8HFh-Gv_n0U",
+      "answer": "Pinocchio",
+      "hint": "Quand on prie la bonne étoile",
+      "duration": 97,
+      "fields": {
+        "song": "Quand on prie la bonne étoile"
+      },
+      "still": true
+    },
+    {
+      "id": "eb121900-54a1-4ff5-82e8-01dfb9c9c32c",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=G3lSONLLx70",
+      "answer": "Ratatouille",
+      "hint": "Le Festin",
+      "duration": 173,
+      "fields": {
+        "song": "Le Festin"
+      }
+    },
+    {
+      "id": "67691ab0-1a2d-4834-9f53-e7e22b0b6c69",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=s-BQoPwKHfk",
+      "answer": "Mulan",
+      "hint": "Réflexion",
+      "duration": 146,
+      "fields": {
+        "song": "Réflexion"
+      },
+      "still": true
+    },
+    {
+      "id": "7ecd9a0f-1f1a-499f-a767-11aa0c60e510",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8CNAKqxo0eM",
+      "answer": "Le Bossu de Notre-Dame",
+      "hint": "Les cloches de Notre-Dame",
+      "aliases": [
+        "The Hunchback of Notre Dame"
+      ],
+      "duration": 386,
+      "fields": {
+        "song": "Les cloches de Notre-Dame"
+      },
+      "still": true
+    },
+    {
+      "id": "a7550145-f55e-425c-b97c-6512ab4e932c",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WhW0Oqc_SA4",
+      "answer": "Blanche-Neige et les Sept Nains",
+      "hint": "Heigh-Ho",
+      "aliases": [
+        "Snow White",
+        "Blanche-Neige"
+      ],
+      "duration": 167,
+      "fields": {
+        "song": "Heigh-Ho"
+      },
+      "still": true
+    },
+    {
+      "id": "67dd82b6-e24e-425c-9f69-eb1b687471e6",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8Ae71rAeXBU",
+      "answer": "Peter Pan",
+      "hint": "Tu t'envoles",
+      "duration": 263,
+      "fields": {
+        "song": "Tu t'envoles"
+      },
+      "still": true
+    }
   ]
 }

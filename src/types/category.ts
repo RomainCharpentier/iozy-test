@@ -15,6 +15,7 @@ export const DEFAULT_CATEGORIES: CategoryInfo[] = [
   { id: 'animes-endings', name: 'Animes endings', emoji: '🌙' },
   { id: 'films', name: 'Films', emoji: '🎬' },
   { id: 'jeux', name: 'Jeux vidéo', emoji: '🎮' },
+  { id: 'disney', name: 'Disney', emoji: '🏰' },
 ]
 
 // Alias pour rétrocompatibilité

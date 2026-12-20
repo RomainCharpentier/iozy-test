@@ -57,7 +57,7 @@ const KIND_PATTERNS: Array<[FieldKind, RegExp]> = [
   ['song', /chanson|musique|music|song|single|tube/],
   ['game', /jeux?|game|vid[eé]oludique/],
   ['series', /s[eé]ries?|tv|t[eé]l[eé]/],
-  ['film', /films?|cin[eé]ma|movie/],
+  ['film', /films?|cin[eé]ma|movie|disney/],
 ]
 
 function normalize(text: string): string {

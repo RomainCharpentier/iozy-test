@@ -21,7 +21,7 @@ Avant de considérer une tâche finie : `npm run typecheck && npm run lint && np
 ## Architecture en bref
 
 - Le serveur est la **source de vérité** du déroulement d'une partie online (timers, validation des réponses, scores). Le client réagit aux événements `game:*`.
-- Thèmes de la banque : chansons, séries, « Animes openings » (`animes-openings`), « Animes endings » (`animes-endings`), films, jeux ; « Animes » (`animes`) reste pour le reste (OST…), masqué au salon s'il est vide. Les trois comptent ensemble comme `animes` dans la progression (succès Otaku).
+- Thèmes de la banque : chansons, séries, « Animes openings » (`animes-openings`), « Animes endings » (`animes-endings`), films, jeux, Disney (`disney`, chansons Disney en VF : on devine le film) ; « Animes » (`animes`) reste pour le reste (OST…), masqué au salon s'il est vide. Les trois comptent ensemble comme `animes` dans la progression (succès Otaku), Disney compte comme `films`.
 - Les questions d'une partie sont **tirées par le serveur** dans `data/questions.json` : l'hôte n'envoie dans `game:start` que les thèmes, le nombre d'extraits et le chrono. Le client ne voit jamais les réponses avant le reveal ; il lit le résumé public `/api/bank/summary`, et l'éditeur (réponses comprises) est réservé.
 - Rooms en mémoire (perdues au redémarrage) ; questions/catégories/profils dans `data/*.json` via l'API REST `/api/*`.
 - Identité joueur = `playerId` UUID stocké en localStorage (partagé entre onglets → tester le multi avec des profils navigateur différents). Le `socketId` change à chaque reconnexion.
