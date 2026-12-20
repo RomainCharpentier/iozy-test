@@ -1,3 +1,4 @@
+import { setMediaVolume, useMediaVolume } from '@/hooks/useMediaVolume'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/SettingsPage/SettingsMenu.module.scss'
 import { useState } from 'react'
@@ -67,10 +68,13 @@ export default function SettingsMenu() {
     }
   }
 
+  const mediaVolume = useMediaVolume()
+
   const confirmReset = () => {
     settingsService.resetSettings()
     const defaultSettings = settingsService.getSettings()
     setSettings(defaultSettings)
+    setMediaVolume(defaultSettings.mediaVolume)
     soundManager.playClick()
     setShowResetDialog(false)
   }
@@ -82,9 +86,31 @@ export default function SettingsMenu() {
 
       <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-sound">
         <SectionHeader title={<span id="settings-sound">Son</span>} />
+
+        <div className={styles.field}>
+          <div className={styles.row}>
+            <label htmlFor="mediaVolume" className={styles.label}>
+              Volume des vidéos
+            </label>
+            <output htmlFor="mediaVolume" className={styles.value}>
+              {mediaVolume} %
+            </output>
+          </div>
+          <input
+            id="mediaVolume"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value={mediaVolume}
+            onChange={(e) => setMediaVolume(parseInt(e.target.value))}
+            className={styles.slider}
+          />
+        </div>
+
         <div className={styles.row}>
           <label htmlFor="soundEnabled" className={styles.rowLabel}>
-            Activer les sons
+            Effets sonores
           </label>
           <span className={styles.toggleSwitch}>
             <input
@@ -102,7 +128,7 @@ export default function SettingsMenu() {
         <div className={styles.field}>
           <div className={styles.row}>
             <label htmlFor="soundVolume" className={styles.label}>
-              Volume
+              Volume des effets
             </label>
             <output htmlFor="soundVolume" className={styles.value}>
               {settings.soundVolume} %
