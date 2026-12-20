@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Soundwave from '@/components/media/Soundwave'
 import { seekToStart } from '@/components/media/players/mediaStart'
 import { pickPlayableStart, normalizeStartTime } from '@/utils/timecode'
+import { useMediaVolume } from '@/hooks/useMediaVolume'
 
 interface VideoPlayerProps {
   mediaUrl: string
@@ -284,6 +285,12 @@ export default function VideoPlayer({
     if (audioVideoRef.current) audioVideoRef.current.muted = muted
     if (displayVideoRef.current) displayVideoRef.current.muted = muted || !showVideo
   }, [muted, showVideo])
+
+  const volume = useMediaVolume()
+  useEffect(() => {
+    if (audioVideoRef.current) audioVideoRef.current.volume = volume / 100
+    if (displayVideoRef.current) displayVideoRef.current.volume = volume / 100
+  }, [volume])
 
   useEffect(() => {
     hasStartedRef.current = false

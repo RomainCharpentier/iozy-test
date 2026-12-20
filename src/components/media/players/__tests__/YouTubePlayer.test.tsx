@@ -66,6 +66,8 @@ class FakePlayer {
 
 const fakeYT = { Player: FakePlayer }
 
+vi.mock('@/hooks/useMediaVolume', () => ({ useMediaVolume: () => 60 }))
+
 vi.mock('@/hooks/useYouTubeAPI', () => ({
   useYouTubeAPI: () => ({ isReady: true, YT: fakeYT, error: null }),
 }))

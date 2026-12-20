@@ -14,6 +14,7 @@ export interface UserSettings {
   soundEnabled: boolean
   soundVolume: number // 0-100
   mediaMuted: boolean // Son des extraits (YouTube, audio, vidéo) coupé localement pendant la partie
+  mediaVolume: number // 0-100, volume des extraits sur cet appareil (barre de la partie)
 
   // Interface
   theme: 'dark' | 'light'
@@ -29,6 +30,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   soundEnabled: true,
   soundVolume: 70,
   mediaMuted: false,
+  mediaVolume: 60,
   theme: 'dark',
   gameFormat: 'soiree',
 }

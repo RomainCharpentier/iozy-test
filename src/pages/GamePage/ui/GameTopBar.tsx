@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import * as Popover from '@radix-ui/react-popover'
 import { Ellipsis, LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
+import { setMediaVolume, useMediaVolume } from '@/hooks/useMediaVolume'
 
 interface GameTopBarProps {
   currentQuestionIndex: number
@@ -112,6 +113,7 @@ export default function GameTopBar({
   // Petit « +N » qui s'envole au-dessus du score à chaque gain de points. On compare au
   // score précédent plutôt que d'écouter un évènement dédié : ça marche quel que soit le
   // mode (solo/en ligne) sans dépendre du flux d'évènements socket.
+  const volume = useMediaVolume()
   const previousScoreRef = useRef(score)
   const [scorePop, setScorePop] = useState<{ id: number; value: number } | null>(null)
   const scorePopIdRef = useRef(0)
@@ -241,6 +243,23 @@ export default function GameTopBar({
           pressed={muted}
           onClick={onToggleMute}
           testId="mute-button"
+        />
+      )}
+      {!isGameEnded && onToggleMute && (
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={muted ? 0 : volume}
+          onChange={(e) => {
+            setMediaVolume(Number(e.target.value))
+            if (muted) onToggleMute()
+          }}
+          className={gameStyles.gameVolume}
+          aria-label="Volume des extraits"
+          title={`Volume ${muted ? 0 : volume} %`}
+          data-testid="volume-slider"
         />
       )}
       {!isGameEnded && onPause && (

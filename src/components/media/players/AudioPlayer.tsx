@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Soundwave from '@/components/media/Soundwave'
 import { seekToStart } from '@/components/media/players/mediaStart'
 import { normalizeStartTime } from '@/utils/timecode'
+import { useMediaVolume } from '@/hooks/useMediaVolume'
 
 interface AudioPlayerProps {
   mediaUrl: string
@@ -152,6 +153,11 @@ export default function AudioPlayer({
   useEffect(() => {
     if (audioRef.current) audioRef.current.muted = muted
   }, [muted])
+
+  const volume = useMediaVolume()
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume / 100
+  }, [volume])
 
   useEffect(() => {
     const audio = audioRef.current

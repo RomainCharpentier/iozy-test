@@ -6,6 +6,7 @@ import { forceGenericIframeTitle, guardIframeTitle } from '@/utils/iframeTitle'
 import Soundwave from '@/components/media/Soundwave'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 import { Play, TriangleAlert } from 'lucide-react'
+import { useMediaVolume } from '@/hooks/useMediaVolume'
 
 // États du lecteur YouTube (YT.PlayerState)
 const YT_STATE = {
@@ -122,6 +123,9 @@ export default function YouTubePlayer({
   }
   const mutedRef = useRef(muted)
   mutedRef.current = muted
+  const volume = useMediaVolume()
+  const volumeRef = useRef(volume)
+  volumeRef.current = volume
   const callbacksRef = useRef({ onMediaReady, onMediaStart, onRevealVideoStart, onMediaError })
   callbacksRef.current = { onMediaReady, onMediaStart, onRevealVideoStart, onMediaError }
 
@@ -189,6 +193,7 @@ export default function YouTubePlayer({
           playerRef.current = player
           forceGenericIframeTitle(player.getIframe())
           if (mutedRef.current) player.mute()
+          player.setVolume?.(volumeRef.current)
           setIsPlayerReady(true)
           callbacksRef.current.onMediaReady?.()
         },
@@ -366,6 +371,10 @@ export default function YouTubePlayer({
       console.error('Error toggling YouTube mute:', error)
     }
   }, [muted, isPlayerReady])
+
+  useEffect(() => {
+    if (isPlayerReady) playerRef.current?.setVolume?.(volume)
+  }, [volume, isPlayerReady])
 
   // Gérer le redémarrage
   useEffect(() => {

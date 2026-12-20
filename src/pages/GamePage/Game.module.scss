@@ -446,8 +446,22 @@
 
 .gameInterfaceHeaderActions {
   display: flex;
+  align-items: center;
   gap: var(--spacing-xs);
   flex-shrink: 0;
+}
+
+/* Volume des extraits, propre à chaque joueur : neutre comme le reste de la barre */
+.gameVolume {
+  width: 96px;
+  accent-color: var(--text-secondary);
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .gameVolume {
+    width: 72px;
+  }
 }
 
 /* Actions de la barre du haut : icône + libellé court (libellé masqué < md),
