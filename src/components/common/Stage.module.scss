@@ -6,7 +6,8 @@
   isolation: isolate;
   display: flex;
   align-items: stretch;
-  min-height: 19.75rem;
+  // Plus haute sur un grand écran : la scène garde ses proportions avec la largeur de l'en-tête
+  min-height: clamp(19.75rem, 21vw, 25rem);
   border-radius: var(--iozy-radius-sheet);
   overflow: hidden;
   background: var(--iozy-bg);

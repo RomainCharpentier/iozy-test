@@ -9,11 +9,14 @@ import styles from '@/components/layout/AppShell.module.scss'
 import appStyles from '@/App.module.scss'
 
 /** Trois largeurs de contenu nommées plutôt que des tests de route épars :
- *  `wide` pour l'éditeur (tables), `narrow` pour les réglages (formulaire),
+ *  `wide` pour l'accueil, le salon et l'éditeur (la largeur de l'en-tête),
+ *  `narrow` pour les réglages (formulaire),
  *  `medium` pour tout ce qui se joue (et le Profil : la carte du joueur et ses choix). */
 type ContentWidth = 'wide' | 'medium' | 'narrow'
 
 function contentWidthFor(pathname: string): ContentWidth {
+  // L'accueil occupe toute la largeur de l'en-tête (DA 4b)
+  if (pathname === '/') return 'wide'
   if (pathname.startsWith('/editeur') || pathname.startsWith('/salon/')) return 'wide'
   if (pathname.startsWith('/utilisateurs')) return 'wide'
   // La cabine du Profil : la scène et l'inventaire côte à côte

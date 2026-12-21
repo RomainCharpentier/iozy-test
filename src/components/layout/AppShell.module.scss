@@ -167,7 +167,8 @@
 }
 
 .main[data-width='wide'] {
-  --page-width: 1400px;
+  /* La largeur de la barre du kit (.iozy-barre) : le contenu s'aligne sur l'en-tête */
+  --page-width: 1600px;
 }
 
 .main[data-width='narrow'] {

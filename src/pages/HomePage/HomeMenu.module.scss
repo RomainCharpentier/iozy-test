@@ -216,7 +216,7 @@
 /* ---- Sous la scène ---- */
 .below {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
+  grid-template-columns: minmax(0, 1fr) clamp(18rem, 24%, 23rem);
   gap: 1.75rem;
   align-items: start;
 }
