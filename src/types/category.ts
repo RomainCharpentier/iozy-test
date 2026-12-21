@@ -10,7 +10,7 @@ export interface CategoryInfo {
 export const DEFAULT_CATEGORIES: CategoryInfo[] = [
   { id: 'chansons', name: 'Chansons', emoji: '🎵' },
   { id: 'series', name: 'Séries TV', emoji: '📺' },
-  { id: 'animes', name: 'Animes', emoji: '🎌' },
+  { id: 'animes', name: 'Animes OST', emoji: '🎌' },
   { id: 'animes-openings', name: 'Animes openings', emoji: '🌅' },
   { id: 'animes-endings', name: 'Animes endings', emoji: '🌙' },
   { id: 'films', name: 'Films', emoji: '🎬' },
