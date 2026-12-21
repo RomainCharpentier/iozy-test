@@ -182,7 +182,6 @@ export default function RoomConfigPanel({
   }, [])
 
   const getCategoryInfo = (categoryId: string) => {
-    const info = categoryInfos.find((c) => c.id === parentOf(categoryId))
     return { name: themeNameOf(categoryId, categoryInfos) }
   }
 

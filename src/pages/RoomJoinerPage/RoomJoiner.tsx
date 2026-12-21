@@ -207,6 +207,7 @@ export default function RoomJoiner({
   }
 
   const connected = players.filter((p) => p.connected !== false).length
+  const hostName = players.find((p) => p.isHost)?.name
   const soundChecked = players.some((p) => p.id === getPlayerId() && p.soundChecked)
 
   // Salon de l'invité (UX-5) : où en est la partie, ce qui l'attend en deux lignes, qui est
@@ -220,8 +221,9 @@ export default function RoomJoiner({
       >
         <div className={styles.stageTop}>
           <p className={styles.kicker}>
-            {connected} joueur{connected > 1 ? 's' : ''} connecté{connected > 1 ? 's' : ''} sur{' '}
-            {players.length}
+            {hostName ? `Le salon de ${hostName} · ` : ''}
+            {connected} joueur{connected > 1 ? 's' : ''}
+            {connected < players.length ? ` sur ${players.length}` : ''}
           </p>
           <h1
             id="joiner-code"
@@ -262,47 +264,55 @@ export default function RoomJoiner({
         </div>
       </Stage>
 
-      {settings && (settings.questionCount || settings.rules) && (
-        <section
-          className={`${ds.card} ${styles.card}`}
-          aria-label="La partie"
-          data-testid="joiner-game-summary"
-        >
-          {settings.questionCount ? (
-            <p className={styles.summaryLine}>
-              {describeGame({
-                questionCount: settings.questionCount,
-                themeNames: settings.categories.map((id) => themeNameOf(id, themeNames)),
-                totalThemes: Object.keys(themeNames).length,
-                timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
-              })}
-            </p>
-          ) : null}
-          {settings.rules && (
-            <p className={styles.summaryRule}>{describeRules(readRules(settings.rules))}</p>
+      <div className={styles.columns}>
+        <div className={styles.column}>
+          {settings && (settings.questionCount || settings.rules) && (
+            <section
+              className={`${ds.card} ${styles.card}`}
+              aria-label="La partie"
+              data-testid="joiner-game-summary"
+            >
+              {settings.questionCount ? (
+                <p className={styles.summaryLine}>
+                  {describeGame({
+                    questionCount: settings.questionCount,
+                    themeNames: settings.categories.map((id) => themeNameOf(id, themeNames)),
+                    totalThemes: Object.keys(themeNames).length,
+                    timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
+                  })}
+                </p>
+              ) : null}
+              {settings.rules && (
+                <p className={styles.summaryRule}>{describeRules(readRules(settings.rules))}</p>
+              )}
+            </section>
           )}
-        </section>
-      )}
 
-      <section className={`${ds.card} ${styles.card}`} aria-labelledby="joiner-players">
-        <SectionHeader title={<span id="joiner-players">Joueurs</span>} />
-        <PlayerList players={players} showSoundCheck roomCode={roomCode} selfId={getPlayerId()} />
-        {roomCode && settings?.teams ? (
-          <TeamPicker
-            roomCode={roomCode}
-            count={settings.teams}
-            players={players}
-            selfId={getPlayerId()}
-          />
-        ) : null}
-        <SoundCheckButton roomCode={roomCode} checked={soundChecked} primary />
-      </section>
-
-      {roomCode && (
-        <section className={`${ds.card} ${styles.card}`}>
-          <LobbyChat roomCode={roomCode} players={players} />
-        </section>
-      )}
+          <section className={`${ds.card} ${styles.card}`} aria-labelledby="joiner-players">
+            <SectionHeader title={<span id="joiner-players">Joueurs</span>} />
+            <PlayerList
+              players={players}
+              showSoundCheck
+              roomCode={roomCode}
+              selfId={getPlayerId()}
+            />
+            {roomCode && settings?.teams ? (
+              <TeamPicker
+                roomCode={roomCode}
+                count={settings.teams}
+                players={players}
+                selfId={getPlayerId()}
+              />
+            ) : null}
+            <SoundCheckButton roomCode={roomCode} checked={soundChecked} primary />
+          </section>
+        </div>
+        {roomCode && (
+          <section className={`${ds.card} ${styles.card}`}>
+            <LobbyChat roomCode={roomCode} players={players} />
+          </section>
+        )}
+      </div>
 
       <button type="button" className={styles.leave} onClick={handleBack}>
         <ArrowLeft size={15} aria-hidden="true" />

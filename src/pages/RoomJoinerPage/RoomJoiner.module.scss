@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  max-width: 56rem;
+  max-width: 80rem;
   margin: 0 auto;
 }
 
@@ -147,4 +147,25 @@
 
 .stageBottom .status {
   background: color-mix(in srgb, var(--iozy-bg) 70%, transparent);
+}
+
+/* Sous la scène : la partie et les joueurs à gauche, le chat à droite ; une colonne sur téléphone */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
