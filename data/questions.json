@@ -11182,14 +11182,19 @@
       "id": "8c299576-f521-4513-aa99-aedfd63893b4",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=lPKNqnVwwxE",
+      "mediaUrl": "https://www.youtube.com/watch?v=7VAoZXwDSpw",
       "answer": "Kill la Kill",
       "hint": "Uniformes",
-      "duration": 92,
-      "endTime": 88,
+      "duration": 284,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "still": true,
+      "fields": {
+        "type": "Ending",
+        "song": "Gomen ne, Iiko ja Irarenai",
+        "artist": "Miku Sawai"
+      }
     },
     {
       "id": "2a08c844-2932-40dd-b92f-f0143f900b13",
@@ -11418,13 +11423,17 @@
       "id": "a2605f8f-ce48-4476-9d05-4f1eac957448",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Zx3xPgBcBvk",
+      "mediaUrl": "https://www.youtube.com/watch?v=e2Xg4HaQgC8",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "duration": 243,
+      "duration": 105,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "endTime": 97,
+      "fields": {
+        "type": "Ending"
+      }
     },
     {
       "id": "b21359ac-8f2e-4858-a24d-dc9c01ee6bb3",
