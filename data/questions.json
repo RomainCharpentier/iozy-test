@@ -15896,20 +15896,21 @@
       "id": "9c909881-197a-4dde-9082-8df4c91987f5",
       "category": "disney",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=gx2bhE-kMKs",
+      "mediaUrl": "https://www.youtube.com/watch?v=FgRvmoqSJcU",
       "answer": "Aladdin",
       "hint": "Ce rêve bleu",
       "aliases": [
         "Aladin"
       ],
-      "duration": 248,
+      "duration": 160,
       "fields": {
         "song": "Ce rêve bleu"
       },
       "tags": [
         "Années 90"
       ],
-      "loudness": -0.6
+      "loudness": -3.4,
+      "still": true
     },
     {
       "id": "1939b2ca-1463-4af7-acbe-d9674bf4953e",
@@ -16017,7 +16018,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=XQinHicKz_Q",
       "answer": "La Belle et la Bête",
-      "hint": "Belle",
+      "hint": "Prince maudit et rose enchantée",
       "aliases": [
         "Beauty and the Beast"
       ],
@@ -16065,7 +16066,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 2.7
+      "loudness": 2.7,
+      "still": true
     },
     {
       "id": "fe997084-c4b9-4068-8404-e98e76ba00c4",
@@ -16098,7 +16100,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 4.4
+      "loudness": 4.4,
+      "still": true
     },
     {
       "id": "2228448b-9233-40ef-b509-a025e0f83f75",
@@ -16114,7 +16117,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 2.7
+      "loudness": 2.7,
+      "still": true
     },
     {
       "id": "cb53d4ce-cda3-44ee-8829-d8136ed3b4ef",
@@ -16133,7 +16137,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": -2.6
+      "loudness": -2.6,
+      "still": true
     },
     {
       "id": "79f956cb-5d87-41f4-aebc-447ca1bddf8e",
@@ -16152,7 +16157,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": -1.5
+      "loudness": -1.5,
+      "still": true
     },
     {
       "id": "22e9f29a-d755-4780-b567-ee0262cff3cf",
@@ -16413,7 +16419,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8CNAKqxo0eM",
       "answer": "Le Bossu de Notre-Dame",
-      "hint": "Les cloches de Notre-Dame",
+      "hint": "Sonneur de cloches à Paris",
       "aliases": [
         "The Hunchback of Notre Dame"
       ],
