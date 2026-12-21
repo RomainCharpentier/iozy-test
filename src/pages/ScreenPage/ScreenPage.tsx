@@ -169,7 +169,7 @@ export default function ScreenPage() {
                   <ChibiView
                     look={chibiOf(p.look)}
                     pose={rank <= 2 ? 'happy' : 'neutral'}
-                    motion={rank === 1 ? 'cheer' : rank === 2 ? 'hop' : 'breath'}
+                    motion={rank === 1 ? 'cheer' : null}
                     label=""
                     className={styles.podiumFigure}
                   />

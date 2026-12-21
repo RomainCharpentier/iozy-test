@@ -21,7 +21,8 @@ export default function ChibiView({
   look,
   pose = 'neutral',
   crop = 'full',
-  motion = 'breath',
+  // Immobile par défaut : seuls la victoire et l'échec bougent (demande du propriétaire)
+  motion = null,
   motionKey = 0,
   delayMs = 0,
   height,

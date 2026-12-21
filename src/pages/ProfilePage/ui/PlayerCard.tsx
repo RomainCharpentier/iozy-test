@@ -31,7 +31,6 @@ export default function PlayerCard({ name, look, progress, actions, trial }: Pla
   const scene = stageOf(look.bg)
   const chibi = chibiOf(look)
   // Un petit saut à chaque pièce portée ou essayée ; immobile au repos
-  const lookKey = `${chibi.avatar}-${chibi.palette}-${look.bg}-${look.frame}-${look.effect}`
   return (
     <aside className={styles.card} aria-labelledby="profile-name">
       <div className={styles.scene}>
@@ -42,13 +41,7 @@ export default function PlayerCard({ name, look, progress, actions, trial }: Pla
         >
           <div className={styles.figure}>
             <ChibiEffect effect={look.effect} />
-            <ChibiView
-              look={chibi}
-              motion="hop"
-              motionKey={lookKey}
-              label=""
-              className={styles.figureChibi}
-            />
+            <ChibiView look={chibi} motion={null} label="" className={styles.figureChibi} />
           </div>
         </div>
         {actions && <div className={styles.actions}>{actions}</div>}

@@ -145,9 +145,9 @@ export default function Troupe({
               look={chibiOf(player.look)}
               pose={state.pose}
               crop={headsOnly ? 'head' : 'full'}
-              motion={found || live ? 'hop' : state.tone === 'ko' || missed ? 'shake' : 'breath'}
-              // rejoue le mouvement à chaque trouvaille, réaction et essai raté
-              motionKey={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${live?.seq ?? 0}-${missed ? selfMissKey : 0}`}
+              // Victoire (trouvé) ou échec (raté, essai faux), rien d'autre : ni respiration ni saut au message
+              motion={found ? 'hop' : state.tone === 'ko' || missed ? 'shake' : null}
+              motionKey={`${questionIndex}-${found ? 'found' : 'idle'}-${round.isRevealPhase}-${missed ? selfMissKey : 0}`}
               label=""
               className={styles.body}
             />

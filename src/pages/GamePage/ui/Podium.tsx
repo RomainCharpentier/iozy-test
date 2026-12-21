@@ -91,7 +91,7 @@ export default function Podium({
             <ChibiView
               look={chibiOf(player.look)}
               pose={step.rank <= 2 ? 'happy' : 'neutral'}
-              motion={step.rank === 1 ? 'cheer' : step.rank === 2 ? 'hop' : 'breath'}
+              motion={step.rank === 1 ? 'cheer' : null}
               label=""
               className={styles.figure}
             />
