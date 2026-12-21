@@ -5,7 +5,7 @@ import MediaPlayer from '@/components/media/MediaPlayer'
 import { LogoMark } from '@/components/common/Logo'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ChibiView from '@/components/avatar/ChibiView'
-import { chibiOf } from '@/lib/avatar/player'
+import { chibiOf, stageOf } from '@/lib/avatar/player'
 import Troupe from '@/pages/GamePage/ui/Troupe'
 import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
@@ -108,21 +108,31 @@ export default function ScreenPage() {
   if (stage === 'code') {
     const minutes = code ? Math.max(1, Math.round((code.expiresAt - now) / 60000)) : null
     return (
-      <main className={`dark-theme ${styles.screen}`} data-testid="screen-page">
+      <main
+        className={`dark-theme ${styles.screen} ${styles.waiting}`}
+        data-theme="dark"
+        data-testid="screen-page"
+      >
+        {/* La scène de l'accueil, en plein écran : le studio, le code à gauche, l'Invité à droite */}
+        <img className={styles.waitingDecor} src={stageOf(null)} alt="" aria-hidden="true" />
+        <span className={styles.waitingVeil} aria-hidden="true" />
+        <ChibiView look={chibiOf(null)} pose="happy" label="" className={styles.waitingChibi} />
         <div className={styles.brand}>
           <LogoMark size={40} />
           <span>
             iozy<span className={styles.brandAccent}>test</span>
           </span>
         </div>
-        <div className={styles.center}>
-          <TvMinimal size={64} aria-hidden="true" className={styles.icon} />
+        <div className={styles.waitingContent}>
           {notice && (
             <p className={styles.notice} role="status" data-testid="screen-notice">
               {notice}
             </p>
           )}
-          <p className={styles.lead}>Relier une télé</p>
+          <p className={styles.waitingLead}>
+            <TvMinimal size={44} aria-hidden="true" className={styles.icon} />
+            Relier une télé
+          </p>
           <p className={styles.code} data-testid="screen-code" aria-live="polite">
             {code ? code.code.split('').join(' ') : '· · · ·'}
           </p>

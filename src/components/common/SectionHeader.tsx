@@ -26,7 +26,7 @@ export default function SectionHeader({
 }) {
   const Title = level === 1 ? 'h1' : 'h2'
   return (
-    <div className={`${styles.header} ${className}`.trim()}>
+    <div className={`${styles.header} ${className}`.trim()} data-single={!subtitle || undefined}>
       <div className={styles.text}>
         <Title className={level === 1 ? styles.titleEcran : styles.title}>{title}</Title>
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}

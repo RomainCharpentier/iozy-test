@@ -21,6 +21,35 @@
   flex-shrink: 0;
 }
 
+/* Les barres flottent : un voile du fond derrière elles, sur toute la largeur, pour que la page
+   qui défile passe dessous au lieu de se mêler aux pastilles. Il s'efface vers le bas. */
+.header::before,
+.mobileHeader::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--iozy-bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--iozy-bg) 80%, transparent) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.header::before {
+  top: -18px;
+  bottom: -20px;
+}
+
+.mobileHeader::before {
+  top: 0;
+  bottom: -0.75rem;
+}
+
 /* Le champ de recherche se resserre avant que la barre ne déborde. */
 .search {
   min-width: 0;
