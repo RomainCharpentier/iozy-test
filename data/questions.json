@@ -6,7 +6,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "answer": "Never Gonna Give You Up",
-      "hint": "Années 80",
+      "hint": "Pop, années 80",
       "duration": 213
     },
     {
@@ -15,7 +15,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
       "answer": "Despacito",
-      "hint": "Tube de l'été 2017",
+      "hint": "Reggaeton, années 2010",
       "duration": 282
     },
     {
@@ -24,7 +24,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=9bZkp7q19f0",
       "answer": "Gangnam Style",
-      "hint": "K-pop",
+      "hint": "K-pop, années 2010",
       "duration": 252,
       "startTime": 4
     },
@@ -34,7 +34,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
       "answer": "Bohemian Rhapsody",
-      "hint": "Queen",
+      "hint": "Rock, années 70",
       "duration": 359,
       "startTime": 2
     },
@@ -44,7 +44,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=djV11Xbc914",
       "answer": "Take On Me",
-      "hint": "Années 80",
+      "hint": "Synthpop, années 80",
       "duration": 244,
       "startTime": 3
     },
@@ -54,7 +54,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
       "answer": "Shape of You",
-      "duration": 263
+      "duration": 263,
+      "hint": "Pop, années 2010"
     },
     {
       "id": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
@@ -62,7 +63,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
       "answer": "Uptown Funk",
-      "duration": 270
+      "duration": 270,
+      "hint": "Funk, années 2010"
     },
     {
       "id": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
@@ -70,7 +72,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
       "answer": "Billie Jean",
-      "hint": "Roi de la pop",
+      "hint": "Pop, années 80",
       "duration": 296
     },
     {
@@ -80,7 +82,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=FTQbiNvZqaY",
       "answer": "Africa",
       "duration": 271,
-      "startTime": 3
+      "startTime": 3,
+      "hint": "Soft rock, années 80"
     },
     {
       "id": "https://www.youtube.com/watch?v=hTWKbfoikeg",
@@ -88,7 +91,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=hTWKbfoikeg",
       "answer": "Smells Like Teen Spirit",
-      "hint": "Grunge",
+      "hint": "Grunge, années 90",
       "duration": 278
     },
     {
@@ -97,7 +100,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
       "answer": "Sweet Child O' Mine",
-      "duration": 303
+      "duration": 303,
+      "hint": "Hard rock, années 80"
     },
     {
       "id": "https://www.youtube.com/watch?v=YQHsXMglC9A",
@@ -106,7 +110,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YQHsXMglC9A",
       "answer": "Hello",
       "duration": 367,
-      "startTime": 17
+      "startTime": 17,
+      "hint": "Soul, années 2010"
     },
     {
       "id": "https://www.youtube.com/watch?v=WNIPqafd4As",
@@ -114,7 +119,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=WNIPqafd4As",
       "answer": "My Heart Will Go On",
-      "hint": "Bande originale",
+      "hint": "Ballade, années 90",
       "duration": 442
     },
     {
@@ -123,7 +128,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VHoT4N43jK8",
       "answer": "Alors on danse",
-      "hint": "Stromae",
+      "hint": "Électro belge, années 2010",
       "duration": 235
     },
     {
@@ -132,7 +137,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=K0HSD_i2DvA",
       "answer": "Around the World",
-      "hint": "Daft Punk",
+      "hint": "French touch, années 90",
       "duration": 242
     },
     {
@@ -141,7 +146,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=4V90AmXnguw",
       "answer": "Thriller",
-      "hint": "Michael Jackson",
+      "hint": "Pop, années 80",
       "duration": 202
     },
     {
@@ -150,7 +155,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=xFrGuyw1V8s",
       "answer": "Dancing Queen",
-      "hint": "ABBA",
+      "hint": "Disco, années 70",
       "duration": 233,
       "startTime": 2
     },
@@ -160,7 +165,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZbZSe6N_BXs",
       "answer": "Happy",
-      "hint": "Pharrell Williams",
+      "hint": "Pop, années 2010",
       "duration": 241
     },
     {
@@ -169,7 +174,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8UVNT4wvIGY",
       "answer": "Somebody That I Used to Know",
-      "hint": "Gotye",
+      "hint": "Pop, années 2010",
       "duration": 244
     },
     {
@@ -178,7 +183,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=C-u5WLJ9Yk4",
       "answer": "...Baby One More Time",
-      "hint": "Britney Spears",
+      "hint": "Pop, années 90",
       "duration": 237
     },
     {
@@ -187,7 +192,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=9Xvn_Ku55cI",
       "answer": "Relax, Take It Easy",
-      "hint": "MIKA",
+      "hint": "Pop, années 2000",
       "aliases": [
         "Relax"
       ],
@@ -199,7 +204,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=oygrmJFKYZY",
       "answer": "Don't Start Now",
-      "hint": "Dua Lipa",
+      "hint": "Pop, années 2020",
       "duration": 182
     },
     {
@@ -208,7 +213,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=qrO4YZeyl0I",
       "answer": "Bad Romance",
-      "hint": "Lady Gaga",
+      "hint": "Pop, années 2000",
       "duration": 309
     },
     {
@@ -217,7 +222,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=dvgZkm1xWPE",
       "answer": "Viva la Vida",
-      "hint": "Coldplay",
+      "hint": "Pop rock, années 2000",
       "duration": 243
     },
     {
@@ -226,7 +231,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Hi7Rx3En7-k",
       "answer": "Balance ton quoi",
-      "hint": "Angèle",
+      "hint": "Pop française, années 2010",
       "duration": 266
     },
     {
@@ -235,7 +240,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=oiKj0Z_Xnjc",
       "answer": "Papaoutai",
-      "hint": "Stromae",
+      "hint": "Électro belge, années 2010",
       "duration": 233
     },
     {
@@ -244,7 +249,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=eH3giaIzONA",
       "answer": "I Wanna Dance with Somebody",
-      "hint": "Whitney Houston",
+      "hint": "Pop, années 80",
       "duration": 315
     },
     {
@@ -253,7 +258,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=79fzeNUqQbQ",
       "answer": "Like a Prayer",
-      "hint": "Madonna",
+      "hint": "Pop, années 80",
       "duration": 338
     },
     {
@@ -262,7 +267,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=PIb6AZdTr-A",
       "answer": "Girls Just Want to Have Fun",
-      "hint": "Cyndi Lauper",
+      "hint": "Pop, années 80",
       "duration": 267
     },
     {
@@ -271,7 +276,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=qeMFqkcPYcg",
       "answer": "Sweet Dreams",
-      "hint": "Eurythmics",
+      "hint": "Synthpop, années 80",
       "duration": 215
     },
     {
@@ -280,7 +285,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=4m1EFMoRFvY",
       "answer": "Single Ladies",
-      "hint": "Beyoncé",
+      "hint": "R&B, années 2000",
       "duration": 201
     },
     {
@@ -289,7 +294,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IcrbM1l_BoI",
       "answer": "Wake Me Up",
-      "hint": "Avicii",
+      "hint": "Électro, années 2010",
       "duration": 273
     },
     {
@@ -298,7 +303,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7wtfhZwyrcc",
       "answer": "Believer",
-      "hint": "Imagine Dragons",
+      "hint": "Pop rock, années 2010",
       "duration": 217
     },
     {
@@ -307,7 +312,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=DyDfgMOUjCI",
       "answer": "bad guy",
-      "hint": "Billie Eilish",
+      "hint": "Pop, années 2010",
       "duration": 206
     },
     {
@@ -316,7 +321,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=H5v3kku4y6Q",
       "answer": "As It Was",
-      "hint": "Harry Styles",
+      "hint": "Pop, années 2020",
       "duration": 166
     },
     {
@@ -325,7 +330,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Ntn1-SocNiY",
       "answer": "Waka Waka",
-      "hint": "Shakira",
+      "hint": "Coupe du monde 2010",
       "duration": 200
     },
     {
@@ -334,7 +339,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=AzaTyxMduH4",
       "answer": "Pour que tu m'aimes encore",
-      "hint": "Céline Dion",
+      "hint": "Variété française, années 90",
       "duration": 251
     },
     {
@@ -343,7 +348,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=vkiyW0vqat8",
       "answer": "Désenchantée",
-      "hint": "Mylène Farmer",
+      "hint": "Pop française, années 90",
       "duration": 613,
       "startTime": 3
     },
@@ -353,7 +358,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=0TFNGRYMz1U",
       "answer": "Je veux",
-      "hint": "ZAZ",
+      "hint": "Chanson française, années 2010",
       "duration": 217
     },
     {
@@ -362,7 +367,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=uSD4vsh1zDA",
       "answer": "I Gotta Feeling",
-      "hint": "Black Eyed Peas",
+      "hint": "Pop, années 2000",
       "duration": 292
     },
     {
@@ -371,7 +376,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
       "answer": "Party Rock Anthem",
-      "hint": "LMFAO",
+      "hint": "Électro, années 2010",
       "duration": 376
     },
     {
@@ -380,7 +385,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CS9OO0S5w2k",
       "answer": "Y.M.C.A.",
-      "hint": "Village People",
+      "hint": "Disco, années 70",
       "aliases": [
         "YMCA"
       ],
@@ -392,7 +397,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=LOZuxwVk7TU",
       "answer": "Toxic",
-      "hint": "Britney Spears",
+      "hint": "Pop, années 2000",
       "duration": 212
     },
     {
@@ -401,7 +406,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=K5KAc5CoCuk",
       "answer": "Dernière danse",
-      "hint": "Indila",
+      "hint": "Pop française, années 2010",
       "duration": 215
     },
     {
@@ -410,7 +415,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=4NRXx6U8ABQ",
       "answer": "Blinding Lights",
-      "hint": "The Weeknd",
+      "hint": "Synthpop, années 2010",
       "duration": 263
     },
     {
@@ -419,7 +424,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CvBfHwUxHIk",
       "answer": "Umbrella",
-      "hint": "Rihanna",
+      "hint": "R&B, années 2000",
       "duration": 255
     },
     {
@@ -428,7 +433,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=iPGgnzc34tY",
       "answer": "Djadja",
-      "hint": "Aya Nakamura"
+      "hint": "Pop urbaine française, années 2010"
     },
     {
       "id": "fb1fce4e-0334-4423-93f2-7336b29daec0",
@@ -436,7 +441,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=MHi9mKq0slA",
       "answer": "Don't Stop Me Now",
-      "hint": "Queen",
+      "hint": "Rock, années 70",
       "duration": 211,
       "still": true,
       "startTime": 5
@@ -447,7 +452,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=0J2QdDbelmY",
       "answer": "Seven Nation Army",
-      "hint": "The White Stripes",
+      "hint": "Rock, années 2000",
       "duration": 238,
       "startTime": 3
     },
@@ -457,7 +462,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=gGdGFtwCNBE",
       "answer": "Mr. Brightside",
-      "hint": "The Killers",
+      "hint": "Rock, années 2000",
       "duration": 228
     },
     {
@@ -466,7 +471,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=PWgvGjAhvIw",
       "answer": "Hey Ya!",
-      "hint": "OutKast",
+      "hint": "Hip-hop, années 2000",
       "duration": 304
     },
     {
@@ -475,7 +480,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lDK9QqIzhwk",
       "answer": "Livin' on a Prayer",
-      "hint": "Bon Jovi",
+      "hint": "Rock, années 80",
       "duration": 249,
       "startTime": 5
     },
@@ -485,7 +490,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6hzrDeceEKc",
       "answer": "Wonderwall",
-      "hint": "Oasis",
+      "hint": "Britpop, années 90",
       "duration": 279,
       "startTime": 3
     },
@@ -495,7 +500,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rk7ITikbhs4",
       "answer": "Rasputin",
-      "hint": "Boney M.",
+      "hint": "Disco, années 70",
       "duration": 259
     },
     {
@@ -504,7 +509,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=5NV6Rdv1a3I",
       "answer": "Get Lucky",
-      "hint": "Daft Punk",
+      "hint": "Funk, années 2010",
       "duration": 249,
       "still": true
     },
@@ -514,7 +519,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6dYWe1c3OyU",
       "answer": "I Will Survive",
-      "hint": "Gloria Gaynor",
+      "hint": "Disco, années 70",
       "duration": 194
     },
     {
@@ -523,7 +528,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=09839DpTctU",
       "answer": "Hotel California",
-      "hint": "Eagles",
+      "hint": "Rock, années 70",
       "duration": 405
     },
     {
@@ -532,7 +537,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Gs069dndIYk",
       "answer": "September",
-      "hint": "Earth, Wind & Fire",
+      "hint": "Funk, années 70",
       "duration": 215
     },
     {
@@ -541,7 +546,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rYEDA3JcQqw",
       "answer": "Rolling in the Deep",
-      "hint": "Adele",
+      "hint": "Soul, années 2010",
       "duration": 234
     },
     {
@@ -550,7 +555,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fWNaR-rxAic",
       "answer": "Call Me Maybe",
-      "hint": "Carly Rae Jepsen",
+      "hint": "Pop, années 2010",
       "duration": 199
     },
     {
@@ -559,7 +564,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=zWaymcVmJ-A",
       "answer": "Macarena",
-      "hint": "Los del Río",
+      "hint": "Danse de l'été, années 90",
       "duration": 222
     },
     {
@@ -568,7 +573,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=gJLIiF15wjQ",
       "answer": "Wannabe",
-      "hint": "Spice Girls",
+      "hint": "Pop, années 90",
       "duration": 236
     },
     {
@@ -577,7 +582,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZyhrYis509A",
       "answer": "Barbie Girl",
-      "hint": "Aqua",
+      "hint": "Eurodance, années 90",
       "duration": 201
     },
     {
@@ -586,7 +591,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6Ejga4kJUts",
       "answer": "Zombie",
-      "hint": "The Cranberries",
+      "hint": "Rock, années 90",
       "duration": 307
     },
     {
@@ -595,7 +600,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=G7KNmW9a75Y",
       "answer": "Flowers",
-      "hint": "Miley Cyrus",
+      "hint": "Pop, années 2020",
       "duration": 202
     },
     {
@@ -604,7 +609,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=p47fEXGabaY",
       "answer": "Livin' la Vida Loca",
-      "hint": "Ricky Martin",
+      "hint": "Pop latino, années 90",
       "duration": 223
     },
     {
@@ -613,7 +618,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=M7X6oYg6iro",
       "answer": "L'Aventurier",
-      "hint": "Indochine",
+      "hint": "Rock français, années 80",
       "duration": 233,
       "startTime": 5
     },
@@ -623,7 +628,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QpbHdIrtpNo",
       "answer": "Moi... Lolita",
-      "hint": "Alizée",
+      "hint": "Pop française, années 2000",
       "aliases": [
         "Moi Lolita"
       ],
@@ -635,7 +640,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=gzlHucbD76U",
       "answer": "Aïcha",
-      "hint": "Khaled",
+      "hint": "Raï, années 90",
       "duration": 259,
       "startTime": 2
     },
@@ -645,7 +650,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=85m-Qgo9_nE",
       "answer": "La Grenade",
-      "hint": "Clara Luciani",
+      "hint": "Pop française, années 2010",
       "duration": 195,
       "startTime": 4
     },
@@ -655,7 +660,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=FndmvPkI1Ms",
       "answer": "Andalouse",
-      "hint": "Kendji Girac",
+      "hint": "Pop gitane, années 2010",
       "duration": 203
     },
     {
@@ -664,7 +669,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rMltoD1jCGI",
       "answer": "Bella",
-      "hint": "Maître Gims",
+      "hint": "Pop urbaine française, années 2010",
       "duration": 282
     },
     {
@@ -673,7 +678,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=woFTMwLJilI",
       "answer": "Les Champs-Élysées",
-      "hint": "Joe Dassin",
+      "hint": "Chanson française, années 60",
       "aliases": [
         "Aux Champs-Élysées"
       ],
@@ -685,7 +690,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=aW3e2knvaE0",
       "answer": "Le Sud",
-      "hint": "Nino Ferrer",
+      "hint": "Chanson française, années 70",
       "duration": 276
     },
     {
@@ -694,7 +699,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-TkrMyXYbik",
       "answer": "Je te promets",
-      "hint": "Johnny Hallyday",
+      "hint": "Rock français, années 80",
       "duration": 206
     },
     {
@@ -703,7 +708,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8AF-Sm8d8yk",
       "answer": "Dommage",
-      "hint": "Bigflo & Oli",
+      "hint": "Rap français, années 2010",
       "duration": 203
     },
     {
@@ -712,7 +717,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CAMWdvo71ls",
       "answer": "Tous les mêmes",
-      "hint": "Stromae",
+      "hint": "Électro belge, années 2010",
       "duration": 217
     },
     {
@@ -721,7 +726,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=S_xH7noaqTA",
       "answer": "Formidable",
-      "hint": "Stromae",
+      "hint": "Électro belge, années 2010",
       "duration": 293
     },
     {
@@ -730,7 +735,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Fy1xQSiLx8U",
       "answer": "Tout oublier",
-      "hint": "Angèle et Roméo Elvis",
+      "hint": "Pop française, années 2010",
       "duration": 217
     },
     {
@@ -739,7 +744,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_bPa-VG0AWo",
       "answer": "Pookie",
-      "hint": "Aya Nakamura",
+      "hint": "Pop urbaine française, années 2010",
       "duration": 182
     },
     {
@@ -748,7 +753,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=4bPGxLxogvw",
       "answer": "Sapés comme jamais",
-      "hint": "Maître Gims",
+      "hint": "Rap français, années 2010",
       "duration": 205
     },
     {
@@ -757,7 +762,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6TpyRE_juyA",
       "answer": "Est-ce que tu m'aimes ?",
-      "hint": "Maître Gims",
+      "hint": "Pop urbaine française, années 2010",
       "aliases": [
         "Est ce que tu m'aimes"
       ],
@@ -769,7 +774,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=l9fX2JmtFII",
       "answer": "Comme des enfants",
-      "hint": "Cœur de pirate",
+      "hint": "Pop québécoise, années 2000",
       "duration": 166
     },
     {
@@ -778,7 +783,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rs40yxHjTxQ",
       "answer": "Christine",
-      "hint": "Christine and the Queens",
+      "hint": "Pop française, années 2010",
       "aliases": [
         "Tilted"
       ],
@@ -790,7 +795,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8qfM7offtiA",
       "answer": "Femme Like U",
-      "hint": "K-Maro",
+      "hint": "R&B québécois, années 2000",
       "aliases": [
         "Femme Like You"
       ],
@@ -802,7 +807,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Ulay2FvUEd8",
       "answer": "Joe le taxi",
-      "hint": "Vanessa Paradis",
+      "hint": "Pop française, années 80",
       "duration": 236
     },
     {
@@ -811,7 +816,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=4y4D-evzDTo",
       "answer": "Tomber la chemise",
-      "hint": "Zebda",
+      "hint": "Rock français, années 90",
       "duration": 262
     },
     {
@@ -820,7 +825,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=80hMEKlLVgQ",
       "answer": "La Tribu de Dana",
-      "hint": "Manau",
+      "hint": "Folk celtique, années 90",
       "duration": 226
     },
     {
@@ -829,7 +834,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=D38EUIll1pM",
       "answer": "Ma philosophie",
-      "hint": "Amel Bent",
+      "hint": "R&B français, années 2000",
       "duration": 181
     },
     {
@@ -838,7 +843,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=WRHZoMq3TXc",
       "answer": "Je l'aime à mourir",
-      "hint": "Francis Cabrel",
+      "hint": "Chanson française, années 70",
       "duration": 164
     },
     {
@@ -847,7 +852,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=hDsjgqGB_D8",
       "answer": "Ella, elle l'a",
-      "hint": "France Gall",
+      "hint": "Pop française, années 80",
       "aliases": [
         "Ella elle l'a"
       ],
@@ -860,7 +865,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kjVeown7umM",
       "answer": "Les Démons de minuit",
-      "hint": "Images",
+      "hint": "Pop française, années 80",
       "duration": 224
     },
     {
@@ -869,7 +874,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=s3O1Xro7oAI",
       "answer": "Allumer le feu",
-      "hint": "Johnny Hallyday",
+      "hint": "Rock français, années 90",
       "duration": 259
     },
     {
@@ -878,7 +883,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=V_SNDGwwGFM",
       "answer": "Foule sentimentale",
-      "hint": "Alain Souchon",
+      "hint": "Chanson française, années 90",
       "duration": 312
     },
     {
@@ -887,7 +892,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=xqnZPHo6qx4",
       "answer": "Un autre monde",
-      "hint": "Téléphone",
+      "hint": "Rock français, années 80",
       "duration": 274
     },
     {
@@ -896,7 +901,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KAOmC5qT02w",
       "answer": "J'ai demandé à la lune",
-      "hint": "Indochine",
+      "hint": "Rock français, années 2000",
       "duration": 210
     },
     {
@@ -905,7 +910,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=a2_ss9y-VjE",
       "answer": "Sous le vent",
-      "hint": "Garou et Céline Dion",
+      "hint": "Duo, années 2000",
       "duration": 228
     },
     {
@@ -914,7 +919,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZRaOzXS1slI",
       "answer": "Alexandrie Alexandra",
-      "hint": "Claude François",
+      "hint": "Disco française, années 70",
       "duration": 262
     },
     {
@@ -923,7 +928,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=HXdP15Ubu6M",
       "answer": "Le Chanteur",
-      "hint": "Daniel Balavoine",
+      "hint": "Variété française, années 70",
       "duration": 234
     },
     {
@@ -932,7 +937,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=O4ACXQxCgc8",
       "answer": "L'Aziza",
-      "hint": "Daniel Balavoine",
+      "hint": "Variété française, années 80",
       "duration": 271
     },
     {
@@ -941,7 +946,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-boDeijWuOY",
       "answer": "Quand la musique est bonne",
-      "hint": "Jean-Jacques Goldman",
+      "hint": "Variété française, années 80",
       "duration": 218
     },
     {
@@ -950,7 +955,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=oltptNDHocw",
       "answer": "Envole-moi",
-      "hint": "Jean-Jacques Goldman",
+      "hint": "Variété française, années 80",
       "duration": 218
     },
     {
@@ -959,7 +964,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=493R05ifNsI",
       "answer": "Je te donne",
-      "hint": "Goldman et Michael Jones",
+      "hint": "Variété française, années 80",
       "duration": 239
     },
     {
@@ -968,7 +973,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VV5oVYVGfNc",
       "answer": "On écrit sur les murs",
-      "hint": "Kids United",
+      "hint": "Chorale d'enfants, années 2010",
       "duration": 179
     },
     {
@@ -977,7 +982,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=vtNJMAyeP0s",
       "answer": "Tourner dans le vide",
-      "hint": "Indila",
+      "hint": "Pop française, années 2010",
       "duration": 251
     },
     {
@@ -986,7 +991,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=SnG9XBDZCms",
       "answer": "Elle me contrôle",
-      "hint": "M. Pokora",
+      "hint": "Pop française, années 2000",
       "duration": 226
     },
     {
@@ -995,7 +1000,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Wz86pFtHZqI",
       "answer": "Ça va ça vient",
-      "hint": "Vitaa et Slimane",
+      "hint": "Duo français, années 2010",
       "duration": 213
     },
     {
@@ -1004,7 +1009,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=37StRy0LEbI",
       "answer": "La Pluie",
-      "hint": "Orelsan et Stromae",
+      "hint": "Rap français, années 2010",
       "duration": 177
     },
     {
@@ -1013,7 +1018,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=dq6G2YWoRqA",
       "answer": "Tout va bien",
-      "hint": "Orelsan",
+      "hint": "Rap français, années 2010",
       "duration": 158
     },
     {
@@ -1022,7 +1027,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=2bjk26RwjyU",
       "answer": "Basique",
-      "hint": "Orelsan",
+      "hint": "Rap français, années 2010",
       "duration": 163
     },
     {
@@ -1031,7 +1036,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=eLYyCFuPCX8",
       "answer": "Je m'en vais",
-      "hint": "Vianney",
+      "hint": "Pop française, années 2010",
       "duration": 194
     },
     {
@@ -1040,7 +1045,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=nBI0bDH8W28",
       "answer": "Pas là",
-      "hint": "Vianney",
+      "hint": "Pop française, années 2010",
       "duration": 217
     },
     {
@@ -1049,7 +1054,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=PI9yKr39vGI",
       "answer": "Fous ta cagoule",
-      "hint": "Fatal Bazooka",
+      "hint": "Parodie, années 2000",
       "duration": 239
     },
     {
@@ -1058,7 +1063,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=oRVivXC83hA",
       "answer": "DJ",
-      "hint": "Diam's",
+      "hint": "Rap français, années 2000",
       "duration": 212
     },
     {
@@ -1067,7 +1072,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OC2R5fvJsxo",
       "answer": "La Boulette",
-      "hint": "Diam's",
+      "hint": "Rap français, années 2000",
       "duration": 219
     },
     {
@@ -1076,7 +1081,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7ceNf9qJjgc",
       "answer": "Je danse le mia",
-      "hint": "IAM",
+      "hint": "Rap français, années 90",
       "duration": 241
     },
     {
@@ -1085,7 +1090,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=INuD2D7R8bk",
       "answer": "Petit frère",
-      "hint": "IAM",
+      "hint": "Rap français, années 90",
       "duration": 284
     },
     {
@@ -1094,7 +1099,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=iOxzG3jjFkY",
       "answer": "Ego",
-      "hint": "Willy William",
+      "hint": "Électro, années 2010",
       "duration": 204
     },
     {
@@ -1103,7 +1108,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QzoBB9NO9Dc",
       "answer": "Pour ceux",
-      "hint": "Mafia K'1 Fry",
+      "hint": "Rap français, années 2000",
       "duration": 383
     },
     {
@@ -1112,7 +1117,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bSi8w6xJwVc",
       "answer": "Jolie nana",
-      "hint": "Aya Nakamura",
+      "hint": "Pop urbaine française, années 2010",
       "duration": 418
     },
     {
@@ -1121,7 +1126,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=UKftOH54iNU",
       "answer": "Carmen",
-      "hint": "Stromae",
+      "hint": "Électro belge, années 2010",
       "duration": 217
     },
     {
@@ -1130,7 +1135,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=P3QS83ubhHE",
       "answer": "Santé",
-      "hint": "Stromae",
+      "hint": "Électro belge, années 2020",
       "duration": 205
     },
     {
@@ -1139,7 +1144,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=pjJ2w1FX_Wg",
       "answer": "Bim Bam toi",
-      "hint": "Carla",
+      "hint": "Pop française, années 2010",
       "duration": 172
     },
     {
@@ -1148,7 +1153,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=UR1GZrzizXM",
       "answer": "La Lettre",
-      "hint": "Renan Luce",
+      "hint": "Chanson française, années 2000",
       "duration": 194
     },
     {
@@ -1157,7 +1162,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-uNZWO7Tc04",
       "answer": "Tes yeux noirs",
-      "hint": "Indochine",
+      "hint": "Rock français, années 80",
       "duration": 263
     },
     {
@@ -1166,7 +1171,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=PA3P1-aSvKQ",
       "answer": "Les Sardines",
-      "hint": "Patrick Sébastien",
+      "hint": "Chanson festive, années 2000",
       "duration": 235
     },
     {
@@ -1175,7 +1180,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=oRdxUFDoQe0",
       "answer": "Beat It",
-      "hint": "Michael Jackson",
+      "hint": "Pop, années 80",
       "duration": 299
     },
     {
@@ -1184,7 +1189,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=h_D3VFfhvs4",
       "answer": "Smooth Criminal",
-      "hint": "Michael Jackson",
+      "hint": "Pop, années 80",
       "duration": 566
     },
     {
@@ -1193,7 +1198,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EDwb9jOVRtU",
       "answer": "Hung Up",
-      "hint": "Madonna",
+      "hint": "Pop, années 2000",
       "duration": 334
     },
     {
@@ -1202,7 +1207,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GuJQSAiODqI",
       "answer": "Vogue",
-      "hint": "Madonna",
+      "hint": "Pop, années 90",
       "duration": 293
     },
     {
@@ -1211,7 +1216,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ViwtNLUqkMY",
       "answer": "Crazy in Love",
-      "hint": "Beyoncé",
+      "hint": "R&B, années 2000",
       "duration": 237
     },
     {
@@ -1220,7 +1225,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bnVUHWCynig",
       "answer": "Halo",
-      "hint": "Beyoncé",
+      "hint": "R&B, années 2000",
       "duration": 225
     },
     {
@@ -1229,7 +1234,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KUmZp8pR1uc",
       "answer": "Rehab",
-      "hint": "Amy Winehouse",
+      "hint": "Soul, années 2000",
       "duration": 213
     },
     {
@@ -1238,7 +1243,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=DUT5rEU6pqM",
       "answer": "Hips Don't Lie",
-      "hint": "Shakira",
+      "hint": "Pop latino, années 2000",
       "duration": 218
     },
     {
@@ -1247,7 +1252,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bixuI_GV5I0",
       "answer": "Valerie",
-      "hint": "Mark Ronson et Amy Winehouse",
+      "hint": "Soul, années 2000",
       "duration": 281
     },
     {
@@ -1256,7 +1261,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=weRHyjj34ZE",
       "answer": "Whenever, Wherever",
-      "hint": "Shakira",
+      "hint": "Pop latino, années 2000",
       "duration": 196
     },
     {
@@ -1265,7 +1270,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CduA0TULnow",
       "answer": "Oops!... I Did It Again",
-      "hint": "Britney Spears",
+      "hint": "Pop, années 2000",
       "aliases": [
         "Oops I Did It Again"
       ],
@@ -1277,7 +1282,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bESGLojNYSo",
       "answer": "Poker Face",
-      "hint": "Lady Gaga",
+      "hint": "Pop, années 2000",
       "duration": 214
     },
     {
@@ -1286,7 +1291,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=nfWlot6h_JM",
       "answer": "Shake It Off",
-      "hint": "Taylor Swift",
+      "hint": "Pop, années 2010",
       "duration": 242
     },
     {
@@ -1295,7 +1300,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8xg3vE8Ie_E",
       "answer": "Love Story",
-      "hint": "Taylor Swift",
+      "hint": "Country pop, années 2000",
       "duration": 237
     },
     {
@@ -1304,7 +1309,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=b1kbLwvqugk",
       "answer": "Anti-Hero",
-      "hint": "Taylor Swift",
+      "hint": "Pop, années 2020",
       "duration": 309
     },
     {
@@ -1313,7 +1318,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QGJuMBdaqIw",
       "answer": "Firework",
-      "hint": "Katy Perry",
+      "hint": "Pop, années 2010",
       "duration": 233
     },
     {
@@ -1322,7 +1327,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CevxZvSJLk8",
       "answer": "Roar",
-      "hint": "Katy Perry",
+      "hint": "Pop, années 2010",
       "duration": 269
     },
     {
@@ -1331,7 +1336,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=k2qgadSvNyU",
       "answer": "New Rules",
-      "hint": "Dua Lipa",
+      "hint": "Pop, années 2010",
       "duration": 224
     },
     {
@@ -1340,7 +1345,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=34Na4j8AVgA",
       "answer": "Starboy",
-      "hint": "The Weeknd",
+      "hint": "R&B, années 2010",
       "duration": 273
     },
     {
@@ -1349,7 +1354,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=TUVcZfQe-Kw",
       "answer": "Levitating",
-      "hint": "Dua Lipa",
+      "hint": "Pop, années 2020",
       "duration": 230
     },
     {
@@ -1358,7 +1363,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fRh_vgS2dFE",
       "answer": "Sorry",
-      "hint": "Justin Bieber",
+      "hint": "Pop, années 2010",
       "duration": 205
     },
     {
@@ -1367,7 +1372,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KEI4qSrkPAs",
       "answer": "Can't Feel My Face",
-      "hint": "The Weeknd",
+      "hint": "Pop, années 2010",
       "duration": 218
     },
     {
@@ -1376,7 +1381,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kffacxfA7G4",
       "answer": "Baby",
-      "hint": "Justin Bieber",
+      "hint": "Pop, années 2010",
       "duration": 219
     },
     {
@@ -1385,7 +1390,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=E07s5ZYygMg",
       "answer": "Watermelon Sugar",
-      "hint": "Harry Styles",
+      "hint": "Pop, années 2010",
       "duration": 189
     },
     {
@@ -1394,7 +1399,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=hLQl3WQQoQ0",
       "answer": "Someone Like You",
-      "hint": "Adele",
+      "hint": "Ballade, années 2010",
       "duration": 285
     },
     {
@@ -1403,7 +1408,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
       "answer": "Chandelier",
-      "hint": "Sia",
+      "hint": "Pop, années 2010",
       "duration": 231
     },
     {
@@ -1412,7 +1417,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=JRfuAukYTKg",
       "answer": "Titanium",
-      "hint": "David Guetta et Sia",
+      "hint": "Électro, années 2010",
       "duration": 245
     },
     {
@@ -1421,7 +1426,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YqeW9_5kURI",
       "answer": "Lean On",
-      "hint": "Major Lazer et DJ Snake",
+      "hint": "Électro, années 2010",
       "duration": 179
     },
     {
@@ -1430,7 +1435,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IPYTxAHeR_o",
       "answer": "Animals",
-      "hint": "Martin Garrix",
+      "hint": "Électro, années 2010",
       "duration": 187
     },
     {
@@ -1439,7 +1444,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_ovdm2yX4MA",
       "answer": "Levels",
-      "hint": "Avicii",
+      "hint": "Électro, années 2010",
       "duration": 198
     },
     {
@@ -1448,7 +1453,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IHNzOHi8sJs",
       "answer": "DDU-DU DDU-DU",
-      "hint": "BLACKPINK",
+      "hint": "K-pop, années 2010",
       "aliases": [
         "Ddu Du Ddu Du"
       ],
@@ -1460,7 +1465,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ioNng23DkIM",
       "answer": "How You Like That",
-      "hint": "BLACKPINK",
+      "hint": "K-pop, années 2020",
       "duration": 183
     },
     {
@@ -1469,7 +1474,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ekr2nIex040",
       "answer": "APT.",
-      "hint": "Rosé et Bruno Mars",
+      "hint": "K-pop, années 2020",
       "aliases": [
         "APT",
         "Apateu"
@@ -1482,7 +1487,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ICqWk9cl9Is",
       "answer": "Gee",
-      "hint": "Girls' Generation",
+      "hint": "K-pop, années 2000",
       "duration": 201
     },
     {
@@ -1491,7 +1496,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=n7ePZLn9_lQ",
       "answer": "Super Shy",
-      "hint": "NewJeans",
+      "hint": "K-pop, années 2020",
       "duration": 155
     },
     {
@@ -1500,7 +1505,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rY0WxgSXdEE",
       "answer": "Another One Bites the Dust",
-      "hint": "Queen",
+      "hint": "Rock, années 80",
       "duration": 219
     },
     {
@@ -1509,7 +1514,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=v2AC41dglnM",
       "answer": "Thunderstruck",
-      "hint": "AC/DC",
+      "hint": "Hard rock, années 90",
       "duration": 293
     },
     {
@@ -1518,7 +1523,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CD-E-LDc384",
       "answer": "Enter Sandman",
-      "hint": "Metallica",
+      "hint": "Metal, années 90",
       "duration": 331
     },
     {
@@ -1527,7 +1532,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=l482T0yNkeo",
       "answer": "Highway to Hell",
-      "hint": "AC/DC",
+      "hint": "Hard rock, années 70",
       "duration": 207
     },
     {
@@ -1536,7 +1541,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=tAGnKpE4NCI",
       "answer": "Nothing Else Matters",
-      "hint": "Metallica",
+      "hint": "Metal, années 90",
       "duration": 386
     },
     {
@@ -1545,7 +1550,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VOgFZfRVaww",
       "answer": "Imagine",
-      "hint": "John Lennon",
+      "hint": "Ballade, années 70",
       "duration": 194
     },
     {
@@ -1554,7 +1559,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=eVTXPUF4Oz4",
       "answer": "In the End",
-      "hint": "Linkin Park",
+      "hint": "Nu metal, années 2000",
       "duration": 218
     },
     {
@@ -1563,7 +1568,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kXYiU_JCYtU",
       "answer": "Numb",
-      "hint": "Linkin Park",
+      "hint": "Nu metal, années 2000",
       "duration": 187
     },
     {
@@ -1572,7 +1577,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CSvFpBOe8eY",
       "answer": "Chop Suey!",
-      "hint": "System of a Down",
+      "hint": "Metal, années 2000",
       "aliases": [
         "Chop Suey"
       ],
@@ -1584,7 +1589,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Soa3gO7tL-c",
       "answer": "Boulevard of Broken Dreams",
-      "hint": "Green Day",
+      "hint": "Punk rock, années 2000",
       "duration": 288
     },
     {
@@ -1593,7 +1598,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=NUTGr5t3MoY",
       "answer": "Basket Case",
-      "hint": "Green Day",
+      "hint": "Punk rock, années 90",
       "duration": 194
     },
     {
@@ -1602,7 +1607,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YlUKcNNmywk",
       "answer": "Californication",
-      "hint": "Red Hot Chili Peppers",
+      "hint": "Rock, années 90",
       "duration": 321
     },
     {
@@ -1611,7 +1616,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8DyziWtkfBw",
       "answer": "Can't Stop",
-      "hint": "Red Hot Chili Peppers",
+      "hint": "Rock, années 2000",
       "duration": 278
     },
     {
@@ -1620,7 +1625,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=RF0HhrwIwp0",
       "answer": "Sex on Fire",
-      "hint": "Kings of Leon",
+      "hint": "Rock, années 2000",
       "duration": 207
     },
     {
@@ -1629,7 +1634,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=RB-RcX5DS5A",
       "answer": "The Scientist",
-      "hint": "Coldplay",
+      "hint": "Pop rock, années 2000",
       "duration": 265
     },
     {
@@ -1638,7 +1643,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=yKNxeF4KMsY",
       "answer": "Yellow",
-      "hint": "Coldplay",
+      "hint": "Pop rock, années 2000",
       "duration": 272
     },
     {
@@ -1647,7 +1652,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ktvTqknDobU",
       "answer": "Radioactive",
-      "hint": "Imagine Dragons",
+      "hint": "Pop rock, années 2010",
       "duration": 261
     },
     {
@@ -1656,7 +1661,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=HyHNuVaZJ-k",
       "answer": "Feel Good Inc.",
-      "hint": "Gorillaz",
+      "hint": "Hip-hop, années 2000",
       "aliases": [
         "Feel Good Inc"
       ],
@@ -1668,7 +1673,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1V_xRb0x9aw",
       "answer": "Clint Eastwood",
-      "hint": "Gorillaz",
+      "hint": "Hip-hop, années 2000",
       "duration": 267
     },
     {
@@ -1677,7 +1682,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=xFYQQPAOz7Y",
       "answer": "Lose Yourself",
-      "hint": "Eminem",
+      "hint": "Rap, années 2000",
       "duration": 328
     },
     {
@@ -1686,7 +1691,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YVkUvmDQ3HY",
       "answer": "Without Me",
-      "hint": "Eminem",
+      "hint": "Rap, années 2000",
       "duration": 298
     },
     {
@@ -1695,7 +1700,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=eJO5HU_7_1w",
       "answer": "The Real Slim Shady",
-      "hint": "Eminem",
+      "hint": "Rap, années 2000",
       "duration": 268
     },
     {
@@ -1704,7 +1709,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=5qm8PH4xAss",
       "answer": "In Da Club",
-      "hint": "50 Cent",
+      "hint": "Rap, années 2000",
       "duration": 248
     },
     {
@@ -1713,7 +1718,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=tvTRZJ-4EyI",
       "answer": "HUMBLE.",
-      "hint": "Kendrick Lamar",
+      "hint": "Rap, années 2010",
       "aliases": [
         "Humble"
       ],
@@ -1725,7 +1730,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6vwNcNOTVzY",
       "answer": "Gold Digger",
-      "hint": "Kanye West",
+      "hint": "Rap, années 2000",
       "duration": 221
     },
     {
@@ -1734,7 +1739,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6ONRf7h3Mdk",
       "answer": "SICKO MODE",
-      "hint": "Travis Scott",
+      "hint": "Rap, années 2010",
       "aliases": [
         "Sicko Mode"
       ],
@@ -1746,7 +1751,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=r7qovpFAGrQ",
       "answer": "Old Town Road",
-      "hint": "Lil Nas X",
+      "hint": "Country rap, années 2010",
       "duration": 157
     },
     {
@@ -1755,7 +1760,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=uxpDa-c-4Mc",
       "answer": "Hotline Bling",
-      "hint": "Drake",
+      "hint": "Rap, années 2010",
       "duration": 296
     },
     {
@@ -1764,7 +1769,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lWA2pjMjpBs",
       "answer": "Diamonds",
-      "hint": "Rihanna",
+      "hint": "Pop, années 2010",
       "duration": 283
     },
     {
@@ -1773,7 +1778,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=tg00YEETFzg",
       "answer": "We Found Love",
-      "hint": "Rihanna et Calvin Harris",
+      "hint": "Électro pop, années 2010",
       "duration": 276
     },
     {
@@ -1782,7 +1787,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=XEjLoHdbVeE",
       "answer": "Gimme! Gimme! Gimme!",
-      "hint": "ABBA",
+      "hint": "Disco, années 70",
       "aliases": [
         "Gimme Gimme Gimme"
       ],
@@ -1794,7 +1799,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=I_izvAbhExY",
       "answer": "Stayin' Alive",
-      "hint": "Bee Gees",
+      "hint": "Disco, années 70",
       "aliases": [
         "Staying Alive"
       ],
@@ -1806,7 +1811,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=unfzfe8f9NI",
       "answer": "Mamma Mia",
-      "hint": "ABBA",
+      "hint": "Disco, années 70",
       "duration": 210
     },
     {
@@ -1815,7 +1820,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CdqoNKCCt7A",
       "answer": "Don't You (Forget About Me)",
-      "hint": "Simple Minds",
+      "hint": "Rock, années 80",
       "aliases": [
         "Don't You Forget About Me"
       ],
@@ -1827,7 +1832,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=XZVpR3Pk-r8",
       "answer": "Tainted Love",
-      "hint": "Soft Cell",
+      "hint": "Synthpop, années 80",
       "duration": 181
     },
     {
@@ -1836,7 +1841,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OMOGaugKpzs",
       "answer": "Every Breath You Take",
-      "hint": "The Police",
+      "hint": "Rock, années 80",
       "duration": 229
     },
     {
@@ -1845,7 +1850,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=9jK-NcRmVcw",
       "answer": "The Final Countdown",
-      "hint": "Europe",
+      "hint": "Hard rock, années 80",
       "aliases": [
         "Final Countdown"
       ],
@@ -1857,7 +1862,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=SwYN7mTi6HM",
       "answer": "Jump",
-      "hint": "Van Halen",
+      "hint": "Hard rock, années 80",
       "duration": 242
     },
     {
@@ -1866,7 +1871,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lcOxhH8N3Bo",
       "answer": "Total Eclipse of the Heart",
-      "hint": "Bonnie Tyler",
+      "hint": "Ballade, années 80",
       "duration": 334
     },
     {
@@ -1875,7 +1880,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=izGwDsrQ1eQ",
       "answer": "Careless Whisper",
-      "hint": "George Michael",
+      "hint": "Ballade, années 80",
       "duration": 301
     },
     {
@@ -1884,7 +1889,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=pIgZ7gMze7A",
       "answer": "Wake Me Up Before You Go-Go",
-      "hint": "Wham!",
+      "hint": "Pop, années 80",
       "duration": 233
     },
     {
@@ -1893,7 +1898,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=E8gmARGvPlI",
       "answer": "Last Christmas",
-      "hint": "Wham!",
+      "hint": "Noël, années 80",
       "duration": 278
     },
     {
@@ -1902,7 +1907,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=yXQViqx6GMY",
       "answer": "All I Want for Christmas Is You",
-      "hint": "Mariah Carey",
+      "hint": "Noël, années 90",
       "aliases": [
         "All I Want for Christmas"
       ],
@@ -1914,7 +1919,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=SQCSxqScSVQ",
       "answer": "Gangsta's Paradise",
-      "hint": "Coolio",
+      "hint": "Rap, années 90",
       "duration": 255
     },
     {
@@ -1923,7 +1928,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kyzIQKuSqBs",
       "answer": "Blue (Da Ba Dee)",
-      "hint": "Eiffel 65",
+      "hint": "Eurodance, années 90",
       "aliases": [
         "Blue",
         "Da Ba Dee"
@@ -1936,7 +1941,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Qvu033SBMYU",
       "answer": "Freed from Desire",
-      "hint": "Gala",
+      "hint": "Eurodance, années 90",
       "duration": 213
     },
     {
@@ -1945,7 +1950,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=JYIaWeVL1JM",
       "answer": "Rhythm Is a Dancer",
-      "hint": "Snap!",
+      "hint": "Eurodance, années 90",
       "duration": 222
     },
     {
@@ -1954,7 +1959,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=y6120QOlsfU",
       "answer": "Sandstorm",
-      "hint": "Darude",
+      "hint": "Électro, années 90",
       "duration": 232
     },
     {
@@ -1963,7 +1968,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=pwPkWV9ObwY",
       "answer": "The Rhythm of the Night",
-      "hint": "Corona",
+      "hint": "Eurodance, années 90",
       "duration": 225
     },
     {
@@ -1972,7 +1977,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Lgs9QUtWc3M",
       "answer": "Better Off Alone",
-      "hint": "Alice Deejay",
+      "hint": "Électro, années 90",
       "duration": 175
     },
     {
@@ -1981,7 +1986,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mOYZaiDZ7BM",
       "answer": "Cotton Eye Joe",
-      "hint": "Rednex",
+      "hint": "Country techno, années 90",
       "duration": 194
     },
     {
@@ -1990,7 +1995,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EK_LN3XEcnw",
       "answer": "Mambo No. 5",
-      "hint": "Lou Bega",
+      "hint": "Mambo, années 90",
       "aliases": [
         "Mambo Number 5"
       ],
@@ -2002,7 +2007,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=NUsoVlDFqZg",
       "answer": "Bailando",
-      "hint": "Enrique Iglesias",
+      "hint": "Pop latino, années 2010",
       "duration": 287
     },
     {
@@ -2011,7 +2016,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=uukQ7hGygRc",
       "answer": "Dragostea Din Tei",
-      "hint": "O-Zone",
+      "hint": "Eurodance, années 2000",
       "aliases": [
         "Numa Numa"
       ],
@@ -2023,7 +2028,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=jULlUasuxQk",
       "answer": "Danza Kuduro",
-      "hint": "Don Omar",
+      "hint": "Reggaeton, années 2010",
       "duration": 239
     },
     {
@@ -2032,7 +2037,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CCF1_jI8Prk",
       "answer": "Gasolina",
-      "hint": "Daddy Yankee",
+      "hint": "Reggaeton, années 2000",
       "duration": 254
     },
     {
@@ -2041,7 +2046,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YXnjy5YlDwk",
       "answer": "Vivir Mi Vida",
-      "hint": "Marc Anthony",
+      "hint": "Salsa, années 2010",
       "duration": 327
     },
     {
@@ -2050,7 +2055,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=eVli-tstM5E",
       "answer": "Espresso",
-      "hint": "Sabrina Carpenter",
+      "hint": "Pop, années 2020",
       "duration": 201
     },
     {
@@ -2059,7 +2064,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kPa7bsKwL-c",
       "answer": "Die With A Smile",
-      "hint": "Lady Gaga et Bruno Mars",
+      "hint": "Ballade, années 2020",
       "duration": 252
     },
     {
@@ -2068,7 +2073,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
       "answer": "BIRDS OF A FEATHER",
-      "hint": "Billie Eilish",
+      "hint": "Pop, années 2020",
       "aliases": [
         "Birds of a Feather"
       ],
@@ -2080,7 +2085,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=tbneQDc2H3I",
       "answer": "Tusa",
-      "hint": "Karol G et Nicki Minaj",
+      "hint": "Reggaeton, années 2010",
       "duration": 204
     },
     {
@@ -2089,7 +2094,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZmDBbnmKpqQ",
       "answer": "drivers license",
-      "hint": "Olivia Rodrigo",
+      "hint": "Pop, années 2020",
       "aliases": [
         "Drivers License"
       ],
@@ -2101,7 +2106,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=gNi_6U5Pm_o",
       "answer": "good 4 u",
-      "hint": "Olivia Rodrigo",
+      "hint": "Pop punk, années 2020",
       "aliases": [
         "Good for You"
       ],
@@ -2113,7 +2118,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mRD0-GxqHVo",
       "answer": "Heat Waves",
-      "hint": "Glass Animals",
+      "hint": "Indie pop, années 2020",
       "duration": 235
     },
     {
@@ -2122,7 +2127,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bo_efYhYU2A",
       "answer": "Shallow",
-      "hint": "Lady Gaga et Bradley Cooper",
+      "hint": "Ballade, années 2010",
       "duration": 216
     }
   ],
@@ -2940,7 +2945,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8OkpRK2_gVs",
       "answer": "L'Attaque des Titans",
-      "duration": 92
+      "duration": 92,
+      "hint": "Murs et géants"
     },
     {
       "id": "https://www.youtube.com/watch?v=IHhNTt3oxtY",
@@ -2964,7 +2970,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=qQmTdijhjD4",
       "answer": "Dragon Ball Z",
       "duration": 119,
-      "startTime": 7
+      "startTime": 7,
+      "hint": "Saiyans"
     },
     {
       "id": "https://www.youtube.com/watch?v=EtGhFQ88mjc",
@@ -2977,7 +2984,8 @@
         "type": "Opening",
         "song": "the WORLD",
         "artist": "NIGHTMARE"
-      }
+      },
+      "hint": "Un cahier qui tue"
     },
     {
       "id": "https://www.youtube.com/watch?v=JuYeHPFR3f0",
@@ -2985,7 +2993,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=JuYeHPFR3f0",
       "answer": "Pokémon",
-      "duration": 202
+      "duration": 202,
+      "hint": "Attrapez-les tous"
     },
     {
       "id": "https://www.youtube.com/watch?v=LGQCPOMcYJQ",
@@ -2994,7 +3003,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=LGQCPOMcYJQ",
       "answer": "Sailor Moon",
       "duration": 93,
-      "startTime": 2
+      "startTime": 2,
+      "hint": "Guerrières en jupette"
     },
     {
       "id": "fddff775-f405-4bdb-ba13-802ec57211c6",
@@ -3002,7 +3012,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=x1FV6IrjZCY",
       "answer": "Demon Slayer",
-      "hint": "LiSA",
+      "hint": "Pourfendeurs de démons",
       "aliases": [
         "Kimetsu no Yaiba"
       ],
@@ -3014,7 +3024,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1tk1pqwrOys",
       "answer": "Jujutsu Kaisen",
-      "hint": "Eve",
+      "hint": "Exorcistes",
       "duration": 224
     },
     {
@@ -3023,7 +3033,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=9aJVr5tTTWk",
       "answer": "My Hero Academia",
-      "hint": "Kenshi Yonezu",
+      "hint": "Super-héros",
       "aliases": [
         "Boku no Hero Academia"
       ],
@@ -3036,7 +3046,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=S2IOrt-n2fc",
       "answer": "Fullmetal Alchemist: Brotherhood",
-      "hint": "YUI",
+      "hint": "Alchimie",
       "aliases": [
         "Fullmetal Alchemist"
       ],
@@ -3048,7 +3058,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=FkQN9uIbDpQ",
       "answer": "Chainsaw Man",
-      "hint": "Kenshi Yonezu",
+      "hint": "Tronçonneuse",
       "duration": 230
     },
     {
@@ -3057,7 +3067,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CbH2F0kXgTY",
       "answer": "Spy x Family",
-      "hint": "Official HIGE DANdism",
+      "hint": "Espion, tueuse et télépathe",
       "duration": 230
     },
     {
@@ -3066,7 +3076,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ",
       "answer": "Oshi no Ko",
-      "hint": "YOASOBI",
+      "hint": "Idoles",
       "duration": 226
     },
     {
@@ -3075,7 +3085,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OIBODIPC_8Y",
       "answer": "Frieren",
-      "hint": "YOASOBI",
+      "hint": "Elfe magicienne",
       "duration": 204
     },
     {
@@ -3084,7 +3094,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=o6wtDPVkKqI",
       "answer": "Neon Genesis Evangelion",
-      "hint": "Yoko Takahashi",
+      "hint": "Robots géants et anges",
       "aliases": [
         "Evangelion"
       ],
@@ -3097,7 +3107,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GZl7N8sXyEo",
       "answer": "Cowboy Bebop",
-      "hint": "Seatbelts",
+      "hint": "Chasseurs de primes dans l'espace",
       "duration": 154
     },
     {
@@ -3106,7 +3116,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1aPOj0ERTEc",
       "answer": "Sword Art Online",
-      "hint": "LiSA",
+      "hint": "Prisonniers du jeu",
       "aliases": [
         "SAO"
       ],
@@ -3118,7 +3128,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YkVjY1F-Eoc",
       "answer": "Haikyu!!",
-      "hint": "SPYAIR",
+      "hint": "Volley",
       "aliases": [
         "Haikyuu"
       ],
@@ -3130,7 +3140,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=epZaT8B31-g",
       "answer": "Mob Psycho 100",
-      "hint": "MOB CHOIR",
+      "hint": "Pouvoirs psychiques",
       "duration": 100,
       "endTime": 88
     },
@@ -3140,7 +3150,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QImBolnTVH8",
       "answer": "One Punch Man",
-      "hint": "JAM Project",
+      "hint": "Un seul coup",
       "duration": 227
     },
     {
@@ -3149,7 +3159,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=3SqhXiimlrg",
       "answer": "Hunter x Hunter",
-      "hint": "Masatoshi Ono",
+      "hint": "Chasseurs",
       "duration": 258,
       "fields": {
         "type": "Opening",
@@ -3163,7 +3173,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=MS7qWGeOTfY",
       "answer": "Bleach",
-      "hint": "ORANGE RANGE",
+      "hint": "Shinigami",
       "duration": 326,
       "startTime": 8
     },
@@ -3173,7 +3183,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=sCxyiE1pI0k",
       "answer": "Fairy Tail",
-      "hint": "FUNKIST",
+      "hint": "Guilde de mages",
       "duration": 219,
       "startTime": 2
     },
@@ -3183,7 +3193,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=yQEUGxngQN4",
       "answer": "Dr. Stone",
-      "hint": "BURNOUT SYNDROMES",
+      "hint": "Monde pétrifié",
       "duration": 249
     },
     {
@@ -3192,7 +3202,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_2hwblQ_I20",
       "answer": "Blue Lock",
-      "hint": "UNISON SQUARE GARDEN",
+      "hint": "Prison du football",
       "duration": 235
     },
     {
@@ -3201,7 +3211,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lTlzDfhPtFA",
       "answer": "Kaguya-sama: Love Is War",
-      "hint": "Masayuki Suzuki",
+      "hint": "Conseil des élèves",
       "aliases": [
         "Kaguya-sama"
       ],
@@ -3213,7 +3223,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VI1gspH68Lg",
       "answer": "Your Lie in April",
-      "hint": "Goose house",
+      "hint": "Piano et violon",
       "aliases": [
         "Shigatsu wa Kimi no Uso"
       ],
@@ -3226,7 +3236,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=3TADlbgAXHY",
       "answer": "Steins;Gate",
-      "hint": "Kanako Itō",
+      "hint": "Micro-ondes temporel",
       "duration": 256,
       "still": true,
       "fields": {
@@ -3241,7 +3251,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=FUH9S44D1BM",
       "answer": "Code Geass",
-      "hint": "FLOW",
+      "hint": "Lelouch",
       "duration": 222,
       "startTime": 4
     },
@@ -3251,7 +3261,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_6KZI74zKfE",
       "answer": "Black Clover",
-      "hint": "Kankaku Piero",
+      "hint": "Grimoire",
       "duration": 90
     },
     {
@@ -3260,7 +3270,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=5DjFpPSuGR0",
       "answer": "Vinland Saga",
-      "hint": "Survive Said The Prophet",
+      "hint": "Vikings",
       "duration": 196,
       "startTime": 3
     },
@@ -3270,7 +3280,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Jsc6bPHe4tM",
       "answer": "Solo Leveling",
-      "hint": "SawanoHiroyuki[nZk]",
+      "hint": "Chasseur de rang E",
       "duration": 198,
       "startTime": 12
     },
@@ -3280,7 +3290,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=dlSbEP4V-gI",
       "answer": "Bocchi the Rock!",
-      "hint": "Kessoku Band",
+      "hint": "Groupe de rock",
       "duration": 100,
       "endTime": 88
     },
@@ -3290,7 +3300,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mLW35YMzELE",
       "answer": "Mashle",
-      "hint": "Creepy Nuts",
+      "hint": "Muscles et magie",
       "duration": 173
     },
     {
@@ -3299,7 +3309,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=O1bhZgkC4Gw",
       "answer": "Tokyo Revengers",
-      "hint": "Official HIGE DANdism",
+      "hint": "Gangs et voyage dans le temps",
       "duration": 241
     },
     {
@@ -3308,7 +3318,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BW4H15rK6iI",
       "answer": "JoJo's Bizarre Adventure",
-      "hint": "Hiroaki Tominaga",
+      "hint": "Stands",
       "aliases": [
         "JoJo"
       ],
@@ -3320,7 +3330,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ziatgnrtG0Y",
       "answer": "Parasyte",
-      "hint": "Fear, and Loathing in Las Vegas",
+      "hint": "Main extraterrestre",
       "aliases": [
         "Kiseijuu",
         "Parasite"
@@ -3334,7 +3344,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=J69oCCM1EcI",
       "answer": "Noragami",
-      "hint": "Hello Sleepwalkers",
+      "hint": "Dieu errant",
       "duration": 181,
       "startTime": 2
     },
@@ -3344,7 +3354,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mQS_iWWp1sQ",
       "answer": "Assassination Classroom",
-      "hint": "3-nen E-gumi",
+      "hint": "Prof poulpe",
       "aliases": [
         "Ansatsu Kyoushitsu"
       ],
@@ -3356,7 +3366,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=0Vwwr3VGsYg",
       "answer": "Re:Zero",
-      "hint": "Konomi Suzuki",
+      "hint": "Retour par la mort",
       "duration": 91
     },
     {
@@ -3365,7 +3375,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fpG3BPNQepY",
       "answer": "KonoSuba",
-      "hint": "Machico",
+      "hint": "Aqua, Megumin, Darkness",
       "duration": 100,
       "endTime": 88
     },
@@ -3375,7 +3385,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=MaZapg_E35w",
       "answer": "The Promised Neverland",
-      "hint": "UVERworld",
+      "hint": "Orphelinat",
       "aliases": [
         "Yakusoku no Neverland"
       ],
@@ -3388,7 +3398,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wfCcs0vLysk",
       "answer": "Fire Force",
-      "hint": "Mrs. GREEN APPLE",
+      "hint": "Pompiers",
       "aliases": [
         "Enen no Shouboutai"
       ],
@@ -3400,7 +3410,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=q6rj0VSGHwg",
       "answer": "Gintama",
-      "hint": "Tommy heavenly6",
+      "hint": "Samouraïs et extraterrestres",
       "duration": 273,
       "still": true
     },
@@ -3410,7 +3420,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=A4kLcDWBYcQ",
       "answer": "Darling in the Franxx",
-      "hint": "Mika Nakashima × HYDE",
+      "hint": "Pilotes en duo",
       "duration": 90
     },
     {
@@ -3419,7 +3429,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=XY3RhMPMWAk",
       "answer": "Kill la Kill",
-      "hint": "Eir Aoi",
+      "hint": "Uniformes",
       "duration": 269,
       "startTime": 5
     },
@@ -3429,7 +3439,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Jj5vpv65Sc0",
       "answer": "Erased",
-      "hint": "Asian Kung-Fu Generation",
+      "hint": "Retour en enfance",
       "aliases": [
         "Boku dake ga Inai Machi"
       ],
@@ -3441,7 +3451,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YS1PnXDUvYo",
       "answer": "Dragon Ball Super",
-      "hint": "Kazuya Yoshii",
+      "hint": "Saiyans, la suite",
       "duration": 217,
       "fields": {
         "type": "Opening",
@@ -3467,7 +3477,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=234a0963oVw",
       "answer": "Les Chevaliers du Zodiaque",
-      "hint": "Pégase",
+      "hint": "Armures",
       "aliases": [
         "Saint Seiya"
       ],
@@ -3498,7 +3508,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EV_aHdpj23g",
       "answer": "Nicky Larson",
-      "hint": "City Hunter",
+      "hint": "Nettoyeur à Shinjuku",
       "aliases": [
         "City Hunter"
       ],
@@ -3511,7 +3521,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=32JTFI0alPk",
       "answer": "Digimon",
-      "hint": "Kōji Wada",
+      "hint": "Monstres digitaux",
       "aliases": [
         "Digimon Adventure"
       ],
@@ -3538,7 +3548,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6gpcPYDkPdg",
       "answer": "Cardcaptor Sakura",
-      "hint": "Gumi",
+      "hint": "Cartes magiques",
       "aliases": [
         "Sakura chasseuse de cartes"
       ],
@@ -3556,7 +3566,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Avs-yTQ53cI",
       "answer": "Blue Exorcist",
-      "hint": "UVERworld",
+      "hint": "Fils de Satan exorciste",
       "aliases": [
         "Ao no Exorcist"
       ],
@@ -3569,7 +3579,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CFjI21M9wZs",
       "answer": "Kaiju No. 8",
-      "hint": "YUNGBLUD",
+      "hint": "Monstres",
       "aliases": [
         "Kaiju n°8"
       ],
@@ -3581,7 +3591,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=uwph0dv9E6U",
       "answer": "Violet Evergarden",
-      "hint": "TRUE",
+      "hint": "Poupée de souvenirs automatique",
       "duration": 283,
       "startTime": 9
     },
@@ -3591,7 +3601,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=TyjigMmvFhE",
       "answer": "Ranma ½",
-      "hint": "Akane",
+      "hint": "Eau froide, eau chaude",
       "duration": 61
     },
     {
@@ -3609,7 +3619,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BDoNRDqgmT0",
       "answer": "Toradora!",
-      "hint": "Taiga",
+      "hint": "Le tigre de poche",
       "duration": 102,
       "endTime": 88
     },
@@ -3637,7 +3647,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7aMOurgDB-o",
       "answer": "Tokyo Ghoul",
-      "hint": "TK from Ling tosite sigure",
+      "hint": "Goules",
       "duration": 92,
       "endTime": 88
     },
@@ -3647,7 +3657,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=zzJ8U8OtEsE",
       "answer": "Soul Eater",
-      "hint": "T.M.Revolution",
+      "hint": "Faucheuse",
       "duration": 88
     },
     {
@@ -3656,7 +3666,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GtrJMZfFN50",
       "answer": "Inuyasha",
-      "hint": "V6",
+      "hint": "Demi-démon",
       "duration": 291,
       "still": true,
       "fields": {
@@ -3671,7 +3681,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=urZWmEgm72Q",
       "answer": "Yu Yu Hakusho",
-      "hint": "Matsuko Mawatari",
+      "hint": "Détective de l'au-delà",
       "duration": 97,
       "endTime": 88
     },
@@ -3681,7 +3691,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=m_QP5_rdH_g",
       "answer": "Slam Dunk",
-      "hint": "BAAD",
+      "hint": "Basket",
       "duration": 103,
       "endTime": 88
     },
@@ -3691,7 +3701,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=2JGl6UzfPkE",
       "answer": "Great Teacher Onizuka",
-      "hint": "L'Arc-en-Ciel",
+      "hint": "Ancien motard devenu prof",
       "aliases": [
         "GTO"
       ],
@@ -3704,7 +3714,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=SYtLk2GwLLs",
       "answer": "Nana",
-      "hint": "Anna Tsuchiya",
+      "hint": "Deux filles du même prénom",
       "duration": 237,
       "fields": {
         "type": "Opening",
@@ -3730,7 +3740,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=n-4SVb8ZoIU",
       "answer": "Psycho-Pass",
-      "hint": "Ling tosite sigure",
+      "hint": "Sibyl",
       "duration": 154,
       "fields": {
         "type": "Opening",
@@ -3744,7 +3754,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6CBp4qylX6I",
       "answer": "No Game No Life",
-      "hint": "Konomi Suzuki",
+      "hint": "Frère et sœur joueurs",
       "duration": 99,
       "endTime": 88
     },
@@ -3754,7 +3764,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KOWcj7XKnfQ",
       "answer": "Overlord",
-      "hint": "OxT",
+      "hint": "Squelette tout-puissant",
       "duration": 89
     },
     {
@@ -3763,7 +3773,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=a4na2opArGY",
       "answer": "Dandadan",
-      "hint": "Creepy Nuts",
+      "hint": "Fantômes et aliens",
       "aliases": [
         "Dan Da Dan"
       ],
@@ -3776,7 +3786,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=04WuoQMhhxw",
       "answer": "Hell's Paradise",
-      "hint": "millennium parade × Sheena Ringo",
+      "hint": "Île de l'élixir",
       "aliases": [
         "Jigokuraku"
       ],
@@ -3789,7 +3799,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mH2wmyeiIpA",
       "answer": "Cyberpunk: Edgerunners",
-      "hint": "Franz Ferdinand",
+      "hint": "Night City",
       "aliases": [
         "Cyberpunk"
       ],
@@ -3801,7 +3811,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=5RVEM8-UKlg",
       "answer": "Kuroko's Basket",
-      "hint": "GRANRODEO",
+      "hint": "Basket",
       "aliases": [
         "Kuroko no Basket"
       ],
@@ -3826,7 +3836,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=eNvD-D6Gw6c",
       "answer": "Puella Magi Madoka Magica",
-      "hint": "ClariS",
+      "hint": "Contrat de magical girl",
       "aliases": [
         "Madoka Magica"
       ],
@@ -3858,7 +3868,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Eq6EYcpWB_c",
       "answer": "Samurai Champloo",
-      "hint": "Nujabes",
+      "hint": "Samouraïs et hip-hop",
       "duration": 89
     },
     {
@@ -3867,7 +3877,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=0DBkXcDU270",
       "answer": "Kenshin le vagabond",
-      "hint": "JUDY AND MARY",
+      "hint": "Épée à lame inversée",
       "aliases": [
         "Rurouni Kenshin",
         "Kenshin"
@@ -3886,7 +3896,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=67K6oXHyf_Q",
       "answer": "Initial D",
-      "hint": "m.o.v.e",
+      "hint": "Courses de montagne",
       "duration": 318,
       "fields": {
         "type": "Opening",
@@ -3900,7 +3910,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-VYMrLirXFY",
       "answer": "Shaman King",
-      "hint": "Megumi Hayashibara",
+      "hint": "Chamans",
       "duration": 95,
       "endTime": 88
     },
@@ -3910,7 +3920,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=a26P38E2OPc",
       "answer": "D.Gray-man",
-      "hint": "abingdon boys school",
+      "hint": "Exorcistes et Akuma",
       "duration": 95,
       "startTime": 4,
       "endTime": 88
@@ -3921,7 +3931,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=9GaVESwssxU",
       "answer": "Elfen Lied",
-      "hint": "Kumiko Noma",
+      "hint": "Diclonius",
       "duration": 89,
       "still": true
     },
@@ -3931,7 +3941,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Uoox9fpmDP0",
       "answer": "Serial Experiments Lain",
-      "hint": "Bôa",
+      "hint": "Le Wired",
       "aliases": [
         "Lain"
       ],
@@ -3948,7 +3958,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QnuWM42S4h4",
       "answer": "Ghost in the Shell: Stand Alone Complex",
-      "hint": "Origa",
+      "hint": "Section 9",
       "aliases": [
         "Ghost in the Shell"
       ],
@@ -3966,7 +3976,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=zdv082ZzvxU",
       "answer": "Made in Abyss",
-      "hint": "Miyu Tomita",
+      "hint": "Descente dans le gouffre",
       "duration": 91,
       "endTime": 83,
       "fields": {
@@ -3991,7 +4001,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=u5heWZ9occg",
       "answer": "Beastars",
-      "hint": "ALI",
+      "hint": "Animaux au lycée",
       "duration": 158,
       "fields": {
         "type": "Opening",
@@ -4005,7 +4015,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VrOOigt76K0",
       "answer": "Banana Fish",
-      "hint": "Survive Said The Prophet",
+      "hint": "Gangs de New York",
       "duration": 189
     },
     {
@@ -4014,7 +4024,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=eZIMFWAxMxQ",
       "answer": "86",
-      "hint": "hitorie",
+      "hint": "Pilotes sacrifiés",
       "aliases": [
         "Eighty-Six",
         "86 Eighty-Six"
@@ -4031,7 +4041,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kQYLHjgUh_g",
       "answer": "Horimiya",
-      "hint": "Yoh Kamiyama",
+      "hint": "Double vie au lycée",
       "duration": 265,
       "fields": {
         "type": "Opening",
@@ -4045,7 +4055,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-e119C6VGHA",
       "answer": "Bungo Stray Dogs",
-      "hint": "GRANRODEO",
+      "hint": "Agence de détectives",
       "duration": 282,
       "fields": {
         "type": "Opening",
@@ -4059,7 +4069,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=al6Z7Z_fN-k",
       "answer": "Angel Beats!",
-      "hint": "Lia",
+      "hint": "Lycée de l'au-delà",
       "duration": 275,
       "fields": {
         "type": "Opening",
@@ -4083,7 +4093,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=9wh8FgsEtNQ",
       "answer": "Death Parade",
-      "hint": "BRADIO",
+      "hint": "Bar de l'au-delà",
       "duration": 214,
       "startTime": 2
     },
@@ -4093,7 +4103,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Gh_AMSkS6us",
       "answer": "Lucky Star",
-      "hint": "Aya Hirano",
+      "hint": "Lycéennes otaku",
       "duration": 255,
       "still": true,
       "fields": {
@@ -4108,7 +4118,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BSNhCEcmMpI",
       "answer": "K-On!",
-      "hint": "Ho-kago Tea Time",
+      "hint": "Club de musique",
       "duration": 124,
       "endTime": 88
     },
@@ -4118,7 +4128,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=cl_NHOqUgLk",
       "answer": "Ouran High School Host Club",
-      "hint": "Chieco Kawabe",
+      "hint": "Club d'hôtes",
       "aliases": [
         "Host Club"
       ],
@@ -4150,7 +4160,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GJ4yehnerHQ",
       "answer": "Fate/Zero",
-      "hint": "LiSA",
+      "hint": "Guerre du Graal",
       "duration": 249,
       "startTime": 3
     },
@@ -4173,7 +4183,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Tt4_enX63K0",
       "answer": "Zom 100",
-      "hint": "KANA-BOON",
+      "hint": "Apocalypse zombie libératrice",
       "aliases": [
         "Zom 100: Bucket List of the Dead"
       ],
@@ -4186,7 +4196,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=V9baXCr--yw",
       "answer": "Undead Unluck",
-      "hint": "Queen Bee",
+      "hint": "Immortel et malchanceuse",
       "duration": 90,
       "startTime": 2
     },
@@ -4196,7 +4206,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=n0QNaym0jDI",
       "answer": "Ranking of Kings",
-      "hint": "King Gnu",
+      "hint": "Prince sourd",
       "aliases": [
         "Ousama Ranking"
       ],
@@ -4208,7 +4218,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=qUk1ZoCGqsA",
       "answer": "Nichijou",
-      "hint": "Hyadain",
+      "hint": "Quotidien absurde",
       "duration": 87
     },
     {
@@ -4241,7 +4251,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZhvUomsfG8o",
       "answer": "Moi, quand je me réincarne en Slime",
-      "hint": "Takuma Terashima",
+      "hint": "Réincarné en slime",
       "aliases": [
         "That Time I Got Reincarnated as a Slime",
         "Tensura",
@@ -4256,7 +4266,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QG8UZUahRbI",
       "answer": "Mushoku Tensei",
-      "hint": "Yuiko Ohara",
+      "hint": "Réincarné sans emploi",
       "aliases": [
         "Jobless Reincarnation"
       ],
@@ -4270,7 +4280,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_zjESTJnO2w",
       "answer": "Akame ga Kill!",
-      "hint": "Sora Amamiya",
+      "hint": "Assassins de la Night Raid",
       "aliases": [
         "Red Eyes Sword"
       ],
@@ -4283,7 +4293,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=MHsp-KkGo_g",
       "answer": "Seven Deadly Sins",
-      "hint": "Ikimono-gakari",
+      "hint": "Péchés capitaux",
       "aliases": [
         "Nanatsu no Taizai"
       ],
@@ -4322,7 +4332,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=pJ-MywdW98o",
       "answer": "Kakegurui",
-      "hint": "Tia",
+      "hint": "Lycée des jeux d'argent",
       "aliases": [
         "Gambling School"
       ],
@@ -4340,7 +4350,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EQ-DKvLQlyQ",
       "answer": "Les Carnets de l'apothicaire",
-      "hint": "Ryokuoushoku Shakai",
+      "hint": "Poisons au palais",
       "aliases": [
         "The Apothecary Diaries",
         "Kusuriya no Hitorigoto"
@@ -4354,7 +4364,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=60_2zt9l3Yk",
       "answer": "Gloutons et Dragons",
-      "hint": "BUMP OF CHICKEN",
+      "hint": "Donjon à cuisiner",
       "aliases": [
         "Delicious in Dungeon",
         "Dungeon Meshi"
@@ -4367,7 +4377,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Vi-1402wYtI",
       "answer": "Lycoris Recoil",
-      "hint": "ClariS",
+      "hint": "Agentes en uniforme",
       "duration": 221
     },
     {
@@ -4390,7 +4400,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=AwXRPWmgLbU",
       "answer": "Call of the Night",
-      "hint": "Creepy Nuts",
+      "hint": "Vampire nocturne",
       "aliases": [
         "Yofukashi no Uta"
       ],
@@ -4448,7 +4458,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1PuIWMuV-Ns",
       "answer": "Sakamoto Days",
-      "hint": "Vaundy",
+      "hint": "Tueur à gages retraité",
       "duration": 103,
       "endTime": 88
     },
@@ -4468,7 +4478,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BNg-lgwRnhU",
       "answer": "Claymore",
-      "hint": "Nightmare",
+      "hint": "Guerrières mi-démons",
       "duration": 250,
       "startTime": 11
     },
@@ -4478,7 +4488,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=sxdUNYILMkU",
       "answer": "Berserk",
-      "hint": "PENPALS",
+      "hint": "Épée géante",
       "duration": 76,
       "endTime": 68,
       "still": true,
@@ -4494,7 +4504,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kUV8hAn5YfM",
       "answer": "Beck",
-      "hint": "Beat Crusaders",
+      "hint": "Groupe de rock",
       "aliases": [
         "Beck: Mongolian Chop Squad"
       ],
@@ -4506,7 +4516,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KWqUaC-bJj8",
       "answer": "Bakuman",
-      "hint": "Kobukuro",
+      "hint": "Duo de mangakas",
       "duration": 284,
       "fields": {
         "type": "Opening",
@@ -4557,7 +4567,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VdoVSJSjucg",
       "answer": "Dragon Ball GT",
-      "hint": "FIELD OF VIEW",
+      "hint": "Boules de cristal noires",
       "duration": 110,
       "endTime": 88
     },
@@ -4567,7 +4577,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=a6nmtJAC4NM",
       "answer": "Guilty Crown",
-      "hint": "supercell",
+      "hint": "Pouvoir du roi",
       "duration": 353,
       "startTime": 6
     },
@@ -4577,7 +4587,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=48BMAvRkggU",
       "answer": "Hellsing",
-      "hint": "Yasushi Ishii",
+      "hint": "Vampire",
       "duration": 78
     },
     {
@@ -4595,7 +4605,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GZnVbAx5BE8",
       "answer": "Magic Knight Rayearth",
-      "hint": "Naomi Tamura",
+      "hint": "Chevaliers magiques",
       "aliases": [
         "Rayearth"
       ],
@@ -4623,7 +4633,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_4V7TMw3fgg",
       "answer": "Katekyo Hitman Reborn!",
-      "hint": "LM.C",
+      "hint": "Bébé tueur à gages",
       "aliases": [
         "Reborn",
         "Hitman Reborn"
@@ -4641,7 +4651,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZgTlyuldwk4",
       "answer": "Eureka Seven",
-      "hint": "FLOW",
+      "hint": "Surf aérien",
       "aliases": [
         "Eureka 7"
       ],
@@ -4665,7 +4675,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OTXYhpXezQ8",
       "answer": "Durarara!!",
-      "hint": "THEATRE BROOK",
+      "hint": "Ikebukuro",
       "duration": 209,
       "still": true,
       "fields": {
@@ -4712,7 +4722,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-T1m089pABo",
       "answer": "Fruits Basket",
-      "hint": "Beverly",
+      "hint": "Zodiaque chinois",
       "duration": 294,
       "fields": {
         "type": "Opening",
@@ -4726,7 +4736,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=I9d65TUb3Lw",
       "answer": "Clannad",
-      "hint": "eufonius",
+      "hint": "Famille dango",
       "duration": 91,
       "endTime": 88
     },
@@ -4745,7 +4755,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-HsCG289KWc",
       "answer": "Takopi's Original Sin",
-      "hint": "ano",
+      "hint": "Extraterrestre poulpe",
       "aliases": [
         "Takopi",
         "Takopi no Genzai",
@@ -7646,7 +7656,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wzoIZO8WbI8",
       "answer": "Naruto",
-      "hint": "Akeboshi",
+      "hint": "Ninja",
       "duration": 100,
       "startTime": 2,
       "endTime": 88
@@ -7657,7 +7667,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rNa1rMkO3Mk",
       "answer": "Naruto Shippuden",
-      "hint": "HOME MADE KAZOKU",
+      "hint": "Ninja, la suite",
       "duration": 99,
       "endTime": 88
     },
@@ -7667,7 +7677,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=hYD6Ocj8dp8",
       "answer": "Bleach",
-      "hint": "Rie fu",
+      "hint": "Shinigami",
       "duration": 65,
       "endTime": 60
     },
@@ -7677,7 +7687,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=N8XorsUsoL4",
       "answer": "One Piece",
-      "hint": "Maki Otsuki",
+      "hint": "Pirates",
       "duration": 70,
       "endTime": 62,
       "fields": {
@@ -7692,7 +7702,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fhgwSyRmAb8",
       "answer": "Death Note",
-      "hint": "Nightmare",
+      "hint": "Un cahier qui tue",
       "duration": 316,
       "startTime": 7
     },
@@ -7702,7 +7712,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=WPl10ZrhCtk",
       "answer": "L'Attaque des Titans",
-      "hint": "Ai Higuchi",
+      "hint": "Murs et géants",
       "aliases": [
         "Shingeki no Kyojin",
         "Attack on Titan"
@@ -7716,7 +7726,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6riDJMI-Y8U",
       "answer": "Jujutsu Kaisen",
-      "hint": "ALI",
+      "hint": "Exorcistes",
       "duration": 100,
       "endTime": 88
     },
@@ -7726,7 +7736,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=espUnZOLjRo",
       "answer": "Demon Slayer",
-      "hint": "FictionJunction feat. LiSA",
+      "hint": "Pourfendeurs de démons",
       "aliases": [
         "Kimetsu no Yaiba"
       ],
@@ -7744,7 +7754,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=FL1QjjkZVm4",
       "answer": "Chainsaw Man",
-      "hint": "Vaundy",
+      "hint": "Tronçonneuse",
       "duration": 227,
       "startTime": 4
     },
@@ -7754,7 +7764,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OoJBMjjIXY4",
       "answer": "Spy x Family",
-      "hint": "Gen Hoshino",
+      "hint": "Espion, tueuse et télépathe",
       "duration": 101,
       "endTime": 88
     },
@@ -7764,7 +7774,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Yo83M-KOc7k",
       "answer": "Oshi no Ko",
-      "hint": "Queen Bee",
+      "hint": "Idoles",
       "duration": 256
     },
     {
@@ -7773,7 +7783,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7pmd0kt3FOs",
       "answer": "Frieren",
-      "hint": "milet",
+      "hint": "Elfe magicienne",
       "duration": 92,
       "endTime": 88
     },
@@ -7783,7 +7793,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=pZzQzr9y3vg",
       "answer": "Neon Genesis Evangelion",
-      "hint": "Claire Littley",
+      "hint": "Robots géants et anges",
       "aliases": [
         "Evangelion"
       ],
@@ -7796,7 +7806,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=zG-Izk2dvy0",
       "answer": "Cowboy Bebop",
-      "hint": "Mai Yamane",
+      "hint": "Chasseurs de primes dans l'espace",
       "duration": 118,
       "startTime": 4,
       "endTime": 94
@@ -7807,7 +7817,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8y6IglGWAjY",
       "answer": "Fullmetal Alchemist",
-      "hint": "Nana Kitade",
+      "hint": "Alchimie (2003)",
       "duration": 254,
       "still": true,
       "fields": {
@@ -7822,7 +7832,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=T5GDLgdDqUQ",
       "answer": "Fullmetal Alchemist: Brotherhood",
-      "hint": "SID",
+      "hint": "Alchimie",
       "aliases": [
         "Fullmetal Alchemist"
       ],
@@ -7835,7 +7845,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mRAAjZEuvqk",
       "answer": "JoJo's Bizarre Adventure",
-      "hint": "Yes",
+      "hint": "Stands",
       "aliases": [
         "JoJo"
       ],
@@ -7847,7 +7857,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=uLVFtc3lUjE",
       "answer": "Hunter x Hunter",
-      "hint": "Fear, and Loathing in Las Vegas",
+      "hint": "Chasseurs",
       "duration": 81,
       "endTime": 73,
       "fields": {
@@ -7862,7 +7872,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YRU7MZWDmgg",
       "answer": "My Hero Academia",
-      "hint": "Brian the Sun",
+      "hint": "Super-héros",
       "aliases": [
         "Boku no Hero Academia"
       ],
@@ -7874,7 +7884,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=u6WrPNzJWp4",
       "answer": "Haikyu!!",
-      "hint": "NICO Touches the Walls",
+      "hint": "Volley",
       "aliases": [
         "Haikyuu"
       ],
@@ -7888,7 +7898,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=C_y09j8KPA8",
       "answer": "Soul Eater",
-      "hint": "STANCE PUNKS",
+      "hint": "Faucheuse",
       "duration": 86
     },
     {
@@ -7897,7 +7907,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=aMreXisyr3U",
       "answer": "Angel Beats!",
-      "hint": "Aoi Tada",
+      "hint": "Lycée de l'au-delà",
       "duration": 325,
       "still": true,
       "fields": {
@@ -7912,7 +7922,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QwquipMpsiQ",
       "answer": "Puella Magi Madoka Magica",
-      "hint": "Kalafina",
+      "hint": "Contrat de magical girl",
       "aliases": [
         "Madoka Magica"
       ],
@@ -7929,7 +7939,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=B6Oa_ejiRCw",
       "answer": "Toradora!",
-      "hint": "Yui Horie",
+      "hint": "Le tigre de poche",
       "duration": 277,
       "still": true
     },
@@ -7939,7 +7949,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8UJdn1k0JBg",
       "answer": "Your Lie in April",
-      "hint": "wacci",
+      "hint": "Piano et violon",
       "aliases": [
         "Shigatsu wa Kimi no Uso"
       ],
@@ -7952,7 +7962,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kSkSvK6Zx_I",
       "answer": "Tokyo Ghoul",
-      "hint": "People In The Box",
+      "hint": "Goules",
       "duration": 92,
       "endTime": 88
     },
@@ -7962,7 +7972,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wdg7VWiBjVU",
       "answer": "Kaguya-sama: Love Is War",
-      "hint": "halca",
+      "hint": "Conseil des élèves",
       "aliases": [
         "Kaguya-sama"
       ],
@@ -7975,7 +7985,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=hKkF9LT0O-M",
       "answer": "KonoSuba",
-      "hint": "Sora Amamiya",
+      "hint": "Aqua, Megumin, Darkness",
       "duration": 231,
       "endTime": 211
     },
@@ -7985,7 +7995,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=gIGEbitYqL0",
       "answer": "Re:Zero",
-      "hint": "MYTH & ROID",
+      "hint": "Retour par la mort",
       "duration": 90
     },
     {
@@ -7994,7 +8004,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6MXzlLq7L9I",
       "answer": "One Punch Man",
-      "hint": "Hiroko Moriguchi",
+      "hint": "Un seul coup",
       "duration": 90
     },
     {
@@ -8003,7 +8013,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CpDyF4pkbAs",
       "answer": "Sword Art Online",
-      "hint": "Luna Haruna",
+      "hint": "Prisonniers du jeu",
       "aliases": [
         "SAO"
       ],
@@ -8020,7 +8030,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=x95OgeQVibg",
       "answer": "Steins;Gate",
-      "hint": "Yui Sakakibara",
+      "hint": "Micro-ondes temporel",
       "duration": 92,
       "endTime": 88
     },
@@ -8030,7 +8040,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=v0cAJ1Cg8E8",
       "answer": "Gintama",
-      "hint": "SPYAIR",
+      "hint": "Samouraïs et extraterrestres",
       "duration": 97,
       "endTime": 88
     },
@@ -8040,7 +8050,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mOgGGSMVvTA",
       "answer": "Cardcaptor Sakura",
-      "hint": "Kohmi Hirose",
+      "hint": "Cartes magiques",
       "aliases": [
         "Sakura chasseuse de cartes"
       ],
@@ -8057,7 +8067,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=qIoDWTF0qSo",
       "answer": "Inuyasha",
-      "hint": "Do As Infinity",
+      "hint": "Demi-démon",
       "duration": 256,
       "fields": {
         "type": "Ending",
@@ -8071,7 +8081,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=MpwlzIJZMs4",
       "answer": "Dragon Ball GT",
-      "hint": "DEEN",
+      "hint": "Boules de cristal noires",
       "duration": 98,
       "endTime": 88
     },
@@ -8081,7 +8091,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=aATPWZ-FpJ8",
       "answer": "Dr. Stone",
-      "hint": "Rude-α",
+      "hint": "Monde pétrifié",
       "duration": 90,
       "endTime": 82,
       "fields": {
@@ -8096,7 +8106,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-cwa3glaX3c",
       "answer": "Clannad",
-      "hint": "Chata",
+      "hint": "Famille dango",
       "duration": 90
     },
     {
@@ -8105,7 +8115,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=xTd9E6YHsQU",
       "answer": "K-On!",
-      "hint": "Aki Toyosaki",
+      "hint": "Club de musique",
       "duration": 90
     },
     {
@@ -8114,7 +8124,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=LuEOymnT8TU",
       "answer": "Nana",
-      "hint": "Olivia Lufkin",
+      "hint": "Deux filles du même prénom",
       "duration": 328,
       "fields": {
         "type": "Ending",
@@ -8128,7 +8138,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZTmQiCHKPHE",
       "answer": "Code Geass",
-      "hint": "ALI PROJECT",
+      "hint": "Lelouch",
       "duration": 91,
       "endTime": 88
     },
@@ -8138,7 +8148,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=O7dncbrXjBI",
       "answer": "No Game No Life",
-      "hint": "Ai Kayano",
+      "hint": "Frère et sœur joueurs",
       "duration": 109,
       "endTime": 88
     },
@@ -8148,7 +8158,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=M1ajQuujwKk",
       "answer": "Erased",
-      "hint": "Sayuri",
+      "hint": "Retour en enfance",
       "aliases": [
         "Boku dake ga Inai Machi"
       ],
@@ -8160,7 +8170,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=HSUljcXSdvI",
       "answer": "Mob Psycho 100",
-      "hint": "ALL OFF",
+      "hint": "Pouvoirs psychiques",
       "duration": 101,
       "startTime": 2,
       "endTime": 88
@@ -8171,7 +8181,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BnnbP7pCIvQ",
       "answer": "Cyberpunk: Edgerunners",
-      "hint": "Dawid Podsiadło",
+      "hint": "Night City",
       "aliases": [
         "Cyberpunk"
       ],
@@ -8184,7 +8194,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=A28JWbwyWN8",
       "answer": "Vinland Saga",
-      "hint": "Aimer",
+      "hint": "Vikings",
       "duration": 100,
       "endTime": 88
     },
@@ -8194,7 +8204,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6WNk9yMNovs",
       "answer": "The Promised Neverland",
-      "hint": "Cö shu Nie",
+      "hint": "Orphelinat",
       "aliases": [
         "Yakusoku no Neverland"
       ],
@@ -8206,7 +8216,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=UKU4B05fPck",
       "answer": "Violet Evergarden",
-      "hint": "Minori Chihara",
+      "hint": "Poupée de souvenirs automatique",
       "duration": 289,
       "startTime": 5
     },
@@ -8216,7 +8226,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=geE49ne2mQg",
       "answer": "Fire Force",
-      "hint": "Keina Suda",
+      "hint": "Pompiers",
       "aliases": [
         "Enen no Shouboutai"
       ],
@@ -8228,7 +8238,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ovW7yRi1iJ8",
       "answer": "Dandadan",
-      "hint": "ZUTOMAYO",
+      "hint": "Fantômes et aliens",
       "aliases": [
         "Dan Da Dan"
       ],
@@ -8241,7 +8251,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wbQEA_nxLaE",
       "answer": "Bocchi the Rock!",
-      "hint": "Kessoku Band",
+      "hint": "Groupe de rock",
       "duration": 100,
       "endTime": 88
     },
@@ -8251,7 +8261,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=TdZjdGN5TSo",
       "answer": "Great Teacher Onizuka",
-      "hint": "Miwako Okuda",
+      "hint": "Ancien motard devenu prof",
       "aliases": [
         "GTO"
       ],
@@ -8264,7 +8274,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mQAfG3DgG7M",
       "answer": "Samurai Champloo",
-      "hint": "MINMI",
+      "hint": "Samouraïs et hip-hop",
       "duration": 104,
       "endTime": 88
     },
@@ -8274,7 +8284,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OAousczRk0s",
       "answer": "Kenshin le vagabond",
-      "hint": "T.M.Revolution",
+      "hint": "Épée à lame inversée",
       "aliases": [
         "Rurouni Kenshin",
         "Kenshin"
@@ -8292,7 +8302,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=L-Bzhpm8h0o",
       "answer": "Banana Fish",
-      "hint": "King Gnu",
+      "hint": "Gangs de New York",
       "duration": 199
     },
     {
@@ -8301,7 +8311,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IAZMcHA7rYs",
       "answer": "Darling in the Franxx",
-      "hint": "XX:me",
+      "hint": "Pilotes en duo",
       "duration": 100,
       "endTime": 88
     },
@@ -8311,7 +8321,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=MuVVmOm5FYY",
       "answer": "Les Carnets de l'apothicaire",
-      "hint": "Aina The End",
+      "hint": "Poisons au palais",
       "aliases": [
         "The Apothecary Diaries",
         "Kusuriya no Hitorigoto"
@@ -8325,7 +8335,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BMmi-d38svI",
       "answer": "Hell's Paradise",
-      "hint": "Uru",
+      "hint": "Île de l'élixir",
       "aliases": [
         "Jigokuraku"
       ],
@@ -8338,7 +8348,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=AUS2Np9LBDM",
       "answer": "Tokyo Revengers",
-      "hint": "eill",
+      "hint": "Gangs et voyage dans le temps",
       "duration": 100,
       "endTime": 88
     },
@@ -8348,7 +8358,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=inWYbShD54s",
       "answer": "Noragami",
-      "hint": "Tia",
+      "hint": "Dieu errant",
       "duration": 93,
       "endTime": 88
     },
@@ -8358,7 +8368,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EktfeOrYkIY",
       "answer": "La Mélancolie de Haruhi Suzumiya",
-      "hint": "Aya Hirano",
+      "hint": "Brigade SOS",
       "aliases": [
         "The Melancholy of Haruhi Suzumiya",
         "Haruhi Suzumiya",
@@ -8373,7 +8383,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=qiX5DI--8bg",
       "answer": "Psycho-Pass",
-      "hint": "EGOIST",
+      "hint": "Sibyl",
       "duration": 359
     },
     {
@@ -8382,7 +8392,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=LKqgY0VKZX4",
       "answer": "Guilty Crown",
-      "hint": "EGOIST",
+      "hint": "Pouvoir du roi",
       "duration": 259,
       "startTime": 6
     },
@@ -8392,7 +8402,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lPKNqnVwwxE",
       "answer": "Kill la Kill",
-      "hint": "Miku Sawai",
+      "hint": "Uniformes",
       "duration": 92,
       "endTime": 88
     },
@@ -8402,7 +8412,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=tgFS8YcK5XY",
       "answer": "Blue Exorcist",
-      "hint": "2PM",
+      "hint": "Fils de Satan exorciste",
       "aliases": [
         "Ao no Exorcist"
       ],
@@ -8419,7 +8429,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EVndDcpk1A0",
       "answer": "Parasyte",
-      "hint": "Daichi Miura",
+      "hint": "Main extraterrestre",
       "aliases": [
         "Kiseijuu",
         "Parasite"
@@ -8433,7 +8443,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=xZ9K927dl9g",
       "answer": "Ranma ½",
-      "hint": "CoCo",
+      "hint": "Eau froide, eau chaude",
       "duration": 88
     },
     {
@@ -8442,7 +8452,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wK3_ZhGpKsQ",
       "answer": "Nicky Larson",
-      "hint": "TM NETWORK",
+      "hint": "Nettoyeur à Shinjuku",
       "aliases": [
         "City Hunter"
       ],
@@ -8455,7 +8465,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=JPNl9SUqIdU",
       "answer": "Slam Dunk",
-      "hint": "WANDS",
+      "hint": "Basket",
       "duration": 91,
       "endTime": 88
     },
@@ -8465,7 +8475,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=627Z3-XL9Xs",
       "answer": "Yu Yu Hakusho",
-      "hint": "Hiro Takahashi",
+      "hint": "Détective de l'au-delà",
       "duration": 95,
       "endTime": 88
     },
@@ -8475,7 +8485,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=b0xnR_Q5Jv0",
       "answer": "Solo Leveling",
-      "hint": "krage",
+      "hint": "Chasseur de rang E",
       "duration": 221
     },
     {
@@ -8484,7 +8494,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=qE0Pjn7AkAY",
       "answer": "Blue Lock",
-      "hint": "Shugo Nakamura",
+      "hint": "Prison du football",
       "duration": 100,
       "endTime": 88
     },
@@ -8494,7 +8504,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=psKopWmYkq0",
       "answer": "Assassination Classroom",
-      "hint": "moumoon",
+      "hint": "Prof poulpe",
       "aliases": [
         "Ansatsu Kyoushitsu"
       ],
@@ -8507,7 +8517,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rMweKnCCQXg",
       "answer": "Beastars",
-      "hint": "YURiKA",
+      "hint": "Animaux au lycée",
       "duration": 90
     },
     {
@@ -8525,7 +8535,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=6W1ajuerl6o",
       "answer": "Soul Eater",
-      "hint": "Diggy-MO'",
+      "hint": "Faucheuse",
       "duration": 88
     },
     {
@@ -8534,7 +8544,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CYVv3WFJobc",
       "answer": "Dragon Ball Z",
-      "hint": "MANNA",
+      "hint": "Saiyans",
       "duration": 103,
       "startTime": 2,
       "endTime": 88
@@ -8545,7 +8555,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=3MhjvPRsarA",
       "answer": "Hajime no Ippo",
-      "hint": "Naoya Mori",
+      "hint": "Boxe",
       "duration": 75
     },
     {
@@ -8554,7 +8564,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=WHYBdTuF7OY",
       "answer": "Made in Abyss",
-      "hint": "Miyu Tomita",
+      "hint": "Descente dans le gouffre",
       "duration": 92,
       "endTime": 88
     },
@@ -8564,7 +8574,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=iDhY5BM7BlQ",
       "answer": "Akame ga Kill!",
-      "hint": "Miku Sawai",
+      "hint": "Assassins de la Night Raid",
       "aliases": [
         "Red Eyes Sword"
       ],
@@ -8577,7 +8587,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Zx3xPgBcBvk",
       "answer": "Fairy Tail",
-      "hint": "Watarirouka Hashiritai",
+      "hint": "Guilde de mages",
       "duration": 243
     },
     {
@@ -8586,7 +8596,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1Covbkescmg",
       "answer": "Black Clover",
-      "hint": "Itowokashi",
+      "hint": "Grimoire",
       "duration": 121,
       "endTime": 113,
       "fields": {
@@ -8599,7 +8609,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wVaeZYUNjqE",
       "answer": "Digimon",
-      "hint": "AiM",
+      "hint": "Monstres digitaux",
       "aliases": [
         "Digimon Adventure"
       ],
@@ -8617,7 +8627,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QASTNLO_4fA",
       "answer": "Sailor Moon",
-      "hint": "Misae Takamatsu",
+      "hint": "Guerrières en jupette",
       "duration": 92,
       "startTime": 2,
       "endTime": 88
@@ -8628,7 +8638,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=0b1Oqbyq2_Q",
       "answer": "Elfen Lied",
-      "hint": "Chieko Kawabe",
+      "hint": "Diclonius",
       "duration": 271,
       "still": true,
       "fields": {
@@ -8643,7 +8653,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BeDJhmh4AO0",
       "answer": "Mushoku Tensei",
-      "hint": "Yuiko Ohara",
+      "hint": "Réincarné sans emploi",
       "aliases": [
         "Jobless Reincarnation"
       ],
@@ -8656,7 +8666,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=WIKKyrGGaDk",
       "answer": "Lycoris Recoil",
-      "hint": "Sayuri",
+      "hint": "Agentes en uniforme",
       "duration": 90
     },
     {
@@ -8665,7 +8675,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=aiCMXJ4zKWA",
       "answer": "Kaiju No. 8",
-      "hint": "OneRepublic",
+      "hint": "Monstres",
       "aliases": [
         "Kaiju n°8"
       ],
