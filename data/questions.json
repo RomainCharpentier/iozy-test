@@ -5558,7 +5558,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -2.8
     },
     {
       "id": "3ba379ce-fe28-4567-8c93-5a79434db003",
@@ -5606,7 +5607,8 @@
       "duration": 240,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 3.7
     },
     {
       "id": "6c04c704-34d1-4036-8ce8-aae2c8de869e",
@@ -5649,7 +5651,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 6.8
     },
     {
       "id": "124fe778-5212-420a-bd78-49bc358b2819",
@@ -5684,7 +5687,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.8
     },
     {
       "id": "eac6052d-a4cd-4fd4-907c-bd922fa4895b",
@@ -5744,7 +5748,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 0.4
     },
     {
       "id": "dfbdc310-08b2-4967-a389-2dded1b89cad",
@@ -5805,7 +5810,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.5
     },
     {
       "id": "1899d92e-0477-4914-a07f-e75e0acf4814",
@@ -5849,7 +5855,8 @@
       "duration": 189,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.5
     },
     {
       "id": "29e85728-6aed-41da-8d64-b21d1b118ac8",
@@ -5905,7 +5912,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.4
     },
     {
       "id": "ccb8c3ee-bafe-4ffb-89df-292e207e7ce4",
@@ -5950,7 +5958,8 @@
       "startTime": 2,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.7
     },
     {
       "id": "ffa8534d-82e6-440c-8093-a4f3de9bead1",
@@ -5982,7 +5991,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1
     },
     {
       "id": "8e7b2851-aa9e-4daf-82ef-8b86eca66576",
@@ -6021,7 +6031,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -9.1
     },
     {
       "id": "83aa1796-b3eb-4513-95ed-45039e48ddb6",
@@ -6068,7 +6079,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "1ee236b1-bbbf-4ecf-af10-d7d5cc6bf14a",
@@ -6081,7 +6093,8 @@
       "startTime": 2,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -4
     },
     {
       "id": "1576e043-c9a6-4f27-8bae-3893191310c5",
@@ -6123,7 +6136,8 @@
       "startTime": 4,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.3
     },
     {
       "id": "f4886656-cd19-4c63-ad7b-adabb0b0fa43",
@@ -6177,7 +6191,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 6.9
     },
     {
       "id": "caa7eeaa-ed03-44cd-90d0-597e4ad6bb19",
@@ -6210,7 +6225,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.8
     },
     {
       "id": "813ea175-7419-46c7-a263-59ac713f6089",
@@ -6226,7 +6242,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.2
     },
     {
       "id": "ae8f890c-2f67-49eb-8c49-dcd9e74ec21e",
@@ -6264,7 +6281,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.5
     },
     {
       "id": "f200be38-63a2-4995-8549-500a7490ea3b",
@@ -6281,7 +6299,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.6
     },
     {
       "id": "55b15b6f-8201-421d-9156-40fadcc70c93",
@@ -6310,7 +6329,8 @@
       "duration": 221,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 7
     },
     {
       "id": "927ed879-933a-42d2-ae49-9be949b23edd",
@@ -6327,7 +6347,8 @@
       "startTime": 3,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 8.3
     },
     {
       "id": "80db2601-a3cf-4b45-8a1a-4591bd4e9bd6",
@@ -6370,7 +6391,8 @@
       "duration": 333,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.8
     },
     {
       "id": "f95beb95-64e1-42d6-9554-12ea9a4e1592",
@@ -6386,7 +6408,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -5.8
     },
     {
       "id": "851b37d8-eaea-4595-9e98-2f2c04609ddb",
@@ -6402,7 +6425,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.1
     },
     {
       "id": "01f5ca7d-2a3c-4fe9-9161-9d86b032522f",
@@ -6443,7 +6467,8 @@
       "startTime": 11,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -8.5
     },
     {
       "id": "f02e4e1a-287a-4c48-a67e-4f207ee4257a",
@@ -6462,7 +6487,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "40ce1dd8-5500-401b-8e43-c90077464fdb",
@@ -6477,7 +6503,8 @@
       "duration": 226,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.1
     },
     {
       "id": "db8c8670-d5b7-47bd-85d8-020e9f6c172f",
@@ -6529,7 +6556,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -0.2
     },
     {
       "id": "d91bfa39-7178-47b6-ab0e-67858444c19a",
@@ -6542,7 +6570,8 @@
       "endTime": 88,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -1
     },
     {
       "id": "65bb57a6-c0f8-4832-bc92-0991838348ab",
@@ -6555,7 +6584,8 @@
       "endTime": 88,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "d0033ad2-147e-4342-a4cc-3fcba777caf9",
@@ -6594,7 +6624,8 @@
       "duration": 90,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.1
     },
     {
       "id": "7d19d4dd-6675-4a6c-9f4c-82ff108b7362",
@@ -6615,7 +6646,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "e3f1519b-8396-4cb9-ac0e-81f3a9b839f8",
@@ -6628,7 +6660,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.2
     },
     {
       "id": "fb516065-49c3-44ba-baf3-cc3fcf1a7de3",
@@ -6681,7 +6714,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 1.4
     },
     {
       "id": "962683d9-fbf0-4d3c-a2d1-65530f00d3a1",
@@ -6699,7 +6733,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.7
     },
     {
       "id": "f3fad992-c7c2-4a9d-b31c-98907dcc25dd",
@@ -6726,7 +6761,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.9
     },
     {
       "id": "70b5d280-3edb-43e7-b9e6-4e6e16261827",
@@ -6759,7 +6795,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "40683ccd-c109-4566-8d18-8c610090f44d",
@@ -6785,7 +6822,8 @@
       "duration": 90,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -4.6
     },
     {
       "id": "6907d132-fc0f-427a-bdd9-cf31662b7a12",
@@ -6803,7 +6841,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 1
     },
     {
       "id": "3f2aa2fb-aac8-4775-b0d5-8b5a72fbcc6b",
@@ -6858,7 +6897,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.1
     },
     {
       "id": "cba537dd-2143-4877-a2f1-1e0a57aa9e1e",
@@ -6877,7 +6917,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.4
     },
     {
       "id": "c696e920-3e7e-4da4-92fd-531d44fe6c5a",
@@ -6917,7 +6958,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.3
     },
     {
       "id": "bde7d0ab-3e27-47f8-b083-3c1a2068d4e2",
@@ -6936,7 +6978,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.5
     },
     {
       "id": "ea292874-8228-4848-9f99-84b404c0a04d",
@@ -6978,7 +7021,8 @@
       "endTime": 91,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6
     },
     {
       "id": "c9aca0de-b4cf-45e3-ae9c-26e3a230a6b8",
@@ -6998,7 +7042,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.6
     },
     {
       "id": "b883f707-65fb-48fc-ab0e-522b3c3b79fa",
@@ -7020,7 +7065,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "8af6a18a-8eb4-4eaf-98e9-7e759d2ce85e",
@@ -7042,7 +7088,8 @@
       "endTime": 91,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3
     },
     {
       "id": "2359fa36-a081-46f7-b49c-a8f1039b5cbb",
@@ -7064,7 +7111,8 @@
       "endTime": 91,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.7
     },
     {
       "id": "21653b1c-7834-46d6-8f54-c186151fba80",
@@ -7084,7 +7132,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -10
     },
     {
       "id": "bdd9759a-7a0e-4f50-878f-59ad2fc5989a",
@@ -7104,7 +7153,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -10.2
     },
     {
       "id": "a1b16b75-c6e7-4df0-9f14-2e972321036a",
@@ -7126,7 +7176,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -10.4
     },
     {
       "id": "140d7e50-58a2-47c5-9483-5f395268ac11",
@@ -7146,7 +7197,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -9.6
     },
     {
       "id": "0f97347a-f856-4628-bedf-ff9668094037",
@@ -7164,7 +7216,8 @@
       "endTime": 102,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.6
     },
     {
       "id": "ad5b3b90-5268-473b-a745-ff29ba082b14",
@@ -7184,7 +7237,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -9.6
     },
     {
       "id": "e41d1314-9f3d-416e-adce-e3088ea01d6a",
@@ -7206,7 +7260,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "327051ea-214c-4055-8971-ace592aa52f8",
@@ -7224,7 +7279,8 @@
       "endTime": 102,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6.1
     },
     {
       "id": "9d0957af-36f4-49f1-a9d8-a20d9ed423bd",
@@ -7242,7 +7298,8 @@
       "endTime": 102,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.3
     },
     {
       "id": "ab4ab7c3-6cee-49e3-954b-42768a6463cc",
@@ -7259,7 +7316,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.2
     },
     {
       "id": "4a1ec595-28bf-4d82-bb73-6d458e1ce2e2",
@@ -7277,7 +7335,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 8.1
     },
     {
       "id": "325d50e8-0e25-47a4-b421-a1a57be6b598",
@@ -7294,7 +7353,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 6.5
     },
     {
       "id": "286129a8-2986-421a-af82-021b1bdd9d72",
@@ -7311,7 +7371,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 5.9
     },
     {
       "id": "9b87fec5-908d-45e1-8c75-923c9f813758",
@@ -7328,7 +7389,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.1
     },
     {
       "id": "6a033028-d6ce-4f98-8dda-569fde66f120",
@@ -7345,7 +7407,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 9.3
     },
     {
       "id": "2f7feafb-7f3e-4f83-88e0-d81ffd3aa3df",
@@ -7363,7 +7426,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -10.1
     },
     {
       "id": "d5de359e-9640-4ef1-af27-963747000247",
@@ -7380,7 +7444,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.1
     },
     {
       "id": "51b120f9-9841-4c27-97fa-16c5704b4fbf",
@@ -7399,7 +7464,8 @@
       "endTime": 112,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -10
     },
     {
       "id": "537f5119-0cf1-420f-8c5d-3d8e09a36ea2",
@@ -7416,7 +7482,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 7.1
     },
     {
       "id": "39a2c916-fac3-48be-99c7-1db7708c543a",
@@ -7434,7 +7501,8 @@
       "endTime": 82,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -9.1
     },
     {
       "id": "77445542-fae5-41ad-b88c-afa843f83767",
@@ -7458,7 +7526,8 @@
       "endTime": 81,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "985618be-cb91-4610-8d28-77f869bb2130",
@@ -7481,7 +7550,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.6
     },
     {
       "id": "79fc1b73-2bb5-4f6d-9c00-34de9f980299",
@@ -7503,7 +7573,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.8
     },
     {
       "id": "7b9371dd-e02e-472a-9ec9-cdc938dba902",
@@ -7526,7 +7597,8 @@
       "endTime": 87,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.9
     },
     {
       "id": "7f032f5d-093a-422c-914b-f4e5ebaeac63",
@@ -7546,7 +7618,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.8
     },
     {
       "id": "6fc235d7-c3fc-48c7-96ae-e1a065c592f1",
@@ -7567,7 +7640,8 @@
       "endTime": 84,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.3
     },
     {
       "id": "9714c816-5839-46cd-8b1b-734b059efff0",
@@ -7589,7 +7663,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.9
     },
     {
       "id": "f122e896-6da2-4a56-b8f8-ce1251917b0c",
@@ -7610,7 +7685,8 @@
       "endTime": 82,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 6.5
     },
     {
       "id": "ca8409b5-74d0-4930-8741-792ca26a97c6",
@@ -7632,7 +7708,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "65ab1227-7f64-460c-9fc0-562f32ac2c5d",
@@ -7653,7 +7730,8 @@
       "endTime": 87,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.9
     },
     {
       "id": "57ccb4d3-0a7c-411e-9b6e-3c62ff705565",
@@ -7674,7 +7752,8 @@
       "endTime": 87,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "671724e9-b899-4153-974f-f7c4fd0ed545",
@@ -7696,7 +7775,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.6
     },
     {
       "id": "7a9661bc-56f2-4cdd-adca-6f515af29c30",
@@ -7713,7 +7793,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 6.5
     },
     {
       "id": "c5039136-f41d-4e2a-abc8-d587ca78b273",
@@ -7733,7 +7814,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 8.5
     },
     {
       "id": "4baabb03-d3fd-40d2-859f-7a647acc0b14",
@@ -7753,7 +7835,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 1.5
     },
     {
       "id": "15ee63df-5b0f-4672-a203-6fb61a79f9c6",
@@ -7774,7 +7857,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.8
     },
     {
       "id": "b3bd89f1-a2a4-4f53-8882-b3bad9dfacbc",
@@ -7795,7 +7879,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.7
     },
     {
       "id": "79872d9a-1c71-42b3-9c37-0f265049fa6a",
@@ -7814,7 +7899,8 @@
       "endTime": 82,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.7
     },
     {
       "id": "3367109c-de6d-4989-a36c-ad1c631e275a",
@@ -7833,7 +7919,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.1
     },
     {
       "id": "800f09e2-6642-4e37-ab61-c525f8f7241d",
@@ -7852,7 +7939,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.7
     },
     {
       "id": "52aeb911-ae28-495d-aa3a-21a9721b16e4",
@@ -7871,7 +7959,8 @@
       "endTime": 86,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.7
     },
     {
       "id": "1839f9e3-e708-4909-b2de-d0f34c581d66",
@@ -7888,7 +7977,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.7
     },
     {
       "id": "fb6410bd-560b-4343-88d4-ef90f6999521",
@@ -7907,7 +7997,8 @@
       "endTime": 82,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "28b6052a-4092-4e4c-a53b-bcb97654a5c0",
@@ -7927,7 +8018,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7
     },
     {
       "id": "dfb01be6-51bb-42a2-9c2a-1c9e7ef78747",
@@ -7947,7 +8039,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.4
     },
     {
       "id": "78002606-3dff-487d-b160-7ef9d9c5ce42",
@@ -7967,7 +8060,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.9
     },
     {
       "id": "c1606bd8-355f-4ac5-8680-3ef4a3ba78fd",
@@ -7989,7 +8083,8 @@
       "endTime": 91,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -10.2
     },
     {
       "id": "f3981c4c-039d-4982-9959-4d24a09e53df",
@@ -8010,7 +8105,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.6
     },
     {
       "id": "db30c9af-14c7-49dd-a8b6-dfc3acb2c4d7",
@@ -8030,7 +8126,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 9
     },
     {
       "id": "a2f631de-c5be-438f-b5b4-0ac30f1d7dbc",
@@ -8048,7 +8145,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.5
     },
     {
       "id": "6b8bc2af-5813-4f6b-b7d4-e34f70665f1d",
@@ -8066,7 +8164,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.8
     },
     {
       "id": "81fc2569-1881-47b7-aa76-e4de8d12382c",
@@ -8084,7 +8183,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.3
     },
     {
       "id": "d3921eca-0ed2-42eb-8009-b1349c9fa62f",
@@ -8101,7 +8201,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.5
     },
     {
       "id": "84811406-aab6-418e-8398-0401428e59c2",
@@ -8120,7 +8221,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.4
     },
     {
       "id": "f6e8a23c-4360-43b5-957d-f8bcbf39e9cb",
@@ -8139,7 +8241,8 @@
       "endTime": 81,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -10.4
     },
     {
       "id": "8e821daf-526d-488b-a80b-6b1459ad2628",
@@ -8158,7 +8261,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "253856f1-9a17-4779-895f-3360edc7502f",
@@ -8179,7 +8283,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -3
     },
     {
       "id": "284a7171-69c8-4043-a6a2-b937be2a2e0d",
@@ -8201,7 +8306,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.5
     },
     {
       "id": "12c01096-d097-4381-8596-40108b1d0923",
@@ -8219,7 +8325,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.2
     },
     {
       "id": "5778f7b4-3232-4248-bc98-37915ebf45b1",
@@ -8240,7 +8347,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6
     },
     {
       "id": "be98107b-dc3d-4798-986e-55bde9911d05",
@@ -8257,7 +8365,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "e4fb5300-951a-4feb-8627-8bc82b50a1bc",
@@ -8279,7 +8388,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.5
     },
     {
       "id": "c3ea49fb-fcd5-4757-b902-65c52594eacc",
@@ -8301,7 +8411,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.8
     },
     {
       "id": "c1f7baf2-d4c9-4c8e-ab26-78a03db882d4",
@@ -8322,7 +8433,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.6
     },
     {
       "id": "032e226c-d9ee-4d70-98ac-4ac53bc057b2",
@@ -8343,7 +8455,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.8
     },
     {
       "id": "694895d3-a01f-4ba9-a47f-63cc5dec3a0f",
@@ -8361,7 +8474,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.8
     },
     {
       "id": "1d601f74-0be1-459f-99ad-3f7894b0f1de",
@@ -8383,7 +8497,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4
     },
     {
       "id": "cd23d7c8-a810-4846-b136-276f3af8292f",
@@ -8402,7 +8517,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.1
     },
     {
       "id": "d91833c5-0999-41b4-a318-fee95dfb9b35",
@@ -8422,7 +8538,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4.5
     },
     {
       "id": "a2f7b6af-77bf-4f2f-a9e9-a0d04a3ae66d",
@@ -8444,7 +8561,8 @@
       "endTime": 78,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -1.9
     },
     {
       "id": "ccba0b62-3601-4041-a0a9-be696f799b67",
@@ -8466,7 +8584,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.5
     },
     {
       "id": "a26a4dab-c81f-4500-b4cb-6b73644ff1f7",
@@ -8486,7 +8605,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.2
     },
     {
       "id": "ddd69611-aab0-4644-adab-b0bded40e621",
@@ -8506,7 +8626,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 4.5
     },
     {
       "id": "302e2494-830f-44dd-bc24-09be647c311b",
@@ -8527,7 +8648,8 @@
       "endTime": 95,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -1.1
     },
     {
       "id": "c427f53f-e1b2-4de3-a12f-a29f6fc897cc",
@@ -8544,7 +8666,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 5.2
     },
     {
       "id": "cabd3830-f283-4e7d-af64-8657480d026e",
@@ -8565,7 +8688,8 @@
       "endTime": 82,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "e84b6986-bd6a-41b9-9950-e4f205108a7a",
@@ -8586,7 +8710,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8
     },
     {
       "id": "ff7f55cc-0f9b-4fd4-91ad-0401b637f305",
@@ -8607,7 +8732,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -5.5
     },
     {
       "id": "e5f459cc-ebd9-4b09-bc23-935a92aa229c",
@@ -8628,7 +8754,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.6
     },
     {
       "id": "bafd40c5-3f3b-4590-8cd2-3b30e219f15f",
@@ -8648,7 +8775,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.3
     },
     {
       "id": "0fd7de55-0405-4f65-b2f4-afeb3f58bc7d",
@@ -8669,7 +8797,8 @@
       "endTime": 84,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.4
     },
     {
       "id": "ecf4be97-5de3-4ffe-b67b-5b3195e6a2f1",
@@ -8689,7 +8818,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.8
     },
     {
       "id": "bf8f1842-677b-4c59-8dd2-cd5909139f9b",
@@ -8707,7 +8837,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -11.8
     },
     {
       "id": "0f48ae4e-0b3a-4c19-80fc-8912c31b277d",
@@ -8728,7 +8859,8 @@
       "endTime": 89,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8
     },
     {
       "id": "6ec0c67a-c864-475e-8923-a55e17efd287",
@@ -8745,7 +8877,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.8
     },
     {
       "id": "8ea27098-31d6-41ab-aad1-5de681e7bc47",
@@ -8766,7 +8899,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.2
     },
     {
       "id": "eb2d1db9-3fce-43cf-be2d-b1f0f1ee1022",
@@ -8787,7 +8921,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 9.3
     },
     {
       "id": "3d8f3645-791f-448b-be57-e39b16c37c78",
@@ -8808,7 +8943,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -4.2
     },
     {
       "id": "1acf5924-e096-4a53-9412-dfe7572289f6",
@@ -8825,7 +8961,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.2
     },
     {
       "id": "d3c1ce6e-2ef7-4fd5-83f7-9fb5bfafd561",
@@ -8848,7 +8985,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -4.1
     },
     {
       "id": "b658ccd4-fa2b-4859-8904-d0017e1e7134",
@@ -8870,7 +9008,8 @@
       "endTime": 82,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.5
     },
     {
       "id": "633868df-7b02-4549-ad61-13b672209940",
@@ -8890,7 +9029,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.5
     },
     {
       "id": "3cf9ab5f-99ac-4b34-9d90-54d3bcd76677",
@@ -8910,7 +9050,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.6
     },
     {
       "id": "a9a2b46c-cc4d-4421-9f53-08eec79251d5",
@@ -8932,7 +9073,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.3
     },
     {
       "id": "4c171e65-ab0e-4263-80e7-6163b538bdb1",
@@ -8954,7 +9096,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.4
     },
     {
       "id": "6bf94edb-4465-4249-bab1-67695952942f",
@@ -8974,7 +9117,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.8
     },
     {
       "id": "22874a0e-13c3-4462-83ce-c036fa2a588f",
@@ -8994,7 +9138,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -10.1
     },
     {
       "id": "ed937192-b7b4-4628-96c3-d47b3c7d1606",
@@ -9014,7 +9159,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.5
     },
     {
       "id": "3cb89e71-72f9-46b3-8971-ba257bb5c77c",
@@ -9033,7 +9179,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.4
     },
     {
       "id": "eeac213f-d779-4973-be8d-ecd412917881",
@@ -9052,7 +9199,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.2
     },
     {
       "id": "13495cf7-15c5-41dc-b183-07735108989e",
@@ -9071,7 +9219,8 @@
       "endTime": 86,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4
     },
     {
       "id": "97b4d0ea-92d5-4950-8638-d6838d754372",
@@ -9088,7 +9237,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.1
     },
     {
       "id": "3460da6b-4090-46d4-8f57-8fffaf2ec962",
@@ -9107,7 +9257,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -7.9
     },
     {
       "id": "9e5f0ad9-c564-48cc-bd8d-44cdde141ab2",
@@ -9123,7 +9274,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -9.5
     },
     {
       "id": "3c272972-be99-41a5-aff0-57a173daba00",
@@ -9145,7 +9297,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.3
     },
     {
       "id": "9ff21263-4e46-4e20-b9d9-2223095f1bfd",
@@ -9162,7 +9315,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.5
     },
     {
       "id": "b25414c6-7fe8-4eb9-aac2-12ec01f61420",
@@ -9181,7 +9335,8 @@
       "endTime": 81,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.6
     },
     {
       "id": "968239d5-460b-4359-987c-af21876e9ba6",
@@ -9199,7 +9354,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.9
     },
     {
       "id": "893131d9-be7b-40b7-9aac-521fa3bcaff1",
@@ -9219,7 +9375,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 9.4
     },
     {
       "id": "93efce3e-9aa6-4382-af95-532f418e82d1",
@@ -9240,7 +9397,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.6
     },
     {
       "id": "294a7058-6e69-4efa-a0aa-23f913ec98bc",
@@ -9257,7 +9415,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.8
     },
     {
       "id": "e65acf42-65f2-41a7-ad03-79ef5ff52d50",
@@ -9275,7 +9434,8 @@
       "endTime": 104,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "6ccc1199-1d37-4264-888d-f1d255130b60",
@@ -9292,7 +9452,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "13c40fde-4e78-413d-9701-4dfd63de5024",
@@ -9312,7 +9473,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.2
     },
     {
       "id": "8be94855-d64a-4848-bada-20559490a2ed",
@@ -9333,7 +9495,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 5.1
     },
     {
       "id": "c9f934bd-2471-4e8f-80ce-c5282dc837de",
@@ -9354,7 +9517,8 @@
       "endTime": 81,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.5
     },
     {
       "id": "bb84abd6-7011-4495-9119-e0caac3765f3",
@@ -9374,7 +9538,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "31a5d32b-8934-4878-a92e-3d1e6e8fdecc",
@@ -9395,7 +9560,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.2
     },
     {
       "id": "6bf0d8c4-638e-4606-928f-56fac2fcfac6",
@@ -9416,7 +9582,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.9
     },
     {
       "id": "954d386b-1e63-4806-ab21-9f073e92a381",
@@ -9437,7 +9604,8 @@
       "endTime": 111,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 1.8
     },
     {
       "id": "ed0068c3-a625-4840-b78e-ef1f1e8e0312",
@@ -9454,7 +9622,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 8.2
     },
     {
       "id": "8b587606-5fe0-4ac5-954d-c8d2f2179273",
@@ -9474,7 +9643,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.4
     },
     {
       "id": "74d5e4c5-3797-48ee-8e8f-285b9f2b22aa",
@@ -9493,7 +9663,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.6
     },
     {
       "id": "64c17ab4-e792-49ba-9b59-17f0c85b76ed",
@@ -9513,7 +9684,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 9.1
     },
     {
       "id": "bb6c78cc-6b3d-47df-a009-ff2862b73fb0",
@@ -9533,7 +9705,8 @@
       "endTime": 85,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -7.7
     },
     {
       "id": "e67d91f6-a21e-4fc3-aa20-4154a129c6e4",
@@ -9554,7 +9727,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.7
     },
     {
       "id": "7d959c22-8c9e-4d00-b7e8-1102dbf53672",
@@ -9576,7 +9750,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.5
     },
     {
       "id": "5c701749-61c4-4a43-8d01-91b618a4d11d",
@@ -9595,7 +9770,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.7
     },
     {
       "id": "8d74b03a-4435-45d5-b54a-f83e15b58b64",
@@ -9617,7 +9793,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.5
     },
     {
       "id": "30ea653d-501a-4f35-894b-b69439cc7511",
@@ -9636,7 +9813,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "b57a849c-e948-4a10-ab7f-2b1740951d21",
@@ -9653,7 +9831,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3
     },
     {
       "id": "aa98f0b7-1c6a-49ae-a0e9-498ef67990d7",
@@ -9673,7 +9852,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.2
     },
     {
       "id": "24574fff-379f-4db2-9362-a9139ab73cb2",
@@ -9694,7 +9874,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.8
     },
     {
       "id": "1d603ecb-864f-4c4e-8e2c-a18360113928",
@@ -9711,7 +9892,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.5
     },
     {
       "id": "c672df69-b54b-4d6d-9cbd-4f435115c568",
@@ -9733,7 +9915,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.2
     },
     {
       "id": "72e3181c-3442-4b15-b2e8-f82e548b3de6",
@@ -9750,7 +9933,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.1
     },
     {
       "id": "53cd2b3c-9212-4768-8f1c-c313366e89ab",
@@ -9772,7 +9956,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "d4e0a25f-cc43-4344-bc60-ffdb591dae84",
@@ -9792,7 +9977,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.3
     },
     {
       "id": "555b2e3c-c001-4ee0-8366-ed00c978a1e4",
@@ -9813,7 +9999,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 7.6
     },
     {
       "id": "a0983da8-688e-44af-bf7c-e6df7179c763",
@@ -9831,7 +10018,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -3.1
     },
     {
       "id": "80e1faaa-11d8-4463-a7be-b8f28e84224b",
@@ -9848,7 +10036,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "ea728fed-35dd-444c-b302-b84cba602ae5",
@@ -9869,7 +10058,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.2
     },
     {
       "id": "1ea3fb6a-6970-48d9-9403-4ddc45ea2a90",
@@ -9887,7 +10077,8 @@
       "endTime": 82,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.3
     },
     {
       "id": "aa475bee-a61b-4434-bc98-efcaffdf6918",
@@ -9905,7 +10096,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.2
     },
     {
       "id": "3846a7f1-a5ae-4faf-8748-f9fd2697a9cb",
@@ -9924,7 +10116,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7
     },
     {
       "id": "db952253-13b4-4b31-ae3c-e3cb5596aa49",
@@ -9945,7 +10138,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8
     },
     {
       "id": "7b8ca8a5-4ccc-4ec3-a83b-73ef6c15734d",
@@ -9963,7 +10157,8 @@
       "endTime": 96,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.7
     },
     {
       "id": "c3065d6a-5470-43f5-8d18-5b6fb5145021",
@@ -9985,7 +10180,8 @@
       "endTime": 87,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -7.2
     },
     {
       "id": "735bc7c6-6600-4ac5-ace1-9bf55792bbef",
@@ -10006,7 +10202,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -5.1
     },
     {
       "id": "40032baf-e50f-4a07-aa10-c27716ef55a2",
@@ -10026,7 +10223,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.7
     },
     {
       "id": "dbc446f6-f3fe-4b65-81a6-ed3efcb86798",
@@ -10043,7 +10241,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4
     },
     {
       "id": "44f45efb-3111-43cd-9747-8b59e1c7dcdc",
@@ -10060,7 +10259,8 @@
       "endTime": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.7
     },
     {
       "id": "7253c735-ed82-40ad-a9f1-81b5cbc4610b",
@@ -10077,7 +10277,8 @@
       "endTime": 97,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.6
     },
     {
       "id": "cafa5c53-f16a-4a1f-9230-572fbfe676a8",
@@ -10094,7 +10295,8 @@
       "endTime": 81,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8
     },
     {
       "id": "65c9685c-f30b-4e4a-b7cd-d1ac47057b0e",
@@ -10111,7 +10313,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.3
     },
     {
       "id": "46b6c44d-8907-4518-ae41-0de10ed121ee",
@@ -10128,7 +10331,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.9
     },
     {
       "id": "cde88f4d-6511-4940-94e0-2d597e6c4b6d",
@@ -10145,7 +10349,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3
     },
     {
       "id": "7a4257d1-8c25-40d1-b662-5fb7d35f6bcb",
@@ -10162,7 +10367,8 @@
       "endTime": 80,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.1
     },
     {
       "id": "62890e46-1f1d-432b-b7a8-afe65954a46e",
@@ -10179,7 +10385,8 @@
       "endTime": 91,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.8
     },
     {
       "id": "31f0e2e6-3078-4bbd-b0f8-5bf008a1424b",
@@ -10196,7 +10403,8 @@
       "endTime": 91,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.8
     },
     {
       "id": "382af0b0-79b6-4aa1-ba6d-76f8ba837d5b",
@@ -10213,7 +10421,8 @@
       "endTime": 94,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.5
     },
     {
       "id": "fef0a5d4-bc0b-4c6e-bd2f-f60fa44c10de",
@@ -10237,7 +10446,8 @@
       "endTime": 70,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.4
     },
     {
       "id": "f25c05fa-dee9-4b64-b4a7-9be3caa2b638",
@@ -10260,7 +10470,8 @@
       "endTime": 83,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 1
     }
   ],
   "animes-endings": [
@@ -10276,7 +10487,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.5
     },
     {
       "id": "e18e4e01-ece6-4020-b91f-b6fa35ffb685",
@@ -10289,7 +10501,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "afc2af7b-3074-46c6-adfc-04e613c8f4bc",
@@ -10302,7 +10515,8 @@
       "endTime": 60,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.5
     },
     {
       "id": "982e8010-19d1-4d13-8c6d-06e2008f495d",
@@ -10320,7 +10534,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4.8
     },
     {
       "id": "637eb5dc-e579-486a-aada-9e01a3c36aea",
@@ -10333,7 +10548,8 @@
       "startTime": 7,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -10
     },
     {
       "id": "72704cb3-2dc6-4c40-80b9-f5db1e23e1b7",
@@ -10350,7 +10566,8 @@
       "startTime": 5,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.4
     },
     {
       "id": "4c24c342-7b11-4cf8-bdeb-92d67fdc77bb",
@@ -10363,7 +10580,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -7.4
     },
     {
       "id": "93523bca-a75d-403d-b10d-1f4d1ffc60ad",
@@ -10384,7 +10602,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "e2e3dec4-f043-4d3c-a984-a808076f387a",
@@ -10397,7 +10616,8 @@
       "startTime": 4,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 5.5
     },
     {
       "id": "44bc7735-90a3-4eac-8f33-df5c447ca6d4",
@@ -10410,7 +10630,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 1.6
     },
     {
       "id": "149a9236-82ff-49b8-9b93-b0862a716a1c",
@@ -10422,7 +10643,8 @@
       "duration": 256,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 1.3
     },
     {
       "id": "9251a715-87a3-45dc-b62d-b852c33efac6",
@@ -10435,7 +10657,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.9
     },
     {
       "id": "b745b41b-c53e-4757-877f-40674c11a14a",
@@ -10451,7 +10674,8 @@
       "endTime": 60,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.2
     },
     {
       "id": "c2b8457d-ae31-46c2-b7df-d27a02647507",
@@ -10465,7 +10689,8 @@
       "endTime": 94,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.7
     },
     {
       "id": "867f9d94-44ba-44b4-bac9-db0ca59a5e84",
@@ -10483,7 +10708,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.9
     },
     {
       "id": "d065edc6-d135-4590-b4be-1f2bedae49d2",
@@ -10499,7 +10725,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.6
     },
     {
       "id": "6c5f5e5c-d220-4e99-baed-06d85e8408a0",
@@ -10514,7 +10741,8 @@
       "duration": 90,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -1.9
     },
     {
       "id": "b2f5444a-232e-4334-a6e5-a2bf196234f3",
@@ -10532,7 +10760,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.3
     },
     {
       "id": "0f79afa5-3849-4f37-9f87-03752b832aca",
@@ -10547,7 +10776,8 @@
       "duration": 89,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "0ad3e0ce-d985-463b-a720-e0f0bff174f6",
@@ -10564,7 +10794,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.7
     },
     {
       "id": "38981fe8-df46-48b6-bdbe-5428f20c5ba5",
@@ -10576,7 +10807,8 @@
       "duration": 86,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.8
     },
     {
       "id": "29e94080-9617-49d2-ac40-bdce38c4ba34",
@@ -10594,7 +10826,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "c6e4e563-ac33-4f8f-880f-7baee81b48f7",
@@ -10614,7 +10847,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "2226c9d8-1f9a-451e-9baf-941db913ac72",
@@ -10627,7 +10861,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.9
     },
     {
       "id": "39684bf0-bb82-470d-9898-9a424f7ead7a",
@@ -10643,7 +10878,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.1
     },
     {
       "id": "d4e9742a-b138-4a3d-a9d3-dd49c396ef12",
@@ -10656,7 +10892,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.6
     },
     {
       "id": "7fb96435-a5ef-4ae6-b11e-d26ac808deee",
@@ -10672,7 +10909,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.1
     },
     {
       "id": "ed6ab726-28f4-4bd1-9055-6d32ab1dd6c0",
@@ -10685,7 +10923,8 @@
       "endTime": 211,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "6ccf1435-ba6c-4f19-97a0-0d3c53337a40",
@@ -10697,7 +10936,8 @@
       "duration": 90,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.4
     },
     {
       "id": "7caeb60e-ae5f-41c3-941d-3dcf126a57f3",
@@ -10709,7 +10949,8 @@
       "duration": 90,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.8
     },
     {
       "id": "b346c211-46fa-4973-93fd-5c5b2e6bc371",
@@ -10729,7 +10970,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.3
     },
     {
       "id": "abcffedd-3b54-4dc9-9885-40a482b5176c",
@@ -10742,7 +10984,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.9
     },
     {
       "id": "10663337-ade0-4ed2-9201-4d8890399c41",
@@ -10755,7 +10998,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.9
     },
     {
       "id": "f8190884-ca33-43c0-82ea-ccf8894a6c50",
@@ -10775,7 +11019,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "d3a4e177-8ff2-470e-8e3c-0dad52c4f41a",
@@ -10792,7 +11037,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3
     },
     {
       "id": "46800d54-a883-4457-94e1-7db077ca9d32",
@@ -10805,7 +11051,8 @@
       "endTime": 88,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6.8
     },
     {
       "id": "6b21381c-fd99-4d47-bb1c-689a7b88340f",
@@ -10823,7 +11070,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.1
     },
     {
       "id": "4130844f-d2a6-4e52-8e09-2388a4a29bb6",
@@ -10835,7 +11083,8 @@
       "duration": 90,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -12.5
     },
     {
       "id": "fa0df3d7-c2a3-467f-87e3-08680ad5c6a1",
@@ -10847,7 +11096,8 @@
       "duration": 90,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "3aca650c-8b54-408c-b022-7a6e98733bfb",
@@ -10864,7 +11114,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.1
     },
     {
       "id": "eb087485-37e8-48e5-95d8-9fb40067e205",
@@ -10877,7 +11128,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.9
     },
     {
       "id": "8f561b96-b3f5-43f9-bf00-c1c8368a06ca",
@@ -10890,7 +11142,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.3
     },
     {
       "id": "ba7cc73f-88fa-4472-94c9-f47e05a206e0",
@@ -10905,7 +11158,8 @@
       "duration": 281,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 11.1
     },
     {
       "id": "3fb7e60e-48f0-4509-803b-273ac1100223",
@@ -10919,7 +11173,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.6
     },
     {
       "id": "a84df574-9132-4bd0-9dfd-d461b476fc2e",
@@ -10935,7 +11190,8 @@
       "startTime": 5,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 4.1
     },
     {
       "id": "b1cb5d34-3f26-423a-8449-4094bda3096d",
@@ -10948,7 +11204,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -9.3
     },
     {
       "id": "01491933-9ec5-4d28-975c-c8e8cff78d1a",
@@ -10963,7 +11220,8 @@
       "duration": 150,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.4
     },
     {
       "id": "4675d74c-8951-4981-a0c6-ee6be75ebb98",
@@ -10976,7 +11234,8 @@
       "startTime": 5,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 3.1
     },
     {
       "id": "32ea8c80-9653-40e5-852b-5f7531ef2aab",
@@ -10991,7 +11250,8 @@
       "duration": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5
     },
     {
       "id": "a21cd240-9188-48bf-bf71-f1718a2fb4d5",
@@ -11007,7 +11267,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -5.6
     },
     {
       "id": "ebbf2e17-06a1-4202-b976-2b4d90ed8636",
@@ -11020,7 +11281,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -5.5
     },
     {
       "id": "11e8a064-8d87-46ae-9168-f26b830bf21c",
@@ -11036,7 +11298,8 @@
       "endTime": 88,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.4
     },
     {
       "id": "73023c81-c363-4fde-bc21-b2b2eef31acb",
@@ -11049,7 +11312,8 @@
       "endTime": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.9
     },
     {
       "id": "2ebd5442-0272-4222-96b8-f90bf55899a4",
@@ -11070,7 +11334,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "a6994e61-a13d-4399-9a70-686f8e5c115f",
@@ -11082,7 +11347,8 @@
       "duration": 199,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "1e8abf70-807b-4d68-b75f-b0b3ce67f84f",
@@ -11095,7 +11361,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.2
     },
     {
       "id": "cc0bc1ff-9b6b-457e-8ccd-8d1cbb22039e",
@@ -11112,7 +11379,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -7.8
     },
     {
       "id": "99b1a893-4590-4010-a383-b76ef96836da",
@@ -11128,7 +11396,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -8
     },
     {
       "id": "bea915f1-bce0-4924-aa50-c42d0331e63d",
@@ -11141,7 +11410,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.5
     },
     {
       "id": "42068f13-d319-46ca-9645-64963621ac54",
@@ -11154,7 +11424,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7
     },
     {
       "id": "29a71d11-0483-470f-814e-fb0b3c26052c",
@@ -11172,7 +11443,8 @@
       "endTime": 65,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.1
     },
     {
       "id": "48aad863-8a85-4057-a5c8-8887eb6a3f66",
@@ -11184,7 +11456,8 @@
       "duration": 359,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.1
     },
     {
       "id": "0bb5fca7-0d2c-4de7-b83a-74e4ca5785bd",
@@ -11197,7 +11470,8 @@
       "startTime": 6,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.9
     },
     {
       "id": "8c299576-f521-4513-aa99-aedfd63893b4",
@@ -11215,7 +11489,8 @@
         "type": "Ending",
         "song": "Gomen ne, Iiko ja Irarenai",
         "artist": "Miku Sawai"
-      }
+      },
+      "loudness": 5.6
     },
     {
       "id": "2a08c844-2932-40dd-b92f-f0143f900b13",
@@ -11235,7 +11510,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.6
     },
     {
       "id": "785ad00c-7a29-4c11-9309-6e49e56b2ea8",
@@ -11252,7 +11528,8 @@
       "endTime": 69,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.3
     },
     {
       "id": "299f8e79-e87c-44d2-81d4-d0271b761139",
@@ -11264,7 +11541,8 @@
       "duration": 88,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 4.3
     },
     {
       "id": "0fb3707f-cb27-4808-ba69-cefdd6658840",
@@ -11280,7 +11558,8 @@
       "endTime": 72,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -6.7
     },
     {
       "id": "e267f711-eaac-432b-8d3b-f3a63e313787",
@@ -11293,7 +11572,8 @@
       "endTime": 88,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -0.9
     },
     {
       "id": "b014db98-6dec-4777-865c-37bdbcfe1992",
@@ -11306,7 +11586,8 @@
       "endTime": 88,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -8.6
     },
     {
       "id": "7cde226a-4b5c-4ef1-b071-27d12da70d69",
@@ -11318,7 +11599,8 @@
       "duration": 221,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 7.1
     },
     {
       "id": "97a9ebaa-41ac-4bbc-85c5-6b9e1cbb132f",
@@ -11331,7 +11613,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.3
     },
     {
       "id": "26b6b5c6-80e8-4bea-a625-859feb4f32e2",
@@ -11347,7 +11630,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.1
     },
     {
       "id": "1ac94bb2-ddf6-4996-bb80-58b8d754a99d",
@@ -11359,7 +11643,8 @@
       "duration": 90,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5
     },
     {
       "id": "332de564-bc9a-4b85-ac92-16ebd9ae8bf8",
@@ -11371,7 +11656,8 @@
       "duration": 90,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -4.8
     },
     {
       "id": "ae5f798c-a580-4633-94a7-d91cf4873fc0",
@@ -11383,7 +11669,8 @@
       "duration": 88,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.6
     },
     {
       "id": "ca805485-a01a-483c-a3a0-7f527d97d9b6",
@@ -11397,7 +11684,8 @@
       "endTime": 88,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -5.1
     },
     {
       "id": "a382cab5-11a4-4916-953e-6c016fbe352a",
@@ -11409,7 +11697,8 @@
       "duration": 75,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "b563baf0-c9e4-4fa8-a548-c832090546d2",
@@ -11422,7 +11711,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.5
     },
     {
       "id": "3f11ad24-15ba-432f-b6da-802d40a356e9",
@@ -11438,7 +11728,8 @@
       "endTime": 88,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.7
     },
     {
       "id": "a2605f8f-ce48-4476-9d05-4f1eac957448",
@@ -11454,7 +11745,8 @@
       "endTime": 97,
       "fields": {
         "type": "Ending"
-      }
+      },
+      "loudness": -5.3
     },
     {
       "id": "b21359ac-8f2e-4858-a24d-dc9c01ee6bb3",
@@ -11470,7 +11762,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -9
     },
     {
       "id": "687158c2-89e0-430f-bca8-da777f2541c1",
@@ -11491,7 +11784,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -10.5
     },
     {
       "id": "b4874466-cb10-466f-a8b0-1a9565048fc8",
@@ -11505,7 +11799,8 @@
       "endTime": 88,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "130f3c76-4389-41ca-9d9d-70275b40f27f",
@@ -11523,7 +11818,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.5
     },
     {
       "id": "9d10c27d-5c03-43c1-8b3c-c6e64305a6bd",
@@ -11539,7 +11835,8 @@
       "endTime": 88,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -7.7
     },
     {
       "id": "91a1da7b-bdba-4a09-a968-66ed39871b41",
@@ -11551,7 +11848,8 @@
       "duration": 90,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 9.1
     },
     {
       "id": "ac1010c3-0568-4cf3-bfd7-e2ac4af675c9",
@@ -11566,7 +11864,8 @@
       "duration": 90,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -0.1
     },
     {
       "id": "6919c5ae-b30a-4700-9a24-3c8d5ab1018d",
@@ -11585,7 +11884,8 @@
       "endTime": 93,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.1
     },
     {
       "id": "670b7b09-d842-46f7-b7a0-9cc5db96b386",
@@ -11604,7 +11904,8 @@
       "endTime": 94,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.4
     },
     {
       "id": "8bac6084-870c-4496-9c91-6e4e57269a02",
@@ -11622,7 +11923,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.6
     },
     {
       "id": "0668300a-047c-4a64-b792-479b7c4af210",
@@ -11642,7 +11944,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.9
     },
     {
       "id": "1982790a-a61e-4b4e-97a9-cdda0a688a64",
@@ -11664,7 +11967,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.3
     },
     {
       "id": "88748e8e-fd5c-45df-995d-ad0c879708d7",
@@ -11686,7 +11990,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "8a98e8b7-5d52-45c2-9ac6-7eab66b901cb",
@@ -11707,7 +12012,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.9
     },
     {
       "id": "a44cf060-a63e-404f-b394-3aee06633d52",
@@ -11727,7 +12033,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.5
     },
     {
       "id": "b8ef3be6-30f8-4f5e-b5bf-a78d68ab0e65",
@@ -11747,7 +12054,8 @@
       "endTime": 91,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.4
     },
     {
       "id": "3e0bdc7d-978f-4620-9209-4b383f4a624d",
@@ -11767,7 +12075,8 @@
       "endTime": 92,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -7.6
     },
     {
       "id": "e0f66e75-248c-449e-becc-78cc8cde75a7",
@@ -11785,7 +12094,8 @@
       "endTime": 63,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.1
     },
     {
       "id": "94ac434d-97a8-4141-a832-f6424912e9b6",
@@ -11803,7 +12113,8 @@
       "endTime": 62,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "00b77830-ee37-453c-aaa9-7d094ba1c57b",
@@ -11822,7 +12133,8 @@
       "endTime": 57,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "d673e173-ddd0-4f86-837f-7f8188207c4b",
@@ -11839,7 +12151,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 8.8
     },
     {
       "id": "58599cbb-e75b-4b45-aa95-3067a8aeb4e3",
@@ -11856,7 +12169,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 8.6
     },
     {
       "id": "958673e4-99e4-4a1c-b71f-af7389a1e81b",
@@ -11878,7 +12192,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.6
     },
     {
       "id": "a304127b-94ee-4c9a-b47e-42cc2e6b5e11",
@@ -11900,7 +12215,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.5
     },
     {
       "id": "350e1c69-a2fc-4c14-9620-041c4bb0ce40",
@@ -11922,7 +12238,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.8
     },
     {
       "id": "93a8ce2e-fef9-4167-b80b-f5463a7bdc32",
@@ -11942,7 +12259,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.4
     },
     {
       "id": "731ec094-b6dd-4d73-8f6c-74ee9d5ce5f3",
@@ -11963,7 +12281,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.1
     },
     {
       "id": "e64a3a6f-6111-4495-8d73-3610160f792d",
@@ -11985,7 +12304,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -8
     },
     {
       "id": "90e5ac1c-9b5c-446f-bd10-ff28965582fb",
@@ -12005,7 +12325,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 7.4
     },
     {
       "id": "92cb7e4f-c87f-437e-a0c9-2c26a1df6285",
@@ -12026,7 +12347,8 @@
       "endTime": 82,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -8.5
     },
     {
       "id": "0eb2f512-5c18-45df-a603-97f787fcd5ff",
@@ -12043,7 +12365,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 9.5
     },
     {
       "id": "3c75f1a3-e866-4073-b666-facfe6c6c109",
@@ -12060,7 +12383,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 8.9
     },
     {
       "id": "60f3086b-595c-4594-8b59-0c1679222019",
@@ -12077,7 +12401,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 0.2
     },
     {
       "id": "5ff2cdda-8734-4e1d-9f88-1e1e55646c92",
@@ -12096,7 +12421,8 @@
       "endTime": 82,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.6
     },
     {
       "id": "84a6225c-ed2b-493d-a6dc-8713c92c7944",
@@ -12117,7 +12443,8 @@
       "endTime": 81,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.5
     },
     {
       "id": "a5d159d1-d798-4273-802b-58fa177df732",
@@ -12134,7 +12461,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.5
     },
     {
       "id": "3832fb1d-4048-4662-b71a-27d43ad8f2aa",
@@ -12156,7 +12484,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.4
     },
     {
       "id": "b6cf5dfb-a757-464d-ba1d-dab7a595a606",
@@ -12177,7 +12506,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 8
     },
     {
       "id": "ac53c632-30f7-47d3-b8d3-9e592aaaddbd",
@@ -12199,7 +12529,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -9.7
     },
     {
       "id": "de774b9c-c1c2-48ac-a132-2c495a9f8bff",
@@ -12220,7 +12551,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.7
     },
     {
       "id": "f34dfe0c-ce1b-4a1a-800a-1e1ca51e78ef",
@@ -12241,7 +12573,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 8.2
     },
     {
       "id": "f80afd5d-0824-4563-b1eb-becfa8701a4c",
@@ -12259,7 +12592,8 @@
       "endTime": 112,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -7.8
     },
     {
       "id": "6d7db952-225e-43dd-9daa-83de2285f6b7",
@@ -12276,7 +12610,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "7827c68f-3d95-42dc-bf3f-2b940e665373",
@@ -12297,7 +12632,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2
     },
     {
       "id": "7d6a7c85-5e8e-4c8a-a581-1bcbda17c2cb",
@@ -12315,7 +12651,8 @@
       "endTime": 81,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.1
     },
     {
       "id": "0a4368ef-13d3-4139-bc41-c2830bcd1901",
@@ -12332,7 +12669,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "494cb8fc-8e50-4adb-8a8f-818a67c3e884",
@@ -12350,7 +12688,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.7
     },
     {
       "id": "a791ff7b-d70f-4079-9ca8-abae4af535d1",
@@ -12367,7 +12706,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "ddf3ea7d-b2c3-41a1-8bf0-d1352cdb47b7",
@@ -12386,7 +12726,8 @@
       "endTime": 87,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -8
     },
     {
       "id": "fa5c8988-8e5d-4fc2-b0c6-ab14bff5911a",
@@ -12410,7 +12751,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.4
     },
     {
       "id": "a7e5ab26-2dea-42da-bcb1-cf187ed125d8",
@@ -12433,7 +12775,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -6.9
     },
     {
       "id": "66dec6c8-2308-4333-908d-a604d23e0d19",
@@ -12454,7 +12797,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.2
     },
     {
       "id": "9ee33f66-50f2-42e8-91d8-7f064ef35828",
@@ -12474,7 +12818,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.5
     },
     {
       "id": "4e760b35-4a92-4913-b1d9-0694c692db31",
@@ -12495,7 +12840,8 @@
       "endTime": 94,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -1
     },
     {
       "id": "44138cc2-9a32-408d-8637-2a3a523ec4c2",
@@ -12516,7 +12862,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 7.2
     },
     {
       "id": "95f8ad4e-aed9-4c7b-8915-0586f1fce1c5",
@@ -12537,7 +12884,8 @@
       "endTime": 92,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "45860534-8375-46a8-97b1-a9a71fd37485",
@@ -12559,7 +12907,8 @@
       "endTime": 82,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 0
     },
     {
       "id": "ef67c69b-2b61-41fb-aa42-43af9f7b842f",
@@ -12579,7 +12928,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.2
     },
     {
       "id": "41ec365a-71e3-4fa7-bd52-3e2a691f606e",
@@ -12601,7 +12951,8 @@
       "endTime": 96,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.1
     },
     {
       "id": "9bf343e8-491c-46d1-b4d7-8565bf427d3d",
@@ -12622,7 +12973,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.9
     },
     {
       "id": "cbd1960f-69f0-4c7d-a2c2-33ff31ae6038",
@@ -12642,7 +12994,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.5
     },
     {
       "id": "215b755b-c8e5-44a0-aa04-acd6d3817608",
@@ -12659,7 +13012,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.2
     },
     {
       "id": "81e1bcc5-d8ff-4de8-b360-1455eeb53296",
@@ -12680,7 +13034,8 @@
       "endTime": 81,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.1
     },
     {
       "id": "26e5165c-ba26-49f0-a564-b780316323c8",
@@ -12700,7 +13055,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.9
     },
     {
       "id": "0f07a983-558c-49a3-a5b2-0d9b20958c63",
@@ -12720,7 +13076,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.9
     },
     {
       "id": "7de052b5-7392-4e54-8589-ef4e2e41d941",
@@ -12740,7 +13097,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.5
     },
     {
       "id": "d5fbf135-968a-4e97-874f-f010056bde0a",
@@ -12758,7 +13116,8 @@
       "endTime": 63,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4.1
     },
     {
       "id": "071bd842-d3dc-4bdc-926f-8c0463107500",
@@ -12775,7 +13134,8 @@
       "endTime": 92,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.1
     }
   ],
   "films": [
@@ -12789,7 +13149,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -1.4
     },
     {
       "id": "https://www.youtube.com/watch?v=-NqaupGcCpw",
@@ -12801,7 +13162,8 @@
       "startTime": 3,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.4
     },
     {
       "id": "https://www.youtube.com/watch?v=wtHra9tFISY",
@@ -12813,7 +13175,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.6
     },
     {
       "id": "https://www.youtube.com/watch?v=yRh-dzrI4Z4",
@@ -12825,7 +13188,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.2
     },
     {
       "id": "https://www.youtube.com/watch?v=GibiNy4d4gc",
@@ -12837,7 +13201,8 @@
       "duration": 247,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -9.9
     },
     {
       "id": "d6249f49-4ddc-4d83-a920-ebc3debbb054",
@@ -12852,7 +13217,8 @@
       "duration": 246,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -3.9
     },
     {
       "id": "21cf88ef-3247-446c-95b6-a195ea6ba981",
@@ -12867,7 +13233,8 @@
       "duration": 245,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 1.4
     },
     {
       "id": "b41ea6d6-99b7-4859-b78e-7353aa5d48c1",
@@ -12879,7 +13246,8 @@
       "duration": 226,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -6.8
     },
     {
       "id": "2ca2df54-0890-472a-8c73-746a56d0ee67",
@@ -12894,7 +13262,8 @@
       "duration": 288,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 8.8
     },
     {
       "id": "2a4af497-2dc3-44cf-a9f2-07f8a38c3b46",
@@ -12906,7 +13275,8 @@
       "duration": 285,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.3
     },
     {
       "id": "15c52aef-b3ab-46af-b62a-5fcb028139c6",
@@ -12921,7 +13291,8 @@
       "duration": 227,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.2
     },
     {
       "id": "e432b38e-191b-4498-a067-cc2ac1ebb526",
@@ -12936,7 +13307,8 @@
       "duration": 379,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 4.3
     },
     {
       "id": "488857d3-c9fd-4d02-9172-e463b833456c",
@@ -12951,7 +13323,8 @@
       "duration": 180,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 1.4
     },
     {
       "id": "c6482b6d-27c0-4a4f-949d-384d2fbbf880",
@@ -12963,7 +13336,8 @@
       "duration": 176,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.1
     },
     {
       "id": "74da7356-c02e-4ded-a94e-1a6cffbe7366",
@@ -12978,7 +13352,8 @@
       "duration": 250,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 5.3
     },
     {
       "id": "8d7d2f26-c5aa-49db-b437-3721c6a1a720",
@@ -12994,7 +13369,8 @@
       "startTime": 2,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.8
     },
     {
       "id": "e72d461b-d57d-4d57-98af-a24819202e42",
@@ -13006,7 +13382,8 @@
       "duration": 293,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.2
     },
     {
       "id": "3a04088c-1a6b-4b32-a1d7-b62ad42cbfc2",
@@ -13018,7 +13395,8 @@
       "duration": 200,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -0.4
     },
     {
       "id": "bd963893-82fd-4d91-bb00-268dea67bccc",
@@ -13033,7 +13411,8 @@
       "duration": 233,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.4
     },
     {
       "id": "22ffb7e1-40a4-4b55-a949-792516ba5fe2",
@@ -13046,7 +13425,8 @@
       "startTime": 2,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 0.9
     },
     {
       "id": "d77b2369-f655-437e-b9fc-ed5dc52d0ce9",
@@ -13058,7 +13438,8 @@
       "duration": 214,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "58813142-1af8-4c29-a0ec-f8579831b6ff",
@@ -13074,7 +13455,8 @@
       "duration": 393,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.5
     },
     {
       "id": "57635576-c552-4e38-b8ac-e800146ad0de",
@@ -13086,7 +13468,8 @@
       "duration": 212,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -3.2
     },
     {
       "id": "5412ebec-9011-4294-9cf0-ef33ae382be3",
@@ -13098,7 +13481,8 @@
       "duration": 237,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.8
     },
     {
       "id": "8e509f06-6432-45e5-bd56-18c61c99c380",
@@ -13113,7 +13497,8 @@
       "duration": 176,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 1.3
     },
     {
       "id": "b2db50b6-7316-4fae-ac6d-a1c7bde48cd2",
@@ -13126,7 +13511,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -1
     },
     {
       "id": "f98ee662-9cb0-48ca-af1e-04e6c33dcc41",
@@ -13138,7 +13524,8 @@
       "duration": 404,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -5.5
     },
     {
       "id": "3019d675-7502-4f75-abde-01d81b280818",
@@ -13150,7 +13537,8 @@
       "duration": 268,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -7.6
     },
     {
       "id": "e52a78e0-a568-47b5-9da6-3e86a1459673",
@@ -13163,7 +13551,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.9
     },
     {
       "id": "1aa99716-0364-4df8-af61-dc3ba370b585",
@@ -13178,7 +13567,8 @@
       "duration": 212,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "a091b0c6-3dc0-4e86-9416-8adfa62cedad",
@@ -13190,7 +13580,8 @@
       "duration": 222,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -11.4
     },
     {
       "id": "598db341-1161-4edf-9868-4cbf5f246ef6",
@@ -13206,7 +13597,8 @@
       "startTime": 2,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5
     },
     {
       "id": "e59aa077-a20b-4518-9404-063056d5e48f",
@@ -13219,7 +13611,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 1
     },
     {
       "id": "fd7a5b00-0336-41f3-bb9a-505bcf28f448",
@@ -13232,7 +13625,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.3
     },
     {
       "id": "c2d2505a-54f8-4cc6-a81f-40dd8ed25c89",
@@ -13248,7 +13642,8 @@
       "duration": 123,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.6
     },
     {
       "id": "2cea1bd0-ce7b-4fe8-ab0d-d106120a736b",
@@ -13265,7 +13660,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.9
     },
     {
       "id": "ffb6fef0-5fc1-4ecd-8967-35ef0d82a59e",
@@ -13277,7 +13673,8 @@
       "duration": 235,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6.6
     },
     {
       "id": "4f56cbfc-ce40-421e-ac14-fffaecb0f9e1",
@@ -13290,7 +13687,8 @@
       "startTime": 3,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.9
     },
     {
       "id": "35b338db-535e-4608-96b4-5bd9709c6f10",
@@ -13302,7 +13700,8 @@
       "duration": 267,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.6
     },
     {
       "id": "e96561ce-fb4d-430b-a1bb-6a57c72ba8e2",
@@ -13318,7 +13717,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -0.5
     },
     {
       "id": "719fe565-244d-4116-8763-e44938c4bb00",
@@ -13335,7 +13735,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -0.5
     },
     {
       "id": "6c8990cf-9a7c-410d-846a-6ab9e819ba07",
@@ -13348,7 +13749,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.1
     },
     {
       "id": "8041e123-346b-4e6d-91a0-95308a11cf33",
@@ -13361,7 +13763,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "4f5a78f2-1f6f-432f-b7b1-ffe54442e86d",
@@ -13376,7 +13779,8 @@
       "duration": 127,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -0.4
     },
     {
       "id": "0d3696f0-29ad-4995-ae42-b8fd460b2324",
@@ -13392,7 +13796,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "9f7bb1d6-f902-4a12-a01b-72aea9e1ef83",
@@ -13406,7 +13811,8 @@
       "startTime": 3,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.3
     },
     {
       "id": "2b565acd-b4bf-47f5-9e55-8ab3f650a263",
@@ -13418,7 +13824,8 @@
       "duration": 116,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6
     },
     {
       "id": "4328529a-887f-4b5e-8b87-ad602eaa30a7",
@@ -13430,7 +13837,8 @@
       "duration": 129,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -8.9
     },
     {
       "id": "d67a96ca-3eb6-4e05-aa4c-2d16d0ae415e",
@@ -13442,7 +13850,8 @@
       "duration": 128,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1
     },
     {
       "id": "ac25286c-3dc9-4453-a414-b6e34a599c56",
@@ -13458,7 +13867,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -7.6
     },
     {
       "id": "c0a4ce5d-5e6d-4e0b-ba2b-dced2b6ca41d",
@@ -13474,7 +13884,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -1.3
     },
     {
       "id": "9730d210-a6c8-4e3e-a138-383f06d2b5ce",
@@ -13486,7 +13897,8 @@
       "duration": 289,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 1.1
     },
     {
       "id": "96ee22f0-3132-42df-907c-f1a11828cd94",
@@ -13501,7 +13913,8 @@
       "duration": 187,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -1.7
     },
     {
       "id": "1f30d6d9-90f8-47b9-971c-30c73e6032ff",
@@ -13517,7 +13930,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -3.2
     },
     {
       "id": "88bbb524-1d0e-4760-b5b7-218bec47e3ad",
@@ -13530,7 +13944,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 1.2
     },
     {
       "id": "97f635b6-da3d-4fdc-a27c-eed4e52de8b8",
@@ -13546,7 +13961,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "0ba7c421-b7c2-4c07-a880-bc5f487d1582",
@@ -13561,7 +13977,8 @@
       "duration": 141,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "548529d4-5a72-4dcb-83a7-148a79a310bc",
@@ -13573,7 +13990,8 @@
       "duration": 329,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 2.1
     },
     {
       "id": "563bfd32-f62b-4792-9e35-d4c297ed9b0d",
@@ -13585,7 +14003,8 @@
       "duration": 158,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 3.2
     },
     {
       "id": "42c004ec-fc31-4a87-b66a-d40458c3ac22",
@@ -13602,7 +14021,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 0
     },
     {
       "id": "bb9e78a1-5987-47c0-b2a3-d9df55cf64e6",
@@ -13614,7 +14034,8 @@
       "duration": 423,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "00ed45e9-5f65-4500-bbbc-39bca9816ed1",
@@ -13626,7 +14047,8 @@
       "duration": 110,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 1.1
     },
     {
       "id": "1116ceee-96d7-4010-b3a4-86764dbc1862",
@@ -13638,7 +14060,8 @@
       "duration": 212,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "120d28d3-690c-431e-b429-e2f28d0f33bb",
@@ -13651,7 +14074,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 5.3
     },
     {
       "id": "77463a90-5a87-4e95-9f1e-014dde14ddaf",
@@ -13668,7 +14092,8 @@
       "duration": 239,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "12549d5b-fa5f-4a39-8b25-fa2da342c2af",
@@ -13684,7 +14109,8 @@
       "duration": 283,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 5.4
     },
     {
       "id": "21592893-a473-4e95-a4b0-28b3e915f666",
@@ -13700,7 +14126,8 @@
       "duration": 170,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "c3f8b86b-061f-4751-8b5f-6f958376e1ce",
@@ -13712,7 +14139,8 @@
       "duration": 234,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.1
     },
     {
       "id": "af0d431d-b36e-4182-a136-1fa61ae6b04f",
@@ -13724,7 +14152,8 @@
       "duration": 178,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -0.7
     },
     {
       "id": "deeb8be1-e1f1-4c0f-8b1f-158a8634792f",
@@ -13739,7 +14168,8 @@
       "duration": 197,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -0.2
     },
     {
       "id": "25149dc9-f2a1-4a2e-8007-4e7f0e7accf1",
@@ -13751,7 +14181,8 @@
       "duration": 150,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.4
     },
     {
       "id": "fadca70b-664f-471e-a6ee-12576500c6a3",
@@ -13766,7 +14197,8 @@
       "duration": 174,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.6
     },
     {
       "id": "8d0c40cb-ca01-457c-97cd-443899e00a45",
@@ -13783,7 +14215,8 @@
       "duration": 237,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "3c1428b4-ea70-4a52-9a3e-2cd59458ddd3",
@@ -13798,7 +14231,8 @@
       "duration": 254,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.9
     },
     {
       "id": "002d0033-3f0e-47e7-8038-32aed8d11ada",
@@ -13811,7 +14245,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.1
     },
     {
       "id": "a9f951fc-f778-428e-94d2-af62cae64b1a",
@@ -13823,7 +14258,8 @@
       "duration": 525,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 5.1
     },
     {
       "id": "7229cac1-0bc0-4201-b1ac-e5059b4a7505",
@@ -13835,7 +14271,8 @@
       "duration": 262,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.4
     },
     {
       "id": "3f31b6af-885e-40c4-833d-c5eff888d215",
@@ -13850,7 +14287,8 @@
       "duration": 95,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.6
     },
     {
       "id": "2643cf7a-e3f9-4059-9d17-cd2c63a5f769",
@@ -13865,7 +14303,8 @@
       "duration": 373,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4.9
     },
     {
       "id": "da48b97b-271f-41e3-becc-9518a10bc4ac",
@@ -13878,7 +14317,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -0.8
     },
     {
       "id": "28c3d829-332a-49e6-ab26-54ecbf33d7f1",
@@ -13893,7 +14333,8 @@
       "duration": 275,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -10
     },
     {
       "id": "188f7f78-9113-4222-8e83-1a251318c4f5",
@@ -13908,7 +14349,8 @@
       "duration": 230,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -0.2
     },
     {
       "id": "bd4048e8-ad79-41c6-b7b7-9da380b3ecb3",
@@ -13920,7 +14362,8 @@
       "duration": 210,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "c6fe9b02-a726-4a0c-8a3a-3fcf6f201fe9",
@@ -13932,7 +14375,8 @@
       "duration": 213,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 3.6
     }
   ],
   "jeux": [
@@ -13946,7 +14390,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 2.2
     },
     {
       "id": "https://www.youtube.com/watch?v=NTa6Xbzfq1U",
@@ -13958,7 +14403,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -4.5
     },
     {
       "id": "53a7ffe0-8441-4f23-9a9e-0f7487de6933",
@@ -13974,7 +14420,8 @@
       "startTime": 4,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -4.1
     },
     {
       "id": "https://www.youtube.com/watch?v=NdJQopRuH1E",
@@ -13987,7 +14434,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.1
     },
     {
       "id": "https://www.youtube.com/watch?v=G-i8HYi1QH0",
@@ -13999,7 +14447,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.6
     },
     {
       "id": "https://www.youtube.com/watch?v=aBkTkxKDduc",
@@ -14012,7 +14461,8 @@
       "startTime": 6,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7
     },
     {
       "id": "https://www.youtube.com/watch?v=8avMLHvLwRQ",
@@ -14023,7 +14473,8 @@
       "duration": 559,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.3
     },
     {
       "id": "ce5a0422-03b8-4ad9-b6ad-6dac5f261e32",
@@ -14038,7 +14489,8 @@
       "duration": 211,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "e71c1ce6-2583-434a-b87e-7661c48979c5",
@@ -14051,7 +14503,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.3
     },
     {
       "id": "e0f650d3-ac51-4368-b451-1c6d53d427ef",
@@ -14066,7 +14519,8 @@
       "duration": 441,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.2
     },
     {
       "id": "bc314241-65ef-4a15-b3b9-bac144551de0",
@@ -14079,7 +14533,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 1.4
     },
     {
       "id": "c9853a69-b2d8-4f5b-af68-144352e15962",
@@ -14095,7 +14550,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 5.6
     },
     {
       "id": "035c5196-ce5e-4c5d-8ca6-84503e4251ec",
@@ -14108,7 +14564,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.1
     },
     {
       "id": "23d479f5-e38f-4e93-8921-a107761e4e2f",
@@ -14124,7 +14581,8 @@
       "startTime": 16,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "af57c551-38ad-4fcc-ba39-e2cb02df7bf2",
@@ -14140,7 +14598,8 @@
       "startTime": 10,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "5ea69a7e-2a3b-46e1-87b6-93c15d8b3aea",
@@ -14156,7 +14615,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4
     },
     {
       "id": "32421644-4407-4948-8d02-b663a3527382",
@@ -14169,7 +14629,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -1.8
     },
     {
       "id": "c195de13-76dc-4bf2-a379-c2b203386371",
@@ -14182,7 +14643,8 @@
       "startTime": 7,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.7
     },
     {
       "id": "957714da-d999-4e3b-b3be-a810981e4ad9",
@@ -14195,7 +14657,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.1
     },
     {
       "id": "93ad481a-78c8-475e-8789-7eec7891df68",
@@ -14209,7 +14672,8 @@
       "startTime": 8,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.5
     },
     {
       "id": "5971287a-3e6e-4d81-aa3d-7ff8a0026148",
@@ -14226,7 +14690,8 @@
       "startTime": 4,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.1
     },
     {
       "id": "24523da2-cf44-406c-b38b-8df44791245c",
@@ -14239,7 +14704,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "1c87b31d-6be3-415d-8403-23c4b41f46ea",
@@ -14251,7 +14717,8 @@
       "duration": 316,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.2
     },
     {
       "id": "f641908e-5929-4b18-9cf4-ba08173676db",
@@ -14263,7 +14730,8 @@
       "duration": 507,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 5.6
     },
     {
       "id": "51ce1869-06cf-4629-8542-39e8b5b88954",
@@ -14279,7 +14747,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 2.1
     },
     {
       "id": "46318033-78d1-4c69-8309-c39c06a16907",
@@ -14291,7 +14760,8 @@
       "duration": 187,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 6.6
     },
     {
       "id": "f5d13e8c-ece7-4bec-8443-8d46281dcb04",
@@ -14304,7 +14774,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -0.1
     },
     {
       "id": "1bac273c-6c01-4e4a-ad2f-3d7d93ea4183",
@@ -14318,7 +14789,8 @@
       "startTime": 2,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 3.4
     },
     {
       "id": "74197b2c-03c6-470f-90d8-62e32322d7b8",
@@ -14331,7 +14803,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.1
     },
     {
       "id": "29b1dbb2-5313-475c-b14c-7c7add0adde3",
@@ -14343,7 +14816,8 @@
       "duration": 148,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "c9944b20-2ab8-4948-8a1e-505aac143328",
@@ -14356,7 +14830,8 @@
       "startTime": 7,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 0.2
     },
     {
       "id": "d68509ad-2ad4-4884-b565-113defafc472",
@@ -14370,7 +14845,8 @@
       "startTime": 3,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.1
     },
     {
       "id": "53ffc5c8-2a7f-40c4-8762-b480d8361c32",
@@ -14386,7 +14862,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.3
     },
     {
       "id": "acfba6e8-20c4-4c8c-b299-4621bd003abf",
@@ -14399,7 +14876,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -8.5
     },
     {
       "id": "39d2b9ec-aca8-4323-af53-1ad18e1f68dd",
@@ -14415,7 +14893,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.4
     },
     {
       "id": "709a1e8d-f075-4317-ad59-c3670f4c1724",
@@ -14431,7 +14910,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1
     },
     {
       "id": "498ad7dd-bd8d-4318-98b6-3ae186a9ba54",
@@ -14444,7 +14924,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 0.6
     },
     {
       "id": "376f9675-5cfd-426a-a5fd-cf19e0ac5833",
@@ -14456,7 +14937,8 @@
       "duration": 138,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.3
     },
     {
       "id": "121687e4-bc47-4df9-9fd6-2269168ca193",
@@ -14469,7 +14951,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 0.8
     },
     {
       "id": "d1696a44-bc70-4adb-bfc7-f25cc901a866",
@@ -14498,7 +14981,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6.9
     },
     {
       "id": "96c21789-f8a8-4a54-84ea-ea2d4dc247d4",
@@ -14511,7 +14995,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "67996150-a853-453f-96c5-5602937c1195",
@@ -14526,7 +15011,8 @@
       "duration": 136,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 3.7
     },
     {
       "id": "5ac3dd9e-91e0-4141-83a7-5f82d7c7505e",
@@ -14539,7 +15025,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.8
     },
     {
       "id": "b1749e9b-6390-40ce-a8ae-cf57512823d9",
@@ -14552,7 +15039,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.8
     },
     {
       "id": "26c759c3-5b72-40db-a94b-a424604f4a39",
@@ -14568,7 +15056,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6
     },
     {
       "id": "e931458a-e6c1-4278-b78a-a542afa44705",
@@ -14584,7 +15073,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 1.1
     },
     {
       "id": "38349708-8c3f-4ca2-9807-e0c17072594c",
@@ -14600,7 +15090,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.6
     },
     {
       "id": "900a7e14-c35e-435b-a564-13ea0db75f69",
@@ -14612,7 +15103,8 @@
       "duration": 101,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.8
     },
     {
       "id": "6aed7c26-f206-476b-9a18-f6ebceb96228",
@@ -14625,7 +15117,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 5.2
     },
     {
       "id": "881d59a0-903b-4a95-80b2-1324559d0637",
@@ -14641,7 +15134,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 0.4
     },
     {
       "id": "b21e849b-b91c-46a3-82f2-f7764a536171",
@@ -14654,7 +15148,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "baac5fc9-6772-43a8-a21a-505cd7eb8a5c",
@@ -14667,7 +15162,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "3fb32c53-a5e6-4607-9c66-25a3bb1dea9b",
@@ -14683,7 +15179,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "24fd1df3-6561-4924-a2cd-6af0c1eb0fe7",
@@ -14696,7 +15193,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "d606359a-c197-49d9-8e81-cd946158ef67",
@@ -14709,7 +15207,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "afda1a06-aca5-4906-abb5-7a282f32bede",
@@ -14725,7 +15224,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "882a48e4-8687-489d-8a55-172f37930957",
@@ -14738,7 +15238,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.8
     },
     {
       "id": "ec7a39f7-42e7-41c8-995d-bfec7f95983f",
@@ -14751,7 +15252,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "844c8eeb-a1e1-43fb-bc49-122284fbb09d",
@@ -14764,7 +15266,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.7
     },
     {
       "id": "fbc5414d-394d-4ffd-bf75-8dd3128758c7",
@@ -14780,7 +15283,8 @@
       "duration": 188,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.3
     },
     {
       "id": "f96dd48b-6ac7-4810-8d83-71d5edce81d1",
@@ -14792,7 +15296,8 @@
       "duration": 75,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "db2831a3-05a0-4fb8-8b3e-c284791d12b1",
@@ -14804,7 +15309,8 @@
       "duration": 112,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 2.4
     },
     {
       "id": "78af327b-bcf0-4a31-9630-3c4bac21f91d",
@@ -14816,7 +15322,8 @@
       "duration": 233,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 2.6
     },
     {
       "id": "13e5fa76-a84e-4f5d-913c-cacce284caea",
@@ -14831,7 +15338,8 @@
       "duration": 105,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.8
     },
     {
       "id": "c78e7ec8-8567-43d6-bedc-b74d80d6bf1a",
@@ -14843,7 +15351,8 @@
       "duration": 367,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 0.3
     }
   ],
   "animes": [
@@ -14862,7 +15371,8 @@
       "duration": 245,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -9.9
     },
     {
       "id": "7dcbda24-a097-4a34-a9aa-1fe066fbb053",
@@ -14878,7 +15388,8 @@
       "duration": 311,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "3a5ade24-1c55-4b2c-8fef-b5d21cba72b4",
@@ -14895,7 +15406,8 @@
       "duration": 248,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -0.3
     },
     {
       "id": "36a8d1f1-2d8b-4f7a-857f-caa17688895d",
@@ -14911,7 +15423,8 @@
       "duration": 514,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -0.5
     },
     {
       "id": "2a0a7d26-2f9c-4029-93f4-055e8d008c71",
@@ -14928,7 +15441,8 @@
       "duration": 241,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -0.7
     },
     {
       "id": "5c9b2053-37b6-4064-a6be-6c70e695982c",
@@ -14945,7 +15459,8 @@
       "duration": 272,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 1.5
     },
     {
       "id": "4e39932e-1069-4ddc-acf5-94971d6d7723",
@@ -14961,7 +15476,8 @@
       "duration": 128,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -2.4
     },
     {
       "id": "28062ddb-45ff-4242-81cc-f12617d937dc",
@@ -14976,7 +15492,8 @@
       "duration": 267,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4.2
     },
     {
       "id": "3ec85638-5c9d-4c2f-a3b1-ffb283fc9c1a",
@@ -14992,7 +15509,8 @@
       "duration": 306,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 0.6
     },
     {
       "id": "05098914-0f89-4ec6-a31b-5e1dd02f979f",
@@ -15007,7 +15525,8 @@
       "duration": 292,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7
     },
     {
       "id": "a85dc49d-a181-4905-be71-8970524d1e79",
@@ -15023,7 +15542,8 @@
       "duration": 339,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "c053d51f-7712-4b3c-8ba8-3054048cd085",
@@ -15039,7 +15559,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 9.8
     },
     {
       "id": "03c1f8b2-d103-4729-8132-2f2a4d69827b",
@@ -15056,7 +15577,8 @@
       "duration": 380,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 1.2
     },
     {
       "id": "d6142d6c-b438-4509-ac09-05946e5908b0",
@@ -15073,7 +15595,8 @@
       "duration": 359,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 6
     },
     {
       "id": "ccbe79e0-d24f-49d7-ad96-4b0cd8464530",
@@ -15089,7 +15612,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "f37c52fa-92c8-4e1b-a078-46774e3cc9d2",
@@ -15102,7 +15626,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.3
     },
     {
       "id": "080bc10b-8ba6-4005-b831-eb439e60cf5f",
@@ -15118,7 +15643,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.6
     },
     {
       "id": "82fa2753-5b53-41da-b169-118d186b2bd5",
@@ -15131,7 +15657,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.1
     },
     {
       "id": "15326de1-5265-4089-9d50-b37bfe93726e",
@@ -15144,7 +15671,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.9
     },
     {
       "id": "857bebf0-5bc0-4115-8c95-13d7685f7aa7",
@@ -15156,7 +15684,8 @@
       "duration": 248,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.8
     },
     {
       "id": "0bc58ddd-a5e1-4d64-8586-93a6bda92e5e",
@@ -15171,7 +15700,8 @@
       "duration": 198,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 3.7
     },
     {
       "id": "d8b8c91a-46ce-48c5-b25c-0f47a00bc983",
@@ -15187,7 +15717,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 3
     },
     {
       "id": "5d699692-aa0b-4f67-bc26-5ac54e97d7ad",
@@ -15203,7 +15734,8 @@
       "duration": 169,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 0
     },
     {
       "id": "e9ecbd05-05cc-45de-8d8d-a2eb27f4b1a1",
@@ -15218,7 +15750,8 @@
       "duration": 145,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 3.9
     },
     {
       "id": "8865ac41-6f6b-4ef5-ad54-abfb59fe5396",
@@ -15234,7 +15767,8 @@
       "still": true,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "ac3ed480-8293-4109-836f-d4ca8c3c97d1",
@@ -15251,7 +15785,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.6
     },
     {
       "id": "589e9451-ffaf-403e-9303-f5c732034893",
@@ -15266,7 +15801,8 @@
       "duration": 205,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 5.3
     },
     {
       "id": "daacb853-6d96-45de-9a3c-77b2c5002a8f",
@@ -15282,7 +15818,8 @@
       "duration": 201,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -1
     },
     {
       "id": "935c755d-3b08-4368-8540-5439a4d59f17",
@@ -15298,7 +15835,8 @@
       "duration": 190,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 7.1
     },
     {
       "id": "7be6fca5-1222-4f54-9a3d-98633ab00263",
@@ -15315,7 +15853,8 @@
       "duration": 301,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": 6
     },
     {
       "id": "8eaf810b-0bf5-487e-bea5-c87df5000c9f",
@@ -15331,7 +15870,8 @@
       "duration": 355,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 5.6
     },
     {
       "id": "a013e4b0-036c-46a3-b1a2-0462ca71153d",
@@ -15344,7 +15884,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 3.1
     },
     {
       "id": "23403920-cf30-461f-8d6d-d6bb4d6032a5",
@@ -15357,7 +15898,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.6
     },
     {
       "id": "a884165b-36ed-452b-89f2-786bddbc98e9",
@@ -15370,7 +15912,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -1.1
     }
   ],
   "disney": [
@@ -15390,7 +15933,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -11.1
     },
     {
       "id": "288cd9f9-1f06-4020-a279-0827bc7a9867",
@@ -15408,7 +15952,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.3
     },
     {
       "id": "d4dd19ee-e4ba-4e81-af7d-89d4ab3c8d62",
@@ -15428,7 +15973,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -0.3
     },
     {
       "id": "06794600-e34a-4b1f-895f-28c9632ecb34",
@@ -15446,7 +15992,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -8.5
     },
     {
       "id": "59f64fc9-80b9-426e-b9f5-906cc0217586",
@@ -15464,7 +16011,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2.9
     },
     {
       "id": "d4778b61-6391-4c85-bde3-ffcd38a3c8fd",
@@ -15482,7 +16030,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -3.8
     },
     {
       "id": "df20bc5c-9f19-4ef9-bad9-5db6c08cd245",
@@ -15501,7 +16050,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 1.1
     },
     {
       "id": "4a69a124-61bf-4bab-969f-dd1bee6277a7",
@@ -15519,7 +16069,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6.1
     },
     {
       "id": "b5d063ea-f1ec-4c8f-9f78-a20517f84d44",
@@ -15538,7 +16089,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 1.3
     },
     {
       "id": "1e50306e-317d-4b59-a47a-98d6fc12bbe2",
@@ -15556,7 +16108,8 @@
       },
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -1.7
     },
     {
       "id": "54848eed-c20f-404c-a374-5a3e4a9e96b0",
@@ -15574,7 +16127,8 @@
       },
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "c6b91c57-4a78-46ac-a312-ad74f2d7b91a",
@@ -15593,7 +16147,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -2.7
     },
     {
       "id": "9c909881-197a-4dde-9082-8df4c91987f5",
@@ -15611,7 +16166,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -0.6
     },
     {
       "id": "1939b2ca-1463-4af7-acbe-d9674bf4953e",
@@ -15630,7 +16186,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.2
     },
     {
       "id": "1cb176d2-0dea-4442-94a2-3c775ca80db2",
@@ -15649,7 +16206,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.1
     },
     {
       "id": "f4fec81a-dd8f-4efc-86ed-a08957dc9606",
@@ -15668,7 +16226,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.2
     },
     {
       "id": "791fc3b4-a235-47a0-bd93-3403b751e00f",
@@ -15687,7 +16246,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5
     },
     {
       "id": "c8e94a79-df85-423d-b06f-116f02d8ac45",
@@ -15706,7 +16266,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "e50ee4f3-32db-4b01-8b80-29343142edbb",
@@ -15725,7 +16286,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -3.8
     },
     {
       "id": "5e659e38-b071-4578-a6ef-19f185451b42",
@@ -15744,7 +16306,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4.1
     },
     {
       "id": "30bb40e5-6c3f-4cb0-b8e7-6c886bbf223e",
@@ -15759,7 +16322,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "fe997084-c4b9-4068-8404-e98e76ba00c4",
@@ -15775,7 +16339,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "f1e81601-23c9-492a-8c87-37dee6eff1c5",
@@ -15790,7 +16355,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 4.4
     },
     {
       "id": "2228448b-9233-40ef-b509-a025e0f83f75",
@@ -15805,7 +16371,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "cb53d4ce-cda3-44ee-8829-d8136ed3b4ef",
@@ -15823,7 +16390,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2.6
     },
     {
       "id": "79f956cb-5d87-41f4-aebc-447ca1bddf8e",
@@ -15841,7 +16409,8 @@
       },
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.5
     },
     {
       "id": "22e9f29a-d755-4780-b567-ee0262cff3cf",
@@ -15859,7 +16428,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.9
     },
     {
       "id": "91c70553-b5fc-412c-ba18-f02eaaf0c3df",
@@ -15877,7 +16447,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.2
     },
     {
       "id": "6ed37c40-e196-47f7-916e-d6cf2394b40e",
@@ -15895,7 +16466,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.9
     },
     {
       "id": "61e2ce89-74d3-44f7-9fc4-3edabc79370e",
@@ -15913,7 +16485,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4
     },
     {
       "id": "83737e5b-4502-4069-8d62-d10e7c0be551",
@@ -15931,7 +16504,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "5f736f92-7263-426d-8ae2-fdc68fcf8a09",
@@ -15949,7 +16523,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -2.8
     },
     {
       "id": "c80fc5f4-3d4c-4cf7-8005-324de534677b",
@@ -15967,7 +16542,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -5.4
     },
     {
       "id": "e23b4961-0d89-469f-a518-56b833744818",
@@ -15985,7 +16561,8 @@
       },
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -5.4
     },
     {
       "id": "8ffa2259-5868-4bc5-8b65-07ff618b596b",
@@ -16000,7 +16577,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.4
     },
     {
       "id": "caa19956-e4eb-4926-90ca-a998c3b2dac6",
@@ -16015,7 +16593,8 @@
       },
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.7
     },
     {
       "id": "04f7bdf5-c24e-432c-a142-39ffae99eb63",
@@ -16033,7 +16612,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.8
     },
     {
       "id": "11b9dea2-ee89-423d-b471-a414789b9722",
@@ -16049,7 +16629,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 0.3
     },
     {
       "id": "eb121900-54a1-4ff5-82e8-01dfb9c9c32c",
@@ -16064,7 +16645,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.8
     },
     {
       "id": "67691ab0-1a2d-4834-9f53-e7e22b0b6c69",
@@ -16080,7 +16662,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.1
     },
     {
       "id": "7ecd9a0f-1f1a-499f-a767-11aa0c60e510",
@@ -16099,7 +16682,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2
     },
     {
       "id": "a7550145-f55e-425c-b97c-6512ab4e932c",
@@ -16119,7 +16703,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -1.4
     },
     {
       "id": "67dd82b6-e24e-425c-9f69-eb1b687471e6",
@@ -16135,7 +16720,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -3.8
     }
   ],
   "dessins-animes": [
@@ -16152,7 +16738,8 @@
       "duration": 107,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -7.9
     },
     {
       "id": "26185c14-e369-44ed-9255-f62f533bb907",
@@ -16167,7 +16754,8 @@
       "duration": 89,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 6.7
     },
     {
       "id": "3c1fd338-8c2e-47af-abbe-435c41af0acd",
@@ -16184,7 +16772,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 7.8
     },
     {
       "id": "c5da8d63-ccc9-4393-b5fd-09b38e9e2a85",
@@ -16200,7 +16789,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 3.4
     },
     {
       "id": "d90a682d-4d17-4d68-adf1-91ba9879d7c9",
@@ -16215,7 +16805,8 @@
       "duration": 194,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.2
     },
     {
       "id": "277bb420-31eb-45d4-96bb-e63e26efbdae",
@@ -16231,7 +16822,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 6.4
     },
     {
       "id": "0fd321bd-221f-4b4d-af56-c6c10da8e2be",
@@ -16246,7 +16838,8 @@
       "duration": 208,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "3f34f53c-d071-44dc-b5e4-8ad2026b9c7d",
@@ -16262,7 +16855,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.3
     },
     {
       "id": "78b10a33-e2b6-434b-af8d-864dde0e722b",
@@ -16278,7 +16872,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -0.8
     },
     {
       "id": "33f85c22-f48d-41ae-a2d6-6b294c279683",
@@ -16294,7 +16889,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -0.4
     },
     {
       "id": "5dd7c618-bfc4-4fe9-ad94-f5667dc20d70",
@@ -16310,7 +16906,8 @@
       "duration": 58,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -9.1
     },
     {
       "id": "cf63c124-48e3-4bfe-83c2-8ca0daf989c4",
@@ -16326,7 +16923,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 4.4
     },
     {
       "id": "08167e01-765b-4055-ab33-ec902257646e",
@@ -16341,7 +16939,8 @@
       "duration": 188,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -7.6
     },
     {
       "id": "44e6b9b5-fccf-448e-b35b-432b18fae7e9",
@@ -16356,7 +16955,8 @@
       "duration": 112,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -9.1
     },
     {
       "id": "a720975b-de32-4d77-88dc-1f61dc2c8007",
@@ -16373,7 +16973,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 4.9
     },
     {
       "id": "06c5a453-4d19-4e32-a39c-435601612e11",
@@ -16389,7 +16990,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 5
     },
     {
       "id": "abbd2b34-5434-4956-b6ff-d3e761b3d8b2",
@@ -16404,7 +17006,8 @@
       "duration": 230,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.2
     },
     {
       "id": "5bec2d27-e276-4d7e-84b2-a9e21e6d5836",
@@ -16419,7 +17022,8 @@
       "duration": 158,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 2.2
     },
     {
       "id": "9615c9f4-4ea8-4274-9177-2387ab79e31b",
@@ -16436,7 +17040,8 @@
       "duration": 43,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -9.6
     },
     {
       "id": "55f6aef5-e323-4c15-a308-203e821a76a1",
@@ -16451,7 +17056,8 @@
       "duration": 28,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "c454968d-0ad4-4e21-b741-9a6a0695ec31",
@@ -16467,7 +17073,8 @@
       "duration": 128,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6.7
     },
     {
       "id": "c9eb0f33-b030-4f5f-934c-3db84786297f",
@@ -16484,7 +17091,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 3.9
     },
     {
       "id": "2dbef42f-7639-4783-909b-8757000c2d93",
@@ -16500,7 +17108,8 @@
       "duration": 31,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -8.6
     },
     {
       "id": "c3b7918c-05b1-4e83-b897-c2c747ecf7a5",
@@ -16515,7 +17124,8 @@
       "duration": 48,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -9.8
     },
     {
       "id": "f4d483b1-75a8-4785-a0c1-d74cb0fb5ffc",
@@ -16530,7 +17140,8 @@
       "duration": 29,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -5.9
     },
     {
       "id": "31cca1be-45a8-40ed-aad2-7e004db1a2e8",
@@ -16546,7 +17157,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 5.8
     },
     {
       "id": "e42e5bcd-510c-4663-aa7d-4863eeff2fdf",
@@ -16563,7 +17175,8 @@
       "duration": 30,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 7.3
     },
     {
       "id": "c1910336-0b7d-4c12-9239-751fa1946d86",
@@ -16578,7 +17191,8 @@
       "duration": 25,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6.9
     },
     {
       "id": "b2400d3a-a96c-4a29-a54a-b9a2916646e6",
@@ -16594,7 +17208,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 1.3
     },
     {
       "id": "612a2b20-c8af-4d2c-8e13-9628cb95e781",
@@ -16611,7 +17226,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 1
     },
     {
       "id": "e9961447-8572-444e-902b-64b9faa5ec4e",
@@ -16626,7 +17242,8 @@
       "duration": 41,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -6.2
     },
     {
       "id": "88853f08-6b4b-4318-9808-d2bb82da3727",
@@ -16643,7 +17260,8 @@
       "still": true,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.7
     },
     {
       "id": "eb469883-d29b-4c4f-9f41-0265f8c4c0c1",
@@ -16658,7 +17276,8 @@
       "duration": 25,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -7.3
     },
     {
       "id": "3802744c-43f1-4eb4-b827-8b95dc953703",
@@ -16673,7 +17292,8 @@
       "duration": 108,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -13
     },
     {
       "id": "148c93e1-05d9-4009-a438-2e4cdc7e3dd0",
@@ -16689,7 +17309,8 @@
       "still": true,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": 3.5
     },
     {
       "id": "7433d141-a923-4822-852d-061eb5dba8be",
@@ -16704,7 +17325,8 @@
       "duration": 46,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.3
     },
     {
       "id": "486b077a-e634-48c2-800a-c7679b90a3ff",
@@ -16719,7 +17341,8 @@
       "duration": 64,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.5
     },
     {
       "id": "34939da5-407c-47a4-8105-42512e924549",
@@ -16734,7 +17357,8 @@
       "duration": 60,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -13.4
     },
     {
       "id": "9b70bc8c-801c-4e6b-bb48-44fad70b159e",
@@ -16749,7 +17373,8 @@
       "duration": 64,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.1
     },
     {
       "id": "728321a6-b2bb-4387-ab5a-540d5a4bcf0d",
@@ -16764,7 +17389,8 @@
       "duration": 69,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -7.6
     },
     {
       "id": "445088d4-9acc-47e4-b8a7-d548838e2274",
@@ -16794,7 +17420,8 @@
       "duration": 45,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "bc5d8cce-5081-4aec-8314-1fa39acf916c",
@@ -16809,7 +17436,8 @@
       "duration": 31,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.8
     },
     {
       "id": "35028d88-3678-4d87-80c1-8e075aebf502",
@@ -16825,7 +17453,8 @@
       "duration": 58,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.2
     },
     {
       "id": "8f35d869-77b6-47ca-a4ee-5e5763fc6252",
@@ -16840,7 +17469,8 @@
       "duration": 85,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.2
     },
     {
       "id": "41b833cd-4bb5-4692-abf7-779f4903c696",
@@ -16855,7 +17485,8 @@
       "duration": 27,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4
     },
     {
       "id": "887d519c-79c7-497c-802b-6744268efce5",
@@ -16870,7 +17501,8 @@
       "duration": 37,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -11.9
     },
     {
       "id": "877ce475-b3cf-4cb0-96ab-a7666b236c9b",
@@ -16886,7 +17518,8 @@
       "duration": 50,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.9
     },
     {
       "id": "1f0adb5f-cd0a-446b-a51b-26242b73122b",
@@ -16898,7 +17531,8 @@
       "duration": 32,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.2
     },
     {
       "id": "8ac7adc7-4c6d-40e3-940d-4d31dddea04d",
@@ -16913,7 +17547,8 @@
       "duration": 46,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -12
     },
     {
       "id": "512622b0-d71d-492d-97e9-d228901595af",
@@ -16928,7 +17563,8 @@
       "duration": 60,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.2
     },
     {
       "id": "80b4f548-d0d8-4eba-8f22-25120990006f",
@@ -16943,7 +17579,8 @@
       "duration": 39,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -8.8
     },
     {
       "id": "810d0da9-b102-4745-aed5-eaa615f0abe3",
@@ -16958,7 +17595,8 @@
       "duration": 34,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.4
     },
     {
       "id": "85369e94-4755-4b2a-97b1-7e7944ca5cdf",
@@ -16973,7 +17611,8 @@
       "duration": 30,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 0.5
     },
     {
       "id": "a60b7b19-09e3-4cac-a1bb-2e086ca259e3",
@@ -16989,7 +17628,8 @@
       "duration": 55,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.4
     },
     {
       "id": "adb845ab-0980-44e6-a918-984bb4135f68",
@@ -17004,7 +17644,8 @@
       "duration": 59,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.7
     },
     {
       "id": "c98c5acc-2d68-4c95-8828-d731ca680f53",
@@ -17019,7 +17660,8 @@
       "duration": 45,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -7.8
     },
     {
       "id": "e7a4a22f-4154-4de7-adf9-0179ca873a94",
@@ -17035,7 +17677,8 @@
       "duration": 43,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.1
     },
     {
       "id": "a89d76e5-c41f-410c-b72f-1bd73c28c5d0",
@@ -17051,7 +17694,8 @@
       "duration": 35,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -8.3
     },
     {
       "id": "fb9d05e8-4ca6-49d5-8e80-2e053e154bc7",
@@ -17067,7 +17711,8 @@
       "duration": 61,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -7.7
     },
     {
       "id": "10133ac5-7f70-46ff-b9c2-71e3c9cd38de",
@@ -17082,7 +17727,8 @@
       "duration": 87,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 2.3
     },
     {
       "id": "4a52dc21-84a0-46b3-a5d1-167a4f933316",
@@ -17098,7 +17744,8 @@
       "duration": 49,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -9.7
     },
     {
       "id": "7c9a9575-abca-485e-a47f-e5789fdc09bc",
@@ -17114,7 +17761,8 @@
       "duration": 46,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.2
     },
     {
       "id": "dc186a15-d9be-4482-9e88-58e442c2a0ff",
@@ -17129,7 +17777,8 @@
       "duration": 56,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "bac1cf3a-1b72-4148-bc41-25c9d687ecf9",
@@ -17145,7 +17794,8 @@
       "duration": 55,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "14d32f4c-cfe6-415a-8598-dc57e2a70f69",
@@ -17161,7 +17811,8 @@
       "still": true,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 2.9
     },
     {
       "id": "0973c570-861e-4c17-8587-4589e4d71ce5",
@@ -17176,7 +17827,8 @@
       "duration": 35,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -5.8
     },
     {
       "id": "2ae3b4eb-e295-4cb2-9438-092e2b7ce9bf",
@@ -17191,7 +17843,8 @@
       "duration": 60,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.5
     },
     {
       "id": "9323eaae-5baf-44f5-bc77-19acb25c893e",
@@ -17206,7 +17859,8 @@
       "duration": 116,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.6
     },
     {
       "id": "5f46acf2-8a59-483f-b1e8-169cccf1445c",
@@ -17221,7 +17875,8 @@
       "duration": 33,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.1
     },
     {
       "id": "fbc0fa2f-268d-413c-8ec5-5541335df90f",
@@ -17233,7 +17888,8 @@
       "duration": 206,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.9
     },
     {
       "id": "fc560476-dc25-4664-aa6c-32b6e71f3a44",
@@ -17245,7 +17901,8 @@
       "duration": 45,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.5
     },
     {
       "id": "ed9e3c6e-6ac2-4033-b6ac-b3eb665ffb3b",
@@ -17260,7 +17917,8 @@
       "duration": 60,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4
     },
     {
       "id": "533fe74f-de6c-4c0d-9dd8-c5ee6833783f",
@@ -17275,7 +17933,8 @@
       "duration": 57,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4
     },
     {
       "id": "453e0186-d8d7-4013-a7d9-cec9450f983b",
@@ -17290,7 +17949,8 @@
       "duration": 52,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "e54c0e3f-ece1-4ce6-b7dd-fc9de6b5b724",
@@ -17306,7 +17966,8 @@
       "duration": 47,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -1.8
     },
     {
       "id": "098c8365-a36e-4753-9d59-9f6812ae656f",
@@ -17321,7 +17982,8 @@
       "duration": 114,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.7
     },
     {
       "id": "15edcb0e-133f-4fad-9649-49ba1cde9eea",
@@ -17336,7 +17998,8 @@
       "duration": 71,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.6
     },
     {
       "id": "3eeca22c-53e1-4506-acf9-5597e28e55bc",
@@ -17348,7 +18011,8 @@
       "duration": 44,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 2.5
     },
     {
       "id": "0d2ae2a7-d448-4389-a1b8-92a8b326e0cf",
@@ -17364,7 +18028,8 @@
       "duration": 43,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -4.3
     },
     {
       "id": "907d7b14-3d90-4d34-b7d1-a58c65ae71de",
@@ -17379,7 +18044,8 @@
       "duration": 201,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.3
     },
     {
       "id": "f75bbe01-1783-4b89-b581-a36f121338d6",
@@ -17394,7 +18060,8 @@
       "duration": 45,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 0.9
     },
     {
       "id": "2c41c15f-fa63-4f55-859f-b7b9af385837",
@@ -17410,7 +18077,8 @@
       "duration": 107,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -10.4
     },
     {
       "id": "d2515327-3b21-4946-8de3-7727be947989",
@@ -17426,7 +18094,8 @@
       "duration": 71,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -5.7
     },
     {
       "id": "e5928010-7dee-45ee-88b6-c63c4797a9f1",
@@ -17442,7 +18111,8 @@
       "duration": 46,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "loudness": -2.9
     },
     {
       "id": "77dbaefb-832a-4645-b9c3-50fc90f70065",
@@ -17457,7 +18127,8 @@
       "duration": 59,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6.1
     },
     {
       "id": "9c7bea89-72ad-470c-b60c-4c72788be686",
@@ -17473,7 +18144,8 @@
       "duration": 62,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -0.8
     },
     {
       "id": "0db82eff-a8d7-43f1-8c79-43e1fd3b61e4",
@@ -17489,7 +18161,8 @@
       "duration": 59,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -13.6
     },
     {
       "id": "8b8f99b1-c780-4f71-a30b-0b92738269a5",
@@ -17504,7 +18177,8 @@
       "duration": 61,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.3
     },
     {
       "id": "6fd31fed-78a1-494d-874c-8e790f834927",
@@ -17519,7 +18193,8 @@
       "duration": 60,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -3.6
     },
     {
       "id": "78b2b16e-ad74-40ab-91c9-31f6707c7412",
@@ -17536,7 +18211,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.9
     },
     {
       "id": "e7cba53f-9106-481a-b4c8-69041d3108a9",
@@ -17552,7 +18228,8 @@
       "duration": 202,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.3
     },
     {
       "id": "7757863c-f814-4bd3-b813-4156bfb6c618",
@@ -17568,7 +18245,8 @@
       "duration": 159,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 2.1
     },
     {
       "id": "298b649e-f44c-4266-b9a1-fadc783f4a44",
@@ -17583,7 +18261,8 @@
       "duration": 107,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -3.8
     },
     {
       "id": "a949ff5d-f6d4-4968-bd63-fa788feff7de",
@@ -17599,7 +18278,8 @@
       "duration": 45,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -6.9
     },
     {
       "id": "3044c7fc-5cf9-403f-9ef2-9c380a361b04",
@@ -17614,7 +18294,8 @@
       "duration": 186,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -4.8
     },
     {
       "id": "0b2c002d-f886-4b09-9590-be546e482d00",
@@ -17630,7 +18311,8 @@
       "still": true,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -5
     },
     {
       "id": "fea53ab8-44d6-4cc8-a7e7-02feac8036fc",
@@ -17645,7 +18327,8 @@
       "duration": 100,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 2.2
     },
     {
       "id": "92c0868c-bbc0-4dd1-aee3-5812f134b804",
@@ -17660,7 +18343,8 @@
       "duration": 76,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -3.8
     },
     {
       "id": "8617d2e6-51a7-4020-a8ae-8c31344977e5",
@@ -17676,7 +18360,8 @@
       "duration": 82,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 2.3
     },
     {
       "id": "c4ba99e2-f949-49e3-a17d-bc18c10741ba",
@@ -17691,7 +18376,8 @@
       "duration": 69,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.6
     },
     {
       "id": "35b41b42-ab3f-4f9f-81ab-bb2b89e3faa5",
@@ -17707,7 +18393,8 @@
       "duration": 47,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2.6
     },
     {
       "id": "d347d6c9-13fc-411c-9e60-c20c7d14d995",
@@ -17722,7 +18409,8 @@
       "duration": 59,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 1.3
     },
     {
       "id": "0ed795bd-d301-40b1-bc7c-acd0d5bffb21",
@@ -17737,7 +18425,8 @@
       "duration": 74,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -5.4
     },
     {
       "id": "7a52a60e-5edf-4d59-bab2-8bebf223c202",
@@ -17752,7 +18441,8 @@
       "duration": 65,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 4.7
     },
     {
       "id": "fda6ccc5-2902-4b8a-972d-7184fd008c16",
@@ -17768,7 +18458,8 @@
       "duration": 55,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 3.6
     },
     {
       "id": "fab7375b-32c9-4333-b339-c1dce138d548",
@@ -17783,7 +18474,8 @@
       "duration": 86,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -7.4
     },
     {
       "id": "e7c33edf-418f-4b0b-ba21-c306e8c217a2",
@@ -17798,7 +18490,8 @@
       "duration": 72,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -1.9
     },
     {
       "id": "a05073cb-1c2e-4fdd-b67b-4c9e6eb6cc23",
@@ -17815,7 +18508,8 @@
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -1.9
     },
     {
       "id": "cbd8974f-f684-4185-a841-92207bc8d123",
@@ -17830,7 +18524,8 @@
       "duration": 99,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -12.2
     },
     {
       "id": "6aacde5d-d32f-45f6-a28e-8f5528dcbf47",
@@ -17846,7 +18541,8 @@
       "duration": 205,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "f613ef03-fb42-44c8-bf96-897a2644aef2",
@@ -17861,7 +18557,8 @@
       "duration": 59,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": 0.1
     },
     {
       "id": "c61b2bf0-597f-4908-ae87-978355b10660",
@@ -17877,7 +18574,8 @@
       "duration": 141,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -3.5
     },
     {
       "id": "520eb38d-b7f9-47dd-a199-3f5d7b24a01c",
@@ -17893,7 +18591,8 @@
       "duration": 60,
       "tags": [
         "Années 80"
-      ]
+      ],
+      "loudness": -8.4
     },
     {
       "id": "16a160c0-109a-48fa-ba3f-c7ec0058ac71",
@@ -17908,7 +18607,8 @@
       "duration": 62,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2
     },
     {
       "id": "4d5a3fcd-f8e9-44da-91a9-abf051432421",
@@ -17920,7 +18620,8 @@
       "duration": 29,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 2.4
     },
     {
       "id": "724ecae2-ebaf-4e91-82b4-b8ecc60f967a",
@@ -17936,7 +18637,8 @@
       "duration": 29,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 3.8
     },
     {
       "id": "8e2d6446-9992-4a50-bba3-bcb5f171957c",
@@ -17952,7 +18654,8 @@
       "duration": 28,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 7.3
     },
     {
       "id": "c96df1fe-1387-438f-a1d3-0a7459eaf63e",
@@ -17969,7 +18672,8 @@
       "duration": 29,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -6.5
     },
     {
       "id": "41549f72-7552-4a56-aa0c-3558ac75dcbe",
@@ -17985,7 +18689,8 @@
       "duration": 54,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -9.1
     },
     {
       "id": "b44a7bfb-34f9-45e3-91c6-db90b3227a25",
@@ -18000,7 +18705,8 @@
       "duration": 44,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.3
     },
     {
       "id": "fa7203d0-1bdc-466f-980e-510e0a12d07a",
@@ -18015,7 +18721,8 @@
       "duration": 41,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.6
     },
     {
       "id": "6f5bf86f-4e27-4831-8d76-a169c80c39f2",
@@ -18030,7 +18737,8 @@
       "duration": 30,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "59c4f48e-f2bf-4ade-ba54-638c58dd13ec",
@@ -18042,7 +18750,8 @@
       "duration": 31,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -7.8
     },
     {
       "id": "93190791-158a-4d6a-afb4-90475c2b60b2",
@@ -18057,7 +18766,8 @@
       "duration": 37,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.2
     },
     {
       "id": "c2c7b73b-1811-483c-b582-5bd2ddf3c523",
@@ -18073,7 +18783,8 @@
       "duration": 58,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -3.4
     },
     {
       "id": "baec263e-15e3-4ff6-8001-9d9767335f27",
@@ -18088,7 +18799,8 @@
       "duration": 63,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 3.4
     },
     {
       "id": "bf0afec1-b675-43e4-b05b-d1d1a2b2cd78",
@@ -18103,7 +18815,8 @@
       "duration": 60,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.3
     },
     {
       "id": "aa3d750f-a7a4-40fb-8115-74ff09beb80f",
@@ -18115,7 +18828,8 @@
       "duration": 66,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -9.6
     },
     {
       "id": "e8e69ed5-267d-4a27-9d1d-9f764ab8dd5e",
@@ -18127,7 +18841,8 @@
       "duration": 89,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 2.3
     },
     {
       "id": "49eb05b6-f743-47d2-920b-dfed7972c21d",
@@ -18139,7 +18854,8 @@
       "duration": 48,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 2.8
     },
     {
       "id": "6571e0f6-2761-47b5-bfdc-ca41cd5575ff",
@@ -18154,7 +18870,8 @@
       "duration": 61,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -4.9
     },
     {
       "id": "447b1c6c-89ee-4cf8-bdd0-17c2bb841133",
@@ -18166,7 +18883,8 @@
       "duration": 72,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -6.8
     },
     {
       "id": "d9f06dff-744d-4588-b1f2-b162cc648444",
@@ -18178,7 +18896,8 @@
       "duration": 59,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.2
     },
     {
       "id": "48e4fa7c-3d3f-40a9-9b3a-c7fb451fd4e0",
@@ -18193,7 +18912,8 @@
       "duration": 29,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -7.1
     },
     {
       "id": "c53454aa-71d8-4824-9450-1fdc997d3333",
@@ -18208,7 +18928,8 @@
       "duration": 60,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -8.6
     },
     {
       "id": "644789d2-f9a3-4dde-ae13-6182c88cfa28",
@@ -18223,7 +18944,8 @@
       "duration": 94,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -0.3
     },
     {
       "id": "a0ba9c06-dc11-4a2c-b123-632042d7c769",
@@ -18235,7 +18957,8 @@
       "duration": 32,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": -2.3
     },
     {
       "id": "ebffc37e-5484-4947-ae53-4b84c97ab7b0",
