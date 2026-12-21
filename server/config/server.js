@@ -124,6 +124,9 @@ export function createExpressApp({
   api.get('/account/progress', accountHandlers.progress);
   api.post('/account/packs/open', accountHandlers.openPack);
   api.post('/account/pieces/buy', accountHandlers.buyPiece);
+  api.get('/account/friends', accountHandlers.friends);
+  api.post('/account/friends', accountHandlers.addFriend);
+  api.delete('/account/friends/:pseudo', accountHandlers.removeFriend);
 
   // Gestion des joueurs : comptes admin seulement (adminHandlers vérifie la session)
   api.get('/admin/accounts', adminHandlers.list);

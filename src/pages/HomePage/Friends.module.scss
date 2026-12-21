@@ -1,0 +1,71 @@
+/* Amis (accueil) : même liste que les parties publiques, un champ pour ajouter. */
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-md);
+  background: var(--iozy-surface2);
+  color: var(--text-primary);
+  font: inherit;
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+.add,
+.remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--iozy-line-strong);
+    color: var(--text-primary);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+.add {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.remove {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.icon {
+  margin-right: 0.25rem;
+  vertical-align: -3px;
+}
+
+.live {
+  color: var(--iozy-ok);
+  font-weight: 600;
+}

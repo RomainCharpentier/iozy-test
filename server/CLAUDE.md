@@ -86,6 +86,11 @@ Décision Q-09 : on garde scores et juste/faux, **jamais le texte d'une réponse
 - **Carte d'un joueur** (`domain/playerCard.js`, pur, 2026-12-13) : `GET /api/rooms/:code/players/:playerId/card` (`no-store`) → `{ name, look, level, stats: { games, wins, bestMs }, themes: [{ id, found }] (les deux plus trouvés), achievements: [noms] (les trois plus récents), versus: { me, them, games } | null }`. Le compte se lit par `player.accountId` (jamais exposé) ; 404 « Pas de carte pour ce joueur. » pour un invité, un salon ou un joueur inconnu. `versus` : le compte de qui regarde (cookie) contre ce joueur, sur les soirées où les deux `accountKey` ont joué (une partie compte pour celui qui a fini devant, une égalité pour personne), null sans cookie, sur soi ou sans partie commune. `toPublicProgress` ajoute `stats.byTheme` (= `foundByCategory`) pour les barres du Profil. Tests : `domain/playerCard.test.mjs`, « Carte d’un joueur » dans `handlers/publicRooms.test.mjs`.
 - Tests : `domain/progress.test.mjs`, `handlers/progress.test.mjs` (vrai cookie, vrai fichier des comptes en dossier temporaire, partie jusqu'à `account:progress`, chibi diffusé).
 
+## Amis (2026-12-21)
+
+- `domain/friends.js` (pur) : `account.friends` = ids des comptes ajoutés (100 au plus, `withFriend`). Deux comptes qui se sont ajoutés l'un l'autre sont amis (`mutual`) ; un ajout sans retour est une demande, qui ne montre rien. `friendsView(me, comptes, salons)` → `{ friends: [{ pseudo, look, level, mutual, room }], requests: [{ pseudo, look, level }] }`, jamais un id ; `room` (`{ code, phase, players, full }`, le salon où l'ami est connecté par `player.accountId`) seulement entre amis, même privé : c'est rejoindre sans lien.
+- Routes (`accountHandlers`, 401 sans session) : `GET /api/account/friends`, `POST /api/account/friends { pseudo }` (404 pseudo inconnu, 400 soi-même ou plein), `DELETE /api/account/friends/:pseudo`. Chacune rend la vue. Tests : `handlers/friends.test.mjs`.
+
 ## Atelier des skins (2026-12-08)
 
 - **Quoi** : un admin fait un skin dans l'app (`/atelier-skins`) : ChatGPT dessine la planche, le **navigateur** la découpe (`src/lib/avatar/sheet.ts`, portage de `tools/avatars/split_sheet.py` + `make_masks.py` + `export_web.py`) et envoie les images finales. Le serveur ne fait ni Python ni traitement d'image.

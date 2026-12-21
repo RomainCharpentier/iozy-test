@@ -4,7 +4,7 @@
  */
 import { ApiError } from '@/api/client'
 import { accountApi } from '@/api/account'
-import type { AccountChange, GameAccount } from '@/api/account'
+import type { AccountChange, FriendsView, GameAccount } from '@/api/account'
 
 export type {
   AccountChange,
@@ -18,6 +18,9 @@ export type {
   LookSlot,
   PackPiece,
   ProgressGain,
+  Friend,
+  FriendCard,
+  FriendsView,
   Rarity,
 } from '@/api/account'
 
@@ -109,3 +112,15 @@ export const RARITY_NAMES = {
   legendaire: 'Légendaire',
   mythique: 'Mythique',
 } as const
+
+/** Les amis et les demandes reçues ; null si le serveur ne répond pas */
+export async function loadFriends(): Promise<FriendsView | null> {
+  try {
+    return await accountApi.friends()
+  } catch {
+    return null
+  }
+}
+
+export const addFriend = (pseudo: string) => accountApi.addFriend(pseudo)
+export const removeFriend = (pseudo: string) => accountApi.removeFriend(pseudo)

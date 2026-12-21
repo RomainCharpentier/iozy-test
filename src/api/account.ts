@@ -134,6 +134,25 @@ export type AccountChange = {
 
 type AccountReply = { account: GameAccount }
 
+/** Un ami, ou quelqu'un qui demande à l'être (jamais d'identifiant) */
+export interface FriendCard {
+  pseudo: string
+  look: PlayerLook | null
+  level: number
+}
+
+export interface Friend extends FriendCard {
+  /** Faux : demande envoyée, il ne t'a pas encore ajouté */
+  mutual: boolean
+  /** Le salon où il joue (amis seulement) */
+  room: { code: string; phase: 'waiting' | 'playing' | 'finished'; players: number; full: boolean } | null
+}
+
+export interface FriendsView {
+  friends: Friend[]
+  requests: FriendCard[]
+}
+
 const post = (body: unknown) => ({ method: 'POST', body: JSON.stringify(body) })
 
 /** Comptes du jeu : la session est un cookie HttpOnly posé par le serveur */
@@ -151,4 +170,9 @@ export const accountApi = {
     apiRequest('/api/account/packs/open', post({})),
   buyPiece: (slot: PackPiece['slot'], id: string): Promise<{ progress: AccountProgress }> =>
     apiRequest('/api/account/pieces/buy', post({ slot, id })),
+  friends: (): Promise<FriendsView> => apiRequest('/api/account/friends'),
+  addFriend: (pseudo: string): Promise<FriendsView> =>
+    apiRequest('/api/account/friends', post({ pseudo })),
+  removeFriend: (pseudo: string): Promise<FriendsView> =>
+    apiRequest(`/api/account/friends/${encodeURIComponent(pseudo)}`, { method: 'DELETE' }),
 }

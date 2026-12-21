@@ -75,8 +75,8 @@ export async function listAccounts(now = Date.now()) {
   }));
 }
 
-/** Change le pseudo, l'avatar, le look, le rôle et/ou le mot de passe ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
-export function updateAccount(id, { pseudo, avatar, look, role, passwordHash }, now = Date.now()) {
+/** Change le pseudo, l'avatar, le look, le rôle, le mot de passe et/ou les amis ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
+export function updateAccount(id, { pseudo, avatar, look, role, passwordHash, friends }, now = Date.now()) {
   return withWriteLock(async () => {
     const data = await readAll();
     const index = data.accounts.findIndex(a => a.id === id);
@@ -94,6 +94,7 @@ export function updateAccount(id, { pseudo, avatar, look, role, passwordHash }, 
     if (role === 'admin' || role === 'editeur') next.role = role;
     else if (role !== undefined) delete next.role;
     if (passwordHash !== undefined) next.passwordHash = passwordHash;
+    if (friends !== undefined) next.friends = friends;
     const accounts = [...data.accounts];
     accounts[index] = next;
     await writeAll({ ...data, accounts }, now);

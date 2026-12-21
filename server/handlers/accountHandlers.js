@@ -21,7 +21,7 @@ import {
 } from '../domain/account.js';
 import {
   PseudoTakenError, changeProgressOf, createAccount, createSession, deleteSession, findAccountByPseudo,
-  findSessionAccount, updateAccount,
+  findSessionAccount, listAccounts, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
 import {
@@ -29,6 +29,8 @@ import {
   unlockProgressOf,
 } from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
+import { friendsView, withFriend } from '../domain/friends.js';
+import { roomRepository } from '../infrastructure/roomRepository.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 10;
@@ -259,6 +261,41 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     res.json({ progress: toPublicProgress(result.progress, result.account.look, { allUnlocked }) });
   }
 
+  /** Les amis du compte (et le salon où chacun joue, s'il l'a ajouté aussi) et les demandes reçues */
+  async function friends(req, res) {
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    res.set('Cache-Control', 'no-store');
+    const accounts = (await listAccounts(now())).map(entry => entry.account);
+    res.json(friendsView(account, accounts, roomRepository.getAll()));
+  }
+
+  /** Ajoute un ami par son pseudo (une demande tant qu'il ne l'a pas ajouté en retour) */
+  async function addFriend(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    const target = typeof body.pseudo === 'string' ? await findAccountByPseudo(body.pseudo) : null;
+    const result = withFriend(account, target);
+    if (result.error) return res.status(target ? 400 : 404).json({ error: result.error, field: 'pseudo' });
+    const next = await updateAccount(account.id, { friends: result.friends }, now());
+    const accounts = (await listAccounts(now())).map(entry => entry.account);
+    res.json(friendsView(next, accounts, roomRepository.getAll()));
+  }
+
+  /** Retire un ami (ou refuse une demande : rien à faire, elle reste chez l'autre) */
+  async function removeFriend(req, res) {
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    const target = await findAccountByPseudo(String(req.params.pseudo ?? ''));
+    const next = target
+      ? await updateAccount(account.id, { friends: (account.friends ?? []).filter(id => id !== target.id) }, now())
+      : account;
+    const accounts = (await listAccounts(now())).map(entry => entry.account);
+    res.json(friendsView(next, accounts, roomRepository.getAll()));
+  }
+
   /** Une erreur inattendue devient un 500 lisible, jamais un crash */
   const safe = fn => (req, res) => fn(req, res).catch(error => {
     console.error('[compte]', error);
@@ -268,5 +305,6 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
   return {
     signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update),
     progress: safe(progress), openPack: safe(openPack), buyPiece: safe(buyPiece),
+    friends: safe(friends), addFriend: safe(addFriend), removeFriend: safe(removeFriend),
   };
 }

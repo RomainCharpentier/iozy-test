@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import HomeMenu, { type BankSize } from '@/pages/HomePage/HomeMenu'
 import PublicRooms from '@/pages/HomePage/PublicRooms'
+import Friends from '@/pages/HomePage/Friends'
 import { useEnsureName } from '@/components/common/NameSheet'
 import { useGameState } from '@/lib/game/GameContext'
 import { settingsService } from '@/services/settingsService'
@@ -100,7 +101,12 @@ export default function HomePage() {
         formatId={formatId}
         onFormatChange={changeFormat}
         onQuickGame={() => ensureName(createRoom)}
-        aside={<PublicRooms />}
+        aside={
+          <>
+            <Friends />
+            <PublicRooms />
+          </>
+        }
       />
       {sheet}
     </>
