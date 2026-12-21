@@ -44,4 +44,10 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  // La raison sur sa ligne, le nombre d'extraits dessous : rien n'est coupé au milieu
+  .badge {
+    display: table;
+    margin: 0.2rem 0 0.25rem;
+  }
 }

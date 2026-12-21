@@ -1,43 +1,17 @@
 import styles from '@/pages/HomePage/ForYou.module.scss'
 import { useEffect, useState } from 'react'
-import {
-  CalendarClock,
-  Castle,
-  Clapperboard,
-  Compass,
-  Disc3,
-  Gamepad2,
-  Moon,
-  Music,
-  Palette,
-  Shuffle,
-  Sparkles,
-  Tv,
-  type LucideIcon,
-} from 'lucide-react'
+import { CalendarClock, Compass, Shuffle } from 'lucide-react'
 import SceneRow, { sceneRowStyles as row } from '@/components/common/SceneRow'
 import { DEFAULT_CATEGORIES, type Category, type CategoryInfo } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { countForCategories, type BankSummary } from '@/services/bankService'
 import { loadProgress } from '@/services/accountService'
 import { useAccount } from '@/lib/account/GameAccount'
-import { parentOf, themeNameOf } from '@/lib/game/subThemes'
+import { themeNameOf } from '@/lib/game/subThemes'
+import { themeLookOf } from '@/lib/game/themeLook'
 import { recommendRooms, type Recommendation } from '@/pages/HomePage/recommendations'
 import { soundManager } from '@/utils/sounds'
 
-/** L'image d'un thème : un décor peint et une icône à son ton (jamais d'emoji, charte) */
-const THEME_LOOK: Record<string, { decor: string; Icon: LucideIcon; tone: string }> = {
-  chansons: { decor: 'violet', Icon: Music, tone: 'var(--tone-violet)' },
-  series: { decor: 'vert', Icon: Tv, tone: 'var(--tone-green)' },
-  animes: { decor: 'aurore', Icon: Disc3, tone: 'var(--tone-pink)' },
-  'animes-openings': { decor: 'rose', Icon: Sparkles, tone: 'var(--tone-pink)' },
-  'animes-endings': { decor: 'cyan', Icon: Moon, tone: 'var(--tone-cyan)' },
-  films: { decor: 'ambre', Icon: Clapperboard, tone: 'var(--tone-amber)' },
-  jeux: { decor: 'cyan', Icon: Gamepad2, tone: 'var(--tone-cyan)' },
-  disney: { decor: 'rose', Icon: Castle, tone: 'var(--tone-violet)' },
-  'dessins-animes': { decor: 'ambre', Icon: Palette, tone: 'var(--tone-amber)' },
-}
-const lookOf = (id: Category) => THEME_LOOK[parentOf(id)] ?? THEME_LOOK.chansons
 
 /** Le décor d'une époque */
 const ERA_DECOR: Record<string, string> = {
@@ -122,7 +96,7 @@ export default function ForYou({ summary, disabled, onPlay }: ForYouProps) {
         tone: 'var(--tone-violet)',
       }
     }
-    const look = lookOf(lead)
+    const look = themeLookOf(lead)
     return {
       title: listNames(r.categories.map((id) => themeNameOf(id, infos))),
       meta: r.found ? `${r.found} trouvés · ${count} extraits` : `${count} extraits`,

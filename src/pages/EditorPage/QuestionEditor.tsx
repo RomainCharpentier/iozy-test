@@ -1,3 +1,4 @@
+import ThemeIcon from '@/components/common/ThemeIcon'
 import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
@@ -285,7 +286,7 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
                   aria-pressed={active}
                   onClick={() => setFilterCategory(active ? 'all' : cat.id)}
                 >
-                  <span aria-hidden="true">{cat.emoji}</span>
+                  <ThemeIcon categoryId={cat.id} />
                   <span className={styles.statCategoryName}>{cat.name}</span>
                   <span className={styles.statValue}>{count}</span>
                 </button>

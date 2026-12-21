@@ -1,3 +1,4 @@
+import ThemeIcon from '@/components/common/ThemeIcon'
 import styles from '@/pages/EditorPage/VideoImportPage.module.scss'
 import { parseAliases } from '@/lib/questionAliases'
 import { useState, useEffect, useCallback, useMemo } from 'react'
@@ -742,7 +743,7 @@ export default function VideoImportPage() {
               aria-pressed={active}
               onClick={() => toggleCategory(cat.id)}
             >
-              {cat.emoji && <span aria-hidden="true">{cat.emoji}</span>}
+              <ThemeIcon categoryId={cat.id} />
               {cat.name}
             </button>
           )

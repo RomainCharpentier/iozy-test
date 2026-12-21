@@ -156,4 +156,9 @@
   .extra {
     display: none;
   }
+
+  // Étroit : la méta (raison, nombre d'extraits) passe à la ligne plutôt que d'être coupée
+  .meta {
+    white-space: normal;
+  }
 }

@@ -463,9 +463,11 @@ export default function RoomCreator({
           showLink={showLink}
           extra={
             <>
+              {/* Venu de « Sur la télé » : la télé d'abord, le reste ensuite */}
+              {preset?.screen && <ScreenPairPanel roomCode={roomCode} defaultOpen />}
               {inviteExtra?.(roomCode)}
               <LobbyChat roomCode={roomCode} players={players} />
-              <ScreenPairPanel roomCode={roomCode} defaultOpen={preset?.screen} />
+              {!preset?.screen && <ScreenPairPanel roomCode={roomCode} />}
             </>
           }
         />

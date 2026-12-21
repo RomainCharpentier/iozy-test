@@ -1,3 +1,4 @@
+import ThemeIcon from '@/components/common/ThemeIcon'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
 import { ArrowLeft, Check, ChevronDown, Play, SlidersHorizontal } from 'lucide-react'
@@ -182,7 +183,7 @@ export default function RoomConfigPanel({
 
   const getCategoryInfo = (categoryId: string) => {
     const info = categoryInfos.find((c) => c.id === parentOf(categoryId))
-    return { emoji: info?.emoji ?? '', name: themeNameOf(categoryId, categoryInfos) }
+    return { name: themeNameOf(categoryId, categoryInfos) }
   }
 
   // Les thèmes proposés : ceux qui ont des questions, dans l'ordre de la banque, plus un
@@ -394,7 +395,13 @@ export default function RoomConfigPanel({
                       className={`${styles.themeMark} ${partial ? styles.themeMarkPartial : ''}`}
                       aria-hidden="true"
                     >
-                      {selected ? <Check size={14} strokeWidth={3} /> : partial ? '–' : info.emoji}
+                      {selected ? (
+                        <Check size={14} strokeWidth={3} />
+                      ) : partial ? (
+                        '–'
+                      ) : (
+                        <ThemeIcon categoryId={id} size={14} colored={false} />
+                      )}
                     </span>
                     {info.name}
                     <span className={styles.themeCount}>
@@ -461,7 +468,7 @@ export default function RoomConfigPanel({
               const catInfo = getCategoryInfo(category)
               return (
                 <span key={category} className={ds.chip}>
-                  <span aria-hidden="true">{catInfo.emoji}</span>
+                  <ThemeIcon categoryId={category} />
                   {catInfo.name}
                 </span>
               )

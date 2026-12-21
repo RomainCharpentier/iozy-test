@@ -1,3 +1,4 @@
+import ThemeIcon from '@/components/common/ThemeIcon'
 import styles from '@/components/editor/CategorySelector.module.scss'
 import { useState, useMemo } from 'react'
 import type { Category, CategoryInfo } from '@/types'
@@ -89,9 +90,7 @@ export default function CategorySelector({
                   onClick={() => toggleCategory(category.id)}
                   title={category.name}
                 >
-                  <span className={styles.emojiLarge} style={{ fontSize: '32px' }}>
-                    {category.emoji}
-                  </span>
+                  <ThemeIcon categoryId={category.id} size={32} className={styles.emojiLarge} />
                   <span className={styles.nameText}>{category.name}</span>
                   {isSelected && <span className={styles.selectedIndicator}>✓</span>}
                 </button>

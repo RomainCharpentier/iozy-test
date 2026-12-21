@@ -22,7 +22,7 @@ import { getReadyStatus } from '@/pages/GamePage/question/readyStatus'
 import { TIMING } from '@/services/gameService'
 import { getPlayerId } from '@/utils/playerId'
 import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
-import CategoryIcon from '@/components/common/CategoryIcon'
+import ThemeIcon from '@/components/common/ThemeIcon'
 import type { CategoryInfo } from '@/types'
 import { DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
@@ -447,9 +447,7 @@ export default function QuestionCard({
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
   const songType = formatSongType(question.publicFields)
-  const categoryIcon = (
-    <CategoryIcon categoryId={categoryId} iconId={categoryInfo?.emoji} size={20} />
-  )
+  const categoryIcon = <ThemeIcon categoryId={categoryId} size={20} colored={false} />
   const totalSeconds = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
   const kindPlaceholder = ANSWER_PLACEHOLDERS[fieldKindFor([categoryInfo ?? categoryId])]
 

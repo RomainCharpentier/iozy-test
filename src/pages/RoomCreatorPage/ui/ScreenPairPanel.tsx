@@ -115,6 +115,7 @@ export default function ScreenPairPanel({
               autoComplete="off"
               maxLength={4}
               placeholder="0000"
+              autoFocus={defaultOpen}
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 4))}
               aria-invalid={error ? true : undefined}

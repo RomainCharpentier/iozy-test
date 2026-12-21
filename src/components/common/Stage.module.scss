@@ -105,11 +105,20 @@
     min-height: 0;
   }
 
+  // Le décor s'arrête sous les pieds du chibi : son sol (80 % de l'image) est en bas de la
+  // bande, et le texte se pose dessous sur le fond uni
+  .decor {
+    inset: 0 0 auto;
+    height: 13rem;
+    object-position: 50% 78%;
+  }
+
   .veil {
     background: linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--iozy-bg) 96%, transparent) 45%,
-      color-mix(in srgb, var(--iozy-bg) 20%, transparent) 100%
+      180deg,
+      color-mix(in srgb, var(--iozy-bg) 8%, transparent) 0,
+      color-mix(in srgb, var(--iozy-bg) 25%, transparent) 8rem,
+      var(--iozy-bg) 13rem
     );
   }
 

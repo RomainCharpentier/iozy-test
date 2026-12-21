@@ -1,3 +1,4 @@
+import ThemeIcon from '@/components/common/ThemeIcon'
 import styles from '@/pages/ProfilePage/ui/Overview.module.scss'
 import { ArrowRight, Lock, Trophy } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -72,7 +73,7 @@ function Themes({ byTheme, found }: { byTheme: Record<string, number>; found: nu
           return (
             <li key={id} className={styles.bar}>
               <span className={styles.barLabel}>
-                {theme?.emoji && <span aria-hidden="true">{theme.emoji}</span>}
+                <ThemeIcon categoryId={id} />
                 {theme?.name ?? id}
               </span>
               <span className={styles.track} aria-hidden="true">
