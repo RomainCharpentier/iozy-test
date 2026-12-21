@@ -16,6 +16,7 @@ interface AudioPlayerProps {
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   timeLimit?: number // Durée du chrono : le départ est avancé si l'extrait serait trop court
   muted?: boolean // Son coupé localement
+  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
 }
 
 export default function AudioPlayer({

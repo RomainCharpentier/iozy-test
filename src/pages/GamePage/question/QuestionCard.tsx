@@ -540,6 +540,7 @@ export default function QuestionCard({
                     startFraction={question.startFraction}
                     mediaDuration={getQuestionPlayableEnd(question)}
                     muted={muted || veil !== undefined}
+                    loudness={question.loudness}
                     veil={veil}
                   />
                 </RoundClockContext.Provider>

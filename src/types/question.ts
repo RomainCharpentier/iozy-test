@@ -27,6 +27,8 @@ export interface Question {
   duration?: number
   /** Image fixe (pochette, paroles) : jamais de manche à l'image (X-02) */
   still?: boolean
+  /** Niveau sonore mesuré par YouTube (dB, 0 = sa référence) : les extraits trop forts sont baissés */
+  loudness?: number
   /**
    * Fin de l'extrait en secondes (entier > startTime), choisie dans l'éditeur : les départs
    * sont tirés entre `startTime` et « endTime − chrono ». Absent : jusqu'à la fin du média.

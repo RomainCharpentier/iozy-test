@@ -14,3 +14,14 @@ describe('useMediaVolume', () => {
     expect(settingsService.getSetting('mediaVolume')).toBe(0)
   })
 })
+
+describe('loudnessGain', () => {
+  it('baisse un extrait fort jusqu’au niveau visé, laisse un faible tel quel', async () => {
+    const { loudnessGain, LOUDNESS_TARGET_DB } = await import('@/hooks/useMediaVolume')
+    expect(loudnessGain(undefined)).toBe(1)
+    expect(loudnessGain(-12)).toBe(1)
+    expect(loudnessGain(LOUDNESS_TARGET_DB)).toBeCloseTo(1)
+    expect(loudnessGain(8)).toBeCloseTo(loudnessGain(0)) // YouTube l'a déjà ramené à 0 dB
+    expect(loudnessGain(0)).toBeCloseTo(10 ** (LOUDNESS_TARGET_DB / 20))
+  })
+})

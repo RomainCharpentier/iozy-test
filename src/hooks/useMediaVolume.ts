@@ -18,6 +18,18 @@ const subscribe = (listener: () => void) => {
 
 const read = () => settingsService.getSetting('mediaVolume')
 
+// Niveau visé (dB YouTube) : un extrait plus fort est baissé d'autant, un plus faible joue tel quel
+export const LOUDNESS_TARGET_DB = -4
+
+/**
+ * Facteur de volume d'un extrait d'après son niveau mesuré par YouTube (1 sans mesure).
+ * YouTube ramène déjà à 0 dB ce qui le dépasse : le niveau joué est min(mesure, 0).
+ */
+export function loudnessGain(loudness?: number): number {
+  if (typeof loudness !== 'number' || !Number.isFinite(loudness)) return 1
+  return Math.min(1, 10 ** ((LOUDNESS_TARGET_DB - Math.min(loudness, 0)) / 20))
+}
+
 export function useMediaVolume(): number {
   return useSyncExternalStore(subscribe, read, read)
 }

@@ -39,6 +39,7 @@ interface YouTubePlayerProps {
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   muted?: boolean // Son coupé localement
+  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
   /** Manche « À l'image » : la vidéo visible pendant la devinette, floutée de N px */
   veil?: number
 }
@@ -193,7 +194,7 @@ export default function YouTubePlayer({
           playerRef.current = player
           forceGenericIframeTitle(player.getIframe())
           if (mutedRef.current) player.mute()
-          player.setVolume?.(volumeRef.current)
+          player.setVolume?.(Math.round(volumeRef.current))
           setIsPlayerReady(true)
           callbacksRef.current.onMediaReady?.()
         },
@@ -373,7 +374,7 @@ export default function YouTubePlayer({
   }, [muted, isPlayerReady])
 
   useEffect(() => {
-    if (isPlayerReady) playerRef.current?.setVolume?.(volume)
+    if (isPlayerReady) playerRef.current?.setVolume?.(Math.round(volume))
   }, [volume, isPlayerReady])
 
   // Gérer le redémarrage

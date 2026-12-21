@@ -1,3 +1,4 @@
+import { loudnessGain } from '@/hooks/useMediaVolume'
 import styles from '@/components/media/MediaPlayer.module.scss'
 import { useEffect } from 'react'
 import type { MediaType } from '@/types'
@@ -24,6 +25,7 @@ interface MediaPlayerProps {
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
   mediaDuration?: number // Durée connue du média (relevée par l'éditeur), en secondes
   muted?: boolean // Son coupé localement (bouton « Son » de la barre du haut)
+  loudness?: number // Niveau mesuré de l'extrait (dB), voir loudnessGain
   /** Manche « À l'image » : la vidéo montrée floutée pendant la devinette (px) */
   veil?: number
 }
@@ -46,8 +48,10 @@ export default function MediaPlayer({
   startFraction,
   mediaDuration,
   muted = false,
+  loudness,
   veil,
 }: MediaPlayerProps) {
+  const gain = loudnessGain(loudness)
   useEffect(() => {
     if (type === 'image' && onMediaReady) {
       const img = new Image()
@@ -94,6 +98,7 @@ export default function MediaPlayer({
         startFraction={startFraction}
         mediaDuration={mediaDuration}
         muted={muted}
+        gain={gain}
         veil={veil}
       />
     )
@@ -139,6 +144,7 @@ export default function MediaPlayer({
         mediaDuration={mediaDuration}
         timeLimit={timeLimit}
         muted={muted}
+        gain={gain}
       />
     )
   }
@@ -161,6 +167,7 @@ export default function MediaPlayer({
         startFraction={startFraction}
         mediaDuration={mediaDuration}
         muted={muted}
+        gain={gain}
       />
     )
   }

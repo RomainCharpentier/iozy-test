@@ -21,6 +21,7 @@ interface VideoPlayerProps {
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   muted?: boolean // Son coupé localement
+  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
 }
 
 export default function VideoPlayer({

@@ -232,6 +232,7 @@ export default function ScreenPage() {
           timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
           shouldPause={round.waitingForGo || paused !== null || silent}
           muted={veil !== undefined}
+          loudness={question.loudness}
           veil={veil}
           onMediaReady={mediaReady}
           startSeconds={getQuestionStartTime(question)}

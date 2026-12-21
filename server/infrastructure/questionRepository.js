@@ -144,6 +144,10 @@ function assertValidStartTime(question) {
       `aliases doit être une liste de ${ALIASES_MAX} textes au plus (${ALIAS_MAX_LENGTH} caractères)`
     );
   }
+  // Niveau sonore mesuré par YouTube (dB) : sert à égaliser le volume des extraits
+  if (question.loudness !== undefined && !(Number.isFinite(question.loudness) && Math.abs(question.loudness) <= 60)) {
+    throw new InvalidQuestionsDataError('loudness doit être un nombre de décibels entre -60 et 60');
+  }
   // Image fixe (pochette, paroles) : jamais de manche à l'image
   if (question.still !== undefined && typeof question.still !== 'boolean') {
     throw new InvalidQuestionsDataError('still doit être vrai ou faux');
