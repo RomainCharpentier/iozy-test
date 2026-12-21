@@ -1,9 +1,9 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 import { Flame } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/Troupe.module.scss'
 import ChibiView from '@/components/avatar/ChibiView'
 import type { Pose } from '@/lib/avatar/manifest'
-import { chibiOf, stageOf } from '@/lib/avatar/player'
+import { chibiOf } from '@/lib/avatar/player'
 import { formatFoundAt } from '@/lib/game/rules'
 import { isOnFire } from '@/lib/game/liveFeel'
 import type { LiveBubble } from '@/pages/GamePage/useLiveFeel'
@@ -107,13 +107,9 @@ export default function Troupe({
   const actors = players.filter((p) => !p.isAnimator)
   if (actors.length === 0) return null
   const headsOnly = actors.length > TROUPE_FULL_BODY_MAX
-  // La troupe joue sur la scène du salon : le décor de l'hôte, le studio sans
-  const decor = stageOf(players.find((p) => p.isHost)?.look?.bg)
   return (
     <div
       className={styles.troupe}
-      data-theme="dark"
-      style={{ '--troupe-decor': `url("${decor}")` } as CSSProperties}
       data-heads={headsOnly ? 'true' : undefined}
       data-size={size}
       data-reveal={round.isRevealPhase ? 'true' : undefined}

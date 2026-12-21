@@ -12,17 +12,8 @@
   padding: 1.75rem var(--space-3) var(--space-2);
   border-radius: var(--radius-xl);
   border: 1px solid var(--iozy-line);
-  // Le décor peint (DA 4b), assombri pour que les chibis et leurs noms restent devant ;
-  // calé sur le sol des décors (80 %) pour que les pieds s'y posent
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--iozy-bg) 55%, transparent),
-      color-mix(in srgb, var(--iozy-bg) 25%, transparent) 60%,
-      color-mix(in srgb, var(--iozy-bg) 45%, transparent)
-    ),
-    var(--troupe-decor, none) 50% 78% / cover no-repeat,
-    var(--iozy-surface);
+  // Pas de décor en partie (choix du propriétaire, 2026-12-21) : la surface des panneaux
+  background: var(--iozy-surface);
   overflow: hidden;
 }
 
