@@ -125,9 +125,32 @@ export function compareAnswers(answer1, answer2) {
     return forms1.some(a => forms2.some(b => isClose(a, b)));
 }
 
-/** Juste si la réponse vaut la réponse attendue ou l'une des autres réponses acceptées */
+/**
+ * Sigles d'un titre de trois mots ou plus, avec et sans l'article initial :
+ * « My Hero Academia » → « mha », « L'Attaque des Titans » → « ladt » et « adt ».
+ */
+function acronymsOf(expected) {
+    const acronyms = new Set();
+    for (const form of answerForms(expected)) {
+        const words = form.split(/[\s-]+/).filter(word => /[a-z0-9]/.test(word));
+        if (words.length >= 3) acronyms.add(words.map(word => word.match(/[a-z0-9]/)[0]).join(''));
+    }
+    return acronyms;
+}
+
+/** Ce que le joueur a tapé, réduit à un sigle possible (« M.H.A », « m h a » → « mha ») */
+function asAcronym(answer) {
+    const compact = normalizeAnswer(answer).replace(/[\s.'-]/g, '');
+    return /^[a-z0-9]{3,}$/.test(compact) ? compact : '';
+}
+
+/** Juste si la réponse vaut la réponse attendue, l'une des autres réponses acceptées ou leur sigle */
 export function matchesAnswer(answer, question) {
     if (!question) return false;
-    const accepted = [question.answer, ...(Array.isArray(question.aliases) ? question.aliases : [])];
-    return accepted.some(expected => typeof expected === 'string' && compareAnswers(answer, expected));
+    const accepted = [question.answer, ...(Array.isArray(question.aliases) ? question.aliases : [])]
+        .filter(expected => typeof expected === 'string');
+    if (accepted.some(expected => compareAnswers(answer, expected))) return true;
+    // Sigle exact seulement : pas de faute de frappe tolérée sur trois lettres
+    const typed = asAcronym(answer);
+    return Boolean(typed) && accepted.some(expected => acronymsOf(expected).has(typed));
 }
