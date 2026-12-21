@@ -10407,7 +10407,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.4
+      "loudness": 6.4,
+      "still": true
     },
     {
       "id": "e2e3dec4-f043-4d3c-a984-a808076f387a",
@@ -10422,20 +10423,6 @@
         "Années 2020"
       ],
       "loudness": 5.5
-    },
-    {
-      "id": "44bc7735-90a3-4eac-8f33-df5c447ca6d4",
-      "category": "animes-endings",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=OoJBMjjIXY4",
-      "answer": "Spy x Family",
-      "hint": "Espion, tueuse et télépathe",
-      "duration": 101,
-      "endTime": 88,
-      "tags": [
-        "Années 2020"
-      ],
-      "loudness": 1.6
     },
     {
       "id": "149a9236-82ff-49b8-9b93-b0862a716a1c",
@@ -10463,23 +10450,6 @@
         "Années 2020"
       ],
       "loudness": -6.9
-    },
-    {
-      "id": "b745b41b-c53e-4757-877f-40674c11a14a",
-      "category": "animes-endings",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=pZzQzr9y3vg",
-      "answer": "Neon Genesis Evangelion",
-      "hint": "Robots géants et anges",
-      "aliases": [
-        "Evangelion"
-      ],
-      "duration": 67,
-      "endTime": 60,
-      "tags": [
-        "Années 90"
-      ],
-      "loudness": 0.2
     },
     {
       "id": "c2b8457d-ae31-46c2-b7df-d27a02647507",
@@ -10519,18 +10489,17 @@
       "id": "d065edc6-d135-4590-b4be-1f2bedae49d2",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=T5GDLgdDqUQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=eglYGbybkrY",
       "answer": "Fullmetal Alchemist: Brotherhood",
       "hint": "Alchimie",
       "aliases": [
         "Fullmetal Alchemist"
       ],
-      "duration": 93,
-      "endTime": 88,
+      "duration": 211,
       "tags": [
         "Années 2000"
       ],
-      "loudness": -5.6
+      "loudness": 4.8
     },
     {
       "id": "6c5f5e5c-d220-4e99-baed-06d85e8408a0",
@@ -10565,7 +10534,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.3
+      "loudness": 6.3,
+      "still": true
     },
     {
       "id": "0f79afa5-3849-4f37-9f87-03752b832aca",
@@ -10703,18 +10673,18 @@
       "id": "7fb96435-a5ef-4ae6-b11e-d26ac808deee",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=wdg7VWiBjVU",
+      "mediaUrl": "https://www.youtube.com/watch?v=DScR3LonMFA",
       "answer": "Kaguya-sama: Love Is War",
       "hint": "Conseil des élèves",
       "aliases": [
         "Kaguya-sama"
       ],
-      "duration": 114,
+      "duration": 111,
       "endTime": 88,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.1
+      "loudness": -0.2
     },
     {
       "id": "ed6ab726-28f4-4bd1-9055-6d32ab1dd6c0",
@@ -10781,15 +10751,15 @@
       "id": "abcffedd-3b54-4dc9-9885-40a482b5176c",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=x95OgeQVibg",
+      "mediaUrl": "https://www.youtube.com/watch?v=8opU60Y3i2o",
       "answer": "Steins;Gate",
       "hint": "Micro-ondes temporel",
-      "duration": 92,
-      "endTime": 88,
+      "duration": 303,
       "tags": [
         "Années 2010"
       ],
-      "loudness": -4.9
+      "loudness": 8.2,
+      "still": true
     },
     {
       "id": "10663337-ade0-4ed2-9201-4d8890399c41",
@@ -10819,12 +10789,13 @@
       "fields": {
         "type": "Ending",
         "song": "Groovy!",
-        "artist": "Naomi Kaitani"
+        "artist": "Kohmi Hirose"
       },
       "tags": [
         "Années 90"
       ],
-      "loudness": 4.6
+      "loudness": 4.6,
+      "still": true
     },
     {
       "id": "d3a4e177-8ff2-470e-8e3c-0dad52c4f41a",
@@ -10848,15 +10819,14 @@
       "id": "46800d54-a883-4457-94e1-7db077ca9d32",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=MpwlzIJZMs4",
+      "mediaUrl": "https://www.youtube.com/watch?v=fXw-v4JS5q4",
       "answer": "Dragon Ball GT",
       "hint": "Boules de cristal noires",
-      "duration": 98,
-      "endTime": 88,
+      "duration": 250,
       "tags": [
         "Années 90"
       ],
-      "loudness": -6.8
+      "loudness": 5.8
     },
     {
       "id": "6b21381c-fd99-4d47-bb1c-689a7b88340f",
@@ -10881,27 +10851,15 @@
       "id": "4130844f-d2a6-4e52-8e09-2388a4a29bb6",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=-cwa3glaX3c",
+      "mediaUrl": "https://www.youtube.com/watch?v=NweUS90PRLQ",
       "answer": "Clannad",
       "hint": "Famille dango",
-      "duration": 90,
+      "duration": 273,
       "tags": [
         "Années 2000"
       ],
-      "loudness": -12.5
-    },
-    {
-      "id": "fa0df3d7-c2a3-467f-87e3-08680ad5c6a1",
-      "category": "animes-endings",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=xTd9E6YHsQU",
-      "answer": "K-On!",
-      "hint": "Club de musique",
-      "duration": 90,
-      "tags": [
-        "Années 2000"
-      ],
-      "loudness": -2.2
+      "loudness": 0.9,
+      "still": true
     },
     {
       "id": "3aca650c-8b54-408c-b022-7a6e98733bfb",
@@ -10925,15 +10883,14 @@
       "id": "eb087485-37e8-48e5-95d8-9fb40067e205",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=ZTmQiCHKPHE",
+      "mediaUrl": "https://www.youtube.com/watch?v=b2SxY0zYNRM",
       "answer": "Code Geass",
       "hint": "Lelouch",
-      "duration": 91,
-      "endTime": 88,
+      "duration": 271,
       "tags": [
         "Années 2000"
       ],
-      "loudness": -5.9
+      "loudness": 7.2
     },
     {
       "id": "8f561b96-b3f5-43f9-bf00-c1c8368a06ca",
@@ -11080,7 +11037,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wbQEA_nxLaE",
       "answer": "Bocchi the Rock!",
-      "hint": "Groupe de rock",
+      "hint": "Lycéenne timide guitariste",
       "duration": 100,
       "endTime": 88,
       "tags": [
@@ -11139,7 +11096,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 6.4
+      "loudness": 6.4,
+      "still": true
     },
     {
       "id": "a6994e61-a13d-4399-9a70-686f8e5c115f",
@@ -11235,7 +11193,7 @@
       "id": "29a71d11-0483-470f-814e-fb0b3c26052c",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=EktfeOrYkIY",
+      "mediaUrl": "https://www.youtube.com/watch?v=C3S3YJW9-CA",
       "answer": "La Mélancolie de Haruhi Suzumiya",
       "hint": "Brigade SOS",
       "aliases": [
@@ -11243,12 +11201,12 @@
         "Haruhi Suzumiya",
         "Haruhi"
       ],
-      "duration": 97,
-      "endTime": 65,
+      "duration": 218,
       "tags": [
         "Années 2000"
       ],
-      "loudness": -0.1
+      "loudness": 7.2,
+      "still": true
     },
     {
       "id": "48aad863-8a85-4057-a5c8-8887eb6a3f66",
@@ -11315,7 +11273,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.6
+      "loudness": 6.6,
+      "still": true
     },
     {
       "id": "785ad00c-7a29-4c11-9309-6e49e56b2ea8",
@@ -11339,14 +11298,14 @@
       "id": "299f8e79-e87c-44d2-81d4-d0271b761139",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=xZ9K927dl9g",
+      "mediaUrl": "https://www.youtube.com/watch?v=DmSOl5NzlOg",
       "answer": "Ranma ½",
       "hint": "Eau froide, eau chaude",
-      "duration": 88,
+      "duration": 89,
       "tags": [
         "Années 80"
       ],
-      "loudness": 4.3
+      "loudness": 3.4
     },
     {
       "id": "0fb3707f-cb27-4808-ba69-cefdd6658840",
@@ -11477,46 +11436,31 @@
       "loudness": -6.6
     },
     {
-      "id": "ca805485-a01a-483c-a3a0-7f527d97d9b6",
-      "category": "animes-endings",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=CYVv3WFJobc",
-      "answer": "Dragon Ball Z",
-      "hint": "Saiyans",
-      "duration": 103,
-      "startTime": 2,
-      "endTime": 88,
-      "tags": [
-        "Années 80"
-      ],
-      "loudness": -5.1
-    },
-    {
       "id": "a382cab5-11a4-4916-953e-6c016fbe352a",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=3MhjvPRsarA",
+      "mediaUrl": "https://www.youtube.com/watch?v=HAsFPfjQRAA",
       "answer": "Hajime no Ippo",
       "hint": "Boxe",
-      "duration": 75,
+      "duration": 328,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 3.6
+      "loudness": -8
     },
     {
       "id": "b563baf0-c9e4-4fa8-a548-c832090546d2",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=WHYBdTuF7OY",
+      "mediaUrl": "https://www.youtube.com/watch?v=yqtgrDqdUjM",
       "answer": "Made in Abyss",
       "hint": "Descente dans le gouffre",
-      "duration": 92,
+      "duration": 94,
       "endTime": 88,
       "tags": [
         "Années 2010"
       ],
-      "loudness": -6.5
+      "loudness": 5.6
     },
     {
       "id": "3f11ad24-15ba-432f-b6da-802d40a356e9",
@@ -11590,21 +11534,6 @@
         "Années 90"
       ],
       "loudness": -10.5
-    },
-    {
-      "id": "b4874466-cb10-466f-a8b0-1a9565048fc8",
-      "category": "animes-endings",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=QASTNLO_4fA",
-      "answer": "Sailor Moon",
-      "hint": "Guerrières en jupette",
-      "duration": 92,
-      "startTime": 2,
-      "endTime": 88,
-      "tags": [
-        "Années 90"
-      ],
-      "loudness": -8.4
     },
     {
       "id": "130f3c76-4389-41ca-9d9d-70275b40f27f",
@@ -11974,7 +11903,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 8.6
+      "loudness": 8.6,
+      "still": true
     },
     {
       "id": "958673e4-99e4-4a1c-b71f-af7389a1e81b",
@@ -12086,7 +12016,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.1
+      "loudness": 7.1,
+      "still": true
     },
     {
       "id": "e64a3a6f-6111-4495-8d73-3610160f792d",
@@ -12266,7 +12197,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.5
+      "loudness": 7.5,
+      "still": true
     },
     {
       "id": "3832fb1d-4048-4662-b71a-27d43ad8f2aa",
@@ -12311,7 +12243,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 8
+      "loudness": 8,
+      "still": true
     },
     {
       "id": "ac53c632-30f7-47d3-b8d3-9e592aaaddbd",
@@ -12364,7 +12297,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IwHwv-lcxi4",
       "answer": "Bocchi the Rock!",
-      "hint": "Groupe de rock",
+      "hint": "Lycéenne timide guitariste",
       "aliases": [
         "Bocchi"
       ],
@@ -12539,7 +12472,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=C83_rZh_QS4",
       "answer": "Moi, quand je me réincarne en Slime",
-      "hint": "Réincarné en slime",
+      "hint": "Monstre gluant dans un autre monde",
       "aliases": [
         "That Time I Got Reincarnated as a Slime",
         "Tensura",
@@ -12618,12 +12551,13 @@
       "fields": {
         "type": "Ending",
         "song": "Climber",
-        "artist": "SPYAIR"
+        "artist": "Galileo Galilei"
       },
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.5
+      "loudness": 7.5,
+      "still": true
     },
     {
       "id": "4e760b35-4a92-4913-b1d9-0694c692db31",
@@ -12662,7 +12596,7 @@
       "fields": {
         "type": "Ending",
         "song": "Ai wa Kusuri",
-        "artist": "Hana Hope"
+        "artist": "wacci"
       },
       "tags": [
         "Années 2020"
@@ -12765,9 +12699,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=zK3YHKYM6PQ",
       "answer": "K-On!",
       "hint": "Club de musique",
-      "aliases": [
-        "K-On"
-      ],
       "duration": 227,
       "fields": {
         "type": "Ending",
@@ -12817,7 +12748,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.2
+      "loudness": 5.2,
+      "still": true
     },
     {
       "id": "81e1bcc5-d8ff-4de8-b360-1455eeb53296",
