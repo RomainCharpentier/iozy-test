@@ -7,7 +7,7 @@ test('une catégorie par défaut absente de la liste enregistrée prend sa place
   const list = withDefaultCategories(saved);
   assert.deepStrictEqual(
     list.map(c => c.id),
-    ['chansons', 'series', 'animes', 'animes-openings', 'animes-endings', 'films', 'jeux', 'disney']
+    ['chansons', 'series', 'animes', 'animes-openings', 'animes-endings', 'films', 'jeux', 'disney', 'dessins-animes']
   );
   assert.strictEqual(list[0].name, 'chansons !', 'un nom modifié est gardé');
   assert.strictEqual(saved.length, 6);

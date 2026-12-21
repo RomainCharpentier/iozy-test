@@ -1,3 +1,4 @@
+import { themeNameOf } from '@/lib/game/subThemes'
 import styles from '@/pages/InvitePage/InvitePage.module.scss'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -191,7 +192,7 @@ export default function InvitePage() {
             <li>
               {describeGame({
                 questionCount,
-                themeNames: preview.settings.categories.map((id) => themeNames[id] ?? id),
+                themeNames: preview.settings.categories.map((id) => themeNameOf(id, themeNames)),
                 totalThemes: Object.keys(themeNames).length,
                 timeLimitSeconds: preview.settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
               })}

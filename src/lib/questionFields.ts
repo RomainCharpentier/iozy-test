@@ -53,6 +53,7 @@ export const FIELD_DEFS: Record<FieldKind, FieldDef[]> = {
 }
 
 const KIND_PATTERNS: Array<[FieldKind, RegExp]> = [
+  ['series', /dessins?[- ]anim/],
   ['anime', /anim[eé]s?|manga/],
   ['song', /chanson|musique|music|song|single|tube/],
   ['game', /jeux?|game|vid[eé]oludique/],

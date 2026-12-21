@@ -17,6 +17,26 @@ export function categoriesOf(question) {
   return [...new Set(raw.filter(cat => typeof cat === 'string' && cat.trim() !== ''))];
 }
 
+/** Plafonds des sous-thèmes d'un extrait (« Années 80 », « Rock »). */
+export const TAGS_MAX = 8;
+export const TAG_MAX_LENGTH = 30;
+
+/** Vrai pour une liste valide de sous-thèmes : textes non vides, sans « : », 8 au plus. */
+export function isValidTags(tags) {
+  return Array.isArray(tags) && tags.length <= TAGS_MAX
+    && tags.every(tag => typeof tag === 'string' && tag.trim() !== '' && tag.length <= TAG_MAX_LENGTH && !tag.includes(':'));
+}
+
+/**
+ * Les thèmes où se range une question pour le tirage et le résumé : ses thèmes, plus
+ * un sous-thème `thème:étiquette` par étiquette (« chansons:Années 80 »).
+ */
+export function themesOf(question) {
+  const cats = categoriesOf(question);
+  const tags = isValidTags(question?.tags) ? question.tags : [];
+  return [...cats, ...cats.flatMap(cat => tags.map(tag => `${cat}:${tag}`))];
+}
+
 /**
  * La clé d'une question hors de la banque (contrôle des liens, corbeille, statistiques) :
  * son id, sinon son mediaUrl (anciennes questions sans id). null si aucune.
@@ -49,11 +69,11 @@ export function normalizeCategoryList(categories) {
 /** Les questions d'au moins un des thèmes donnés. */
 export function questionsForCategories(questions, categories) {
   const wanted = new Set(categories || []);
-  return questions.filter(question => categoriesOf(question).some(cat => wanted.has(cat)));
+  return questions.filter(question => themesOf(question).some(cat => wanted.has(cat)));
 }
 
 /**
- * Résumé public de la banque : combien d'extraits en tout, par thème, et par
+ * Résumé public de la banque : combien d'extraits en tout, par thème (sous-thèmes compris), et par
  * combinaison de thèmes (`groups`), ce qui suffit au client pour compter les
  * extraits distincts de n'importe quelle sélection sans voir une seule question.
  */
@@ -61,7 +81,7 @@ export function bankSummary(questions) {
   const byCategory = {};
   const groups = new Map();
   for (const question of questions) {
-    const cats = categoriesOf(question).sort();
+    const cats = themesOf(question).sort();
     for (const cat of cats) byCategory[cat] = (byCategory[cat] ?? 0) + 1;
     const key = cats.join('\u0000');
     const group = groups.get(key) ?? { categories: cats, count: 0 };

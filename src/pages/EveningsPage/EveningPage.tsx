@@ -1,3 +1,4 @@
+import { themeNameOf } from '@/lib/game/subThemes'
 import styles from '@/pages/EveningsPage/Evenings.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
@@ -156,7 +157,7 @@ export default function EveningPage() {
   }
 
   const nameOf = (key: string) => evening.participants.find((p) => p.key === key)?.name ?? '?'
-  const themeName = (cat: string) => categories.find((c) => c.id === cat)?.name ?? cat
+  const themeName = (cat: string) => themeNameOf(cat, categories)
 
   const saveTitle = async () => {
     const error = checkEveningTitle(title)

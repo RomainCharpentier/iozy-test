@@ -297,6 +297,47 @@
   color: var(--iozy-surface);
 }
 
+/* Un thème qui a des sous-thèmes : sa pastille et son chevron se touchent */
+.themeItem {
+  display: inline-flex;
+}
+
+.themeWithSubs {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.subToggle {
+  margin-left: -1px;
+  padding: 0 0.625rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.subToggle svg {
+  transition: transform 0.18s ease;
+}
+
+.subChevronOpen {
+  transform: rotate(180deg);
+}
+
+.themeMarkPartial {
+  font-weight: 800;
+}
+
+.subThemes {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--iozy-surface2);
+}
+
+.subTheme {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+}
+
 .themeCount {
   font-size: 0.75rem;
   font-weight: 700;
@@ -306,6 +347,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .theme,
+  .subToggle svg,
   .moreChevron {
     transition: none;
   }

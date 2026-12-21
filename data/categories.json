@@ -38,5 +38,10 @@
     "id": "disney",
     "name": "Disney",
     "emoji": "🏰"
+  },
+  {
+    "id": "dessins-animes",
+    "name": "Dessins animés",
+    "emoji": "🖍️"
   }
 ]

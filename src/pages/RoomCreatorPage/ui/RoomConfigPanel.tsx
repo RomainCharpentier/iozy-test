@@ -7,6 +7,7 @@ import { VARIANT_ICONS } from '@/lib/game/variantIcons'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { loadBankSummary } from '@/services/bankService'
+import { isSubTheme, parentOf, subThemeLabel, subThemesOf, themeNameOf } from '@/lib/game/subThemes'
 import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
@@ -111,6 +112,8 @@ export default function RoomConfigPanel({
   const [custom, setCustom] = useState(false)
   // « Modifier les règles » : fermé au départ, reste comme l'hôte l'a laissé
   const [moreOpen, setMoreOpen] = useState(false)
+  // Le thème dont les sous-thèmes sont dépliés
+  const [openTheme, setOpenTheme] = useState<Category | null>(null)
 
   // Constantes
   const MIN_COUNT = 1
@@ -178,7 +181,8 @@ export default function RoomConfigPanel({
   }, [])
 
   const getCategoryInfo = (categoryId: string) => {
-    return categoryInfos.find((c) => c.id === categoryId) || { emoji: '', name: categoryId }
+    const info = categoryInfos.find((c) => c.id === parentOf(categoryId))
+    return { emoji: info?.emoji ?? '', name: themeNameOf(categoryId, categoryInfos) }
   }
 
   // Les thèmes proposés : ceux qui ont des questions, dans l'ordre de la banque, plus un
@@ -186,18 +190,40 @@ export default function RoomConfigPanel({
   const playableIds = countsByCategory
     ? categoryInfos.map((c) => c.id).filter((id) => (countsByCategory.get(id) ?? 0) > 0)
     : []
-  const themeIds = [...playableIds, ...selectedCategories.filter((id) => !playableIds.includes(id))]
+  const themeIds = [
+    ...playableIds,
+    ...selectedCategories.filter((id) => !playableIds.includes(id) && !isSubTheme(id)),
+  ]
   const canEditThemes = !!onCategoriesChange && countsByCategory !== null
   const allSelected = playableIds.every((id) => selectedCategories.includes(id))
 
   const toggleTheme = (id: Category) => {
     if (!onCategoriesChange) return
     soundManager.playClick()
+    // Cocher ou décocher un thème entier efface ses sous-thèmes
+    const others = selectedCategories.filter((c) => !isSubTheme(c) || parentOf(c) !== id)
     onCategoriesChange(
       selectedCategories.includes(id)
-        ? selectedCategories.filter((c) => c !== id)
+        ? others.filter((c) => c !== id)
         : // Garde l'ordre de la banque, quel que soit l'ordre des clics
-          themeIds.filter((c) => c === id || selectedCategories.includes(c))
+          [
+            ...themeIds.filter((c) => c === id || others.includes(c)),
+            ...others.filter(isSubTheme),
+          ]
+    )
+  }
+
+  // Un sous-thème d'un thème entier coché le remplace : la partie se restreint à lui
+  const toggleSubTheme = (sub: Category) => {
+    if (!onCategoriesChange) return
+    soundManager.playClick()
+    const parent = parentOf(sub)
+    onCategoriesChange(
+      selectedCategories.includes(parent)
+        ? [...selectedCategories.filter((c) => c !== parent), sub]
+        : selectedCategories.includes(sub)
+          ? selectedCategories.filter((c) => c !== sub)
+          : [...selectedCategories, sub]
     )
   }
 
@@ -355,19 +381,74 @@ export default function RoomConfigPanel({
             {themeIds.map((id) => {
               const info = getCategoryInfo(id)
               const selected = selectedCategories.includes(id)
+              const partial =
+                !selected && selectedCategories.some((c) => isSubTheme(c) && parentOf(c) === id)
               const count = countsByCategory?.get(id) ?? 0
+              const subs = subThemesOf(id, countsByCategory)
+              return (
+                <span key={id} className={styles.themeItem}>
+                  <button
+                    type="button"
+                    className={`${styles.theme} ${selected || partial ? styles.themeSelected : ''} ${subs.length > 0 ? styles.themeWithSubs : ''}`}
+                    aria-pressed={partial ? 'mixed' : selected}
+                    onClick={() => toggleTheme(id)}
+                  >
+                    <span
+                      className={`${styles.themeMark} ${partial ? styles.themeMarkPartial : ''}`}
+                      aria-hidden="true"
+                    >
+                      {selected ? <Check size={14} strokeWidth={3} /> : partial ? '–' : info.emoji}
+                    </span>
+                    {info.name}
+                    <span className={styles.themeCount}>
+                      <span className="iozy-sr-only">, </span>
+                      {count}
+                      <span className="iozy-sr-only"> extrait{count > 1 ? 's' : ''}</span>
+                    </span>
+                  </button>
+                  {subs.length > 0 && (
+                    <button
+                      type="button"
+                      className={`${styles.theme} ${styles.subToggle} ${openTheme === id ? styles.themeSelected : ''}`}
+                      aria-expanded={openTheme === id}
+                      aria-controls="room-subthemes"
+                      aria-label={`Sous-thèmes : ${info.name}`}
+                      onClick={() => setOpenTheme(openTheme === id ? null : id)}
+                    >
+                      <ChevronDown
+                        size={16}
+                        className={openTheme === id ? styles.subChevronOpen : undefined}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  )}
+                </span>
+              )
+            })}
+          </div>
+        ) : null}
+        {canEditThemes && openTheme && subThemesOf(openTheme, countsByCategory).length > 0 ? (
+          <div
+            id="room-subthemes"
+            className={`${styles.chips} ${styles.subThemes}`}
+            role="group"
+            aria-label={`Sous-thèmes : ${getCategoryInfo(openTheme).name}`}
+            data-testid="room-subthemes"
+          >
+            {subThemesOf(openTheme, countsByCategory).map((sub) => {
+              const selected =
+                selectedCategories.includes(sub) || selectedCategories.includes(openTheme)
+              const count = countsByCategory?.get(sub) ?? 0
               return (
                 <button
-                  key={id}
+                  key={sub}
                   type="button"
-                  className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
+                  className={`${styles.theme} ${styles.subTheme} ${selected ? styles.themeSelected : ''}`}
                   aria-pressed={selected}
-                  onClick={() => toggleTheme(id)}
+                  onClick={() => toggleSubTheme(sub)}
                 >
-                  <span className={styles.themeMark} aria-hidden="true">
-                    {selected ? <Check size={14} strokeWidth={3} /> : info.emoji}
-                  </span>
-                  {info.name}
+                  {selected && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                  {subThemeLabel(sub)}
                   <span className={styles.themeCount}>
                     <span className="iozy-sr-only">, </span>
                     {count}
@@ -377,7 +458,7 @@ export default function RoomConfigPanel({
               )
             })}
           </div>
-        ) : (
+        ) : !canEditThemes ? (
           <div className={styles.chips}>
             {selectedCategories.map((category) => {
               const catInfo = getCategoryInfo(category)
@@ -389,7 +470,7 @@ export default function RoomConfigPanel({
               )
             })}
           </div>
-        )}
+        ) : null}
       </div>
 
       <button

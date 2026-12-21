@@ -9,6 +9,7 @@ import { suggestionsFor } from './bank.js';
 
 /** Même lecture que le client (`src/lib/questionFields.ts`) : l'id du thème dit son genre */
 const KIND_OF_CATEGORY = [
+  ['series', /dessins?-anim/],
   ['anime', /anim[eé]s?|manga/],
   ['song', /chanson|musique|music|song|single|tube/],
   ['game', /jeux?|game|vid[eé]oludique/],

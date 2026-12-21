@@ -1,3 +1,4 @@
+import { themeNameOf } from '@/lib/game/subThemes'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomJoinerPage/RoomJoiner.module.scss'
 import { useState, useCallback, useEffect } from 'react'
@@ -272,7 +273,7 @@ export default function RoomJoiner({
             <p className={styles.summaryLine}>
               {describeGame({
                 questionCount: settings.questionCount,
-                themeNames: settings.categories.map((id) => themeNames[id] ?? id),
+                themeNames: settings.categories.map((id) => themeNameOf(id, themeNames)),
                 totalThemes: Object.keys(themeNames).length,
                 timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
               })}

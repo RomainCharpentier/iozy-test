@@ -6,6 +6,7 @@
  */
 import type { Category } from '@/types'
 import { bankApi, type BankSummary } from '@/api'
+import { isSubTheme } from '@/lib/game/subThemes'
 
 export type { BankSummary }
 
@@ -18,10 +19,10 @@ export async function loadBankSummary(): Promise<BankSummary | null> {
   }
 }
 
-/** Les thèmes qui ont des extraits, du plus fourni au moins fourni. */
+/** Les thèmes (sans leurs sous-thèmes) qui ont des extraits, du plus fourni au moins fourni. */
 export function categoriesWithQuestions(summary: BankSummary): Category[] {
   return Object.entries(summary.categories)
-    .filter(([, count]) => count > 0)
+    .filter(([id, count]) => count > 0 && !isSubTheme(id))
     .sort((a, b) => b[1] - a[1])
     .map(([id]) => id)
 }

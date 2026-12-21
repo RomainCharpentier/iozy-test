@@ -16,6 +16,7 @@ import { isValidDuration, isValidEndTime, isValidStartTime, rangesOverlap, sameM
 import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
 import { ALIASES_MAX, ALIAS_MAX_LENGTH, isValidAliases } from '../domain/questionAliases.js';
 import { mergeBanks } from '../domain/bankMerge.js';
+import { TAGS_MAX, TAG_MAX_LENGTH, isValidTags } from '../domain/bank.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -143,6 +144,10 @@ function assertValidStartTime(question) {
     throw new InvalidQuestionsDataError(
       `aliases doit être une liste de ${ALIASES_MAX} textes au plus (${ALIAS_MAX_LENGTH} caractères)`
     );
+  }
+  // Sous-thèmes (époque, style) : la partie peut se restreindre à l'un d'eux
+  if (question.tags !== undefined && !isValidTags(question.tags)) {
+    throw new InvalidQuestionsDataError(`tags doit être une liste de ${TAGS_MAX} textes au plus (${TAG_MAX_LENGTH} caractères, sans « : »)`);
   }
   // Niveau sonore mesuré par YouTube (dB) : sert à égaliser le volume des extraits
   if (question.loudness !== undefined && !(Number.isFinite(question.loudness) && Math.abs(question.loudness) <= 60)) {
