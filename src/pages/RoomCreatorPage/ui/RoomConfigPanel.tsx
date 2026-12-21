@@ -12,7 +12,7 @@ import { isSubTheme, parentOf, subThemeLabel, subThemesOf, themeNameOf } from '@
 import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import SectionHeader from '@/components/common/SectionHeader'
-import { Fragment, useState, useEffect, type CSSProperties } from 'react'
+import { Fragment, useState, useEffect, type CSSProperties, type ReactNode } from 'react'
 import {
   type GameRules,
   ATTEMPT_CHOICES,
@@ -64,6 +64,8 @@ interface RoomConfigPanelProps {
   onLateJoinChange?: (lateJoin: boolean) => void
   /** Joueurs déjà là : leurs têtes près de « Lancer » ; une limite plus basse ne renvoie personne */
   players?: Pick<Player, 'id' | 'name' | 'look'>[]
+  /** À droite du titre « La partie » (« Enregistrer ») */
+  headerAction?: ReactNode
 }
 
 /** Têtes montrées près de « Lancer » ; au-delà, « +N » */
@@ -103,6 +105,7 @@ export default function RoomConfigPanel({
   lateJoin = true,
   onLateJoinChange,
   players = [],
+  headerAction,
 }: RoomConfigPanelProps) {
   const playerCount = players.length
   const [categoryInfos, setCategoryInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
@@ -280,6 +283,7 @@ export default function RoomConfigPanel({
     <section className={`${ds.card} ${styles.panel}`} aria-labelledby="room-config">
       <SectionHeader
         title={<span id="room-config">La partie</span>}
+        action={headerAction}
         subtitle={
           availableCount > 0
             ? undefined

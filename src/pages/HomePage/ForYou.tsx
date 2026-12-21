@@ -1,17 +1,23 @@
 import styles from '@/pages/HomePage/ForYou.module.scss'
 import { useEffect, useState } from 'react'
-import { CalendarClock, Compass, Shuffle } from 'lucide-react'
+import { CalendarClock, Compass, Heart, Shuffle, Star } from 'lucide-react'
 import SceneRow, { sceneRowStyles as row } from '@/components/common/SceneRow'
 import { DEFAULT_CATEGORIES, type Category, type CategoryInfo } from '@/types'
 import { loadCategories } from '@/services/categoryService'
-import { countForCategories, type BankSummary } from '@/services/bankService'
+import {
+  categoriesWithQuestions,
+  countForCategories,
+  type BankSummary,
+} from '@/services/bankService'
 import { loadProgress } from '@/services/accountService'
 import { useAccount } from '@/lib/account/GameAccount'
+import { usePrefs } from '@/lib/account/usePrefs'
+import ThemeIcon from '@/components/common/ThemeIcon'
+import ds from '@/styles/shared/DesignSystem.module.scss'
 import { themeNameOf } from '@/lib/game/subThemes'
 import { themeLookOf } from '@/lib/game/themeLook'
 import { recommendRooms, type Recommendation } from '@/pages/HomePage/recommendations'
 import { soundManager } from '@/utils/sounds'
-
 
 /** Le décor d'une époque */
 const ERA_DECOR: Record<string, string> = {
@@ -25,6 +31,7 @@ const ERA_DECOR: Record<string, string> = {
 
 const BADGE: Record<Recommendation['kind'], string> = {
   daily: 'Thème du jour',
+  mine: 'Tes thèmes',
   favorite: 'Ton thème fort',
   favorites: 'Tes favoris',
   discover: 'À découvrir',
@@ -51,6 +58,8 @@ export default function ForYou({ summary, disabled, onPlay }: ForYouProps) {
   const account = useAccount()
   const [infos, setInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
   const [byTheme, setByTheme] = useState<Record<string, number> | null>(null)
+  const { prefs, toggleFavorite } = usePrefs()
+  const [picking, setPicking] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -75,7 +84,7 @@ export default function ForYou({ summary, disabled, onPlay }: ForYouProps) {
   }, [account])
 
   if (!summary || summary.total === 0) return null
-  const recs = recommendRooms(summary, byTheme)
+  const recs = recommendRooms(summary, byTheme, undefined, prefs.favoriteThemes)
   if (recs.length === 0) return null
 
   const play = (categories: Category[]) => {
@@ -101,16 +110,58 @@ export default function ForYou({ summary, disabled, onPlay }: ForYouProps) {
       title: listNames(r.categories.map((id) => themeNameOf(id, infos))),
       meta: r.found ? `${r.found} trouvés · ${count} extraits` : `${count} extraits`,
       decor: look.decor,
-      Icon: r.kind === 'favorites' ? Shuffle : r.kind === 'discover' ? Compass : look.Icon,
+      Icon:
+        r.kind === 'mine'
+          ? Heart
+          : r.kind === 'favorites'
+            ? Shuffle
+            : r.kind === 'discover'
+              ? Compass
+              : look.Icon,
       tone: look.tone,
     }
   }
 
   return (
     <section className={styles.shelf} aria-labelledby="home-foryou-title">
-      <h2 id="home-foryou-title" className={styles.title}>
-        Pour toi
-      </h2>
+      <div className={styles.head}>
+        <h2 id="home-foryou-title" className={styles.title}>
+          Pour toi
+        </h2>
+        <button
+          type="button"
+          className={styles.pick}
+          aria-expanded={picking}
+          aria-controls="home-foryou-themes"
+          onClick={() => setPicking((open) => !open)}
+        >
+          <Star size={15} aria-hidden="true" />
+          Tes thèmes
+          {prefs.favoriteThemes.length > 0 && (
+            <span className={styles.pickCount}>{prefs.favoriteThemes.length}</span>
+          )}
+        </button>
+      </div>
+      {picking && (
+        <div id="home-foryou-themes" className={styles.themes} role="group" aria-label="Tes thèmes">
+          {categoriesWithQuestions(summary).map((id) => {
+            const on = prefs.favoriteThemes.includes(id)
+            return (
+              <button
+                key={id}
+                type="button"
+                className={`${ds.chip} ${on ? ds.chipActive : ''} ${styles.theme}`}
+                aria-pressed={on}
+                onClick={() => toggleFavorite(id)}
+              >
+                <ThemeIcon categoryId={id} />
+                {themeNameOf(id, infos)}
+                {on && <Star size={13} className={styles.star} aria-hidden="true" />}
+              </button>
+            )
+          })}
+        </div>
+      )}
       <ul className={styles.grid}>
         {recs.map((r) => {
           const { title, meta, decor, Icon, tone } = describe(r)

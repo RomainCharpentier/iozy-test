@@ -61,4 +61,11 @@ describe('salons recommandés', () => {
     expect(recs.map((r) => r.categories.join())).toEqual(['films', 'animes'])
     expect(recs.map((r) => r.kind)).toEqual(['favorite', 'discover'])
   })
+
+  it('les thèmes préférés passent juste après le thème du jour, en un salon', () => {
+    const recs = recommendRooms(bank, null, day, ['jeux', 'series', 'inconnu'])
+    expect(recs[0].kind).toBe('daily')
+    expect(recs[1]).toEqual({ kind: 'mine', categories: ['jeux', 'series'] })
+    expect(recs).toHaveLength(4)
+  })
 })

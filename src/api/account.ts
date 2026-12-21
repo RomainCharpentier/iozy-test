@@ -1,4 +1,6 @@
 import { apiRequest } from '@/api/client'
+import type { GameRules } from '@/lib/game/rules'
+import type { GameDifficulty } from '@/services/eveningService'
 import type { PlayerLook } from '@/lib/game/types'
 
 /** Le compte du jeu tel que le serveur le montre (jamais d'id ni de mot de passe) */
@@ -145,7 +147,12 @@ export interface Friend extends FriendCard {
   /** Faux : demande envoyée, il ne t'a pas encore ajouté */
   mutual: boolean
   /** Le salon où il joue (amis seulement) */
-  room: { code: string; phase: 'waiting' | 'playing' | 'finished'; players: number; full: boolean } | null
+  room: {
+    code: string
+    phase: 'waiting' | 'playing' | 'finished'
+    players: number
+    full: boolean
+  } | null
 }
 
 export interface FriendsView {
@@ -156,6 +163,28 @@ export interface FriendsView {
 const post = (body: unknown) => ({ method: 'POST', body: JSON.stringify(body) })
 
 /** Comptes du jeu : la session est un cookie HttpOnly posé par le serveur */
+/** Un salon tout réglé, enregistré sous un nom (mêmes bornes que `server/domain/prefs.js`) */
+export interface GameType {
+  id: string
+  name: string
+  categories: string[]
+  questionCount: number
+  timeLimit: number
+  rules?: GameRules
+  teams?: number
+  hostPlays?: boolean
+  difficulty?: GameDifficulty
+  isPublic?: boolean
+  maxPlayers?: number | null
+  lateJoin?: boolean
+}
+
+/** Thèmes préférés et types de partie enregistrés */
+export interface GamePrefs {
+  favoriteThemes: string[]
+  gameTypes: GameType[]
+}
+
 export const accountApi = {
   me: (): Promise<{ account: GameAccount | null }> => apiRequest('/api/account/me'),
   signup: (pseudo: string, password: string, avatar: string): Promise<AccountReply> =>
@@ -175,4 +204,7 @@ export const accountApi = {
     apiRequest('/api/account/friends', post({ pseudo })),
   removeFriend: (pseudo: string): Promise<FriendsView> =>
     apiRequest(`/api/account/friends/${encodeURIComponent(pseudo)}`, { method: 'DELETE' }),
+  prefs: (): Promise<GamePrefs> => apiRequest('/api/account/prefs'),
+  savePrefs: (prefs: GamePrefs): Promise<GamePrefs> =>
+    apiRequest('/api/account/prefs', { method: 'PUT', body: JSON.stringify(prefs) }),
 }

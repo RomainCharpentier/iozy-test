@@ -14,6 +14,8 @@ import RoomConnectingState from '@/pages/RoomCreatorPage/ui/RoomConnectingState'
 import RoomPlayersPanel from '@/pages/RoomCreatorPage/ui/RoomPlayersPanel'
 import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
 import ScreenPairPanel from '@/pages/RoomCreatorPage/ui/ScreenPairPanel'
+import SaveGameType from '@/pages/RoomCreatorPage/ui/SaveGameType'
+import { usePrefs } from '@/lib/account/usePrefs'
 import type { GameDifficulty } from '@/services/eveningService'
 import { teamsReady } from '@/lib/game/teams'
 import RoomInvitePanel from '@/pages/RoomCreatorPage/ui/RoomInvitePanel'
@@ -82,18 +84,20 @@ export default function RoomCreator({
   const [timeLimit, setTimeLimit] = useState<number>(initialTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT)
   const [creationTimeLimit] = useState(timeLimit)
   // Règles de la partie (phase 2) : rapidité par défaut, classique en option
-  const [rules, setRules] = useState<GameRules>(DEFAULT_RULES)
+  const [rules, setRules] = useState<GameRules>(() =>
+    preset?.rules ? readRules(preset.rules, DEFAULT_RULES) : DEFAULT_RULES
+  )
   // L'hôte joue (défaut) ou anime (DR-10)
   const [hostPlays, setHostPlays] = useState(preset?.hostPlays ?? true)
   // Niveau de la partie (D-02)
-  const [difficulty, setDifficulty] = useState<GameDifficulty>('mixed')
+  const [difficulty, setDifficulty] = useState<GameDifficulty>(preset?.difficulty ?? 'mixed')
   // Équipes (N-04) : 0 = chacun pour soi
   const [teams, setTeams] = useState(preset?.teams ?? 0)
   // Salon public (listé sur l'accueil) : privé par défaut
   const [isPublic, setIsPublic] = useState(preset?.isPublic ?? false)
   // Places (l'hôte compris) : null = sans limite ; arrivées en pleine partie
-  const [maxPlayers, setMaxPlayers] = useState<number | null>(null)
-  const [lateJoin, setLateJoin] = useState(true)
+  const [maxPlayers, setMaxPlayers] = useState<number | null>(preset?.maxPlayers ?? null)
+  const [lateJoin, setLateJoin] = useState(preset?.lateJoin ?? true)
 
   const [availableQuestionsCount, setAvailableQuestionsCount] = useState<number>(0)
   // 0 = pas encore réglé : le chargement des questions disponibles pose alors le défaut.
@@ -101,6 +105,7 @@ export default function RoomCreator({
   const [isStartingGame, setIsStartingGame] = useState(false)
   const isStartingGameRef = useRef(false)
   const [removing, setRemoving] = useState<Player | null>(null)
+  const { saveGameType } = usePrefs()
 
   // onRoomCreated peut rester inline : le hook le garde dans une ref (pas de re-run d'effet)
   const socketCreate = useRoomSocketCreate({
@@ -455,6 +460,27 @@ export default function RoomCreator({
           lateJoin={lateJoin}
           onLateJoinChange={setLateJoin}
           players={players}
+          headerAction={
+            <SaveGameType
+              disabled={selectedCategories.length === 0}
+              onSave={(name) => {
+                saveGameType({
+                  name,
+                  categories: selectedCategories,
+                  questionCount: questionCount >= QUESTION_COUNT.MIN ? questionCount : 10,
+                  timeLimit,
+                  rules,
+                  teams,
+                  hostPlays,
+                  difficulty,
+                  isPublic,
+                  maxPlayers,
+                  lateJoin,
+                })
+                toast.success(`Enregistrée : ${name}`)
+              }}
+            />
+          }
         />
 
         <RoomInvitePanel

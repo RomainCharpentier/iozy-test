@@ -3,6 +3,7 @@
  * demande au premier geste qui en a besoin, jamais avant l'accueil.
  */
 import { vi, beforeEach } from 'vitest'
+import { forgetPrefs } from '@/lib/account/usePrefs'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import type { Question } from '@/types'
@@ -66,6 +67,8 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   settingsService.updateSetting('username', 'Romain')
   settingsService.updateSetting('gameFormat', 'soiree')
+  localStorage.removeItem('iozytest-prefs')
+  forgetPrefs()
 })
 
 describe('On joue ?', () => {
@@ -118,6 +121,52 @@ describe('On joue ?', () => {
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.preset).toEqual({ teams: 2 })
     expect([...(lastState?.categories ?? [])].sort()).toEqual(['animes', 'films'])
+  })
+
+  it('une partie enregistrée rouvre le salon avec ses thèmes, son nombre, son chrono et ses règles', async () => {
+    localStorage.setItem(
+      'iozytest-prefs',
+      JSON.stringify({
+        favoriteThemes: [],
+        gameTypes: [
+          {
+            id: 'ciné',
+            name: 'Ciné du dimanche',
+            categories: ['films'],
+            questionCount: 5,
+            timeLimit: 15,
+            teams: 2,
+            rules: { mode: 'speed', attempts: 5 },
+          },
+        ],
+      })
+    )
+    getAll.mockResolvedValue({
+      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
+      animes: [q('a1', 'animes')],
+    })
+    renderHome()
+    fireEvent.click(await screen.findByRole('button', { name: 'Jouer : Ciné du dimanche' }))
+    expect(await screen.findByText('Salon ouvert')).toBeTruthy()
+    expect(lastState?.categories).toEqual(['films'])
+    expect(lastState?.questionCount).toBe(5)
+    expect(lastState?.timeLimit).toBe(15)
+    expect(lastState?.preset?.teams).toBe(2)
+    expect(lastState?.preset?.rules?.mode).toBe('speed')
+  })
+
+  it('un thème mis en préféré devient un salon « Tes thèmes »', async () => {
+    getAll.mockResolvedValue({
+      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
+      animes: Array.from({ length: 3 }, (_, i) => q(`a${i}`, 'animes')),
+    })
+    renderHome()
+    fireEvent.click(await screen.findByRole('button', { name: /Tes thèmes/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Films/, pressed: false }))
+    expect(await screen.findByTestId('foryou-mine')).toBeTruthy()
+    expect(JSON.parse(localStorage.getItem('iozytest-prefs') ?? '{}').favoriteThemes).toEqual([
+      'films',
+    ])
   })
 
   it('ne compte pas les extraits sans thème, que la partie ne tire jamais', async () => {

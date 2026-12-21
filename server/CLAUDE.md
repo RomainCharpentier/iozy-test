@@ -91,6 +91,11 @@ Décision Q-09 : on garde scores et juste/faux, **jamais le texte d'une réponse
 - `domain/friends.js` (pur) : `account.friends` = ids des comptes ajoutés (100 au plus, `withFriend`). Deux comptes qui se sont ajoutés l'un l'autre sont amis (`mutual`) ; un ajout sans retour est une demande, qui ne montre rien. `friendsView(me, comptes, salons)` → `{ friends: [{ pseudo, look, level, mutual, room }], requests: [{ pseudo, look, level }] }`, jamais un id ; `room` (`{ code, phase, players, full }`, le salon où l'ami est connecté par `player.accountId`) seulement entre amis, même privé : c'est rejoindre sans lien.
 - Routes (`accountHandlers`, 401 sans session) : `GET /api/account/friends`, `POST /api/account/friends { pseudo }` (404 pseudo inconnu, 400 soi-même ou plein), `DELETE /api/account/friends/:pseudo`. Chacune rend la vue. Tests : `handlers/friends.test.mjs`.
 
+## Préférences de jeu (2026-12-21)
+
+- `domain/prefs.js` (pur) : `account.prefs = { favoriteThemes, gameTypes }`. `favoriteThemes` : ids de thèmes ou de sous-thèmes (30 au plus). `gameTypes` : salons enregistrés `{ id, name, categories, questionCount, timeLimit, rules?, teams?, hostPlays?, difficulty?, isPublic?, maxPlayers?, lateJoin? }` (12 au plus, nom 1–30, id `[a-z0-9-]`), chaque champ validé avec les validateurs du salon (`normalizeRules`, `isValidTeamCount`…) ; un type sans nom ni thème est écarté. `normalizePrefs` ne lève jamais.
+- Routes (`accountHandlers`, 401 sans session) : `GET /api/account/prefs`, `PUT /api/account/prefs { favoriteThemes, gameTypes }` (remplace tout, rend la version nettoyée). Tests : `handlers/prefs.test.mjs`.
+
 ## Atelier des skins (2026-12-08)
 
 - **Quoi** : un admin fait un skin dans l'app (`/atelier-skins`) : ChatGPT dessine la planche, le **navigateur** la découpe (`src/lib/avatar/sheet.ts`, portage de `tools/avatars/split_sheet.py` + `make_masks.py` + `export_web.py`) et envoie les images finales. Le serveur ne fait ni Python ni traitement d'image.

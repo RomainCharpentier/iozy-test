@@ -1,0 +1,23 @@
+.trigger {
+  white-space: nowrap;
+}
+
+.panel {
+  z-index: 50;
+  width: min(22rem, calc(100vw - 1rem));
+  padding: 0.75rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-lg);
+  background: var(--iozy-surface);
+  box-shadow: var(--iozy-shadow-lg, var(--iozy-shadow-md));
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+}

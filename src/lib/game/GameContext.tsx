@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from 'react'
 import type { Category, Question } from '@/types'
+import type { GameRules } from '@/lib/game/rules'
+import type { GameDifficulty } from '@/services/eveningService'
 import type { GameMode, Player } from '@/lib/game/types'
 import { leaveRoom } from '@/lib/game/roomActions'
 import { forgetRoomChat } from '@/lib/game/chatLog'
@@ -22,6 +24,11 @@ export interface RoomPreset {
   screen?: boolean
   /** Salon public, listé sur l'accueil */
   isPublic?: boolean
+  /** Le reste d'un type de partie enregistré (thèmes, nombre et chrono passent à côté) */
+  rules?: GameRules
+  difficulty?: GameDifficulty
+  maxPlayers?: number | null
+  lateJoin?: boolean
 }
 
 interface GameState {

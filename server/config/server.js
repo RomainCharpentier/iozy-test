@@ -127,6 +127,8 @@ export function createExpressApp({
   api.get('/account/friends', accountHandlers.friends);
   api.post('/account/friends', accountHandlers.addFriend);
   api.delete('/account/friends/:pseudo', accountHandlers.removeFriend);
+  api.get('/account/prefs', accountHandlers.prefs);
+  api.put('/account/prefs', accountHandlers.savePrefs);
 
   // Gestion des joueurs : comptes admin seulement (adminHandlers vérifie la session)
   api.get('/admin/accounts', adminHandlers.list);

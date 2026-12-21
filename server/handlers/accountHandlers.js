@@ -9,6 +9,8 @@
  *   GET   /api/account/progress                              → niveau, succès, paquets, catalogue
  *   POST  /api/account/packs/open                            → { pieces, progress } (409 sans paquet)
  *   POST  /api/account/pieces/buy { slot, id }               → { progress } (400 : éclats, déjà à soi)
+ *   GET   /api/account/prefs                                 → { favoriteThemes, gameTypes }
+ *   PUT   /api/account/prefs  { favoriteThemes, gameTypes } → les mêmes, nettoyées
  *
  * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
  * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
@@ -30,6 +32,7 @@ import {
 } from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
 import { friendsView, withFriend } from '../domain/friends.js';
+import { normalizePrefs } from '../domain/prefs.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -296,6 +299,25 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     res.json(friendsView(next, accounts, roomRepository.getAll()));
   }
 
+  /** Thèmes préférés et types de partie enregistrés du compte */
+  async function prefs(req, res) {
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    res.set('Cache-Control', 'no-store');
+    res.json(normalizePrefs(account.prefs));
+  }
+
+  /** Remplace les préférences entières (le client envoie toujours les deux listes) */
+  async function savePrefs(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    const next = normalizePrefs(body);
+    await updateAccount(account.id, { prefs: next }, now());
+    res.json(next);
+  }
+
   /** Une erreur inattendue devient un 500 lisible, jamais un crash */
   const safe = fn => (req, res) => fn(req, res).catch(error => {
     console.error('[compte]', error);
@@ -306,5 +328,6 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update),
     progress: safe(progress), openPack: safe(openPack), buyPiece: safe(buyPiece),
     friends: safe(friends), addFriend: safe(addFriend), removeFriend: safe(removeFriend),
+    prefs: safe(prefs), savePrefs: safe(savePrefs),
   };
 }

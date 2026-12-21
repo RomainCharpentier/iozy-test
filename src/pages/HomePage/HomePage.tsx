@@ -1,4 +1,6 @@
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import MyGames from '@/pages/HomePage/MyGames'
+import type { GameType } from '@/services/prefsService'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import HomeMenu, { type BankSize } from '@/pages/HomePage/HomeMenu'
@@ -22,6 +24,17 @@ import { useAccount } from '@/lib/account/GameAccount'
  * L'accueil (UX-01) : le format, puis « Partie rapide » ; rejoindre par code à côté.
  * Aucune page avant lui : le nom se demande au premier geste qui en a besoin.
  */
+/** Ce qu'un type de partie règle dans le salon, en plus des thèmes, du nombre et du chrono */
+const presetOf = (t: Omit<GameType, 'categories' | 'questionCount' | 'timeLimit'>): RoomPreset => ({
+  rules: t.rules,
+  teams: t.teams,
+  hostPlays: t.hostPlays,
+  difficulty: t.difficulty,
+  isPublic: t.isPublic,
+  maxPlayers: t.maxPlayers,
+  lateJoin: t.lateJoin,
+})
+
 export default function HomePage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -63,7 +76,12 @@ export default function HomePage() {
   }
 
   // `themes` : un salon recommandé ; sans, toute la banque. `preset` : une façon de jouer
-  const createRoom = async (name: string, themes?: Category[], preset?: RoomPreset) => {
+  const createRoom = async (
+    name: string,
+    themes?: Category[],
+    preset?: RoomPreset,
+    custom?: { questionCount: number; timeLimit: number }
+  ) => {
     if (isPreparing) return
     setIsPreparing(true)
     try {
@@ -82,7 +100,10 @@ export default function HomePage() {
       }
       const categories = themes ?? setup.categories
       const questionCount = themes
-        ? Math.min(format.questionCount, countForCategories(summary, themes))
+        ? Math.min(
+            custom?.questionCount ?? format.questionCount,
+            countForCategories(summary, themes)
+          )
         : setup.questionCount
       setGameState({
         categories,
@@ -92,7 +113,7 @@ export default function HomePage() {
         players: [],
         playerName: name,
         questionCount,
-        timeLimit: format.timeLimit,
+        timeLimit: custom?.timeLimit ?? format.timeLimit,
         origin: 'quick',
         role: 'host',
         stage: 'lobby',
@@ -119,6 +140,14 @@ export default function HomePage() {
         main={
           <>
             <PublicRooms />
+            <MyGames
+              disabled={isPreparing}
+              onPlay={({ categories, questionCount, timeLimit, ...rest }) =>
+                ensureName((name) =>
+                  createRoom(name, categories, presetOf(rest), { questionCount, timeLimit })
+                )
+              }
+            />
             <ForYou
               summary={bank}
               disabled={isPreparing}

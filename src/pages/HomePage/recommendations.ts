@@ -9,7 +9,14 @@ const ERA_MIN = 20
 /** Les salons proposés sur l'accueil */
 export const RECOMMENDATIONS_MAX = 4
 
-export type RecommendationKind = 'daily' | 'favorite' | 'favorites' | 'discover' | 'era' | 'theme'
+export type RecommendationKind =
+  | 'daily'
+  | 'mine'
+  | 'favorite'
+  | 'favorites'
+  | 'discover'
+  | 'era'
+  | 'theme'
 
 export interface Recommendation {
   kind: RecommendationKind
@@ -55,11 +62,13 @@ function eras(summary: BankSummary): { era: string; categories: Category[]; tota
  * Les salons recommandés sur l'accueil. Avec des trouvailles (`byTheme`, compte) : le thème du
  * jour, son thème fort, le mélange de ses favoris, un thème jamais réussi. Sinon (ou pour
  * compléter) : une époque tous thèmes confondus, qui change chaque jour, puis les plus gros thèmes.
+ * Les thèmes que le joueur a mis en préférés (`chosen`) passent juste après le thème du jour.
  */
 export function recommendRooms(
   summary: BankSummary,
   byTheme: Record<string, number> | null | undefined,
-  date = new Date()
+  date = new Date(),
+  chosen: Category[] = []
 ): Recommendation[] {
   const themes = categoriesWithQuestions(summary)
   const out: Recommendation[] = []
@@ -74,6 +83,9 @@ export function recommendRooms(
   const daily = dailyTheme(summary, date)
   if (daily) add({ kind: 'daily', categories: [daily] })
 
+  const mine = chosen.filter((id) => (summary.categories[id] ?? 0) > 0)
+  add({ kind: 'mine', categories: mine })
+
   const favorites = themes
     .filter((id) => (byTheme?.[id] ?? 0) > 0)
     .sort((a, b) => (byTheme![b] ?? 0) - (byTheme![a] ?? 0))
@@ -81,7 +93,7 @@ export function recommendRooms(
     add({ kind: 'favorite', categories: [favorites[0]], found: byTheme![favorites[0]] })
     if (favorites.length >= 2) add({ kind: 'favorites', categories: favorites.slice(0, 3) })
     const unexplored = themes
-      .filter((id) => !favorites.includes(id))
+      .filter((id) => !favorites.includes(id) && !mine.includes(id))
       .sort((a, b) => summary.categories[b] - summary.categories[a])
     if (unexplored[0]) add({ kind: 'discover', categories: [unexplored[0]] })
   }
