@@ -95,7 +95,7 @@
       "mediaUrl": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
       "answer": "Uptown Funk",
       "duration": 270,
-      "hint": "Funk, années 2010",
+      "hint": "Groove, années 2010",
       "loudness": 3.5,
       "tags": [
         "Années 2010",
@@ -178,11 +178,11 @@
       "id": "https://www.youtube.com/watch?v=WNIPqafd4As",
       "category": "chansons",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=WNIPqafd4As",
+      "mediaUrl": "https://www.youtube.com/watch?v=9bFHsd3o1w0",
       "answer": "My Heart Will Go On",
       "hint": "Ballade, années 90",
-      "duration": 442,
-      "loudness": -8,
+      "duration": 281,
+      "loudness": -0.5,
       "tags": [
         "Années 90",
         "Pop"
@@ -513,6 +513,7 @@
       "duration": 200,
       "loudness": 2.5,
       "tags": [
+        "Années 2010",
         "Pop",
         "Latino"
       ]
@@ -596,9 +597,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CS9OO0S5w2k",
       "answer": "Y.M.C.A.",
       "hint": "Disco, années 70",
-      "aliases": [
-        "YMCA"
-      ],
       "duration": 242,
       "loudness": -10.2,
       "tags": [
@@ -674,19 +672,18 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "duration": 175
     },
     {
       "id": "fb1fce4e-0334-4423-93f2-7336b29daec0",
       "category": "chansons",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=MHi9mKq0slA",
+      "mediaUrl": "https://www.youtube.com/watch?v=HgzGwKwLmgM",
       "answer": "Don't Stop Me Now",
       "hint": "Rock, années 70",
-      "duration": 211,
-      "still": true,
-      "startTime": 5,
-      "loudness": 2.8,
+      "duration": 215,
+      "loudness": 1.1,
       "tags": [
         "Avant 1980",
         "Rock"
@@ -812,15 +809,16 @@
       "id": "bf860d8d-748c-4521-b790-3f08a0a3ea8f",
       "category": "chansons",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=09839DpTctU",
+      "mediaUrl": "https://www.youtube.com/watch?v=dLl4PZtxia8",
       "answer": "Hotel California",
       "hint": "Rock, années 70",
-      "duration": 405,
-      "loudness": 3.7,
+      "duration": 391,
+      "loudness": -0.6,
       "tags": [
         "Avant 1980",
         "Rock"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "631e1a8f-587b-4410-b4ab-69a9e913de90",
@@ -971,9 +969,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=QpbHdIrtpNo",
       "answer": "Moi... Lolita",
       "hint": "Pop française, années 2000",
-      "aliases": [
-        "Moi Lolita"
-      ],
       "duration": 286,
       "loudness": -5.1,
       "tags": [
@@ -1282,7 +1277,8 @@
       "duration": 226,
       "loudness": 4.9,
       "tags": [
-        "Années 90"
+        "Années 90",
+        "Rap"
       ]
     },
     {
@@ -1312,7 +1308,8 @@
       "tags": [
         "Avant 1980",
         "Chanson française"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "88c93f97-9797-4538-b35a-ce5317b0edc6",
@@ -1321,9 +1318,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=hDsjgqGB_D8",
       "answer": "Ella, elle l'a",
       "hint": "Pop française, années 80",
-      "aliases": [
-        "Ella elle l'a"
-      ],
       "duration": 291,
       "still": true,
       "loudness": 4,
@@ -1434,7 +1428,8 @@
         "Avant 1980",
         "Électro et dance",
         "Chanson française"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "ad7fdd67-7b39-4a45-b655-909b0e0c4d3c",
@@ -1548,7 +1543,8 @@
         "Années 2000",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "a2e6ad43-fc6b-4899-b57f-cb968a2cde03",
@@ -1989,9 +1985,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CduA0TULnow",
       "answer": "Oops!... I Did It Again",
       "hint": "Pop, années 2000",
-      "aliases": [
-        "Oops I Did It Again"
-      ],
       "duration": 252,
       "loudness": 0.8,
       "tags": [
@@ -2306,7 +2299,6 @@
       "answer": "APT.",
       "hint": "K-pop, années 2020",
       "aliases": [
-        "APT",
         "Apateu"
       ],
       "duration": 173,
@@ -2330,7 +2322,8 @@
         "Années 2000",
         "Pop",
         "K-pop"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "c29a1ecf-2171-4d19-be1f-f0d5a069a4d0",
@@ -2345,7 +2338,8 @@
         "Années 2020",
         "Pop",
         "K-pop"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "0c606b85-2ba8-47f3-a695-63b13919c97b",
@@ -2466,9 +2460,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CSvFpBOe8eY",
       "answer": "Chop Suey!",
       "hint": "Metal, années 2000",
-      "aliases": [
-        "Chop Suey"
-      ],
       "duration": 209,
       "loudness": 2.9,
       "tags": [
@@ -2598,9 +2589,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=HyHNuVaZJ-k",
       "answer": "Feel Good Inc.",
       "hint": "Hip-hop, années 2000",
-      "aliases": [
-        "Feel Good Inc"
-      ],
       "duration": 255,
       "loudness": -4.2,
       "tags": [
@@ -2685,9 +2673,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=tvTRZJ-4EyI",
       "answer": "HUMBLE.",
       "hint": "Rap, années 2010",
-      "aliases": [
-        "Humble"
-      ],
       "duration": 184,
       "loudness": 3.7,
       "tags": [
@@ -2716,9 +2701,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=6ONRf7h3Mdk",
       "answer": "SICKO MODE",
       "hint": "Rap, années 2010",
-      "aliases": [
-        "Sicko Mode"
-      ],
       "duration": 323,
       "loudness": 5.6,
       "tags": [
@@ -2790,9 +2772,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=XEjLoHdbVeE",
       "answer": "Gimme! Gimme! Gimme!",
       "hint": "Disco, années 70",
-      "aliases": [
-        "Gimme Gimme Gimme"
-      ],
       "duration": 196,
       "loudness": 5.1,
       "tags": [
@@ -2838,9 +2817,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CdqoNKCCt7A",
       "answer": "Don't You (Forget About Me)",
       "hint": "Rock, années 80",
-      "aliases": [
-        "Don't You Forget About Me"
-      ],
       "duration": 263,
       "loudness": 0,
       "tags": [
@@ -3010,7 +2986,8 @@
       "tags": [
         "Années 90",
         "Électro et dance"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "bcfaa798-0a47-4e32-a505-093986e9d2fa",
@@ -3024,7 +3001,8 @@
       "tags": [
         "Années 90",
         "Électro et dance"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "6d6d344d-fc51-417e-81ae-157176dfd75d",
@@ -3102,7 +3080,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=EK_LN3XEcnw",
       "answer": "Mambo No. 5",
-      "hint": "Mambo, années 90",
+      "hint": "Latino, années 90",
       "aliases": [
         "Mambo Number 5"
       ],
@@ -3142,7 +3120,8 @@
       "tags": [
         "Années 2000",
         "Électro et dance"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "3d935035-e7de-4751-85fe-c40789e45d34",
@@ -3221,9 +3200,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=V9PVRfjEBTI",
       "answer": "BIRDS OF A FEATHER",
       "hint": "Pop, années 2020",
-      "aliases": [
-        "Birds of a Feather"
-      ],
       "duration": 231,
       "loudness": 4.9,
       "tags": [
@@ -3252,9 +3228,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ZmDBbnmKpqQ",
       "answer": "drivers license",
       "hint": "Pop, années 2020",
-      "aliases": [
-        "Drivers License"
-      ],
       "duration": 247,
       "loudness": 4.3,
       "tags": [
