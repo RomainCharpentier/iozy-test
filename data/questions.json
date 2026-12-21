@@ -3293,7 +3293,8 @@
       "loudness": -1.4,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "hint": "Sept royaumes et dragons"
     },
     {
       "id": "https://www.youtube.com/watch?v=S8PNXgLhkT0",
@@ -3306,7 +3307,8 @@
       "loudness": 4.7,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "hint": "Café Central Perk"
     },
     {
       "id": "https://www.youtube.com/watch?v=F1HNuAE9WdU",
@@ -3318,21 +3320,8 @@
       "loudness": -1.7,
       "tags": [
         "Années 2000"
-      ]
-    },
-    {
-      "id": "https://www.youtube.com/watch?v=aPzS3QYb868",
-      "category": "series",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=aPzS3QYb868",
-      "answer": "Les Simpson",
-      "hint": "Springfield",
-      "duration": 100,
-      "startTime": 9,
-      "loudness": -13,
-      "tags": [
-        "Années 80"
-      ]
+      ],
+      "hint": "Professeur de chimie"
     },
     {
       "id": "https://www.youtube.com/watch?v=uyIVAm9PVrI",
@@ -3345,7 +3334,8 @@
       "loudness": 0.5,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "hint": "Papeterie filmée en faux documentaire"
     },
     {
       "id": "81be7263-f0f0-438d-aa15-8eb9dc031855",
@@ -3412,14 +3402,14 @@
       "id": "2b06b5cb-d832-485c-beaa-51efe3c0a1a4",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=1nCqRmx3Dnw",
+      "mediaUrl": "https://www.youtube.com/watch?v=AVbQo3IOC_A",
       "answer": "Le Prince de Bel-Air",
       "hint": "Will Smith",
       "aliases": [
         "The Fresh Prince of Bel-Air"
       ],
-      "duration": 139,
-      "loudness": -19.3,
+      "duration": 178,
+      "loudness": 2,
       "tags": [
         "Années 90"
       ]
@@ -3500,30 +3490,32 @@
       "id": "48f9a126-e3ca-4f28-baa9-11209a70fee7",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=LYGFth7Tvvw",
+      "mediaUrl": "https://www.youtube.com/watch?v=EvCdCKyLo_I",
       "answer": "Les Soprano",
       "hint": "Mafia",
       "aliases": [
         "The Sopranos"
       ],
-      "duration": 334,
-      "loudness": 0,
+      "duration": 249,
+      "loudness": 4.3,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "dcc898b0-0daf-4593-b2f5-e39abd6c246c",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=zH5siUUmzPI",
+      "mediaUrl": "https://www.youtube.com/watch?v=KWnhuDZMkuc",
       "answer": "Dexter",
       "hint": "Miami",
-      "duration": 99,
-      "loudness": -10.2,
+      "duration": 104,
+      "loudness": 1.2,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "a3b45234-620a-4823-b793-8cd4de697c96",
@@ -3587,11 +3579,11 @@
       "id": "dfb1bf2b-446b-4068-9fb9-9c58cc00d010",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=9ce0-9-gXJM",
+      "mediaUrl": "https://www.youtube.com/watch?v=gMs7gzFzoLU",
       "answer": "The Walking Dead",
       "hint": "Zombies",
-      "duration": 58,
-      "loudness": -15.2,
+      "duration": 307,
+      "loudness": -13.1,
       "tags": [
         "Années 2010"
       ]
@@ -3600,14 +3592,15 @@
       "id": "b6aaf33d-3a76-482f-bba2-e27fbd46b91c",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=LVFk2u6b5ZY",
+      "mediaUrl": "https://www.youtube.com/watch?v=JqIcSUdKPmw",
       "answer": "Prison Break",
       "hint": "Évasion",
-      "duration": 31,
-      "loudness": -12.8,
+      "duration": 150,
+      "loudness": -2.4,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "31fd7887-0b70-46f3-9dc1-6e66714d43ec",
@@ -3626,14 +3619,15 @@
       "id": "6d57017c-20ea-4d22-92d2-c1f88da623b3",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=igOn1d9kcew",
+      "mediaUrl": "https://www.youtube.com/watch?v=2YDKxcdIXBs",
       "answer": "The Mandalorian",
       "hint": "Star Wars",
-      "duration": 188,
-      "loudness": -0.1,
+      "duration": 199,
+      "loudness": -1.1,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "bb5e842a-36a1-4c00-b765-54f068686f78",
@@ -3721,15 +3715,15 @@
       "id": "1ee7dfb7-b7df-4b08-accf-8c189664e04a",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=X453aKQgob4",
+      "mediaUrl": "https://www.youtube.com/watch?v=bMEkYWZOctM",
       "answer": "Sex and the City",
       "hint": "Carrie",
-      "duration": 58,
-      "startTime": 11,
-      "loudness": -14.7,
+      "duration": 85,
+      "loudness": -1.5,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "919a0445-7540-49bb-8b6f-50f00d438f35",
@@ -3793,19 +3787,6 @@
       "hint": "Sheldon",
       "duration": 121,
       "loudness": -9.2,
-      "tags": [
-        "Années 2000"
-      ]
-    },
-    {
-      "id": "a5406911-4e84-48c3-b69a-63651cc28e41",
-      "category": "series",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=lLwk_lpvL44",
-      "answer": "Code Lyoko",
-      "hint": "Lyoko",
-      "duration": 227,
-      "loudness": 6.3,
       "tags": [
         "Années 2000"
       ]
@@ -3996,10 +3977,10 @@
       "id": "3ad1e8a7-345d-4821-b371-1feac894355f",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=waMkFIzvDpE",
+      "mediaUrl": "https://www.youtube.com/watch?v=zegj-r_2Om0",
       "answer": "The Witcher",
       "hint": "Netflix",
-      "duration": 191,
+      "duration": 196,
       "still": true,
       "loudness": 5,
       "tags": [
@@ -4034,7 +4015,8 @@
       "loudness": 6.2,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "ee434cb4-5567-49f3-b326-f37b29328cf8",
@@ -4050,7 +4032,8 @@
       "loudness": -2.3,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "b2ffd676-c400-4df2-b607-514d8c5d5666",
@@ -4115,7 +4098,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wq-S8CIU7VA",
       "answer": "Newport Beach",
-      "hint": "The O.C.",
+      "hint": "Ados riches en Californie",
       "aliases": [
         "The O.C."
       ],
@@ -4136,7 +4119,8 @@
       "loudness": 6.6,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "0a597d14-0d97-489b-9864-8c262cc63697",
@@ -4178,39 +4162,6 @@
       "loudness": 2.4,
       "tags": [
         "Années 2010"
-      ]
-    },
-    {
-      "id": "017776ac-0124-4ca2-b049-e70880edee14",
-      "category": "series",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=r9L4AseD-aA",
-      "answer": "Bob l'éponge",
-      "hint": "Bikini Bottom",
-      "aliases": [
-        "SpongeBob",
-        "Bob l'éponge carré"
-      ],
-      "duration": 66,
-      "loudness": -5.7,
-      "tags": [
-        "Années 90"
-      ]
-    },
-    {
-      "id": "4a9b1ee2-7be6-4227-b1d9-626aa6f769ed",
-      "category": "series",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=T3ABB-xymBc",
-      "answer": "Inspecteur Gadget",
-      "hint": "Dessin animé",
-      "aliases": [
-        "Inspector Gadget"
-      ],
-      "duration": 70,
-      "loudness": -4.1,
-      "tags": [
-        "Années 80"
       ]
     },
     {
@@ -4267,7 +4218,8 @@
       "loudness": 0.8,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "f951d883-f47d-4847-bf18-7e713c7f6513",
@@ -4320,9 +4272,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=wjZ_nkI08b4",
       "answer": "Shōgun",
       "hint": "FX",
-      "aliases": [
-        "Shogun"
-      ],
       "duration": 112,
       "still": true,
       "loudness": 6.2,
