@@ -1,5 +1,7 @@
 # Trouver les bons extraits sur YouTube
 
+Pour revoir ce qui est déjà dans la banque : [VERIFIER-LA-BANQUE.md](VERIFIER-LA-BANQUE.md).
+
 Procédure suivie pour agrandir la banque (décembre 2026, 482 → 1 149 extraits). Elle sert à toute nouvelle vague : un thème, des openings, des chansons, des génériques. Claude Code la suit d’office par la skill du projet `banque-youtube` (`.claude/skills/banque-youtube/SKILL.md`).
 
 ## Le prompt

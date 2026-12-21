@@ -1,9 +1,11 @@
 ---
 name: banque-youtube
-description: Ajouter des extraits à la banque d'IozyTest (data/questions.json) en trouvant les vidéos sur YouTube — chansons, openings, endings, génériques de dessins animés, Disney, films, jeux. À utiliser dès qu'on demande d'ajouter des sons, des titres, des openings ou un thème à la banque, ou de remplacer un extrait qui n'est pas le bon.
+description: Ajouter des extraits à la banque d'IozyTest (data/questions.json) en trouvant les vidéos sur YouTube — chansons, openings, endings, génériques de dessins animés, Disney, films, jeux. À utiliser dès qu'on demande d'ajouter des sons, des titres, des openings ou un thème à la banque, de remplacer un extrait qui n'est pas le bon, de vérifier ou de nettoyer la banque, ou de régler le volume des extraits.
 ---
 
 # Ajouter des extraits trouvés sur YouTube
+
+Pour **vérifier toute la banque** (liens, bon contenu, données, volume), suivre `docs/banque/VERIFIER-LA-BANQUE.md` : rapport d'abord, rien de supprimé ni remplacé sans l'accord du propriétaire.
 
 Suivre `docs/banque/RECHERCHE-YOUTUBE.md` à la lettre : c'est le prompt du propriétaire, ses règles passent avant tout le reste.
 
