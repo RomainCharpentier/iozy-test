@@ -16669,6 +16669,1552 @@
       "tags": [
         "Avant 1980"
       ]
+    },
+    {
+      "id": "7433d141-a923-4822-852d-061eb5dba8be",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DYL_R340B4w",
+      "answer": "Code Lyoko",
+      "hint": "Un monde virtuel à sauver",
+      "aliases": [
+        "Lyoko"
+      ],
+      "duration": 46,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "486b077a-e634-48c2-800a-c7679b90a3ff",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YhN4oAS3O4c",
+      "answer": "Pokémon",
+      "hint": "Attrapez-les tous",
+      "aliases": [
+        "Pokemon"
+      ],
+      "duration": 64,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "34939da5-407c-47a4-8105-42512e924549",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=a5c_YLOBxEs",
+      "answer": "Digimon Adventure",
+      "hint": "Monstres digitaux en VF",
+      "aliases": [
+        "Digimon"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "9b70bc8c-801c-4e6b-bb48-44fad70b159e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TGgUbDoPj3w",
+      "answer": "Beyblade",
+      "hint": "Toupies de combat",
+      "aliases": [
+        "Bakuten Shoot Beyblade"
+      ],
+      "duration": 64,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "728321a6-b2bb-4387-ab5a-540d5a4bcf0d",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DPUJ_o_TMQ8",
+      "answer": "Hamtaro",
+      "hint": "Petit hamster",
+      "aliases": [
+        "Hamtarō"
+      ],
+      "duration": 69,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "445088d4-9acc-47e4-b8a7-d548838e2274",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l-Ef9jaiIes",
+      "answer": "Shaman King",
+      "hint": "Tournoi des chamans",
+      "aliases": [
+        "Shaman King VF"
+      ],
+      "duration": 57,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "d6a6e0ec-a256-4e6c-99a6-b4679b510ecc",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LTEHU3w-Jcc",
+      "answer": "Martin Mystère",
+      "hint": "Enquêtes paranormales",
+      "aliases": [
+        "Martin Mystery"
+      ],
+      "duration": 45,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "bc5d8cce-5081-4aec-8314-1fa39acf916c",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cMLHQHKN8vY",
+      "answer": "Atomic Betty",
+      "hint": "Ado agent galactique",
+      "aliases": [
+        "Betty Atomique"
+      ],
+      "duration": 31,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "35028d88-3678-4d87-80c1-8e075aebf502",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=I1jpndBHlFs",
+      "answer": "W.I.T.C.H.",
+      "hint": "Cinq gardiennes",
+      "aliases": [
+        "WITCH",
+        "W.I.T.C.H"
+      ],
+      "duration": 58,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "8f35d869-77b6-47ca-a4ee-5e5763fc6252",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0L4wXoPKvYA",
+      "answer": "Winx Club",
+      "hint": "École de fées",
+      "aliases": [
+        "Winx"
+      ],
+      "duration": 85,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "41b833cd-4bb5-4692-abf7-779f4903c696",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hTQOA5xvOuQ",
+      "answer": "Kid Paddle",
+      "hint": "Fan de jeux vidéo et de monstres",
+      "aliases": [
+        "Kid Padle"
+      ],
+      "duration": 27,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "887d519c-79c7-497c-802b-6744268efce5",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=K6x6Mry9DLA",
+      "answer": "Titeuf",
+      "hint": "Mèche blonde et « Tcho »",
+      "aliases": [
+        "Titeuf la série"
+      ],
+      "duration": 37,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "877ce475-b3cf-4cb0-96ab-a7666b236c9b",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CaR7ADuVWvg",
+      "answer": "Foot 2 Rue",
+      "hint": "Football de quartier",
+      "aliases": [
+        "Foot 2 rue",
+        "Foot de rue"
+      ],
+      "duration": 50,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "1f0adb5f-cd0a-446b-a51b-26242b73122b",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j01KqTTeySs",
+      "answer": "Team Galaxy",
+      "hint": "École de l'espace",
+      "duration": 32,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "8ac7adc7-4c6d-40e3-940d-4d31dddea04d",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=w9c77AAFP3Y",
+      "answer": "Les Ratz",
+      "hint": "Deux rats sur un paquebot",
+      "aliases": [
+        "Ratz"
+      ],
+      "duration": 46,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "512622b0-d71d-492d-97e9-d228901595af",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kH6sdLj-Y8w",
+      "answer": "Malo Korrigan",
+      "hint": "Traceurs de l'espace",
+      "aliases": [
+        "Malo Korrigan et les traceurs de l'espace"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "80b4f548-d0d8-4eba-8f22-25120990006f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EbHOlfzCseI",
+      "answer": "Cédric",
+      "hint": "Amoureux de Chen",
+      "aliases": [
+        "Cedric"
+      ],
+      "duration": 39,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "810d0da9-b102-4745-aed5-eaa615f0abe3",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8Qi8Wo43ozA",
+      "answer": "Boule et Bill",
+      "hint": "Un cocker roux",
+      "aliases": [
+        "Boule & Bill"
+      ],
+      "duration": 34,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "85369e94-4755-4b2a-97b1-7e7944ca5cdf",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wF7vA-TZmrA",
+      "answer": "Yakari",
+      "hint": "Petit Sioux qui parle aux animaux",
+      "aliases": [
+        "Yakari la série"
+      ],
+      "duration": 30,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "a60b7b19-09e3-4cac-a1bb-2e086ca259e3",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iX85CMSOJus",
+      "answer": "Spirou et Fantasio",
+      "hint": "Groom et journaliste",
+      "aliases": [
+        "Les Nouvelles Aventures de Spirou et Fantasio",
+        "Spirou"
+      ],
+      "duration": 55,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "adb845ab-0980-44e6-a918-984bb4135f68",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tmmKi4BP4Ig",
+      "answer": "Ben 10",
+      "hint": "Montre extraterrestre",
+      "aliases": [
+        "Ben Ten"
+      ],
+      "duration": 59,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "c98c5acc-2d68-4c95-8828-d731ca680f53",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vV-NKUJlosU",
+      "answer": "Danny Fantôme",
+      "hint": "Ado mi-fantôme",
+      "aliases": [
+        "Danny Phantom"
+      ],
+      "duration": 45,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "e7a4a22f-4154-4de7-adf9-0179ca873a94",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jsJcQAhV83o",
+      "answer": "Mes parrains sont magiques",
+      "hint": "Deux parrains qui exaucent les vœux",
+      "aliases": [
+        "The Fairly OddParents",
+        "Fairly OddParents"
+      ],
+      "duration": 43,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "a89d76e5-c41f-410c-b72f-1bd73c28c5d0",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8lxchoqEUZg",
+      "answer": "Jimmy Neutron",
+      "hint": "Petit génie à la mèche",
+      "aliases": [
+        "Les Aventures de Jimmy Neutron",
+        "Jimmy Neutron, un garçon génial"
+      ],
+      "duration": 35,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "fb9d05e8-4ca6-49d5-8e80-2e053e154bc7",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Oo9YSDGZ2CE",
+      "answer": "Teen Titans",
+      "hint": "Jeunes super-héros",
+      "aliases": [
+        "Teen Titans : Les Jeunes Titans",
+        "Les Jeunes Titans"
+      ],
+      "duration": 61,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "10133ac5-7f70-46ff-b9c2-71e3c9cd38de",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QjcB7o3cizc",
+      "answer": "Sonic X",
+      "hint": "Hérisson bleu en VF",
+      "aliases": [
+        "Sonic"
+      ],
+      "duration": 87,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "4a52dc21-84a0-46b3-a5d1-167a4f933316",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=u-N_jyKkPi4",
+      "answer": "X-Men: Evolution",
+      "hint": "Mutants au lycée",
+      "aliases": [
+        "X-Men Evolution",
+        "X-Men"
+      ],
+      "duration": 49,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "7c9a9575-abca-485e-a47f-e5789fdc09bc",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gdylLuEyblQ",
+      "answer": "Jackie Chan",
+      "hint": "Talismans et arts martiaux",
+      "aliases": [
+        "Les Aventures de Jackie Chan",
+        "Jackie Chan Adventures"
+      ],
+      "duration": 46,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "dc186a15-d9be-4482-9e88-58e442c2a0ff",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GkKx5fz31w8",
+      "answer": "Kim Possible",
+      "hint": "Lycéenne agent secret",
+      "aliases": [
+        "Kim Possible VF"
+      ],
+      "duration": 56,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "bac1cf3a-1b72-4148-bc41-25c9d687ecf9",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=feujSToaWcQ",
+      "answer": "Phinéas et Ferb",
+      "hint": "Cent quatre jours de vacances",
+      "aliases": [
+        "Phineas and Ferb",
+        "Phineas et Ferb"
+      ],
+      "duration": 55,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "14d32f4c-cfe6-415a-8598-dc57e2a70f69",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4Hd0oRIS6Ms",
+      "answer": "Robotboy",
+      "hint": "Robot qui veut être un vrai garçon",
+      "aliases": [
+        "Robot Boy"
+      ],
+      "duration": 31,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "0973c570-861e-4c17-8587-4589e4d71ce5",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Yrm1t7i86LE",
+      "answer": "Pucca",
+      "hint": "Fille amoureuse d'un ninja",
+      "aliases": [
+        "Pucca la série"
+      ],
+      "duration": 35,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "2ae3b4eb-e295-4cb2-9438-092e2b7ce9bf",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0Hcaeq5bRqY",
+      "answer": "Mona le vampire",
+      "hint": "Fillette à l'imagination débordante",
+      "aliases": [
+        "Mona the Vampire"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "9323eaae-5baf-44f5-bc77-19acb25c893e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rJ1avDsc8kk",
+      "answer": "Fantômette",
+      "hint": "Justicière masquée",
+      "aliases": [
+        "Fantomette"
+      ],
+      "duration": 116,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "5f46acf2-8a59-483f-b1e8-169cccf1445c",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3wqqf5d6oDI",
+      "answer": "Gadget et les Gadgetinis",
+      "hint": "Inspecteur et ses mini-robots",
+      "aliases": [
+        "Gadgetinis"
+      ],
+      "duration": 33,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "fbc0fa2f-268d-413c-8ec5-5541335df90f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=q_b_AHYeQng",
+      "answer": "Funky Cops",
+      "hint": "Policiers disco à San Francisco",
+      "duration": 206,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "fc560476-dc25-4664-aa6c-32b6e71f3a44",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j11PATD7N3c",
+      "answer": "Rocket Power",
+      "hint": "Bande de glisse à Ocean Shores",
+      "duration": 45,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "ed9e3c6e-6ac2-4033-b6ac-b3eb665ffb3b",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ACTELln6DCU",
+      "answer": "Bob le bricoleur",
+      "hint": "On peut le faire !",
+      "aliases": [
+        "Bob the Builder"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "533fe74f-de6c-4c0d-9dd8-c5ee6833783f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=q7LKEW8r8A4",
+      "answer": "Franklin",
+      "hint": "Petite tortue qui grandit",
+      "aliases": [
+        "Franklin la tortue"
+      ],
+      "duration": 57,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "453e0186-d8d7-4013-a7d9-cec9450f983b",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_phhpvVVPfA",
+      "answer": "Didou",
+      "hint": "Lapin qui dessine",
+      "aliases": [
+        "Didou dessine-moi"
+      ],
+      "duration": 52,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "e54c0e3f-ece1-4ce6-b7dd-fc9de6b5b724",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Jz7GN0yD8rQ",
+      "answer": "Marsupilami",
+      "hint": "Animal à longue queue",
+      "aliases": [
+        "Le Marsupilami",
+        "Houba Houba"
+      ],
+      "duration": 47,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "098c8365-a36e-4753-9d59-9f6812ae656f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8emFHDYsWcs",
+      "answer": "One Piece",
+      "hint": "Pirate au chapeau de paille, générique français",
+      "aliases": [
+        "One Piece VF"
+      ],
+      "duration": 114,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "15edcb0e-133f-4fad-9649-49ba1cde9eea",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=26e93mUYeDM",
+      "answer": "Bakugan",
+      "hint": "Billes qui deviennent monstres",
+      "aliases": [
+        "Bakugan Battle Brawlers"
+      ],
+      "duration": 71,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "3eeca22c-53e1-4506-acf9-5597e28e55bc",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Lf3rCwVN3Wg",
+      "answer": "Monster Allergy",
+      "hint": "Garçon qui voit les monstres",
+      "duration": 44,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "0d2ae2a7-d448-4389-a1b8-92a8b326e0cf",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=akrdSDew2qM",
+      "answer": "Card Captor Sakura",
+      "hint": "Cartes de Clow en VF",
+      "aliases": [
+        "Sakura chasseuse de cartes",
+        "Cardcaptor Sakura"
+      ],
+      "duration": 43,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "907d7b14-3d90-4d34-b7d1-a58c65ae71de",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hWpFR5cHIRQ",
+      "answer": "Dragon Ball GT",
+      "hint": "Dernière saga de Goku, en VF",
+      "aliases": [
+        "DBGT"
+      ],
+      "duration": 201,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "f75bbe01-1783-4b89-b581-a36f121338d6",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VTdMPRGdZWI",
+      "answer": "Lucky Luke",
+      "hint": "Plus rapide que son ombre",
+      "aliases": [
+        "Les Aventures de Lucky Luke"
+      ],
+      "duration": 45,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "2c41c15f-fa63-4f55-859f-b7b9af385837",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0x7X4BqvBC4",
+      "answer": "Les Mystérieuses Cités d'Or",
+      "hint": "Esteban et le condor",
+      "aliases": [
+        "Cités d'Or",
+        "Mysterious Cities of Gold"
+      ],
+      "duration": 107,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "d2515327-3b21-4946-8de3-7727be947989",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=49PE-yK0PNs",
+      "answer": "Albator",
+      "hint": "Pirate de l'espace",
+      "aliases": [
+        "Albator 78",
+        "Captain Harlock"
+      ],
+      "duration": 71,
+      "tags": [
+        "Avant 1980"
+      ]
+    },
+    {
+      "id": "e5928010-7dee-45ee-88b6-c63c4797a9f1",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cqiBCS9yhfk",
+      "answer": "Maya l'abeille",
+      "hint": "Petite abeille curieuse",
+      "aliases": [
+        "Maya",
+        "Maya the Bee"
+      ],
+      "duration": 46,
+      "tags": [
+        "Avant 1980"
+      ]
+    },
+    {
+      "id": "77dbaefb-832a-4645-b9c3-50fc90f70065",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EenTNBoHU9M",
+      "answer": "Les Aventures de Tintin",
+      "hint": "Reporter à la houppe",
+      "aliases": [
+        "Tintin"
+      ],
+      "duration": 59,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "9c7bea89-72ad-470c-b60c-4c72788be686",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xV00y9FM9Y8",
+      "answer": "La Bande à Picsou",
+      "hint": "Oncle milliardaire et trois neveux",
+      "aliases": [
+        "DuckTales",
+        "Picsou"
+      ],
+      "duration": 62,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "0db82eff-a8d7-43f1-8c79-43e1fd3b61e4",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-BV3W5YL8lA",
+      "answer": "Tic et Tac, les rangers du risque",
+      "hint": "Deux tamias détectives",
+      "aliases": [
+        "Rangers du risque",
+        "Chip 'n Dale Rescue Rangers"
+      ],
+      "duration": 59,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "8b8f99b1-c780-4f71-a30b-0b92738269a5",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=F6FLlF4VdPA",
+      "answer": "Super Baloo",
+      "hint": "Ours pilote d'hydravion",
+      "aliases": [
+        "TaleSpin"
+      ],
+      "duration": 61,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "6fd31fed-78a1-494d-874c-8e790f834927",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MVVRLF7tnbQ",
+      "answer": "Myster Mask",
+      "hint": "Canard justicier masqué",
+      "aliases": [
+        "Darkwing Duck"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "78b2b16e-ad74-40ab-91c9-31f6707c7412",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zfJv84xUaU0",
+      "answer": "Les Gummi",
+      "hint": "Oursons et jus magique",
+      "aliases": [
+        "Les Gummies",
+        "Gummi Bears"
+      ],
+      "duration": 158,
+      "still": true,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "e7cba53f-9106-481a-b4c8-69041d3108a9",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NMLO_lEy-yE",
+      "answer": "Les Bisounours",
+      "hint": "Oursons au ventre dessiné",
+      "aliases": [
+        "Bisounours",
+        "Care Bears"
+      ],
+      "duration": 202,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "7757863c-f814-4bd3-b813-4156bfb6c618",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WpLov0xYnqk",
+      "answer": "Ken le survivant",
+      "hint": "Arts martiaux après l'apocalypse",
+      "aliases": [
+        "Hokuto no Ken",
+        "Ken"
+      ],
+      "duration": 159,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "298b649e-f44c-4266-b9a1-fadc783f4a44",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jwfSO0Nbrnk",
+      "answer": "Jeanne et Serge",
+      "hint": "Volley-ball, version Club Dorothée",
+      "aliases": [
+        "Attacker You!"
+      ],
+      "duration": 107,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "a949ff5d-f6d4-4968-bd63-fa788feff7de",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XUCRnMaCOdw",
+      "answer": "Signé Cat's Eyes",
+      "hint": "Trois sœurs cambrioleuses",
+      "aliases": [
+        "Cat's Eye",
+        "Cat's Eyes"
+      ],
+      "duration": 45,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "3044c7fc-5cf9-403f-9ef2-9c380a361b04",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mJx0NQsmbL8",
+      "answer": "Juliette je t'aime",
+      "hint": "Pension et amours, version Club Dorothée",
+      "aliases": [
+        "Maison Ikkoku"
+      ],
+      "duration": 186,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "0b2c002d-f886-4b09-9590-be546e482d00",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ukBvCjbhbhM",
+      "answer": "Le Collège fou fou fou",
+      "hint": "Pouvoirs et triangle amoureux",
+      "aliases": [
+        "Kimagure Orange Road"
+      ],
+      "duration": 152,
+      "still": true,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "fea53ab8-44d6-4cc8-a7e7-02feac8036fc",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RuFlujZb0WU",
+      "answer": "Lady Oscar",
+      "hint": "Garde de Marie-Antoinette",
+      "aliases": [
+        "La Rose de Versailles"
+      ],
+      "duration": 100,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "92c0868c-bbc0-4dd1-aee3-5812f134b804",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MnJEP5BHWEw",
+      "answer": "Cobra",
+      "hint": "Pirate au bras armé",
+      "aliases": [
+        "Space Adventure Cobra"
+      ],
+      "duration": 76,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "8617d2e6-51a7-4020-a8ae-8c31344977e5",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=f2tCxo3OF08",
+      "answer": "Denver, le dernier dinosaure",
+      "hint": "Dinosaure qui fait du skate",
+      "aliases": [
+        "Denver",
+        "Denver the Last Dinosaur"
+      ],
+      "duration": 82,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "c4ba99e2-f949-49e3-a17d-bc18c10741ba",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mbjusVXu7Cw",
+      "answer": "Les Razmoket",
+      "hint": "Bébés aventuriers",
+      "aliases": [
+        "Rugrats"
+      ],
+      "duration": 69,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "35b41b42-ab3f-4f9f-81ab-bb2b89e3faa5",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Uou7RUbmDXk",
+      "answer": "Hé Arnold !",
+      "hint": "Tête en ballon de rugby",
+      "aliases": [
+        "Hey Arnold",
+        "Hey Arnold!"
+      ],
+      "duration": 47,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "d347d6c9-13fc-411c-9e60-c20c7d14d995",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7Lr_dHtaaPc",
+      "answer": "Gargoyles",
+      "hint": "Statues vivantes la nuit",
+      "aliases": [
+        "Gargoyles, les anges de la nuit"
+      ],
+      "duration": 59,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "0ed795bd-d301-40b1-bc7c-acd0d5bffb21",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XDlrqFLAaUM",
+      "answer": "Les Animaniacs",
+      "hint": "Trois frères et sœur dans un château d'eau",
+      "aliases": [
+        "Animaniacs"
+      ],
+      "duration": 74,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "7a52a60e-5edf-4d59-bab2-8bebf223c202",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zRcRtpgox0U",
+      "answer": "Babar",
+      "hint": "Roi des éléphants",
+      "aliases": [
+        "Babar le roi des éléphants"
+      ],
+      "duration": 65,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "fda6ccc5-2902-4b8a-972d-7184fd008c16",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zvsIOKCBucA",
+      "answer": "Les Schtroumpfs",
+      "hint": "Petits êtres bleus",
+      "aliases": [
+        "Smurfs",
+        "The Smurfs"
+      ],
+      "duration": 55,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "fab7375b-32c9-4333-b339-c1dce138d548",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QM0i0SsRo0E",
+      "answer": "Spirou",
+      "hint": "Groom aventurier, première série",
+      "aliases": [
+        "Spirou 1993"
+      ],
+      "duration": 86,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "e7c33edf-418f-4b0b-ba21-c306e8c217a2",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xbo-hFs6cI8",
+      "answer": "Tom Sawyer",
+      "hint": "Garnement du Mississippi",
+      "aliases": [
+        "Les Aventures de Tom Sawyer"
+      ],
+      "duration": 72,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "a05073cb-1c2e-4fdd-b67b-4c9e6eb6cc23",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gCloZMXwFmY",
+      "answer": "Dragon Quest",
+      "hint": "Petit héros à l'épée, version Club Dorothée",
+      "aliases": [
+        "Fly",
+        "Dragon Quest : Fly"
+      ],
+      "duration": 149,
+      "still": true,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "cbd8974f-f684-4185-a841-92207bc8d123",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wpGfRL7uO1I",
+      "answer": "Creamy, merveilleuse Creamy",
+      "hint": "Petite fille devenue idole",
+      "aliases": [
+        "Creamy"
+      ],
+      "duration": 99,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "6aacde5d-d32f-45f6-a28e-8f5528dcbf47",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ulhpDYuKTd4",
+      "answer": "Docteur Slump",
+      "hint": "Petite robote à lunettes",
+      "aliases": [
+        "Dr Slump",
+        "Arale"
+      ],
+      "duration": 205,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "f613ef03-fb42-44c8-bf96-897a2644aef2",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6UBPcqjph28",
+      "answer": "M.A.S.K.",
+      "hint": "Véhicules transformables",
+      "aliases": [
+        "MASK"
+      ],
+      "duration": 59,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "c61b2bf0-597f-4908-ae87-978355b10660",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WxsSCJul57Q",
+      "answer": "Les Maîtres de l'univers",
+      "hint": "Par le pouvoir du crâne ancestral",
+      "aliases": [
+        "Musclor",
+        "He-Man"
+      ],
+      "duration": 141,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "520eb38d-b7f9-47dd-a199-3f5d7b24a01c",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BR_vX21nGRE",
+      "answer": "SOS Fantômes",
+      "hint": "Chasseurs de fantômes",
+      "aliases": [
+        "The Real Ghostbusters",
+        "Ghostbusters"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 80"
+      ]
+    },
+    {
+      "id": "16a160c0-109a-48fa-ba3f-c7ec0058ac71",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aFK6zX2wvKI",
+      "answer": "Caliméro",
+      "hint": "C'est vraiment trop injuste",
+      "aliases": [
+        "Calimero"
+      ],
+      "duration": 62,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "4d5a3fcd-f8e9-44da-91a9-abf051432421",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lCU5u3zcVK4",
+      "answer": "Johnny Bravo",
+      "hint": "Le bellâtre à la banane",
+      "duration": 29,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "724ecae2-ebaf-4e91-82b4-b8ecc60f967a",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=U6p8_lPp2pE",
+      "answer": "Ed, Edd et Eddy",
+      "hint": "Trois Ed dans une impasse",
+      "aliases": [
+        "Ed Edd et Eddy",
+        "Ed Edd n Eddy"
+      ],
+      "duration": 29,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "8e2d6446-9992-4a50-bba3-bcb5f171957c",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BMMa-TnxOGw",
+      "answer": "Billy et Mandy",
+      "hint": "La Faucheuse pour ami",
+      "aliases": [
+        "Les Pires Aventures de Billy et Mandy",
+        "Billy and Mandy"
+      ],
+      "duration": 28,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "c96df1fe-1387-438f-a1d3-0a7459eaf63e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FOITzGBW8m8",
+      "answer": "Nom de code : Kids Next Door",
+      "hint": "Agents secrets en culottes courtes",
+      "aliases": [
+        "Kids Next Door",
+        "KND",
+        "Nom de code KND"
+      ],
+      "duration": 29,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "41549f72-7552-4a56-aa0c-3558ac75dcbe",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=23_jnHPTB1g",
+      "answer": "Foster, la maison des amis imaginaires",
+      "hint": "Un refuge pour amis imaginaires",
+      "aliases": [
+        "Foster",
+        "La Maison des amis imaginaires"
+      ],
+      "duration": 54,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "b44a7bfb-34f9-45e3-91c6-db90b3227a25",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ddmk9sNbDUg",
+      "answer": "Corneil et Bernie",
+      "hint": "Un chien qui parle en secret",
+      "aliases": [
+        "Corneil & Bernie"
+      ],
+      "duration": 44,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "fa7203d0-1bdc-466f-980e-510e0a12d07a",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MvLcDeFty_c",
+      "answer": "Dora l'exploratrice",
+      "hint": "Sac à dos et carte",
+      "aliases": [
+        "Dora"
+      ],
+      "duration": 41,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "6f5bf86f-4e27-4831-8d76-a169c80c39f2",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yW2Xs_fnV1A",
+      "answer": "Zoé Kézako",
+      "hint": "Une petite fille qui pose des questions",
+      "aliases": [
+        "Zoe Kezako"
+      ],
+      "duration": 30,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "59c4f48e-f2bf-4ade-ba54-638c58dd13ec",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C7zeIr7tEG4",
+      "answer": "Toupie et Binou",
+      "hint": "Une souris et son lapin en peluche",
+      "duration": 31,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "93190791-158a-4d6a-afb4-90475c2b60b2",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7Ix5s8U3Z2Y",
+      "answer": "SamSam",
+      "hint": "Le plus petit des grands héros",
+      "aliases": [
+        "Sam Sam"
+      ],
+      "duration": 37,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "c2c7b73b-1811-483c-b582-5bd2ddf3c523",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GkyMOuzNc7Q",
+      "answer": "Magical DoReMi",
+      "hint": "Apprenties sorcières en VF",
+      "aliases": [
+        "Magical Doremi",
+        "Ojamajo Doremi"
+      ],
+      "duration": 58,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "baec263e-15e3-4ff6-8001-9d9767335f27",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1Sg2ZtknHkU",
+      "answer": "Mew Mew Power",
+      "hint": "Héroïnes aux gènes animaux",
+      "aliases": [
+        "Tokyo Mew Mew"
+      ],
+      "duration": 63,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "bf0afec1-b675-43e4-b05b-d1d1a2b2cd78",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yjlf5ekGues",
+      "answer": "Medabots",
+      "hint": "Robots de combat en VF",
+      "aliases": [
+        "Medarot"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "aa3d750f-a7a4-40fb-8115-74ff09beb80f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Cf4mErmjMGM",
+      "answer": "Wakfu",
+      "hint": "Yugo et la confrérie du Tofu",
+      "duration": 66,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "e8e69ed5-267d-4a27-9d1d-9f764ab8dd5e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CY9WW3SrJRw",
+      "answer": "Spider Riders",
+      "hint": "Chevaucheurs d’araignées",
+      "duration": 89,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "49eb05b6-f743-47d2-920b-dfed7972c21d",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CuERzx4JNUs",
+      "answer": "Martin Matin",
+      "hint": "Chaque jour quelqu’un d’autre",
+      "duration": 48,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "6571e0f6-2761-47b5-bfdc-ca41cd5575ff",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fZfsc9p9ecc",
+      "answer": "Sabrina",
+      "hint": "Apprentie sorcière, la série animée",
+      "aliases": [
+        "Sabrina l'apprentie sorcière"
+      ],
+      "duration": 61,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "447b1c6c-89ee-4cf8-bdd0-17c2bb841133",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c-7BkdEXgyY",
+      "answer": "Kangoo",
+      "hint": "Basket et kangourous",
+      "duration": 72,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "d9f06dff-744d-4588-b1f2-b162cc648444",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5Tt4wbVHDWE",
+      "answer": "Chasseurs de dragons",
+      "hint": "Lian-Chu et Gwizdo",
+      "duration": 59,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "48e4fa7c-3d3f-40a9-9b3a-c7fb451fd4e0",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dGMx-GCtn9c",
+      "answer": "Tom-Tom et Nana",
+      "hint": "Le restaurant de la famille Dubouchon",
+      "aliases": [
+        "Tom Tom et Nana"
+      ],
+      "duration": 29,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "c53454aa-71d8-4824-9450-1fdc997d3333",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VGAfXWYx4E0",
+      "answer": "La Cour de récré",
+      "hint": "T.J. et sa bande à la récré",
+      "aliases": [
+        "La Cour de recre"
+      ],
+      "duration": 60,
+      "tags": [
+        "Années 90"
+      ]
+    },
+    {
+      "id": "644789d2-f9a3-4dde-ae13-6182c88cfa28",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=P9tq0cy8EHk",
+      "answer": "Charlie et Lola",
+      "hint": "Un grand frère et sa petite sœur",
+      "aliases": [
+        "Charlie & Lola"
+      ],
+      "duration": 94,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "a0ba9c06-dc11-4a2c-b123-632042d7c769",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_XbN3VtG_5w",
+      "answer": "Rantanplan",
+      "hint": "Le chien le plus bête de l’Ouest",
+      "duration": 32,
+      "tags": [
+        "Années 2000"
+      ]
     }
   ]
 }
