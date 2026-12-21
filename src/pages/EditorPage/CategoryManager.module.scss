@@ -326,9 +326,9 @@
 }
 
 .emojiOption.selected {
-  border-color: var(--primary-color);
-  background: var(--primary-color);
-  box-shadow: 0 0 10px var(--accent-alpha-4);
+  border-color: var(--iozy-line-strong);
+  background: var(--iozy-surface2);
+  box-shadow: inset 0 0 0 1px var(--iozy-line-strong);
 }
 
 .selectedIconPreview {

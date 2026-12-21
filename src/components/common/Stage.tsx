@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf, stageOf } from '@/lib/avatar/player'
 import type { PlayerLook } from '@/lib/game/types'
+import type { Pose } from '@/lib/avatar/manifest'
 import styles from '@/components/common/Stage.module.scss'
 
 interface StageProps {
@@ -35,8 +36,8 @@ export default function Stage({ bg, figure, children, className = '', labelledBy
 }
 
 /** Le chibi d'un joueur en pied sur la scène (l'« Invité » sans compte) */
-export function StageChibi({ look }: { look?: PlayerLook | null }) {
-  return <ChibiView look={chibiOf(look)} pose="happy" label="" className={styles.chibi} />
+export function StageChibi({ look, pose = 'happy' }: { look?: PlayerLook | null; pose?: Pose }) {
+  return <ChibiView look={chibiOf(look)} pose={pose} label="" className={styles.chibi} />
 }
 
 /** Les joueurs d'un salon côte à côte sur la scène ; au-delà de 6, les premiers et « +n » */

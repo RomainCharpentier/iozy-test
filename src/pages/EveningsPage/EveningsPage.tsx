@@ -100,7 +100,6 @@ export default function EveningsPage({
                 {evening.winner && (
                   <span className={styles.winner}>
                     <Trophy size={16} aria-hidden="true" />
-                    <span aria-hidden="true">{evening.winner.avatar}</span>
                     {evening.winner.name}
                   </span>
                 )}

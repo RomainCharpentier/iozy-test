@@ -150,17 +150,13 @@
   background: var(--accent-alpha-1);
 }
 
-.cardSelected {
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-  border-color: var(--primary-color);
-  color: var(--accent-ink);
-  box-shadow: 0 4px 16px var(--accent-alpha-4);
-}
-
+/* Choisi = neutre, le rose reste à l'action (docs/CHARTE.md) */
+.cardSelected,
 .cardSelected:hover {
-  background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
-  border-color: var(--primary-dark);
-  box-shadow: 0 6px 20px var(--accent-alpha-4);
+  background: var(--iozy-surface2);
+  border-color: var(--iozy-line-strong);
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .emojiLarge {

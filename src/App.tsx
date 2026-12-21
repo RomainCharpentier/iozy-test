@@ -18,7 +18,7 @@ import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
 import { AccountProvider } from '@/lib/account/GameAccount'
 import { useIsLightTheme } from '@/components/layout/ThemeButton'
-import EmptyState from '@/components/common/EmptyState'
+import Stage, { StageChibi } from '@/components/common/Stage'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
@@ -64,15 +64,18 @@ function NotFoundPage() {
     document.title = 'Page introuvable · IozyTest'
   }, [])
   return (
-    <EmptyState
-      icon={MapPinOff}
-      title="Cette page n’existe pas"
-      action={
-        <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>
-          Retour à l’accueil
-        </Link>
-      }
-    />
+    <Stage figure={<StageChibi pose="sad" />} labelledBy="not-found-title">
+      <p className={styles.notFoundKicker}>
+        <MapPinOff size={16} aria-hidden="true" />
+        Erreur 404
+      </p>
+      <h1 id="not-found-title" className={styles.notFoundTitle}>
+        Cette page n’existe pas
+      </h1>
+      <Link to="/" className={`${ds.btn} ${ds.btnPrimary} ${styles.notFoundAction}`}>
+        Retour à l’accueil
+      </Link>
+    </Stage>
   )
 }
 

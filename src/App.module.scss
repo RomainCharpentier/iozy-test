@@ -18,3 +18,28 @@
     transform: rotate(360deg);
   }
 }
+
+/* Page introuvable : la scène de l'accueil, l'Invité déçu */
+.notFoundKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--iozy-text-dim);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.notFoundTitle {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  text-wrap: balance;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.notFoundAction {
+  align-self: flex-start;
+}

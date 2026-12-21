@@ -64,9 +64,7 @@ function Standings({ evening }: { evening: Evening }) {
           {evening.standings.map((s, i) => (
             <li key={s.participant} className={styles.bar}>
               <span className={styles.barRank}>{rankOf(i)}</span>
-              <span className={styles.barName}>
-                <span aria-hidden="true">{s.avatar}</span> {s.name}
-              </span>
+              <span className={styles.barName}>{s.name}</span>
               <span className={styles.barTrack} aria-hidden="true">
                 <span className={styles.barFill} style={{ width: `${(s.points / max) * 100}%` }} />
               </span>
@@ -91,9 +89,7 @@ function Standings({ evening }: { evening: Evening }) {
             {evening.standings.map((s, i) => (
               <tr key={s.participant}>
                 <td>{rankOf(i)}</td>
-                <th scope="row">
-                  <span aria-hidden="true">{s.avatar}</span> {s.name}
-                </th>
+                <th scope="row">{s.name}</th>
                 <td>{s.points}</td>
                 <td>{s.wins}</td>
                 <td>{s.games}</td>
