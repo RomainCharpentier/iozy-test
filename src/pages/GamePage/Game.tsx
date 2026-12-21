@@ -1473,8 +1473,10 @@ export default function Game({
     )
   }
 
+  // Seul et salon fermé aux arrivées (le solo) : ni invitation ni chat
+  const alone = !control.lateJoin && gamePlayers.length === 1
   const inviteLink =
-    typeof window !== 'undefined' && roomCode
+    typeof window !== 'undefined' && roomCode && !alone
       ? `${window.location.origin}${import.meta.env.BASE_URL}rejoindre/${roomCode}`
       : null
 
@@ -1589,7 +1591,7 @@ export default function Game({
                 paused={control.pause !== null}
                 speed={speed}
                 live={live}
-                nameOf={nameOfPlayer}
+                nameOf={alone ? undefined : nameOfPlayer}
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
@@ -1656,7 +1658,6 @@ export default function Game({
           onEndGame={onEndGame}
           onCancel={() => setShowQuitConfirm(false)}
         />
-
       </main>
     </MotionConfig>
   )

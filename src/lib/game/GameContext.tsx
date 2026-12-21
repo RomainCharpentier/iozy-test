@@ -22,6 +22,8 @@ export interface RoomPreset {
   hostPlays?: boolean
   /** « Relier une télé » déjà ouvert */
   screen?: boolean
+  /** Seul : le salon lance la partie tout de suite, sans s'afficher */
+  solo?: boolean
   /** Salon public, listé sur l'accueil */
   isPublic?: boolean
   /** Le reste d'un type de partie enregistré (thèmes, nombre et chrono passent à côté) */

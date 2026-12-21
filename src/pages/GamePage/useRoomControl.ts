@@ -32,7 +32,7 @@ interface RoomStatePayload {
   players?: PublicPlayer[]
   screen?: { connected: boolean } | null
   pause?: RoomPause | null
-  settings?: { hostPlays?: boolean; teams?: number }
+  settings?: { hostPlays?: boolean; teams?: number; lateJoin?: boolean }
   /** Équipes (N-04) : score cumulé par équipe, calculé par le serveur */
   teamScores?: Record<string, number> | null
 }
@@ -49,6 +49,7 @@ export function useRoomControl({
   const [isAnimator, setIsAnimator] = useState(false)
   const [animatorAnswer, setAnimatorAnswer] = useState<AnimatorAnswer | null>(null)
   const [teams, setTeams] = useState(0)
+  const [lateJoin, setLateJoin] = useState(true)
   const [teamScores, setTeamScores] = useState<Record<string, number> | null>(null)
 
   useEffect(() => {
@@ -58,7 +59,10 @@ export function useRoomControl({
     const handleRoomState = (state: RoomStatePayload) => {
       if (state.screen !== undefined) setScreen(state.screen ?? null)
       if (state.pause !== undefined) setPause(state.pause ?? null)
-      if (state.settings) setTeams(state.settings.teams ?? 0)
+      if (state.settings) {
+        setTeams(state.settings.teams ?? 0)
+        setLateJoin(state.settings.lateJoin !== false)
+      }
       if (state.teamScores !== undefined) setTeamScores(state.teamScores ?? null)
       const me = state.players?.find((p) => p.id === playerId)
       // Le serveur pose isAnimator (au réglage et au départ de chaque partie) : un hôte qui
@@ -111,6 +115,8 @@ export function useRoomControl({
     animatorAnswer,
     /** Nombre d'équipes réglé (0 = chacun pour soi) */
     teams,
+    /** Faux : personne ne peut plus entrer une fois la partie lancée */
+    lateJoin,
     teamScores,
     pauseGame: () => emit('game:pause'),
     resumeGame: () => emit('game:resume'),

@@ -1,6 +1,6 @@
 import styles from '@/pages/HomePage/WaysToPlay.module.scss'
 import { Link } from 'react-router-dom'
-import { Globe, Mic, TvMinimal, Users, type LucideIcon } from 'lucide-react'
+import { Globe, Mic, TvMinimal, User, Users, type LucideIcon } from 'lucide-react'
 import SceneRow, { sceneRowStyles as row } from '@/components/common/SceneRow'
 import type { RoomPreset } from '@/lib/game/GameContext'
 import { soundManager } from '@/utils/sounds'
@@ -16,6 +16,15 @@ interface Way {
 }
 
 const WAYS: Way[] = [
+  {
+    id: 'solo',
+    title: 'En solo',
+    meta: 'Tout de suite, sans salon',
+    decor: 'violet',
+    Icon: User,
+    tone: 'var(--tone-violet)',
+    preset: { solo: true, lateJoin: false },
+  },
   {
     id: 'tv',
     title: 'Sur la télé',
@@ -59,7 +68,7 @@ interface WaysToPlayProps {
   onPlay: (preset: RoomPreset) => void
 }
 
-/** « Façons de jouer » : un salon déjà réglé pour la télé, les équipes, l'animateur ou le public. */
+/** « Façons de jouer » : seul, ou un salon déjà réglé pour la télé, les équipes, l'animateur ou le public. */
 export default function WaysToPlay({ disabled, onPlay }: WaysToPlayProps) {
   return (
     <section className={styles.shelf} aria-labelledby="home-ways-title">

@@ -358,7 +358,19 @@ export default function RoomCreator({
     }
   }
 
-  if (!roomCode) {
+  // Solo : la partie part dès que le salon a son code et ses extraits ; en cas d'échec, le salon s'affiche
+  const soloStartedRef = useRef(false)
+  useEffect(() => {
+    if (!preset?.solo || soloStartedRef.current || !roomCode) return
+    if (questionCount === 0 || availableQuestionsCount === 0) return
+    soloStartedRef.current = true
+    // Les réglages partent 150 ms après un changement, trop tard : le salon se démonte au départ
+    getSocket()?.emit('room:settings', { roomCode, categories: selectedCategories, lateJoin })
+    void handleStartGame()
+    // Un seul lancement, au premier état prêt (handleStartGame lit l’état du rendu courant)
+  }, [preset?.solo, roomCode, questionCount, availableQuestionsCount])
+
+  if (!roomCode || (preset?.solo && (isStartingGame || !soloStartedRef.current))) {
     return (
       <RoomConnectingState
         isConnecting={isConnecting}

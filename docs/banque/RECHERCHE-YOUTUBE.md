@@ -1,6 +1,6 @@
 # Trouver les bons extraits sur YouTube
 
-Procédure suivie pour agrandir la banque (décembre 2026, 482 → 1 008 extraits). Elle sert à toute nouvelle vague : un thème, des openings, des chansons.
+Procédure suivie pour agrandir la banque (décembre 2026, 482 → 1 149 extraits). Elle sert à toute nouvelle vague : un thème, des openings, des chansons, des génériques. Claude Code la suit d’office par la skill du projet `banque-youtube` (`.claude/skills/banque-youtube/SKILL.md`).
 
 ## Le prompt
 
@@ -16,7 +16,9 @@ Procédure suivie pour agrandir la banque (décembre 2026, 482 → 1 008 extrait
 > 4. **Vérifier chaque vidéo** : oEmbed répond, `playabilityStatus` OK, `playableInEmbed` vrai, lisible en France (`availableCountries`), absente de la banque, durée relevée.
 > 5. **Relire à la main** chaque choix avant de l'ajouter : une chaîne inconnue est suspecte jusqu'à preuve du contraire. Mieux vaut un extrait de moins qu'une reprise.
 > 6. **Format** : `answer` = le nom le plus connu en France ; les autres noms (romaji, anglais, VF, sigle) dans `aliases` (10 au plus) ; `hint` = un indice qui aide sans donner la réponse (jamais le nom de l'artiste : pour une chanson, le genre et la décennie ; pour un animé, ce dont parle la série) ; `fields` = `type` (Opening/Ending), `number`, `song`, `artist` ; `still: true` pour une piste audio (« - Topic », visualiseur) ; `loudness` = le `loudnessDb` de la page YouTube.
-> 7. Valider la banque avec `saveQuestions` sur une copie (`QUESTIONS_FILE` vers un fichier temporaire), lancer les checks, un commit par thème.
+> 7. **Le bon thème** : un générique en **VF** (chanté en français : Club Dorothée, Pokémon, Digimon…) va dans « Dessins animés » ; l’opening **VO** japonais dans « Animes openings ». Jamais la même vidéo dans les deux. Un générique de dessin animé d’avant 2010 n’a souvent aucune source officielle : on prend alors une copie du **générique TV d’origine** (pas un remake, pas une version longue chantée par un autre, pas un fandub), et on vérifie l’année de la version dans le titre (Lucky Luke 1984 ou 2001, Albator 78 ou 84).
+> 8. **Époque** : `tags` reçoit la décennie de l’œuvre (« Avant 1980 », « Années 80 »… « Années 2020 ») ; pour une chanson, aussi son style. La décennie suit l’œuvre, pas la vidéo : une même réponse a la même époque dans tous les thèmes.
+> 9. Valider la banque avec `saveQuestions` sur une copie (`QUESTIONS_FILE` vers un fichier temporaire), lancer les checks, un commit par thème.
 
 ## Les outils
 
