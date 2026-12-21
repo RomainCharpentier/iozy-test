@@ -12886,20 +12886,22 @@
       "tags": [
         "Avant 1980"
       ],
-      "loudness": -1.4
+      "loudness": -1.4,
+      "hint": "Galaxie lointaine, très lointaine"
     },
     {
       "id": "https://www.youtube.com/watch?v=-NqaupGcCpw",
       "category": "films",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=-NqaupGcCpw",
+      "mediaUrl": "https://www.youtube.com/watch?v=AA_jatsA8JA",
       "answer": "Jurassic Park",
-      "duration": 375,
-      "startTime": 3,
+      "duration": 205,
       "tags": [
         "Années 90"
       ],
-      "loudness": -1.4
+      "loudness": 0.9,
+      "still": true,
+      "hint": "Dinosaures clonés"
     },
     {
       "id": "https://www.youtube.com/watch?v=wtHra9tFISY",
@@ -12912,20 +12914,22 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -2.6
+      "loudness": -2.6,
+      "hint": "Jeune sorcier"
     },
     {
       "id": "https://www.youtube.com/watch?v=yRh-dzrI4Z4",
       "category": "films",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=yRh-dzrI4Z4",
+      "mediaUrl": "https://www.youtube.com/watch?v=BuYf0taXoNw",
       "answer": "Pirates des Caraïbes",
-      "duration": 884,
+      "duration": 90,
       "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 4.2
+      "loudness": 4.4,
+      "hint": "Capitaine Jack Sparrow"
     },
     {
       "id": "https://www.youtube.com/watch?v=GibiNy4d4gc",
@@ -12991,7 +12995,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=q-gLRp5bSpw",
       "answer": "Skyfall",
-      "hint": "Adele",
+      "hint": "Espion britannique",
       "aliases": [
         "James Bond"
       ],
@@ -13430,14 +13434,15 @@
       "id": "35b338db-535e-4608-96b4-5bd9709c6f10",
       "category": "films",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=zGWH5djQF7Q",
+      "mediaUrl": "https://www.youtube.com/watch?v=O07WucFwdq8",
       "answer": "Mission impossible",
       "hint": "Lalo Schifrin",
-      "duration": 267,
+      "duration": 153,
       "tags": [
         "Années 90"
       ],
-      "loudness": -5.6
+      "loudness": 2.2,
+      "still": true
     },
     {
       "id": "e96561ce-fb4d-430b-a1bb-6a57c72ba8e2",
@@ -13464,8 +13469,7 @@
       "answer": "E.T. l'extra-terrestre",
       "hint": "John Williams",
       "aliases": [
-        "E.T.",
-        "ET"
+        "E.T."
       ],
       "duration": 224,
       "still": true,
@@ -13640,17 +13644,18 @@
       "id": "96ee22f0-3132-42df-907c-f1a11828cd94",
       "category": "films",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Lc1h4kfj4B4",
+      "mediaUrl": "https://www.youtube.com/watch?v=FiP-6bx-8Hc",
       "answer": "Il était une fois dans l'Ouest",
       "hint": "Ennio Morricone",
       "aliases": [
         "Once Upon a Time in the West"
       ],
-      "duration": 187,
+      "duration": 223,
       "tags": [
         "Avant 1980"
       ],
-      "loudness": -1.7
+      "loudness": -3.1,
+      "still": true
     },
     {
       "id": "1f30d6d9-90f8-47b9-971c-30c73e6032ff",
@@ -13714,7 +13719,8 @@
       "tags": [
         "Avant 1980"
       ],
-      "loudness": -8.4
+      "loudness": -8.4,
+      "still": true
     },
     {
       "id": "548529d4-5a72-4dcb-83a7-148a79a310bc",
@@ -13727,7 +13733,8 @@
       "tags": [
         "Avant 1980"
       ],
-      "loudness": 2.1
+      "loudness": 2.1,
+      "still": true
     },
     {
       "id": "563bfd32-f62b-4792-9e35-d4c297ed9b0d",
@@ -13740,7 +13747,8 @@
       "tags": [
         "Années 80"
       ],
-      "loudness": 3.2
+      "loudness": 3.2,
+      "still": true
     },
     {
       "id": "42c004ec-fc31-4a87-b66a-d40458c3ac22",
@@ -13784,7 +13792,8 @@
       "tags": [
         "Années 2020"
       ],
-      "loudness": 1.1
+      "loudness": 1.1,
+      "still": true
     },
     {
       "id": "1116ceee-96d7-4010-b3a4-86764dbc1862",
@@ -13819,7 +13828,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BboMpayJomw",
       "answer": "Mourir peut attendre",
-      "hint": "James Bond",
+      "hint": "Espion britannique",
       "aliases": [
         "No Time to Die",
         "James Bond",
@@ -13837,7 +13846,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1_Aq5rQdPso",
       "answer": "GoldenEye",
-      "hint": "James Bond",
+      "hint": "Espion britannique",
       "aliases": [
         "James Bond",
         "007"
@@ -13846,7 +13855,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 5.4
+      "loudness": 5.4,
+      "still": true
     },
     {
       "id": "21592893-a473-4e95-a4b0-28b3e915f666",
@@ -13854,7 +13864,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Tvl8KH6WBO8",
       "answer": "Goldfinger",
-      "hint": "James Bond",
+      "hint": "Espion britannique",
       "aliases": [
         "James Bond",
         "007"
@@ -13863,7 +13873,8 @@
       "tags": [
         "Avant 1980"
       ],
-      "loudness": 1.9
+      "loudness": 1.9,
+      "still": true
     },
     {
       "id": "c3f8b86b-061f-4751-8b5f-6f958376e1ce",
@@ -13889,7 +13900,8 @@
       "tags": [
         "Avant 1980"
       ],
-      "loudness": -0.7
+      "loudness": -0.7,
+      "still": true
     },
     {
       "id": "deeb8be1-e1f1-4c0f-8b1f-158a8634792f",
@@ -13905,7 +13917,8 @@
       "tags": [
         "Avant 1980"
       ],
-      "loudness": -0.2
+      "loudness": -0.2,
+      "still": true
     },
     {
       "id": "25149dc9-f2a1-4a2e-8007-4e7f0e7accf1",
@@ -13918,7 +13931,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 7.4
+      "loudness": 7.4,
+      "still": true
     },
     {
       "id": "fadca70b-664f-471e-a6ee-12576500c6a3",
@@ -13995,7 +14009,8 @@
       "tags": [
         "Années 80"
       ],
-      "loudness": 5.1
+      "loudness": 5.1,
+      "still": true
     },
     {
       "id": "7229cac1-0bc0-4201-b1ac-e5059b4a7505",
@@ -14040,7 +14055,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": -4.9
+      "loudness": -4.9,
+      "still": true
     },
     {
       "id": "da48b97b-271f-41e3-becc-9518a10bc4ac",
@@ -14099,7 +14115,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 3.6
+      "loudness": 3.6,
+      "still": true
     },
     {
       "id": "c6fe9b02-a726-4a0c-8a3a-3fcf6f201fe9",
@@ -14112,7 +14129,8 @@
       "tags": [
         "Années 2020"
       ],
-      "loudness": 3.6
+      "loudness": 3.6,
+      "still": true
     }
   ],
   "jeux": [
