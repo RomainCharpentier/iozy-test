@@ -20,7 +20,8 @@
   flex-direction: column;
   gap: var(--spacing-sm);
   width: 100%;
-  max-width: 1280px;
+  /* Grand écran : la partie s'élargit (la vidéo du reveal suit la place), sans s'étirer à l'infini */
+  max-width: 120rem;
   /* Annule le padding vertical de .app (App.module.scss) pour occuper tout le viewport */
   margin: calc(-1 * var(--container-padding)) auto;
   /* Le bandeau fixe « Devine la musique » est réservé ici : rien ne passe dessous */
@@ -62,7 +63,6 @@
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
-  max-width: 960px;
   width: 100%;
   margin: 0 auto;
   background: transparent;
@@ -534,7 +534,7 @@
 
 /* Classement : colonne de la hauteur du corps, la liste défile dans le panneau */
 .gamePlayersPanel {
-  flex: 0 0 clamp(13.75rem, 24vw, 18.75rem);
+  flex: 0 0 clamp(13.75rem, 20vw, 24rem);
   min-width: 0;
   min-height: 0;
   display: flex;
@@ -719,6 +719,11 @@
   font-weight: 600;
   font-size: 0.92rem;
   flex-shrink: 0;
+}
+
+/* Un cadre (ombre portée jusqu'à 8 px) ne doit pas mordre sur le rang ni sur le nom */
+.gameInterfacePlayerAvatar[data-frame] {
+  margin-inline: 0.375rem;
 }
 
 .gameInterfacePlayerInfo {
