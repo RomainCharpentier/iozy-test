@@ -16480,9 +16480,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=kNnpHAszq64",
       "answer": "Il était une fois... la Vie",
       "hint": "Voyage dans le corps humain",
-      "aliases": [
-        "Il était une fois la vie"
-      ],
       "duration": 107,
       "tags": [
         "Années 80"
@@ -16496,9 +16493,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=igSecV-wUj4",
       "answer": "Il était une fois... l'Homme",
       "hint": "L'histoire de l'humanité",
-      "aliases": [
-        "Il était une fois l'homme"
-      ],
       "duration": 89,
       "tags": [
         "Avant 1980"
@@ -16731,9 +16725,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=yyqXWc-elF8",
       "answer": "Clémentine",
       "hint": "Petite fille en fauteuil qui rêve",
-      "aliases": [
-        "Clementine"
-      ],
       "duration": 167,
       "still": true,
       "tags": [
@@ -16763,7 +16754,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=jI_WOchL9CU",
       "answer": "Inspecteur Gadget",
-      "hint": "Go go gadget",
+      "hint": "Détective bardé d'accessoires",
       "aliases": [
         "Inspector Gadget"
       ],
@@ -16798,9 +16789,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=U6lvy7ZFZ5M",
       "answer": "Totally Spies !",
       "hint": "Trois espionnes à Beverly Hills",
-      "aliases": [
-        "Totally Spies"
-      ],
       "duration": 28,
       "tags": [
         "Années 2000"
@@ -16897,7 +16885,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VFurGisXp4A",
       "answer": "Galactik Football",
-      "hint": "Football dans l'espace",
+      "hint": "Sport d'équipe dans l'espace",
       "aliases": [
         "Galactic Football"
       ],
@@ -17031,17 +17019,15 @@
       "id": "3802744c-43f1-4eb4-b827-8b95dc953703",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=f-7gRm3zPbc",
+      "mediaUrl": "https://www.youtube.com/watch?v=POnhH66IhHA",
       "answer": "Il était une fois... l'Espace",
       "hint": "Space opera pédagogique",
-      "aliases": [
-        "Il était une fois l'espace"
-      ],
-      "duration": 108,
+      "duration": 173,
       "tags": [
         "Années 80"
       ],
-      "loudness": -13
+      "loudness": 0.9,
+      "still": true
     },
     {
       "id": "148c93e1-05d9-4009-a438-2e4cdc7e3dd0",
@@ -17083,9 +17069,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YhN4oAS3O4c",
       "answer": "Pokémon",
       "hint": "Attrapez-les tous",
-      "aliases": [
-        "Pokemon"
-      ],
       "duration": 64,
       "tags": [
         "Années 90"
@@ -17096,7 +17079,7 @@
       "id": "34939da5-407c-47a4-8105-42512e924549",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=a5c_YLOBxEs",
+      "mediaUrl": "https://www.youtube.com/watch?v=Hv8qFr1Il1s",
       "answer": "Digimon Adventure",
       "hint": "Monstres digitaux en VF",
       "aliases": [
@@ -17106,7 +17089,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -13.4
+      "loudness": -7.4
     },
     {
       "id": "9b70bc8c-801c-4e6b-bb48-44fad70b159e",
@@ -17131,9 +17114,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=DPUJ_o_TMQ8",
       "answer": "Hamtaro",
       "hint": "Petit hamster",
-      "aliases": [
-        "Hamtarō"
-      ],
       "duration": 69,
       "tags": [
         "Années 2000"
@@ -17194,10 +17174,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=I1jpndBHlFs",
       "answer": "W.I.T.C.H.",
       "hint": "Cinq gardiennes",
-      "aliases": [
-        "WITCH",
-        "W.I.T.C.H"
-      ],
       "duration": 58,
       "tags": [
         "Années 2000"
@@ -17240,17 +17216,17 @@
       "id": "887d519c-79c7-497c-802b-6744268efce5",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=K6x6Mry9DLA",
+      "mediaUrl": "https://www.youtube.com/watch?v=uy_qlAbdXtc",
       "answer": "Titeuf",
       "hint": "Mèche blonde et « Tcho »",
       "aliases": [
         "Titeuf la série"
       ],
-      "duration": 37,
+      "duration": 31,
       "tags": [
         "Années 2000"
       ],
-      "loudness": -11.9
+      "loudness": 0.2
     },
     {
       "id": "877ce475-b3cf-4cb0-96ab-a7666b236c9b",
@@ -17260,7 +17236,6 @@
       "answer": "Foot 2 Rue",
       "hint": "Football de quartier",
       "aliases": [
-        "Foot 2 rue",
         "Foot de rue"
       ],
       "duration": 50,
@@ -17321,9 +17296,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=EbHOlfzCseI",
       "answer": "Cédric",
       "hint": "Amoureux de Chen",
-      "aliases": [
-        "Cedric"
-      ],
       "duration": 39,
       "tags": [
         "Années 2000"
@@ -17401,7 +17373,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=vV-NKUJlosU",
       "answer": "Danny Fantôme",
-      "hint": "Ado mi-fantôme",
+      "hint": "Ado mi-spectre",
       "aliases": [
         "Danny Phantom"
       ],
@@ -17417,7 +17389,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=jsJcQAhV83o",
       "answer": "Mes parrains sont magiques",
-      "hint": "Deux parrains qui exaucent les vœux",
+      "hint": "Deux fées qui exaucent les vœux",
       "aliases": [
         "The Fairly OddParents",
         "Fairly OddParents"
@@ -17486,7 +17458,6 @@
       "answer": "X-Men: Evolution",
       "hint": "Mutants au lycée",
       "aliases": [
-        "X-Men Evolution",
         "X-Men"
       ],
       "duration": 49,
@@ -17536,8 +17507,7 @@
       "answer": "Phinéas et Ferb",
       "hint": "Cent quatre jours de vacances",
       "aliases": [
-        "Phineas and Ferb",
-        "Phineas et Ferb"
+        "Phineas and Ferb"
       ],
       "duration": 55,
       "tags": [
@@ -17601,9 +17571,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=rJ1avDsc8kk",
       "answer": "Fantômette",
       "hint": "Justicière masquée",
-      "aliases": [
-        "Fantomette"
-      ],
       "duration": 116,
       "tags": [
         "Années 90"
@@ -17815,18 +17782,18 @@
       "id": "2c41c15f-fa63-4f55-859f-b7b9af385837",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=0x7X4BqvBC4",
+      "mediaUrl": "https://www.youtube.com/watch?v=X4kkCHr5cVk",
       "answer": "Les Mystérieuses Cités d'Or",
       "hint": "Esteban et le condor",
       "aliases": [
         "Cités d'Or",
         "Mysterious Cities of Gold"
       ],
-      "duration": 107,
+      "duration": 133,
       "tags": [
         "Années 80"
       ],
-      "loudness": -10.4
+      "loudness": 4.9
     },
     {
       "id": "d2515327-3b21-4946-8de3-7727be947989",
@@ -17851,7 +17818,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=cqiBCS9yhfk",
       "answer": "Maya l'abeille",
-      "hint": "Petite abeille curieuse",
+      "hint": "Insecte curieux qui butine",
       "aliases": [
         "Maya",
         "Maya the Bee"
@@ -17899,18 +17866,18 @@
       "id": "0db82eff-a8d7-43f1-8c79-43e1fd3b61e4",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=-BV3W5YL8lA",
+      "mediaUrl": "https://www.youtube.com/watch?v=at8iXPfG2lA",
       "answer": "Tic et Tac, les rangers du risque",
       "hint": "Deux tamias détectives",
       "aliases": [
         "Rangers du risque",
         "Chip 'n Dale Rescue Rangers"
       ],
-      "duration": 59,
+      "duration": 60,
       "tags": [
         "Années 90"
       ],
-      "loudness": -13.6
+      "loudness": 0.8
     },
     {
       "id": "8b8f99b1-c780-4f71-a30b-0b92738269a5",
@@ -18100,7 +18067,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=f2tCxo3OF08",
       "answer": "Denver, le dernier dinosaure",
-      "hint": "Dinosaure qui fait du skate",
+      "hint": "Préhistorique qui fait du skate",
       "aliases": [
         "Denver",
         "Denver the Last Dinosaur"
@@ -18135,8 +18102,7 @@
       "answer": "Hé Arnold !",
       "hint": "Tête en ballon de rugby",
       "aliases": [
-        "Hey Arnold",
-        "Hey Arnold!"
+        "Hey Arnold"
       ],
       "duration": 47,
       "tags": [
@@ -18263,17 +18229,17 @@
       "id": "cbd8974f-f684-4185-a841-92207bc8d123",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=wpGfRL7uO1I",
+      "mediaUrl": "https://www.youtube.com/watch?v=KHOrInlS_Z0",
       "answer": "Creamy, merveilleuse Creamy",
       "hint": "Petite fille devenue idole",
       "aliases": [
         "Creamy"
       ],
-      "duration": 99,
+      "duration": 105,
       "tags": [
         "Années 80"
       ],
-      "loudness": -12.2
+      "loudness": 1.6
     },
     {
       "id": "6aacde5d-d32f-45f6-a28e-8f5528dcbf47",
@@ -18299,9 +18265,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=6UBPcqjph28",
       "answer": "M.A.S.K.",
       "hint": "Véhicules transformables",
-      "aliases": [
-        "MASK"
-      ],
       "duration": 59,
       "tags": [
         "Années 80"
@@ -18331,7 +18294,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BR_vX21nGRE",
       "answer": "SOS Fantômes",
-      "hint": "Chasseurs de fantômes",
+      "hint": "Chasseurs de spectres",
       "aliases": [
         "The Real Ghostbusters",
         "Ghostbusters"
@@ -18349,9 +18312,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=aFK6zX2wvKI",
       "answer": "Caliméro",
       "hint": "C'est vraiment trop injuste",
-      "aliases": [
-        "Calimero"
-      ],
       "duration": 62,
       "tags": [
         "Années 90"
@@ -18379,7 +18339,6 @@
       "answer": "Ed, Edd et Eddy",
       "hint": "Trois Ed dans une impasse",
       "aliases": [
-        "Ed Edd et Eddy",
         "Ed Edd n Eddy"
       ],
       "duration": 29,
@@ -18429,7 +18388,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=23_jnHPTB1g",
       "answer": "Foster, la maison des amis imaginaires",
-      "hint": "Un refuge pour amis imaginaires",
+      "hint": "Refuge pour créatures inventées",
       "aliases": [
         "Foster",
         "La Maison des amis imaginaires"
@@ -18479,9 +18438,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=yW2Xs_fnV1A",
       "answer": "Zoé Kézako",
       "hint": "Une petite fille qui pose des questions",
-      "aliases": [
-        "Zoe Kezako"
-      ],
       "duration": 30,
       "tags": [
         "Années 2000"
@@ -18525,7 +18481,6 @@
       "answer": "Magical DoReMi",
       "hint": "Apprenties sorcières en VF",
       "aliases": [
-        "Magical Doremi",
         "Ojamajo Doremi"
       ],
       "duration": 58,
@@ -18669,10 +18624,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VGAfXWYx4E0",
       "answer": "La Cour de récré",
-      "hint": "T.J. et sa bande à la récré",
-      "aliases": [
-        "La Cour de recre"
-      ],
+      "hint": "T.J. et sa bande à l'école",
       "duration": 60,
       "tags": [
         "Années 90"
