@@ -14145,7 +14145,8 @@
       "tags": [
         "Années 80"
       ],
-      "loudness": 2.2
+      "loudness": 2.2,
+      "hint": "Blocs qui tombent"
     },
     {
       "id": "https://www.youtube.com/watch?v=NTa6Xbzfq1U",
@@ -14158,24 +14159,24 @@
       "tags": [
         "Années 80"
       ],
-      "loudness": -4.5
+      "loudness": -4.5,
+      "hint": "Plombier moustachu"
     },
     {
       "id": "53a7ffe0-8441-4f23-9a9e-0f7487de6933",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Swigi7tgqOM",
+      "mediaUrl": "https://www.youtube.com/watch?v=lpEzYEoV9qY",
       "answer": "Zelda",
       "hint": "Nintendo",
       "aliases": [
         "The Legend of Zelda"
       ],
-      "duration": 250,
-      "startTime": 4,
+      "duration": 107,
       "tags": [
         "Années 80"
       ],
-      "loudness": -4.1
+      "loudness": -6.7
     },
     {
       "id": "https://www.youtube.com/watch?v=NdJQopRuH1E",
@@ -14202,7 +14203,8 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 2.6
+      "loudness": 2.6,
+      "hint": "Hérisson bleu"
     },
     {
       "id": "https://www.youtube.com/watch?v=aBkTkxKDduc",
@@ -14216,7 +14218,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": -7
+      "loudness": -7,
+      "hint": "Monde en cubes"
     },
     {
       "id": "https://www.youtube.com/watch?v=8avMLHvLwRQ",
@@ -14228,7 +14231,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -6.3
+      "loudness": -6.3,
+      "hint": "Boutique de la console"
     },
     {
       "id": "ce5a0422-03b8-4ad9-b6ad-6dac5f261e32",
@@ -14294,18 +14298,18 @@
       "id": "c9853a69-b2d8-4f5b-af68-144352e15962",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=bshQ0KyBqgk",
+      "mediaUrl": "https://www.youtube.com/watch?v=TgAtfjRg72w",
       "answer": "Street Fighter II",
       "hint": "Guile",
       "aliases": [
         "Street Fighter"
       ],
-      "duration": 168,
+      "duration": 138,
       "still": true,
       "tags": [
         "Années 90"
       ],
-      "loudness": 5.6
+      "loudness": 1.5
     },
     {
       "id": "035c5196-ce5e-4c5d-8ca6-84503e4251ec",
@@ -14342,18 +14346,18 @@
       "id": "af57c551-38ad-4fcc-ba39-e2cb02df7bf2",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=fciw3SeELcA",
+      "mediaUrl": "https://www.youtube.com/watch?v=813-3iL5OsE",
       "answer": "Skyrim",
       "hint": "Dovahkiin",
       "aliases": [
         "The Elder Scrolls V"
       ],
-      "duration": 272,
-      "startTime": 10,
+      "duration": 236,
       "tags": [
         "Années 2010"
       ],
-      "loudness": -3.5
+      "loudness": 0.5,
+      "still": true
     },
     {
       "id": "5ea69a7e-2a3b-46e1-87b6-93c15d8b3aea",
@@ -14399,20 +14403,6 @@
         "Années 2000"
       ],
       "loudness": -2.7
-    },
-    {
-      "id": "957714da-d999-4e3b-b3be-a810981e4ad9",
-      "category": "jeux",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=GqRmqV6qDB4",
-      "answer": "Kingdom Hearts",
-      "hint": "Utada Hikaru",
-      "duration": 276,
-      "still": true,
-      "tags": [
-        "Années 2000"
-      ],
-      "loudness": 3.1
     },
     {
       "id": "93ad481a-78c8-475e-8789-7eec7891df68",
@@ -14508,14 +14498,15 @@
       "id": "46318033-78d1-4c69-8309-c39c06a16907",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=N7XvA9gOCxQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=kWO2AuJT67w",
       "answer": "Mortal Kombat",
       "hint": "Fatality",
-      "duration": 187,
+      "duration": 292,
       "tags": [
         "Années 90"
       ],
-      "loudness": 6.6
+      "loudness": -0.5,
+      "still": true
     },
     {
       "id": "f5d13e8c-ece7-4bec-8443-8d46281dcb04",
@@ -14564,14 +14555,15 @@
       "id": "29b1dbb2-5313-475c-b14c-7c7add0adde3",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Fl-Qz9YRY1A",
+      "mediaUrl": "https://www.youtube.com/watch?v=2clUY-OsCpY",
       "answer": "Cuphead",
       "hint": "Kristofer Maddigan",
-      "duration": 148,
+      "duration": 225,
       "tags": [
         "Années 2010"
       ],
-      "loudness": -2.5
+      "loudness": 3.8,
+      "still": true
     },
     {
       "id": "c9944b20-2ab8-4948-8a1e-505aac143328",
@@ -14712,14 +14704,15 @@
       "id": "d1696a44-bc70-4adb-bfc7-f25cc901a866",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=bmP3UHXYi28",
+      "mediaUrl": "https://www.youtube.com/watch?v=CrjzjD67TZk",
       "answer": "Super Mario 64",
       "hint": "Nintendo 64",
-      "duration": 176,
+      "duration": 141,
       "still": true,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -3
     },
     {
       "id": "fc141ac9-8538-4acc-a471-ea16763e1738",
@@ -14848,19 +14841,6 @@
       "loudness": -0.6
     },
     {
-      "id": "900a7e14-c35e-435b-a564-13ea0db75f69",
-      "category": "jeux",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=A5zPmAKlPds",
-      "answer": "Super Mario Odyssey",
-      "hint": "Nintendo Switch",
-      "duration": 101,
-      "tags": [
-        "Années 2010"
-      ],
-      "loudness": 1.8
-    },
-    {
       "id": "6aed7c26-f206-476b-9a18-f6ebceb96228",
       "category": "jeux",
       "type": "video",
@@ -14971,9 +14951,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=f1-eY31Bw7A",
       "answer": "NieR: Automata",
       "hint": "PlatinumGames",
-      "aliases": [
-        "Nier Automata"
-      ],
       "duration": 344,
       "still": true,
       "tags": [
@@ -15051,7 +15028,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 2.7
+      "loudness": 2.7,
+      "still": true
     },
     {
       "id": "db2831a3-05a0-4fb8-8b3e-c284791d12b1",
@@ -15093,7 +15071,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -0.8
+      "loudness": -0.8,
+      "still": true
     },
     {
       "id": "c78e7ec8-8567-43d6-bedc-b74d80d6bf1a",
