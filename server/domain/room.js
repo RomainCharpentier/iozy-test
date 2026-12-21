@@ -4,7 +4,7 @@
  */
 
 import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
-import { cleanFields, PUBLIC_FIELD_KEYS } from './questionFields.js';
+import { cleanFields, SHOWN_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
 import { assignTeams, publicTeamScores } from './teams.js';
 
@@ -246,9 +246,9 @@ export function toPublicQuestion(question) {
   // `fields` (valeurs) reste secret jusqu'au reveal ; `guess` (les clés à deviner) est public
   // `aliases` (autres réponses acceptées, A-02) : aussi secrets que la réponse
   const { answer, fields, aliases, ...publicQuestion } = question;
-  // Type de morceau (« Opening 1 ») : montré dès la devinette, jamais à deviner
+  // Type de morceau (« Opening ») : montré dès la devinette, jamais à deviner ; le numéro attend le reveal
   const shown = {};
-  for (const key of PUBLIC_FIELD_KEYS) {
+  for (const key of SHOWN_FIELD_KEYS) {
     if (typeof fields?.[key] === 'string' && fields[key]) shown[key] = fields[key];
   }
   if (Object.keys(shown).length > 0) publicQuestion.publicFields = shown;

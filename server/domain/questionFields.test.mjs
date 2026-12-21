@@ -72,7 +72,7 @@ describe('questionFields', () => {
 
   test('type et numéro sont publics et jamais à deviner', () => {
     const anime = { answer: 'Naruto', fields: { type: 'Opening', number: '1', song: 'Haruka Kanata' }, guess: ['type', 'song'] };
-    assert.deepStrictEqual(toPublicQuestion(anime).publicFields, { type: 'Opening', number: '1' });
+    assert.deepStrictEqual(toPublicQuestion(anime).publicFields, { type: 'Opening' });
     assert.deepStrictEqual(guessKeys(anime), ['song']);
   });
 });

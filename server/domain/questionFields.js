@@ -12,6 +12,8 @@ export const FIELD_KEY_RE = /^[a-z][a-zA-Z0-9]{0,23}$/;
 export const FIELDS_MAX = 8;
 /** Champs montrés aux joueurs dès la devinette (type et numéro d'un opening) : jamais à deviner */
 export const PUBLIC_FIELD_KEYS = ['type', 'number'];
+/** Seul le type (« Opening ») est montré pendant la devinette : le numéro attend le reveal */
+export const SHOWN_FIELD_KEYS = ['type'];
 export const FIELD_VALUE_MAX = 120;
 
 function isPlainObject(value) {
