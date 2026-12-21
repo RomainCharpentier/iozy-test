@@ -99,7 +99,7 @@ describe('On joue ?', () => {
     expect(lastState?.origin).toBe('quick')
   })
 
-  it('une tuile de thème ouvre le salon sur ce seul thème', async () => {
+  it('un salon recommandé ouvre le salon sur ce seul thème', async () => {
     getAll.mockResolvedValue({
       films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
       animes: Array.from({ length: 3 }, (_, i) => q(`a${i}`, 'animes')),
@@ -109,6 +109,15 @@ describe('On joue ?', () => {
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.categories).toEqual(['animes'])
     expect(lastState?.questionCount).toBe(3)
+  })
+
+  it('une façon de jouer ouvre un salon préréglé sur toute la banque', async () => {
+    getAll.mockResolvedValue({ films: [q('f1', 'films')], animes: [q('a1', 'animes')] })
+    renderHome()
+    fireEvent.click(await screen.findByRole('button', { name: 'Lancer : En équipes' }))
+    expect(await screen.findByText('Salon ouvert')).toBeTruthy()
+    expect(lastState?.preset).toEqual({ teams: 2 })
+    expect([...(lastState?.categories ?? [])].sort()).toEqual(['animes', 'films'])
   })
 
   it('ne compte pas les extraits sans thème, que la partie ne tire jamais', async () => {

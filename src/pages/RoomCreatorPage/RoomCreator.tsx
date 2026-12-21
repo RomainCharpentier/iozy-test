@@ -1,3 +1,4 @@
+import type { RoomPreset } from '@/lib/game/GameContext'
 import styles from '@/pages/RoomCreatorPage/RoomCreator.module.scss'
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -30,6 +31,8 @@ interface RoomCreatorProps {
   initialQuestionCount?: number
   /** Chrono proposé au départ (le format), en secondes */
   initialTimeLimit?: number
+  /** Réglages de départ choisis sur l'accueil (équipes, animateur, télé) */
+  preset?: RoomPreset
   /** Rechargement : se raccrocher à ce salon au lieu d'en créer un */
   existingRoomCode?: string | null
   /** Le salon a son code (créé ou raccroché) : la page en fait son adresse */
@@ -52,6 +55,7 @@ export default function RoomCreator({
   playerName: initialPlayerName,
   initialQuestionCount,
   initialTimeLimit,
+  preset,
   existingRoomCode = null,
   onRoomReady,
   onRoomCreated,
@@ -80,13 +84,13 @@ export default function RoomCreator({
   // Règles de la partie (phase 2) : rapidité par défaut, classique en option
   const [rules, setRules] = useState<GameRules>(DEFAULT_RULES)
   // L'hôte joue (défaut) ou anime (DR-10)
-  const [hostPlays, setHostPlays] = useState(true)
+  const [hostPlays, setHostPlays] = useState(preset?.hostPlays ?? true)
   // Niveau de la partie (D-02)
   const [difficulty, setDifficulty] = useState<GameDifficulty>('mixed')
   // Équipes (N-04) : 0 = chacun pour soi
-  const [teams, setTeams] = useState(0)
+  const [teams, setTeams] = useState(preset?.teams ?? 0)
   // Salon public (listé sur l'accueil) : privé par défaut
-  const [isPublic, setIsPublic] = useState(false)
+  const [isPublic, setIsPublic] = useState(preset?.isPublic ?? false)
   // Places (l'hôte compris) : null = sans limite ; arrivées en pleine partie
   const [maxPlayers, setMaxPlayers] = useState<number | null>(null)
   const [lateJoin, setLateJoin] = useState(true)
@@ -461,7 +465,7 @@ export default function RoomCreator({
             <>
               {inviteExtra?.(roomCode)}
               <LobbyChat roomCode={roomCode} players={players} />
-              <ScreenPairPanel roomCode={roomCode} />
+              <ScreenPairPanel roomCode={roomCode} defaultOpen={preset?.screen} />
             </>
           }
         />

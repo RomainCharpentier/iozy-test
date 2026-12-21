@@ -1,4 +1,4 @@
-/* Les thèmes de l'accueil (4b) : le thème du jour en tête, puis une ligne par thème. */
+/* « Pour toi » (4b) : des salons recommandés, en lignes de scène. */
 
 .shelf {
   display: flex;
@@ -14,7 +14,7 @@
 }
 
 .badge {
-  margin-left: 0.5rem;
+  margin-right: 0.5rem;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--tone-violet) 20%, transparent);
@@ -24,10 +24,16 @@
   vertical-align: 0.1em;
 }
 
+// Le thème du jour garde le violet ; les autres raisons sont neutres
+.badge:not([data-kind='daily']) {
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+}
+
 .grid {
   display: grid;
-  // Deux colonnes sur un portable, trois ou quatre sur un grand écran
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  // Une colonne sur un portable étroit, deux sur un grand écran
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
   gap: 0.625rem;
   margin: 0;
   padding: 0;

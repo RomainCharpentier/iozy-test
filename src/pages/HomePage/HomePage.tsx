@@ -4,12 +4,13 @@ import { toast } from 'sonner'
 import HomeMenu, { type BankSize } from '@/pages/HomePage/HomeMenu'
 import PublicRooms from '@/pages/HomePage/PublicRooms'
 import Friends from '@/pages/HomePage/Friends'
-import ThemeShelf from '@/pages/HomePage/ThemeShelf'
+import ForYou from '@/pages/HomePage/ForYou'
+import WaysToPlay from '@/pages/HomePage/WaysToPlay'
 import PlayerStrip from '@/pages/HomePage/PlayerStrip'
 import { countForCategories } from '@/services/bankService'
 import type { Category } from '@/types'
 import { useEnsureName } from '@/components/common/NameSheet'
-import { useGameState } from '@/lib/game/GameContext'
+import { useGameState, type RoomPreset } from '@/lib/game/GameContext'
 import { settingsService } from '@/services/settingsService'
 import { buildQuickGame, loadQuestionBank } from '@/services/quickGameService'
 import { normalizeRoomCode } from '@/services/roomService'
@@ -61,8 +62,8 @@ export default function HomePage() {
     settingsService.updateSetting('gameFormat', next)
   }
 
-  // `themes` : un thème choisi sur l'accueil ; sans, toute la banque
-  const createRoom = async (name: string, themes?: Category[]) => {
+  // `themes` : un salon recommandé ; sans, toute la banque. `preset` : une façon de jouer
+  const createRoom = async (name: string, themes?: Category[], preset?: RoomPreset) => {
     if (isPreparing) return
     setIsPreparing(true)
     try {
@@ -95,6 +96,7 @@ export default function HomePage() {
         origin: 'quick',
         role: 'host',
         stage: 'lobby',
+        preset,
       })
       navigate('/salon/nouveau')
     } finally {
@@ -117,10 +119,14 @@ export default function HomePage() {
         main={
           <>
             <PublicRooms />
-            <ThemeShelf
+            <ForYou
               summary={bank}
               disabled={isPreparing}
               onPlay={(themes) => ensureName((name) => createRoom(name, themes))}
+            />
+            <WaysToPlay
+              disabled={isPreparing || !bank?.total}
+              onPlay={(preset) => ensureName((name) => createRoom(name, undefined, preset))}
             />
           </>
         }

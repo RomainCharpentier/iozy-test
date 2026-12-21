@@ -131,6 +131,7 @@ export default function SalonPage() {
         playerName={gameState.playerName}
         initialQuestionCount={gameState.questionCount}
         initialTimeLimit={gameState.timeLimit}
+        preset={gameState.preset}
         existingRoomCode={attachCode}
         onRoomReady={(readyCode) => {
           updateGameState({ roomCode: readyCode })

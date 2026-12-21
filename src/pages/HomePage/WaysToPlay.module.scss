@@ -1,0 +1,47 @@
+/* « Façons de jouer » (4b) : quatre salons préréglés, en lignes de scène. */
+
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// L'autre geste de la télé : ouvrir l'écran de salon sur cet appareil
+.screenLink {
+  color: var(--iozy-text-dim);
+  text-decoration: underline;
+  text-decoration-color: var(--iozy-line-strong);
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--iozy-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -9,13 +9,20 @@ import { getSocket } from '@/utils/socket'
  * les saisit ici. Une fois relié, le son passe sur la télé et les téléphones deviennent
  * des manettes.
  */
-export default function ScreenPairPanel({ roomCode }: { roomCode: string }) {
+export default function ScreenPairPanel({
+  roomCode,
+  defaultOpen = false,
+}: {
+  roomCode: string
+  /** Déplié d'office (salon lancé depuis « Sur la télé ») */
+  defaultOpen?: boolean
+}) {
   const [code, setCode] = useState('')
   const [screen, setScreen] = useState<{ connected: boolean } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   // Replié : un lien « Relier une télé » ; déplié, l'adresse et le code
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(defaultOpen)
 
   useEffect(() => {
     const socket = getSocket()

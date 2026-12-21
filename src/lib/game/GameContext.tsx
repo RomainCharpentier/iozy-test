@@ -1,8 +1,28 @@
-import { createContext, useContext, useState, useCallback, useMemo, useRef, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from 'react'
 import type { Category, Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
 import { leaveRoom } from '@/lib/game/roomActions'
 import { forgetRoomChat } from '@/lib/game/chatLog'
+
+/** Un salon préréglé depuis l'accueil (« Façons de jouer ») */
+export interface RoomPreset {
+  /** Nombre d'équipes (0 = chacun pour soi) */
+  teams?: number
+  /** L'hôte joue (vrai) ou anime (faux) */
+  hostPlays?: boolean
+  /** « Relier une télé » déjà ouvert */
+  screen?: boolean
+  /** Salon public, listé sur l'accueil */
+  isPublic?: boolean
+}
 
 interface GameState {
   categories: Category[]
@@ -21,6 +41,8 @@ interface GameState {
   role?: 'host' | 'guest'
   /** Au salon ou en partie, sous la même adresse `/salon/:code` (la coquille s'efface en partie) */
   stage?: 'lobby' | 'game'
+  /** Réglages de départ du salon choisis sur l'accueil */
+  preset?: RoomPreset
 }
 
 interface GameContextType {
