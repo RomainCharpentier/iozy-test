@@ -29,33 +29,34 @@
   --duration-eq: 1.6s;
 }
 
-/* ---- Mode clair ---- */
+/* ---- Mode clair : une pénombre lavande, pas du blanc (2026-12-21 : le blanc fatiguait les
+   yeux et jurait avec le néon). Contrastes AA vérifiés sur fond, surface et surface 2. ---- */
 :root,
 .light-theme,
 [data-theme='light'] {
-  --iozy-bg: #f6f5fc;
-  --iozy-surface: #ffffff;
-  --iozy-surface2: #ecebf7;
+  --iozy-bg: #e3e1ec;
+  --iozy-surface: #ecebf3;
+  --iozy-surface2: #d8d5e5;
   --iozy-text: #16172e;
-  --iozy-text-dim: #55587a;
-  --iozy-text-muted: #5e6185;
-  --iozy-text-faint: #5e6185;
-  --iozy-accent: #c21a5e;
-  --iozy-accent-text: #c21a5e;
-  --iozy-accent-press: #a0154d;
+  --iozy-text-dim: #4a4d6e;
+  --iozy-text-muted: #50537a;
+  --iozy-text-faint: #50537a;
+  --iozy-accent: #b0164f;
+  --iozy-accent-text: #b0164f;
+  --iozy-accent-press: #921241;
   --iozy-accent-ink: #ffffff;
-  --iozy-accent-tint: rgba(194, 26, 94, 0.1);
-  --iozy-ok: #2b7a36;
+  --iozy-accent-tint: rgba(176, 22, 79, 0.1);
+  --iozy-ok: #246a2e;
   --iozy-ok-ink: #ffffff;
   --iozy-ok-tint: rgba(43, 122, 54, 0.12);
-  --iozy-warn: #8a5f00;
+  --iozy-warn: #7a5400;
   --iozy-warn-ink: #ffffff;
   --iozy-warn-tint: rgba(138, 95, 0, 0.12);
-  --iozy-danger: #b3261e;
-  --iozy-danger-text: #b3261e;
+  --iozy-danger: #a3211a;
+  --iozy-danger-text: #a3211a;
   --iozy-danger-ink: #ffffff;
   --iozy-danger-tint: rgba(179, 38, 30, 0.1);
-  --iozy-info: #0a6f7b;
+  --iozy-info: #08606b;
   --iozy-line: rgba(22, 23, 46, 0.1);
   --iozy-line-strong: rgba(22, 23, 46, 0.17);
   --iozy-field-border: rgba(22, 23, 46, 0.45);
@@ -66,31 +67,31 @@
   --iozy-shadow-lg: 0 18px 44px rgba(22, 23, 46, 0.18);
   --iozy-shadow-accent: 0 10px 24px rgba(194, 26, 94, 0.22);
   --iozy-hover-brightness: 0.94;
-  --iozy-glass-surface: rgba(255, 255, 255, 0.6);
-  --iozy-glass-surface-strong: rgba(255, 255, 255, 0.78);
+  --iozy-glass-surface: rgba(236, 235, 243, 0.62);
+  --iozy-glass-surface-strong: rgba(236, 235, 243, 0.82);
   --iozy-glass-line: rgba(22, 23, 46, 0.1);
-  --iozy-glass-highlight: rgba(255, 255, 255, 0.8);
+  --iozy-glass-highlight: rgba(255, 255, 255, 0.4);
   --iozy-glass-shadow: 0 18px 44px rgba(22, 23, 46, 0.1);
   --iozy-glass-shadow-strong: 0 26px 60px rgba(22, 23, 46, 0.14);
-  --iozy-backdrop-veil: rgba(246, 245, 252, 0.92);
-  --iozy-backdrop-brightness: 1.06;
+  --iozy-backdrop-veil: rgba(227, 225, 236, 0.92);
+  --iozy-backdrop-brightness: 1;
 
   /* Couleurs des thèmes de questions et des états (texte lisible sur fond et
      surfaces). Le dégradé de la marque va du rose au violet. */
-  --tone-pink: #c21a5e;
-  --tone-cyan: #0a6f7b; /* = --iozy-info : 4,98:1 sur la surface 2 (#0a7c8a n’y tenait que 4,17:1, Q-15) */
-  --tone-violet: #6a4fe0;
-  --tone-amber: #8a5f00;
-  --tone-green: #2b7a36;
+  --tone-pink: #b0164f;
+  --tone-cyan: #08606b; /* = --iozy-info */
+  --tone-violet: #5a3fd0;
+  --tone-amber: #7a5400;
+  --tone-green: #246a2e;
   --tone-ink: #ffffff;
   --brand-from: #e0337a;
   --brand-to: #6a4fe0;
   --brand-ink: #ffffff;
 
   /* Lueurs du fond : trois taches floues qui dérivent lentement. */
-  --glow-1: rgba(255, 92, 154, 0.2);
-  --glow-2: rgba(79, 216, 232, 0.2);
-  --glow-3: rgba(169, 147, 255, 0.18);
+  --glow-1: rgba(224, 51, 122, 0.12);
+  --glow-2: rgba(10, 111, 123, 0.1);
+  --glow-3: rgba(106, 79, 224, 0.12);
 }
 
 /* ---- Mode sombre (défaut de l'app) ---- */

@@ -18,21 +18,21 @@ Une tuile carrée arrondie au dégradé rose → violet, quatre barres d'égalis
 
 ## Couleurs
 
-Valeurs dans `src/styles/charte.css`. Texte vérifié en WCAG AA (≥ 4,5:1) sur le fond, la surface et la surface 2 de chaque mode.
+Valeurs dans `src/styles/charte.css`. Le clair est une pénombre lavande, sans blanc pur (2026-12-21 : le blanc fatiguait les yeux et jurait avec le néon). Texte vérifié en WCAG AA (≥ 4,5:1) sur le fond, la surface et la surface 2 de chaque mode.
 
 | Rôle | Sombre | Clair | Usage |
 | --- | --- | --- | --- |
-| Fond | `#0E0F1F` | `#F6F5FC` | le fond de page, sous les lueurs |
-| Surface | `#171930` | `#FFFFFF` | cartes, barre de jeu, champs |
-| Surface 2 | `#20233F` | `#ECEBF7` | survol, élément choisi, pistes vides |
+| Fond | `#0E0F1F` | `#E3E1EC` | le fond de page, sous les lueurs |
+| Surface | `#171930` | `#ECEBF3` | cartes, barre de jeu, champs |
+| Surface 2 | `#20233F` | `#D8D5E5` | survol, élément choisi, pistes vides |
 | Texte | `#EEF0FF` | `#16172E` | |
-| Texte discret | `#A9ADCF` | `#55587A` | sous-titres, libellés |
-| **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#C21A5E` (encre blanche) | la seule couleur d'action : « Partie rapide », score, focus |
-| Cyan | `#4FD8E8` | `#0A6F7B` | minuteur, question en cours |
-| Violet | `#A993FF` | `#6A4FE0` | thèmes, avatars |
-| Ambre | `#FFCF5C` | `#8A5F00` | avertissement |
-| Vert (juste) | `#8FE388` | `#2B7A36` | bonne réponse |
-| Rouge (faux) | `#FF8A8A` | `#B3261E` | mauvaise réponse, erreur |
+| Texte discret | `#A9ADCF` | `#4A4D6E` | sous-titres, libellés |
+| **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#B0164F` (encre blanche) | la seule couleur d'action : « Partie rapide », score, focus |
+| Cyan | `#4FD8E8` | `#08606B` | minuteur, question en cours |
+| Violet | `#A993FF` | `#5A3FD0` | thèmes, avatars |
+| Ambre | `#FFCF5C` | `#7A5400` | avertissement |
+| Vert (juste) | `#8FE388` | `#246A2E` | bonne réponse |
+| Rouge (faux) | `#FF8A8A` | `#A3211A` | mauvaise réponse, erreur |
 
 Règles :
 
