@@ -18,7 +18,14 @@
 }
 
 .icon {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
   margin-bottom: var(--space-4);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-warning) 14%, transparent);
+  color: var(--color-warning);
   animation: errorShake 0.5s ease-in-out;
 }
 

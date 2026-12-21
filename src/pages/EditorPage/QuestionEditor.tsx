@@ -260,7 +260,13 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
     <>
       <div className={styles.editorPanel}>
         <div className={styles.panelHeader}>
-          <h2>Questions</h2>
+          <div className={styles.titleRow}>
+            <h2>Questions</h2>
+            <button className={styles.addButton} onClick={() => navigate('/editeur/importer')}>
+              <Plus size={18} aria-hidden="true" />
+              Importer une vidéo
+            </button>
+          </div>
           {/* Le filtre par catégorie : une pastille par catégorie non vide, avec son nombre de
               questions ; cliquer la pastille active revient à « Toutes ». */}
           <div className={styles.editorStats} role="group" aria-label="Filtrer par catégorie">
@@ -292,19 +298,19 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
                 </button>
               )
             })}
+            {brokenCount > 0 && (
+              <button
+                type="button"
+                className={`${styles.statItem} ${styles.statItemWarn} ${onlyBroken ? styles.statItemActive : ''}`}
+                aria-pressed={onlyBroken}
+                onClick={() => setOnlyBroken((v) => !v)}
+              >
+                <TriangleAlert size={15} aria-hidden="true" />
+                <span className={styles.statCategoryName}>Liens à réparer</span>
+                <span className={styles.statValue}>{brokenCount}</span>
+              </button>
+            )}
           </div>
-          {brokenCount > 0 && (
-            <button
-              type="button"
-              className={`${styles.statItem} ${styles.statItemWarn} ${onlyBroken ? styles.statItemActive : ''}`}
-              aria-pressed={onlyBroken}
-              onClick={() => setOnlyBroken((v) => !v)}
-            >
-              <TriangleAlert size={15} aria-hidden="true" />
-              <span className={styles.statCategoryName}>Liens à réparer</span>
-              <span className={styles.statValue}>{brokenCount}</span>
-            </button>
-          )}
         </div>
 
         <div className={styles.editorFilters}>
@@ -343,14 +349,6 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
 
         <div className={styles.panelContent}>
           <div className={styles.panelSection}>
-            <div className={styles.sectionHeader}>
-              <h3>Liste des questions</h3>
-              <button className={styles.addButton} onClick={() => navigate('/editeur/importer')}>
-                <Plus size={18} aria-hidden="true" />
-                Importer une vidéo
-              </button>
-            </div>
-
             {filteredQuestions.length === 0 ? (
               <div className={styles.noQuestionsMessage}>
                 <SearchX size={40} aria-hidden="true" className={styles.noQuestionsIcon} />

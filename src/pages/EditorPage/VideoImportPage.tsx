@@ -8,6 +8,7 @@ import { ExternalLink, Loader2, Plus, Trash2, TriangleAlert } from 'lucide-react
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import BackLink from '@/components/common/BackLink'
+import SectionHeader from '@/components/common/SectionHeader'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
 import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
 import QuestionFieldsEditor, {
@@ -930,9 +931,10 @@ export default function VideoImportPage() {
     <div className={styles.videoImportPage}>
       <header className={styles.videoImportHeader}>
         <BackLink to="/editeur" label="Éditeur" />
-        <h1 className={styles.headerTitle}>
-          {isEditing ? 'Modifier la question' : 'Importer depuis YouTube'}
-        </h1>
+        <SectionHeader
+          level={1}
+          title={isEditing ? 'Modifier la question' : 'Importer depuis YouTube'}
+        />
       </header>
 
       <div className={styles.videoImportContent}>

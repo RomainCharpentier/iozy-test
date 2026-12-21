@@ -1,6 +1,7 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/components/common/ErrorBoundary.module.scss'
 import React, { Component, ErrorInfo, ReactNode } from 'react'
+import { TriangleAlert } from 'lucide-react'
 
 interface Props {
   children: ReactNode
@@ -41,8 +42,8 @@ export default class ErrorBoundary extends Component<Props, State> {
       return (
         <div className={styles.root}>
           <div className={styles.content}>
-            <div className={styles.icon} style={{ fontSize: '64px' }}>
-              ⚠️
+            <div className={styles.icon}>
+              <TriangleAlert size={40} aria-hidden="true" />
             </div>
             <h1 className={styles.title}>Oups ! Une erreur est survenue</h1>
             <p className={styles.message}>L'application a rencontré un problème inattendu.</p>

@@ -1,7 +1,7 @@
 import type { PlayerLook } from '@/lib/game/types'
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { useMemo, useState, type ComponentProps } from 'react'
-import { CalendarHeart, ChevronDown } from 'lucide-react'
+import { CalendarHeart } from 'lucide-react'
 import Podium from '@/pages/GamePage/ui/Podium'
 import EveningPanel from '@/pages/GamePage/ui/end/EveningPanel'
 import MomentsPanel from '@/pages/GamePage/ui/end/MomentsPanel'
@@ -82,17 +82,6 @@ export default function EndOfGame({
           <CalendarHeart size={16} aria-hidden="true" />
           Fiche de la soirée
         </a>
-      )}
-
-      {recap && recap.rounds.length > 0 && (
-        <button
-          type="button"
-          className={styles.scrollHint}
-          onClick={() => document.getElementById('recap')?.scrollIntoView({ block: 'start' })}
-        >
-          <ChevronDown size={16} aria-hidden="true" />
-          Les {recap.rounds.length} extraits
-        </button>
       )}
 
       {recap && recap.rounds.length > 0 && (

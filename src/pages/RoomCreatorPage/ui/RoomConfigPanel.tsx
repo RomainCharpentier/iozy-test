@@ -769,7 +769,7 @@ export default function RoomConfigPanel({
       )}
 
       {/* Toujours à l'écran : collée en bas du panneau, au-dessus de la barre au pouce en mobile */}
-      <div className={`iozy-verre ${styles.actions}`}>
+      <div className={`iozy-verre iozy-verre--fort ${styles.actions}`}>
         <span
           className={styles.heads}
           role="img"
