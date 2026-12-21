@@ -13,25 +13,10 @@
   scroll-behavior: smooth;
 }
 
-.top {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-@media (min-width: 1024px) {
-  .topWithAside {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-    align-items: start;
-  }
-}
-
 .aside {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding-top: clamp(1rem, 3vh, 2rem);
 }
 
 /* ---- Panneaux (soirée, moments, progression) ---- */
@@ -54,11 +39,11 @@
 
 .panelTitle {
   margin: 0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  font-family: var(--iozy-font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .panelBadge {
@@ -199,7 +184,7 @@
 /* ---- Lien vers le récapitulatif ---- */
 
 .eveningLink {
-  align-self: center;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -349,7 +334,36 @@
 .finders {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+}
+
+.finderChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.finderChip .finder {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.finderName {
+  max-width: 7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.findersMore {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .fastest {

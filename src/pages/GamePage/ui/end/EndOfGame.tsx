@@ -52,37 +52,43 @@ export default function EndOfGame({
   const showProgress = !!end && !!self && !self.isAnimator
   const showAside = showEvening || moments.length > 0 || showProgress
 
+  const eveningLink = evening?.id && (
+    // Un nouvel onglet : le salon reste ouvert pour la partie suivante
+    <a
+      href={`${import.meta.env.BASE_URL}soirees/${evening.id}`}
+      target="_blank"
+      rel="noreferrer"
+      className={styles.eveningLink}
+      data-testid="evening-link"
+    >
+      <CalendarHeart size={16} aria-hidden="true" />
+      Fiche de la soirée
+    </a>
+  )
+
   return (
     <div className={styles.layout} data-testid="end-of-game">
       {teamStandings && teamStandings.length > 0 && (
         <TeamStandings standings={teamStandings} final selfTeam={selfTeam} />
       )}
-      <div className={`${styles.top} ${showAside ? styles.topWithAside : ''}`}>
-        <Podium {...podium} gameNumber={evening?.games} />
-        {showAside && (
-          <div className={styles.aside}>
-            {showProgress && <ProgressPanel gain={end?.gain ?? null} />}
-            {showEvening && (
-              <EveningPanel evening={evening} selfId={podium.selfId} players={people} />
-            )}
-            {moments.length > 0 && <MomentsPanel moments={moments} />}
-          </div>
-        )}
-      </div>
+      <Podium
+        {...podium}
+        gameNumber={evening?.games}
+        aside={
+          showAside && (
+            <div className={styles.aside}>
+              {showProgress && <ProgressPanel gain={end?.gain ?? null} />}
+              {showEvening && (
+                <EveningPanel evening={evening} selfId={podium.selfId} players={people} />
+              )}
+              {moments.length > 0 && <MomentsPanel moments={moments} />}
+              {eveningLink}
+            </div>
+          )
+        }
+      />
 
-      {evening?.id && (
-        // Un nouvel onglet : le salon reste ouvert pour la partie suivante
-        <a
-          href={`${import.meta.env.BASE_URL}soirees/${evening.id}`}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.eveningLink}
-          data-testid="evening-link"
-        >
-          <CalendarHeart size={16} aria-hidden="true" />
-          Fiche de la soirée
-        </a>
-      )}
+      {!showAside && eveningLink}
 
       {recap && recap.rounds.length > 0 && (
         <RecapList

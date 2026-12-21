@@ -1,60 +1,61 @@
-/* Le podium de fin de partie (maquette GA-Podium, plein cadre) : un halo de la
-   couleur vive en fond, les marches en verre fort, les scores en très grand
-   (Space Grotesk). Tient dans la hauteur de l'écran de jeu ≥ 768 px ; sinon
-   la section défile. */
+/* Le podium de fin de partie, sur la scène (DA 4b, 2026-12-21) : le décor de l'hôte, le titre
+   et les actions sur le voile à gauche, les marches debout sur le sol à droite. La suite du
+   classement dessous. Tient dans la hauteur de l'écran de jeu ≥ 768 px ; sinon la page défile. */
 
 .podium {
   --vive: var(--teinte-vive, var(--iozy-accent));
   --vive-encre: var(--teinte-encre, var(--iozy-accent-ink));
-  position: relative;
-  isolation: isolate;
-  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.75rem, 2vh, 1.375rem);
+  gap: 1rem;
   min-width: 0;
-  min-height: 0;
-  overflow-y: auto;
-  padding: clamp(1rem, 3vh, 2rem) 1rem 1.5rem;
-  text-align: center;
 }
 
-.backdrop {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 50% 45% at 50% 30%,
-      color-mix(in srgb, var(--vive) 30%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 40% 35% at 80% 85%,
-      color-mix(in srgb, var(--vive) 14%, transparent),
-      transparent 70%
-    );
-  filter: blur(40px);
+.stage {
+  width: 100%;
+  min-height: clamp(22rem, 52vh, 30rem);
 }
 
-.kicker {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-text);
+/* Les marches : plus larges que la figure d'une scène, posées sur le bord bas */
+.figureZone {
+  right: 2%;
+  bottom: 0;
+  width: 56%;
+  height: calc(100% - 1.5rem);
+  /* Les noms ouvrent la carte d'un joueur : la zone redevient cliquable */
+  pointer-events: auto;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Titre et actions restent sur le voile, à gauche des marches (≈ 42 % de la scène) */
+.heading,
+.actions,
+.waiting {
+  max-width: calc(41vw - 4rem);
 }
 
 .title {
   margin: 0;
   font-family: var(--font-family-display);
-  font-weight: 700;
-  font-size: clamp(2.5rem, min(7vw, 9vh), 5.25rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-size: clamp(2.25rem, min(4.5vw, 8vh), 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
   color: var(--text-primary);
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 /* ---- Les marches : 2e à gauche, 1er au centre, 3e à droite ---- */
@@ -62,15 +63,16 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 1.125rem;
+  gap: 0.75rem;
   width: 100%;
-  margin: 0.5rem 0 0;
+  height: 100%;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .step {
-  --marche: min(140px, 16vh);
+  --marche: min(120px, 14vh);
   --avatar: 4.75rem;
   --chiffre: 3.5rem;
   display: flex;
@@ -83,7 +85,7 @@
 
 .step[data-rank='1'] {
   order: 2;
-  --marche: min(200px, 23vh);
+  --marche: min(170px, 20vh);
   --avatar: 6rem;
   --chiffre: 5rem;
 }
@@ -94,7 +96,7 @@
 
 .step[data-rank='3'] {
   order: 3;
-  --marche: min(100px, 11vh);
+  --marche: min(80px, 9vh);
   --chiffre: 3rem;
 }
 
@@ -213,7 +215,7 @@
 .rest {
   display: flex;
   flex-direction: column;
-  width: min(100%, 32rem);
+  width: 100%;
   margin: 0;
   padding: 0.375rem 1rem;
   list-style: none;
@@ -287,7 +289,6 @@
 /* ---- Attente et actions ---- */
 .waiting {
   margin: 0;
-  text-align: center;
   font-size: var(--font-size-lg);
   font-weight: 600;
   color: var(--text-primary);
@@ -314,7 +315,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
   gap: 0.75rem;
 }
 
@@ -338,7 +339,6 @@
   background: var(--vive);
   color: var(--vive-encre);
   font-weight: 700;
-  box-shadow: 0 0 40px color-mix(in srgb, var(--vive) 50%, transparent);
 }
 
 .replay:hover {
@@ -346,7 +346,13 @@
 }
 
 .secondary {
+  border: 1px solid var(--iozy-line-strong);
+  background: var(--iozy-surface);
   color: var(--text-primary);
+
+  &:hover {
+    background: var(--iozy-surface2);
+  }
 }
 
 /* « Quitter le salon » : un lien discret, jamais l'action la plus visible (UX-11) */
@@ -435,9 +441,68 @@
 .figure {
   width: calc(var(--avatar) * 1.5);
   aspect-ratio: 240 / 300;
-  filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--vive) 35%, transparent));
+  filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--iozy-bg) 70%, transparent));
 }
 
 .stepPlayers:has(.stepPlayer + .stepPlayer) .figure {
   width: calc(var(--avatar) * 1.05);
+}
+
+/* Sous la scène : la suite du classement, et à côté (≥ 1024 px) les panneaux */
+.below {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .belowWithAside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+    align-items: start;
+  }
+
+  /* Sans suite du classement, les panneaux prennent la colonne de droite */
+  .belowWithAside > :only-child {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .heading,
+  .actions,
+  .waiting {
+    max-width: none;
+  }
+
+  /* Étroit : les marches au-dessus du titre, sur la bande de décor, plus basses */
+  .figureZone {
+    right: auto;
+    width: 100%;
+    height: 15rem;
+    margin-bottom: 0;
+  }
+
+  .step {
+    --marche: 4.25rem;
+    --chiffre: 2rem;
+  }
+
+  .step[data-rank='1'] {
+    --marche: 5.5rem;
+    --chiffre: 2.5rem;
+  }
+
+  .step[data-rank='3'] {
+    --marche: 3.5rem;
+  }
+
+  .block {
+    min-height: 0;
+  }
+
+  .unit {
+    display: none;
+  }
 }

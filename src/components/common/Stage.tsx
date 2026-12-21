@@ -10,6 +10,8 @@ interface StageProps {
   bg?: string | null
   /** À droite, posé sur le sol : un chibi en pied, une troupe */
   figure?: ReactNode
+  /** Pour placer autrement les personnages (le podium de fin les veut plus larges) */
+  figureClassName?: string
   children: ReactNode
   className?: string
   labelledBy?: string
@@ -20,7 +22,14 @@ interface StageProps {
  * le texte et les actions, les personnages à droite. Toujours sombre, en thème clair aussi :
  * c'est un décor, pas une surface.
  */
-export default function Stage({ bg, figure, children, className = '', labelledBy }: StageProps) {
+export default function Stage({
+  bg,
+  figure,
+  figureClassName = '',
+  children,
+  className = '',
+  labelledBy,
+}: StageProps) {
   return (
     <section
       className={`${styles.stage} ${className}`.trim()}
@@ -29,7 +38,7 @@ export default function Stage({ bg, figure, children, className = '', labelledBy
     >
       <img className={styles.decor} src={stageOf(bg)} alt="" aria-hidden="true" />
       <span className={styles.veil} aria-hidden="true" />
-      {figure && <div className={styles.figure}>{figure}</div>}
+      {figure && <div className={`${styles.figure} ${figureClassName}`.trim()}>{figure}</div>}
       <div className={styles.content}>{children}</div>
     </section>
   )

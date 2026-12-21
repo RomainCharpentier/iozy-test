@@ -11,6 +11,9 @@ import {
 import { formatFoundAt } from '@/lib/game/rules'
 import type { PlayerLook } from '@/lib/game/types'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+
+/** Trouveurs nommés sur une ligne ; les autres en « +N » */
+const FINDERS_SHOWN = 3
 import { getYouTubeThumbnailFromUrl } from '@/utils/youtube'
 
 interface PlayerLike {
@@ -130,11 +133,25 @@ export default function RecapList({
                           className={styles.finders}
                           aria-label={round.found.map((id) => playerOf(id).name).join(', ')}
                         >
-                          {round.found.map((id) => (
-                            <span key={id} title={playerOf(id).name} aria-hidden="true">
+                          {/* Têtes et noms : sans compte, toutes les têtes se ressemblent */}
+                          {round.found.slice(0, FINDERS_SHOWN).map((id) => (
+                            <span key={id} className={styles.finderChip} aria-hidden="true">
                               <PlayerAvatar className={styles.finder} look={playerOf(id).look} />
+                              <span className={styles.finderName}>{playerOf(id).name}</span>
                             </span>
                           ))}
+                          {round.found.length > FINDERS_SHOWN && (
+                            <span
+                              className={styles.findersMore}
+                              title={round.found
+                                .slice(FINDERS_SHOWN)
+                                .map((id) => playerOf(id).name)
+                                .join(', ')}
+                              aria-hidden="true"
+                            >
+                              +{round.found.length - FINDERS_SHOWN}
+                            </span>
+                          )}
                         </span>
                       )}
                     </td>

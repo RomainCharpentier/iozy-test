@@ -1,5 +1,5 @@
 import styles from '@/pages/GamePage/ui/Podium.module.scss'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { DoorOpen, LogOut, RotateCcw } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 import type { Player } from '@/lib/game/types'
@@ -8,6 +8,7 @@ import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf } from '@/lib/avatar/player'
 import PlayerMiniCard from '@/components/common/PlayerMiniCard'
+import Stage, { StageCast } from '@/components/common/Stage'
 
 interface PodiumProps {
   players: Player[]
@@ -26,6 +27,8 @@ interface PodiumProps {
   onChangeThemes?: () => void
   onQuit: () => void
   onSoundPlayed?: () => void
+  /** Sous la scène, à côté de la suite du classement : progression, soirée, moments */
+  aside?: ReactNode
 }
 
 const points = (n: number) => `${n} point${n > 1 ? 's' : ''}`
@@ -49,6 +52,7 @@ export default function Podium({
   onChangeThemes,
   onQuit,
   onSoundPlayed,
+  aside,
 }: PodiumProps) {
   const soundPlayedRef = useRef(false)
   const { steps, rest, leaders } = buildPodium(players)
@@ -114,76 +118,66 @@ export default function Podium({
     </li>
   )
 
+  const hostBg = players.find((p) => p.isHost)?.look?.bg
+  const actors = players.filter((p) => !p.isAnimator)
+
+  // Les marches debout sur le décor ; personne n'a marqué : toute la troupe sur scène
+  const figure =
+    steps.length > 0 ? (
+      <ol className={styles.steps} aria-label="Podium">
+        {steps.map(renderStep)}
+      </ol>
+    ) : (
+      <StageCast looks={actors.map((p) => ({ id: p.id, look: p.look }))} />
+    )
+
   return (
-    <section className={styles.podium} aria-labelledby="podium-title" data-testid="end-summary">
-      <div className={styles.backdrop} aria-hidden="true" />
-      <span className={styles.kicker}>
-        {gameNumber && gameNumber >= 2 ? `Partie ${gameNumber} de la soirée` : 'Partie terminée'} ·{' '}
-        {totalQuestions} extrait{totalQuestions > 1 ? 's' : ''}
-      </span>
-      <h2 id="podium-title" className={styles.title}>
-        {podiumTitle(leaders, selfId)}
-      </h2>
+    <div className={styles.podium} data-testid="end-summary">
+      <Stage
+        bg={hostBg}
+        figure={figure}
+        figureClassName={styles.figureZone}
+        className={styles.stage}
+        labelledBy="podium-title"
+      >
+        <div className={styles.heading}>
+          <h2 id="podium-title" className={styles.title}>
+            {podiumTitle(leaders, selfId)}
+          </h2>
+          <p className={styles.meta}>
+            {gameNumber && gameNumber >= 2
+              ? `Partie ${gameNumber} de la soirée`
+              : 'Partie terminée'}{' '}
+            · {totalQuestions} extrait{totalQuestions > 1 ? 's' : ''}
+          </p>
+        </div>
 
-      {steps.length > 0 && (
-        <ol className={styles.steps} aria-label="Podium">
-          {steps.map(renderStep)}
-        </ol>
-      )}
+        {/* Invité : rester est le chemin par défaut, l'attente passe devant la sortie (UX-11) */}
+        {!isHost && (
+          <p className={styles.waiting} role="status">
+            <span className={styles.waitingDot} aria-hidden="true" />
+            En attente de l'hôte pour une nouvelle partie…
+          </p>
+        )}
 
-      {rest.length > 0 && (
-        <ol className={`iozy-verre ${styles.rest}`} aria-label="Suite du classement">
-          {rest.map(({ player, rank }) => (
-            <li key={player.id} className={styles.restRow}>
-              {/* Personne n'a marqué : pas de « 1er » à zéro point (P2-12) */}
-              <span className={styles.restRank}>{leaders.length > 0 ? rankLabel(rank) : ''}</span>
-              <PlayerMiniCard player={player} roomCode={roomCode} isSelf={player.id === selfId}>
-                <button type="button" className={styles.restWho}>
-                  <PlayerAvatar className={styles.restAvatar} look={player.look} />
-                  <span className={styles.restName} aria-hidden="true">
-                    {nameOf(player)}
-                  </span>
-                  <span className="iozy-sr-only">{spokenName(player)}</span>
-                </button>
-              </PlayerMiniCard>
-              <span className={styles.restScore}>
-                {player.score}
-                {showTotal && totalQuestions > 0 ? (
-                  <span className={styles.restTotal}> / {totalQuestions}</span>
-                ) : (
-                  <span className={styles.restTotal}> point{player.score > 1 ? 's' : ''}</span>
-                )}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {/* Invité : rester est le chemin par défaut, l'attente passe devant la sortie (UX-11) */}
-      {!isHost && (
-        <p className={styles.waiting} role="status">
-          <span className={styles.waitingDot} aria-hidden="true" />
-          En attente de l'hôte pour une nouvelle partie…
-        </p>
-      )}
-
-      {isHost && (
         <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.replay}
-            onClick={() => {
-              soundManager.playStart()
-              onRestart()
-            }}
-          >
-            <RotateCcw size={18} aria-hidden="true" />
-            Rejouer
-          </button>
-          {onChangeThemes && (
+          {isHost && (
             <button
               type="button"
-              className={`iozy-verre ${styles.secondary}`}
+              className={styles.replay}
+              onClick={() => {
+                soundManager.playStart()
+                onRestart()
+              }}
+            >
+              <RotateCcw size={18} aria-hidden="true" />
+              Rejouer
+            </button>
+          )}
+          {isHost && onChangeThemes && (
+            <button
+              type="button"
+              className={styles.secondary}
               onClick={() => {
                 soundManager.playClick()
                 onChangeThemes()
@@ -193,20 +187,55 @@ export default function Podium({
               Retour au salon
             </button>
           )}
+          {/* La seule sortie de l'écran de fin, en lien discret après les actions */}
+          <button
+            type="button"
+            className={styles.quit}
+            onClick={() => {
+              soundManager.playClick()
+              onQuit()
+            }}
+          >
+            <LogOut size={16} aria-hidden="true" />
+            Quitter le salon
+          </button>
+        </div>
+      </Stage>
+
+      {(rest.length > 0 || aside) && (
+        <div className={`${styles.below} ${aside ? styles.belowWithAside : ''}`}>
+          {rest.length > 0 && (
+            <ol className={`iozy-verre ${styles.rest}`} aria-label="Suite du classement">
+              {rest.map(({ player, rank }) => (
+                <li key={player.id} className={styles.restRow}>
+                  {/* Personne n'a marqué : pas de « 1er » à zéro point (P2-12) */}
+                  <span className={styles.restRank}>
+                    {leaders.length > 0 ? rankLabel(rank) : ''}
+                  </span>
+                  <PlayerMiniCard player={player} roomCode={roomCode} isSelf={player.id === selfId}>
+                    <button type="button" className={styles.restWho}>
+                      <PlayerAvatar className={styles.restAvatar} look={player.look} />
+                      <span className={styles.restName} aria-hidden="true">
+                        {nameOf(player)}
+                      </span>
+                      <span className="iozy-sr-only">{spokenName(player)}</span>
+                    </button>
+                  </PlayerMiniCard>
+                  <span className={styles.restScore}>
+                    {player.score}
+                    {showTotal && totalQuestions > 0 ? (
+                      <span className={styles.restTotal}> / {totalQuestions}</span>
+                    ) : (
+                      <span className={styles.restTotal}> point{player.score > 1 ? 's' : ''}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {aside}
         </div>
       )}
-      {/* La seule sortie de l'écran de fin, en lien discret sous les actions */}
-      <button
-        type="button"
-        className={styles.quit}
-        onClick={() => {
-          soundManager.playClick()
-          onQuit()
-        }}
-      >
-        <LogOut size={16} aria-hidden="true" />
-        Quitter le salon
-      </button>
-    </section>
+    </div>
   )
 }

@@ -327,3 +327,9 @@ html .iozy-verre--fort {
 /* Les autres animations de la charte (entrée en fondu, apparition, égaliseur,
    respiration) sont définies dans les modules qui les utilisent : un module
    CSS renomme les animations qu'il cite. Valeurs : docs/CHARTE.md. */
+
+/* Les barres de défilement suivent la charte : fines, du ton des filets (plus le gris du système) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--iozy-line-strong) transparent;
+}
