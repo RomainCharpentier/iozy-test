@@ -5236,19 +5236,6 @@
       ]
     },
     {
-      "id": "ebffc37e-5484-4947-ae53-4b84c97ab7b0",
-      "category": "animes-openings",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=puObZPagWUU",
-      "answer": "Yu-Gi-Oh!",
-      "hint": "Duel",
-      "duration": 61,
-      "loudness": -10.5,
-      "tags": [
-        "Années 2000"
-      ]
-    },
-    {
       "id": "b941c207-5e7f-4c3c-b102-068a5aa8f946",
       "category": "animes-openings",
       "type": "video",
@@ -5315,19 +5302,6 @@
       "loudness": 5.8,
       "tags": [
         "Années 2010"
-      ]
-    },
-    {
-      "id": "f52b170e-aa4f-49a8-bc10-f8108ba8d56a",
-      "category": "animes-openings",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=TyjigMmvFhE",
-      "answer": "Ranma ½",
-      "hint": "Eau froide, eau chaude",
-      "duration": 61,
-      "loudness": -7.3,
-      "tags": [
-        "Années 80"
       ]
     },
     {
@@ -10239,6 +10213,53 @@
       "endTime": 94,
       "tags": [
         "Années 2000"
+      ]
+    },
+    {
+      "id": "fef0a5d4-bc0b-4c6e-bd2f-f60fa44c10de",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_63R_swyK8M",
+      "answer": "Yu-Gi-Oh!",
+      "hint": "Duel",
+      "aliases": [
+        "Yu Gi Oh",
+        "Yugioh",
+        "Yu-Gi-Oh! Duel Monsters"
+      ],
+      "duration": 78,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Voice",
+        "artist": "Cloud"
+      },
+      "endTime": 70,
+      "tags": [
+        "Années 2000"
+      ]
+    },
+    {
+      "id": "f25c05fa-dee9-4b64-b4a7-9be3caa2b638",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TYOQQpmR-Rw",
+      "answer": "Ranma ½",
+      "hint": "Eau froide, eau chaude",
+      "aliases": [
+        "Ranma 1/2",
+        "Ranma"
+      ],
+      "duration": 91,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Jajauma ni Sasenaide",
+        "artist": "Etsuko Nishio"
+      },
+      "endTime": 83,
+      "tags": [
+        "Années 80"
       ]
     }
   ],
@@ -18214,6 +18235,40 @@
       "duration": 32,
       "tags": [
         "Années 2000"
+      ]
+    },
+    {
+      "id": "ebffc37e-5484-4947-ae53-4b84c97ab7b0",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=puObZPagWUU",
+      "answer": "Yu-Gi-Oh!",
+      "hint": "Duel",
+      "duration": 61,
+      "loudness": -10.5,
+      "tags": [
+        "Années 2000"
+      ],
+      "aliases": [
+        "Yu Gi Oh",
+        "Yugioh"
+      ]
+    },
+    {
+      "id": "f52b170e-aa4f-49a8-bc10-f8108ba8d56a",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TyjigMmvFhE",
+      "answer": "Ranma ½",
+      "hint": "Eau froide, eau chaude",
+      "duration": 61,
+      "loudness": -7.3,
+      "tags": [
+        "Années 80"
+      ],
+      "aliases": [
+        "Ranma 1/2",
+        "Ranma"
       ]
     }
   ]
