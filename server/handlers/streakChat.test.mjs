@@ -55,9 +55,9 @@ describe('Séries (calcul)', () => {
 })
 
 describe('Chat (calcul)', () => {
-  test('en partie, jamais pendant qu’on devine, un message à la fois', () => {
+  test('dès le salon, jamais pendant qu’on devine, un message à la fois', () => {
     const p = player('a')
-    assert.strictEqual(tryChat({ gameState: 'waiting' }, p, 0), false)
+    assert.strictEqual(tryChat({ gameState: 'waiting' }, player('w'), 0), true, 'au salon : ouvert')
     const guessing = { gameState: 'playing', game: { startedAt: 1, validatedAnswers: {} } }
     assert.strictEqual(tryChat(guessing, p, 0), false, 'on devine : fermé')
     assert.strictEqual(tryChat({ ...guessing, pause: { reason: 'host' } }, p, 0), false, 'pause en devinette : fermé')
@@ -98,10 +98,10 @@ describe('En partie', () => {
     const paul = await server.connect()
     await joinRoom(paul, roomCode, 'Paul')
 
-    // Pas avant la partie
-    paul.emit('game:chat', { roomCode, text: 'salut' })
-    await sleep(100)
-    assert.strictEqual(host.received('game:chat').length, 0)
+    // Dès le salon
+    paul.emit('game:chat', { roomCode, text: 'au salon' })
+    assert.deepStrictEqual(await host.waitFor('game:chat'), { playerId: 'id-Paul', text: 'au salon' })
+    await sleep(CHAT_COOLDOWN_MS)
 
     await startGame(host, roomCode, SPEED)
     // Avant le « go » : ouvert
@@ -117,7 +117,7 @@ describe('En partie', () => {
     await sleep(Math.max(0, go.goAt - Date.now()) + CHAT_COOLDOWN_MS)
     paul.emit('game:chat', { roomCode, text: 'C’est le Roi Lion' })
     await sleep(100)
-    assert.strictEqual(host.received('game:chat').length, 1, 'on devine : rien ne part')
+    assert.strictEqual(host.received('game:chat').length, 2, 'on devine : rien ne part')
 
     host.emit('game:reveal-now', { roomCode })
     await host.waitFor('game:answers-validated')

@@ -16,6 +16,7 @@ import ScreenPairPanel from '@/pages/RoomCreatorPage/ui/ScreenPairPanel'
 import type { GameDifficulty } from '@/services/eveningService'
 import { teamsReady } from '@/lib/game/teams'
 import RoomInvitePanel from '@/pages/RoomCreatorPage/ui/RoomInvitePanel'
+import LobbyChat from '@/components/common/LobbyChat'
 import SectionHeader from '@/components/common/SectionHeader'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { settingsService } from '@/services/settingsService'
@@ -383,6 +384,7 @@ export default function RoomCreator({
           extra={
             <>
               {inviteExtra?.(roomCode)}
+              <LobbyChat roomCode={roomCode} players={players} />
               <ScreenPairPanel roomCode={roomCode} />
             </>
           }

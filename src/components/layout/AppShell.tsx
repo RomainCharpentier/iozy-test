@@ -4,6 +4,7 @@ import { useGameState } from '@/lib/game/GameContext'
 import DesktopHeader from '@/components/layout/DesktopHeader'
 import MobileHeader from '@/components/layout/MobileHeader'
 import TabBar from '@/components/layout/TabBar'
+import RoomReturn from '@/components/layout/RoomReturn'
 import styles from '@/components/layout/AppShell.module.scss'
 import appStyles from '@/App.module.scss'
 
@@ -60,6 +61,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             racine du même site ; seule et à la racine (Vercel, dev), elle n'en a pas. */}
         {import.meta.env.BASE_URL !== '/' && <a href="/">Toutes les apps</a>}
       </footer>
+      <RoomReturn />
       <TabBar />
     </div>
   )

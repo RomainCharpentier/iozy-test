@@ -4,10 +4,10 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getSocket } from '@/utils/socket'
+import { followRoomChat, useChatLog, type ChatMessage } from '@/lib/game/chatLog'
 import {
   CHAT_BUBBLE_MS,
   CHAT_COOLDOWN_MS,
-  CHAT_LOG_MAX,
   CHAT_MAX_LENGTH,
   streakNews,
   type StreakNewsInput,
@@ -20,11 +20,7 @@ export interface LiveBubble {
   seq: number
 }
 
-export interface ChatMessage {
-  seq: number
-  playerId: string
-  text: string
-}
+export type { ChatMessage }
 
 export interface StreakNews {
   questionIndex: number
@@ -40,7 +36,8 @@ export function useLiveFeel({
   nameOf: (playerId: string) => string
 }) {
   const [bubbles, setBubbles] = useState<Record<string, LiveBubble>>({})
-  const [messages, setMessages] = useState<ChatMessage[]>([])
+  // Le fil commence au salon (`lib/game/chatLog`) : il continue ici
+  const messages = useChatLog()
   const [news, setNews] = useState<StreakNews | null>(null)
   const [coolingDown, setCoolingDown] = useState(false)
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map())
@@ -55,12 +52,12 @@ export function useLiveFeel({
     const socket = getSocket()
     if (!socket) return
     const timers = timersRef.current
+    followRoomChat(roomCode)
 
     const onChat = ({ playerId, text }: { playerId: string; text: string }) => {
       if (typeof playerId !== 'string' || typeof text !== 'string' || !text) return
       seqRef.current += 1
       const seq = seqRef.current
-      setMessages((prev) => [...prev, { seq, playerId, text }].slice(-CHAT_LOG_MAX))
       setBubbles((prev) => ({ ...prev, [playerId]: { text, seq } }))
       const previous = timers.get(playerId)
       if (previous) clearTimeout(previous)

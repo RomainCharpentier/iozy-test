@@ -1,6 +1,6 @@
 import styles from '@/pages/GamePage/ui/Podium.module.scss'
 import { useEffect, useRef } from 'react'
-import { LayoutGrid, LogOut, RotateCcw } from 'lucide-react'
+import { DoorOpen, LogOut, RotateCcw } from 'lucide-react'
 import { soundManager } from '@/utils/sounds'
 import type { Player } from '@/lib/game/types'
 import { buildPodium, podiumTitle, rankLabel, type PodiumStep } from '@/lib/game/podium'
@@ -189,8 +189,8 @@ export default function Podium({
                 onChangeThemes()
               }}
             >
-              <LayoutGrid size={18} aria-hidden="true" />
-              Changer les thèmes
+              <DoorOpen size={18} aria-hidden="true" />
+              Retour au salon
             </button>
           )}
         </div>

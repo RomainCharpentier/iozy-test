@@ -12,6 +12,7 @@ import SalonPage from '@/pages/SalonPage/SalonPage'
 vi.mock('@/utils/socket', () => ({
   connectSocket: () => ({ on: vi.fn(), off: vi.fn() }),
   clearCurrentRoom: vi.fn(),
+  getSocket: () => null,
 }))
 
 vi.mock('@/pages/RoomCreatorPage/RoomCreator', () => ({ default: () => null }))

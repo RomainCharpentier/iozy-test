@@ -1,6 +1,5 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useRef, useEffect, useCallback } from 'react'
-import GameSettingsPopup from '@/pages/GamePage/settings/GameSettingsPopup'
 import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
 import RoundScreen from '@/pages/GamePage/ui/RoundScreen'
 import EndScreen from '@/pages/GamePage/ui/EndScreen'
@@ -8,7 +7,6 @@ import LoadingScreen from '@/pages/GamePage/ui/LoadingScreen'
 import QuitGameDialog from '@/pages/GamePage/ui/QuitGameDialog'
 import GameAnnouncer from '@/pages/GamePage/ui/GameAnnouncer'
 import type { PlayerResult } from '@/pages/GamePage/ui/GameAnnouncer'
-import { useRoomCategories } from '@/pages/GamePage/settings/useRoomCategories'
 import { useMediaMuted } from '@/hooks/useMediaMuted'
 import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggestions'
 import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
@@ -39,7 +37,6 @@ import { getSavedUsername, pickPlayerName } from '@/utils/playerName'
 import { GameService, TIMING } from '@/services/gameService'
 import { toast } from 'sonner'
 import { soundManager } from '@/utils/sounds'
-import * as Dialog from '@radix-ui/react-dialog'
 import { MotionConfig } from 'motion/react'
 
 // Marge appliquée à l'échéance reçue par game:sync : le champ se fige un peu avant la
@@ -53,9 +50,18 @@ interface GameProps {
   /** Nom choisi au salon : repli si le serveur ne connaît plus le joueur */
   playerName?: string
   onEndGame: () => void
+  /** Fin de partie : retour au salon, pour tout régler avant la suivante */
+  onBackToLobby?: () => void
 }
 
-export default function Game({ categories, players, roomCode, playerName, onEndGame }: GameProps) {
+export default function Game({
+  categories,
+  players,
+  roomCode,
+  playerName,
+  onEndGame,
+  onBackToLobby,
+}: GameProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   // Règle « rapidité » (A-01) : essais jugés, « a trouvé », points de la manche
   const speed = useSpeedRound({
@@ -99,11 +105,8 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
   const [showScore, setShowScore] = useState(false)
   const [isHost, setIsHost] = useState(true)
   const [gameStarted, setGameStarted] = useState(false)
-  const [showSettingsPopup, setShowSettingsPopup] = useState(false)
   const [showQuitConfirm, setShowQuitConfirm] = useState(false)
   const [mediaMuted, toggleMediaMuted] = useMediaMuted()
-  // Thèmes du salon (suivis via room:state) pour pré-remplir « Changer les thèmes »
-  const settingsCategories = useRoomCategories(roomCode, categories)
   // Questions de la partie : envoyées par le serveur (game:start, game:next, room:state)
   const [gameQuestions, setGameQuestions] = useState<Question[]>([])
   const [timeRemaining, setTimeRemaining] = useState<number>(0)
@@ -1408,30 +1411,6 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
     socket.emit('game:restart', { roomCode })
   }
 
-  // « Changer les thèmes » (écran de fin, hôte) : la popup s'ouvre par-dessus l'écran de fin
-  const handleChangeThemes = () => {
-    setShowSettingsPopup(true)
-  }
-
-  const handleSettingsSaved = (
-    newCategories: Category[],
-    timeLimit: number,
-    questionCount: number
-  ) => {
-    setShowSettingsPopup(false)
-    // Comme « Rejouer » : l'écran de fin reste jusqu'au game:start du serveur
-    const socket = getSocket()
-    if (!roomCode || !socket || restartPendingRef.current) return
-    restartPendingRef.current = true
-    // Le serveur tire les extraits des nouveaux thèmes dans la banque (F-02)
-    socket.emit('game:restart-with-categories', {
-      roomCode,
-      categories: newCategories,
-      defaultTimeLimit: timeLimit,
-      questionCount: questionCount,
-    })
-  }
-
   const getCurrentTimeLimit = (): number => {
     if (gameQuestions.length > 0 && gameQuestions[0].timeLimit) {
       return gameQuestions[0].timeLimit
@@ -1579,7 +1558,7 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
                 isHost={isHost}
                 shouldPlaySound={!successSoundPlayedRef.current}
                 onRestart={handleRestart}
-                onChangeThemes={handleChangeThemes}
+                onChangeThemes={onBackToLobby}
                 onQuit={() => setShowQuitConfirm(true)}
                 onSoundPlayed={handleScoreSoundPlayed}
               />
@@ -1678,40 +1657,6 @@ export default function Game({ categories, players, roomCode, playerName, onEndG
           onCancel={() => setShowQuitConfirm(false)}
         />
 
-        {/* Popup « Changer les thèmes » : accessible seulement depuis l'écran de fin (hôte) */}
-        <Dialog.Root
-          open={showSettingsPopup}
-          onOpenChange={(open) => {
-            if (!open) {
-              setShowSettingsPopup(false)
-            }
-          }}
-        >
-          <Dialog.Portal>
-            <Dialog.Overlay className={gameStyles.gameModalOverlay} />
-            <Dialog.Content
-              className={gameStyles.gameModalContent}
-              onEscapeKeyDown={() => {
-                setShowSettingsPopup(false)
-              }}
-            >
-              <Dialog.Title style={{ display: 'none' }}>Changer les thèmes</Dialog.Title>
-              <Dialog.Description style={{ display: 'none' }}>
-                Choisir les thèmes, le timer et le nombre de questions de la prochaine partie
-              </Dialog.Description>
-              <GameSettingsPopup
-                isOpen={true}
-                currentCategories={settingsCategories}
-                currentTimeLimit={getCurrentTimeLimit()}
-                currentQuestionCount={gameQuestions.length}
-                onSave={handleSettingsSaved}
-                onClose={() => {
-                  setShowSettingsPopup(false)
-                }}
-              />
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
       </main>
     </MotionConfig>
   )

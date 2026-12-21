@@ -709,16 +709,16 @@ describe('Écran de fin : le podium', () => {
     return handlers
   }
 
-  it('hôte : Rejouer en un clic, Changer les thèmes et Quitter le salon', () => {
+  it('hôte : Rejouer en un clic, Retour au salon et Quitter le salon', () => {
     const handlers = renderEnd(true)
     // Les noms du classement ouvrent leur carte : seules comptent les actions
     const labels = screen
       .getAllByRole('button')
       .filter((b) => !b.closest('li'))
       .map((b) => b.textContent?.trim())
-    expect(labels).toEqual(['Rejouer', 'Changer les thèmes', 'Quitter le salon'])
+    expect(labels).toEqual(['Rejouer', 'Retour au salon', 'Quitter le salon'])
     fireEvent.click(screen.getByRole('button', { name: 'Rejouer' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Changer les thèmes' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Retour au salon' }))
     fireEvent.click(screen.getByRole('button', { name: 'Quitter le salon' }))
     expect(handlers.onRestart).toHaveBeenCalledTimes(1)
     expect(handlers.onChangeThemes).toHaveBeenCalledTimes(1)

@@ -20,7 +20,7 @@ interface EndScreenProps {
   isHost: boolean
   shouldPlaySound: boolean
   onRestart: () => void
-  onChangeThemes: () => void
+  onChangeThemes?: () => void
   onQuit: () => void // Ouvre la confirmation de sortie
   onSoundPlayed: () => void
 }

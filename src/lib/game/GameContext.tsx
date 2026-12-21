@@ -1,6 +1,8 @@
-import { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react'
+import { createContext, useContext, useState, useCallback, useMemo, useRef, type ReactNode } from 'react'
 import type { Category, Question } from '@/types'
 import type { GameMode, Player } from '@/lib/game/types'
+import { leaveRoom } from '@/lib/game/roomActions'
+import { forgetRoomChat } from '@/lib/game/chatLog'
 
 interface GameState {
   categories: Category[]
@@ -23,7 +25,7 @@ interface GameState {
 
 interface GameContextType {
   gameState: GameState | null
-  setGameState: (state: GameState) => void
+  setGameState: (state: GameState | null) => void
   updateGameState: (updates: Partial<GameState>) => void
   setRoomCode: (code: string) => void
   startGame: () => void
@@ -33,14 +35,28 @@ interface GameContextType {
 const GameContext = createContext<GameContextType | undefined>(undefined)
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [gameState, setGameState] = useState<GameState | null>(null)
+  const [gameState, setRawGameState] = useState<GameState | null>(null)
+
+  // Un nouveau salon (partie rapide, invitation) remplace l'ancien : on quitte celui-ci,
+  // puisque changer de page ne le quitte plus
+  const roomRef = useRef<string | null>(null)
+  roomRef.current = gameState?.roomCode ?? null
+  const setGameState = useCallback((next: GameState | null) => {
+    const previous = roomRef.current
+    if (previous && previous !== next?.roomCode) {
+      leaveRoom(previous)
+      forgetRoomChat()
+    }
+    roomRef.current = next?.roomCode ?? null
+    setRawGameState(next)
+  }, [])
 
   const updateGameState = useCallback((updates: Partial<GameState>) => {
-    setGameState((prev) => (prev ? { ...prev, ...updates } : prev))
+    setRawGameState((prev) => (prev ? { ...prev, ...updates } : prev))
   }, [])
 
   const setRoomCode = useCallback((code: string) => {
-    setGameState((prev) =>
+    setRawGameState((prev) =>
       prev
         ? { ...prev, roomCode: code }
         : {
@@ -58,9 +74,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     // Cette fonction peut être utilisée pour marquer le début du jeu
   }, [])
 
+  /** Oublie le salon et le quitte côté serveur */
   const clearGameState = useCallback(() => {
     setGameState(null)
-  }, [])
+  }, [setGameState])
 
   const value = useMemo(
     () => ({
@@ -71,7 +88,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       startGame,
       clearGameState,
     }),
-    [gameState, updateGameState, setRoomCode, startGame, clearGameState]
+    [gameState, setGameState, updateGameState, setRoomCode, startGame, clearGameState]
   )
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>

@@ -223,10 +223,10 @@ export function useRoomSocketJoin(
       socket.off('room:state', handleRoomState)
       socket.off('game:start', handleGameStarted)
       socket.off('error', handleError)
-      // En route vers /game : rester dans le salon (Game.tsx émet room:rejoin)
-      if (!navigatingToGameRef.current) leaveRoom()
+      // Changer de page ne quitte pas le salon : on y revient par la pastille de
+      // l'en-tête (`RoomReturn`). Seul « Quitter » le quitte (`leaveRoom`).
     }
-  }, [roomCode, trimmedName, enabled, leaveRoom, callbacksRef])
+  }, [roomCode, trimmedName, enabled, callbacksRef])
 
   return { players, isHost, settings, gameStarted, leaveRoom }
 }
@@ -412,14 +412,8 @@ export function useRoomSocketCreate(
     }
   }, [enabled, categories, playerName, timeLimit, callbacksRef, existingRoomCode])
 
-  // Quitter le salon uniquement au démontage du composant (pas à chaque re-run de l'effet ci-dessus)
-  useEffect(() => {
-    return () => {
-      if (!skipLeaveOnUnmountRef?.current) {
-        leaveRoom()
-      }
-    }
-  }, [skipLeaveOnUnmountRef, leaveRoom])
+  // Changer de page ne quitte plus le salon (on y revient par `RoomReturn`) : seul
+  // « Quitter » appelle `leaveRoom`.
 
   return {
     roomCode,

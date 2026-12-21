@@ -1,7 +1,7 @@
 /**
- * Petit chat de partie : un message court, que la bulle du personnage montre chez
- * tout le monde. Fermé pendant qu'on devine (sinon on souffle la réponse) : ouvert
- * entre deux extraits, à la révélation et en pause de révélation.
+ * Petit chat du salon et de la partie : un message court, que la bulle du personnage
+ * montre chez tout le monde. Ouvert dès le salon et après la partie ; fermé pendant
+ * qu'on devine (sinon on souffle la réponse).
  */
 
 export const CHAT_MAX_LENGTH = 80;
@@ -28,7 +28,7 @@ export function isGuessing(room) {
  * Le joueur peut-il écrire maintenant ? Pose l'instant de son message s'il le peut.
  */
 export function tryChat(room, player, now = Date.now()) {
-  if (!room || !player || room.gameState !== 'playing' || isGuessing(room)) return false;
+  if (!room || !player || (room.gameState === 'playing' && isGuessing(room))) return false;
   if (typeof player.lastChatAt === 'number' && now - player.lastChatAt < CHAT_COOLDOWN_MS) {
     return false;
   }

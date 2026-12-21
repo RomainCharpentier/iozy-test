@@ -34,6 +34,7 @@ vi.mock('@/utils/sounds', () => ({
 vi.mock('@/utils/socket', () => ({
   getSocket: () => fakeSocket,
 }))
+vi.mock('@/components/common/LobbyChat', () => ({ default: () => null }))
 
 // Le compte vient du résumé public de la banque (F-02)
 vi.mock('@/services/bankService', () => ({

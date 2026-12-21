@@ -31,10 +31,8 @@ export default function SalonPage() {
   const { gameState, setGameState, updateGameState, clearGameState } = useGameState()
   // Salon ouvert par un rechargement de cette adresse : l'hôte s'y raccroche au lieu
   // d'en créer un autre. Calculé une fois : `/salon/nouveau` → `/salon/K7QF2M` garde la page.
-  const [attachCode] = useState<string | null>(() => {
-    if (isNew || !code) return null
-    return gameState?.roomCode === code ? null : code
-  })
+  // Revenir dans son salon (pastille de l'en-tête, fin de partie) s'y raccroche aussi.
+  const [attachCode] = useState<string | null>(() => (isNew || !code ? null : code))
 
   // Rechargement : reconstruire le contexte depuis la reprise de l'onglet
   const resume = !gameState && code ? loadResume() : null
@@ -119,6 +117,7 @@ export default function SalonPage() {
         roomCode={roomCode}
         playerName={gameState.playerName}
         onEndGame={leave}
+        onBackToLobby={role === 'host' ? () => updateGameState({ stage: 'lobby' }) : undefined}
       />
     )
   }

@@ -15,6 +15,7 @@ import TeamPicker from '@/components/common/TeamPicker'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import Troupe, { type TroupeRound } from '@/pages/GamePage/ui/Troupe'
+import LobbyChat from '@/components/common/LobbyChat'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
 import { describeGame, describeRules, readRules } from '@/lib/game/rules'
@@ -296,6 +297,12 @@ export default function RoomJoiner({
         ) : null}
         <SoundCheckButton roomCode={roomCode} checked={soundChecked} primary />
       </section>
+
+      {roomCode && (
+        <section className={`${ds.card} ${styles.card}`}>
+          <LobbyChat roomCode={roomCode} players={players} />
+        </section>
+      )}
 
       <button type="button" className={styles.leave} onClick={handleBack}>
         <ArrowLeft size={15} aria-hidden="true" />
