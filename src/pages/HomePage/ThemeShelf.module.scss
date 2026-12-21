@@ -1,0 +1,155 @@
+/* Les thèmes de l'accueil : le thème du jour en vedette, puis une grille de tuiles. */
+
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.daily,
+.tile {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+/* Le thème du jour : une carte violette, la seule autre couleur de l'accueil. */
+.daily {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'badge play'
+    'name play'
+    'meta play';
+  align-items: center;
+  gap: 0.125rem 1rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid color-mix(in srgb, var(--tone-violet) 45%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--tone-violet) 14%, var(--iozy-surface));
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--tone-violet);
+  }
+}
+
+.dailyBadge {
+  grid-area: badge;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--tone-violet);
+}
+
+.dailyName {
+  grid-area: name;
+  font-family: var(--font-family-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.dailyMeta {
+  grid-area: meta;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.dailyPlay {
+  grid-area: play;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  background: var(--tone-violet);
+  color: var(--iozy-bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--radius-md);
+  background: var(--iozy-surface);
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface2);
+  }
+}
+
+.tileEmoji {
+  flex: none;
+  font-size: 1.25rem;
+}
+
+.tileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.tileCount {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily,
+  .tile {
+    transition: none;
+
+    &:hover:not(:disabled) {
+      transform: none;
+    }
+  }
+}

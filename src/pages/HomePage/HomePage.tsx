@@ -4,6 +4,10 @@ import { toast } from 'sonner'
 import HomeMenu, { type BankSize } from '@/pages/HomePage/HomeMenu'
 import PublicRooms from '@/pages/HomePage/PublicRooms'
 import Friends from '@/pages/HomePage/Friends'
+import ThemeShelf from '@/pages/HomePage/ThemeShelf'
+import PlayerStrip from '@/pages/HomePage/PlayerStrip'
+import { countForCategories } from '@/services/bankService'
+import type { Category } from '@/types'
 import { useEnsureName } from '@/components/common/NameSheet'
 import { useGameState } from '@/lib/game/GameContext'
 import { settingsService } from '@/services/settingsService'
@@ -55,7 +59,8 @@ export default function HomePage() {
     settingsService.updateSetting('gameFormat', next)
   }
 
-  const createRoom = async (name: string) => {
+  // `themes` : un thème choisi sur l'accueil ; sans, toute la banque
+  const createRoom = async (name: string, themes?: Category[]) => {
     if (isPreparing) return
     setIsPreparing(true)
     try {
@@ -72,14 +77,18 @@ export default function HomePage() {
         toast.error('Aucun extrait dans la banque : ajoute-en dans l’éditeur.')
         return
       }
+      const categories = themes ?? setup.categories
+      const questionCount = themes
+        ? Math.min(format.questionCount, countForCategories(summary, themes))
+        : setup.questionCount
       setGameState({
-        categories: setup.categories,
+        categories,
         // Le serveur tire les extraits : le client n'en a plus aucun (F-02)
         questions: [],
         gameMode: 'online',
         players: [],
         playerName: name,
-        questionCount: setup.questionCount,
+        questionCount,
         timeLimit: format.timeLimit,
         origin: 'quick',
         role: 'host',
@@ -101,8 +110,16 @@ export default function HomePage() {
         formatId={formatId}
         onFormatChange={changeFormat}
         onQuickGame={() => ensureName(createRoom)}
+        themes={
+          <ThemeShelf
+            summary={bank}
+            disabled={isPreparing}
+            onPlay={(themes) => ensureName((name) => createRoom(name, themes))}
+          />
+        }
         aside={
           <>
+            <PlayerStrip />
             <Friends />
             <PublicRooms />
           </>

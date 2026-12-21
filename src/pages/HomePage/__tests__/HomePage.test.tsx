@@ -99,6 +99,18 @@ describe('On joue ?', () => {
     expect(lastState?.origin).toBe('quick')
   })
 
+  it('une tuile de thème ouvre le salon sur ce seul thème', async () => {
+    getAll.mockResolvedValue({
+      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
+      animes: Array.from({ length: 3 }, (_, i) => q(`a${i}`, 'animes')),
+    })
+    renderHome()
+    fireEvent.click(await screen.findByRole('button', { name: /Jouer : Animes/ }))
+    expect(await screen.findByText('Salon ouvert')).toBeTruthy()
+    expect(lastState?.categories).toEqual(['animes'])
+    expect(lastState?.questionCount).toBe(3)
+  })
+
   it('ne compte pas les extraits sans thème, que la partie ne tire jamais', async () => {
     getAll.mockResolvedValue({
       films: [q('f1', 'films'), q('f2', 'films')],

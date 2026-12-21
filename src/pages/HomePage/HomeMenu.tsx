@@ -21,8 +21,10 @@ interface HomeMenuProps {
   formatId: GameFormatId
   onFormatChange: (format: GameFormatId) => void
   onQuickGame: () => void
-  /** À droite en bureau, sous l'accueil en mobile : les parties publiques */
+  /** À droite en bureau, sous l'accueil en mobile : le joueur, les amis, les parties publiques */
   aside?: ReactNode
+  /** Sous les actions : les thèmes à lancer en un geste */
+  themes?: ReactNode
 }
 
 /** La phrase sous le titre : vraie et calculée, jamais un slogan. */
@@ -48,6 +50,7 @@ export default function HomeMenu({
   onFormatChange,
   onQuickGame,
   aside,
+  themes,
 }: HomeMenuProps) {
   const navigate = useNavigate()
   const [roomCode, setRoomCode] = useState<string>('')
@@ -172,6 +175,7 @@ export default function HomeMenu({
         </form>
       </section>
 
+      {themes && <div className={styles.themes}>{themes}</div>}
       {aside && <div className={styles.aside}>{aside}</div>}
     </div>
   )

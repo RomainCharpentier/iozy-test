@@ -6,11 +6,19 @@
 .home {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  grid-template-areas: 'hero aside';
-  align-items: center;
-  gap: 2rem;
-  min-height: min(70vh, 640px);
+  grid-template-areas:
+    'hero aside'
+    'themes aside';
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 2rem 2.5rem;
   padding: 2rem 0 3rem;
+}
+
+.themes {
+  grid-area: themes;
+  min-width: 0;
+  animation: rise var(--duration-enter) var(--ease-out-soft) 0.24s both;
 }
 
 /* ---- À droite : les parties publiques, à la place de l'ancien décor ---- */
@@ -258,7 +266,9 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'hero'
+      'themes'
       'aside';
+    grid-template-rows: auto;
     gap: 1.25rem;
     min-height: 0;
     padding: 0.5rem 0 2rem;
@@ -270,7 +280,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero > * {
+  .hero > *,
+  .themes {
     animation: none;
   }
 

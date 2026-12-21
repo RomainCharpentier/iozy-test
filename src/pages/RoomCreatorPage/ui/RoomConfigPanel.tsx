@@ -206,10 +206,7 @@ export default function RoomConfigPanel({
       selectedCategories.includes(id)
         ? others.filter((c) => c !== id)
         : // Garde l'ordre de la banque, quel que soit l'ordre des clics
-          [
-            ...themeIds.filter((c) => c === id || others.includes(c)),
-            ...others.filter(isSubTheme),
-          ]
+          [...themeIds.filter((c) => c === id || others.includes(c)), ...others.filter(isSubTheme)]
     )
   }
 
