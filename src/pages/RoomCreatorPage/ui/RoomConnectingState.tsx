@@ -1,17 +1,20 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConnectingState.module.scss'
-import { ArrowLeft, PlugZap, RefreshCw } from 'lucide-react'
+import { ArrowLeft, Play, PlugZap, RefreshCw } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
 
 interface RoomConnectingStateProps {
   isConnecting: boolean
   error: string | null
+  /** Salon disparu : on renvoie jouer, réessayer rouvrirait la même erreur */
+  roomGone?: boolean
   onBack: () => void
 }
 
 export default function RoomConnectingState({
   isConnecting,
   error,
+  roomGone = false,
   onBack,
 }: RoomConnectingStateProps) {
   if (error) {
@@ -33,20 +36,27 @@ export default function RoomConnectingState({
             </>
           }
           action={
-            <>
-              <button
-                type="button"
-                className={`${ds.btn} ${ds.btnPrimary}`}
-                onClick={() => window.location.reload()}
-              >
-                <RefreshCw size={15} aria-hidden="true" />
-                Réessayer
-              </button>
-              <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={onBack}>
-                <ArrowLeft size={15} aria-hidden="true" />
+            roomGone ? (
+              <button type="button" className={`${ds.btn} ${ds.btnPrimary}`} onClick={onBack}>
+                <Play size={15} aria-hidden="true" />
                 Jouer
               </button>
-            </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className={`${ds.btn} ${ds.btnPrimary}`}
+                  onClick={() => window.location.reload()}
+                >
+                  <RefreshCw size={15} aria-hidden="true" />
+                  Réessayer
+                </button>
+                <button type="button" className={`${ds.btn} ${ds.btnTertiary}`} onClick={onBack}>
+                  <ArrowLeft size={15} aria-hidden="true" />
+                  Jouer
+                </button>
+              </>
+            )
           }
         />
       </div>

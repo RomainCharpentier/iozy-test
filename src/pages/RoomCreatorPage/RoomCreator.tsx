@@ -141,8 +141,16 @@ export default function RoomCreator({
     },
   })
 
-  const { roomCode, players, shareLink, currentPlayerName, isConnecting, error, leaveRoom } =
-    socketCreate
+  const {
+    roomCode,
+    players,
+    shareLink,
+    currentPlayerName,
+    isConnecting,
+    error,
+    roomGone,
+    leaveRoom,
+  } = socketCreate
 
   // Charger le nombre de questions disponibles lorsque les catégories changent
   useEffect(() => {
@@ -351,7 +359,14 @@ export default function RoomCreator({
   }
 
   if (!roomCode) {
-    return <RoomConnectingState isConnecting={isConnecting} error={error} onBack={onBack} />
+    return (
+      <RoomConnectingState
+        isConnecting={isConnecting}
+        error={error}
+        roomGone={roomGone}
+        onBack={onBack}
+      />
+    )
   }
 
   const getStartError = (): string | null => {

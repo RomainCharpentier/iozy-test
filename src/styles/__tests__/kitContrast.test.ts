@@ -30,10 +30,10 @@ describe('styles IozyTest - contrastes du kit', () => {
     expect(css).not.toContain('--accent-ink')
   })
 
-  it('pose le compteur de joueurs en accent-text sur la teinte accent', () => {
+  it('pose le compteur de joueurs en neutre lisible (texte secondaire sur surface 2)', () => {
     const css = rule(game, '.gameInterfaceSidebarCount')
-    expect(css).toContain('color: var(--accent-text);')
-    expect(css).toContain('background: var(--accent-alpha-1);')
+    expect(css).toContain('color: var(--text-secondary);')
+    expect(css).toContain('background: var(--iozy-surface2);')
     expect(css).not.toContain('--accent-ink')
   })
 

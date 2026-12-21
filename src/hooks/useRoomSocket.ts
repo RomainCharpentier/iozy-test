@@ -78,6 +78,8 @@ export interface UseRoomSocketCreateResult {
   currentPlayerName: string
   isConnecting: boolean
   error: string | null
+  /** Le salon n'existe plus : réessayer ne sert à rien */
+  roomGone: boolean
   leaveRoom: () => void
 }
 
@@ -252,6 +254,7 @@ export function useRoomSocketCreate(
   const [currentPlayerName, setCurrentPlayerName] = useState('')
   const [isConnecting, setIsConnecting] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [roomGone, setRoomGone] = useState(false)
   const roomCodeRef = useRef<string | null>(null)
 
   const leaveRoom = useCallback(() => {
@@ -359,6 +362,7 @@ export function useRoomSocketCreate(
         // En mode création : ROOM_NOT_FOUND peut arriver après une reconnexion (ex: serveur redémarré)
         if (code === 'ROOM_NOT_FOUND' && existingRoomCode && !roomCodeRef.current) {
           setError('Ce salon n’existe plus. Retourne à l’accueil pour en ouvrir un autre.')
+          setRoomGone(true)
         } else if (code === 'ROOM_NOT_FOUND' && roomCodeRef.current) {
           setError(
             'Le salon a été perdu (connexion coupée). Reviens à l’accueil pour en ouvrir un autre.'
@@ -366,6 +370,7 @@ export function useRoomSocketCreate(
           clearCurrentRoom(roomCodeRef.current)
           roomCodeRef.current = null
           setRoomCode(null)
+          setRoomGone(true)
         } else {
           setError(message || 'Impossible de joindre le jeu. Vérifie ta connexion.')
         }
@@ -422,6 +427,7 @@ export function useRoomSocketCreate(
     currentPlayerName,
     isConnecting,
     error,
+    roomGone,
     leaveRoom,
   }
 }

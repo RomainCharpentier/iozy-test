@@ -570,17 +570,18 @@
 }
 
 .gameInterfaceSidebarTitle {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--iozy-font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .gameInterfaceSidebarCount {
   font-size: 0.68rem;
-  color: var(--accent-text);
-  background: var(--accent-alpha-1);
+  /* Un compte, pas une action : neutre (le rose reste aux actions) */
+  color: var(--text-secondary);
+  background: var(--iozy-surface2);
   min-width: 22px;
   height: 22px;
   display: inline-flex;
@@ -685,9 +686,9 @@
   background: var(--error-alpha);
 }
 
-.gameInterfacePlayerSkipRequesting {
-  border-color: var(--warning);
-  background: var(--warning-alpha);
+.gameInterfacePlayerSkipRequesting .gameInterfacePlayerAnswer {
+  /* « Veut passer » se dit en ambre, sans cadre : à 3 sur 4 le panneau virait au jaune */
+  color: var(--warning);
 }
 
 .gameInterfacePlayerRank {
@@ -709,11 +710,12 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+  /* La couleur seule : le décor d'un compte (PlayerAvatar, data-bg) reste visible */
+  background-color: var(--iozy-surface2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--brand-ink);
+  color: var(--iozy-text);
   font-weight: 600;
   font-size: 0.92rem;
   flex-shrink: 0;
