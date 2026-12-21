@@ -7,7 +7,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
       "answer": "Never Gonna Give You Up",
       "hint": "Pop, années 80",
-      "duration": 213
+      "duration": 213,
+      "loudness": 1
     },
     {
       "id": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
@@ -16,7 +17,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
       "answer": "Despacito",
       "hint": "Reggaeton, années 2010",
-      "duration": 282
+      "duration": 282,
+      "loudness": 5.7
     },
     {
       "id": "https://www.youtube.com/watch?v=9bZkp7q19f0",
@@ -26,7 +28,8 @@
       "answer": "Gangnam Style",
       "hint": "K-pop, années 2010",
       "duration": 252,
-      "startTime": 4
+      "startTime": 4,
+      "loudness": 6.7
     },
     {
       "id": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
@@ -36,7 +39,8 @@
       "answer": "Bohemian Rhapsody",
       "hint": "Rock, années 70",
       "duration": 359,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": 2.3
     },
     {
       "id": "https://www.youtube.com/watch?v=djV11Xbc914",
@@ -46,7 +50,8 @@
       "answer": "Take On Me",
       "hint": "Synthpop, années 80",
       "duration": 244,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": 4.2
     },
     {
       "id": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
@@ -55,7 +60,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
       "answer": "Shape of You",
       "duration": 263,
-      "hint": "Pop, années 2010"
+      "hint": "Pop, années 2010",
+      "loudness": 6.3
     },
     {
       "id": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
@@ -64,7 +70,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
       "answer": "Uptown Funk",
       "duration": 270,
-      "hint": "Funk, années 2010"
+      "hint": "Funk, années 2010",
+      "loudness": 3.5
     },
     {
       "id": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
@@ -73,7 +80,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
       "answer": "Billie Jean",
       "hint": "Pop, années 80",
-      "duration": 296
+      "duration": 296,
+      "loudness": 3.9
     },
     {
       "id": "https://www.youtube.com/watch?v=FTQbiNvZqaY",
@@ -83,7 +91,8 @@
       "answer": "Africa",
       "duration": 271,
       "startTime": 3,
-      "hint": "Soft rock, années 80"
+      "hint": "Soft rock, années 80",
+      "loudness": 3
     },
     {
       "id": "https://www.youtube.com/watch?v=hTWKbfoikeg",
@@ -92,7 +101,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=hTWKbfoikeg",
       "answer": "Smells Like Teen Spirit",
       "hint": "Grunge, années 90",
-      "duration": 278
+      "duration": 278,
+      "loudness": 5.6
     },
     {
       "id": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
@@ -101,7 +111,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
       "answer": "Sweet Child O' Mine",
       "duration": 303,
-      "hint": "Hard rock, années 80"
+      "hint": "Hard rock, années 80",
+      "loudness": -3.4
     },
     {
       "id": "https://www.youtube.com/watch?v=YQHsXMglC9A",
@@ -111,7 +122,8 @@
       "answer": "Hello",
       "duration": 367,
       "startTime": 17,
-      "hint": "Soul, années 2010"
+      "hint": "Soul, années 2010",
+      "loudness": -3.2
     },
     {
       "id": "https://www.youtube.com/watch?v=WNIPqafd4As",
@@ -120,7 +132,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=WNIPqafd4As",
       "answer": "My Heart Will Go On",
       "hint": "Ballade, années 90",
-      "duration": 442
+      "duration": 442,
+      "loudness": -8
     },
     {
       "id": "1618db93-072a-40ca-9e33-7ce0343c89e9",
@@ -129,7 +142,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=VHoT4N43jK8",
       "answer": "Alors on danse",
       "hint": "Électro belge, années 2010",
-      "duration": 235
+      "duration": 235,
+      "loudness": -6.1
     },
     {
       "id": "3025d1f7-aa50-46d9-b9a4-c85a9a6cf9c8",
@@ -138,7 +152,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=K0HSD_i2DvA",
       "answer": "Around the World",
       "hint": "French touch, années 90",
-      "duration": 242
+      "duration": 242,
+      "loudness": 2.1
     },
     {
       "id": "c7912105-875e-4ca1-8186-c0c85262d599",
@@ -147,7 +162,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=4V90AmXnguw",
       "answer": "Thriller",
       "hint": "Pop, années 80",
-      "duration": 202
+      "duration": 202,
+      "loudness": -3.3
     },
     {
       "id": "79c072da-d8fc-4bf3-84b3-fbbf3bcf3f5c",
@@ -157,7 +173,8 @@
       "answer": "Dancing Queen",
       "hint": "Disco, années 70",
       "duration": 233,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": 6.2
     },
     {
       "id": "910e46d0-9442-41fd-b56e-4e107fd3c954",
@@ -166,7 +183,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ZbZSe6N_BXs",
       "answer": "Happy",
       "hint": "Pop, années 2010",
-      "duration": 241
+      "duration": 241,
+      "loudness": 3.4
     },
     {
       "id": "8f4d30e7-7035-41ff-be1e-6b6f25b7a7c7",
@@ -175,7 +193,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=8UVNT4wvIGY",
       "answer": "Somebody That I Used to Know",
       "hint": "Pop, années 2010",
-      "duration": 244
+      "duration": 244,
+      "loudness": -7.7
     },
     {
       "id": "f78f683c-7eac-447f-a5c5-f261ff4427bd",
@@ -184,7 +203,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=C-u5WLJ9Yk4",
       "answer": "...Baby One More Time",
       "hint": "Pop, années 90",
-      "duration": 237
+      "duration": 237,
+      "loudness": 2.1
     },
     {
       "id": "9f318d58-2982-46bb-8032-a0a15b21f560",
@@ -196,7 +216,8 @@
       "aliases": [
         "Relax"
       ],
-      "duration": 215
+      "duration": 215,
+      "loudness": 6.1
     },
     {
       "id": "2af10f23-1e51-45d4-9cb3-7363a145855a",
@@ -205,7 +226,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=oygrmJFKYZY",
       "answer": "Don't Start Now",
       "hint": "Pop, années 2020",
-      "duration": 182
+      "duration": 182,
+      "loudness": 5
     },
     {
       "id": "b0cbc0a2-ac40-429d-87eb-6e6a31d0488f",
@@ -214,7 +236,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=qrO4YZeyl0I",
       "answer": "Bad Romance",
       "hint": "Pop, années 2000",
-      "duration": 309
+      "duration": 309,
+      "loudness": 6.2
     },
     {
       "id": "e316907d-19e4-4fe5-890e-38c97d142e50",
@@ -223,7 +246,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=dvgZkm1xWPE",
       "answer": "Viva la Vida",
       "hint": "Pop rock, années 2000",
-      "duration": 243
+      "duration": 243,
+      "loudness": -4.8
     },
     {
       "id": "712c4f52-6a4d-4241-8251-fd0edad9d02a",
@@ -232,7 +256,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Hi7Rx3En7-k",
       "answer": "Balance ton quoi",
       "hint": "Pop française, années 2010",
-      "duration": 266
+      "duration": 266,
+      "loudness": 0.9
     },
     {
       "id": "3548c312-8fd7-4dc1-933e-bd51ade2ed5c",
@@ -241,7 +266,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=oiKj0Z_Xnjc",
       "answer": "Papaoutai",
       "hint": "Électro belge, années 2010",
-      "duration": 233
+      "duration": 233,
+      "loudness": 1.9
     },
     {
       "id": "a0f36809-0902-4a18-9daf-f376fe17fb52",
@@ -250,7 +276,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=eH3giaIzONA",
       "answer": "I Wanna Dance with Somebody",
       "hint": "Pop, années 80",
-      "duration": 315
+      "duration": 315,
+      "loudness": 1.9
     },
     {
       "id": "5c83d039-7400-47e0-ac93-ccfce001059e",
@@ -259,7 +286,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=79fzeNUqQbQ",
       "answer": "Like a Prayer",
       "hint": "Pop, années 80",
-      "duration": 338
+      "duration": 338,
+      "loudness": 0.6
     },
     {
       "id": "1b1f7537-ebaa-4311-863f-79f1ddd98e91",
@@ -268,7 +296,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=PIb6AZdTr-A",
       "answer": "Girls Just Want to Have Fun",
       "hint": "Pop, années 80",
-      "duration": 267
+      "duration": 267,
+      "loudness": 1.6
     },
     {
       "id": "d7972d0c-45d2-4acb-bc31-e650ee90e7b4",
@@ -277,7 +306,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=qeMFqkcPYcg",
       "answer": "Sweet Dreams",
       "hint": "Synthpop, années 80",
-      "duration": 215
+      "duration": 215,
+      "loudness": -1.4
     },
     {
       "id": "45f77b48-f2bc-4312-a45e-6b7b35cf1ed4",
@@ -286,7 +316,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=4m1EFMoRFvY",
       "answer": "Single Ladies",
       "hint": "R&B, années 2000",
-      "duration": 201
+      "duration": 201,
+      "loudness": 2
     },
     {
       "id": "973499e2-404e-40fc-86d0-0ceedb0342fb",
@@ -295,7 +326,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=IcrbM1l_BoI",
       "answer": "Wake Me Up",
       "hint": "Électro, années 2010",
-      "duration": 273
+      "duration": 273,
+      "loudness": -7.6
     },
     {
       "id": "6131c1c8-846f-4e13-a114-c8c7ab87f2a4",
@@ -304,7 +336,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=7wtfhZwyrcc",
       "answer": "Believer",
       "hint": "Pop rock, années 2010",
-      "duration": 217
+      "duration": 217,
+      "loudness": 4.3
     },
     {
       "id": "2519625e-86f5-4dc3-ac34-19b5c17a365c",
@@ -313,7 +346,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=DyDfgMOUjCI",
       "answer": "bad guy",
       "hint": "Pop, années 2010",
-      "duration": 206
+      "duration": 206,
+      "loudness": 0.1
     },
     {
       "id": "9f1cddc1-e560-4d50-9af5-23eaa36ebd6a",
@@ -322,7 +356,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=H5v3kku4y6Q",
       "answer": "As It Was",
       "hint": "Pop, années 2020",
-      "duration": 166
+      "duration": 166,
+      "loudness": 7.8
     },
     {
       "id": "c427dee9-a1c3-42e0-a747-44ca6f87cd16",
@@ -331,7 +366,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Ntn1-SocNiY",
       "answer": "Waka Waka",
       "hint": "Coupe du monde 2010",
-      "duration": 200
+      "duration": 200,
+      "loudness": 2.5
     },
     {
       "id": "2b5e71bd-006b-4acb-ac52-77ccd83b1793",
@@ -340,7 +376,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=AzaTyxMduH4",
       "answer": "Pour que tu m'aimes encore",
       "hint": "Variété française, années 90",
-      "duration": 251
+      "duration": 251,
+      "loudness": 2
     },
     {
       "id": "d10c82c0-1c50-4ae3-b30d-6d4e3ed4dccf",
@@ -350,7 +387,8 @@
       "answer": "Désenchantée",
       "hint": "Pop française, années 90",
       "duration": 613,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": -8.5
     },
     {
       "id": "82e0de53-ea84-4974-87f4-fc121e2fc826",
@@ -359,7 +397,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=0TFNGRYMz1U",
       "answer": "Je veux",
       "hint": "Chanson française, années 2010",
-      "duration": 217
+      "duration": 217,
+      "loudness": 4.8
     },
     {
       "id": "74fd5126-9dda-45e2-905f-8b4d62cc2c6f",
@@ -368,7 +407,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=uSD4vsh1zDA",
       "answer": "I Gotta Feeling",
       "hint": "Pop, années 2000",
-      "duration": 292
+      "duration": 292,
+      "loudness": 4
     },
     {
       "id": "36b5f65e-ebd2-415d-8319-e1e5a803e6dc",
@@ -377,7 +417,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=KQ6zr6kCPj8",
       "answer": "Party Rock Anthem",
       "hint": "Électro, années 2010",
-      "duration": 376
+      "duration": 376,
+      "loudness": 0.2
     },
     {
       "id": "0aba79c2-8011-4155-98a2-1a21a88f03e3",
@@ -389,7 +430,8 @@
       "aliases": [
         "YMCA"
       ],
-      "duration": 242
+      "duration": 242,
+      "loudness": -10.2
     },
     {
       "id": "94a25145-e7f1-4789-844a-5144692d1012",
@@ -398,7 +440,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=LOZuxwVk7TU",
       "answer": "Toxic",
       "hint": "Pop, années 2000",
-      "duration": 212
+      "duration": 212,
+      "loudness": 1.4
     },
     {
       "id": "0846339e-6c87-4bd1-9c0c-a6e1ce0d9921",
@@ -407,7 +450,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=K5KAc5CoCuk",
       "answer": "Dernière danse",
       "hint": "Pop française, années 2010",
-      "duration": 215
+      "duration": 215,
+      "loudness": -0.2
     },
     {
       "id": "75655da8-40ac-453f-abb0-1a84bb440a25",
@@ -416,7 +460,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=4NRXx6U8ABQ",
       "answer": "Blinding Lights",
       "hint": "Synthpop, années 2010",
-      "duration": 263
+      "duration": 263,
+      "loudness": 3.4
     },
     {
       "id": "90d1ab94-7368-4009-b425-ebd0bc357b3a",
@@ -425,7 +470,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CvBfHwUxHIk",
       "answer": "Umbrella",
       "hint": "R&B, années 2000",
-      "duration": 255
+      "duration": 255,
+      "loudness": 5.3
     },
     {
       "id": "d847c486-7cd8-4275-b7a4-03b679f3cdb9",
@@ -433,7 +479,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=iPGgnzc34tY",
       "answer": "Djadja",
-      "hint": "Pop urbaine française, années 2010"
+      "hint": "Pop urbaine française, années 2010",
+      "loudness": 1.2
     },
     {
       "id": "fb1fce4e-0334-4423-93f2-7336b29daec0",
@@ -444,7 +491,8 @@
       "hint": "Rock, années 70",
       "duration": 211,
       "still": true,
-      "startTime": 5
+      "startTime": 5,
+      "loudness": 2.8
     },
     {
       "id": "4a434e8a-eb77-4949-9053-54503a4927d0",
@@ -454,7 +502,8 @@
       "answer": "Seven Nation Army",
       "hint": "Rock, années 2000",
       "duration": 238,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": 2
     },
     {
       "id": "15358b07-5b3a-4989-a5d2-7a0ce4fc6ba9",
@@ -463,7 +512,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=gGdGFtwCNBE",
       "answer": "Mr. Brightside",
       "hint": "Rock, années 2000",
-      "duration": 228
+      "duration": 228,
+      "loudness": 8.2
     },
     {
       "id": "70e84a8c-ff0d-4055-bf10-5ba23afcf9a2",
@@ -472,7 +522,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=PWgvGjAhvIw",
       "answer": "Hey Ya!",
       "hint": "Hip-hop, années 2000",
-      "duration": 304
+      "duration": 304,
+      "loudness": -2.1
     },
     {
       "id": "5421f884-0e43-4557-93d7-61715037f177",
@@ -482,7 +533,8 @@
       "answer": "Livin' on a Prayer",
       "hint": "Rock, années 80",
       "duration": 249,
-      "startTime": 5
+      "startTime": 5,
+      "loudness": 6.8
     },
     {
       "id": "4f059b03-0e3e-4a2e-b9ab-db719c386a3b",
@@ -492,7 +544,8 @@
       "answer": "Wonderwall",
       "hint": "Britpop, années 90",
       "duration": 279,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": 2.1
     },
     {
       "id": "92074432-3883-4ea9-8ecb-fa3fa1884ce7",
@@ -501,7 +554,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=rk7ITikbhs4",
       "answer": "Rasputin",
       "hint": "Disco, années 70",
-      "duration": 259
+      "duration": 259,
+      "loudness": 1.5
     },
     {
       "id": "320a67a2-20f5-4bd5-b4e8-976f26a96806",
@@ -511,7 +565,8 @@
       "answer": "Get Lucky",
       "hint": "Funk, années 2010",
       "duration": 249,
-      "still": true
+      "still": true,
+      "loudness": 3.5
     },
     {
       "id": "59a53a67-2968-4d35-9b42-7bda197be27e",
@@ -520,7 +575,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=6dYWe1c3OyU",
       "answer": "I Will Survive",
       "hint": "Disco, années 70",
-      "duration": 194
+      "duration": 194,
+      "loudness": -3.4
     },
     {
       "id": "bf860d8d-748c-4521-b790-3f08a0a3ea8f",
@@ -529,7 +585,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=09839DpTctU",
       "answer": "Hotel California",
       "hint": "Rock, années 70",
-      "duration": 405
+      "duration": 405,
+      "loudness": 3.7
     },
     {
       "id": "631e1a8f-587b-4410-b4ab-69a9e913de90",
@@ -538,7 +595,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Gs069dndIYk",
       "answer": "September",
       "hint": "Funk, années 70",
-      "duration": 215
+      "duration": 215,
+      "loudness": -3.1
     },
     {
       "id": "7538b92a-30b7-4074-8ce7-cd9cf24a618a",
@@ -547,7 +605,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=rYEDA3JcQqw",
       "answer": "Rolling in the Deep",
       "hint": "Soul, années 2010",
-      "duration": 234
+      "duration": 234,
+      "loudness": -2.8
     },
     {
       "id": "cc603580-32e0-4e20-aa78-2503d291415f",
@@ -556,7 +615,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=fWNaR-rxAic",
       "answer": "Call Me Maybe",
       "hint": "Pop, années 2010",
-      "duration": 199
+      "duration": 199,
+      "loudness": -1.1
     },
     {
       "id": "b5034ba0-d2a5-4b6e-bba3-bf259ed9786d",
@@ -565,7 +625,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=zWaymcVmJ-A",
       "answer": "Macarena",
       "hint": "Danse de l'été, années 90",
-      "duration": 222
+      "duration": 222,
+      "loudness": -0.1
     },
     {
       "id": "eefc2710-9ad8-4744-a306-1042ff56dcfd",
@@ -574,7 +635,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=gJLIiF15wjQ",
       "answer": "Wannabe",
       "hint": "Pop, années 90",
-      "duration": 236
+      "duration": 236,
+      "loudness": 3
     },
     {
       "id": "14e46f37-dcdd-489a-95bb-b1432bbb5931",
@@ -583,7 +645,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ZyhrYis509A",
       "answer": "Barbie Girl",
       "hint": "Eurodance, années 90",
-      "duration": 201
+      "duration": 201,
+      "loudness": 6.1
     },
     {
       "id": "089a745e-85c2-4662-8998-9b2492f81553",
@@ -592,7 +655,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=6Ejga4kJUts",
       "answer": "Zombie",
       "hint": "Rock, années 90",
-      "duration": 307
+      "duration": 307,
+      "loudness": 4.2
     },
     {
       "id": "a1627737-7c3c-4327-8afe-f5cc1137ff93",
@@ -601,7 +665,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=G7KNmW9a75Y",
       "answer": "Flowers",
       "hint": "Pop, années 2020",
-      "duration": 202
+      "duration": 202,
+      "loudness": 6.7
     },
     {
       "id": "3f3eb047-9bf6-4283-a111-5c16cde145cc",
@@ -610,7 +675,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=p47fEXGabaY",
       "answer": "Livin' la Vida Loca",
       "hint": "Pop latino, années 90",
-      "duration": 223
+      "duration": 223,
+      "loudness": 1.6
     },
     {
       "id": "b53c140b-6c4a-4c51-9a7c-30c79ed9c0c9",
@@ -620,7 +686,8 @@
       "answer": "L'Aventurier",
       "hint": "Rock français, années 80",
       "duration": 233,
-      "startTime": 5
+      "startTime": 5,
+      "loudness": 0
     },
     {
       "id": "83128d90-7ddf-4c5a-bc6f-7b581b3a930d",
@@ -632,7 +699,8 @@
       "aliases": [
         "Moi Lolita"
       ],
-      "duration": 286
+      "duration": 286,
+      "loudness": -5.1
     },
     {
       "id": "3af66287-ed1f-4b82-9004-66634fe4ddfe",
@@ -642,7 +710,8 @@
       "answer": "Aïcha",
       "hint": "Raï, années 90",
       "duration": 259,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": 2.1
     },
     {
       "id": "df9b76c9-5c02-4020-98a5-a70b14247739",
@@ -652,7 +721,8 @@
       "answer": "La Grenade",
       "hint": "Pop française, années 2010",
       "duration": 195,
-      "startTime": 4
+      "startTime": 4,
+      "loudness": 2.3
     },
     {
       "id": "00155bd2-6949-48ae-bd99-7a7c9471bf48",
@@ -661,7 +731,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=FndmvPkI1Ms",
       "answer": "Andalouse",
       "hint": "Pop gitane, années 2010",
-      "duration": 203
+      "duration": 203,
+      "loudness": 3.4
     },
     {
       "id": "349454a4-7a38-4be4-bd67-4407256aa2dc",
@@ -670,7 +741,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=rMltoD1jCGI",
       "answer": "Bella",
       "hint": "Pop urbaine française, années 2010",
-      "duration": 282
+      "duration": 282,
+      "loudness": 6.4
     },
     {
       "id": "427536ed-7f4b-4146-9fb2-1048c975c95a",
@@ -682,7 +754,8 @@
       "aliases": [
         "Aux Champs-Élysées"
       ],
-      "duration": 165
+      "duration": 165,
+      "loudness": 0.7
     },
     {
       "id": "18aa1e62-c18b-494d-be02-662f2a22fd80",
@@ -691,7 +764,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=aW3e2knvaE0",
       "answer": "Le Sud",
       "hint": "Chanson française, années 70",
-      "duration": 276
+      "duration": 276,
+      "loudness": 3.8
     },
     {
       "id": "180dc017-b724-443f-af70-2fa396823fad",
@@ -700,7 +774,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=-TkrMyXYbik",
       "answer": "Je te promets",
       "hint": "Rock français, années 80",
-      "duration": 206
+      "duration": 206,
+      "loudness": 1.9
     },
     {
       "id": "50a2c079-5dfc-4809-a212-db12bafbadd7",
@@ -709,7 +784,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=8AF-Sm8d8yk",
       "answer": "Dommage",
       "hint": "Rap français, années 2010",
-      "duration": 203
+      "duration": 203,
+      "loudness": 2.1
     },
     {
       "id": "cdf7e05a-4509-4e7d-b9fa-b74b43480b44",
@@ -718,7 +794,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CAMWdvo71ls",
       "answer": "Tous les mêmes",
       "hint": "Électro belge, années 2010",
-      "duration": 217
+      "duration": 217,
+      "loudness": -0.4
     },
     {
       "id": "828aa127-e649-42e4-ac5a-d6afff5661f7",
@@ -727,7 +804,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=S_xH7noaqTA",
       "answer": "Formidable",
       "hint": "Électro belge, années 2010",
-      "duration": 293
+      "duration": 293,
+      "loudness": 3.8
     },
     {
       "id": "775b6632-6c60-4281-aa9f-a8cddb503c2b",
@@ -736,7 +814,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Fy1xQSiLx8U",
       "answer": "Tout oublier",
       "hint": "Pop française, années 2010",
-      "duration": 217
+      "duration": 217,
+      "loudness": 5
     },
     {
       "id": "ba83600c-00d7-4aa2-85cb-e89f83dc891f",
@@ -745,7 +824,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=_bPa-VG0AWo",
       "answer": "Pookie",
       "hint": "Pop urbaine française, années 2010",
-      "duration": 182
+      "duration": 182,
+      "loudness": 4.8
     },
     {
       "id": "15fb3578-ce7a-4f8a-98bf-f53a2aec4a25",
@@ -754,7 +834,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=4bPGxLxogvw",
       "answer": "Sapés comme jamais",
       "hint": "Rap français, années 2010",
-      "duration": 205
+      "duration": 205,
+      "loudness": 5.1
     },
     {
       "id": "894c5050-274b-4cef-b2a5-9a89a02c9b3f",
@@ -766,7 +847,8 @@
       "aliases": [
         "Est ce que tu m'aimes"
       ],
-      "duration": 242
+      "duration": 242,
+      "loudness": 4.9
     },
     {
       "id": "c27572f5-4c42-47ea-8adf-a8d7d248ff41",
@@ -775,7 +857,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=l9fX2JmtFII",
       "answer": "Comme des enfants",
       "hint": "Pop québécoise, années 2000",
-      "duration": 166
+      "duration": 166,
+      "loudness": 2.9
     },
     {
       "id": "900187eb-f296-4e1e-bc82-5a0c38c82071",
@@ -787,7 +870,8 @@
       "aliases": [
         "Tilted"
       ],
-      "duration": 237
+      "duration": 237,
+      "loudness": 3.4
     },
     {
       "id": "70a91a58-cab6-402e-9258-b8a8cad93d35",
@@ -799,7 +883,8 @@
       "aliases": [
         "Femme Like You"
       ],
-      "duration": 236
+      "duration": 236,
+      "loudness": 5.4
     },
     {
       "id": "3d0e2c8b-2c9d-409e-83f3-8cbce6cf1d2a",
@@ -808,7 +893,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Ulay2FvUEd8",
       "answer": "Joe le taxi",
       "hint": "Pop française, années 80",
-      "duration": 236
+      "duration": 236,
+      "loudness": 3.5
     },
     {
       "id": "3a386cce-e778-4911-9288-cb124dfb2681",
@@ -817,7 +903,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=4y4D-evzDTo",
       "answer": "Tomber la chemise",
       "hint": "Rock français, années 90",
-      "duration": 262
+      "duration": 262,
+      "loudness": 3.4
     },
     {
       "id": "1270fc2e-9046-4f81-8e03-e74605931b18",
@@ -826,7 +913,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=80hMEKlLVgQ",
       "answer": "La Tribu de Dana",
       "hint": "Folk celtique, années 90",
-      "duration": 226
+      "duration": 226,
+      "loudness": 4.9
     },
     {
       "id": "5e18bb85-26ee-4e38-a4ab-de10a803f6f2",
@@ -835,7 +923,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=D38EUIll1pM",
       "answer": "Ma philosophie",
       "hint": "R&B français, années 2000",
-      "duration": 181
+      "duration": 181,
+      "loudness": -0.1
     },
     {
       "id": "6f895f8a-f05e-4639-9dcd-3103bf4be5d5",
@@ -844,7 +933,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=WRHZoMq3TXc",
       "answer": "Je l'aime à mourir",
       "hint": "Chanson française, années 70",
-      "duration": 164
+      "duration": 164,
+      "loudness": -7.8
     },
     {
       "id": "88c93f97-9797-4538-b35a-ce5317b0edc6",
@@ -857,7 +947,8 @@
         "Ella elle l'a"
       ],
       "duration": 291,
-      "still": true
+      "still": true,
+      "loudness": 4
     },
     {
       "id": "31b1c383-0649-4c91-9e09-4b15faa3aa9c",
@@ -866,7 +957,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=kjVeown7umM",
       "answer": "Les Démons de minuit",
       "hint": "Pop française, années 80",
-      "duration": 224
+      "duration": 224,
+      "loudness": -3.2
     },
     {
       "id": "7a96db33-5ffc-4250-913a-c2119ced285e",
@@ -875,7 +967,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=s3O1Xro7oAI",
       "answer": "Allumer le feu",
       "hint": "Rock français, années 90",
-      "duration": 259
+      "duration": 259,
+      "loudness": 1.8
     },
     {
       "id": "b4eb0a0e-ba65-47cc-8c92-7e3ec77a253c",
@@ -884,7 +977,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=V_SNDGwwGFM",
       "answer": "Foule sentimentale",
       "hint": "Chanson française, années 90",
-      "duration": 312
+      "duration": 312,
+      "loudness": -2.8
     },
     {
       "id": "f5e2bec1-48b5-4f4b-92e2-0777a904f5a9",
@@ -893,7 +987,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=xqnZPHo6qx4",
       "answer": "Un autre monde",
       "hint": "Rock français, années 80",
-      "duration": 274
+      "duration": 274,
+      "loudness": 3.6
     },
     {
       "id": "669a89bc-ff16-4efa-ae5e-8f00c34a9869",
@@ -902,7 +997,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=KAOmC5qT02w",
       "answer": "J'ai demandé à la lune",
       "hint": "Rock français, années 2000",
-      "duration": 210
+      "duration": 210,
+      "loudness": 2.8
     },
     {
       "id": "38016be0-40a4-4493-97b8-b40ca93a19df",
@@ -911,7 +1007,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=a2_ss9y-VjE",
       "answer": "Sous le vent",
       "hint": "Duo, années 2000",
-      "duration": 228
+      "duration": 228,
+      "loudness": 4.2
     },
     {
       "id": "05aa8fad-0e37-4d35-92cf-4208f0b8d4ea",
@@ -920,7 +1017,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ZRaOzXS1slI",
       "answer": "Alexandrie Alexandra",
       "hint": "Disco française, années 70",
-      "duration": 262
+      "duration": 262,
+      "loudness": 6.6
     },
     {
       "id": "ad7fdd67-7b39-4a45-b655-909b0e0c4d3c",
@@ -929,7 +1027,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=HXdP15Ubu6M",
       "answer": "Le Chanteur",
       "hint": "Variété française, années 70",
-      "duration": 234
+      "duration": 234,
+      "loudness": 4.1
     },
     {
       "id": "42c8864b-49e3-49f3-a1b8-e865fe1f8f2c",
@@ -938,7 +1037,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=O4ACXQxCgc8",
       "answer": "L'Aziza",
       "hint": "Variété française, années 80",
-      "duration": 271
+      "duration": 271,
+      "loudness": 2.3
     },
     {
       "id": "8705b235-028e-4d1f-89d0-42f3ee0ffaa4",
@@ -947,7 +1047,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=-boDeijWuOY",
       "answer": "Quand la musique est bonne",
       "hint": "Variété française, années 80",
-      "duration": 218
+      "duration": 218,
+      "loudness": 3.8
     },
     {
       "id": "941b444e-2e7c-439f-aea9-ec90e5f13c42",
@@ -956,7 +1057,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=oltptNDHocw",
       "answer": "Envole-moi",
       "hint": "Variété française, années 80",
-      "duration": 218
+      "duration": 218,
+      "loudness": 7.6
     },
     {
       "id": "52843c85-23b4-4a1f-88c5-7d0dbfe0e689",
@@ -965,7 +1067,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=493R05ifNsI",
       "answer": "Je te donne",
       "hint": "Variété française, années 80",
-      "duration": 239
+      "duration": 239,
+      "loudness": 4.1
     },
     {
       "id": "5f0a9298-6ffa-4067-9904-7b8c563d896f",
@@ -974,7 +1077,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=VV5oVYVGfNc",
       "answer": "On écrit sur les murs",
       "hint": "Chorale d'enfants, années 2010",
-      "duration": 179
+      "duration": 179,
+      "loudness": 5.5
     },
     {
       "id": "309d78f9-df85-4d52-ade4-f28c3ea8990e",
@@ -983,7 +1087,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=vtNJMAyeP0s",
       "answer": "Tourner dans le vide",
       "hint": "Pop française, années 2010",
-      "duration": 251
+      "duration": 251,
+      "loudness": 1.1
     },
     {
       "id": "eda481d8-d729-4754-8f96-244b56795b2b",
@@ -992,7 +1097,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=SnG9XBDZCms",
       "answer": "Elle me contrôle",
       "hint": "Pop française, années 2000",
-      "duration": 226
+      "duration": 226,
+      "loudness": 5.9
     },
     {
       "id": "a2e6ad43-fc6b-4899-b57f-cb968a2cde03",
@@ -1001,7 +1107,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Wz86pFtHZqI",
       "answer": "Ça va ça vient",
       "hint": "Duo français, années 2010",
-      "duration": 213
+      "duration": 213,
+      "loudness": 2.8
     },
     {
       "id": "996524aa-2306-44d9-a4fc-bfe6d4643fbc",
@@ -1010,7 +1117,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=37StRy0LEbI",
       "answer": "La Pluie",
       "hint": "Rap français, années 2010",
-      "duration": 177
+      "duration": 177,
+      "loudness": 5.4
     },
     {
       "id": "169b95f8-8681-4ba6-b1bc-e731ce456cf6",
@@ -1019,7 +1127,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=dq6G2YWoRqA",
       "answer": "Tout va bien",
       "hint": "Rap français, années 2010",
-      "duration": 158
+      "duration": 158,
+      "loudness": 5.4
     },
     {
       "id": "a08a6a5d-ac9a-44b0-8a94-358422d0c2cb",
@@ -1028,7 +1137,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=2bjk26RwjyU",
       "answer": "Basique",
       "hint": "Rap français, années 2010",
-      "duration": 163
+      "duration": 163,
+      "loudness": 6.6
     },
     {
       "id": "4402e608-641f-4fab-86d4-f8ad110c07d1",
@@ -1037,7 +1147,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=eLYyCFuPCX8",
       "answer": "Je m'en vais",
       "hint": "Pop française, années 2010",
-      "duration": 194
+      "duration": 194,
+      "loudness": 3
     },
     {
       "id": "7c7b0c31-595a-4c36-aaf4-9a68bc7b46b3",
@@ -1046,7 +1157,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=nBI0bDH8W28",
       "answer": "Pas là",
       "hint": "Pop française, années 2010",
-      "duration": 217
+      "duration": 217,
+      "loudness": 5.5
     },
     {
       "id": "8d21ac1b-701b-47d2-83f3-8ff38e0ce611",
@@ -1055,7 +1167,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=PI9yKr39vGI",
       "answer": "Fous ta cagoule",
       "hint": "Parodie, années 2000",
-      "duration": 239
+      "duration": 239,
+      "loudness": 5.6
     },
     {
       "id": "91399739-88d4-40b2-b21c-872207e5cfff",
@@ -1064,7 +1177,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=oRVivXC83hA",
       "answer": "DJ",
       "hint": "Rap français, années 2000",
-      "duration": 212
+      "duration": 212,
+      "loudness": -2.2
     },
     {
       "id": "164c88b9-8d28-45da-b52e-ed0e480d6cf5",
@@ -1073,7 +1187,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=OC2R5fvJsxo",
       "answer": "La Boulette",
       "hint": "Rap français, années 2000",
-      "duration": 219
+      "duration": 219,
+      "loudness": -2.6
     },
     {
       "id": "c94f7ce7-b583-496b-9912-a36f3c4978a4",
@@ -1082,7 +1197,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=7ceNf9qJjgc",
       "answer": "Je danse le mia",
       "hint": "Rap français, années 90",
-      "duration": 241
+      "duration": 241,
+      "loudness": 1.7
     },
     {
       "id": "e3e38cb8-a229-4634-b84c-b24c59fdd784",
@@ -1091,7 +1207,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=INuD2D7R8bk",
       "answer": "Petit frère",
       "hint": "Rap français, années 90",
-      "duration": 284
+      "duration": 284,
+      "loudness": 4.1
     },
     {
       "id": "e3cc459a-069b-4b04-b6d3-0dfafa6f7b1d",
@@ -1100,7 +1217,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=iOxzG3jjFkY",
       "answer": "Ego",
       "hint": "Électro, années 2010",
-      "duration": 204
+      "duration": 204,
+      "loudness": 5.8
     },
     {
       "id": "5c6b8f3a-a3ea-4b8e-9549-cee3185d9a67",
@@ -1109,7 +1227,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=QzoBB9NO9Dc",
       "answer": "Pour ceux",
       "hint": "Rap français, années 2000",
-      "duration": 383
+      "duration": 383,
+      "loudness": 1.6
     },
     {
       "id": "3f04c9ca-e433-4d33-b4f6-dfc5aab28675",
@@ -1118,7 +1237,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=bSi8w6xJwVc",
       "answer": "Jolie nana",
       "hint": "Pop urbaine française, années 2010",
-      "duration": 418
+      "duration": 418,
+      "loudness": 4.1
     },
     {
       "id": "341b4b3c-e914-4de8-b451-9dd917ff9f69",
@@ -1127,7 +1247,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=UKftOH54iNU",
       "answer": "Carmen",
       "hint": "Électro belge, années 2010",
-      "duration": 217
+      "duration": 217,
+      "loudness": -3.5
     },
     {
       "id": "00ef9370-256e-45e4-a348-ea5cc42d6def",
@@ -1136,7 +1257,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=P3QS83ubhHE",
       "answer": "Santé",
       "hint": "Électro belge, années 2020",
-      "duration": 205
+      "duration": 205,
+      "loudness": 1.6
     },
     {
       "id": "17e5e3c5-e791-4955-a4aa-84ba4b7238d7",
@@ -1145,7 +1267,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=pjJ2w1FX_Wg",
       "answer": "Bim Bam toi",
       "hint": "Pop française, années 2010",
-      "duration": 172
+      "duration": 172,
+      "loudness": 1.6
     },
     {
       "id": "bc73c507-a3b0-4b7c-a650-44334d2119f7",
@@ -1154,7 +1277,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=UR1GZrzizXM",
       "answer": "La Lettre",
       "hint": "Chanson française, années 2000",
-      "duration": 194
+      "duration": 194,
+      "loudness": 4.2
     },
     {
       "id": "0b3a2277-26a9-4235-8fbe-190883af294b",
@@ -1163,7 +1287,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=-uNZWO7Tc04",
       "answer": "Tes yeux noirs",
       "hint": "Rock français, années 80",
-      "duration": 263
+      "duration": 263,
+      "loudness": -1.2
     },
     {
       "id": "7880fbf4-7d4f-4820-87e8-f153adcb4a80",
@@ -1172,7 +1297,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=PA3P1-aSvKQ",
       "answer": "Les Sardines",
       "hint": "Chanson festive, années 2000",
-      "duration": 235
+      "duration": 235,
+      "loudness": 6.3
     },
     {
       "id": "0e00bb65-4e51-46da-9b26-9bda4229ce4a",
@@ -1181,7 +1307,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=oRdxUFDoQe0",
       "answer": "Beat It",
       "hint": "Pop, années 80",
-      "duration": 299
+      "duration": 299,
+      "loudness": 5.3
     },
     {
       "id": "ea83a620-518d-4de6-b1e8-098e24fe0330",
@@ -1190,7 +1317,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=h_D3VFfhvs4",
       "answer": "Smooth Criminal",
       "hint": "Pop, années 80",
-      "duration": 566
+      "duration": 566,
+      "loudness": 2.1
     },
     {
       "id": "7893a643-fed8-4d6f-b89e-cde3d7ad2fb1",
@@ -1199,7 +1327,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=EDwb9jOVRtU",
       "answer": "Hung Up",
       "hint": "Pop, années 2000",
-      "duration": 334
+      "duration": 334,
+      "loudness": -3.9
     },
     {
       "id": "e6bfbd46-54d2-4c84-bef2-913672b29aee",
@@ -1208,7 +1337,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=GuJQSAiODqI",
       "answer": "Vogue",
       "hint": "Pop, années 90",
-      "duration": 293
+      "duration": 293,
+      "loudness": -5.2
     },
     {
       "id": "103abc15-769c-4b14-bbba-888f1cf76b92",
@@ -1217,7 +1347,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ViwtNLUqkMY",
       "answer": "Crazy in Love",
       "hint": "R&B, années 2000",
-      "duration": 237
+      "duration": 237,
+      "loudness": 1.9
     },
     {
       "id": "90dacacd-af0e-4957-81ac-f9848f4dc4cf",
@@ -1226,7 +1357,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=bnVUHWCynig",
       "answer": "Halo",
       "hint": "R&B, années 2000",
-      "duration": 225
+      "duration": 225,
+      "loudness": 3.9
     },
     {
       "id": "954a7ec4-9b50-4abb-be2e-d4952dcbc9e9",
@@ -1235,7 +1367,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=KUmZp8pR1uc",
       "answer": "Rehab",
       "hint": "Soul, années 2000",
-      "duration": 213
+      "duration": 213,
+      "loudness": 6.6
     },
     {
       "id": "a80e1c03-5d06-414c-9c94-3e53ca896047",
@@ -1244,7 +1377,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=DUT5rEU6pqM",
       "answer": "Hips Don't Lie",
       "hint": "Pop latino, années 2000",
-      "duration": 218
+      "duration": 218,
+      "loudness": 1.3
     },
     {
       "id": "2d4d2780-3ef3-4f19-af1d-ce761df04beb",
@@ -1253,7 +1387,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=bixuI_GV5I0",
       "answer": "Valerie",
       "hint": "Soul, années 2000",
-      "duration": 281
+      "duration": 281,
+      "loudness": -9.5
     },
     {
       "id": "debd0fb2-abe3-4077-b944-8c4c32a183e7",
@@ -1262,7 +1397,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=weRHyjj34ZE",
       "answer": "Whenever, Wherever",
       "hint": "Pop latino, années 2000",
-      "duration": 196
+      "duration": 196,
+      "loudness": 3.2
     },
     {
       "id": "347cd0be-f9f7-4966-813f-bace986581e3",
@@ -1274,7 +1410,8 @@
       "aliases": [
         "Oops I Did It Again"
       ],
-      "duration": 252
+      "duration": 252,
+      "loudness": 0.8
     },
     {
       "id": "46cdf30e-404e-4fc3-b864-8b309a565779",
@@ -1283,7 +1420,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=bESGLojNYSo",
       "answer": "Poker Face",
       "hint": "Pop, années 2000",
-      "duration": 214
+      "duration": 214,
+      "loudness": 6.3
     },
     {
       "id": "0c7dab3c-e1a2-4f15-9bb4-7d801ae7d337",
@@ -1292,7 +1430,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=nfWlot6h_JM",
       "answer": "Shake It Off",
       "hint": "Pop, années 2010",
-      "duration": 242
+      "duration": 242,
+      "loudness": 5.9
     },
     {
       "id": "7c866daf-cb90-4731-81ab-98bacbe1b7df",
@@ -1301,7 +1440,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=8xg3vE8Ie_E",
       "answer": "Love Story",
       "hint": "Country pop, années 2000",
-      "duration": 237
+      "duration": 237,
+      "loudness": -12.2
     },
     {
       "id": "7bd953d7-b683-490f-ad5b-3eb203437e2a",
@@ -1310,7 +1450,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=b1kbLwvqugk",
       "answer": "Anti-Hero",
       "hint": "Pop, années 2020",
-      "duration": 309
+      "duration": 309,
+      "loudness": -1.2
     },
     {
       "id": "2862a68b-5714-4610-914a-71221b300ab2",
@@ -1319,7 +1460,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=QGJuMBdaqIw",
       "answer": "Firework",
       "hint": "Pop, années 2010",
-      "duration": 233
+      "duration": 233,
+      "loudness": 4.8
     },
     {
       "id": "b6b41c37-3e84-4053-bfaf-669ad30b4288",
@@ -1328,7 +1470,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CevxZvSJLk8",
       "answer": "Roar",
       "hint": "Pop, années 2010",
-      "duration": 269
+      "duration": 269,
+      "loudness": -1.3
     },
     {
       "id": "2c97e7ac-168d-4c75-be51-f881a70c5b10",
@@ -1337,7 +1480,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=k2qgadSvNyU",
       "answer": "New Rules",
       "hint": "Pop, années 2010",
-      "duration": 224
+      "duration": 224,
+      "loudness": 5.9
     },
     {
       "id": "be147300-eea2-43c5-9bb8-8abbb41f938c",
@@ -1346,7 +1490,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=34Na4j8AVgA",
       "answer": "Starboy",
       "hint": "R&B, années 2010",
-      "duration": 273
+      "duration": 273,
+      "loudness": 5.6
     },
     {
       "id": "9bf6e56f-e427-48fb-8653-32d7371eb09a",
@@ -1355,7 +1500,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=TUVcZfQe-Kw",
       "answer": "Levitating",
       "hint": "Pop, années 2020",
-      "duration": 230
+      "duration": 230,
+      "loudness": 6.8
     },
     {
       "id": "4b51ecd9-af00-474f-bc0d-0352171058f1",
@@ -1364,7 +1510,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=fRh_vgS2dFE",
       "answer": "Sorry",
       "hint": "Pop, années 2010",
-      "duration": 205
+      "duration": 205,
+      "loudness": 5.9
     },
     {
       "id": "52a01506-8f63-405f-8427-eadf6531fc59",
@@ -1373,7 +1520,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=KEI4qSrkPAs",
       "answer": "Can't Feel My Face",
       "hint": "Pop, années 2010",
-      "duration": 218
+      "duration": 218,
+      "loudness": 4.5
     },
     {
       "id": "f350d0be-ad66-49b5-a7fe-15a3733182ed",
@@ -1382,7 +1530,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=kffacxfA7G4",
       "answer": "Baby",
       "hint": "Pop, années 2010",
-      "duration": 219
+      "duration": 219,
+      "loudness": 5.2
     },
     {
       "id": "f77ad5ab-8ca3-4448-b7f5-09188a2e9aea",
@@ -1391,7 +1540,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=E07s5ZYygMg",
       "answer": "Watermelon Sugar",
       "hint": "Pop, années 2010",
-      "duration": 189
+      "duration": 189,
+      "loudness": 6.2
     },
     {
       "id": "b2a15367-c4dd-4b9d-85f1-a94e006b2251",
@@ -1400,7 +1550,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=hLQl3WQQoQ0",
       "answer": "Someone Like You",
       "hint": "Ballade, années 2010",
-      "duration": 285
+      "duration": 285,
+      "loudness": 3
     },
     {
       "id": "fc2210b4-e7d0-43b3-81f2-d7b0250e7425",
@@ -1409,7 +1560,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=2vjPBrBU-TM",
       "answer": "Chandelier",
       "hint": "Pop, années 2010",
-      "duration": 231
+      "duration": 231,
+      "loudness": 7.8
     },
     {
       "id": "8c2e337d-1c4f-4d32-9959-6105cc3a4b96",
@@ -1418,7 +1570,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=JRfuAukYTKg",
       "answer": "Titanium",
       "hint": "Électro, années 2010",
-      "duration": 245
+      "duration": 245,
+      "loudness": 7.2
     },
     {
       "id": "625b0334-8947-41e8-8b63-3dfd20734c13",
@@ -1427,7 +1580,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YqeW9_5kURI",
       "answer": "Lean On",
       "hint": "Électro, années 2010",
-      "duration": 179
+      "duration": 179,
+      "loudness": 5.9
     },
     {
       "id": "f346c155-882e-40f1-ac69-d9b366a15ffd",
@@ -1436,7 +1590,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=IPYTxAHeR_o",
       "answer": "Animals",
       "hint": "Électro, années 2010",
-      "duration": 187
+      "duration": 187,
+      "loudness": 5.9
     },
     {
       "id": "3c796a7c-ce1a-4f1f-a331-6a228ba0b593",
@@ -1445,7 +1600,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=_ovdm2yX4MA",
       "answer": "Levels",
       "hint": "Électro, années 2010",
-      "duration": 198
+      "duration": 198,
+      "loudness": 4.9
     },
     {
       "id": "e2b54bbe-db15-46a7-bd96-1f05d4b3d4d1",
@@ -1457,7 +1613,8 @@
       "aliases": [
         "Ddu Du Ddu Du"
       ],
-      "duration": 215
+      "duration": 215,
+      "loudness": 6.1
     },
     {
       "id": "85a6287f-be6c-45b6-8f0f-151e81c46c83",
@@ -1466,7 +1623,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ioNng23DkIM",
       "answer": "How You Like That",
       "hint": "K-pop, années 2020",
-      "duration": 183
+      "duration": 183,
+      "loudness": 5.7
     },
     {
       "id": "76d1be4d-ee77-4e07-8e00-4b66d4114bfe",
@@ -1479,7 +1637,8 @@
         "APT",
         "Apateu"
       ],
-      "duration": 173
+      "duration": 173,
+      "loudness": 6.4
     },
     {
       "id": "d3647f81-80e4-4b80-93c8-e5cb7a8392e7",
@@ -1488,7 +1647,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ICqWk9cl9Is",
       "answer": "Gee",
       "hint": "K-pop, années 2000",
-      "duration": 201
+      "duration": 201,
+      "loudness": 8.2
     },
     {
       "id": "c29a1ecf-2171-4d19-be1f-f0d5a069a4d0",
@@ -1497,7 +1657,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=n7ePZLn9_lQ",
       "answer": "Super Shy",
       "hint": "K-pop, années 2020",
-      "duration": 155
+      "duration": 155,
+      "loudness": 5.8
     },
     {
       "id": "0c606b85-2ba8-47f3-a695-63b13919c97b",
@@ -1506,7 +1667,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=rY0WxgSXdEE",
       "answer": "Another One Bites the Dust",
       "hint": "Rock, années 80",
-      "duration": 219
+      "duration": 219,
+      "loudness": 0.1
     },
     {
       "id": "ae0d702e-69d6-4d28-9c0d-0cb448ff0239",
@@ -1515,7 +1677,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=v2AC41dglnM",
       "answer": "Thunderstruck",
       "hint": "Hard rock, années 90",
-      "duration": 293
+      "duration": 293,
+      "loudness": 5.7
     },
     {
       "id": "9804c93c-f753-49b5-9ce8-1e3a6f43ceca",
@@ -1524,7 +1687,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CD-E-LDc384",
       "answer": "Enter Sandman",
       "hint": "Metal, années 90",
-      "duration": 331
+      "duration": 331,
+      "loudness": 5.8
     },
     {
       "id": "3df82559-0ffc-4522-a381-4cc68f4793cc",
@@ -1533,7 +1697,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=l482T0yNkeo",
       "answer": "Highway to Hell",
       "hint": "Hard rock, années 70",
-      "duration": 207
+      "duration": 207,
+      "loudness": 4.3
     },
     {
       "id": "046c7eea-21ef-4c00-b1e2-29f87b6d742f",
@@ -1542,7 +1707,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=tAGnKpE4NCI",
       "answer": "Nothing Else Matters",
       "hint": "Metal, années 90",
-      "duration": 386
+      "duration": 386,
+      "loudness": 0.9
     },
     {
       "id": "37dc1af2-67fc-44ba-9965-882ef99fcbec",
@@ -1551,7 +1717,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=VOgFZfRVaww",
       "answer": "Imagine",
       "hint": "Ballade, années 70",
-      "duration": 194
+      "duration": 194,
+      "loudness": -8.9
     },
     {
       "id": "5ec87ed2-bea4-4754-834b-0fa67518673f",
@@ -1560,7 +1727,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=eVTXPUF4Oz4",
       "answer": "In the End",
       "hint": "Nu metal, années 2000",
-      "duration": 218
+      "duration": 218,
+      "loudness": 6.5
     },
     {
       "id": "afb250d7-6a66-42cc-aefa-c565a605d1dc",
@@ -1569,7 +1737,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=kXYiU_JCYtU",
       "answer": "Numb",
       "hint": "Nu metal, années 2000",
-      "duration": 187
+      "duration": 187,
+      "loudness": 6.4
     },
     {
       "id": "0b347936-728e-4081-8dcf-12d734ed7a81",
@@ -1581,7 +1750,8 @@
       "aliases": [
         "Chop Suey"
       ],
-      "duration": 209
+      "duration": 209,
+      "loudness": 2.9
     },
     {
       "id": "edd585c5-84a2-46a6-a3b0-d8ab1964f467",
@@ -1590,7 +1760,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Soa3gO7tL-c",
       "answer": "Boulevard of Broken Dreams",
       "hint": "Punk rock, années 2000",
-      "duration": 288
+      "duration": 288,
+      "loudness": 2
     },
     {
       "id": "1199e964-eeb3-48c4-83f2-cdad53d77b4f",
@@ -1599,7 +1770,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=NUTGr5t3MoY",
       "answer": "Basket Case",
       "hint": "Punk rock, années 90",
-      "duration": 194
+      "duration": 194,
+      "loudness": 4.1
     },
     {
       "id": "c9940d45-4ab4-4fc0-927c-137e88491a44",
@@ -1608,7 +1780,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YlUKcNNmywk",
       "answer": "Californication",
       "hint": "Rock, années 90",
-      "duration": 321
+      "duration": 321,
+      "loudness": 6.9
     },
     {
       "id": "8fdd7d10-c174-43e5-ab5b-78465d39c754",
@@ -1617,7 +1790,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=8DyziWtkfBw",
       "answer": "Can't Stop",
       "hint": "Rock, années 2000",
-      "duration": 278
+      "duration": 278,
+      "loudness": 1.9
     },
     {
       "id": "c5b0ad3b-95de-4b0e-9aa7-2d3a19f14cea",
@@ -1626,7 +1800,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=RF0HhrwIwp0",
       "answer": "Sex on Fire",
       "hint": "Rock, années 2000",
-      "duration": 207
+      "duration": 207,
+      "loudness": 3.9
     },
     {
       "id": "5fbf3a27-6f58-4974-b09e-9bbf0909d242",
@@ -1635,7 +1810,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=RB-RcX5DS5A",
       "answer": "The Scientist",
       "hint": "Pop rock, années 2000",
-      "duration": 265
+      "duration": 265,
+      "loudness": 4.6
     },
     {
       "id": "1438769a-10bb-4ef9-9026-f35c1fedff09",
@@ -1644,7 +1820,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=yKNxeF4KMsY",
       "answer": "Yellow",
       "hint": "Pop rock, années 2000",
-      "duration": 272
+      "duration": 272,
+      "loudness": 5.7
     },
     {
       "id": "461b5962-37a4-4514-8fe0-d263b2b8f7a4",
@@ -1653,7 +1830,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ktvTqknDobU",
       "answer": "Radioactive",
       "hint": "Pop rock, années 2010",
-      "duration": 261
+      "duration": 261,
+      "loudness": -2.9
     },
     {
       "id": "a2ffe215-d924-437c-bb82-b749c249a314",
@@ -1665,7 +1843,8 @@
       "aliases": [
         "Feel Good Inc"
       ],
-      "duration": 255
+      "duration": 255,
+      "loudness": -4.2
     },
     {
       "id": "68434c3a-ee65-48f5-94cd-fbbd2e1f828b",
@@ -1674,7 +1853,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=1V_xRb0x9aw",
       "answer": "Clint Eastwood",
       "hint": "Hip-hop, années 2000",
-      "duration": 267
+      "duration": 267,
+      "loudness": -2.2
     },
     {
       "id": "868b0989-52a1-4c13-866b-ea3eae9f21b6",
@@ -1683,7 +1863,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=xFYQQPAOz7Y",
       "answer": "Lose Yourself",
       "hint": "Rap, années 2000",
-      "duration": 328
+      "duration": 328,
+      "loudness": -1.4
     },
     {
       "id": "dc73366a-89a6-46c1-b3e5-2efc37224982",
@@ -1692,7 +1873,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YVkUvmDQ3HY",
       "answer": "Without Me",
       "hint": "Rap, années 2000",
-      "duration": 298
+      "duration": 298,
+      "loudness": 2.9
     },
     {
       "id": "2b763461-5efc-448a-96cb-a13b73ee6007",
@@ -1701,7 +1883,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=eJO5HU_7_1w",
       "answer": "The Real Slim Shady",
       "hint": "Rap, années 2000",
-      "duration": 268
+      "duration": 268,
+      "loudness": 5.1
     },
     {
       "id": "3f7c0bcd-93b3-4a49-a469-2899c696e205",
@@ -1710,7 +1893,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=5qm8PH4xAss",
       "answer": "In Da Club",
       "hint": "Rap, années 2000",
-      "duration": 248
+      "duration": 248,
+      "loudness": -0.2
     },
     {
       "id": "00ca6d99-aefa-4242-9239-fcf783468c7a",
@@ -1722,7 +1906,8 @@
       "aliases": [
         "Humble"
       ],
-      "duration": 184
+      "duration": 184,
+      "loudness": 3.7
     },
     {
       "id": "0362f227-5cc9-47fa-9d95-2dac2e9b84cf",
@@ -1731,7 +1916,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=6vwNcNOTVzY",
       "answer": "Gold Digger",
       "hint": "Rap, années 2000",
-      "duration": 221
+      "duration": 221,
+      "loudness": -1.4
     },
     {
       "id": "6359c4ce-6af4-4e56-b9b4-0d04bcd71515",
@@ -1743,7 +1929,8 @@
       "aliases": [
         "Sicko Mode"
       ],
-      "duration": 323
+      "duration": 323,
+      "loudness": 5.6
     },
     {
       "id": "e69dee19-3da4-4832-8704-386be7b89542",
@@ -1752,7 +1939,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=r7qovpFAGrQ",
       "answer": "Old Town Road",
       "hint": "Country rap, années 2010",
-      "duration": 157
+      "duration": 157,
+      "loudness": 5.8
     },
     {
       "id": "5d7b8bbc-35da-4c18-8cde-e6ec9d76daad",
@@ -1761,7 +1949,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=uxpDa-c-4Mc",
       "answer": "Hotline Bling",
       "hint": "Rap, années 2010",
-      "duration": 296
+      "duration": 296,
+      "loudness": -0.9
     },
     {
       "id": "d09db3e3-f9b6-4e6b-bc85-526d7fe2a6dc",
@@ -1770,7 +1959,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=lWA2pjMjpBs",
       "answer": "Diamonds",
       "hint": "Pop, années 2010",
-      "duration": 283
+      "duration": 283,
+      "loudness": -0.8
     },
     {
       "id": "bc308197-14a7-45b1-8383-843d3ae4f3e5",
@@ -1779,7 +1969,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=tg00YEETFzg",
       "answer": "We Found Love",
       "hint": "Électro pop, années 2010",
-      "duration": 276
+      "duration": 276,
+      "loudness": -0.9
     },
     {
       "id": "a9b1b535-f2f2-445b-9dd0-aa4a075f54d3",
@@ -1791,7 +1982,8 @@
       "aliases": [
         "Gimme Gimme Gimme"
       ],
-      "duration": 196
+      "duration": 196,
+      "loudness": 5.1
     },
     {
       "id": "936bf2c5-af2b-4d33-99b3-6e6c9b7ace1e",
@@ -1803,7 +1995,8 @@
       "aliases": [
         "Staying Alive"
       ],
-      "duration": 250
+      "duration": 250,
+      "loudness": 5.3
     },
     {
       "id": "c7a83460-5f5a-472e-ab91-0c8d25a82e93",
@@ -1812,7 +2005,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=unfzfe8f9NI",
       "answer": "Mamma Mia",
       "hint": "Disco, années 70",
-      "duration": 210
+      "duration": 210,
+      "loudness": 4.6
     },
     {
       "id": "7557b3ba-3142-41db-8240-7c4f992a49f7",
@@ -1824,7 +2018,8 @@
       "aliases": [
         "Don't You Forget About Me"
       ],
-      "duration": 263
+      "duration": 263,
+      "loudness": 0
     },
     {
       "id": "382d29d5-81e8-43f0-8906-e84417609e81",
@@ -1833,7 +2028,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=XZVpR3Pk-r8",
       "answer": "Tainted Love",
       "hint": "Synthpop, années 80",
-      "duration": 181
+      "duration": 181,
+      "loudness": -4.2
     },
     {
       "id": "59758454-9514-47e0-bebe-bf61dcfde4fc",
@@ -1842,7 +2038,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=OMOGaugKpzs",
       "answer": "Every Breath You Take",
       "hint": "Rock, années 80",
-      "duration": 229
+      "duration": 229,
+      "loudness": 1.7
     },
     {
       "id": "7a1a72bb-2b79-4734-9c3e-1e80e6534955",
@@ -1854,7 +2051,8 @@
       "aliases": [
         "Final Countdown"
       ],
-      "duration": 296
+      "duration": 296,
+      "loudness": 0
     },
     {
       "id": "02ae9a50-20f4-496e-ba0f-95923afb1070",
@@ -1863,7 +2061,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=SwYN7mTi6HM",
       "answer": "Jump",
       "hint": "Hard rock, années 80",
-      "duration": 242
+      "duration": 242,
+      "loudness": 3.4
     },
     {
       "id": "fd2c9a63-dfc7-41c6-93ef-393eb77dc7d2",
@@ -1872,7 +2071,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=lcOxhH8N3Bo",
       "answer": "Total Eclipse of the Heart",
       "hint": "Ballade, années 80",
-      "duration": 334
+      "duration": 334,
+      "loudness": 0.2
     },
     {
       "id": "355f7e3c-d386-4a14-a64f-c2afb3aff262",
@@ -1881,7 +2081,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=izGwDsrQ1eQ",
       "answer": "Careless Whisper",
       "hint": "Ballade, années 80",
-      "duration": 301
+      "duration": 301,
+      "loudness": -2.9
     },
     {
       "id": "33afc917-58af-449e-9680-ba1292c9b24a",
@@ -1890,7 +2091,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=pIgZ7gMze7A",
       "answer": "Wake Me Up Before You Go-Go",
       "hint": "Pop, années 80",
-      "duration": 233
+      "duration": 233,
+      "loudness": 3.4
     },
     {
       "id": "75162dd1-e104-4047-8e9b-47e5a6dc2ec4",
@@ -1899,7 +2101,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=E8gmARGvPlI",
       "answer": "Last Christmas",
       "hint": "Noël, années 80",
-      "duration": 278
+      "duration": 278,
+      "loudness": 2.9
     },
     {
       "id": "cef39944-b621-4173-a381-4940af19d239",
@@ -1911,7 +2114,8 @@
       "aliases": [
         "All I Want for Christmas"
       ],
-      "duration": 235
+      "duration": 235,
+      "loudness": 2
     },
     {
       "id": "a4f5a998-7ae0-4a52-9cdc-f9cba6a7020d",
@@ -1920,7 +2124,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=SQCSxqScSVQ",
       "answer": "Gangsta's Paradise",
       "hint": "Rap, années 90",
-      "duration": 255
+      "duration": 255,
+      "loudness": 3.2
     },
     {
       "id": "1d9b647a-b0af-4f2c-94aa-428fed6c21ac",
@@ -1933,7 +2138,8 @@
         "Blue",
         "Da Ba Dee"
       ],
-      "duration": 220
+      "duration": 220,
+      "loudness": 0.6
     },
     {
       "id": "bcfaa798-0a47-4e32-a505-093986e9d2fa",
@@ -1942,7 +2148,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Qvu033SBMYU",
       "answer": "Freed from Desire",
       "hint": "Eurodance, années 90",
-      "duration": 213
+      "duration": 213,
+      "loudness": 3.4
     },
     {
       "id": "6d6d344d-fc51-417e-81ae-157176dfd75d",
@@ -1951,7 +2158,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=JYIaWeVL1JM",
       "answer": "Rhythm Is a Dancer",
       "hint": "Eurodance, années 90",
-      "duration": 222
+      "duration": 222,
+      "loudness": -3
     },
     {
       "id": "ac46bf00-1276-462e-8122-84344124154b",
@@ -1960,7 +2168,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=y6120QOlsfU",
       "answer": "Sandstorm",
       "hint": "Électro, années 90",
-      "duration": 232
+      "duration": 232,
+      "loudness": -8.3
     },
     {
       "id": "79f4aaa4-3034-4b50-8e67-905055569899",
@@ -1969,7 +2178,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=pwPkWV9ObwY",
       "answer": "The Rhythm of the Night",
       "hint": "Eurodance, années 90",
-      "duration": 225
+      "duration": 225,
+      "loudness": 6.3
     },
     {
       "id": "30a61030-f977-47c8-aa10-39833401fccd",
@@ -1978,7 +2188,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Lgs9QUtWc3M",
       "answer": "Better Off Alone",
       "hint": "Électro, années 90",
-      "duration": 175
+      "duration": 175,
+      "loudness": 5.7
     },
     {
       "id": "da7511b0-4b98-4bd8-b261-ad45691e9d00",
@@ -1987,7 +2198,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=mOYZaiDZ7BM",
       "answer": "Cotton Eye Joe",
       "hint": "Country techno, années 90",
-      "duration": 194
+      "duration": 194,
+      "loudness": -0.2
     },
     {
       "id": "58a89e8d-31e6-456d-bbfe-a0f472373f99",
@@ -1999,7 +2211,8 @@
       "aliases": [
         "Mambo Number 5"
       ],
-      "duration": 221
+      "duration": 221,
+      "loudness": 0.6
     },
     {
       "id": "20c3f16d-ec6b-4da9-a11a-ab326c09dd99",
@@ -2008,7 +2221,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=NUsoVlDFqZg",
       "answer": "Bailando",
       "hint": "Pop latino, années 2010",
-      "duration": 287
+      "duration": 287,
+      "loudness": 0.4
     },
     {
       "id": "06ad54c8-6f9d-48dd-b746-664204be43e0",
@@ -2020,7 +2234,8 @@
       "aliases": [
         "Numa Numa"
       ],
-      "duration": 215
+      "duration": 215,
+      "loudness": 3.5
     },
     {
       "id": "3d935035-e7de-4751-85fe-c40789e45d34",
@@ -2029,7 +2244,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=jULlUasuxQk",
       "answer": "Danza Kuduro",
       "hint": "Reggaeton, années 2010",
-      "duration": 239
+      "duration": 239,
+      "loudness": -4.6
     },
     {
       "id": "64ab7ee6-5f5e-42e3-ad75-e83cf0f5e09d",
@@ -2038,7 +2254,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CCF1_jI8Prk",
       "answer": "Gasolina",
       "hint": "Reggaeton, années 2000",
-      "duration": 254
+      "duration": 254,
+      "loudness": -8
     },
     {
       "id": "7dd1baba-29b1-4117-ab80-1f665bc4f9ef",
@@ -2047,7 +2264,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=YXnjy5YlDwk",
       "answer": "Vivir Mi Vida",
       "hint": "Salsa, années 2010",
-      "duration": 327
+      "duration": 327,
+      "loudness": 5.8
     },
     {
       "id": "d42f9404-97e2-46dd-bf42-394e68ceb111",
@@ -2056,7 +2274,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=eVli-tstM5E",
       "answer": "Espresso",
       "hint": "Pop, années 2020",
-      "duration": 201
+      "duration": 201,
+      "loudness": 6.1
     },
     {
       "id": "f4a86229-ced9-4b10-a97f-e719b64e891e",
@@ -2065,7 +2284,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=kPa7bsKwL-c",
       "answer": "Die With A Smile",
       "hint": "Ballade, années 2020",
-      "duration": 252
+      "duration": 252,
+      "loudness": 3.1
     },
     {
       "id": "a08ba4d0-f50e-43ba-b490-2876bed1c246",
@@ -2077,7 +2297,8 @@
       "aliases": [
         "Birds of a Feather"
       ],
-      "duration": 231
+      "duration": 231,
+      "loudness": 4.9
     },
     {
       "id": "6254013b-7498-4da2-8d55-2198f145361d",
@@ -2086,7 +2307,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=tbneQDc2H3I",
       "answer": "Tusa",
       "hint": "Reggaeton, années 2010",
-      "duration": 204
+      "duration": 204,
+      "loudness": 6.6
     },
     {
       "id": "56b446c5-369b-4b54-ae3b-a1efb0a6fd78",
@@ -2098,7 +2320,8 @@
       "aliases": [
         "Drivers License"
       ],
-      "duration": 247
+      "duration": 247,
+      "loudness": 4.3
     },
     {
       "id": "ca93bce3-bfbd-4730-aea4-8a7ed7e93815",
@@ -2110,7 +2333,8 @@
       "aliases": [
         "Good for You"
       ],
-      "duration": 199
+      "duration": 199,
+      "loudness": -0.4
     },
     {
       "id": "44dfb3a5-66ca-465c-ad51-7dafba943de9",
@@ -2119,7 +2343,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=mRD0-GxqHVo",
       "answer": "Heat Waves",
       "hint": "Indie pop, années 2020",
-      "duration": 235
+      "duration": 235,
+      "loudness": 7.9
     },
     {
       "id": "382a09c2-7a03-4aca-a6d4-acc26ec2e800",
@@ -2128,7 +2353,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=bo_efYhYU2A",
       "answer": "Shallow",
       "hint": "Ballade, années 2010",
-      "duration": 216
+      "duration": 216,
+      "loudness": 0.8
     }
   ],
   "series": [
@@ -2138,7 +2364,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=s7L2PVdrb_8",
       "answer": "Game of Thrones",
-      "duration": 102
+      "duration": 102,
+      "loudness": -1.4
     },
     {
       "id": "https://www.youtube.com/watch?v=S8PNXgLhkT0",
@@ -2147,7 +2374,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=S8PNXgLhkT0",
       "answer": "Friends",
       "duration": 187,
-      "still": true
+      "still": true,
+      "loudness": 4.7
     },
     {
       "id": "https://www.youtube.com/watch?v=F1HNuAE9WdU",
@@ -2155,7 +2383,8 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=F1HNuAE9WdU",
       "answer": "Breaking Bad",
-      "duration": 18
+      "duration": 18,
+      "loudness": -1.7
     },
     {
       "id": "https://www.youtube.com/watch?v=aPzS3QYb868",
@@ -2165,7 +2394,8 @@
       "answer": "Les Simpson",
       "hint": "Springfield",
       "duration": 100,
-      "startTime": 9
+      "startTime": 9,
+      "loudness": -13
     },
     {
       "id": "https://www.youtube.com/watch?v=uyIVAm9PVrI",
@@ -2174,7 +2404,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=uyIVAm9PVrI",
       "answer": "The Office",
       "duration": 32,
-      "still": true
+      "still": true,
+      "loudness": 0.5
     },
     {
       "id": "81be7263-f0f0-438d-aa15-8eb9dc031855",
@@ -2183,7 +2414,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=RrxePKps87k",
       "answer": "Peaky Blinders",
       "hint": "Red Right Hand",
-      "duration": 286
+      "duration": 286,
+      "loudness": 3.4
     },
     {
       "id": "ce39f9f0-344c-4c4b-b342-cf7626f5b7f3",
@@ -2195,7 +2427,8 @@
       "aliases": [
         "Malcolm in the Middle"
       ],
-      "duration": 192
+      "duration": 192,
+      "loudness": -10
     },
     {
       "id": "54e92dc5-22f4-47c4-9ccf-96626596d918",
@@ -2207,7 +2440,8 @@
       "aliases": [
         "One Tree Hill"
       ],
-      "duration": 216
+      "duration": 216,
+      "loudness": -4.2
     },
     {
       "id": "fea721df-49bf-4b7a-b5b5-89698c1cbcd1",
@@ -2219,7 +2453,8 @@
       "aliases": [
         "Dawson's Creek"
       ],
-      "duration": 255
+      "duration": 255,
+      "loudness": 2.3
     },
     {
       "id": "2b06b5cb-d832-485c-beaa-51efe3c0a1a4",
@@ -2231,7 +2466,8 @@
       "aliases": [
         "The Fresh Prince of Bel-Air"
       ],
-      "duration": 139
+      "duration": 139,
+      "loudness": -19.3
     },
     {
       "id": "0ce72671-ba5b-41b5-b44f-4d5940f31bfb",
@@ -2240,7 +2476,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=8lguc5Ota4U",
       "answer": "How I Met Your Mother",
       "hint": "New York",
-      "duration": 81
+      "duration": 81,
+      "loudness": -4.7
     },
     {
       "id": "1db8a4ca-43a2-4cec-a3c5-f4ec03f4e5e1",
@@ -2252,7 +2489,8 @@
       "aliases": [
         "Money Heist"
       ],
-      "duration": 213
+      "duration": 213,
+      "loudness": 3
     },
     {
       "id": "0e440bb4-a973-438a-89bf-2413f860f8a0",
@@ -2262,7 +2500,8 @@
       "answer": "Kaamelott",
       "hint": "Arthur",
       "duration": 91,
-      "still": true
+      "still": true,
+      "loudness": 0.2
     },
     {
       "id": "be6eabe0-7384-4626-96f2-fb351707d203",
@@ -2274,7 +2513,8 @@
       "aliases": [
         "Aux frontières du réel"
       ],
-      "duration": 45
+      "duration": 45,
+      "loudness": -6.9
     },
     {
       "id": "f56e6cf5-000f-46d2-a5f3-ae05aa5addfc",
@@ -2283,7 +2523,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=U4zMv-yAxtQ",
       "answer": "Scrubs",
       "hint": "Hôpital",
-      "duration": 226
+      "duration": 226,
+      "loudness": 2
     },
     {
       "id": "48f9a126-e3ca-4f28-baa9-11209a70fee7",
@@ -2295,7 +2536,8 @@
       "aliases": [
         "The Sopranos"
       ],
-      "duration": 334
+      "duration": 334,
+      "loudness": 0
     },
     {
       "id": "dcc898b0-0daf-4593-b2f5-e39abd6c246c",
@@ -2304,7 +2546,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=zH5siUUmzPI",
       "answer": "Dexter",
       "hint": "Miami",
-      "duration": 99
+      "duration": 99,
+      "loudness": -10.2
     },
     {
       "id": "a3b45234-620a-4823-b793-8cd4de697c96",
@@ -2316,7 +2559,8 @@
       "aliases": [
         "Wednesday"
       ],
-      "duration": 83
+      "duration": 83,
+      "loudness": -2
     },
     {
       "id": "3d324218-0dfd-4cc6-b6f4-e8a3525398de",
@@ -2328,7 +2572,8 @@
       "aliases": [
         "Buffy"
       ],
-      "duration": 50
+      "duration": 50,
+      "loudness": -0.1
     },
     {
       "id": "cf32f077-3a5b-453a-a83b-70861cce7b3a",
@@ -2337,7 +2582,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=nFylN7vK14Q",
       "answer": "Doctor Who",
       "hint": "TARDIS",
-      "duration": 695
+      "duration": 695,
+      "loudness": -2.5
     },
     {
       "id": "2280ef9a-56ac-4a3b-97fe-45c49c01f803",
@@ -2346,7 +2592,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Pk2FME6HVdA",
       "answer": "Sherlock",
       "hint": "Baker Street",
-      "duration": 33
+      "duration": 33,
+      "loudness": 0.6
     },
     {
       "id": "dfb1bf2b-446b-4068-9fb9-9c58cc00d010",
@@ -2355,7 +2602,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=9ce0-9-gXJM",
       "answer": "The Walking Dead",
       "hint": "Zombies",
-      "duration": 58
+      "duration": 58,
+      "loudness": -15.2
     },
     {
       "id": "b6aaf33d-3a76-482f-bba2-e27fbd46b91c",
@@ -2364,7 +2612,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=LVFk2u6b5ZY",
       "answer": "Prison Break",
       "hint": "Évasion",
-      "duration": 31
+      "duration": 31,
+      "loudness": -12.8
     },
     {
       "id": "31fd7887-0b70-46f3-9dc1-6e66714d43ec",
@@ -2373,7 +2622,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=finn0lmwpUE",
       "answer": "Desperate Housewives",
       "hint": "Wisteria Lane",
-      "duration": 39
+      "duration": 39,
+      "loudness": -4.9
     },
     {
       "id": "6d57017c-20ea-4d22-92d2-c1f88da623b3",
@@ -2382,7 +2632,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=igOn1d9kcew",
       "answer": "The Mandalorian",
       "hint": "Star Wars",
-      "duration": 188
+      "duration": 188,
+      "loudness": -0.1
     },
     {
       "id": "bb5e842a-36a1-4c00-b765-54f068686f78",
@@ -2391,7 +2642,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=F5tSoaJ93ac",
       "answer": "Arcane",
       "hint": "League of Legends",
-      "duration": 214
+      "duration": 214,
+      "loudness": -0.2
     },
     {
       "id": "3355a920-c72a-442b-be03-d3d9ac68d815",
@@ -2400,7 +2652,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=LYdCzs5uPrI",
       "answer": "Smallville",
       "hint": "Superman",
-      "duration": 263
+      "duration": 263,
+      "loudness": -7.7
     },
     {
       "id": "9d758d92-31fc-4948-860a-2fdeaf8eec41",
@@ -2412,7 +2665,8 @@
       "aliases": [
         "House"
       ],
-      "duration": 285
+      "duration": 285,
+      "loudness": 0.8
     },
     {
       "id": "917f1088-cab7-4190-9726-4457119511e6",
@@ -2421,7 +2675,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=PtJ6yAGjsIs",
       "answer": "Narcos",
       "hint": "Pablo Escobar",
-      "duration": 90
+      "duration": 90,
+      "loudness": -6.1
     },
     {
       "id": "80d077ae-ba37-4e3a-b02d-d8caa73c358f",
@@ -2430,7 +2685,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=qMnGM1HYls0",
       "answer": "Charmed",
       "hint": "Sorcières",
-      "duration": 266
+      "duration": 266,
+      "loudness": 4.3
     },
     {
       "id": "74a4f492-b593-4251-b3ac-cde177acc61a",
@@ -2440,7 +2696,8 @@
       "answer": "Hélène et les garçons",
       "hint": "AB Production",
       "duration": 65,
-      "startTime": 5
+      "startTime": 5,
+      "loudness": -5.8
     },
     {
       "id": "1ee7dfb7-b7df-4b08-accf-8c189664e04a",
@@ -2450,7 +2707,8 @@
       "answer": "Sex and the City",
       "hint": "Carrie",
       "duration": 58,
-      "startTime": 11
+      "startTime": 11,
+      "loudness": -14.7
     },
     {
       "id": "919a0445-7540-49bb-8b6f-50f00d438f35",
@@ -2460,7 +2718,8 @@
       "answer": "Squid Game",
       "hint": "Netflix",
       "duration": 152,
-      "still": true
+      "still": true,
+      "loudness": 1.5
     },
     {
       "id": "9eaf320c-ced9-40a3-b206-23f4b539cef6",
@@ -2469,7 +2728,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=WcF60CKr5m4",
       "answer": "Euphoria",
       "hint": "Zendaya",
-      "duration": 217
+      "duration": 217,
+      "loudness": 4.3
     },
     {
       "id": "9af50a31-176b-4561-9c9e-fbf62818a6a4",
@@ -2478,7 +2738,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ikg8pqBjSh4",
       "answer": "Plus belle la vie",
       "hint": "Marseille",
-      "duration": 88
+      "duration": 88,
+      "loudness": -1.2
     },
     {
       "id": "e1638c80-6c27-4249-9e8f-fece0b4fbff3",
@@ -2487,7 +2748,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=-RcPZdihrp4",
       "answer": "Stranger Things",
       "hint": "Netflix",
-      "duration": 54
+      "duration": 54,
+      "loudness": -7.2
     },
     {
       "id": "61c47bf8-cbb9-4832-9d35-ec0bf681eb1b",
@@ -2496,7 +2758,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=TzhIfN4UQv8",
       "answer": "The Big Bang Theory",
       "hint": "Sheldon",
-      "duration": 121
+      "duration": 121,
+      "loudness": -9.2
     },
     {
       "id": "a5406911-4e84-48c3-b69a-63651cc28e41",
@@ -2505,7 +2768,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=lLwk_lpvL44",
       "answer": "Code Lyoko",
       "hint": "Lyoko",
-      "duration": 227
+      "duration": 227,
+      "loudness": 6.3
     },
     {
       "id": "d0db29af-5c58-4370-895e-0a94694a4610",
@@ -2514,7 +2778,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=X2lkvrMa27c",
       "answer": "Twin Peaks",
       "hint": "Laura Palmer",
-      "duration": 97
+      "duration": 97,
+      "loudness": -4.7
     },
     {
       "id": "e01d2669-9192-4dc8-be1e-b768a65d1cc7",
@@ -2525,7 +2790,8 @@
       "hint": "Fever Ray",
       "duration": 231,
       "still": true,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": 3.1
     },
     {
       "id": "99694e04-d67f-4ae3-9d65-03c4f4c315fb",
@@ -2535,7 +2801,8 @@
       "answer": "Westworld",
       "hint": "Ramin Djawadi",
       "duration": 102,
-      "still": true
+      "still": true,
+      "loudness": 3.2
     },
     {
       "id": "b1aad293-074a-4388-918a-5a7b712d6703",
@@ -2548,7 +2815,8 @@
         "Magnum P.I."
       ],
       "duration": 207,
-      "still": true
+      "still": true,
+      "loudness": -0.3
     },
     {
       "id": "5bb4ba96-6f0b-4729-b757-e44d370db077",
@@ -2560,7 +2828,8 @@
       "aliases": [
         "The A-Team"
       ],
-      "duration": 82
+      "duration": 82,
+      "loudness": -1.9
     },
     {
       "id": "e0f4f5bb-2abb-41d8-8d8e-6c82c5a81883",
@@ -2573,7 +2842,8 @@
         "Knight Rider"
       ],
       "duration": 80,
-      "still": true
+      "still": true,
+      "loudness": 0.3
     },
     {
       "id": "11d12270-8816-4e53-9b52-060531123578",
@@ -2585,7 +2855,8 @@
       "aliases": [
         "CSI"
       ],
-      "duration": 313
+      "duration": 313,
+      "loudness": 0.3
     },
     {
       "id": "76c27bbf-2c79-4fcd-8ee2-f76066055b6f",
@@ -2595,7 +2866,8 @@
       "answer": "Orange Is the New Black",
       "hint": "Regina Spektor",
       "duration": 188,
-      "still": true
+      "still": true,
+      "loudness": 0.8
     },
     {
       "id": "d680771b-1cac-465d-9840-0ad105d08154",
@@ -2606,7 +2878,8 @@
       "hint": "Nicholas Britell",
       "duration": 122,
       "still": true,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": 3.8
     },
     {
       "id": "47ac9e3e-82dc-41e4-8019-ee9ecad97338",
@@ -2616,7 +2889,8 @@
       "answer": "The White Lotus",
       "hint": "Cristobal Tapia de Veer",
       "duration": 79,
-      "still": true
+      "still": true,
+      "loudness": -0.4
     },
     {
       "id": "532e9564-3053-4fef-930b-887095b686aa",
@@ -2626,7 +2900,8 @@
       "answer": "Seinfeld",
       "hint": "Jonathan Wolff",
       "duration": 53,
-      "still": true
+      "still": true,
+      "loudness": -1.1
     },
     {
       "id": "e46e1301-8361-4dd3-87cc-86cd6290d42b",
@@ -2639,7 +2914,8 @@
         "The Young and the Restless"
       ],
       "duration": 182,
-      "still": true
+      "still": true,
+      "loudness": -1.2
     },
     {
       "id": "3ad1e8a7-345d-4821-b371-1feac894355f",
@@ -2649,7 +2925,8 @@
       "answer": "The Witcher",
       "hint": "Netflix",
       "duration": 191,
-      "still": true
+      "still": true,
+      "loudness": 5
     },
     {
       "id": "48977015-cb69-40b6-8855-6554c06cfeda",
@@ -2659,7 +2936,8 @@
       "answer": "Futurama",
       "hint": "Matt Groening",
       "duration": 30,
-      "still": true
+      "still": true,
+      "loudness": 7.2
     },
     {
       "id": "a5368b1b-570d-4868-9c2b-012f46df618d",
@@ -2671,7 +2949,8 @@
       "aliases": [
         "Rick and Morty"
       ],
-      "duration": 36
+      "duration": 36,
+      "loudness": 6.2
     },
     {
       "id": "ee434cb4-5567-49f3-b326-f37b29328cf8",
@@ -2683,7 +2962,8 @@
       "aliases": [
         "Lost"
       ],
-      "duration": 33
+      "duration": 33,
+      "loudness": -2.3
     },
     {
       "id": "b2ffd676-c400-4df2-b607-514d8c5d5666",
@@ -2696,7 +2976,8 @@
         "24"
       ],
       "duration": 288,
-      "still": true
+      "still": true,
+      "loudness": -7.5
     },
     {
       "id": "7545adf1-3421-4eec-8569-9bc5688f7b41",
@@ -2705,7 +2986,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=vD12mZiFPtM",
       "answer": "Mad Men",
       "hint": "Don Draper",
-      "duration": 331
+      "duration": 331,
+      "loudness": 2.2
     },
     {
       "id": "b0d97d71-2063-492e-9d44-53e276d7a807",
@@ -2714,7 +2996,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=SaFEyC_-_SY",
       "answer": "Ally McBeal",
       "hint": "Avocate",
-      "duration": 243
+      "duration": 243,
+      "loudness": -4.8
     },
     {
       "id": "2066a239-4cda-4384-94aa-adcb12fa201f",
@@ -2724,7 +3007,8 @@
       "answer": "Gilmore Girls",
       "hint": "Stars Hollow",
       "duration": 202,
-      "still": true
+      "still": true,
+      "loudness": 0.3
     },
     {
       "id": "58089913-62f1-49a9-b15e-4a76a114f34d",
@@ -2736,7 +3020,8 @@
       "aliases": [
         "The O.C."
       ],
-      "duration": 192
+      "duration": 192,
+      "loudness": 2.6
     },
     {
       "id": "8d07f846-831d-4cf0-b8e9-e9cf2e8c8e19",
@@ -2745,7 +3030,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=gmSWkFQsuPM",
       "answer": "Sons of Anarchy",
       "hint": "Bikers",
-      "duration": 142
+      "duration": 142,
+      "loudness": 6.6
     },
     {
       "id": "0a597d14-0d97-489b-9864-8c262cc63697",
@@ -2755,7 +3041,8 @@
       "answer": "Weeds",
       "hint": "Showtime",
       "duration": 131,
-      "still": true
+      "still": true,
+      "loudness": 2.1
     },
     {
       "id": "f7593169-26e8-471b-bb19-ee42293cd7b1",
@@ -2765,7 +3052,8 @@
       "answer": "Six Feet Under",
       "hint": "Pompes funèbres",
       "duration": 91,
-      "still": true
+      "still": true,
+      "loudness": 4.9
     },
     {
       "id": "65578f8f-4f2d-40ff-85d0-39eeccfccdf7",
@@ -2775,7 +3063,8 @@
       "answer": "Dark",
       "hint": "Netflix",
       "duration": 257,
-      "still": true
+      "still": true,
+      "loudness": 2.4
     },
     {
       "id": "017776ac-0124-4ca2-b049-e70880edee14",
@@ -2788,7 +3077,8 @@
         "SpongeBob",
         "Bob l'éponge carré"
       ],
-      "duration": 66
+      "duration": 66,
+      "loudness": -5.7
     },
     {
       "id": "4a9b1ee2-7be6-4227-b1d9-626aa6f769ed",
@@ -2800,7 +3090,8 @@
       "aliases": [
         "Inspector Gadget"
       ],
-      "duration": 70
+      "duration": 70,
+      "loudness": -4.1
     },
     {
       "id": "2755609f-8959-4603-a720-2b505ad3f803",
@@ -2809,7 +3100,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=uVjRe8QXFHY",
       "answer": "Hannah Montana",
       "hint": "Disney Channel",
-      "duration": 205
+      "duration": 205,
+      "loudness": -0.8
     },
     {
       "id": "a36ebc8a-7bb2-40a7-9076-00af274b63f9",
@@ -2819,7 +3111,8 @@
       "answer": "Downton Abbey",
       "hint": "Aristocratie",
       "duration": 426,
-      "still": true
+      "still": true,
+      "loudness": 0.7
     },
     {
       "id": "c0f81aab-250b-49b2-bb57-6bd50f6ec940",
@@ -2828,7 +3121,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=EIEqXWHPf88",
       "answer": "The Crown",
       "hint": "Netflix",
-      "duration": 88
+      "duration": 88,
+      "loudness": 0.6
     },
     {
       "id": "faebe3a3-7501-4511-8b77-b7b555c03d61",
@@ -2840,7 +3134,8 @@
       "aliases": [
         "The Rings of Power"
       ],
-      "duration": 94
+      "duration": 94,
+      "loudness": 0.8
     },
     {
       "id": "f951d883-f47d-4847-bf18-7e713c7f6513",
@@ -2849,7 +3144,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=4Ax_XbFLAuM",
       "answer": "House of the Dragon",
       "hint": "Targaryen",
-      "duration": 108
+      "duration": 108,
+      "loudness": 3
     },
     {
       "id": "fc60653a-e8e0-4a71-914c-d77b5a551ee1",
@@ -2859,7 +3155,8 @@
       "answer": "Lupin",
       "hint": "Omar Sy",
       "duration": 232,
-      "still": true
+      "still": true,
+      "loudness": 0.6
     },
     {
       "id": "760981da-1c6e-4a39-867b-d1944a8e584e",
@@ -2872,7 +3169,8 @@
         "La Chronique des Bridgerton"
       ],
       "duration": 64,
-      "still": true
+      "still": true,
+      "loudness": -2.2
     },
     {
       "id": "7fe3af2a-5e79-4d74-b5ee-fed7e2aedff7",
@@ -2885,7 +3183,8 @@
         "Shogun"
       ],
       "duration": 112,
-      "still": true
+      "still": true,
+      "loudness": 6.2
     },
     {
       "id": "102166a2-17a4-43fa-a4b2-0852f9de5d72",
@@ -2894,7 +3193,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=AIcis7S-byg",
       "answer": "Ted Lasso",
       "hint": "AFC Richmond",
-      "duration": 138
+      "duration": 138,
+      "loudness": 2.7
     },
     {
       "id": "706e66ef-13a9-4339-bc28-fbb9d8a7e97d",
@@ -2903,7 +3203,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ooIGthK8cvE",
       "answer": "Fais pas ci, fais pas ça",
       "hint": "France 2",
-      "duration": 38
+      "duration": 38,
+      "loudness": -1.7
     },
     {
       "id": "f56ede92-ddd6-4c70-b3ba-295b9f259bec",
@@ -2915,7 +3216,8 @@
       "aliases": [
         "Call My Agent"
       ],
-      "duration": 39
+      "duration": 39,
+      "loudness": 0.2
     }
   ],
   "animes-openings": [
@@ -2927,7 +3229,8 @@
       "answer": "Naruto",
       "hint": "Ninja",
       "duration": 101,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -5.9
     },
     {
       "id": "https://www.youtube.com/watch?v=zVgKnfN9i34",
@@ -2937,7 +3240,8 @@
       "answer": "Naruto Shippuden",
       "hint": "Ninja, la suite",
       "duration": 99,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -9.7
     },
     {
       "id": "https://www.youtube.com/watch?v=8OkpRK2_gVs",
@@ -2946,7 +3250,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=8OkpRK2_gVs",
       "answer": "L'Attaque des Titans",
       "duration": 92,
-      "hint": "Murs et géants"
+      "hint": "Murs et géants",
+      "loudness": -8.5
     },
     {
       "id": "https://www.youtube.com/watch?v=IHhNTt3oxtY",
@@ -2961,7 +3266,8 @@
         "type": "Opening",
         "song": "We Are!",
         "artist": "Hiroshi Kitadani"
-      }
+      },
+      "loudness": -4.3
     },
     {
       "id": "https://www.youtube.com/watch?v=qQmTdijhjD4",
@@ -2971,7 +3277,8 @@
       "answer": "Dragon Ball Z",
       "duration": 119,
       "startTime": 7,
-      "hint": "Saiyans"
+      "hint": "Saiyans",
+      "loudness": 4
     },
     {
       "id": "https://www.youtube.com/watch?v=EtGhFQ88mjc",
@@ -2985,7 +3292,8 @@
         "song": "the WORLD",
         "artist": "NIGHTMARE"
       },
-      "hint": "Un cahier qui tue"
+      "hint": "Un cahier qui tue",
+      "loudness": -8.8
     },
     {
       "id": "https://www.youtube.com/watch?v=JuYeHPFR3f0",
@@ -2994,7 +3302,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=JuYeHPFR3f0",
       "answer": "Pokémon",
       "duration": 202,
-      "hint": "Attrapez-les tous"
+      "hint": "Attrapez-les tous",
+      "loudness": 4.4
     },
     {
       "id": "https://www.youtube.com/watch?v=LGQCPOMcYJQ",
@@ -3004,7 +3313,8 @@
       "answer": "Sailor Moon",
       "duration": 93,
       "startTime": 2,
-      "hint": "Guerrières en jupette"
+      "hint": "Guerrières en jupette",
+      "loudness": 2.5
     },
     {
       "id": "fddff775-f405-4bdb-ba13-802ec57211c6",
@@ -3016,7 +3326,8 @@
       "aliases": [
         "Kimetsu no Yaiba"
       ],
-      "duration": 236
+      "duration": 236,
+      "loudness": 8
     },
     {
       "id": "22cd9754-1cb1-4f15-9e6e-0d925e3ecab7",
@@ -3025,7 +3336,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=1tk1pqwrOys",
       "answer": "Jujutsu Kaisen",
       "hint": "Exorcistes",
-      "duration": 224
+      "duration": 224,
+      "loudness": 8.2
     },
     {
       "id": "460e7038-c6ba-4c17-a75b-ab3306f29123",
@@ -3038,7 +3350,8 @@
         "Boku no Hero Academia"
       ],
       "duration": 265,
-      "startTime": 4
+      "startTime": 4,
+      "loudness": 8.5
     },
     {
       "id": "c2a8d1a8-ef4e-46ac-b151-e05dff82316c",
@@ -3050,7 +3363,8 @@
       "aliases": [
         "Fullmetal Alchemist"
       ],
-      "duration": 298
+      "duration": 298,
+      "loudness": 3.8
     },
     {
       "id": "0addd4f0-20a4-4c79-8206-cbe4fdf58124",
@@ -3059,7 +3373,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=FkQN9uIbDpQ",
       "answer": "Chainsaw Man",
       "hint": "Tronçonneuse",
-      "duration": 230
+      "duration": 230,
+      "loudness": 0.1
     },
     {
       "id": "7cc1f3ba-3b37-4e31-9519-4beba0935a2b",
@@ -3068,7 +3383,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=CbH2F0kXgTY",
       "answer": "Spy x Family",
       "hint": "Espion, tueuse et télépathe",
-      "duration": 230
+      "duration": 230,
+      "loudness": 6.2
     },
     {
       "id": "1b5155c3-4621-4be4-a8ce-0084f1cb2433",
@@ -3077,7 +3393,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ",
       "answer": "Oshi no Ko",
       "hint": "Idoles",
-      "duration": 226
+      "duration": 226,
+      "loudness": 7.3
     },
     {
       "id": "19b397de-c405-4c5f-b5de-2985d88aa47e",
@@ -3086,7 +3403,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=OIBODIPC_8Y",
       "answer": "Frieren",
       "hint": "Elfe magicienne",
-      "duration": 204
+      "duration": 204,
+      "loudness": 6.6
     },
     {
       "id": "3d94e278-9077-4a60-bd36-623b6db7192b",
@@ -3099,7 +3417,8 @@
         "Evangelion"
       ],
       "duration": 244,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": 5.2
     },
     {
       "id": "f6233f20-9a38-4015-906c-abd88cbaafb9",
@@ -3108,7 +3427,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=GZl7N8sXyEo",
       "answer": "Cowboy Bebop",
       "hint": "Chasseurs de primes dans l'espace",
-      "duration": 154
+      "duration": 154,
+      "loudness": -0.2
     },
     {
       "id": "9c853999-04dc-4a0c-acb3-177567aef79d",
@@ -3120,7 +3440,8 @@
       "aliases": [
         "SAO"
       ],
-      "duration": 249
+      "duration": 249,
+      "loudness": 3.4
     },
     {
       "id": "5161595b-cc71-4d72-9c5d-81f03b462c08",
@@ -3132,7 +3453,8 @@
       "aliases": [
         "Haikyuu"
       ],
-      "duration": 237
+      "duration": 237,
+      "loudness": 7.3
     },
     {
       "id": "ec33d3f5-5163-4920-b86e-e7e419b473c4",
@@ -3142,7 +3464,8 @@
       "answer": "Mob Psycho 100",
       "hint": "Pouvoirs psychiques",
       "duration": 100,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -7.8
     },
     {
       "id": "7f5541fa-427c-4739-8569-edc93807517b",
@@ -3151,7 +3474,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=QImBolnTVH8",
       "answer": "One Punch Man",
       "hint": "Un seul coup",
-      "duration": 227
+      "duration": 227,
+      "loudness": -7.6
     },
     {
       "id": "657ee16a-b716-4844-892f-504d3845db32",
@@ -3165,7 +3489,8 @@
         "type": "Opening",
         "song": "departure!",
         "artist": "Masatoshi Ono"
-      }
+      },
+      "loudness": 7.1
     },
     {
       "id": "36bfbb38-9793-407a-ae5b-03a27cb5e2fd",
@@ -3175,7 +3500,8 @@
       "answer": "Bleach",
       "hint": "Shinigami",
       "duration": 326,
-      "startTime": 8
+      "startTime": 8,
+      "loudness": -5.2
     },
     {
       "id": "28b578b1-efa5-45cc-8feb-c2450d261750",
@@ -3185,7 +3511,8 @@
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
       "duration": 219,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": 0.1
     },
     {
       "id": "d6856c11-b815-4aff-b0e9-8726baa959f2",
@@ -3194,7 +3521,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=yQEUGxngQN4",
       "answer": "Dr. Stone",
       "hint": "Monde pétrifié",
-      "duration": 249
+      "duration": 249,
+      "loudness": 6.7
     },
     {
       "id": "8c8066b9-2be4-484c-9d29-e101d57553e9",
@@ -3203,7 +3531,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=_2hwblQ_I20",
       "answer": "Blue Lock",
       "hint": "Prison du football",
-      "duration": 235
+      "duration": 235,
+      "loudness": 7.7
     },
     {
       "id": "8cec2fa0-0967-4416-8aae-2697814a5a37",
@@ -3215,7 +3544,8 @@
       "aliases": [
         "Kaguya-sama"
       ],
-      "duration": 91
+      "duration": 91,
+      "loudness": -1.4
     },
     {
       "id": "044bd868-caf5-487e-8012-f0c4c9199efe",
@@ -3228,7 +3558,8 @@
         "Shigatsu wa Kimi no Uso"
       ],
       "duration": 271,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": 1
     },
     {
       "id": "20781490-d472-44d6-9f61-e80be712a288",
@@ -3243,7 +3574,8 @@
         "type": "Opening",
         "song": "Hacking to the Gate",
         "artist": "Kanako Itou"
-      }
+      },
+      "loudness": 8.1
     },
     {
       "id": "b23f1061-aa37-4b66-8e53-59c7f59af4f5",
@@ -3253,7 +3585,8 @@
       "answer": "Code Geass",
       "hint": "Lelouch",
       "duration": 222,
-      "startTime": 4
+      "startTime": 4,
+      "loudness": 4.8
     },
     {
       "id": "8bbad42a-9c75-4f13-8810-67518049af6e",
@@ -3262,7 +3595,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=_6KZI74zKfE",
       "answer": "Black Clover",
       "hint": "Grimoire",
-      "duration": 90
+      "duration": 90,
+      "loudness": -5.7
     },
     {
       "id": "4282d3c3-54c2-454f-8956-02d7c7e66c73",
@@ -3272,7 +3606,8 @@
       "answer": "Vinland Saga",
       "hint": "Vikings",
       "duration": 196,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": 7.2
     },
     {
       "id": "9bff1a03-da9c-41c7-b575-3c0f75bc70d6",
@@ -3282,7 +3617,8 @@
       "answer": "Solo Leveling",
       "hint": "Chasseur de rang E",
       "duration": 198,
-      "startTime": 12
+      "startTime": 12,
+      "loudness": 8.5
     },
     {
       "id": "0e002546-f1d4-49ab-ab69-e39a5b5e9e29",
@@ -3292,7 +3628,8 @@
       "answer": "Bocchi the Rock!",
       "hint": "Groupe de rock",
       "duration": 100,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -5.5
     },
     {
       "id": "919825f3-7d43-47f9-bcbf-01db74963160",
@@ -3301,7 +3638,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=mLW35YMzELE",
       "answer": "Mashle",
       "hint": "Muscles et magie",
-      "duration": 173
+      "duration": 173,
+      "loudness": 0
     },
     {
       "id": "2d803644-9476-44e3-83fb-611891d6a176",
@@ -3310,7 +3648,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=O1bhZgkC4Gw",
       "answer": "Tokyo Revengers",
       "hint": "Gangs et voyage dans le temps",
-      "duration": 241
+      "duration": 241,
+      "loudness": 7
     },
     {
       "id": "0a6bc94e-681d-4abd-9a9c-72d7240beacc",
@@ -3322,7 +3661,8 @@
       "aliases": [
         "JoJo"
       ],
-      "duration": 93
+      "duration": 93,
+      "loudness": -5
     },
     {
       "id": "26db7638-784f-4981-98a6-78caefd7b5c4",
@@ -3336,7 +3676,8 @@
         "Parasite"
       ],
       "duration": 110,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -7.7
     },
     {
       "id": "7c9a5292-3aaf-4437-b042-df7a845c005a",
@@ -3346,7 +3687,8 @@
       "answer": "Noragami",
       "hint": "Dieu errant",
       "duration": 181,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": 8.7
     },
     {
       "id": "e48df7e4-c589-48d5-8c2e-1d0c86fc766a",
@@ -3358,7 +3700,8 @@
       "aliases": [
         "Ansatsu Kyoushitsu"
       ],
-      "duration": 91
+      "duration": 91,
+      "loudness": 0
     },
     {
       "id": "e6181420-09cd-4c85-8d9b-0783a0a9173c",
@@ -3367,7 +3710,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=0Vwwr3VGsYg",
       "answer": "Re:Zero",
       "hint": "Retour par la mort",
-      "duration": 91
+      "duration": 91,
+      "loudness": -4.8
     },
     {
       "id": "d3fd56ba-a818-4f7d-a384-7752e6bb791a",
@@ -3377,7 +3721,8 @@
       "answer": "KonoSuba",
       "hint": "Aqua, Megumin, Darkness",
       "duration": 100,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -9.6
     },
     {
       "id": "48b3458a-f7de-4401-8ca3-9c82df27e8f0",
@@ -3390,7 +3735,8 @@
         "Yakusoku no Neverland"
       ],
       "duration": 90,
-      "still": true
+      "still": true,
+      "loudness": 6.6
     },
     {
       "id": "0b25008a-f257-40a8-973c-4a0ce0e8e434",
@@ -3402,7 +3748,8 @@
       "aliases": [
         "Enen no Shouboutai"
       ],
-      "duration": 222
+      "duration": 222,
+      "loudness": 8.3
     },
     {
       "id": "102db55b-db11-4853-8c6f-9a19929c591b",
@@ -3412,7 +3759,8 @@
       "answer": "Gintama",
       "hint": "Samouraïs et extraterrestres",
       "duration": 273,
-      "still": true
+      "still": true,
+      "loudness": 8.1
     },
     {
       "id": "f04c39ea-2df7-4b44-89bd-21ad27a7a563",
@@ -3421,7 +3769,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=A4kLcDWBYcQ",
       "answer": "Darling in the Franxx",
       "hint": "Pilotes en duo",
-      "duration": 90
+      "duration": 90,
+      "loudness": -9.4
     },
     {
       "id": "48b66083-63d6-4392-b44a-162b633dc5cb",
@@ -3431,7 +3780,8 @@
       "answer": "Kill la Kill",
       "hint": "Uniformes",
       "duration": 269,
-      "startTime": 5
+      "startTime": 5,
+      "loudness": 5.9
     },
     {
       "id": "1156d7de-92f2-46b1-9587-68b95860d7a9",
@@ -3443,7 +3793,8 @@
       "aliases": [
         "Boku dake ga Inai Machi"
       ],
-      "duration": 341
+      "duration": 341,
+      "loudness": 6.8
     },
     {
       "id": "664eecd4-d04e-45f6-9640-a75b7e830f82",
@@ -3457,7 +3808,8 @@
         "type": "Opening",
         "song": "Chozetsu Dynamic",
         "artist": "Kazuya Yoshii"
-      }
+      },
+      "loudness": 7.8
     },
     {
       "id": "fba0a7f3-a220-4ceb-9cb3-23e423026e0a",
@@ -3469,7 +3821,8 @@
       "aliases": [
         "Captain Tsubasa"
       ],
-      "duration": 107
+      "duration": 107,
+      "loudness": -8.8
     },
     {
       "id": "7e738e8c-4fc4-4cf5-902a-8908d2733117",
@@ -3481,7 +3834,8 @@
       "aliases": [
         "Saint Seiya"
       ],
-      "duration": 213
+      "duration": 213,
+      "loudness": 0.1
     },
     {
       "id": "95941dad-2d82-4267-9cd2-57dfdc7bc3fc",
@@ -3500,7 +3854,8 @@
         "type": "Opening",
         "song": "Albator",
         "artist": "Eric Charden"
-      }
+      },
+      "loudness": 2.7
     },
     {
       "id": "431f73e9-bac3-49c9-a115-298a33c21a07",
@@ -3513,7 +3868,8 @@
         "City Hunter"
       ],
       "duration": 165,
-      "startTime": 2
+      "startTime": 2,
+      "loudness": -4.8
     },
     {
       "id": "4faf241c-4f6e-4c2f-b040-0837f3a94980",
@@ -3531,7 +3887,8 @@
         "type": "Opening",
         "song": "Butter-Fly",
         "artist": "Kouji Wada"
-      }
+      },
+      "loudness": -7
     },
     {
       "id": "ebffc37e-5484-4947-ae53-4b84c97ab7b0",
@@ -3540,7 +3897,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=puObZPagWUU",
       "answer": "Yu-Gi-Oh!",
       "hint": "Duel",
-      "duration": 61
+      "duration": 61,
+      "loudness": -10.5
     },
     {
       "id": "b941c207-5e7f-4c3c-b102-068a5aa8f946",
@@ -3558,7 +3916,8 @@
         "type": "Opening",
         "song": "Catch You Catch Me",
         "artist": "Megumi Hinata"
-      }
+      },
+      "loudness": 5.3
     },
     {
       "id": "7bfb1be3-9df6-4174-b5cf-cf969c139e96",
@@ -3571,7 +3930,8 @@
         "Ao no Exorcist"
       ],
       "duration": 259,
-      "still": true
+      "still": true,
+      "loudness": 8.2
     },
     {
       "id": "d1d5d3e6-0f3d-4784-94dd-91a138b06fd1",
@@ -3583,7 +3943,8 @@
       "aliases": [
         "Kaiju n°8"
       ],
-      "duration": 91
+      "duration": 91,
+      "loudness": -0.1
     },
     {
       "id": "1dfcdbab-3e51-4ef7-9cb6-bcb601d7655b",
@@ -3593,7 +3954,8 @@
       "answer": "Violet Evergarden",
       "hint": "Poupée de souvenirs automatique",
       "duration": 283,
-      "startTime": 9
+      "startTime": 9,
+      "loudness": 5.8
     },
     {
       "id": "f52b170e-aa4f-49a8-bc10-f8108ba8d56a",
@@ -3602,7 +3964,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=TyjigMmvFhE",
       "answer": "Ranma ½",
       "hint": "Eau froide, eau chaude",
-      "duration": 61
+      "duration": 61,
+      "loudness": -7.3
     },
     {
       "id": "7fb01faa-56aa-42a4-81c2-d675c3d509dd",
@@ -3611,7 +3974,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=uRgyvYXLDx4",
       "answer": "Les Mystérieuses Cités d’or",
       "hint": "Esteban",
-      "duration": 112
+      "duration": 112,
+      "loudness": 0.4
     },
     {
       "id": "d8ff8f9f-c377-4af4-aba1-5b1c7f5f1583",
@@ -3621,7 +3985,8 @@
       "answer": "Toradora!",
       "hint": "Le tigre de poche",
       "duration": 102,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": 2.8
     },
     {
       "id": "c9632672-9082-49ea-adc4-106bfd18f2d1",
@@ -3630,7 +3995,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=zCt8nqVR6Rw",
       "answer": "Détective Conan",
       "hint": "Shinichi",
-      "duration": 86
+      "duration": 86,
+      "loudness": -7.1
     },
     {
       "id": "3ce29e83-cb92-4b43-abfb-1eb75bc3a913",
@@ -3639,7 +4005,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=-LD0SUdJfeU",
       "answer": "Hajime no Ippo",
       "hint": "Boxe",
-      "duration": 91
+      "duration": 91,
+      "loudness": -7
     },
     {
       "id": "ceb8e3c4-5870-402e-9c77-c3d02f1d33f2",
@@ -3649,7 +4016,8 @@
       "answer": "Tokyo Ghoul",
       "hint": "Goules",
       "duration": 92,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -8
     },
     {
       "id": "4624fdb1-89a4-46a6-a931-f2e8ccc9d79b",
@@ -3658,7 +4026,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=zzJ8U8OtEsE",
       "answer": "Soul Eater",
       "hint": "Faucheuse",
-      "duration": 88
+      "duration": 88,
+      "loudness": -6.1
     },
     {
       "id": "f621b900-0c72-49a7-87fd-b478cc5c643d",
@@ -3673,7 +4042,8 @@
         "type": "Opening",
         "song": "Change the World",
         "artist": "V6"
-      }
+      },
+      "loudness": 7.9
     },
     {
       "id": "b880255c-19cb-486d-8f65-8caa91304b8a",
@@ -3683,7 +4053,8 @@
       "answer": "Yu Yu Hakusho",
       "hint": "Détective de l'au-delà",
       "duration": 97,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -8.4
     },
     {
       "id": "680960e3-1284-4380-92e5-ebb5d7d55dbd",
@@ -3693,7 +4064,8 @@
       "answer": "Slam Dunk",
       "hint": "Basket",
       "duration": 103,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -0.2
     },
     {
       "id": "ee810446-cda4-49b3-8565-4a2f4ffbef54",
@@ -3706,7 +4078,8 @@
         "GTO"
       ],
       "duration": 106,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": 0.2
     },
     {
       "id": "14abfe82-e6bc-42e4-a3e8-e98ad601fe81",
@@ -3720,7 +4093,8 @@
         "type": "Opening",
         "song": "Rose",
         "artist": "Anna Tsuchiya"
-      }
+      },
+      "loudness": 6.6
     },
     {
       "id": "95194fa5-963d-4db4-8174-52a7a8b75a5b",
@@ -3732,7 +4106,8 @@
       "aliases": [
         "Tengen Toppa Gurren Lagann"
       ],
-      "duration": 261
+      "duration": 261,
+      "loudness": -0.3
     },
     {
       "id": "3000529d-71bd-48e9-9261-305c0210756e",
@@ -3746,7 +4121,8 @@
         "type": "Opening",
         "song": "abnormalize",
         "artist": "Ling tosite sigure"
-      }
+      },
+      "loudness": 1.1
     },
     {
       "id": "6ea693ab-9ca1-4b99-ab6b-3b938a5a455e",
@@ -3756,7 +4132,8 @@
       "answer": "No Game No Life",
       "hint": "Frère et sœur joueurs",
       "duration": 99,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -6.5
     },
     {
       "id": "35987800-e763-44cd-b1b0-2da8dc697658",
@@ -3765,7 +4142,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=KOWcj7XKnfQ",
       "answer": "Overlord",
       "hint": "Squelette tout-puissant",
-      "duration": 89
+      "duration": 89,
+      "loudness": -5.8
     },
     {
       "id": "c7ad34e7-3c21-4e8c-936a-d211b81c03d3",
@@ -3778,7 +4156,8 @@
         "Dan Da Dan"
       ],
       "duration": 100,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -4.4
     },
     {
       "id": "80914eb9-b5ab-4665-ad8b-35e7b226979e",
@@ -3803,7 +4182,8 @@
       "aliases": [
         "Cyberpunk"
       ],
-      "duration": 211
+      "duration": 211,
+      "loudness": 4.8
     },
     {
       "id": "84b687d6-02d5-4392-80a0-4806ac916901",
@@ -3816,7 +4196,8 @@
         "Kuroko no Basket"
       ],
       "duration": 99,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -5.6
     },
     {
       "id": "407d4308-25ad-4f27-9d49-cb89b8525d18",
@@ -3840,7 +4221,8 @@
       "aliases": [
         "Madoka Magica"
       ],
-      "duration": 273
+      "duration": 273,
+      "loudness": 5.4
     },
     {
       "id": "da8656ce-76a3-49bf-bc70-88e64714691f",
@@ -3849,7 +4231,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=dWfxcRj39tg",
       "answer": "Black Lagoon",
       "hint": "MELL",
-      "duration": 87
+      "duration": 87,
+      "loudness": -8.3
     },
     {
       "id": "a393fe8c-ff69-45ed-996d-a1308d6eb5e0",
@@ -3869,7 +4252,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=Eq6EYcpWB_c",
       "answer": "Samurai Champloo",
       "hint": "Samouraïs et hip-hop",
-      "duration": 89
+      "duration": 89,
+      "loudness": -8.7
     },
     {
       "id": "606002b1-0ce3-4ea8-a975-edcf15ae3988",
@@ -3902,7 +4286,8 @@
         "type": "Opening",
         "song": "Around the World",
         "artist": "m.o.v.e"
-      }
+      },
+      "loudness": 1.1
     },
     {
       "id": "c675ed1f-aac0-4f45-95d0-e074076533c3",
@@ -3912,7 +4297,8 @@
       "answer": "Shaman King",
       "hint": "Chamans",
       "duration": 95,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -4.1
     },
     {
       "id": "72c8181a-8985-4e1a-b78e-42967e5cac54",
@@ -3923,7 +4309,8 @@
       "hint": "Exorcistes et Akuma",
       "duration": 95,
       "startTime": 4,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": 7.1
     },
     {
       "id": "24ac35ec-bfd9-4635-b97d-2d9333a8be53",
@@ -3950,7 +4337,8 @@
         "type": "Opening",
         "song": "Duvet",
         "artist": "Boa"
-      }
+      },
+      "loudness": -0.1
     },
     {
       "id": "283b4ce1-49bf-4cc7-b393-e74eb0d0adbb",
@@ -3968,7 +4356,8 @@
         "type": "Opening",
         "song": "Inner Universe",
         "artist": "Origa"
-      }
+      },
+      "loudness": 5.3
     },
     {
       "id": "36467c57-99fa-4426-b1b7-3d816921f1e8",
@@ -3993,7 +4382,8 @@
       "answer": "Dorohedoro",
       "hint": "(K)NoW_NAME",
       "duration": 116,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": 0
     },
     {
       "id": "3f327c31-f90d-4142-93c4-f25e61b59d35",
@@ -4007,7 +4397,8 @@
         "type": "Opening",
         "song": "Wild Side",
         "artist": "ALI"
-      }
+      },
+      "loudness": 6.4
     },
     {
       "id": "f48d2271-eee6-49e1-b239-2a4fa39eba7e",
@@ -4033,7 +4424,8 @@
       "endTime": 92,
       "fields": {
         "type": "Opening"
-      }
+      },
+      "loudness": -5.5
     },
     {
       "id": "19820ae7-753b-4766-8ee8-37947257c410",
@@ -4047,7 +4439,8 @@
         "type": "Opening",
         "song": "Iro Kousui",
         "artist": "Yoh Kamiyama"
-      }
+      },
+      "loudness": 7.1
     },
     {
       "id": "333f31d0-e7b2-4d05-8293-e86f69a192d3",
@@ -4075,7 +4468,8 @@
         "type": "Opening",
         "song": "My Soul, Your Beats!",
         "artist": "Lia"
-      }
+      },
+      "loudness": 4.6
     },
     {
       "id": "1fa6e8f9-81c0-41c3-a683-ebce53b43b82",
@@ -4085,7 +4479,8 @@
       "answer": "Another",
       "hint": "ALI PROJECT",
       "duration": 101,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -2.1
     },
     {
       "id": "373cdc6b-f439-4856-8189-94d56843384d",
@@ -4110,7 +4505,8 @@
         "type": "Opening",
         "song": "Motteke! Sailor Fuku",
         "artist": "Aya Hirano"
-      }
+      },
+      "loudness": 7.9
     },
     {
       "id": "8c525082-c524-4386-8a61-c83866a07e24",
@@ -4139,7 +4535,8 @@
         "type": "Opening",
         "song": "Sakura Kiss",
         "artist": "Chieko Kawabe"
-      }
+      },
+      "loudness": 6.3
     },
     {
       "id": "48f12911-734e-4b51-85e1-3fc1705677b3",
@@ -4162,7 +4559,8 @@
       "answer": "Fate/Zero",
       "hint": "Guerre du Graal",
       "duration": 249,
-      "startTime": 3
+      "startTime": 3,
+      "loudness": 2.5
     },
     {
       "id": "378a04c6-ea8f-43bf-909c-c6daf2e2778e",
@@ -4175,7 +4573,8 @@
         "Railgun",
         "Toaru Kagaku no Railgun"
       ],
-      "duration": 90
+      "duration": 90,
+      "loudness": -4.2
     },
     {
       "id": "a10469de-ebd7-455c-87d4-1eb950f139be",
@@ -4210,7 +4609,8 @@
       "aliases": [
         "Ousama Ranking"
       ],
-      "duration": 243
+      "duration": 243,
+      "loudness": 5.8
     },
     {
       "id": "44fa28ac-897f-4012-bd97-d8115c6dbeff",
@@ -4219,7 +4619,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=qUk1ZoCGqsA",
       "answer": "Nichijou",
       "hint": "Quotidien absurde",
-      "duration": 87
+      "duration": 87,
+      "loudness": -3.5
     },
     {
       "id": "0baf1ab7-291e-49ca-a935-c5415f9d8ac0",
@@ -4243,7 +4644,8 @@
         "Shield Hero"
       ],
       "duration": 100,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -7.9
     },
     {
       "id": "c57c677c-8465-45bc-90ad-ee3b8b61459a",
@@ -4258,7 +4660,8 @@
         "Tensei Shitara Slime Datta Ken"
       ],
       "duration": 100,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -3.2
     },
     {
       "id": "5be482d1-5149-40b0-939e-4d557c7a52fc",
@@ -4285,7 +4688,8 @@
         "Red Eyes Sword"
       ],
       "duration": 91,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -5
     },
     {
       "id": "8d1389c0-391c-4ee3-9849-d71bd18c010c",
@@ -4324,7 +4728,8 @@
         "Monogatari"
       ],
       "duration": 284,
-      "endTime": 264
+      "endTime": 264,
+      "loudness": 4
     },
     {
       "id": "16fb0f7b-48b1-4416-8913-714db7153d7b",
@@ -4369,7 +4774,8 @@
         "Delicious in Dungeon",
         "Dungeon Meshi"
       ],
-      "duration": 90
+      "duration": 90,
+      "loudness": -7.8
     },
     {
       "id": "3d1501ad-5165-4961-adfa-ebaac6b45853",
@@ -4405,7 +4811,8 @@
         "Yofukashi no Uta"
       ],
       "duration": 96,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": 7.1
     },
     {
       "id": "60335255-6c1c-42e4-9325-2ce349a369f5",
@@ -4415,7 +4822,8 @@
       "answer": "Hyouka",
       "hint": "ChouCho",
       "duration": 99,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -9
     },
     {
       "id": "92408887-babe-4413-a91f-7910309a46da",
@@ -4460,7 +4868,8 @@
       "answer": "Sakamoto Days",
       "hint": "Tueur à gages retraité",
       "duration": 103,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -0.4
     },
     {
       "id": "61743fae-a995-46b7-ae77-b3f4c9ff8e93",
@@ -4470,7 +4879,8 @@
       "answer": "Gachiakuta",
       "hint": "Paledusk",
       "duration": 100,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -2.9
     },
     {
       "id": "882ae736-1eb0-4883-97a5-02152bbfd5a2",
@@ -4522,7 +4932,8 @@
         "type": "Opening",
         "song": "Blue Bird",
         "artist": "Kobukuro"
-      }
+      },
+      "loudness": 7.1
     },
     {
       "id": "2dfa98ac-57a4-4499-b221-d11c76c65798",
@@ -4535,7 +4946,8 @@
         "Higurashi no Naku Koro ni"
       ],
       "duration": 92,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": 3.4
     },
     {
       "id": "03c862a2-a68a-4f8c-9d79-a5ca656a59a0",
@@ -4579,7 +4991,8 @@
       "answer": "Guilty Crown",
       "hint": "Pouvoir du roi",
       "duration": 353,
-      "startTime": 6
+      "startTime": 6,
+      "loudness": 7.2
     },
     {
       "id": "ffc8076e-5380-40c8-a93d-6f992494ace2",
@@ -4588,7 +5001,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=48BMAvRkggU",
       "answer": "Hellsing",
       "hint": "Vampire",
-      "duration": 78
+      "duration": 78,
+      "loudness": -9.2
     },
     {
       "id": "9c32e860-6966-4790-af6f-d19dcdf7959d",
@@ -4643,7 +5057,8 @@
         "type": "Opening",
         "song": "Boys & Girls",
         "artist": "LM.C"
-      }
+      },
+      "loudness": 7.8
     },
     {
       "id": "15045cb7-0444-49fe-84ab-61fd6b9336ab",
@@ -4657,7 +5072,8 @@
       ],
       "duration": 91,
       "endTime": 88,
-      "still": true
+      "still": true,
+      "loudness": 8.1
     },
     {
       "id": "bac6c24e-4078-4235-9203-f537bd136b5b",
@@ -4692,7 +5108,8 @@
       "answer": "Ergo Proxy",
       "hint": "Monoral",
       "duration": 104,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -2
     },
     {
       "id": "5e453635-610b-4fee-8856-3cc051253f97",
@@ -4714,7 +5131,8 @@
       "aliases": [
         "Sawako"
       ],
-      "duration": 251
+      "duration": 251,
+      "loudness": -5.7
     },
     {
       "id": "8f0077fe-4af8-42b8-9d57-3a73e506ed47",
@@ -4738,7 +5156,8 @@
       "answer": "Clannad",
       "hint": "Famille dango",
       "duration": 91,
-      "endTime": 88
+      "endTime": 88,
+      "loudness": -17.7
     },
     {
       "id": "e0c88675-4eaf-441f-acc3-ed213da356b9",
@@ -4776,7 +5195,8 @@
         "type": "Opening",
         "number": "3"
       },
-      "endTime": 92
+      "endTime": 92,
+      "loudness": -3.5
     },
     {
       "id": "b945249d-ba12-4318-b40b-be4f6754a8a2",
@@ -4792,7 +5212,8 @@
         "song": "No Boy, No Cry",
         "artist": "Stance Punks"
       },
-      "endTime": 91
+      "endTime": 91,
+      "loudness": -4.5
     },
     {
       "id": "3f1f8e42-dc1e-4519-90d2-c5a3d0db10b2",
@@ -4836,7 +5257,8 @@
         "type": "Opening",
         "number": "7"
       },
-      "endTime": 92
+      "endTime": 92,
+      "loudness": -5
     },
     {
       "id": "bef784cc-cd92-4ee6-865f-423bbd5e99f7",
@@ -4889,7 +5311,8 @@
         "song": "Distance",
         "artist": "Long Shot Party"
       },
-      "endTime": 92
+      "endTime": 92,
+      "loudness": -0.3
     },
     {
       "id": "a227f3fa-499a-4835-b8b3-ef5dcba787f8",

@@ -22,12 +22,13 @@ const read = () => settingsService.getSetting('mediaVolume')
 export const LOUDNESS_TARGET_DB = -4
 
 /**
- * Facteur de volume d'un extrait d'après son niveau mesuré par YouTube (1 sans mesure).
+ * Facteur de volume d'un extrait d'après son niveau mesuré par YouTube.
  * YouTube ramène déjà à 0 dB ce qui le dépasse : le niveau joué est min(mesure, 0).
+ * Sans mesure, l'extrait est pris pour un extrait courant (0 dB, la moitié de la banque).
  */
 export function loudnessGain(loudness?: number): number {
-  if (typeof loudness !== 'number' || !Number.isFinite(loudness)) return 1
-  return Math.min(1, 10 ** ((LOUDNESS_TARGET_DB - Math.min(loudness, 0)) / 20))
+  const measured = typeof loudness === 'number' && Number.isFinite(loudness) ? loudness : 0
+  return Math.min(1, 10 ** ((LOUDNESS_TARGET_DB - Math.min(measured, 0)) / 20))
 }
 
 export function useMediaVolume(): number {
