@@ -18,3 +18,7 @@ export function chibiOf(look?: Pick<PlayerLook, 'chibi'> | null): AvatarLook {
 export function sceneOf(bg?: string | null): string | null {
   return bg && bg !== 'aucun' ? `${import.meta.env.BASE_URL}decors/${bg}.webp` : null
 }
+
+/** Le décor d'une scène (accueil, salon, Profil, carte d'un joueur) : sans fond, le studio */
+export const DEFAULT_SCENE = 'violet'
+export const stageOf = (bg?: string | null): string => sceneOf(bg) ?? sceneOf(DEFAULT_SCENE)!

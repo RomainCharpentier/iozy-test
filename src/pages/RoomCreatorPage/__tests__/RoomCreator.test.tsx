@@ -287,7 +287,7 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
 describe('RoomCreator : salon en trois colonnes (UX-02)', () => {
   it('montre le code une seule fois, le QR et le lien d’invitation', async () => {
     renderCreator()
-    expect(await screen.findByRole('heading', { name: 'Ton salon' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { level: 1, name: /Code du salon/ })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Inviter' })).toBeTruthy()
     expect(screen.getByRole('img', { name: /QR code/ })).toBeTruthy()
     expect(screen.getByLabelText(/Code du salon : A B C 1 2 3/)).toBeTruthy()

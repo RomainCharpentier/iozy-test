@@ -17,7 +17,9 @@ import type { GameDifficulty } from '@/services/eveningService'
 import { teamsReady } from '@/lib/game/teams'
 import RoomInvitePanel from '@/pages/RoomCreatorPage/ui/RoomInvitePanel'
 import LobbyChat from '@/components/common/LobbyChat'
-import SectionHeader from '@/components/common/SectionHeader'
+import Stage, { StageCast } from '@/components/common/Stage'
+import { sceneRowStyles as row } from '@/components/common/SceneRow'
+import { Check, Copy } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { settingsService } from '@/services/settingsService'
 
@@ -367,29 +369,38 @@ export default function RoomCreator({
 
   return (
     <div className={styles.layout}>
-      {/* Le code ne s'écrit qu'une fois, dans la carte « Inviter » (UX-19) */}
-      <SectionHeader
-        level={1}
-        title="Ton salon"
-        subtitle={`${host ? `Hôte : ${host.name} · ` : ''}${count} joueur${count > 1 ? 's' : ''}.`}
-      />
+      {/* Le code ne s'écrit qu'une fois, sur la scène (UX-19) */}
+      <Stage
+        bg={host?.look?.bg}
+        figure={<StageCast looks={players} />}
+        labelledBy="room-code"
+        className={styles.stage}
+      >
+        <div className={styles.stageTop}>
+          <p className={styles.kicker}>
+            Ton salon · {count} joueur{count > 1 ? 's' : ''}
+          </p>
+          <h1
+            id="room-code"
+            className={styles.code}
+            aria-label={`Code du salon : ${roomCode.split('').join(' ')}`}
+          >
+            {roomCode}
+          </h1>
+        </div>
+        <div className={styles.stageActions}>
+          <button type="button" className={row.pill} onClick={handleCopyLink}>
+            {copied ? (
+              <Check size={16} aria-hidden="true" />
+            ) : (
+              <Copy size={16} aria-hidden="true" />
+            )}
+            {copied ? 'Lien copié' : 'Copier le lien'}
+          </button>
+        </div>
+      </Stage>
 
       <div className={styles.columns}>
-        <RoomInvitePanel
-          roomCode={roomCode}
-          shareLink={shareLink}
-          copied={copied}
-          onCopyLink={handleCopyLink}
-          showLink={showLink}
-          extra={
-            <>
-              {inviteExtra?.(roomCode)}
-              <LobbyChat roomCode={roomCode} players={players} />
-              <ScreenPairPanel roomCode={roomCode} />
-            </>
-          }
-        />
-
         <RoomPlayersPanel
           players={players}
           playerName={playerName}
@@ -440,6 +451,19 @@ export default function RoomCreator({
           lateJoin={lateJoin}
           onLateJoinChange={setLateJoin}
           players={players}
+        />
+
+        <RoomInvitePanel
+          roomCode={roomCode}
+          shareLink={shareLink}
+          showLink={showLink}
+          extra={
+            <>
+              {inviteExtra?.(roomCode)}
+              <LobbyChat roomCode={roomCode} players={players} />
+              <ScreenPairPanel roomCode={roomCode} />
+            </>
+          }
         />
       </div>
 

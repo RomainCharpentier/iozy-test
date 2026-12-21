@@ -55,18 +55,6 @@
   inset: 0;
 }
 
-// Sans fond : un sol discret sous le chibi
-.spot {
-  position: absolute;
-  left: 50%;
-  bottom: calc((1 - var(--floor)) * 100% - 1.5rem);
-  width: 40%;
-  height: 3rem;
-  border-radius: 50%;
-  background: var(--iozy-surface);
-  transform: translateX(-50%);
-}
-
 // Paquets, Personnaliser : en haut à droite, en verre
 .actions {
   position: absolute;

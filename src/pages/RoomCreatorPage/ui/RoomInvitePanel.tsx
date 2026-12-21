@@ -1,15 +1,13 @@
 import styles from '@/pages/RoomCreatorPage/ui/RoomInvitePanel.module.scss'
 import type { ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Check, Copy, Maximize2, X } from 'lucide-react'
+import { Maximize2, X } from 'lucide-react'
 import InviteQr from '@/components/common/InviteQr'
 import SectionHeader from '@/components/common/SectionHeader'
 
 interface RoomInvitePanelProps {
   roomCode: string
   shareLink: string
-  copied: boolean
-  onCopyLink: () => void
   /** Le lien en clair, à sélectionner : seulement quand la copie a échoué (http sur le réseau local) */
   showLink?: boolean
   /** Place pour « Ouvrir l'écran de salon » (phase 6) */
@@ -17,15 +15,13 @@ interface RoomInvitePanelProps {
 }
 
 /**
- * « Inviter » (UX-02), première colonne du salon : le code en grand, lisible de loin
- * (le seul endroit où il s'écrit, UX-19), le QR qui mène à la page d'invitation, en
- * grand à la demande pour qu'on le scanne depuis le canapé, et le lien à copier.
+ * « Inviter » (UX-02), à droite du salon : le QR qui mène à la page d'invitation, en grand à
+ * la demande pour qu'on le scanne depuis le canapé. Le code et « Copier le lien » sont sur la
+ * scène (le code ne s'écrit qu'une fois, UX-19).
  */
 export default function RoomInvitePanel({
   roomCode,
   shareLink,
-  copied,
-  onCopyLink,
   showLink = false,
   extra,
 }: RoomInvitePanelProps) {
@@ -35,9 +31,6 @@ export default function RoomInvitePanel({
         className={styles.header}
         title={<span id="room-invite-title">Inviter</span>}
       />
-      <p className={styles.code} aria-label={`Code du salon : ${roomCode.split('').join(' ')}`}>
-        {roomCode}
-      </p>
       <InviteQr value={shareLink} />
       <Dialog.Root>
         <Dialog.Trigger asChild>
@@ -61,10 +54,6 @@ export default function RoomInvitePanel({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-      <button type="button" className="iozy-btn iozy-btn--secondary" onClick={onCopyLink}>
-        {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-        {copied ? 'Lien copié' : 'Copier le lien'}
-      </button>
       {showLink && (
         <input
           id="room-share-link"

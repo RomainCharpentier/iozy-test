@@ -5,11 +5,11 @@
   width: 100%;
 }
 
-/* Trois colonnes dans l'ordre du temps (UX-02) : inviter, les joueurs, la partie.
-   Deux colonnes sur tablette (la partie dessous), une sur téléphone. */
+/* Sous la scène : les joueurs, la partie, puis l'invitation (QR, chat, télé) à droite.
+   Deux colonnes sur tablette (l'invitation dessous), une sur téléphone. */
 .columns {
   display: grid;
-  grid-template-columns: minmax(240px, 0.8fr) minmax(260px, 1fr) minmax(300px, 1.3fr);
+  grid-template-columns: minmax(240px, 0.85fr) minmax(320px, 1.35fr) minmax(250px, 0.8fr);
   gap: 1.25rem;
   align-items: start;
 
@@ -24,4 +24,39 @@
   @media (max-width: 720px) {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---- La scène du salon (DA 4b) : le décor de l'hôte, les joueurs, le code en grand ---- */
+.stage {
+  min-height: 17rem;
+}
+
+.stageTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--iozy-text-dim);
+}
+
+// Le code se lit de loin : grand, espacé, chiffres à chasse fixe
+.code {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
 }

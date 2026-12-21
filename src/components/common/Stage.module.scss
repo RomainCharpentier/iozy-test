@@ -1,0 +1,128 @@
+// La scène : décor peint, voile à gauche, personnages à droite (accueil 4b, 2026-12-21).
+// `data-theme="dark"` sur la section : texte et contrôles en tons de nuit, même en thème clair.
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  min-height: 19.75rem;
+  border-radius: var(--iozy-radius-sheet);
+  overflow: hidden;
+  background: var(--iozy-bg);
+  color: var(--iozy-text);
+  box-shadow: var(--iozy-shadow-lg);
+}
+
+// Le sol des décors est à 80 % de leur hauteur : on le cale vers le bas de la scène
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 74%;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--iozy-bg) 96%, transparent) 0%,
+    color-mix(in srgb, var(--iozy-bg) 86%, transparent) 38%,
+    color-mix(in srgb, var(--iozy-bg) 12%, transparent) 75%
+  );
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+  max-width: 40rem;
+  padding: 2.5rem 2.75rem;
+}
+
+.figure {
+  position: absolute;
+  right: 4%;
+  bottom: -0.75rem;
+  width: 46%;
+  height: calc(100% - 0.5rem);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.chibi {
+  height: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 92%;
+}
+
+.castChibi {
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline: -1.5%;
+}
+
+// Plus de trois : la troupe rapetisse pour tenir
+.cast[data-count='4'] .castChibi,
+.cast[data-count='5'] .castChibi,
+.cast[data-count='6'] .castChibi {
+  height: 78%;
+}
+
+.more {
+  align-self: center;
+  margin-left: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-full, 999px);
+  background: color-mix(in srgb, var(--iozy-bg) 78%, transparent);
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+  .stage {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .veil {
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--iozy-bg) 96%, transparent) 45%,
+      color-mix(in srgb, var(--iozy-bg) 20%, transparent) 100%
+    );
+  }
+
+  .figure {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: -1;
+    width: 100%;
+    height: 11rem;
+    margin-bottom: -1.5rem;
+  }
+
+  .content {
+    padding: 1.5rem 1.25rem 1.5rem;
+  }
+}

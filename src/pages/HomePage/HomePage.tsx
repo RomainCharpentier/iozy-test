@@ -15,6 +15,7 @@ import { buildQuickGame, loadQuestionBank } from '@/services/quickGameService'
 import { normalizeRoomCode } from '@/services/roomService'
 import { getFormat, type GameFormatId } from '@/lib/game/formats'
 import type { BankSummary } from '@/services/bankService'
+import { useAccount } from '@/lib/account/GameAccount'
 
 /**
  * L'accueil (UX-01) : le format, puis « Partie rapide » ; rejoindre par code à côté.
@@ -26,6 +27,7 @@ export default function HomePage() {
   const roomParam = searchParams.get('room')
   const { setGameState } = useGameState()
   const { ensureName, sheet } = useEnsureName()
+  const account = useAccount()
   // Le résumé de la banque est lu dès l'arrivée : la phrase dit combien d'extraits
   // il y a, et le clic sur « Partie rapide » n'attend plus le réseau.
   const [bank, setBank] = useState<BankSummary | null | undefined>(undefined)
@@ -110,20 +112,19 @@ export default function HomePage() {
         formatId={formatId}
         onFormatChange={changeFormat}
         onQuickGame={() => ensureName(createRoom)}
-        themes={
-          <ThemeShelf
-            summary={bank}
-            disabled={isPreparing}
-            onPlay={(themes) => ensureName((name) => createRoom(name, themes))}
-          />
-        }
-        aside={
+        look={account?.look}
+        who={<PlayerStrip />}
+        main={
           <>
-            <PlayerStrip />
-            <Friends />
             <PublicRooms />
+            <ThemeShelf
+              summary={bank}
+              disabled={isPreparing}
+              onPlay={(themes) => ensureName((name) => createRoom(name, themes))}
+            />
           </>
         }
+        aside={<Friends />}
       />
       {sheet}
     </>

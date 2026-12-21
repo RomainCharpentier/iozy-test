@@ -3,8 +3,8 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-6);
-  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  border-radius: var(--iozy-radius-card-lg);
   text-align: center;
 }
 
@@ -12,17 +12,6 @@
 .header {
   align-self: stretch;
   text-align: left;
-}
-
-/* Lisible de loin (UX-02) : grand, chasse fixe ; en encre, le rose reste aux actions */
-.code {
-  margin: 0;
-  font-family: var(--font-family-mono);
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
 }
 
 .link {

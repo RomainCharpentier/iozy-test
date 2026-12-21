@@ -1,8 +1,8 @@
 import styles from '@/pages/HomePage/PublicRooms.module.scss'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Globe, RefreshCw, Users } from 'lucide-react'
-import PlayerAvatar from '@/components/common/PlayerAvatar'
+import { RefreshCw, Users } from 'lucide-react'
+import SceneRow, { sceneRowStyles as row } from '@/components/common/SceneRow'
 import { soundManager } from '@/utils/sounds'
 import { loadPublicRooms, type PublicRoom } from '@/services/roomService'
 
@@ -32,8 +32,9 @@ function statusOf(room: PublicRoom): string {
 }
 
 /**
- * Les parties publiques (accueil) : les salons que leur hôte a ouverts à tous. Rejoindre
- * passe par la page d'invitation, comme un lien reçu (nom, puis le salon).
+ * « En ce moment » (accueil 4b) : les salons que leur hôte a ouverts à tous, une ligne par
+ * salon (décor et chibi de l'hôte). Rejoindre passe par la page d'invitation, comme un lien
+ * reçu (nom, puis le salon). Sans salon, une pastille le dit et les thèmes prennent la place.
  */
 export default function PublicRooms() {
   const navigate = useNavigate()
@@ -59,31 +60,28 @@ export default function PublicRooms() {
     }
   }, [tick])
 
-  const subtitle =
+  const status =
     rooms === undefined
       ? 'Chargement…'
       : rooms === null
         ? 'La liste ne répond pas pour l’instant.'
         : rooms.length === 0
-          ? 'Aucun salon public'
+          ? 'Aucun salon ouvert'
           : `${rooms.length} salon${rooms.length > 1 ? 's' : ''} ouvert${rooms.length > 1 ? 's' : ''} à tous.`
 
   return (
     <section
-      className={`iozy-verre ${styles.panel}`}
+      className={styles.panel}
       aria-labelledby="public-rooms-title"
       data-testid="public-rooms"
     >
       <header className={styles.header}>
-        <div>
-          <h2 id="public-rooms-title" className={styles.title}>
-            <Globe size={18} aria-hidden="true" />
-            Parties publiques
-          </h2>
-          <p className={styles.subtitle} role="status">
-            {subtitle}
-          </p>
-        </div>
+        <h2 id="public-rooms-title" className={styles.title}>
+          En ce moment
+        </h2>
+        <p className={styles.status} role="status" data-empty={!rooms || rooms.length === 0}>
+          {status}
+        </p>
         <button
           type="button"
           className={styles.refresh}
@@ -91,7 +89,7 @@ export default function PublicRooms() {
           aria-label="Actualiser la liste"
           title="Actualiser"
         >
-          <RefreshCw size={16} aria-hidden="true" />
+          <RefreshCw size={15} aria-hidden="true" />
         </button>
       </header>
 
@@ -100,32 +98,45 @@ export default function PublicRooms() {
           {rooms.map((room) => {
             const hostName = room.host?.name ?? 'Quelqu’un'
             return (
-              <li key={room.code} className={styles.row} data-testid="public-room">
-                <PlayerAvatar className={styles.avatar} look={room.host?.look} />
-                <div className={styles.info}>
-                  <span className={styles.name}>Salon de {hostName}</span>
-                  <span className={styles.meta}>
-                    {statusOf(room)} · {describePublicRoom(room)}
-                  </span>
-                </div>
-                <span className={styles.count} title="Joueurs dans le salon">
-                  <Users size={14} aria-hidden="true" />
-                  {room.players}/{room.maxPlayers}
-                </span>
-                <button
-                  type="button"
-                  className={styles.join}
-                  disabled={room.full}
-                  onClick={() => {
-                    soundManager.playClick()
-                    navigate(`/rejoindre/${room.code}`)
-                  }}
-                  aria-label={
-                    room.full ? `Salon de ${hostName} complet` : `Rejoindre le salon de ${hostName}`
+              <li key={room.code}>
+                <SceneRow
+                  testId="public-room"
+                  look={room.host?.look}
+                  title={`Le salon de ${hostName}`}
+                  meta={describePublicRoom(room)}
+                  extra={
+                    <>
+                      <span className={styles.count} title="Joueurs dans le salon">
+                        <Users size={14} aria-hidden="true" />
+                        {room.players} / {room.maxPlayers}
+                      </span>
+                      <span
+                        className={row.dot}
+                        data-state={room.phase === 'playing' ? 'playing' : 'waiting'}
+                      >
+                        {statusOf(room)}
+                      </span>
+                    </>
                   }
-                >
-                  {room.full ? 'Complet' : 'Rejoindre'}
-                </button>
+                  action={
+                    <button
+                      type="button"
+                      className={row.pill}
+                      disabled={room.full}
+                      onClick={() => {
+                        soundManager.playClick()
+                        navigate(`/rejoindre/${room.code}`)
+                      }}
+                      aria-label={
+                        room.full
+                          ? `Salon de ${hostName} complet`
+                          : `Rejoindre le salon de ${hostName}`
+                      }
+                    >
+                      {room.full ? 'Complet' : 'Rejoindre'}
+                    </button>
+                  }
+                />
               </li>
             )
           })}

@@ -1,55 +1,31 @@
-/* Le joueur (accueil) : tête, niveau, barre d'XP cyan, paquets en ambre. */
-
+// En haut de la scène : « Nova · Niveau 7 », la barre d'XP cyan, les paquets en ambre
 .strip {
-  display: flex;
+  align-self: flex-start;
+  display: inline-flex;
   align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 1rem;
-  padding: 0.875rem 1.125rem;
-  border-radius: var(--radius-xl);
-  color: var(--text-primary);
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--iozy-text-dim);
   text-decoration: none;
+
+  &:hover {
+    color: var(--iozy-text);
+  }
 
   &:focus-visible {
     outline: 3px solid var(--accent-text);
     outline-offset: 3px;
+    border-radius: 0.5rem;
   }
 }
 
-.avatar {
-  flex: none;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: var(--radius-full);
-}
-
-.info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.125rem;
-  min-width: 0;
-}
-
-.name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 800;
-}
-
-.meta {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-}
-
 .bar {
-  display: block;
+  width: 7rem;
   height: 0.375rem;
-  margin-top: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--iozy-text-dim) 25%, transparent);
   overflow: hidden;
-  border-radius: var(--radius-full);
-  background: var(--iozy-surface2);
 }
 
 .fill {
@@ -61,13 +37,12 @@
 
 .packs {
   display: inline-flex;
-  flex: none;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--tone-amber) 18%, transparent);
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone-amber) 16%, transparent);
   color: var(--tone-amber);
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
 }

@@ -10,14 +10,14 @@
   min-width: 0;
 }
 
-/* L'échelle des apps Iozy (lot 234, comme IozyCore) : 28 px pour un titre de
-   section, 48 px pour le titre d'un écran. */
+/* DA 4b (2026-12-21) : 20 px très gras pour un titre de section (« En ce moment »,
+   « Thèmes »), 48 px pour le titre d'un écran. */
 .title {
   margin: 0;
   font-family: var(--font-family-display);
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--text-primary);
 }

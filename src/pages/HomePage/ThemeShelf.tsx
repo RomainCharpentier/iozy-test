@@ -1,10 +1,22 @@
 import styles from '@/pages/HomePage/ThemeShelf.module.scss'
 import { useEffect, useState } from 'react'
-import { Play, Sparkles } from 'lucide-react'
+import {
+  Castle,
+  Clapperboard,
+  Disc3,
+  Gamepad2,
+  Moon,
+  Music,
+  Palette,
+  Sparkles,
+  Tv,
+  type LucideIcon,
+} from 'lucide-react'
+import SceneRow, { sceneRowStyles as row } from '@/components/common/SceneRow'
 import { DEFAULT_CATEGORIES, type Category, type CategoryInfo } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { categoriesWithQuestions, type BankSummary } from '@/services/bankService'
-import { isSubTheme, themeNameOf } from '@/lib/game/subThemes'
+import { isSubTheme, parentOf, themeNameOf } from '@/lib/game/subThemes'
 import { soundManager } from '@/utils/sounds'
 
 /** Un sous-thème plus petit ne devient jamais thème du jour */
@@ -20,6 +32,20 @@ export function dailyTheme(summary: BankSummary, date = new Date()): Category | 
   const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000)
   return candidates[day % candidates.length]
 }
+
+/** L'image d'un thème : un décor peint et une icône à son ton (jamais d'emoji, charte) */
+const THEME_LOOK: Record<string, { decor: string; Icon: LucideIcon; tone: string }> = {
+  chansons: { decor: 'violet', Icon: Music, tone: 'var(--tone-violet)' },
+  series: { decor: 'vert', Icon: Tv, tone: 'var(--tone-green)' },
+  animes: { decor: 'aurore', Icon: Disc3, tone: 'var(--tone-pink)' },
+  'animes-openings': { decor: 'rose', Icon: Sparkles, tone: 'var(--tone-pink)' },
+  'animes-endings': { decor: 'cyan', Icon: Moon, tone: 'var(--tone-cyan)' },
+  films: { decor: 'ambre', Icon: Clapperboard, tone: 'var(--tone-amber)' },
+  jeux: { decor: 'cyan', Icon: Gamepad2, tone: 'var(--tone-cyan)' },
+  disney: { decor: 'rose', Icon: Castle, tone: 'var(--tone-violet)' },
+  'dessins-animes': { decor: 'ambre', Icon: Palette, tone: 'var(--tone-amber)' },
+}
+const lookOf = (id: Category) => THEME_LOOK[parentOf(id)] ?? THEME_LOOK.chansons
 
 interface ThemeShelfProps {
   summary: BankSummary | null | undefined
@@ -53,51 +79,47 @@ export default function ThemeShelf({ summary, disabled, onPlay }: ThemeShelfProp
     soundManager.playStart()
     onPlay(categories)
   }
-  const emojiOf = (id: string) => infos.find((c) => c.id === id.split(':')[0])?.emoji ?? ''
+
+  const themeRow = (id: Category, isDaily = false) => {
+    const { decor, Icon, tone } = lookOf(id)
+    const name = themeNameOf(id, infos)
+    return (
+      <SceneRow
+        bg={decor}
+        icon={<Icon size={26} color={tone} aria-hidden="true" />}
+        tone={isDaily ? 'daily' : undefined}
+        testId={isDaily ? 'daily-theme' : undefined}
+        title={
+          <>
+            {name}
+            {isDaily && <span className={styles.badge}>Thème du jour</span>}
+          </>
+        }
+        meta={`${summary.categories[id]} extraits`}
+        action={
+          <button
+            type="button"
+            className={row.pill}
+            disabled={disabled}
+            onClick={() => play([id])}
+            aria-label={`Jouer : ${name}`}
+          >
+            Jouer
+          </button>
+        }
+      />
+    )
+  }
 
   return (
     <section className={styles.shelf} aria-labelledby="home-themes-title">
       <h2 id="home-themes-title" className={styles.title}>
         Thèmes
       </h2>
-      {daily && (
-        <button
-          type="button"
-          className={styles.daily}
-          disabled={disabled}
-          onClick={() => play([daily])}
-          data-testid="daily-theme"
-        >
-          <span className={styles.dailyBadge}>
-            <Sparkles size={14} aria-hidden="true" />
-            Thème du jour
-          </span>
-          <span className={styles.dailyName}>
-            <span aria-hidden="true">{emojiOf(daily)}</span> {themeNameOf(daily, infos)}
-          </span>
-          <span className={styles.dailyMeta}>{summary.categories[daily]} extraits</span>
-          <span className={styles.dailyPlay} aria-hidden="true">
-            <Play size={18} fill="currentColor" />
-          </span>
-        </button>
-      )}
+      {daily && themeRow(daily, true)}
       <ul className={styles.grid}>
         {themes.map((id) => (
-          <li key={id}>
-            <button
-              type="button"
-              className={styles.tile}
-              disabled={disabled}
-              onClick={() => play([id])}
-              aria-label={`Jouer : ${themeNameOf(id, infos)}`}
-            >
-              <span className={styles.tileEmoji} aria-hidden="true">
-                {emojiOf(id)}
-              </span>
-              <span className={styles.tileName}>{themeNameOf(id, infos)}</span>
-              <span className={styles.tileCount}>{summary.categories[id]}</span>
-            </button>
-          </li>
+          <li key={id}>{themeRow(id)}</li>
         ))}
       </ul>
     </section>

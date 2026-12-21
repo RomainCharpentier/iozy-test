@@ -17,7 +17,7 @@ import {
 import { describeGame, describeRules, readRules, DEFAULT_RULES } from '@/lib/game/rules'
 import { soundManager } from '@/utils/sounds'
 import { TIMING } from '@/services/gameService'
-import PlayerAvatar from '@/components/common/PlayerAvatar'
+import Stage, { StageCast } from '@/components/common/Stage'
 
 /** Nouvelle tentative quand le serveur ne répond pas (UX-01, `lancement-injoignable`) */
 const RETRY_MS = 5000
@@ -165,101 +165,99 @@ export default function InvitePage() {
 
   return (
     <div className={styles.page}>
-      <section className={`iozy-verre ${styles.card}`} aria-labelledby="invite-title">
-        <div className={styles.avatars} aria-hidden="true">
-          {/* La tête du chibi (P2-11), l'« Invité » sans compte */}
-          {preview.players.slice(0, 3).map((p, i) => (
-            <PlayerAvatar key={i} className={styles.avatar} look={p.look} />
-          ))}
-          {preview.players.length > 3 && (
-            <span className={`${styles.avatar} ${styles.avatarMore}`}>
-              +{preview.players.length - 3}
-            </span>
-          )}
-        </div>
-        <h1 id="invite-title" className={styles.title}>
-          {preview.settings.isPublic
-            ? `Le salon public de ${hostName}`
-            : `${hostName} t’invite à un blindtest`}
-        </h1>
-        <p className={styles.lead}>
-          Salon <span className={styles.code}>{preview.code}</span>
-          {names.length > 0 && <> · avec {describePlayers(names)}</>}
-        </p>
+      {/* Le décor de l'hôte et ceux qui sont déjà là, en chibis (DA 4b) */}
+      <Stage
+        bg={preview.players.find((p) => p.isHost)?.look?.bg}
+        figure={
+          <StageCast looks={preview.players.map((p, i) => ({ id: String(i), look: p.look }))} />
+        }
+        labelledBy="invite-title"
+      >
+        <div className={styles.card}>
+          <h1 id="invite-title" className={styles.title}>
+            {preview.settings.isPublic
+              ? `Le salon public de ${hostName}`
+              : `${hostName} t’invite à un blindtest`}
+          </h1>
+          <p className={styles.lead}>
+            Salon <span className={styles.code}>{preview.code}</span>
+            {names.length > 0 && <> · avec {describePlayers(names)}</>}
+          </p>
 
-        <ul className={styles.facts}>
-          {questionCount !== null && (
-            <li>
-              {describeGame({
-                questionCount,
-                themeNames: preview.settings.categories.map((id) => themeNameOf(id, themeNames)),
-                totalThemes: Object.keys(themeNames).length,
-                timeLimitSeconds: preview.settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
-              })}
-            </li>
-          )}
-          <li>{describeRules(rules)}</li>
-          {playing && (
-            <li className={styles.playing} role="status">
-              La partie a commencé
-              {preview.questionIndex !== null && preview.totalQuestions
-                ? ` (extrait ${preview.questionIndex + 1} sur ${preview.totalQuestions})`
-                : ''}
-            </li>
-          )}
-          {preview.phase === 'finished' && <li>La partie vient de finir</li>}
-          {lateClosed && !preview.full && (
-            <li className={styles.playing} role="status" data-testid="invite-late-closed">
-              Arrivées fermées pendant la partie
-            </li>
-          )}
-          {preview.full && (
-            <li className={styles.playing} role="status" data-testid="invite-full">
-              Complet · {preview.players.length} joueurs
-            </li>
-          )}
-        </ul>
+          <ul className={styles.facts}>
+            {questionCount !== null && (
+              <li>
+                {describeGame({
+                  questionCount,
+                  themeNames: preview.settings.categories.map((id) => themeNameOf(id, themeNames)),
+                  totalThemes: Object.keys(themeNames).length,
+                  timeLimitSeconds: preview.settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
+                })}
+              </li>
+            )}
+            <li>{describeRules(rules)}</li>
+            {playing && (
+              <li className={styles.playing} role="status">
+                La partie a commencé
+                {preview.questionIndex !== null && preview.totalQuestions
+                  ? ` (extrait ${preview.questionIndex + 1} sur ${preview.totalQuestions})`
+                  : ''}
+              </li>
+            )}
+            {preview.phase === 'finished' && <li>La partie vient de finir</li>}
+            {lateClosed && !preview.full && (
+              <li className={styles.playing} role="status" data-testid="invite-late-closed">
+                Arrivées fermées pendant la partie
+              </li>
+            )}
+            {preview.full && (
+              <li className={styles.playing} role="status" data-testid="invite-full">
+                Complet · {preview.players.length} joueurs
+              </li>
+            )}
+          </ul>
 
-        <form
-          className={styles.nameForm}
-          onSubmit={(e) => {
-            e.preventDefault()
-            void enter()
-          }}
-        >
-          <label className={styles.label} htmlFor="invite-name">
-            {account ? 'Ton pseudo' : 'Ton nom de joueur'}
-          </label>
-          <input
-            id="invite-name"
-            className={`iozy-field ${styles.nameInput}`}
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value)
-              setNameError(null)
+          <form
+            className={styles.nameForm}
+            onSubmit={(e) => {
+              e.preventDefault()
+              void enter()
             }}
-            placeholder="Ton nom"
-            maxLength={NAME_MAX}
-            autoFocus={!name}
-            autoComplete="nickname"
-            aria-invalid={!!nameError}
-            aria-describedby={nameError ? 'invite-name-error' : undefined}
-          />
-          {nameError && (
-            <p id="invite-name-error" className={styles.error} role="alert">
-              {nameError}
-            </p>
-          )}
-          <button
-            type="submit"
-            className={`iozy-btn iozy-btn--primary ${styles.enter}`}
-            disabled={preview.full === true || lateClosed}
           >
-            {playing ? 'Entrer dans la partie' : 'Entrer dans le salon'}
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
-        </form>
-      </section>
+            <label className={styles.label} htmlFor="invite-name">
+              {account ? 'Ton pseudo' : 'Ton nom de joueur'}
+            </label>
+            <input
+              id="invite-name"
+              className={`iozy-field ${styles.nameInput}`}
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value)
+                setNameError(null)
+              }}
+              placeholder="Ton nom"
+              maxLength={NAME_MAX}
+              autoFocus={!name}
+              autoComplete="nickname"
+              aria-invalid={!!nameError}
+              aria-describedby={nameError ? 'invite-name-error' : undefined}
+            />
+            {nameError && (
+              <p id="invite-name-error" className={styles.error} role="alert">
+                {nameError}
+              </p>
+            )}
+            <button
+              type="submit"
+              className={`iozy-btn iozy-btn--primary ${styles.enter}`}
+              disabled={preview.full === true || lateClosed}
+            >
+              {playing ? 'Entrer dans la partie' : 'Entrer dans le salon'}
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+      </Stage>
     </div>
   )
 }

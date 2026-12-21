@@ -5,7 +5,7 @@ import styles from '@/components/common/PlayerMiniCard.module.scss'
 import ChibiView from '@/components/avatar/ChibiView'
 import { loadCategories } from '@/services/categoryService'
 import { loadPlayerCard, type PlayerCardData } from '@/services/roomService'
-import { chibiOf, sceneOf } from '@/lib/avatar/player'
+import { chibiOf, stageOf } from '@/lib/avatar/player'
 import { isOnFire } from '@/lib/game/liveFeel'
 import { rankLabel } from '@/lib/game/podium'
 import { teamById } from '@/lib/game/teams'
@@ -70,7 +70,7 @@ export default function PlayerMiniCard({
     typeof window !== 'undefined' && window.matchMedia?.('(max-width: 767px)').matches === true
 
   const look = player.look
-  const scene = sceneOf(look?.bg)
+  const scene = stageOf(look?.bg)
   const team = teamById(player.team)
   const onFire = isOnFire(player.streak)
 
@@ -106,10 +106,7 @@ export default function PlayerMiniCard({
           data-testid="player-mini-card"
         >
           <div className={styles.scene} aria-hidden="true">
-            <div
-              className={styles.world}
-              style={scene ? { backgroundImage: `url(${scene})` } : undefined}
-            >
+            <div className={styles.world} style={{ backgroundImage: `url(${scene})` }}>
               <div className={styles.figure}>
                 <ChibiView look={chibiOf(look)} label="" className={styles.chibi} />
               </div>

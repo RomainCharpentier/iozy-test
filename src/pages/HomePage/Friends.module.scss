@@ -1,48 +1,140 @@
-/* Amis (accueil) : même liste que les parties publiques, un champ pour ajouter. */
+// La colonne de droite de l'accueil (4b) : les amis, ou la carte de l'« Invité »
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.125rem;
+  border-radius: 1.375rem;
+  background: color-mix(in srgb, var(--iozy-surface) 90%, transparent);
+  border: 1px solid var(--iozy-line);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friend {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.head {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.25rem;
+  background: var(--iozy-surface2);
+  overflow: hidden;
+}
+
+// L'anneau dit où il en est : vert dans son salon, ambre en partie
+.friend[data-state='waiting'] .head {
+  box-shadow: 0 0 0 2px var(--iozy-ok);
+}
+
+.friend[data-state='playing'] .head {
+  box-shadow: 0 0 0 2px var(--tone-amber);
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-size: 0.875rem;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--iozy-text-dim);
+}
+
+.friend[data-state='waiting'] .meta {
+  color: var(--iozy-ok);
+  font-weight: 700;
+}
+
+.friend[data-state='playing'] .meta {
+  color: var(--tone-amber);
+  font-weight: 700;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--iozy-text-dim);
+  cursor: pointer;
+  opacity: 0;
+
+  .friend:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+    color: var(--iozy-text);
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+// Personne encore : trois places en pointillé
+.slots {
+  display: flex;
+  gap: 0.625rem;
+
+  span {
+    width: 2.875rem;
+    height: 2.875rem;
+    border-radius: 999px;
+    border: 2px dashed var(--iozy-line-strong);
+  }
+}
 
 .form {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.375rem;
 }
 
 .input {
   flex: 1;
   min-width: 0;
-  height: 2.75rem;
-  padding: 0 0.875rem;
+  height: 2.625rem;
+  padding: 0 0.75rem;
   border: 1px solid var(--iozy-line);
-  border-radius: var(--radius-md);
+  border-radius: 0.75rem;
   background: var(--iozy-surface2);
-  color: var(--text-primary);
+  color: var(--iozy-text);
   font: inherit;
-
-  &:focus-visible {
-    outline: 3px solid var(--accent-text);
-    outline-offset: 2px;
-  }
-}
-
-.add,
-.remove {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--iozy-line);
-  border-radius: var(--radius-full);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    border-color: var(--iozy-line-strong);
-    color: var(--text-primary);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
+  font-size: 0.875rem;
 
   &:focus-visible {
     outline: 3px solid var(--accent-text);
@@ -51,21 +143,81 @@
 }
 
 .add {
-  width: 2.75rem;
-  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.625rem;
+  height: 2.625rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 0.75rem;
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--iozy-text-dim);
+    cursor: not-allowed;
+  }
 }
 
-.remove {
-  width: 2.25rem;
-  height: 2.25rem;
+/* ---- Sans compte ---- */
+.guest {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.icon {
-  margin-right: 0.25rem;
-  vertical-align: -3px;
+.guestHead {
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.6rem;
+  background: var(--iozy-surface2);
+  overflow: hidden;
 }
 
-.live {
-  color: var(--iozy-ok);
-  font-weight: 600;
+.guestName {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  background: var(--iozy-surface2);
+  color: var(--iozy-text-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.wide {
+  justify-content: center;
+}
+
+.secondary {
+  display: grid;
+  place-items: center;
+  height: 2.625rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--iozy-line-strong);
+  color: var(--iozy-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+  }
 }

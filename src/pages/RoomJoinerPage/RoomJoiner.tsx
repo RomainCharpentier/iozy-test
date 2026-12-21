@@ -15,7 +15,7 @@ import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
-import Troupe, { type TroupeRound } from '@/pages/GamePage/ui/Troupe'
+import Stage, { StageCast } from '@/components/common/Stage'
 import LobbyChat from '@/components/common/LobbyChat'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
@@ -29,8 +29,6 @@ interface RoomJoinerProps {
   onBack: () => void
 }
 
-/** Personne n'a encore répondu : une seule instance, stable d'un rendu à l'autre */
-const NO_ONE = new Set<string>()
 export default function RoomJoiner({
   roomCode,
   playerName: initialPlayerName,
@@ -209,59 +207,60 @@ export default function RoomJoiner({
   }
 
   const connected = players.filter((p) => p.connected !== false).length
-  // La scène du salon (UX-5) : les chibis déjà là, en pose neutre, rien à deviner encore
-  const idleRound: TroupeRound = {
-    isRevealPhase: false,
-    foundPlayerIds: [],
-    answeredPlayers: NO_ONE,
-    playerAnswers: {},
-    validatedAnswers: {},
-  }
   const soundChecked = players.some((p) => p.id === getPlayerId() && p.soundChecked)
 
   // Salon de l'invité (UX-5) : où en est la partie, ce qui l'attend en deux lignes, qui est
   // là ; « Tester le son » en action principale, « Quitter » en lien discret, en bas.
   return (
     <div className={styles.page}>
-      <SectionHeader
-        level={1}
-        title={
-          <>
-            Salon <span className={styles.code}>{roomCode}</span>
-          </>
-        }
-        subtitle={`${connected} joueur${connected > 1 ? 's' : ''} connecté${connected > 1 ? 's' : ''} sur ${players.length}.`}
-      />
-
-      {gameStarted ? (
-        <p className={`${styles.status} ${styles.statusStarting}`} role="status">
-          <Play size={16} aria-hidden="true" />
-          La partie démarre !
-        </p>
-      ) : isHost ? (
-        <div className={styles.hostStart}>
-          <p className={styles.status} role="status">
-            <Crown size={16} aria-hidden="true" />
-            Tu es maintenant l’hôte.
+      <Stage
+        bg={players.find((p) => p.isHost)?.look?.bg}
+        figure={<StageCast looks={players} />}
+        labelledBy="joiner-code"
+      >
+        <div className={styles.stageTop}>
+          <p className={styles.kicker}>
+            {connected} joueur{connected > 1 ? 's' : ''} connecté{connected > 1 ? 's' : ''} sur{' '}
+            {players.length}
           </p>
-          <button
-            type="button"
-            className={`${ds.btn} ${ds.btnPrimary}`}
-            onClick={handleStartAsHost}
-            disabled={!settings || isStarting}
+          <h1
+            id="joiner-code"
+            className={styles.stageCode}
+            aria-label={`Salon ${roomCode.split('').join(' ')}`}
           >
-            <Play size={16} aria-hidden="true" />
-            {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
-          </button>
+            {roomCode}
+          </h1>
         </div>
-      ) : (
-        <p className={styles.status} role="status">
-          <Hourglass size={16} aria-hidden="true" />
-          En attente que l’hôte lance la partie…
-        </p>
-      )}
-
-      <Troupe players={players} selfId={getPlayerId()} questionIndex={-1} {...idleRound} />
+        <div className={styles.stageBottom}>
+          {gameStarted ? (
+            <p className={`${styles.status} ${styles.statusStarting}`} role="status">
+              <Play size={16} aria-hidden="true" />
+              La partie démarre !
+            </p>
+          ) : isHost ? (
+            <div className={styles.hostStart}>
+              <p className={styles.status} role="status">
+                <Crown size={16} aria-hidden="true" />
+                Tu es maintenant l’hôte.
+              </p>
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnPrimary}`}
+                onClick={handleStartAsHost}
+                disabled={!settings || isStarting}
+              >
+                <Play size={16} aria-hidden="true" />
+                {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
+              </button>
+            </div>
+          ) : (
+            <p className={styles.status} role="status">
+              <Hourglass size={16} aria-hidden="true" />
+              En attente que l’hôte lance la partie…
+            </p>
+          )}
+        </div>
+      </Stage>
 
       {settings && (settings.questionCount || settings.rules) && (
         <section

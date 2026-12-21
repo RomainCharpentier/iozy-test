@@ -41,8 +41,11 @@
 /* « Fond nu, un aplat » (lot 234, comme IozyCore) : un groupe se pose sur le
    fond, un filet au-dessus, sans boîte ni ombre. */
 .card {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+  // Le panneau de la DA 4b (2026-12-21) : une surface pleine, un filet, de grands rayons
+  padding: 1.25rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card-lg);
+  background: color-mix(in srgb, var(--iozy-surface) 90%, transparent);
 }
 
 .cardHeader {

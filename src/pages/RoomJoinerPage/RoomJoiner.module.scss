@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 1.5rem;
   width: 100%;
-  max-width: 42rem;
+  max-width: 56rem;
   margin: 0 auto;
 }
 
@@ -112,4 +112,39 @@
     outline-offset: 2px;
     border-radius: var(--radius-md);
   }
+}
+
+/* ---- La scène du salon (DA 4b) : le décor de l'hôte, les joueurs, le code ---- */
+.stageTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--iozy-text-dim);
+}
+
+.stageCode {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stageBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.stageBottom .status {
+  background: color-mix(in srgb, var(--iozy-bg) 70%, transparent);
 }

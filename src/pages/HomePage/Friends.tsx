@@ -1,9 +1,9 @@
-import styles from '@/pages/HomePage/PublicRooms.module.scss'
-import own from '@/pages/HomePage/Friends.module.scss'
+import styles from '@/pages/HomePage/Friends.module.scss'
+import { sceneRowStyles as row } from '@/components/common/SceneRow'
 import { useEffect, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Check, UserPlus, UserRound, X } from 'lucide-react'
+import { Check, Gift, Lock, Star, UserPlus, Users, X } from 'lucide-react'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { soundManager } from '@/utils/sounds'
 import { useAccount } from '@/lib/account/GameAccount'
@@ -17,16 +17,58 @@ import {
 } from '@/services/accountService'
 import { PUBLIC_ROOMS_REFRESH_MS } from '@/pages/HomePage/PublicRooms'
 
-function statusOf(friend: Friend): string {
-  if (!friend.mutual) return 'Demande envoyée'
-  if (!friend.room) return `Niveau ${friend.level}`
-  if (friend.room.phase === 'playing') return `En partie · ${friend.room.players} joueurs`
-  return `Dans son salon · ${friend.room.players} joueur${friend.room.players > 1 ? 's' : ''}`
+type State = 'waiting' | 'playing' | 'idle'
+
+function statusOf(friend: Friend): { text: string; state: State } {
+  if (!friend.mutual) return { text: 'Demande envoyée', state: 'idle' }
+  if (!friend.room) return { text: `Niveau ${friend.level}`, state: 'idle' }
+  if (friend.room.phase === 'playing') {
+    return { text: `En partie · ${friend.room.players} joueurs`, state: 'playing' }
+  }
+  const n = friend.room.players
+  return { text: `Dans son salon · ${n} joueur${n > 1 ? 's' : ''}`, state: 'waiting' }
+}
+
+/** Ce qu'un compte ouvre, verrouillé pour l'« Invité » */
+const PERKS = [
+  { label: 'Amis', Icon: Users },
+  { label: 'Paquets', Icon: Gift },
+  { label: 'Succès', Icon: Star },
+]
+
+/** Sans compte (accueil 4b) : l'« Invité », ce qu'un compte ouvre, créer ou se connecter */
+function GuestCard() {
+  return (
+    <section className={styles.panel} aria-labelledby="guest-title" data-testid="guest-card">
+      <div className={styles.guest}>
+        <PlayerAvatar className={styles.guestHead} look={null} />
+        <h2 id="guest-title" className={styles.guestName}>
+          Invité
+        </h2>
+      </div>
+      <ul className={styles.perks}>
+        {PERKS.map(({ label, Icon }) => (
+          <li key={label} className={styles.perk}>
+            <Icon size={15} aria-hidden="true" />
+            {label}
+            <Lock size={11} aria-label="verrouillé" />
+          </li>
+        ))}
+      </ul>
+      <Link to="/profil" className={`${row.pill} ${styles.wide}`}>
+        Créer un compte
+      </Link>
+      <Link to="/profil" className={styles.secondary}>
+        Se connecter
+      </Link>
+    </section>
+  )
 }
 
 /**
  * Les amis (accueil, avec un compte) : deux comptes qui se sont ajoutés l'un l'autre se
  * voient en jeu et se rejoignent sans lien. Relu toutes les 10 s quand l'onglet est visible.
+ * Sans compte, la carte de l'« Invité » à la place.
  */
 export default function Friends() {
   const account = useAccount()
@@ -52,7 +94,7 @@ export default function Friends() {
     }
   }, [account])
 
-  if (!account) return null
+  if (!account) return <GuestCard />
 
   const run = async (action: () => Promise<FriendsView>) => {
     setBusy(true)
@@ -77,105 +119,106 @@ export default function Friends() {
 
   const friends = view?.friends ?? []
   const requests = view?.requests ?? []
-  const playing = friends.filter((f) => f.room).length
+  // Ceux qui jouent d'abord : on les rejoint d'un geste
+  const sorted = [...friends].sort((a, b) => Number(!!b.room) - Number(!!a.room))
 
   return (
-    <section
-      className={`iozy-verre ${styles.panel}`}
-      aria-labelledby="friends-title"
-      data-testid="friends"
-    >
-      <header className={styles.header}>
-        <div>
-          <h2 id="friends-title" className={styles.title}>
-            <UserRound size={18} aria-hidden="true" />
-            Amis
-          </h2>
-          {playing > 0 && (
-            <p className={styles.subtitle} role="status">
-              {playing} en jeu
-            </p>
-          )}
-        </div>
-      </header>
+    <section className={styles.panel} aria-labelledby="friends-title" data-testid="friends">
+      <h2 id="friends-title" className={styles.title}>
+        Amis
+      </h2>
 
       {(requests.length > 0 || friends.length > 0) && (
         <ul className={styles.list}>
           {requests.map((request) => (
-            <li key={`r-${request.pseudo}`} className={styles.row} data-testid="friend-request">
-              <PlayerAvatar className={styles.avatar} look={request.look} />
-              <div className={styles.info}>
+            <li key={`r-${request.pseudo}`} className={styles.friend} data-testid="friend-request">
+              <PlayerAvatar className={styles.head} look={request.look} />
+              <span className={styles.who}>
                 <span className={styles.name}>{request.pseudo}</span>
                 <span className={styles.meta}>Veut être ton ami</span>
-              </div>
+              </span>
               <button
                 type="button"
-                className={styles.join}
+                className={row.pill}
                 disabled={busy}
                 onClick={() => run(() => addFriend(request.pseudo))}
               >
-                <Check size={16} aria-hidden="true" className={own.icon} />
+                <Check size={14} aria-hidden="true" />
                 Accepter
               </button>
             </li>
           ))}
-          {friends.map((friend) => (
-            <li key={friend.pseudo} className={styles.row} data-testid="friend">
-              <PlayerAvatar className={styles.avatar} look={friend.look} />
-              <div className={styles.info}>
-                <span className={styles.name}>{friend.pseudo}</span>
-                <span className={`${styles.meta} ${friend.room ? own.live : ''}`}>
-                  {statusOf(friend)}
+          {sorted.map((friend) => {
+            const status = statusOf(friend)
+            return (
+              <li
+                key={friend.pseudo}
+                className={styles.friend}
+                data-state={status.state}
+                data-testid="friend"
+              >
+                <PlayerAvatar className={styles.head} look={friend.look} />
+                <span className={styles.who}>
+                  <span className={styles.name}>{friend.pseudo}</span>
+                  <span className={styles.meta}>{status.text}</span>
                 </span>
-              </div>
-              {friend.room ? (
-                <button
-                  type="button"
-                  className={styles.join}
-                  disabled={friend.room.full}
-                  onClick={() => {
-                    soundManager.playClick()
-                    navigate(`/rejoindre/${friend.room!.code}`)
-                  }}
-                  aria-label={`Rejoindre ${friend.pseudo}`}
-                >
-                  {friend.room.full ? 'Complet' : 'Rejoindre'}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className={own.remove}
-                  disabled={busy}
-                  onClick={() => run(() => removeFriend(friend.pseudo))}
-                  aria-label={`Retirer ${friend.pseudo}`}
-                  title="Retirer"
-                >
-                  <X size={16} aria-hidden="true" />
-                </button>
-              )}
-            </li>
-          ))}
+                {friend.room ? (
+                  <button
+                    type="button"
+                    className={row.pill}
+                    disabled={friend.room.full}
+                    onClick={() => {
+                      soundManager.playClick()
+                      navigate(`/rejoindre/${friend.room!.code}`)
+                    }}
+                    aria-label={`Rejoindre ${friend.pseudo}`}
+                  >
+                    {friend.room.full ? 'Complet' : 'Rejoindre'}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.remove}
+                    disabled={busy}
+                    onClick={() => run(() => removeFriend(friend.pseudo))}
+                    aria-label={`Retirer ${friend.pseudo}`}
+                    title="Retirer"
+                  >
+                    <X size={15} aria-hidden="true" />
+                  </button>
+                )}
+              </li>
+            )
+          })}
         </ul>
       )}
 
-      <form className={own.form} onSubmit={submit}>
+      {friends.length === 0 && requests.length === 0 && (
+        <div className={styles.slots} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      )}
+
+      <form className={styles.form} onSubmit={submit}>
         <input
-          className={own.input}
+          className={styles.input}
           value={pseudo}
           onChange={(event) => setPseudo(event.target.value)}
-          placeholder="Pseudo"
+          placeholder="Pseudo d’un ami"
           aria-label="Pseudo d’un ami"
           maxLength={20}
           autoComplete="off"
         />
         <button
           type="submit"
-          className={own.add}
+          className={styles.add}
           disabled={busy || !pseudo.trim()}
           aria-label="Ajouter un ami"
           title="Ajouter"
         >
-          <UserPlus size={18} aria-hidden="true" />
+          <UserPlus size={17} aria-hidden="true" />
         </button>
       </form>
     </section>

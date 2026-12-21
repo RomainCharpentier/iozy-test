@@ -3,7 +3,7 @@ import { Eye, Trophy } from 'lucide-react'
 import type { ReactNode } from 'react'
 import ChibiEffect from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
-import { chibiOf, sceneOf } from '@/lib/avatar/player'
+import { chibiOf, stageOf } from '@/lib/avatar/player'
 import type { PlayerLook } from '@/lib/game/types'
 import type { AccountProgress } from '@/services/accountService'
 
@@ -28,7 +28,7 @@ interface PlayerCardProps {
  * Une pièce essayée dans l'inventaire s'y voit avant d'être portée.
  */
 export default function PlayerCard({ name, look, progress, actions, trial }: PlayerCardProps) {
-  const scene = sceneOf(look.bg)
+  const scene = stageOf(look.bg)
   const chibi = chibiOf(look)
   // Un petit saut à chaque pièce portée ou essayée ; immobile au repos
   const lookKey = `${chibi.avatar}-${chibi.palette}-${look.bg}-${look.frame}-${look.effect}`
@@ -37,10 +37,9 @@ export default function PlayerCard({ name, look, progress, actions, trial }: Pla
       <div className={styles.scene}>
         <div
           className={styles.world}
-          style={scene ? { backgroundImage: `url(${scene})` } : undefined}
+          style={{ backgroundImage: `url(${scene})` }}
           aria-hidden="true"
         >
-          {!scene && <span className={styles.spot} />}
           <div className={styles.figure}>
             <ChibiEffect effect={look.effect} />
             <ChibiView
