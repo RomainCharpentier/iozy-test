@@ -14,10 +14,22 @@ describe('Manches spéciales (X-02)', () => {
     assert.deepStrictEqual(drawn.map(q => q.variant ?? null), [null, 'steps', null, 'steps', null, 'steps']);
   });
 
-  test('« Jamais », la rapidité ou aucune variante cochée : aucune manche spéciale', () => {
-    for (const rules of [classic('never'), { ...classic('often'), mode: 'speed' }, classic('often', [])]) {
+  test('« Jamais » ou aucune variante cochée : aucune manche spéciale', () => {
+    for (const rules of [classic('never'), classic('often', [])]) {
       assert.ok(withVariants(videos(6), rules, () => 0).every(q => !q.variant));
     }
+  });
+
+  test('la rapidité a aussi ses manches spéciales', () => {
+    const drawn = withVariants(videos(6), { ...classic('often', ['flash']), mode: 'speed' }, () => 0);
+    assert.strictEqual(drawn[1].variant, 'flash');
+  });
+
+  test('sans indices, aucune question ne garde le sien', () => {
+    const withHints = videos(3).map(q => ({ ...q, hint: 'Ninja' }));
+    assert.ok(withVariants(withHints, { ...classic('never'), hints: false }).every(q => q.hint === undefined));
+    assert.strictEqual(withVariants(withHints, classic('never'))[0].hint, 'Ninja');
+    assert.strictEqual(withHints[0].hint, 'Ninja'); // la banque n'est pas touchée
   });
 
   test('une variante tirée la partie d\'avant ne reste pas', () => {

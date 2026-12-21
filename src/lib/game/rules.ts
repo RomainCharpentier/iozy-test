@@ -24,11 +24,13 @@ export interface GameRules {
   mode: RuleMode
   /** Indice affiché dès le début ; sinon à mi-chrono (A-11) */
   hintAtStart: boolean
+  /** Faux : partie sans indice (le serveur les retire) */
+  hints: boolean
   /** Suggestions pendant la frappe (A-03) */
   typingHelp: boolean
   /** Essais par cible en règle « rapidité » : 1, 3 ou 5 */
   attempts: number
-  /** Fréquence des manches spéciales (classique seulement) */
+  /** Fréquence des manches spéciales (les deux règles) */
   specials: SpecialsRate
   /** Variantes qui peuvent être tirées */
   variants: RoundVariant[]
@@ -37,6 +39,7 @@ export interface GameRules {
 export const DEFAULT_RULES: GameRules = {
   mode: 'classic',
   hintAtStart: false,
+  hints: true,
   typingHelp: true,
   attempts: 3,
   // Éclair (8 s), à l'image (sans son) et par paliers (son haché) se demandent : personne ne
@@ -48,6 +51,7 @@ export const DEFAULT_RULES: GameRules = {
 export const CLASSIC_RULES: GameRules = {
   mode: 'classic',
   hintAtStart: true,
+  hints: true,
   typingHelp: true,
   attempts: 3,
   specials: 'never',
@@ -72,6 +76,7 @@ export function readRules(input: unknown, fallback: GameRules = CLASSIC_RULES): 
   return {
     mode: raw.mode === 'speed' || raw.mode === 'classic' ? raw.mode : fallback.mode,
     hintAtStart: typeof raw.hintAtStart === 'boolean' ? raw.hintAtStart : fallback.hintAtStart,
+    hints: typeof raw.hints === 'boolean' ? raw.hints : fallback.hints,
     typingHelp: typeof raw.typingHelp === 'boolean' ? raw.typingHelp : fallback.typingHelp,
     attempts:
       typeof raw.attempts === 'number' &&
@@ -122,21 +127,33 @@ export function describeGame({
 
 /** La règle en une ligne, pour le salon et l'écran « Rejoindre » (A-06) */
 export function describeRules(rules: GameRules): string {
-  return rules.mode === 'speed'
-    ? `Plus tu trouves vite, plus tu marques · ${rules.attempts === 1 ? '1 seul essai' : `${rules.attempts} essais`}`
-    : rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
-      ? 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point · manches spéciales'
-      : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point'
+  const specials = rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
+  return [
+    rules.mode === 'speed'
+      ? `Plus tu trouves vite, plus tu marques · ${rules.attempts === 1 ? '1 seul essai' : `${rules.attempts} essais`}`
+      : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point',
+    specials && 'manches spéciales',
+    rules.hints === false && 'sans indice',
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }
 
 /** Les règles en quelques mots, sur la ligne repliée « Règles » du salon :
  *  « Classique, manches spéciales, indice à mi-chrono » */
 export function rulesBrief(rules: GameRules): string {
-  const hint = rules.hintAtStart ? 'indice dès le début' : 'indice à mi-chrono'
-  if (rules.mode === 'speed')
-    return `Rapidité, ${rules.attempts === 1 ? '1 essai' : `${rules.attempts} essais`}, ${hint}`
+  const hint =
+    rules.hints === false
+      ? 'sans indice'
+      : rules.hintAtStart
+        ? 'indice dès le début'
+        : 'indice à mi-chrono'
   const specials = rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
-  return ['Classique', specials && 'manches spéciales', hint].filter(Boolean).join(', ')
+  const mode =
+    rules.mode === 'speed'
+      ? `Rapidité, ${rules.attempts === 1 ? '1 essai' : `${rules.attempts} essais`}`
+      : 'Classique'
+  return [mode, specials && 'manches spéciales', hint].filter(Boolean).join(', ')
 }
 
 /** Secondes avant l'ouverture de l'indice (0 : déjà ouvert) : dès le début si l'hôte

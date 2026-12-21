@@ -301,7 +301,7 @@ export default function QuestionCard({
   const rules = speed?.rules ?? CLASSIC_RULES
 
   // Manche spéciale (X-02), tirée par le serveur en règle classique
-  const variant = speedOn ? undefined : question.variant
+  const variant = question.variant
   const guessing = !isRevealPhase && !waitingForGo
   const roundSeconds = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
   // Le chrono n'est parti qu'une fois qu'il décompte (avant, il vaut la durée ou 0)
@@ -317,7 +317,14 @@ export default function QuestionCard({
   const answerWorthRef = useRef<{ id?: string; worth: number } | null>(null)
   const kept = answerWorthRef.current
   const keptWorth = kept && kept.id === question.id && userAnswer.trim() ? kept.worth : undefined
-  const worth = variant === 'flash' ? 2 : steps ? (keptWorth ?? steps.worth) : undefined
+  // Valeur de la réponse (classique) : à la rapidité, les points viennent du temps
+  const worth = speedOn
+    ? undefined
+    : variant === 'flash'
+      ? 2
+      : steps
+        ? (keptWorth ?? steps.worth)
+        : undefined
   const mainLocked = speedOn && (speed!.mainTarget.found || speed!.mainTarget.attemptsLeft <= 0)
 
   // Sans souris : une lettre tapée n'importe où pendant la devinette va dans la réponse

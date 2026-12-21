@@ -485,86 +485,85 @@ export default function RoomConfigPanel({
                   }))}
                 />
               )}
-              {rules.mode === 'classic' && (
-                <>
-                  <Segmented
-                    id="room-specials"
-                    label="Manches spéciales"
-                    small
-                    value={rules.specials}
-                    onChange={(specials) => setRules({ specials })}
-                    options={[
-                      { value: 'never' as const, label: 'Jamais', testId: 'specials-never' },
-                      {
-                        value: 'sometimes' as const,
-                        label: 'Parfois',
-                        hint: 'Une manche sur quatre environ',
-                        testId: 'specials-sometimes',
-                      },
-                      {
-                        value: 'often' as const,
-                        label: 'Souvent',
-                        hint: 'Une manche sur deux environ',
-                        testId: 'specials-often',
-                      },
-                    ]}
-                  />
-                  {rules.specials !== 'never' && (
-                    <div
-                      className={styles.chips}
-                      role="group"
-                      aria-label="Manches spéciales tirées"
-                    >
-                      {VARIANTS.map((variant) => {
-                        const selected = rules.variants.includes(variant)
-                        const Icon = VARIANT_ICONS[variant]
-                        return (
-                          <button
-                            key={variant}
-                            type="button"
-                            className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
-                            aria-pressed={selected}
-                            title={VARIANT_INFO[variant].rule}
-                            data-testid={`variant-${variant}`}
-                            onClick={() => {
-                              soundManager.playClick()
-                              setRules({
-                                variants: selected
-                                  ? rules.variants.filter((v) => v !== variant)
-                                  : VARIANTS.filter(
-                                      (v) => v === variant || rules.variants.includes(v)
-                                    ),
-                              })
-                            }}
-                          >
-                            <span className={styles.themeMark} aria-hidden="true">
-                              {selected ? (
-                                <Check size={14} strokeWidth={3} />
-                              ) : (
-                                <Icon size={14} strokeWidth={2.5} />
-                              )}
-                            </span>
-                            {VARIANT_INFO[variant].name}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
-                </>
-              )}
-              <div className={styles.toggleBlock}>
-                <label className={styles.toggle}>
-                  <input
-                    type="checkbox"
-                    checked={rules.hintAtStart}
-                    onChange={(e) => {
-                      soundManager.playClick()
-                      setRules({ hintAtStart: e.target.checked })
-                    }}
-                  />
-                  Indice dès le début
-                </label>
-              </div>
+              <>
+                <Segmented
+                  id="room-specials"
+                  label="Manches spéciales"
+                  small
+                  value={rules.specials}
+                  onChange={(specials) => setRules({ specials })}
+                  options={[
+                    { value: 'never' as const, label: 'Jamais', testId: 'specials-never' },
+                    {
+                      value: 'sometimes' as const,
+                      label: 'Parfois',
+                      hint: 'Une manche sur quatre environ',
+                      testId: 'specials-sometimes',
+                    },
+                    {
+                      value: 'often' as const,
+                      label: 'Souvent',
+                      hint: 'Une manche sur deux environ',
+                      testId: 'specials-often',
+                    },
+                  ]}
+                />
+                {rules.specials !== 'never' && (
+                  <div className={styles.chips} role="group" aria-label="Manches spéciales tirées">
+                    {VARIANTS.map((variant) => {
+                      const selected = rules.variants.includes(variant)
+                      const Icon = VARIANT_ICONS[variant]
+                      return (
+                        <button
+                          key={variant}
+                          type="button"
+                          className={`${styles.theme} ${selected ? styles.themeSelected : ''}`}
+                          aria-pressed={selected}
+                          title={VARIANT_INFO[variant].rule}
+                          data-testid={`variant-${variant}`}
+                          onClick={() => {
+                            soundManager.playClick()
+                            setRules({
+                              variants: selected
+                                ? rules.variants.filter((v) => v !== variant)
+                                : VARIANTS.filter(
+                                    (v) => v === variant || rules.variants.includes(v)
+                                  ),
+                            })
+                          }}
+                        >
+                          <span className={styles.themeMark} aria-hidden="true">
+                            {selected ? (
+                              <Check size={14} strokeWidth={3} />
+                            ) : (
+                              <Icon size={14} strokeWidth={2.5} />
+                            )}
+                          </span>
+                          {VARIANT_INFO[variant].name}
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </>
+              <Segmented
+                id="room-hints"
+                label="Indice"
+                small
+                value={!rules.hints ? 'never' : rules.hintAtStart ? 'start' : 'half'}
+                onChange={(hint) =>
+                  setRules(
+                    hint === 'never'
+                      ? { hints: false }
+                      : { hints: true, hintAtStart: hint === 'start' }
+                  )
+                }
+                options={[
+                  { value: 'start' as const, label: 'Dès le début', testId: 'hints-start' },
+                  { value: 'half' as const, label: 'À mi-chrono', testId: 'hints-half' },
+                  { value: 'never' as const, label: 'Jamais', testId: 'hints-never' },
+                ]}
+              />
               <label className={styles.toggle}>
                 <input
                   type="checkbox"

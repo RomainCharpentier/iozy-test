@@ -224,7 +224,7 @@ describe('Salon : règles annoncées (A-06) et test du son (A-14)', () => {
 
     host._trigger('room:settings', { roomCode: 'LOBBY1', rules: SPEED, questionCount: 12, categories: ['animes', 'jeux'] })
     const settings = io._events('room:state').at(-1).settings
-    assert.deepStrictEqual(settings.rules, { ...SPEED, attempts: 3, specials: 'never', variants: ['steps', 'image', 'flash'] })
+    assert.deepStrictEqual(settings.rules, { ...SPEED, hints: true, attempts: 3, specials: 'never', variants: ['steps', 'image', 'flash'] })
     assert.strictEqual(settings.questionCount, 12)
     assert.deepStrictEqual(settings.categories, ['animes', 'jeux'])
 

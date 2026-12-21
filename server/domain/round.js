@@ -40,7 +40,7 @@ export const SPECIAL_RATES = Object.freeze({ never: 0, sometimes: 0.25, often: 0
 export const FLASH_SECONDS = 8;
 export const FLASH_POINTS = 2;
 
-export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, typingHelp: true, specials: 'never', variants: VARIANTS });
+export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, hints: true, typingHelp: true, specials: 'never', variants: VARIANTS });
 
 /**
  * Règles reçues d'un client : `mode`, `hintAtStart` (indice dès le début, sinon à
@@ -53,6 +53,8 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
   return {
     mode: RULE_MODES.includes(input.mode) ? input.mode : fallback.mode,
     hintAtStart: typeof input.hintAtStart === 'boolean' ? input.hintAtStart : fallback.hintAtStart,
+    // Faux : aucun indice de la partie (retirés des questions au tirage, `withVariants`)
+    hints: typeof input.hints === 'boolean' ? input.hints : (fallback.hints ?? true),
     typingHelp: typeof input.typingHelp === 'boolean' ? input.typingHelp : fallback.typingHelp,
     attempts: ATTEMPT_CHOICES.includes(input.attempts) ? input.attempts : (fallback.attempts ?? MAX_ATTEMPTS),
     specials: Object.hasOwn(SPECIAL_RATES, input.specials) ? input.specials : (fallback.specials ?? 'never'),
@@ -72,17 +74,19 @@ function variantsFor(question, allowed) {
 }
 
 /**
- * Tire la variante de chaque manche (copies des questions ; `variant` retiré des autres).
- * Une manche éclair prend aussi son chrono (`timeLimit`).
+ * Tire la variante de chaque manche (copies des questions ; `variant` retiré des autres),
+ * dans les deux règles. Une manche éclair prend aussi son chrono (`timeLimit`).
+ * Sans indices (`rules.hints` faux), `hint` est retiré des copies.
  */
 export function withVariants(questions, rules, random = Math.random) {
   if (!Array.isArray(questions)) return questions;
-  const rate = rules?.mode === 'classic' ? (SPECIAL_RATES[rules.specials] ?? 0) : 0;
+  const rate = SPECIAL_RATES[rules?.specials] ?? 0;
   const allowed = Array.isArray(rules?.variants) ? rules.variants : [];
   let previous = null;
   return questions.map((question, index) => {
     if (question === null || typeof question !== 'object') return question;
     const { variant: _ignored, ...plain } = question;
+    if (rules?.hints === false) delete plain.hint;
     const choices = variantsFor(plain, allowed);
     if (index === 0 || previous || choices.length === 0 || random() >= rate) {
       previous = null;
