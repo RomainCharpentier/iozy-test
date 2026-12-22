@@ -88,6 +88,15 @@
   box-shadow: var(--iozy-shadow-md);
 }
 
+/* L'extrait et, à la révélation, le résultat posé à sa droite (RevealResult) */
+.mediaRow {
+  --reveal-side: clamp(14rem, 24vw, 24rem);
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-height: 9rem;
+}
+
 /*
  * Zone média : prend toute la hauteur restante de la colonne.
  * container-type: size permet à la scène (et aux soundwaves) de se dimensionner
@@ -112,6 +121,11 @@
   --soundwave-height: clamp(4rem, calc(100cqh - 5.5rem), 15rem);
   /* Même calcul que la largeur de `.dial` : thème et indice se posent sur son bord */
   --dial-size: min(clamp(8rem, 70cqmin, 15rem), var(--soundwave-height));
+}
+
+/* Le panneau ne change pas de taille : la vidéo se cale à gauche du résultat */
+.gameInterfaceMedia[data-reveal] {
+  padding-right: calc(var(--reveal-side) + 2 * var(--spacing-sm));
 }
 
 /* Scène du lecteur : toute la zone pendant la devinette */
@@ -1172,12 +1186,21 @@
     max-width: none;
   }
 
+  /* Le résultat rejoint la colonne, entre le champ et la scène des chibis */
+  .mediaRow {
+    display: contents;
+  }
+
   .gameInterfaceMedia {
     flex: none;
     aspect-ratio: 16 / 9;
     min-height: 12rem;
-    padding: var(--spacing-xs);
     order: -2;
+
+    &,
+    &[data-reveal] {
+      padding: var(--spacing-xs);
+    }
   }
 
   /* La réponse avant la scène des chibis : dès six joueurs, elle passait sous l'écran */

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import AnswerInput from '@/pages/GamePage/question/AnswerInput'
+import RevealResult from '@/pages/GamePage/question/RevealResult'
 import { matchRange, rankSuggestions } from '@/pages/GamePage/question/suggestionMatch'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
@@ -105,17 +106,18 @@ describe('saisie : la ligne d’état', () => {
   })
 
   it('pas de ligne d’état au reveal', () => {
-    renderInput({ isReveal: true, disabled: true, correctAnswer: 'Naruto' })
+    renderInput({ isReveal: true, disabled: true })
     expect(screen.queryByTestId('answer-status')).toBeNull()
   })
 
   it('au reveal, les autres réponses acceptées sous la réponse', () => {
-    renderInput({
-      isReveal: true,
-      disabled: true,
-      correctAnswer: 'My Hero Academia',
-      acceptedAnswers: ['Boku no Hero Academia', 'MHA', 'BNHA'],
-    })
+    render(
+      <RevealResult
+        mine=""
+        correctAnswer="My Hero Academia"
+        acceptedAnswers={['Boku no Hero Academia', 'MHA', 'BNHA']}
+      />
+    )
     expect(screen.getByTestId('reveal-accepted').textContent).toBe(
       'Aussi accepté : Boku no Hero Academia · MHA · BNHA'
     )

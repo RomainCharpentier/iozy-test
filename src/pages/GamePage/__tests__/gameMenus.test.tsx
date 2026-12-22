@@ -34,6 +34,7 @@ import gameStyles from '@/pages/GamePage/Game.module.scss'
 import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
 import QuitGameDialog, { getQuitConfirmMessage } from '@/pages/GamePage/ui/QuitGameDialog'
 import AnswerInput from '@/pages/GamePage/question/AnswerInput'
+import RevealResult from '@/pages/GamePage/question/RevealResult'
 import EndScreen from '@/pages/GamePage/ui/EndScreen'
 import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
 import { useState } from 'react'
@@ -532,14 +533,15 @@ describe('Bouton Passer', () => {
   })
 
   it('reveal : la mini-barre de temps reflète le temps restant avant la suite', () => {
-    const { rerender } = renderInput({
-      isReveal: true,
-      saveStatus: 'saved',
-      isCorrect: true,
-      correctAnswer: 'Family',
-      revealSecondsRemaining: 10,
-      revealDurationSeconds: 20,
-    })
+    const { rerender } = render(
+      <RevealResult
+        mine="Family"
+        isCorrect
+        correctAnswer="Family"
+        secondsRemaining={10}
+        durationSeconds={20}
+      />
+    )
     const bar = screen.getByRole('progressbar', {
       name: 'Temps restant avant la question suivante',
     })
@@ -547,21 +549,12 @@ describe('Bouton Passer', () => {
     expect(bar.getAttribute('aria-valuemax')).toBe('20')
 
     rerender(
-      <AnswerInput
-        value=""
-        onChange={() => {}}
-        onSubmit={() => {}}
-        disabled
-        onSkipVote={() => {}}
-        players={players}
-        isMediaReady
-        suggestionPool={NO_SUGGESTIONS}
-        isReveal
-        saveStatus="saved"
+      <RevealResult
+        mine="Family"
         isCorrect
         correctAnswer="Family"
-        revealSecondsRemaining={2}
-        revealDurationSeconds={20}
+        secondsRemaining={2}
+        durationSeconds={20}
       />
     )
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('2')
@@ -673,13 +666,7 @@ describe('Bouton Passer', () => {
   ] as const)(
     'reveal : bandeau selon le résultat (« %s » → %s)',
     (value, isCorrect, result, title) => {
-      renderInput({
-        value,
-        disabled: true,
-        isReveal: true,
-        isCorrect,
-        correctAnswer: 'Naruto',
-      })
+      render(<RevealResult mine={value} isCorrect={isCorrect} correctAnswer="Naruto" />)
       const banner = screen.getByTestId('reveal-result')
       expect(banner.getAttribute('data-result')).toBe(result)
       expect(banner.textContent).toContain(title)

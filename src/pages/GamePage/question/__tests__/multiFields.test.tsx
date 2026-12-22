@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import AnswerInput, { type RevealRow } from '@/pages/GamePage/question/AnswerInput'
+import AnswerInput from '@/pages/GamePage/question/AnswerInput'
+import RevealResult, { type RevealRow } from '@/pages/GamePage/question/RevealResult'
 import ExtraAnswerField from '@/pages/GamePage/question/ExtraAnswerField'
 
 // Liste stable : AnswerInput relance son effet de suggestions si la liste change à chaque rendu
@@ -28,16 +29,11 @@ const rows: RevealRow[] = [
 describe('résultat par champ', () => {
   it('affiche une ligne par champ, la réponse fausse barrée et le total de points', () => {
     render(
-      <AnswerInput
-        value="attaque des titans"
-        onChange={vi.fn()}
-        onSubmit={vi.fn()}
-        disabled
-        suggestionPool={NO_SUGGESTIONS}
-        isReveal
+      <RevealResult
+        mine="attaque des titans"
         isCorrect
         correctAnswer="L'Attaque des Titans"
-        revealRows={rows}
+        rows={rows}
       />
     )
     const list = screen.getByTestId('reveal-rows')
@@ -49,17 +45,7 @@ describe('résultat par champ', () => {
   })
 
   it('sans lignes, garde l’affichage de la seule bonne réponse', () => {
-    render(
-      <AnswerInput
-        value=""
-        onChange={vi.fn()}
-        onSubmit={vi.fn()}
-        disabled
-        suggestionPool={NO_SUGGESTIONS}
-        isReveal
-        correctAnswer="Naruto"
-      />
-    )
+    render(<RevealResult mine="" correctAnswer="Naruto" />)
     expect(screen.queryByTestId('reveal-rows')).toBeNull()
     expect(screen.getByText('Naruto')).toBeTruthy()
   })
