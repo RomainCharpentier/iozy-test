@@ -10237,7 +10237,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_63R_swyK8M",
       "answer": "Yu-Gi-Oh!",
-      "hint": "Duel",
+      "hint": "Des cartes et un puzzle millénaire",
       "aliases": [
         "Yu Gi Oh",
         "Yugioh",
@@ -15785,7 +15785,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=J2nMd3r5N_c",
       "answer": "Le Roi Lion",
-      "hint": "Je voudrais déjà être roi",
+      "hint": "Simba, Nala et Zazu",
       "aliases": [
         "The Lion King"
       ],
@@ -16303,7 +16303,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=AS_8aArpYw8",
       "answer": "Encanto",
-      "hint": "La famille Madrigal",
+      "hint": "Une maison magique en Colombie",
       "aliases": [
         "Encanto, la fantastique famille Madrigal"
       ],
@@ -16509,7 +16509,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rKIODB5688I",
       "answer": "Goldorak",
-      "hint": "Robot venu d'Euridia",
+      "hint": "Actarus, venu de la planète Euphor",
       "aliases": [
         "UFO Robot Grendizer",
         "Grendizer"
@@ -17128,16 +17128,17 @@
       "id": "445088d4-9acc-47e4-b8a7-d548838e2274",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=l-Ef9jaiIes",
+      "mediaUrl": "https://www.youtube.com/watch?v=_GxyAeUv7fA",
       "answer": "Shaman King",
       "hint": "Tournoi des chamans",
       "aliases": [
         "Shaman King VF"
       ],
-      "duration": 57,
+      "duration": 61,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 4.6
     },
     {
       "id": "d6a6e0ec-a256-4e6c-99a6-b4679b510ecc",
@@ -17283,7 +17284,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=kH6sdLj-Y8w",
       "answer": "Malo Korrigan",
-      "hint": "Traceurs de l'espace",
+      "hint": "Un pilote et son équipage contre un comte",
       "aliases": [
         "Malo Korrigan et les traceurs de l'espace"
       ],
@@ -17645,7 +17646,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=q7LKEW8r8A4",
       "answer": "Franklin",
-      "hint": "Petite tortue qui grandit",
+      "hint": "Il sait compter deux par deux et lacer ses chaussures",
       "aliases": [
         "Franklin la tortue"
       ],
@@ -18152,7 +18153,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=zRcRtpgox0U",
       "answer": "Babar",
-      "hint": "Roi des éléphants",
+      "hint": "Costume vert et couronne, à Célesteville",
       "aliases": [
         "Babar le roi des éléphants"
       ],
@@ -18407,7 +18408,7 @@
       "id": "b44a7bfb-34f9-45e3-91c6-db90b3227a25",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Ddmk9sNbDUg",
+      "mediaUrl": "https://www.youtube.com/watch?v=s5eH4kfV_eY",
       "answer": "Corneil et Bernie",
       "hint": "Un chien qui parle en secret",
       "aliases": [
@@ -18417,7 +18418,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -2.3
+      "loudness": -6.9
     },
     {
       "id": "fa7203d0-1bdc-466f-980e-510e0a12d07a",
@@ -18570,7 +18571,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fZfsc9p9ecc",
       "answer": "Sabrina",
-      "hint": "Apprentie sorcière, la série animée",
+      "hint": "Deux tantes magiciennes et un chat noir",
       "aliases": [
         "Sabrina l'apprentie sorcière"
       ],
@@ -18634,22 +18635,6 @@
         "Années 90"
       ],
       "loudness": -8.6
-    },
-    {
-      "id": "644789d2-f9a3-4dde-ae13-6182c88cfa28",
-      "category": "dessins-animes",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=P9tq0cy8EHk",
-      "answer": "Charlie et Lola",
-      "hint": "Un grand frère et sa petite sœur",
-      "aliases": [
-        "Charlie & Lola"
-      ],
-      "duration": 94,
-      "tags": [
-        "Années 2000"
-      ],
-      "loudness": -0.3
     },
     {
       "id": "a0ba9c06-dc11-4a2c-b123-632042d7c769",
