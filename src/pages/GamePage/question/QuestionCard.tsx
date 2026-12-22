@@ -620,7 +620,7 @@ export default function QuestionCard({
 
       {stage}
 
-      <div className={gameStyles.gameInterfaceAnswer} data-reveal={isRevealPhase || undefined}>
+      <div className={gameStyles.gameInterfaceAnswer}>
         <AnswerInput
           value={userAnswer}
           onChange={handleAnswerChange}

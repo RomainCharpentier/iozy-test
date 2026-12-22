@@ -22,45 +22,19 @@
   min-width: 0;
 }
 
-/* Révélation : la réponse est sur la vidéo (RevealResult) et l'essai dans la bulle du joueur.
-   Il ne reste que « Suivant » ; les champs gardent le focus et la lecture d'écran. */
+/* Au reveal, le champ est figé : contour neutre, sauf résultat (vert / rouge). */
 .answerActionsReveal {
-  min-height: 3.5rem;
-  border-color: transparent;
-  background: none;
-  box-shadow: none;
-
-  .inputWrapper {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  button.skipBtn {
-    flex: 1;
-    border: 1px solid var(--iozy-line-strong);
-    border-radius: var(--radius-lg);
-  }
+  border-color: var(--iozy-line-strong);
 }
 
-/* Large : « Suivant » dans le coin de la scène des joueurs, qui prend la place de la barre */
-@container (min-width: 56rem) {
-  .answerInputWrapper:has(.answerActionsReveal) {
-    position: absolute;
-    right: var(--space-3);
-    bottom: var(--space-3);
-    width: auto;
+.answerActionsCorrect {
+  border-color: var(--success);
+  background: var(--success-alpha);
+}
 
-    .status {
-      display: none;
-    }
-  }
-
-  .answerActionsReveal {
-    min-height: 2.75rem;
-  }
+.answerActionsIncorrect {
+  border-color: var(--error);
+  background: var(--error-alpha);
 }
 
 .input {
@@ -85,6 +59,11 @@
    * l'outline natif du champ, rectangulaire et décalé par le bouton « Passer », ne
    * suivait pas la forme du bloc. */
   outline: none;
+}
+
+/* Figé, un essai resté sélectionné n'a plus à être surligné */
+.answerActionsReveal .input::selection {
+  background: transparent;
 }
 
 /* Au reveal, la couleur du résultat (vert / rouge) l'emporte sur celle du focus. */
@@ -187,7 +166,8 @@
   justify-content: center;
   gap: var(--space-2);
   flex-shrink: 0;
-  min-width: 6.5rem;
+  /* « Passer » et « Suivant » : la même largeur */
+  min-width: 6.75rem;
   padding: 0 var(--space-4);
   border: none;
   border-left: var(--border-width-thin) solid var(--iozy-line);
@@ -275,7 +255,7 @@
 /* Petit mobile : « Vote envoyé · 1/2 » devient « 1/2 » pour laisser la place au champ */
 @media (max-width: #{bp.$bp-xs - 1px}) {
   .skipBtn {
-    min-width: 0;
+    min-width: 6.25rem;
     padding: 0 var(--space-3);
   }
 
@@ -414,9 +394,19 @@
 }
 
 @media (max-width: #{bp.$bp-sm - 1px}) {
-  /* Petit écran : les champs s'empilent, « Passer » prend toute la largeur dessous */
+  /* Petit écran : les champs s'empilent, « Proposer » et « Passer » partagent la rangée du
+     dessous ; quand « Proposer » s'en va, la hauteur reste la même */
   .answerActionsMulti {
-    flex-direction: column;
+    flex-wrap: wrap;
+
+    .inputWrapper {
+      flex: 1 0 100%;
+    }
+
+    .proposeBtn,
+    .skipBtn {
+      flex: 1 1 0;
+    }
   }
 
   .answerActionsMulti .inputWrapperExtra {
@@ -425,7 +415,7 @@
   }
 
   .answerActionsMulti .skipBtn {
-    min-height: 2.75rem;
+    min-height: 3.25rem;
     border-left: 0;
     border-top: 1px solid var(--iozy-line);
     border-radius: 0 0 calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px);

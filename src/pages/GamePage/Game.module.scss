@@ -90,8 +90,8 @@
   box-shadow: var(--iozy-shadow-md);
 }
 
-/* L'extrait, puis à la révélation la vidéo en 16:9 exact dans la même place : rien d'autre ne
-   bouge. Au plus la hauteur d'un 16:9 de toute la largeur, la troupe prend le reste. */
+/* L'extrait, en 16:9 exact dès la devinette : à la révélation, la vidéo prend le même cadre et
+   rien ne bouge. Au plus la hauteur d'un 16:9 de toute la largeur, la troupe prend le reste. */
 .mediaRow {
   display: flex;
   justify-content: center;
@@ -102,15 +102,15 @@
 }
 
 /*
- * Zone média : prend toute la hauteur restante de la colonne.
+ * Zone média : la hauteur restante de la colonne, en 16:9.
  * container-type: size permet à la scène (et aux soundwaves) de se dimensionner
  * en unités cqw/cqh à partir de la place réellement disponible.
  */
 .gameInterfaceMedia {
   position: relative;
-  flex: 1 1 0;
-  min-height: 9rem;
-  width: 100%;
+  flex: none;
+  width: calc(100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
   min-width: 0;
   container-type: size;
   display: flex;
@@ -127,12 +127,9 @@
   --dial-size: min(clamp(8rem, 70cqmin, 15rem), var(--soundwave-height));
 }
 
-/* Le cadre, c'est la vidéo : 16:9, sans marge ni bordure autour de l'image */
-.gameInterfaceMedia[data-reveal] {
-  flex: none;
-  width: calc(100cqh * 16 / 9);
-  aspect-ratio: 16 / 9;
-  min-height: 0;
+/* L'image remplit le cadre, sans marge ni bordure (manche « À l'image » comprise) */
+.gameInterfaceMedia[data-reveal],
+.gameInterfaceMedia:has(.mediaStageVideo) {
   padding: 0;
   border: 0;
 }
@@ -161,11 +158,9 @@
 @keyframes mediaReveal {
   from {
     opacity: 0;
-    transform: scale(0.97);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -216,14 +211,6 @@
 
 .gameInterfaceAnswer > * {
   width: 100%;
-}
-
-/* Large, à la révélation : la barre s'efface (AnswerInput), la scène des joueurs grandit d'autant
-   (Troupe) et l'extrait garde sa hauteur */
-@container (min-width: 56rem) {
-  .gameInterfaceAnswer[data-reveal] {
-    margin-top: calc(-1 * var(--spacing-sm));
-  }
 }
 
 /* Barre du haut : une seule ligne compacte (progression | chrono | score |
@@ -1190,13 +1177,8 @@
     aspect-ratio: 16 / 9;
     min-height: 12rem;
     order: -2;
-
+    width: 100%;
     padding: var(--spacing-xs);
-
-    &[data-reveal] {
-      width: 100%;
-      padding: 0;
-    }
   }
 
   /* La réponse avant la scène des chibis : dès six joueurs, elle passait sous l'écran */
