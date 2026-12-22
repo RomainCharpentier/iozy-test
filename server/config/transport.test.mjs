@@ -42,8 +42,8 @@ describe('Transport HTTP et socket sous /test', () => {
     assert.strictEqual(res.status, 200)
     const body = await res.json()
     assert.strictEqual(body.status, 'ok')
-    // F-01 : la version servie, et le commit quand il est connu
-    assert.match(body.version, /^\d+\.\d+\.\d+/)
+    // F-01 : la version (null tant que le rang du commit est inconnu) et le commit
+    assert.ok(body.version === null || /^\d+\.\d+\.\d+$/.test(body.version))
     assert.ok(body.commit === null || typeof body.commit === 'string')
   })
 

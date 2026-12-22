@@ -1,105 +1,76 @@
-/**
- * Toast « mise à jour disponible » : un seul écouteur et un seul toast, et son bouton
- * ne recharge jamais en pleine partie.
- */
+/** « Une mise à jour est disponible » : quand le commit en ligne n'est plus celui de la page. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
-const { toastMock } = vi.hoisted(() => ({ toastMock: vi.fn() }))
+const { toastMock, current } = vi.hoisted(() => ({
+  toastMock: Object.assign(vi.fn(), { dismiss: vi.fn() }),
+  current: vi.fn(),
+}))
 vi.mock('sonner', () => ({ toast: toastMock }))
+vi.mock('@/api', () => ({ versionApi: { current } }))
 
 import { UpdateNotification, UPDATE_TOAST_ID } from '@/components/common/UpdateNotification'
-import { resetUpdateStateForTests, hasPendingUpdate } from '@/utils/serviceWorker'
+import { checkSiteVersion, resetSiteVersionForTests } from '@/services/versionService'
 
-/** Registration factice : le test déclenche lui-même updatefound et statechange */
-function fakeRegistration() {
-  const listeners = new Set<() => void>()
-  const worker = Object.assign(new EventTarget(), {
-    state: 'installing' as ServiceWorkerState,
-    postMessage: vi.fn(),
-  })
-  const registration = {
-    installing: worker,
-    update: vi.fn(() => Promise.resolve()),
-    addEventListener: vi.fn((_type: string, listener: () => void) => listeners.add(listener)),
-    removeEventListener: vi.fn((_type: string, listener: () => void) => listeners.delete(listener)),
-    /** Une nouvelle version est trouvée puis installée */
-    announceUpdate() {
-      for (const listener of [...listeners]) listener()
-      worker.state = 'installed'
-      worker.dispatchEvent(new Event('statechange'))
-    },
-    listenerCount: () => listeners.size,
-  }
-  return { registration, worker }
-}
-
-let fake: ReturnType<typeof fakeRegistration>
-
-beforeEach(() => {
-  vi.useFakeTimers()
-  toastMock.mockClear()
-  sessionStorage.clear()
-  resetUpdateStateForTests()
-  fake = fakeRegistration()
-  Object.defineProperty(navigator, 'serviceWorker', {
-    configurable: true,
-    value: {
-      controller: {},
-      getRegistration: () => Promise.resolve(fake.registration),
-    },
-  })
-})
-
-afterEach(() => {
-  vi.useRealTimers()
-  // @ts-expect-error nettoyage du faux service worker
-  delete navigator.serviceWorker
-})
+const online = (version: string | null, commit: string | null) =>
+  current.mockResolvedValue({ version, commit })
+const comeBack = () => act(async () => void document.dispatchEvent(new Event('visibilitychange')))
 
 async function renderAt(path: string) {
-  const view = render(
+  render(
     <MemoryRouter initialEntries={[path]}>
       <UpdateNotification />
     </MemoryRouter>
   )
-  // getRegistration() est résolue
   await act(async () => {})
-  return view
 }
 
-describe('UpdateNotification', () => {
-  it('pose un seul écouteur, même après plusieurs vérifications périodiques', async () => {
-    await renderAt('/')
-    await act(async () => {
-      vi.advanceTimersByTime(30 * 60 * 1000)
-    })
-    expect(fake.registration.update.mock.calls.length).toBeGreaterThan(1)
-    expect(fake.registration.addEventListener).toHaveBeenCalledTimes(1)
-    expect(fake.registration.listenerCount()).toBe(1)
+beforeEach(() => {
+  vi.useFakeTimers()
+  toastMock.mockClear()
+  current.mockReset()
+  resetSiteVersionForTests()
+})
 
-    act(() => fake.registration.announceUpdate())
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+describe('UpdateNotification', () => {
+  it('même commit : rien, même quand le numéro arrive après coup', async () => {
+    online(null, 'aaa')
+    await renderAt('/')
+    online('1.0.303', 'aaa')
+    await comeBack()
+    expect(toastMock).not.toHaveBeenCalled()
+  })
+
+  it('nouveau commit : prévient au retour sur l’onglet comme au bout de 5 minutes', async () => {
+    online('1.0.302', 'aaa')
+    await renderAt('/')
+    online('1.0.303', 'bbb')
+    await comeBack()
     expect(toastMock).toHaveBeenCalledTimes(1)
     expect(toastMock.mock.calls[0][1]).toMatchObject({ id: UPDATE_TOAST_ID })
+    await act(async () => void vi.advanceTimersByTime(5 * 60 * 1000))
+    expect(toastMock).toHaveBeenCalledTimes(2)
   })
 
-  it('retire son écouteur au démontage', async () => {
-    const { unmount } = await renderAt('/')
-    unmount()
-    expect(fake.registration.listenerCount()).toBe(0)
+  it.each(['/salon/K7QF2M', '/ecran'])('jamais dérangé sur %s', async (path) => {
+    online('1.0.302', 'aaa')
+    await checkSiteVersion()
+    online('1.0.303', 'bbb')
+    await renderAt(path)
+    await comeBack()
+    expect(toastMock).not.toHaveBeenCalled()
   })
 
-  it('« Mettre à jour » en pleine partie attend la sortie de /game', async () => {
-    window.history.pushState({}, '', '/test/game')
-    await renderAt('/game')
-    act(() => fake.registration.announceUpdate())
-
-    const { action } = toastMock.mock.calls[0][1]
-    act(() => action.onClick())
-    expect(fake.worker.postMessage).toHaveBeenCalledWith({ type: 'SKIP_WAITING' })
-    // Pas de rechargement : la mise à jour est mise en attente
-    expect(hasPendingUpdate()).toBe(true)
-    window.history.pushState({}, '', '/')
+  it('serveur injoignable : rien', async () => {
+    online('1.0.302', 'aaa')
+    await renderAt('/')
+    current.mockRejectedValue(new Error('hors ligne'))
+    await comeBack()
+    expect(toastMock).not.toHaveBeenCalled()
   })
 })

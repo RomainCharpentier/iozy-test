@@ -9,6 +9,7 @@ import { setupRoomHandlers } from './handlers/roomHandlers.js';
 import { setupGameHandlers } from './handlers/gameHandlers.js';
 import { setupScreenHandlers } from './handlers/screenHandlers.js';
 import { startLinkChecks } from './infrastructure/linkCheckRunner.js';
+import { loadVersion } from './config/version.js';
 import { syncShippedQuestions } from './infrastructure/questionRepository.js';
 
 /** '' pour la racine ; sinon un seul `/` devant, aucun derrière : `test`, `/test/` et `/test` valent `/test`. */
@@ -24,6 +25,9 @@ const basePath = normaliserPrefixe(process.env.IOZYTEST_BASE_PATH);
 // Le dossier du front construit, servi par ce serveur (image Docker) ; absent
 // en dev, où Vite sert le front.
 const staticDir = process.env.IOZYTEST_STATIC_DIR || null;
+
+// Le numéro de version, sans attendre GitHub : /api/health le donne dès qu'il est connu
+loadVersion();
 
 // Créer l'application Express
 const app = createExpressApp({ basePath, staticDir });

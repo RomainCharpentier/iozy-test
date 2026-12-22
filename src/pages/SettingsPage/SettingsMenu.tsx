@@ -14,10 +14,6 @@ import { destinationLabelFor } from '@/components/layout/navItems'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
 import { ERASED_NAME, eraseMyName } from '@/services/eveningService'
 
-const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
-// Le commit construit, pour savoir si une correction est en ligne (F-01)
-const COMMIT = typeof __APP_COMMIT__ !== 'undefined' ? __APP_COMMIT__ : ''
-
 /** Les réglages : une colonne étroite, une carte par sujet (Son, Compte), chaque
  *  changement enregistré aussitôt, la zone de danger à part, teintée. Le thème se
  *  change dans l'en-tête ; le nom et l'avatar, dans le Profil. */
@@ -198,11 +194,6 @@ export default function SettingsMenu() {
           }
         />
       </section>
-
-      <p className={styles.version}>
-        IozyTest · version {VERSION}
-        {COMMIT && <> · {COMMIT}</>}
-      </p>
 
       <ConfirmDialog
         isOpen={showResetDialog}

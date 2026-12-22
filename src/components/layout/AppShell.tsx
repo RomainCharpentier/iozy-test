@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useGameState } from '@/lib/game/GameContext'
+import { useSiteVersion } from '@/services/versionService'
 import DesktopHeader from '@/components/layout/DesktopHeader'
 import MobileHeader from '@/components/layout/MobileHeader'
 import TabBar from '@/components/layout/TabBar'
@@ -29,12 +30,13 @@ function contentWidthFor(pathname: string): ContentWidth {
 /**
  * La coquille : en-tête (bureau) ou en-tête compact + barre au pouce (mobile),
  * la grille de page, le pied de page. Un seul point de bascule, 1024 px, tenu
- * par le CSS de AppShell.module.scss. La version de l'app est dans les Réglages
- * (UX-29), plus dans le pied de chaque page.
+ * par le CSS de AppShell.module.scss. Le pied de chaque page porte la version en
+ * ligne (demande du propriétaire, 2026-12-22 ; elle était dans les Réglages).
  */
 export default function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const { gameState } = useGameState()
+  const site = useSiteVersion()
 
   // La partie (plein écran, son propre bandeau et sa propre barre) vit HORS de la
   // coquille, sous la même adresse que son salon (`/salon/:code`).
@@ -67,6 +69,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
         {/* Servie sous /test à côté d'IozyCore, l'app a la page d'accueil à la
             racine du même site ; seule et à la racine (Vercel, dev), elle n'en a pas. */}
         {import.meta.env.BASE_URL !== '/' && <a href="/">Toutes les apps</a>}
+        {site && (
+          <span data-testid="site-version">
+            {site.version && `v${site.version} · `}
+            {site.commit?.slice(0, 7)}
+          </span>
+        )}
       </footer>
       <RoomReturn />
       <TabBar />

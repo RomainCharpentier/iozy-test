@@ -1,5 +1,5 @@
 /**
- * La version servie (F-01) : celle de package.json et le commit construit.
+ * La version servie (F-01) : `1.0.N`, où N est le rang du commit sur main, et le commit.
  * Le commit vient de IOZYTEST_COMMIT (posé par le Dockerfile, où .git n'est pas
  * copié), de RENDER_GIT_COMMIT (posé par Render), sinon de git quand le dépôt est là (dev), sinon il reste inconnu.
  */
@@ -9,20 +9,18 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const COMMITS_URL = 'https://api.github.com/repos/RomainCharpentier/iozy-test/commits';
+const RETRY_MS = 10 * 60 * 1000;
 
-function readVersion() {
-  try {
-    return JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version ?? null;
-  } catch {
-    return null;
-  }
+/** `1.0`, de package.json : le dernier nombre est celui du commit */
+function readSeries() {
+  const { version } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+  return version.split('.').slice(0, 2).join('.');
 }
 
-export function readCommit(env) {
-  const fromEnv = (env.IOZYTEST_COMMIT || env.RENDER_GIT_COMMIT || '').trim();
-  if (fromEnv) return fromEnv.slice(0, 12);
+function git(...args) {
   try {
-    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
+    return execFileSync('git', args, {
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -33,10 +31,42 @@ export function readCommit(env) {
   }
 }
 
+const commitFromEnv = (env) => (env.IOZYTEST_COMMIT || env.RENDER_GIT_COMMIT || '').trim().slice(0, 12);
+
+export function readCommit(env) {
+  return commitFromEnv(env) || git('rev-parse', '--short', 'HEAD');
+}
+
+/**
+ * Le rang du commit (`git rev-list --count`). L'image n'a pas l'historique : le dépôt étant
+ * public, GitHub le donne sans jeton, c'est le numéro de la dernière page à un commit par page.
+ * `null` si GitHub ne répond pas ou ne connaît pas ce commit.
+ */
+export async function readBuild(env, fetchImpl = fetch) {
+  const commit = commitFromEnv(env);
+  if (!commit) return Number(git('rev-list', '--count', 'HEAD')) || null;
+  try {
+    const res = await fetchImpl(`${COMMITS_URL}?per_page=1&sha=${encodeURIComponent(commit)}`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    const last = res.ok && /[?&]page=(\d+)>; rel="last"/.exec(res.headers.get('link') ?? '');
+    return last ? Number(last[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
 let cached = null;
 
-/** `{ version, commit }`, lus une fois au premier appel. */
+/** `{ version, commit }`, lus une fois ; `version` reste null tant que le rang est inconnu. */
 export function appVersion(env = process.env) {
-  if (!cached) cached = { version: readVersion(), commit: readCommit(env) };
+  if (!cached) cached = { version: null, commit: readCommit(env) };
   return cached;
+}
+
+/** Au démarrage : cherche le rang du commit, et réessaie tant que GitHub ne l'a pas donné. */
+export async function loadVersion(env = process.env) {
+  const build = await readBuild(env);
+  if (build) appVersion(env).version = `${readSeries()}.${build}`;
+  else setTimeout(() => loadVersion(env), RETRY_MS).unref();
 }
