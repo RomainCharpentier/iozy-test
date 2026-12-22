@@ -95,6 +95,8 @@
   display: flex;
   flex: 1 1 0;
   min-height: 9rem;
+  /* Le résultat se cale sur la hauteur de la vidéo */
+  container-type: size;
 }
 
 /*
@@ -168,7 +170,7 @@
 }
 
 /* Révélation vidéo (UX-10) : voile au-dessus du lecteur (pas de survol, donc pas
-   d'habillage YouTube) et carte titre opaque sur le bandeau du haut */
+   d'habillage YouTube) et bandeau opaque, au thème de l'extrait, sur celui du haut */
 .revealShield {
   position: absolute;
   inset: 0;
@@ -180,10 +182,13 @@
   position: absolute;
   inset: 0 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: var(--space-2);
   min-height: 4.25rem;
-  padding: var(--space-3) var(--space-4) var(--space-5);
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-4) var(--space-5);
+  color: var(--tone-violet);
+  font-weight: 700;
   /* Opaque sur la hauteur du bandeau de YouTube, puis un fondu vers l'image */
   background: linear-gradient(
     to bottom,
@@ -191,24 +196,6 @@
     var(--iozy-surface) calc(100% - var(--space-5)),
     transparent 100%
   );
-}
-
-.revealCardLabel {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.revealCardTitle {
-  overflow: hidden;
-  font-family: var(--iozy-font-display);
-  font-size: var(--font-size-lg);
-  font-weight: 800;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .gameInterfaceAnswer {

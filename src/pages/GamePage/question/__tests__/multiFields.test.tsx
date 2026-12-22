@@ -41,7 +41,17 @@ describe('résultat par champ', () => {
     expect(list.querySelector('s')?.textContent).toBe('Shinzou wo Sasageyo')
     expect(list.textContent).toContain('pas noté')
     expect(screen.getByTestId('reveal-total').textContent).toBe('+2 points')
-    expect(screen.getByText('Deux points sur trois')).toBeTruthy()
+    expect(screen.getByText('2 sur 3')).toBeTruthy()
+  })
+
+  it('le titre raté mais l’artiste trouvé : en vert ; rien de rempli : pas de réponse', () => {
+    const { rerender } = render(<RevealResult mine="" correctAnswer="Titre" rows={rows.slice(1)} />)
+    const result = () => screen.getByTestId('reveal-result')
+    expect(result().dataset.result).toBe('correct')
+    const empty = rows.map((row) => ({ ...row, mine: '', ok: row.ok === null ? null : false }))
+    rerender(<RevealResult mine="" correctAnswer="Titre" rows={empty} />)
+    expect(result().dataset.result).toBe('none')
+    expect(result().textContent).toContain('Pas de réponse')
   })
 
   it('sans lignes, garde l’affichage de la seule bonne réponse', () => {

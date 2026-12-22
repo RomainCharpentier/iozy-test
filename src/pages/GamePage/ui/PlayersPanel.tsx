@@ -151,7 +151,7 @@ export default function PlayersPanel({
                       <div
                         className={`${gameStyles.gameInterfacePlayerAnswer} ${isPlayerCorrect ? gameStyles.gameInterfacePlayerAnswerCorrect : gameStyles.gameInterfacePlayerAnswerIncorrect}`}
                       >
-                        "{playerAnswer}"
+                        {playerAnswer}
                       </div>
                     )}
                   {!isGameEnded && isRevealPhase && typeof gained === 'number' && gained > 0 && (

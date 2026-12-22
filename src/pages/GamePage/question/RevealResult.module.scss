@@ -1,23 +1,31 @@
 @use '../../../styles/breakpoints' as bp;
 
 /* À droite de la vidéo, dans le panneau de l'extrait, qui lui garde cette largeur
-   (`--reveal-side`, Game.module.scss) : hors du flux, il ne déplace rien. */
+   (`--reveal-side`, Game.module.scss) : hors du flux, il ne déplace rien. Au moins la hauteur
+   de la vidéo (même calcul que `.mediaStageVideo`), plus si le texte le demande. */
 .result {
   /* Couleur du résultat (vert / rouge / neutre) : l'icône et le titre */
   --result-color: var(--text-secondary);
   --result-ink: var(--iozy-bg);
   --result-text: var(--text-primary);
   position: absolute;
-  top: var(--spacing-sm);
-  right: var(--spacing-sm);
-  bottom: var(--spacing-sm);
+  inset: 0 var(--spacing-sm) 0 auto;
+  margin-block: auto;
   width: var(--reveal-side);
+  height: fit-content;
+  min-height: min(
+    100cqh - 2 * var(--spacing-sm),
+    (100cqw - var(--reveal-side) - 3 * var(--spacing-sm)) * 9 / 16
+  );
+  max-height: calc(100% - 2 * var(--spacing-sm));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: var(--space-4);
-  padding: 0 var(--space-3);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--result-color) 40%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--result-color) 10%, var(--iozy-surface));
 }
 
 .correct {
@@ -36,15 +44,16 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  margin-block: auto;
   min-height: 0;
   overflow-y: auto;
 }
 
 .head {
   display: flex;
-  flex-wrap: wrap;
+  flex: none;
   align-items: center;
-  gap: var(--space-1) var(--space-2);
+  gap: var(--space-2);
 }
 
 .icon {
@@ -59,21 +68,27 @@
 }
 
 .title {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   line-height: 1.2;
   color: var(--result-text);
 }
 
 .total {
-  margin-left: auto;
-  padding: 0.1rem 0.6rem;
-  border-radius: var(--radius-full);
-  background: var(--accent-alpha-2);
-  color: var(--accent-text);
-  font-size: 0.75rem;
+  flex: none;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.125rem;
   font-weight: 800;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
+}
+
+.foundAt {
+  margin-left: 0.15rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .rows {
@@ -110,9 +125,16 @@
 
 /* La bonne réponse : le plus gros texte du bloc */
 .answer {
-  font-size: 1.25rem;
+  font-size: clamp(1.375rem, 2vw, 2.25rem);
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Plusieurs champs : la place se partage entre les lignes */
+.rows .answer {
+  font-size: 1.25rem;
 }
 
 .value {
@@ -123,12 +145,15 @@
 /* Les autres noms et les sigles : jamais coupés, ils sont là pour être tous lus */
 .accepted {
   display: block;
-  margin-top: 0.15rem;
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.35;
   color: var(--text-secondary);
+}
+
+.rows .accepted {
+  margin-top: 0.15rem;
 }
 
 .wrong {
@@ -140,6 +165,10 @@
 .points {
   grid-column: 2;
   grid-row: 1;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
   font-size: 0.75rem;
   font-weight: 800;
   white-space: nowrap;
@@ -164,7 +193,7 @@
   height: 4px;
   border-radius: var(--radius-full);
   overflow: hidden;
-  background: var(--iozy-surface2);
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 
 .progressFill {
@@ -177,6 +206,7 @@
 @media (min-width: bp.$bp-md) and (max-height: 760px) {
   .result {
     gap: var(--space-2);
+    padding: var(--space-3);
   }
 
   .content {
@@ -193,6 +223,14 @@
   }
 
   .answer {
+    font-size: 1.25rem;
+  }
+
+  .rows .answer {
+    font-size: 1rem;
+  }
+
+  .total {
     font-size: 1rem;
   }
 
@@ -207,12 +245,11 @@
   .result {
     position: relative;
     inset: auto;
+    margin: 0;
     width: 100%;
-    gap: var(--space-3);
+    min-height: 0;
+    max-height: none;
     padding: var(--space-3) var(--space-4);
-    background: var(--iozy-surface);
-    border: 1px solid var(--iozy-line-strong);
-    border-radius: var(--radius-lg);
   }
 }
 

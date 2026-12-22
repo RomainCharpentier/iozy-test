@@ -561,7 +561,7 @@ export default function QuestionCard({
                   </RoundClockContext.Provider>
                 )}
                 {/* Révélation vidéo (UX-10) : un voile empêche le survol (qui montre le titre de
-                  la vidéo, le partage et « Plus de vidéos ») et une carte IozyTest recouvre
+                  la vidéo, le partage et « Plus de vidéos ») et le thème recouvre
                   le bandeau du haut de YouTube */}
                 {/* À l'image : le même voile pendant la devinette (survol, titre de la vidéo) */}
                 {veil !== undefined && !mediaOnScreen && (
@@ -569,12 +569,10 @@ export default function QuestionCard({
                 )}
                 {isVideoReveal && !mediaOnScreen && (
                   <div className={gameStyles.revealShield} data-testid="reveal-shield">
-                    {revealedAnswer && (
-                      <div className={gameStyles.revealCard}>
-                        <span className={gameStyles.revealCardLabel}>La réponse</span>
-                        <span className={gameStyles.revealCardTitle}>{revealedAnswer}</span>
-                      </div>
-                    )}
+                    <div className={gameStyles.revealCard}>
+                      {categoryIcon}
+                      {label}
+                    </div>
                   </div>
                 )}
               </div>

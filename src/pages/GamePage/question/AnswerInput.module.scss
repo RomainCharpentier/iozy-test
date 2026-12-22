@@ -61,6 +61,11 @@
   outline: none;
 }
 
+/* Figé, un essai resté sélectionné n'a plus à être surligné */
+.answerActionsReveal .input::selection {
+  background: transparent;
+}
+
 /* Au reveal, la couleur du résultat (vert / rouge) l'emporte sur celle du focus. */
 .answerActions:not(.answerActionsReveal):has(.input:focus-visible) {
   border-color: var(--accent-text);
