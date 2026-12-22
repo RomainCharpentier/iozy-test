@@ -3404,7 +3404,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=AVbQo3IOC_A",
       "answer": "Le Prince de Bel-Air",
-      "hint": "Will Smith",
+      "hint": "Ado de Philadelphie chez son oncle riche",
       "aliases": [
         "The Fresh Prince of Bel-Air"
       ],
@@ -3412,7 +3412,8 @@
       "loudness": 2,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "0ce72671-ba5b-41b5-b44f-4d5940f31bfb",
@@ -3579,14 +3580,15 @@
       "id": "dfb1bf2b-446b-4068-9fb9-9c58cc00d010",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=gMs7gzFzoLU",
+      "mediaUrl": "https://www.youtube.com/watch?v=v5ISBJc1wFk",
       "answer": "The Walking Dead",
       "hint": "Zombies",
-      "duration": 307,
-      "loudness": -13.1,
+      "duration": 88,
+      "loudness": -2.7,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "b6aaf33d-3a76-482f-bba2-e27fbd46b91c",
@@ -3745,7 +3747,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=WcF60CKr5m4",
       "answer": "Euphoria",
-      "hint": "Zendaya",
+      "hint": "Ados, drogue et paillettes",
       "duration": 217,
       "loudness": 4.3,
       "tags": [
@@ -3810,7 +3812,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=USOsp5yQhZY",
       "answer": "Vikings",
-      "hint": "Fever Ray",
+      "hint": "Ragnar et les raids nordiques",
       "duration": 231,
       "still": true,
       "startTime": 3,
@@ -3825,7 +3827,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=rYelEUVQ50g",
       "answer": "Westworld",
-      "hint": "Ramin Djawadi",
+      "hint": "Parc à thème peuplé d'androïdes",
       "duration": 102,
       "still": true,
       "loudness": 3.2,
@@ -3839,7 +3841,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QaBY9K2qK-o",
       "answer": "Magnum",
-      "hint": "Mike Post",
+      "hint": "Détective privé à Hawaï",
       "aliases": [
         "Magnum P.I."
       ],
@@ -3856,7 +3858,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=3O9g5WN554A",
       "answer": "L'Agence tous risques",
-      "hint": "Mike Post",
+      "hint": "Commando de vétérans en fourgon",
       "aliases": [
         "The A-Team"
       ],
@@ -3872,7 +3874,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lxhWxv_5bQ0",
       "answer": "K2000",
-      "hint": "Stu Phillips",
+      "hint": "Voiture qui parle",
       "aliases": [
         "Knight Rider"
       ],
@@ -3889,7 +3891,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=PNbBDrceCy8",
       "answer": "Les Experts",
-      "hint": "The Who",
+      "hint": "Police scientifique à Las Vegas",
       "aliases": [
         "CSI"
       ],
@@ -3905,7 +3907,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=w9_isl1jjHc",
       "answer": "Orange Is the New Black",
-      "hint": "Regina Spektor",
+      "hint": "Prison pour femmes",
       "duration": 188,
       "still": true,
       "loudness": 0.8,
@@ -3919,7 +3921,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ChU_W9LfgZo",
       "answer": "Succession",
-      "hint": "Nicholas Britell",
+      "hint": "Héritiers d'un empire médiatique",
       "duration": 122,
       "still": true,
       "startTime": 3,
@@ -3934,7 +3936,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=qgLvyFcRqPc",
       "answer": "The White Lotus",
-      "hint": "Cristobal Tapia de Veer",
+      "hint": "Vacances de riches dans un palace",
       "duration": 79,
       "still": true,
       "loudness": -0.4,
@@ -3948,7 +3950,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=RWak0i_iqnM",
       "answer": "Seinfeld",
-      "hint": "Jonathan Wolff",
+      "hint": "Série sur rien, à New York",
       "duration": 53,
       "still": true,
       "loudness": -1.1,
@@ -3962,7 +3964,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VORhdeTPXq0",
       "answer": "Les Feux de l'amour",
-      "hint": "Barry De Vorzon",
+      "hint": "Soap de Genoa City",
       "aliases": [
         "The Young and the Restless"
       ],
@@ -5297,7 +5299,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=vVGa8I0Atcg",
       "answer": "Gurren Lagann",
-      "hint": "Shoko Nakagawa",
+      "hint": "Foreuse qui perce les cieux",
       "aliases": [
         "Tengen Toppa Gurren Lagann"
       ],
@@ -5425,7 +5427,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZZvJY7_gyfw",
       "answer": "Mirai Nikki",
-      "hint": "Yousei Teikoku",
+      "hint": "Jeu de survie entre élus d'un dieu",
       "aliases": [
         "Future Diary"
       ],
@@ -5457,7 +5459,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=dWfxcRj39tg",
       "answer": "Black Lagoon",
-      "hint": "MELL",
+      "hint": "Mercenaires en bateau",
       "duration": 87,
       "loudness": -8.3,
       "tags": [
@@ -5470,7 +5472,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8tlXlJyXnHs",
       "answer": "Trigun",
-      "hint": "Tsuneo Imahori",
+      "hint": "Pistolero au manteau rouge",
       "duration": 92,
       "endTime": 88,
       "still": true,
@@ -5644,7 +5646,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=iH_YJde1yps",
       "answer": "Dorohedoro",
-      "hint": "(K)NoW_NAME",
+      "hint": "Homme à tête de lézard",
       "duration": 90,
       "endTime": 88,
       "loudness": -3.9,
@@ -5766,7 +5768,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=We_uZ7-_HmM",
       "answer": "Another",
-      "hint": "ALI PROJECT",
+      "hint": "Classe maudite",
       "duration": 263,
       "loudness": -10.3,
       "tags": [
@@ -5866,7 +5868,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=NOt2qxWtBv0",
       "answer": "A Certain Scientific Railgun",
-      "hint": "fripSide",
+      "hint": "Collégienne qui tire des pièces électriques",
       "aliases": [
         "Railgun",
         "Toaru Kagaku no Railgun"
@@ -5943,7 +5945,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Q6Ik94T99Ag",
       "answer": "Goblin Slayer",
-      "hint": "Mili",
+      "hint": "Aventurier qui ne traque qu'un seul monstre",
       "duration": 221,
       "startTime": 4,
       "tags": [
@@ -5957,7 +5959,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Plo0RvICDDI",
       "answer": "The Rising of the Shield Hero",
-      "hint": "MADKID",
+      "hint": "Héros invoqué, trahi et méprisé",
       "aliases": [
         "Tate no Yuusha",
         "Shield Hero"
@@ -6044,7 +6046,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=g1ARRcK4LVs",
       "answer": "Terror in Resonance",
-      "hint": "Yuuki Ozaki",
+      "hint": "Attentats à Tokyo",
       "aliases": [
         "Zankyou no Terror"
       ],
@@ -6061,7 +6063,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=PYZrO04MJS4",
       "answer": "Bakemonogatari",
-      "hint": "Kana Hanazawa",
+      "hint": "Lycéen à moitié vampire",
       "aliases": [
         "Monogatari"
       ],
@@ -6148,7 +6150,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=L4XUIV2YLbo",
       "answer": "My Dress-Up Darling",
-      "hint": "Spira Spica",
+      "hint": "Lycéen qui coud des costumes",
       "aliases": [
         "Sexy Cosplay Doll",
         "Sono Bisque Doll wa Koi wo Suru"
@@ -6183,7 +6185,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=3tvOowLuKxs",
       "answer": "Hyouka",
-      "hint": "ChouCho",
+      "hint": "Club de littérature classique",
       "duration": 99,
       "endTime": 88,
       "loudness": -9,
@@ -6197,7 +6199,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=OI9aye8uTCk",
       "answer": "Space Dandy",
-      "hint": "Yasuyuki Okamura",
+      "hint": "Chasseur d'extraterrestres rares",
       "duration": 333,
       "tags": [
         "Années 2010"
@@ -6257,7 +6259,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=9f89PWhv8YE",
       "answer": "Gachiakuta",
-      "hint": "Paledusk",
+      "hint": "Jeté dans le gouffre aux ordures",
       "duration": 100,
       "endTime": 88,
       "loudness": -2.9,
@@ -6339,7 +6341,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=V9nV4SHbcBA",
       "answer": "Higurashi",
-      "hint": "Eiko Shimamiya",
+      "hint": "Village maudit, juin 1983",
       "aliases": [
         "Higurashi no Naku Koro ni"
       ],
@@ -6356,7 +6358,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=yiUuVRBaCy0",
       "answer": "Cat's Eye",
-      "hint": "Anri",
+      "hint": "Trois sœurs cambrioleuses",
       "aliases": [
         "Signé Cat's Eyes",
         "Cats Eyes"
@@ -6374,7 +6376,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bqm2rQ-mILE",
       "answer": "Dragon Ball",
-      "hint": "Hiroki Takahashi",
+      "hint": "Garçon à queue de singe",
       "duration": 109,
       "endTime": 88,
       "tags": [
@@ -6430,7 +6432,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=P8gZbrDNbHM",
       "answer": "Beyblade",
-      "hint": "System-B",
+      "hint": "Toupies de combat",
       "duration": 90,
       "tags": [
         "Années 2000"
@@ -6465,7 +6467,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=A60mDhxHw5Q",
       "answer": "Wolf's Rain",
-      "hint": "Steve Conte",
+      "hint": "Meute en quête du paradis",
       "duration": 102,
       "endTime": 88,
       "tags": [
@@ -6538,12 +6540,13 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=hlgc3_4WL0M",
       "answer": "Ergo Proxy",
-      "hint": "Monoral",
+      "hint": "Ville sous dôme et androïdes",
       "duration": 260,
       "loudness": 6.6,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "still": true
     },
     {
       "id": "5e453635-610b-4fee-8856-3cc051253f97",
@@ -6551,7 +6554,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=5WVuisSdAGk",
       "answer": "Mushishi",
-      "hint": "Ally Kerr",
+      "hint": "Créatures invisibles et guérisseur errant",
       "duration": 185,
       "still": true,
       "tags": [
@@ -6565,7 +6568,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=K0slqS4Qiac",
       "answer": "Kimi ni Todoke",
-      "hint": "Tomofumi Tanizawa",
+      "hint": "Lycéenne prise pour Sadako",
       "aliases": [
         "Sawako"
       ],
@@ -6614,7 +6617,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IuSAC8ZDf1A",
       "answer": "Wind Breaker",
-      "hint": "Natori",
+      "hint": "Lycée de bagarreurs qui protège sa ville",
       "duration": 90,
       "tags": [
         "Années 2020"
@@ -11415,7 +11418,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BA_JgFXNxck",
       "answer": "Dorohedoro",
-      "hint": "(K)NoW_NAME",
+      "hint": "Homme à tête de lézard",
       "duration": 90,
       "tags": [
         "Années 2020"
@@ -12950,7 +12953,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Fe93CLbHjxQ",
       "answer": "SOS Fantômes",
-      "hint": "Ray Parker Jr.",
+      "hint": "Chasseurs de spectres à New York",
       "aliases": [
         "Ghostbusters"
       ],
@@ -12966,7 +12969,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=btPJPFnesV4",
       "answer": "Rocky III",
-      "hint": "Survivor",
+      "hint": "Boxeur contre Clubber Lang",
       "aliases": [
         "Rocky"
       ],
@@ -12982,7 +12985,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=siwpn14IE7E",
       "answer": "Top Gun",
-      "hint": "Kenny Loggins",
+      "hint": "Pilotes de chasse",
       "duration": 226,
       "tags": [
         "Années 80"
@@ -13040,7 +13043,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wBl2QGAIx1s",
       "answer": "Retour vers le futur",
-      "hint": "Huey Lewis",
+      "hint": "DeLorean",
       "aliases": [
         "Back to the Future"
       ],
@@ -13072,7 +13075,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ltrMfT4Qz5Y",
       "answer": "Footloose",
-      "hint": "Kenny Loggins",
+      "hint": "Ville où la danse est interdite",
       "duration": 176,
       "tags": [
         "Années 80"
@@ -13085,7 +13088,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fNFzfwLM72c",
       "answer": "La Fièvre du samedi soir",
-      "hint": "Bee Gees",
+      "hint": "Disco à Brooklyn",
       "aliases": [
         "Saturday Night Fever"
       ],
@@ -13101,7 +13104,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=3JWTaaS7LdU",
       "answer": "Bodyguard",
-      "hint": "Whitney Houston",
+      "hint": "Protéger une chanteuse menacée",
       "aliases": [
         "The Bodyguard"
       ],
@@ -13118,7 +13121,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=JkK8g6FMEXE",
       "answer": "Armageddon",
-      "hint": "Aerosmith",
+      "hint": "Astéroïde et foreurs",
       "duration": 293,
       "tags": [
         "Années 90"
@@ -13131,7 +13134,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ILWSp0m9G2U",
       "answer": "Flashdance",
-      "hint": "Irene Cara",
+      "hint": "Soudeuse qui rêve de danser",
       "duration": 200,
       "tags": [
         "Années 80"
@@ -13144,7 +13147,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=fiBLgEx6svA",
       "answer": "Men in Black",
-      "hint": "Will Smith",
+      "hint": "Agents en costume sombre et aliens",
       "aliases": [
         "MIB"
       ],
@@ -13160,7 +13163,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7YuAzR2XVAM",
       "answer": "8 Mile",
-      "hint": "Eminem",
+      "hint": "Battles de rap à Detroit",
       "duration": 329,
       "startTime": 2,
       "tags": [
@@ -13174,7 +13177,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=a5qpSnX5f0Y",
       "answer": "Space Jam",
-      "hint": "Quad City DJ's",
+      "hint": "Michael Jordan et les Looney Tunes",
       "duration": 214,
       "tags": [
         "Années 90"
@@ -13187,7 +13190,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Y0pdQU87dc8",
       "answer": "Robin des Bois, prince des voleurs",
-      "hint": "Bryan Adams",
+      "hint": "Hors-la-loi de Sherwood",
       "aliases": [
         "Robin des Bois",
         "Robin Hood"
@@ -13204,7 +13207,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GjRLwYs-FXE",
       "answer": "Ghost",
-      "hint": "Righteous Brothers",
+      "hint": "Poterie et amour au-delà de la mort",
       "duration": 212,
       "tags": [
         "Années 90"
@@ -13217,7 +13220,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=L_jWHffIx5E",
       "answer": "Shrek",
-      "hint": "Smash Mouth",
+      "hint": "Ogre vert",
       "duration": 237,
       "tags": [
         "Années 2000"
@@ -13230,7 +13233,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=J9EZGHcu3E8",
       "answer": "Le Bon, la Brute et le Truand",
-      "hint": "Ennio Morricone",
+      "hint": "Trois pistoleros et un trésor",
       "aliases": [
         "The Good, the Bad and the Ugly"
       ],
@@ -13246,7 +13249,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bC77czRbjd0",
       "answer": "Indiana Jones",
-      "hint": "John Williams",
+      "hint": "Archéologue au fouet",
       "duration": 306,
       "still": true,
       "tags": [
@@ -13260,7 +13263,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=RYk0_U7kf3g",
       "answer": "Grease",
-      "hint": "John Travolta",
+      "hint": "Danny et Sandy au lycée",
       "duration": 404,
       "tags": [
         "Avant 1980"
@@ -13273,7 +13276,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=XiMrrleH_hI",
       "answer": "Trainspotting",
-      "hint": "Underworld",
+      "hint": "Junkies à Édimbourg",
       "duration": 268,
       "tags": [
         "Années 90"
@@ -13286,7 +13289,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1hLIXrlpRe8",
       "answer": "Pulp Fiction",
-      "hint": "Dick Dale",
+      "hint": "Braqueurs de diner et mallette dorée",
       "duration": 137,
       "still": true,
       "tags": [
@@ -13300,7 +13303,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=NmJSQn0dui4",
       "answer": "Le Seigneur des anneaux",
-      "hint": "Enya",
+      "hint": "Hobbits et Terre du Milieu",
       "aliases": [
         "The Lord of the Rings"
       ],
@@ -13360,7 +13363,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=HV1CMDhemt0",
       "answer": "Interstellar",
-      "hint": "Hans Zimmer",
+      "hint": "Trou de ver et ferme de maïs",
       "duration": 108,
       "still": true,
       "tags": [
@@ -13374,7 +13377,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=3E78T8h5EhA",
       "answer": "Spider-Man: New Generation",
-      "hint": "Post Malone",
+      "hint": "Miles Morales",
       "aliases": [
         "Spider-Man",
         "Into the Spider-Verse"
@@ -13391,7 +13394,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=znfYwABeSZ0",
       "answer": "Le Fabuleux Destin d’Amélie Poulain",
-      "hint": "Yann Tiersen",
+      "hint": "Serveuse à Montmartre",
       "aliases": [
         "Amélie Poulain",
         "Amélie"
@@ -13409,7 +13412,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=JQbjS0_ZfJ0",
       "answer": "Black Panther",
-      "hint": "Kendrick Lamar",
+      "hint": "Wakanda",
       "duration": 235,
       "tags": [
         "Années 2010"
@@ -13422,7 +13425,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=AlTtfIrordM",
       "answer": "The Greatest Showman",
-      "hint": "Keala Settle",
+      "hint": "Barnum et son cirque",
       "duration": 160,
       "startTime": 3,
       "tags": [
@@ -13436,7 +13439,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=O07WucFwdq8",
       "answer": "Mission impossible",
-      "hint": "Lalo Schifrin",
+      "hint": "Message qui s'autodétruit",
       "duration": 153,
       "tags": [
         "Années 90"
@@ -13450,7 +13453,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=LaI5jYU-sPw",
       "answer": "Le Parrain",
-      "hint": "Nino Rota",
+      "hint": "Famille Corleone",
       "aliases": [
         "The Godfather"
       ],
@@ -13467,7 +13470,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=uda5h-JOy2o",
       "answer": "E.T. l'extra-terrestre",
-      "hint": "John Williams",
+      "hint": "Vélo devant la lune",
       "aliases": [
         "E.T."
       ],
@@ -13484,7 +13487,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ghxzLw2wRis",
       "answer": "Gladiator",
-      "hint": "Hans Zimmer",
+      "hint": "Général devenu esclave dans l'arène",
       "duration": 254,
       "still": true,
       "tags": [
@@ -13498,7 +13501,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=c56t7upa8Bk",
       "answer": "Inception",
-      "hint": "Hans Zimmer",
+      "hint": "Rêves dans les rêves",
       "duration": 276,
       "still": true,
       "tags": [
@@ -13512,7 +13515,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=XNCQZ0wxphY",
       "answer": "Avengers",
-      "hint": "Alan Silvestri",
+      "hint": "Super-héros réunis contre Loki",
       "aliases": [
         "The Avengers"
       ],
@@ -13528,7 +13531,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KwVbcjJYctM",
       "answer": "Matrix",
-      "hint": "Rob Dougan",
+      "hint": "Pilule rouge ou bleue",
       "aliases": [
         "The Matrix"
       ],
@@ -13545,7 +13548,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ehu2PsWgl0A",
       "answer": "Forrest Gump",
-      "hint": "Alan Silvestri",
+      "hint": "Plume et boîte de chocolats",
       "duration": 163,
       "still": true,
       "startTime": 3,
@@ -13560,7 +13563,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=cZAw8qxn0ZE",
       "answer": "La La Land",
-      "hint": "Ryan Gosling",
+      "hint": "Pianiste de jazz et actrice à Los Angeles",
       "duration": 116,
       "tags": [
         "Années 2010"
@@ -13586,7 +13589,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BTPTKOoMX24",
       "answer": "Toy Story",
-      "hint": "CharlElie Couture",
+      "hint": "Cow-boy et cosmonaute en plastique",
       "duration": 128,
       "tags": [
         "Années 90"
@@ -13599,7 +13602,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=RR-IGipxXI8",
       "answer": "Le Grand Bleu",
-      "hint": "Éric Serra",
+      "hint": "Plongée en apnée",
       "aliases": [
         "The Big Blue"
       ],
@@ -13616,7 +13619,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=5LRwYKpV-6A",
       "answer": "Intouchables",
-      "hint": "Ludovico Einaudi",
+      "hint": "Aide-soignant et aristocrate tétraplégique",
       "aliases": [
         "Les Intouchables"
       ],
@@ -13633,7 +13636,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=66u3OPuiA1I",
       "answer": "La Boum",
-      "hint": "Richard Sanderson",
+      "hint": "Premier slow de Vic",
       "duration": 289,
       "tags": [
         "Années 80"
@@ -13646,7 +13649,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=FiP-6bx-8Hc",
       "answer": "Il était une fois dans l'Ouest",
-      "hint": "Ennio Morricone",
+      "hint": "Harmonica et chemin de fer",
       "aliases": [
         "Once Upon a Time in the West"
       ],
@@ -13680,7 +13683,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YTfpcJpa2-o",
       "answer": "Les Choristes",
-      "hint": "Bruno Coulais",
+      "hint": "Surveillant musicien dans un pensionnat",
       "duration": 139,
       "still": true,
       "tags": [
@@ -13694,7 +13697,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=CnQm2_cAZvo",
       "answer": "Terminator 2",
-      "hint": "Brad Fiedel",
+      "hint": "Cyborg venu du futur",
       "aliases": [
         "Terminator"
       ],
@@ -13711,7 +13714,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=BePfzCOMRZQ",
       "answer": "Les Dents de la mer",
-      "hint": "John Williams",
+      "hint": "Requin à Amity",
       "aliases": [
         "Jaws"
       ],
@@ -13728,7 +13731,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QmHhIDUrdVA",
       "answer": "Superman",
-      "hint": "John Williams",
+      "hint": "Homme d'acier venu de Krypton",
       "duration": 329,
       "tags": [
         "Avant 1980"
@@ -13895,7 +13898,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=mIhCdldRE1U",
       "answer": "Halloween",
-      "hint": "John Carpenter",
+      "hint": "Michael Myers",
       "duration": 178,
       "tags": [
         "Avant 1980"
@@ -14004,7 +14007,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=iSBVeZrDfGY",
       "answer": "Purple Rain",
-      "hint": "Prince",
+      "hint": "Musicien rock à Minneapolis",
       "duration": 525,
       "tags": [
         "Années 80"
@@ -14176,7 +14179,8 @@
       "tags": [
         "Années 80"
       ],
-      "loudness": -6.7
+      "loudness": -6.7,
+      "still": true
     },
     {
       "id": "https://www.youtube.com/watch?v=NdJQopRuH1E",
@@ -14256,7 +14260,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KK3KXAECte4",
       "answer": "Undertale",
-      "hint": "Toby Fox",
+      "hint": "Monstres sous la montagne",
       "duration": 161,
       "still": true,
       "tags": [
@@ -14270,7 +14274,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IYMTzLxGv3M",
       "answer": "Final Fantasy VII",
-      "hint": "Nobuo Uematsu",
+      "hint": "Cloud et Sephiroth",
       "aliases": [
         "FF7"
       ],
@@ -14470,7 +14474,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QHRuTYtSbJQ",
       "answer": "Doom",
-      "hint": "Mick Gordon",
+      "hint": "Démons sur Mars",
       "duration": 507,
       "tags": [
         "Années 90"
@@ -14543,7 +14547,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=wMdxqyAjFNw",
       "answer": "Hollow Knight",
-      "hint": "Christopher Larkin",
+      "hint": "Royaume d'insectes en ruine",
       "duration": 181,
       "still": true,
       "tags": [
@@ -14557,7 +14561,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=2clUY-OsCpY",
       "answer": "Cuphead",
-      "hint": "Kristofer Maddigan",
+      "hint": "Dessin animé des années 30, combats de boss",
       "duration": 225,
       "tags": [
         "Années 2010"
@@ -14571,7 +14575,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7ybPCNp1YrE",
       "answer": "Red Dead Redemption",
-      "hint": "José González",
+      "hint": "Hors-la-loi John Marston",
       "duration": 206,
       "startTime": 7,
       "tags": [
@@ -14585,7 +14589,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Pt1pOY3_W64",
       "answer": "The Last of Us",
-      "hint": "Gustavo Santaolalla",
+      "hint": "Joel et Ellie",
       "duration": 186,
       "still": true,
       "startTime": 3,
@@ -14600,7 +14604,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=n9D6GNzpmkM",
       "answer": "Fallout",
-      "hint": "Ink Spots",
+      "hint": "Abri antiatomique",
       "aliases": [
         "Fallout 3"
       ],
@@ -14631,7 +14635,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QQq0zv_JXEk",
       "answer": "Final Fantasy X",
-      "hint": "Nobuo Uematsu",
+      "hint": "Tidus et Yuna",
       "aliases": [
         "FFX"
       ],
@@ -14860,7 +14864,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=PwT2Ceiyt0Q",
       "answer": "Ori and the Blind Forest",
-      "hint": "Gareth Coker",
+      "hint": "Petit esprit lumineux",
       "aliases": [
         "Ori"
       ],
@@ -14877,7 +14881,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1rwAvUvvQzQ",
       "answer": "Celeste",
-      "hint": "Lena Raine",
+      "hint": "Escalader une montagne",
       "duration": 579,
       "still": true,
       "tags": [
@@ -15006,7 +15010,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=-5qt0NK5b9A",
       "answer": "Final Fantasy VIII",
-      "hint": "Nobuo Uematsu",
+      "hint": "Squall et la Garden",
       "aliases": [
         "FF8",
         "FFVIII"
@@ -15023,7 +15027,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GPL5Hkl11IQ",
       "answer": "Deltarune",
-      "hint": "Toby Fox",
+      "hint": "Kris et le monde des ténèbres",
       "duration": 75,
       "tags": [
         "Années 2010"
@@ -15635,7 +15639,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=XtxsYF4e3uM",
       "answer": "Cowboy Bebop",
-      "hint": "Yoko Kanno",
+      "hint": "Chasseurs de primes dans l'espace",
       "duration": 214,
       "still": true,
       "tags": [
