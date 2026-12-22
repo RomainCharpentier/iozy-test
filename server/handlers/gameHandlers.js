@@ -3,7 +3,7 @@
  */
 
 import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator, playingPlayers } from '../domain/room.js';
-import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getCorrectFields } from '../domain/game.js';
+import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getAcceptedAnswers, getCorrectFields } from '../domain/game.js';
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
@@ -136,7 +136,7 @@ function animatorAnswerOf(room) {
   return {
     questionIndex: room.game.questionIndex,
     answer: question?.answer ?? null,
-    aliases: Array.isArray(question?.aliases) ? [...question.aliases] : [],
+    aliases: getAcceptedAnswers(room),
     fields: cleanFields(question?.fields),
     guess: guessKeys(question)
   };
@@ -256,6 +256,7 @@ export function endGuessPhase(io, roomCode, room) {
       correctFields: getCorrectFields(room),
       questionIndex: room.game.questionIndex,
       correctAnswer: getCorrectAnswer(room), // Révélée seulement maintenant
+      acceptedAnswers: getAcceptedAnswers(room),
       // Règle « rapidité » : points de la manche et instant de la bonne réponse
       ...(validationResult.roundPoints ? { roundPoints: validationResult.roundPoints, foundAt: validationResult.foundAt } : {}),
       // Séries : longueur de chacune, bonus « en feu », séries qui s'éteignent
@@ -276,6 +277,7 @@ export function endGuessPhase(io, roomCode, room) {
     questionIndex: game.questionIndex,
     durationMs: REVEAL_MS,
     correctAnswer: getCorrectAnswer(room),
+    acceptedAnswers: getAcceptedAnswers(room),
     correctFields: getCorrectFields(room)
   });
 

@@ -27,15 +27,6 @@
   border-color: var(--iozy-line-strong);
 }
 
-/*
- * Le bloc « Réponse correcte » est positionné sous le champ (absolute) : on lui réserve
- * sa hauteur dans le flux pour qu'il ne déborde pas du viewport ni ne recouvre l'indice.
- * 4.5rem = hauteur du bloc (~3.75rem, line-heights fixés plus bas) + écart de 0.55rem.
- */
-.answerActions:has(> .overlay) {
-  margin-bottom: 5rem;
-}
-
 .answerActionsCorrect {
   border-color: var(--success);
   background: var(--success-alpha);
@@ -359,10 +350,8 @@
 .overlay {
   /* Couleur du résultat (vert / rouge / neutre), déclinée sur la bordure, l'icône et la barre */
   --result-color: var(--text-secondary);
-  position: absolute;
-  top: calc(100% + 0.55rem);
-  left: 0;
-  right: 0;
+  position: relative;
+  margin-top: 0.55rem;
   background: var(--iozy-surface);
   border: 1px solid var(--iozy-line-strong);
   border-radius: var(--radius-lg);
@@ -447,6 +436,15 @@
   color: var(--text-primary);
 }
 
+/* Les autres noms et les sigles : jamais coupés, ils sont là pour être tous lus */
+.overlayAccepted {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
 /* Mini-barre indiquant le temps restant avant le passage automatique à la question
  * suivante pendant le reveal (vote de skip ou fin du chrono reveal). */
 .overlayProgressTrack {
@@ -474,12 +472,8 @@
 }
 
 /* Petit écran (la page défile) : la bonne réponse passe sur deux lignes plutôt
- * que d'être coupée ; on réserve la hauteur correspondante. */
+ * que d'être coupée. */
 @media (max-width: #{bp.$bp-md - 1px}) {
-  .answerActions:has(> .overlay) {
-    margin-bottom: 6.25rem;
-  }
-
   .overlayAnswerLine {
     display: -webkit-box;
     -webkit-box-orient: vertical;

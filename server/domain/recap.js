@@ -9,6 +9,7 @@
  *   les parties d'un même salon, en mémoire seulement.
  */
 
+import { otherAcceptedAnswers } from './answerUtils.js';
 import { cleanFields } from './questionFields.js';
 
 /** Enregistre une manche validée dans `room.roundHistory` */
@@ -56,13 +57,12 @@ export function buildRecap(room) {
       const question = room.questions?.[round.questionIndex];
       if (!question) return null;
       const fields = cleanFields(question.fields);
+      const aliases = otherAcceptedAnswers(question);
       return {
         index: round.questionIndex,
         questionId: question.id ?? question.mediaUrl ?? null,
         answer: question.answer,
-        ...(Array.isArray(question.aliases) && question.aliases.length > 0
-          ? { aliases: [...question.aliases] }
-          : {}),
+        ...(aliases.length > 0 ? { aliases } : {}),
         ...(Object.keys(fields).length > 0 ? { fields } : {}),
         category: question.category,
         ...mediaOf(question),

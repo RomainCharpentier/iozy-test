@@ -207,6 +207,7 @@ export default function Game({
   const [revealedAnswer, setRevealedAnswer] = useState<{
     questionIndex: number
     answer: string
+    accepted?: string[]
   } | null>(null)
   const answerSuggestions = useAnswerSuggestions(gameQuestions)
 
@@ -695,6 +696,7 @@ export default function Game({
         questionIndex?: number
         readyPlayers?: string[]
         correctAnswer?: string
+        acceptedAnswers?: string[]
         correctFields?: Record<string, string>
         validatedFields?: Record<string, Record<string, boolean>>
         validatedAnswers?: Record<string, boolean>
@@ -752,6 +754,7 @@ export default function Game({
           setRevealedAnswer({
             questionIndex: state.game.questionIndex,
             answer: state.game.correctAnswer,
+            accepted: state.game.acceptedAnswers,
           })
         }
 
@@ -1084,15 +1087,17 @@ export default function Game({
       durationMs,
       questionIndex,
       correctAnswer,
+      acceptedAnswers,
       correctFields,
     }: {
       questionIndex?: number
       durationMs?: number
       correctAnswer?: string
+      acceptedAnswers?: string[]
       correctFields?: Record<string, string>
     }) => {
       if (typeof correctAnswer === 'string' && questionIndex !== undefined) {
-        setRevealedAnswer({ questionIndex, answer: correctAnswer })
+        setRevealedAnswer({ questionIndex, answer: correctAnswer, accepted: acceptedAnswers })
       }
       if (correctFields) mergeRevealFields(questionIndex, { correct: correctFields })
       markQuestionValidated(questionIndex ?? currentQuestionIndexRef.current)
@@ -1167,6 +1172,7 @@ export default function Game({
       correctFields,
       questionIndex,
       correctAnswer,
+      acceptedAnswers,
     }: {
       validatedAnswers: Record<string, boolean>
       correctPlayers: string[]
@@ -1176,9 +1182,10 @@ export default function Game({
       correctFields?: Record<string, string> // Champs de la question, révélés avec la réponse
       questionIndex?: number
       correctAnswer?: string // Bonne réponse, envoyée seulement à la fin du guess
+      acceptedAnswers?: string[] // Autres noms et sigles acceptés, avec elle
     }) => {
       if (typeof correctAnswer === 'string' && questionIndex !== undefined) {
-        setRevealedAnswer({ questionIndex, answer: correctAnswer })
+        setRevealedAnswer({ questionIndex, answer: correctAnswer, accepted: acceptedAnswers })
       }
 
       if (correctFields || validatedFields) {
@@ -1482,8 +1489,9 @@ export default function Game({
 
   const myId = getPlayerId() ?? ''
   const displayScore = gamePlayers.find((p) => p.id === myId)?.score ?? 0
-  const currentRevealedAnswer =
-    revealedAnswer?.questionIndex === currentQuestionIndex ? revealedAnswer.answer : undefined
+  const currentReveal =
+    revealedAnswer?.questionIndex === currentQuestionIndex ? revealedAnswer : undefined
+  const currentRevealedAnswer = currentReveal?.answer
   // Résultat du joueur pour les annonces (n'existe qu'au reveal)
   const myValidation = validatedAnswers[myId]
   const playerResult: PlayerResult =
@@ -1608,6 +1616,7 @@ export default function Game({
                 validatedAnswers={validatedAnswers}
                 answerSuggestions={answerSuggestions}
                 revealedAnswer={currentRevealedAnswer}
+                acceptedAnswers={currentReveal?.accepted}
                 waitingForGo={waitingForGo}
                 gameStep={gameStep}
                 muted={mediaMuted}

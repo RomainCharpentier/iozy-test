@@ -1,5 +1,5 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
-import { useState, useEffect, useId, useRef } from 'react'
+import { Fragment, useState, useEffect, useId, useRef } from 'react'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Check, CornerDownLeft, SkipForward, Timer, X } from 'lucide-react'
@@ -56,6 +56,7 @@ interface AnswerInputProps {
   isReveal?: boolean // Indique si on est en phase reveal
   isCorrect?: boolean | undefined // Indique si la réponse est correcte (pour le feedback visuel, uniquement pendant le reveal)
   correctAnswer?: string // La réponse correcte à afficher dans l'overlay pendant le reveal
+  acceptedAnswers?: string[] // Autres noms et sigles acceptés, sous la réponse
   label?: string // Libellé du champ principal quand la barre en porte plusieurs (« Titre »)
   extra?: ReactNode // Champs supplémentaires (artiste…), à la suite du champ principal
   revealRows?: RevealRow[] // Résultat par champ au reveal, à la place de la seule bonne réponse
@@ -78,7 +79,7 @@ interface AnswerInputProps {
 }
 
 /** Titre du résultat et une ligne par champ : « Deux points sur trois », juste / faux, points */
-function RevealRows({ rows }: { rows: RevealRow[] }) {
+function RevealRows({ rows, accepted }: { rows: RevealRow[]; accepted: string[] }) {
   const scored = rows.filter((row) => row.ok !== null)
   const won = scored.filter((row) => row.ok).length
   const withPoints = scored.some((row) => typeof row.points === 'number')
@@ -98,29 +99,40 @@ function RevealRows({ rows }: { rows: RevealRow[] }) {
         </span>
       </div>
       <div className={styles.revealRows} data-testid="reveal-rows">
-        {rows.map((row) => {
+        {rows.map((row, index) => {
           const answered = (row.mine ?? '').trim() !== ''
           return (
-            <div className={styles.revealRow} key={row.key}>
-              <span className={styles.revealRowLabel}>{row.label}</span>
-              <span className={styles.revealRowValue} title={row.correct}>
-                {row.ok === false && answered && (
-                  <s className={styles.revealRowWrong}>{row.mine}</s>
-                )}
-                {row.correct}
-              </span>
-              <span
-                className={`${styles.revealRowPoints} ${
-                  row.ok === null
-                    ? styles.revealRowNote
-                    : row.ok
-                      ? styles.revealRowOk
-                      : styles.revealRowKo
-                }`}
-              >
-                {row.ok === null ? 'pas noté' : row.ok ? `✓ +${row.points ?? 1}` : '✗ 0'}
-              </span>
-            </div>
+            <Fragment key={row.key}>
+              <div className={styles.revealRow}>
+                <span className={styles.revealRowLabel}>{row.label}</span>
+                <span className={styles.revealRowValue} title={row.correct}>
+                  {row.ok === false && answered && (
+                    <s className={styles.revealRowWrong}>{row.mine}</s>
+                  )}
+                  {row.correct}
+                </span>
+                <span
+                  className={`${styles.revealRowPoints} ${
+                    row.ok === null
+                      ? styles.revealRowNote
+                      : row.ok
+                        ? styles.revealRowOk
+                        : styles.revealRowKo
+                  }`}
+                >
+                  {row.ok === null ? 'pas noté' : row.ok ? `✓ +${row.points ?? 1}` : '✗ 0'}
+                </span>
+              </div>
+              {/* Sous le titre, la première ligne : ce sont ses autres noms */}
+              {index === 0 && accepted.length > 0 && (
+                <div className={styles.revealRow}>
+                  <span className={styles.revealRowLabel}>Aussi</span>
+                  <span className={styles.overlayAccepted} data-testid="reveal-accepted">
+                    {accepted.join(' · ')}
+                  </span>
+                </div>
+              )}
+            </Fragment>
           )
         })}
       </div>
@@ -218,6 +230,7 @@ export default function AnswerInput({
   isReveal = false,
   isCorrect,
   correctAnswer,
+  acceptedAnswers = [],
   label,
   extra,
   revealRows,
@@ -430,11 +443,6 @@ export default function AnswerInput({
       <div className={styles.answerInputWrapper}>
         <Popover.Anchor asChild>
           <motion.div
-            style={
-              isReveal && revealRows
-                ? { marginBottom: `${3.4 + revealRows.length * 1.75}rem` }
-                : undefined
-            }
             className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? `${styles.answerActionsMiss} ${styles.inputShake}` : ''}`}
             {...revealAnimation}
           >
@@ -583,76 +591,81 @@ export default function AnswerInput({
                 ))}
               </div>
             )}
-            {isReveal && correctAnswer && (
-              // Résultat du joueur + rappel de la bonne réponse. Le style suit le résultat :
-              // un bandeau vert « succès » quand on s'est trompé laissait croire qu'on avait gagné.
-              <motion.div
-                className={`${styles.overlay} ${styles[`overlay_${revealResult}`]}`}
-                data-testid="reveal-result"
-                data-result={revealResult}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-              >
-                <motion.div
-                  className={styles.overlayIcon}
-                  aria-hidden="true"
-                  initial={{ scale: 0.4 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 18, delay: 0.05 }}
-                >
-                  {REVEAL_RESULT[revealResult].icon}
-                </motion.div>
-                <div className={styles.overlayContent}>
-                  {revealRows ? (
-                    <RevealRows rows={revealRows} />
-                  ) : (
-                    <>
-                      <div className={styles.overlayTitle}>
-                        {REVEAL_RESULT[revealResult].title}
-                        {revealPoints && revealPoints.points > 0 && (
-                          <span className={styles.revealPoints} data-testid="reveal-points">
-                            +{revealPoints.points} point{revealPoints.points > 1 ? 's' : ''}
-                            {typeof revealPoints.atMs === 'number'
-                              ? ` · trouvé en ${formatFoundAt(revealPoints.atMs)}`
-                              : ''}
-                          </span>
-                        )}
-                      </div>
-                      <div className={styles.overlayAnswerLine}>
-                        <span className={styles.overlayLabel}>
-                          {revealResult === 'correct' ? 'La réponse :' : 'La bonne réponse :'}
-                        </span>{' '}
-                        <span className={styles.overlayAnswer} title={correctAnswer}>
-                          {correctAnswer}
-                        </span>
-                      </div>
-                    </>
-                  )}
-                </div>
-                {typeof revealSecondsRemaining === 'number' &&
-                  typeof revealDurationSeconds === 'number' &&
-                  revealDurationSeconds > 0 && (
-                    <div
-                      className={styles.overlayProgressTrack}
-                      role="progressbar"
-                      aria-label="Temps restant avant la question suivante"
-                      aria-valuemin={0}
-                      aria-valuemax={revealDurationSeconds}
-                      aria-valuenow={Math.max(0, Math.round(revealSecondsRemaining))}
-                    >
-                      <div
-                        className={styles.overlayProgressFill}
-                        style={{
-                          width: `${Math.max(0, Math.min(100, (revealSecondsRemaining / revealDurationSeconds) * 100))}%`,
-                        }}
-                      />
-                    </div>
-                  )}
-              </motion.div>
-            )}
           </motion.div>
         </Popover.Anchor>
+        {isReveal && correctAnswer && (
+          // Résultat du joueur + rappel de la bonne réponse. Le style suit le résultat :
+          // un bandeau vert « succès » quand on s'est trompé laissait croire qu'on avait gagné.
+          <motion.div
+            className={`${styles.overlay} ${styles[`overlay_${revealResult}`]}`}
+            data-testid="reveal-result"
+            data-result={revealResult}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+          >
+            <motion.div
+              className={styles.overlayIcon}
+              aria-hidden="true"
+              initial={{ scale: 0.4 }}
+              animate={{ scale: 1 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 18, delay: 0.05 }}
+            >
+              {REVEAL_RESULT[revealResult].icon}
+            </motion.div>
+            <div className={styles.overlayContent}>
+              {revealRows ? (
+                <RevealRows rows={revealRows} accepted={acceptedAnswers} />
+              ) : (
+                <>
+                  <div className={styles.overlayTitle}>
+                    {REVEAL_RESULT[revealResult].title}
+                    {revealPoints && revealPoints.points > 0 && (
+                      <span className={styles.revealPoints} data-testid="reveal-points">
+                        +{revealPoints.points} point{revealPoints.points > 1 ? 's' : ''}
+                        {typeof revealPoints.atMs === 'number'
+                          ? ` · trouvé en ${formatFoundAt(revealPoints.atMs)}`
+                          : ''}
+                      </span>
+                    )}
+                  </div>
+                  <div className={styles.overlayAnswerLine}>
+                    <span className={styles.overlayLabel}>
+                      {revealResult === 'correct' ? 'La réponse :' : 'La bonne réponse :'}
+                    </span>{' '}
+                    <span className={styles.overlayAnswer} title={correctAnswer}>
+                      {correctAnswer}
+                    </span>
+                  </div>
+                </>
+              )}
+              {!revealRows && acceptedAnswers.length > 0 && (
+                <p className={styles.overlayAccepted} data-testid="reveal-accepted">
+                  Aussi accepté : {acceptedAnswers.join(' · ')}
+                </p>
+              )}
+            </div>
+            {typeof revealSecondsRemaining === 'number' &&
+              typeof revealDurationSeconds === 'number' &&
+              revealDurationSeconds > 0 && (
+                <div
+                  className={styles.overlayProgressTrack}
+                  role="progressbar"
+                  aria-label="Temps restant avant la question suivante"
+                  aria-valuemin={0}
+                  aria-valuemax={revealDurationSeconds}
+                  aria-valuenow={Math.max(0, Math.round(revealSecondsRemaining))}
+                >
+                  <div
+                    className={styles.overlayProgressFill}
+                    style={{
+                      width: `${Math.max(0, Math.min(100, (revealSecondsRemaining / revealDurationSeconds) * 100))}%`,
+                    }}
+                  />
+                </div>
+              )}
+          </motion.div>
+        )}
         {!isReveal && (
           <p
             id={hintId}

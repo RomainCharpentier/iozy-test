@@ -109,6 +109,18 @@ describe('saisie : la ligne d’état', () => {
     expect(screen.queryByTestId('answer-status')).toBeNull()
   })
 
+  it('au reveal, les autres réponses acceptées sous la réponse', () => {
+    renderInput({
+      isReveal: true,
+      disabled: true,
+      correctAnswer: 'My Hero Academia',
+      acceptedAnswers: ['Boku no Hero Academia', 'MHA', 'BNHA'],
+    })
+    expect(screen.getByTestId('reveal-accepted').textContent).toBe(
+      'Aussi accepté : Boku no Hero Academia · MHA · BNHA'
+    )
+  })
+
   it('Entrée complète avec la première suggestion, sans l’envoyer', () => {
     const { onSubmit, onChange } = renderInput({
       value: 'Supe',

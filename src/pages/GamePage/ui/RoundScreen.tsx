@@ -26,6 +26,7 @@ interface RoundScreenProps {
   validatedAnswers: Record<string, boolean>
   answerSuggestions: string[]
   revealedAnswer?: string
+  acceptedAnswers?: string[]
   waitingForGo: boolean
   gameStep: string
   muted: boolean
@@ -73,6 +74,7 @@ export default function RoundScreen({
   validatedAnswers,
   answerSuggestions,
   revealedAnswer,
+  acceptedAnswers,
   waitingForGo,
   gameStep,
   muted,
@@ -124,6 +126,7 @@ export default function RoundScreen({
         isMediaReady={isMediaReady}
         answerSuggestions={answerSuggestions}
         revealedAnswer={revealedAnswer}
+        acceptedAnswers={acceptedAnswers}
         validatedAnswers={validatedAnswers}
         myRevealedAnswer={selfId ? playerAnswers[selfId] : undefined}
         muted={muted}

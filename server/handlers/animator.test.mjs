@@ -64,7 +64,7 @@ describe('Hôte animateur (DR-10)', () => {
     assert.deepStrictEqual(secret, {
       questionIndex: 0,
       answer: 'Le Roi Lion',
-      aliases: ['Lion King'],
+      aliases: ['Lion King', 'LRL'],
       fields: { artist: 'Elton John' },
       guess: ['artist'],
     })

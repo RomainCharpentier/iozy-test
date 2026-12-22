@@ -64,7 +64,7 @@ function hasKey(value, key) {
 
 const ROOM = 'SEC123'
 const QUESTIONS = [
-  { id: 'q1', category: 'pop', type: 'video', mediaUrl: 'https://youtu.be/a', answer: 'Song 1', hint: 'Années 80', timeLimit: 5 },
+  { id: 'q1', category: 'pop', type: 'video', mediaUrl: 'https://youtu.be/a', answer: 'Song 1', aliases: ['The First Song'], hint: 'Années 80', timeLimit: 5 },
   { id: 'q2', category: 'pop', type: 'video', mediaUrl: 'https://youtu.be/b', answer: 'Song 2', timeLimit: 5 }
 ]
 
@@ -110,6 +110,7 @@ describe('Sécurité - aucune fuite de réponse avant le reveal', () => {
     for (const e of events) {
       assert.strictEqual(hasKey(e.data, 'answer'), false, `answer présent dans ${e.event}`)
       assert.strictEqual(hasKey(e.data, 'correctAnswer'), false, `correctAnswer présent dans ${e.event}`)
+      assert.strictEqual(hasKey(e.data, 'acceptedAnswers'), false, `acceptedAnswers présent dans ${e.event}`)
       assert.strictEqual(hasKey(e.data, 'socketId'), false, `socketId présent dans ${e.event}`)
       assert.strictEqual(hasKey(e.data, 'sessionToken'), false, `sessionToken présent dans ${e.event}`)
     }
@@ -139,6 +140,10 @@ describe('Sécurité - aucune fuite de réponse avant le reveal', () => {
     assert.strictEqual(validated.data.correctAnswer, 'Song 1')
     assert.strictEqual(validated.data.questionIndex, 0)
     assert.strictEqual(reveal.data.correctAnswer, 'Song 1')
+    // Les autres réponses acceptées partent avec elle, jamais avant
+    assert.deepStrictEqual(validated.data.acceptedAnswers, ['The First Song', 'TFS'])
+    assert.deepStrictEqual(reveal.data.acceptedAnswers, ['The First Song', 'TFS'])
+    assert.deepStrictEqual(getRoomState(roomRepository.get(ROOM)).game.acceptedAnswers, ['The First Song', 'TFS'])
     assert.strictEqual(reveal.data.questionIndex, 0)
     assert.deepStrictEqual(validated.data.correctPlayers, ['p1-id'])
     assert.strictEqual(hasKey(validated.data.players, 'socketId'), false)
@@ -155,6 +160,7 @@ describe('Sécurité - aucune fuite de réponse avant le reveal', () => {
     const stateAfterNext = getRoomState(roomRepository.get(ROOM))
     assert.strictEqual(hasKey(stateAfterNext, 'answer'), false)
     assert.strictEqual(stateAfterNext.game.correctAnswer, undefined)
+    assert.strictEqual(stateAfterNext.game.acceptedAnswers, undefined)
   })
 })
 

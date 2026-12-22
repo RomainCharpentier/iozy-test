@@ -4,6 +4,7 @@
  */
 
 import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
+import { otherAcceptedAnswers } from './answerUtils.js';
 import { cleanFields, SHOWN_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
 import { assignTeams, publicTeamScores } from './teams.js';
@@ -532,6 +533,7 @@ function getPublicGame(room) {
   game.foundPlayers = Object.keys(guesses || {}).filter(id => guesses[id].main.found);
   if (room.game.validatedAnswers?._validated === true) {
     game.correctAnswer = room.questions?.[room.game.questionIndex]?.answer;
+    game.acceptedAnswers = otherAcceptedAnswers(room.questions?.[room.game.questionIndex]);
     game.correctFields = cleanFields(room.questions?.[room.game.questionIndex]?.fields);
     game.playerFields = fieldAnswers || {};
     // Déjà publiques après la validation (game:answers-validated) : un joueur qui recharge

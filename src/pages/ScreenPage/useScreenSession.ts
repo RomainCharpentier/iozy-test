@@ -36,6 +36,7 @@ export interface ScreenRound {
   /** Temps figé pendant une pause, en ms */
   frozenMs: number | null
   revealedAnswer: string | null
+  acceptedAnswers: string[]
   foundIds: string[]
   /** Règle « classique » : qui a répondu (jamais quoi) */
   answeredIds: string[]
@@ -55,6 +56,7 @@ const EMPTY_ROUND: ScreenRound = {
   deadline: null,
   frozenMs: null,
   revealedAnswer: null,
+  acceptedAnswers: [],
   foundIds: [],
   answeredIds: [],
   playerAnswers: {},
@@ -189,12 +191,17 @@ export function useScreenSession() {
             : { ...r, waitingForGo: false, deadline: Date.now() + payload.timeRemainingMs }
       )
     }
-    const onReveal = (payload: { durationMs?: number; correctAnswer?: string }) => {
+    const onReveal = (payload: {
+      durationMs?: number
+      correctAnswer?: string
+      acceptedAnswers?: string[]
+    }) => {
       setRound((r) => ({
         ...r,
         waitingForGo: false,
         isReveal: true,
         revealedAnswer: payload.correctAnswer ?? r.revealedAnswer,
+        acceptedAnswers: payload.acceptedAnswers ?? [],
         deadline: Date.now() + (payload.durationMs ?? 8000),
       }))
     }

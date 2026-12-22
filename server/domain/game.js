@@ -3,7 +3,7 @@
  * Aucune dépendance externe
  */
 
-import { compareAnswers, matchesAnswer, normalizeAnswer } from './answerUtils.js';
+import { compareAnswers, matchesAnswer, normalizeAnswer, otherAcceptedAnswers } from './answerUtils.js';
 import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
@@ -496,6 +496,11 @@ export function nextQuestion(room) {
 export function getCorrectAnswer(room) {
     if (!room || !room.game || !room.questions) return undefined;
     return room.questions[room.game.questionIndex]?.answer;
+}
+
+/** Les autres réponses acceptées de la question en cours (noms, sigles), avec la bonne réponse */
+export function getAcceptedAnswers(room) {
+    return otherAcceptedAnswers(room?.questions?.[room.game?.questionIndex]);
 }
 
 /**

@@ -73,6 +73,7 @@ interface QuestionCardProps {
   isMediaReady?: boolean // Indique si le média est prêt et lancé
   answerSuggestions?: string[] // Réponses proposées en autocomplétion
   revealedAnswer?: string // Bonne réponse reçue du serveur au reveal (mode multijoueur)
+  acceptedAnswers?: string[] // Autres noms et sigles acceptés, reçus avec elle
   validatedAnswers?: Record<string, boolean> // Réponses validées par le serveur (mode multijoueur)
   myRevealedAnswer?: string // En ligne : sa propre réponse telle que validée (rechargement pendant le reveal)
   muted?: boolean // Son du média coupé localement (bouton « Son » de la barre du haut)
@@ -120,6 +121,7 @@ export default function QuestionCard({
   isMediaReady = false,
   answerSuggestions = [],
   revealedAnswer,
+  acceptedAnswers,
   validatedAnswers = {},
   myRevealedAnswer,
   muted = false,
@@ -636,6 +638,7 @@ export default function QuestionCard({
           isReveal={isRevealPhase}
           isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
           correctAnswer={isRevealPhase ? revealedAnswer : undefined}
+          acceptedAnswers={acceptedAnswers}
           label={extraFields.length > 0 ? 'Titre' : undefined}
           placeholder={kindPlaceholder ?? (extraFields.length > 0 ? 'Titre' : undefined)}
           revealRows={revealRows}

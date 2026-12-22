@@ -254,9 +254,16 @@ export default function ScreenPage() {
 
       <footer className={styles.gameFooter}>
         {round.isReveal && round.revealedAnswer ? (
-          <p className={styles.answer} data-testid="screen-answer">
-            {round.revealedAnswer}
-          </p>
+          <div>
+            <p className={styles.answer} data-testid="screen-answer">
+              {round.revealedAnswer}
+            </p>
+            {round.acceptedAnswers.length > 0 && (
+              <p className={styles.detail} data-testid="screen-accepted">
+                Aussi accepté : {round.acceptedAnswers.join(' · ')}
+              </p>
+            )}
+          </div>
         ) : (
           <p className={styles.lead}>
             {doneIds.length} sur {expected} ont {isSpeed ? 'trouvé' : 'répondu'}
