@@ -117,3 +117,48 @@ describe('Nombre d’essais', () => {
     assert.strictEqual(second.reason, 'NO_ATTEMPT_LEFT')
   })
 })
+
+describe('Entre deux parties', () => {
+  test('« Lancer » depuis le salon remet les scores à zéro', async () => {
+    const host = await server.connect()
+    const roomCode = await createRoom(host)
+    await startGame(host, roomCode)
+    const room = server.roomRepository.get(roomCode)
+    room.players[0].score = 120
+    room.gameState = 'finished'
+    const start = await startGame(host, roomCode)
+    assert.strictEqual(start.players[0].score, 0)
+  })
+
+  test('arrivées fermées en pleine partie : une fois la partie finie, on peut entrer', async () => {
+    const host = await server.connect()
+    const roomCode = await createRoom(host)
+    host.emit('room:settings', { roomCode, lateJoin: false })
+    await host.waitFor('room:state', s => s.settings.lateJoin === false)
+    server.roomRepository.get(roomCode).gameState = 'finished'
+    const lea = await server.connect()
+    await joinRoom(lea, roomCode, 'Lea')
+  })
+})
+
+test('room:create ne garde que des thèmes en texte (ils sortent sur l’accueil et l’invitation)', async () => {
+  const host = await server.connect()
+  host.emit('room:create', { playerId: 'id-Hote', playerName: 'Hôte', categories: [{ a: 1 }, 'films', null, 'films'] })
+  const { roomCode } = await host.waitFor('room:created')
+  assert.deepStrictEqual(server.roomRepository.get(roomCode).categories, ['films'])
+})
+
+test('retirer le dernier joueur qui cherchait encore révèle sans attendre le chrono', async () => {
+  const host = await server.connect()
+  const roomCode = await createRoom(host)
+  const paul = await server.connect()
+  await joinRoom(paul, roomCode, 'Paul')
+  await startGame(host, roomCode, { ...SPEED, attempts: 1 })
+  for (const c of [host, paul]) c.emit('game:ready', { roomCode })
+  await host.waitFor('game:go')
+  host.emit('game:guess', { roomCode, text: 'Faux' })
+  host.emit('game:guess', { roomCode, text: 'Faux', field: 'artist' })
+  await host.waitFor('game:guess-result', r => r.field === 'artist')
+  host.emit('room:kick', { roomCode, playerId: 'id-Paul' })
+  await host.waitFor('game:reveal')
+})

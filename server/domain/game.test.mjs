@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
-import { startGame, checkAnswer, nextQuestion, voteSkip, restartGame, restartGameWithCategories } from './game.js'
+import { startGame, nextQuestion, voteSkip, restartGame, restartGameWithCategories } from './game.js'
 import { createRoom, addPlayer } from './room.js'
 
 // Question sans la fraction de départ aléatoire tirée à chaque partie
@@ -31,46 +31,6 @@ describe('Game Domain', () => {
     assert.strictEqual(updatedRoom.game.questionIndex, 0)
     assert.strictEqual(updatedRoom.game.durationMs, 5000)
     assert.ok(updatedRoom.game.readyPlayers instanceof Set)
-  })
-
-  test('checkAnswer should accept correct answer and update score', () => {
-    startGame(room, questions, 5)
-    room.game.startedAt = Date.now()
-    
-    const result = checkAnswer(room, 'socket1', 'Song 1')
-    
-    assert.strictEqual(result.isValid, true)
-    assert.strictEqual(result.isCorrect, true)
-    assert.strictEqual(result.player.score, 1)
-  })
-
-  test('checkAnswer should reject incorrect answer', () => {
-    startGame(room, questions, 5)
-    room.game.startedAt = Date.now()
-    
-    const result = checkAnswer(room, 'socket1', 'Wrong Answer')
-    
-    assert.strictEqual(result.isValid, true)
-    assert.strictEqual(result.isCorrect, false)
-    assert.strictEqual(result.player.score, 0)
-  })
-
-  test('checkAnswer should allow multiple answers', () => {
-    startGame(room, questions, 5)
-    room.game.startedAt = Date.now()
-    
-    const result1 = checkAnswer(room, 'socket1', 'Song 1')
-    assert.strictEqual(result1.isValid, true)
-    assert.strictEqual(result1.isCorrect, true)
-    
-    // Le joueur peut répondre plusieurs fois
-    const result2 = checkAnswer(room, 'socket1', 'Song 1')
-    assert.strictEqual(result2.isValid, true)
-    assert.strictEqual(result2.isCorrect, true)
-    
-    // Le score augmente à chaque bonne réponse
-    const player = room.players.find(p => p.id === 'player1')
-    assert.strictEqual(player.score, 2)
   })
 
   test('nextQuestion should advance to next question', () => {

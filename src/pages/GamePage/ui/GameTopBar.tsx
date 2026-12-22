@@ -368,8 +368,8 @@ export default function GameTopBar({
                 <motion.div
                   key={scorePop.id}
                   className={gameStyles.gameInterfaceScorePop}
-                  initial={{ opacity: 0, y: 0 }}
-                  animate={{ opacity: 1, y: -14 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.8, ease: 'easeOut' }}
                   onAnimationComplete={() => setScorePop(null)}

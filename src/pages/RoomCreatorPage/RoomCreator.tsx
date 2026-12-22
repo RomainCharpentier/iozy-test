@@ -103,7 +103,6 @@ export default function RoomCreator({
   // 0 = pas encore réglé : le chargement des questions disponibles pose alors le défaut.
   const [questionCount, setQuestionCount] = useState<number>(0)
   const [isStartingGame, setIsStartingGame] = useState(false)
-  const isStartingGameRef = useRef(false)
   const [removing, setRemoving] = useState<Player | null>(null)
   const { saveGameType } = usePrefs()
 
@@ -113,7 +112,6 @@ export default function RoomCreator({
     playerName: creationName,
     timeLimit: creationTimeLimit,
     enabled: true,
-    skipLeaveOnUnmountRef: isStartingGameRef,
     existingRoomCode,
     onRoomCreated: (code, room) => {
       if (!existingRoomCode) soundManager.playSuccess()
@@ -136,7 +134,6 @@ export default function RoomCreator({
       onRoomReady?.(code)
     },
     onGameInProgress: (code) => {
-      isStartingGameRef.current = true
       onRoomCreated(code)
     },
   })
@@ -268,16 +265,11 @@ export default function RoomCreator({
     getSocket()?.emit('room:kick', { roomCode, playerId: target.id })
   }
 
-  // Le bouton repasse à « Lancer la partie » et le démontage quitte à nouveau le salon
-  const resetStarting = () => {
-    setIsStartingGame(false)
-    isStartingGameRef.current = false
-  }
+  const resetStarting = () => setIsStartingGame(false)
 
   const handleStartGame = async () => {
     if (isStartingGame) return
     setIsStartingGame(true)
-    isStartingGameRef.current = true
 
     try {
       const socket = getSocket()

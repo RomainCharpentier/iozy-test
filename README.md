@@ -159,7 +159,7 @@ In the editor (and the YouTube import), « Suggérer la réponse » proposes an 
 
 ## Technologies Used
 
-- **React 18** - UI library
+- **React 19** - UI library
 - **TypeScript** - Static typing
 - **Vite** - Build tool and dev server
 - **Socket.io** - Real-time multiplayer communication

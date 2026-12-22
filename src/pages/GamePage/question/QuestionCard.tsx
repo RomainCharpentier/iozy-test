@@ -449,6 +449,8 @@ export default function QuestionCard({
 
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
+  const label = getCategoryLabel(question.category)
+  // « Opening d’animé » le dit déjà
   const songType = formatSongType(question.publicFields)
   const categoryIcon = <ThemeIcon categoryId={categoryId} size={20} colored={false} />
   const totalSeconds = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
@@ -506,7 +508,7 @@ export default function QuestionCard({
                   mediaReady={mediaReady}
                   questionNumber={questionNumber}
                   totalQuestions={totalQuestions}
-                  categoryLabel={getCategoryLabel(question.category)}
+                  categoryLabel={label}
                   categoryIcon={categoryIcon}
                   variant={variant}
                   readyStatus={
@@ -580,8 +582,8 @@ export default function QuestionCard({
               <StageLabels
                 visible={!isRevealPhase && !waitingForGo}
                 icon={categoryIcon}
-                label={getCategoryLabel(question.category)}
-                detail={songType ?? undefined}
+                label={label}
+                detail={songType && !label.startsWith(songType) ? songType : undefined}
                 spread={veil !== undefined}
                 hint={
                   question.hint && variant !== 'flash'

@@ -119,44 +119,7 @@ class RoomRepository {
     getAll() {
         return Array.from(this.rooms.values());
     }
-
-    /**
-     * Vérifie si un salon existe
-     */
-    exists(roomCode) {
-        return this.rooms.has(roomCode);
-    }
-
-    /**
-     * Trouve un salon contenant un joueur spécifique (par socketId ou playerId)
-     */
-    findByPlayer(socketIdOrPlayerId) {
-        for (const [roomCode, room] of this.rooms.entries()) {
-            if (room.players.some(p => p.id === socketIdOrPlayerId || p.socketId === socketIdOrPlayerId)) {
-                return { roomCode, room };
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Trouve tous les salons contenant un joueur spécifique (par socketId ou playerId)
-     */
-    findAllByPlayer(socketIdOrPlayerId) {
-        const results = [];
-        for (const [roomCode, room] of this.rooms.entries()) {
-            if (room.players.some(p => p.id === socketIdOrPlayerId || p.socketId === socketIdOrPlayerId)) {
-                results.push({ roomCode, room });
-            }
-        }
-        return results;
-    }
 }
 
 // Instance singleton
 export const roomRepository = new RoomRepository();
-
-
-
-
-

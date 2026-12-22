@@ -1,11 +1,12 @@
 /**
  * Repository pour la gestion des catégories (storage.js : disque ou Redis)
  */
-import path from 'path';
-import { DATA_DIR } from './dataFile.js';
-import { readJsonFile, writeJsonFile } from './jsonFile.js';
+import { dataFilePath } from './dataFile.js';
+import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
 
-const CATEGORIES_FILE = path.join(DATA_DIR, 'categories.json');
+const categoriesFile = () => dataFilePath('CATEGORIES_FILE', 'categories.json');
+// Deux modifications en même temps : la seconde relit après la première, rien ne se perd
+const withWriteLock = createWriteLock();
 
 // Catégories par défaut
 const DEFAULT_CATEGORIES = [
@@ -42,7 +43,7 @@ export function withDefaultCategories(categories) {
  * jamais les catégories par défaut : la prochaine écriture effacerait les personnalisées.
  */
 export async function loadCategories() {
-  const categories = await readJsonFile(CATEGORIES_FILE, { empty: () => null, isValid: Array.isArray, label: 'Fichier des catégories' });
+  const categories = await readJsonFile(categoriesFile(), { empty: () => null, isValid: Array.isArray, label: 'Fichier des catégories' });
   if (!categories) {
     await saveCategories(DEFAULT_CATEGORIES);
     return DEFAULT_CATEGORIES;
@@ -54,40 +55,44 @@ export async function loadCategories() {
  * Sauvegarde les catégories
  */
 export async function saveCategories(categories) {
-  await writeJsonFile(CATEGORIES_FILE, categories);
+  await writeJsonFile(categoriesFile(), categories);
   return true;
 }
 
 /**
  * Ajoute une nouvelle catégorie
  */
-export async function addCategory(category) {
-  const categories = await loadCategories();
-  
-  // Vérifier si la catégorie existe déjà
-  if (categories.find(c => c.id === category.id)) {
-    throw new Error('Une catégorie avec cet ID existe déjà');
-  }
-  
-  categories.push(category);
-  await saveCategories(categories);
-  return category;
+export function addCategory(category) {
+  return withWriteLock(async () => {
+    const categories = await loadCategories();
+
+    // Vérifier si la catégorie existe déjà
+    if (categories.find(c => c.id === category.id)) {
+      throw new Error('Une catégorie avec cet ID existe déjà');
+    }
+
+    categories.push(category);
+    await saveCategories(categories);
+    return category;
+  });
 }
 
 /**
  * Met à jour une catégorie existante
  */
-export async function updateCategory(categoryId, updates) {
-  const categories = await loadCategories();
-  const index = categories.findIndex(c => c.id === categoryId);
-  
-  if (index === -1) {
-    throw new Error('Catégorie non trouvée');
-  }
-  
-  categories[index] = { ...categories[index], ...updates };
-  await saveCategories(categories);
-  return categories[index];
+export function updateCategory(categoryId, updates) {
+  return withWriteLock(async () => {
+    const categories = await loadCategories();
+    const index = categories.findIndex(c => c.id === categoryId);
+
+    if (index === -1) {
+      throw new Error('Catégorie non trouvée');
+    }
+
+    categories[index] = { ...categories[index], ...updates, id: categoryId };
+    await saveCategories(categories);
+    return categories[index];
+  });
 }
 
 /**
@@ -100,8 +105,10 @@ export async function deleteCategory(categoryId) {
     throw new Error('Impossible de supprimer une catégorie par défaut');
   }
   
-  const categories = await loadCategories();
-  const filtered = categories.filter(c => c.id !== categoryId);
-  await saveCategories(filtered);
-  return true;
+  return withWriteLock(async () => {
+    const categories = await loadCategories();
+    const filtered = categories.filter(c => c.id !== categoryId);
+    await saveCategories(filtered);
+    return true;
+  });
 }

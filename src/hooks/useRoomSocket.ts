@@ -57,8 +57,6 @@ export interface UseRoomSocketCreateParams {
   playerName: string
   timeLimit: number
   enabled: boolean
-  /** Si true, ne pas émettre room:leave au démontage (ex: démarrage de partie) */
-  skipLeaveOnUnmountRef?: MutableRefObject<boolean>
   /** Appelé quand le salon est créé (son, sync playerName, etc.) */
   onRoomCreated?: (roomCode: string, room: { players?: Player[]; settings?: RoomSettings }) => void
   onError?: (code: string, message: string) => void
@@ -241,7 +239,6 @@ export function useRoomSocketCreate(
     playerName,
     timeLimit,
     enabled,
-    skipLeaveOnUnmountRef,
     onRoomCreated,
     onError,
     existingRoomCode = null,

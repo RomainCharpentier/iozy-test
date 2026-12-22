@@ -8,7 +8,6 @@ import cors from 'cors';
 import { getAllQuestions, createQuestion, updateQuestion, removeQuestion, updateAllQuestions } from '../handlers/questionHandlers.js';
 import { getAllCategories, createCategory, updateCategoryHandler, removeCategory } from '../handlers/categoryHandlers.js';
 import { getPlaylistVideos, getVideoDuration } from '../handlers/youtubeHandlers.js';
-import { getProfileHandler, createOrUpdateProfileHandler, deleteProfileHandler } from '../handlers/profileHandlers.js';
 import { createWriteGuard } from './writeGuard.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
@@ -95,8 +94,6 @@ export function createExpressApp({
   api.put('/questions/:id', writeGuard, updateQuestion);
   api.delete('/questions/:id', writeGuard, removeQuestion);
   api.put('/questions', writeGuard, updateAllQuestions);
-
-  // « À vérifier » : écritures acceptées par un hôte en soirée (A-02), pour l'éditeur
 
   // Corbeille des extraits (A-09.3) : DELETE /questions/:id sans ?category y met l'extrait
   api.get('/trash', writeGuard, getTrash);
@@ -215,11 +212,6 @@ export function createExpressApp({
   api.get('/skins', skinHandlers.list);
   api.delete('/skins/:avatar/:outfit', skinHandlers.requireAdmin, skinHandlers.remove);
   api.post('/skins/outfit', skinHandlers.requireAdmin, skinHandlers.writeOutfit);
-
-  // Profils
-  api.get('/profile/:playerId', getProfileHandler);
-  api.post('/profile', createOrUpdateProfileHandler);
-  api.delete('/profile/:playerId', deleteProfileHandler);
 
   app.use(`${basePath}/api`, api);
 

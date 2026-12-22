@@ -29,8 +29,6 @@ let hasConnectedOnce = false
 // Sert à émettre `room:rejoin` automatiquement après une reconnexion.
 let currentRoomCode: string | null = null
 
-const eventQueue: Array<{ event: string; data: unknown; timestamp: number }> = []
-
 /**
  * Définit la room active. Appelé à la création, à la jonction et au chargement d'une partie.
  */
@@ -64,16 +62,6 @@ const handleConnect = () => {
       sessionToken: getSessionToken(currentRoomCode),
       deviceSecret: getDeviceSecret(),
     })
-  }
-
-  if (eventQueue.length > 0) {
-    console.log(`[Socket] Réenvoi de ${eventQueue.length} événements en queue`)
-    eventQueue.forEach(({ event, data }) => {
-      if (socket?.connected) {
-        socket.emit(event, data)
-      }
-    })
-    eventQueue.length = 0
   }
 }
 
@@ -137,29 +125,10 @@ export const connectSocket = (): Socket => {
   return s
 }
 
-export const emitWithQueue = (event: string, data: unknown) => {
-  const socket = getSocket()
-  if (socket && socket.connected) {
-    socket.emit(event, data)
-  } else {
-    eventQueue.push({
-      event,
-      data,
-      timestamp: Date.now(),
-    })
-    console.log(`[Socket] Événement ajouté à la queue: ${event}`)
-
-    if (socket && !socket.connected) {
-      socket.connect()
-    }
-  }
-}
-
 export const disconnectSocket = () => {
   if (socket) {
     socket.disconnect()
     socket = null
-    eventQueue.length = 0
   }
   hasConnectedOnce = false
   currentRoomCode = null
@@ -167,10 +136,6 @@ export const disconnectSocket = () => {
 
 export const getSocket = (): Socket | null => {
   return socket
-}
-
-export const isSocketConnected = (): boolean => {
-  return socket !== null && socket.connected
 }
 
 export const disconnectSocketIfConnected = (): void => {

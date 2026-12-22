@@ -19,7 +19,7 @@ import { guessFieldsOf } from '@/lib/questionFields'
 import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
 import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
-import type { Category, Question } from '@/types'
+import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import {
   leaveRoom as leaveRoomOnServer,
@@ -44,7 +44,6 @@ import { MotionConfig } from 'motion/react'
 const SYNC_DEADLINE_MARGIN_MS = 300
 
 interface GameProps {
-  categories: Category[]
   players: Player[]
   roomCode?: string | null
   /** Nom choisi au salon : repli si le serveur ne connaît plus le joueur */
@@ -55,7 +54,6 @@ interface GameProps {
 }
 
 export default function Game({
-  categories,
   players,
   roomCode,
   playerName,
@@ -1547,8 +1545,9 @@ export default function Game({
           isGameEnded={showScore}
           onPause={isHost && !control.isAnimator && !control.pause ? control.pauseGame : undefined}
           isReveal={isRevealPhase}
-          // Pendant l'écoute, le cadran du lecteur montre déjà le chrono (P3-1)
-          showTimer={isRevealPhase || waitingForGo || control.isAnimator || control.screenConnected}
+          // Ici seulement sans cadran d'écoute (P3-1). Jamais en cours de manche : la pastille
+          // ajoutait une ligne à la barre sur téléphone, et tout descendait à la révélation
+          showTimer={control.isAnimator || control.screenConnected}
           pendingPoints={pendingPoints}
           inert={behindPause}
         />

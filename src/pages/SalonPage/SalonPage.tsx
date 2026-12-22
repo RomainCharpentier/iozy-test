@@ -112,7 +112,6 @@ export default function SalonPage() {
   if (stage === 'game' && roomCode) {
     return (
       <Game
-        categories={gameState.categories || []}
         players={gameState.players || []}
         roomCode={roomCode}
         playerName={gameState.playerName}

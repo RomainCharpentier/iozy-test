@@ -85,4 +85,4 @@ Les `@keyframes` se définissent dans le module CSS qui les cite : un module ren
 
 - L'intérieur de l'éditeur (liste, formulaire, gestionnaire de catégories), le salon et le podium suivent les nouvelles couleurs par les jetons mais gardent leur mise en page : à repasser sur la charte dans un lot dédié.
 - Une icône iOS en PNG (`apple-touch-icon`) : Safari ignore les SVG pour l'écran d'accueil.
-- `styles/index.scss` (3 800 lignes, aucune classe référencée par un composant) : à supprimer dans un lot de nettoyage.
+- `styles/index.scss` ne garde que les règles de base (`*`, `body`, champs, `#root`) : les 4 400 lignes de classes mortes sont retirées (2026-12-22).

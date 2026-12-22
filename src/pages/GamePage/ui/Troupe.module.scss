@@ -20,6 +20,8 @@
 .troupe[data-heads] {
   grid-template-columns: repeat(auto-fit, minmax(4.5rem, 6.5rem));
   padding-top: var(--space-6);
+  // Deux rangées : la bulle d'une rangée ne couvre pas les noms de celle du dessus
+  row-gap: 1.25rem;
 }
 
 .actor {
@@ -73,13 +75,6 @@
   color: var(--accent-ink);
 }
 
-.points {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  color: var(--success);
-  font-variant-numeric: tabular-nums;
-}
-
 .bubble {
   position: absolute;
   bottom: calc(100% - 0.4rem);
@@ -98,6 +93,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   box-shadow: var(--iozy-shadow-md);
+}
+
+/* Têtes serrées : la bulle reste dans sa colonne */
+.troupe[data-heads] .bubble {
+  max-width: 100%;
 }
 
 /* La bulle part de la tête : elle vit au-dessus du personnage */
@@ -154,8 +154,7 @@
     height: 15rem;
   }
 
-  .name,
-  .points {
+  .name {
     font-size: 1.75rem;
   }
 
@@ -186,17 +185,15 @@
   /* Plusieurs rangées : la bulle d'une rangée ne couvre pas les noms de celle du dessus */
   row-gap: 2.75rem;
 
+  // La même taille à la révélation : plus grands, ils rognaient le cadran
   .body {
-    height: 8rem;
+    height: 6rem;
   }
 
   .bubble {
-    -webkit-line-clamp: 1;
+    display: block;
+    white-space: nowrap;
   }
-}
-
-.troupe[data-size='large'][data-heads][data-reveal] .body {
-  height: 6rem;
 }
 
 /* Télé en 720p : la troupe laisse sa place à l'extrait (ScreenPage) */
@@ -213,8 +210,25 @@
     height: 7rem;
   }
 
-  .troupe[data-size='large'][data-heads] .body {
-    height: 4.5rem;
+  // Douze joueurs tiennent sur deux rangées : à trois, l'extrait n'avait plus de place
+  .troupe[data-size='large'][data-heads] {
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 9rem));
+    gap: 1.75rem 1rem;
+    padding-top: 2rem;
+
+    .body {
+      height: 4rem;
+    }
+
+    .name {
+      font-size: 1.25rem;
+    }
+
+    .bubble {
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      font-size: 1.1rem;
+    }
   }
 }
 
@@ -256,16 +270,24 @@
   filter: drop-shadow(0 0 0.7rem var(--warning));
 }
 
-.fire {
+.fire,
+.points {
   display: inline-flex;
   align-items: center;
   gap: 1px;
+  // Sans quoi la ligne du nom grandit d'un pixel
+  vertical-align: top;
   margin-right: 4px;
   padding: 0 4px;
   border-radius: var(--radius-full);
   background: var(--warning);
   color: var(--warning-ink);
   font-variant-numeric: tabular-nums;
+}
+
+.points {
+  background: var(--success);
+  color: var(--success-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

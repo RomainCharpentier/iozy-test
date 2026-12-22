@@ -17,7 +17,7 @@ import {
 import { describeGame, describeRules, readRules, DEFAULT_RULES } from '@/lib/game/rules'
 import { soundManager } from '@/utils/sounds'
 import { TIMING } from '@/services/gameService'
-import Stage, { StageCast } from '@/components/common/Stage'
+import Stage, { StageCast, StageChibi } from '@/components/common/Stage'
 
 /** Nouvelle tentative quand le serveur ne répond pas (UX-01, `lancement-injoignable`) */
 const RETRY_MS = 5000
@@ -114,42 +114,48 @@ export default function InvitePage() {
     const unreachable = result.status === 'unreachable'
     return (
       <div className={styles.page}>
-        <section className={`iozy-verre ${styles.card}`} aria-labelledby="invite-error-title">
-          <h1 id="invite-error-title" className={styles.title}>
-            {unreachable ? 'Le serveur ne répond pas' : `Aucun salon avec le code ${code}`}
-          </h1>
-          {unreachable && (
-            <p className={styles.lead} role="status">
-              Nouvelle tentative toutes les 5 secondes.
-            </p>
-          )}
-          {!unreachable && (
-            <form
-              className={styles.codeRow}
-              onSubmit={(e) => {
-                e.preventDefault()
-                retypeCode()
-              }}
+        <Stage figure={<StageChibi pose="sad" />} labelledBy="invite-error-title">
+          <div className={styles.card}>
+            <h1 id="invite-error-title" className={styles.title}>
+              {unreachable ? 'Le serveur ne répond pas' : `Aucun salon avec le code ${code}`}
+            </h1>
+            {unreachable && (
+              <p className={styles.lead} role="status">
+                Nouvelle tentative toutes les 5 secondes.
+              </p>
+            )}
+            {!unreachable && (
+              <form
+                className={styles.codeRow}
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  retypeCode()
+                }}
+              >
+                <input
+                  className={`iozy-field ${styles.codeInput}`}
+                  value={typedCode}
+                  onChange={(e) => setTypedCode(e.target.value.toUpperCase())}
+                  aria-label="Code du salon"
+                  maxLength={8}
+                  autoCapitalize="characters"
+                  autoComplete="off"
+                />
+                <button type="submit" className="iozy-btn iozy-btn--primary">
+                  <RefreshCw size={16} aria-hidden="true" />
+                  Réessayer
+                </button>
+              </form>
+            )}
+            <button
+              type="button"
+              className="iozy-btn iozy-btn--ghost"
+              onClick={() => navigate('/')}
             >
-              <input
-                className={`iozy-field ${styles.codeInput}`}
-                value={typedCode}
-                onChange={(e) => setTypedCode(e.target.value.toUpperCase())}
-                aria-label="Code du salon"
-                maxLength={8}
-                autoCapitalize="characters"
-                autoComplete="off"
-              />
-              <button type="submit" className="iozy-btn iozy-btn--primary">
-                <RefreshCw size={16} aria-hidden="true" />
-                Réessayer
-              </button>
-            </form>
-          )}
-          <button type="button" className="iozy-btn iozy-btn--ghost" onClick={() => navigate('/')}>
-            Aller à l’accueil
-          </button>
-        </section>
+              Aller à l’accueil
+            </button>
+          </div>
+        </Stage>
       </div>
     )
   }

@@ -100,21 +100,21 @@ export default function RevealResult({
             {RESULTS[result].icon}
           </span>
           <span className={styles.title}>{summary?.title ?? RESULTS[result].title}</span>
-          {summary ? (
-            <span className={styles.total} data-testid="reveal-total">
-              {plural(summary.total)}
-            </span>
-          ) : (
-            points &&
-            points.points > 0 && (
-              <span className={styles.total} data-testid="reveal-points">
-                {plural(points.points)}
-                {typeof points.atMs === 'number'
-                  ? ` · trouvé en ${formatFoundAt(points.atMs)}`
-                  : ''}
-              </span>
-            )
-          )}
+          {summary
+            ? summary.total > 0 && (
+                <span className={styles.total} data-testid="reveal-total">
+                  {plural(summary.total)}
+                </span>
+              )
+            : points &&
+              points.points > 0 && (
+                <span className={styles.total} data-testid="reveal-points">
+                  {plural(points.points)}
+                  {typeof points.atMs === 'number'
+                    ? ` · trouvé en ${formatFoundAt(points.atMs)}`
+                    : ''}
+                </span>
+              )}
         </div>
         {!rows && <p className={styles.answer}>{correctAnswer}</p>}
         {rows && (

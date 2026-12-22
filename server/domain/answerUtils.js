@@ -59,10 +59,22 @@ function levenshteinDistance(str1, str2) {
     return matrix[len1][len2];
 }
 
-/** Deux formes normalisées proches : égales, ou à une faute de frappe près */
+/** Lettres et chiffres seulement : « hunterxhunter » = « Hunter x Hunter » */
+const lettersOnly = text => text.replace(/[^\p{L}\p{N}]/gu, '');
+
+/** « Persona 4 » n'est pas « Persona 5 » mal tapé : deux numéros différents, deux œuvres */
+function numbersDiffer(a, b) {
+    const [x, y] = [a, b].map(text => text.match(/\d+/g)?.join(' '));
+    return Boolean(x && y) && x !== y;
+}
+
+/** Deux formes normalisées proches : égales aux espaces près, ou à une faute de frappe près */
 function isClose(normalized1, normalized2) {
     if (!normalized1 || !normalized2) return false;
     if (normalized1 === normalized2) return true;
+    const compact = lettersOnly(normalized1);
+    if (compact && compact === lettersOnly(normalized2)) return true;
+    if (numbersDiffer(normalized1, normalized2)) return false;
 
     const maxLength = Math.max(normalized1.length, normalized2.length);
     if (maxLength < 3) return false;
@@ -74,6 +86,11 @@ function isClose(normalized1, normalized2) {
 
 // Article en tête, ignoré (A-02) : « Le Roi Lion » = « Roi Lion », « The Office » = « Office »
 const LEADING_ARTICLE = /^(?:(?:le|la|les|the|a|an) |l' ?)/;
+
+// Numéros romains, « v » et « x » seulement en fin de titre (« Hunter x Hunter » n'a pas de numéro)
+const ROMAN = { ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
+const withArabicNumbers = normalized =>
+    normalized.replace(/\b(?:ii|iii|iv|vi|vii|viii|ix)\b|(?<= )[vx]$/g, numeral => ROMAN[numeral]);
 
 /** « & », « and » et « et » se valent ; l'article initial ne compte pas */
 function canonical(normalized) {
@@ -102,7 +119,7 @@ function answerForms(answer) {
     if (typeof answer !== 'string' || !answer) return [];
     const forms = new Set();
     for (const text of [answer, withoutExtras(answer)]) {
-        const normalized = normalizeAnswer(text);
+        const normalized = withArabicNumbers(normalizeAnswer(text));
         if (!normalized) continue;
         forms.add(normalized);
         const canon = canonical(normalized);
@@ -122,6 +139,9 @@ export function compareAnswers(answer1, answer2) {
     const forms2 = answerForms(answer2);
     // Une réponse vide (ou non-string) n'est jamais correcte
     if (forms1.length === 0 || forms2.length === 0) return false;
+    // Tapé tel quel mais collé (« finalfantasyvii ») : le numéro romain ne s'y repère plus
+    const [compact1, compact2] = [answer1, answer2].map(text => lettersOnly(normalizeAnswer(text)));
+    if (compact1 && compact1 === compact2) return true;
     return forms1.some(a => forms2.some(b => isClose(a, b)));
 }
 
@@ -133,7 +153,7 @@ function acronymsOf(expected) {
     const acronyms = new Set();
     for (const form of answerForms(expected)) {
         const words = form.split(/[\s-]+/).filter(word => /[a-z0-9]/.test(word));
-        if (words.length >= 3) acronyms.add(words.map(word => word.match(/[a-z0-9]/)[0]).join(''));
+        if (words.length >= 3) acronyms.add(words.map(word => word.match(/^\d+|[a-z0-9]/)[0]).join(''));
     }
     return acronyms;
 }
@@ -161,7 +181,7 @@ export function matchesAnswer(answer, question) {
  */
 export function otherAcceptedAnswers(question) {
     if (typeof question?.answer !== 'string') return [];
-    const bare = text => normalizeAnswer(text).replace(/[^\p{L}\p{N}]/gu, '');
+    const bare = text => lettersOnly(normalizeAnswer(text));
     // « Psycho Pass » pour « Psycho-Pass » : le même nom, rien à montrer
     const aliases = (Array.isArray(question.aliases) ? question.aliases : [])
         .filter(alias => typeof alias === 'string' && bare(alias) !== bare(question.answer));

@@ -624,6 +624,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.6rem;
+  /* Nom et réponse : la place des deux lignes est prise d'avance, le chat ne descend pas */
+  min-height: 54px;
+  box-sizing: border-box;
   background: transparent;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
@@ -751,9 +754,6 @@
 .gameInterfacePlayerName {
   font-weight: 700;
   color: var(--text-color);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1238,6 +1238,7 @@
   .gameInterfacePlayer {
     flex: 1 0 6.75rem;
     min-width: 0;
+    min-height: 0;
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 0.35rem;
     row-gap: 0;
@@ -1255,7 +1256,6 @@
   }
 
   .gameInterfacePlayerName {
-    display: block;
     font-size: 0.8125rem;
     line-height: 1.2;
   }

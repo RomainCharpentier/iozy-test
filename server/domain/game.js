@@ -3,7 +3,7 @@
  * Aucune dépendance externe
  */
 
-import { compareAnswers, matchesAnswer, normalizeAnswer, otherAcceptedAnswers } from './answerUtils.js';
+import { matchesAnswer, normalizeAnswer, otherAcceptedAnswers } from './answerUtils.js';
 import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
@@ -22,17 +22,13 @@ const DEFAULT_TIME_LIMIT = 20;
 // pendant lequel l'extrait suivant se charge. Le « go » n'est pas donné avant sa fin.
 export const QUESTION_TRANSITION_MS = 3000;
 
-/**
- * Enregistre le pool de questions de la room et tire la sélection de la partie.
- * - `questionCount` absent (null/undefined) : on garde toutes les questions reçues, dans l'ordre
- *   (compatibilité : l'hôte envoie alors une liste déjà tirée).
- * - Sinon : tirage aléatoire de `questionCount` questions dans le pool (dédupliqué).
- * Le pool complet (avec les réponses) reste côté serveur pour les « Rejouer ».
- */
-/** Nouvelle partie : l'historique et le récapitulatif repartent de zéro */
+/** Nouvelle partie : scores, historique et récapitulatif repartent de zéro */
 function resetGameMemory(room) {
     room.roundHistory = [];
     room.lastRecap = null;
+    room.players.forEach(player => {
+        player.score = 0;
+    });
     // Nouvelle partie : plus de pause (F-05), rôle de l'hôte fixé pour la partie (DR-10)
     room.pause = null;
     refreshAnimators(room);
@@ -66,6 +62,13 @@ function drawForEvening(room, pool, count) {
     return drawQuestions(pool, count, { avoid: played.slice(0, -1), previous: played.at(-1) ?? [], priority: drawPriority(room) });
 }
 
+/**
+ * Enregistre le pool de questions de la room et tire la sélection de la partie.
+ * - `questionCount` absent (null/undefined) : on garde toutes les questions reçues, dans l'ordre
+ *   (compatibilité : l'hôte envoie alors une liste déjà tirée).
+ * - Sinon : tirage aléatoire de `questionCount` questions dans le pool (dédupliqué).
+ * Le pool complet (avec les réponses) reste côté serveur pour les « Rejouer ».
+ */
 function setQuestionPool(room, questions, questionCount) {
     const pool = dedupeQuestions(questions);
     room.questionPool = pool;
@@ -121,11 +124,6 @@ export function restartGameWithCategories(room, questions, categories, defaultTi
     room.defaultTimeLimit = defaultTimeLimit || room.defaultTimeLimit || DEFAULT_TIME_LIMIT;
     room.updatedAt = Date.now();
 
-    // Réinitialiser les scores
-    room.players.forEach(player => {
-        player.score = 0;
-    });
-
     // Réinitialiser l'état de jeu
     // TOUJOURS utiliser room.defaultTimeLimit pour garantir une durée cohérente
     const durationMs = room.defaultTimeLimit * 1000;
@@ -163,11 +161,6 @@ export function restartGame(room) {
     room.currentQuestionIndex = 0;
     room.gameState = 'playing';
     room.updatedAt = Date.now();
-
-    // Réinitialiser les scores
-    room.players.forEach(player => {
-        player.score = 0;
-    });
 
     // Réinitialiser l'état de jeu
     if (room.questions && room.questions.length > 0) {
@@ -346,41 +339,6 @@ export function validateAnswers(room) {
 }
 
 /**
- * Vérifie une réponse d'un joueur (fonction legacy, maintenant on utilise storeAnswer + validateAnswers)
- * @deprecated Utiliser storeAnswer + validateAnswers à la place
- */
-export function checkAnswer(room, socketId, answer) {
-    // Pour compatibilité, on stocke et valide immédiatement
-    const storeResult = storeAnswer(room, socketId, answer);
-    if (!storeResult.isValid) return { isValid: false };
-
-    const currentQuestion = room.questions[room.currentQuestionIndex];
-    // Utiliser la fonction de normalisation pour gérer les accents et caractères spéciaux
-    const isCorrect = compareAnswers(answer, currentQuestion.answer);
-
-    if (isCorrect) {
-        const player = room.players.find(p => p.socketId === socketId || p.id === socketId);
-        if (player) {
-            player.score += 1;
-        }
-        room.updatedAt = Date.now();
-        return {
-            isValid: true,
-            isCorrect: true,
-            player: storeResult.player,
-            currentQuestion
-        };
-    }
-
-    return {
-        isValid: true,
-        isCorrect: false,
-        player: storeResult.player,
-        currentQuestion
-    };
-}
-
-/**
  * Vote pour skip (tous doivent voter pour que ça skip)
  */
 export function voteSkip(room, socketId) {
@@ -512,14 +470,6 @@ export function getCorrectFields(room) {
     const question = room.questions[room.game.questionIndex];
     const fields = cleanFields(question?.fields);
     return Object.keys(fields).length > 0 ? fields : undefined;
-}
-
-/**
- * Vérifie si la partie est terminée
- */
-export function isGameFinished(room) {
-    if (!room || room.gameState !== 'playing') return false;
-    return room.currentQuestionIndex >= room.questions.length;
 }
 
 /**

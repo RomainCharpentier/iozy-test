@@ -56,7 +56,6 @@ export default function NameSheet({ open, onSubmit, onCancel, returnFocusRef }: 
         <Dialog.Overlay className={styles.overlay} />
         <Dialog.Content
           className={`iozy-verre--fort ${styles.sheet}`}
-          aria-describedby="name-sheet-desc"
           onCloseAutoFocus={(e) => {
             // Sans Dialog.Trigger, Radix rendrait le focus à <body>
             const trigger = returnFocusRef?.current
@@ -74,7 +73,7 @@ export default function NameSheet({ open, onSubmit, onCancel, returnFocusRef }: 
               </button>
             </Dialog.Close>
           </div>
-          <Dialog.Description id="name-sheet-desc" className={styles.description}>
+          <Dialog.Description className={styles.description}>
             <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
               J’ai un compte
             </Link>

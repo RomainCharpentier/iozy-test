@@ -152,6 +152,10 @@ export default function Troupe({
               className={styles.body}
             />
             <span className={styles.name}>
+              {/* Devant le nom : une ligne de plus faisait rétrécir la vidéo à la révélation */}
+              {typeof state.points === 'number' && state.points > 0 && (
+                <span className={styles.points}>+{state.points}</span>
+              )}
               {onFire && (
                 <span className={styles.fire} data-testid="troupe-fire">
                   <Flame size={11} strokeWidth={2.5} />
@@ -160,9 +164,6 @@ export default function Troupe({
               )}
               {player.id === selfId ? 'Toi' : player.name}
             </span>
-            {typeof state.points === 'number' && state.points > 0 && (
-              <span className={styles.points}>+{state.points}</span>
-            )}
           </div>
         )
       })}

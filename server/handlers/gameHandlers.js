@@ -3,7 +3,7 @@
  */
 
 import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator, playingPlayers } from '../domain/room.js';
-import { startGame, restartGameWithCategories, restartGame, checkAnswer, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getAcceptedAnswers, getCorrectFields } from '../domain/game.js';
+import { startGame, restartGameWithCategories, restartGame, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getAcceptedAnswers, getCorrectFields } from '../domain/game.js';
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
@@ -296,7 +296,6 @@ function scheduleRevealTimer(io, roomCode, room, delayMs) {
   roomRepository.setGameTimer(roomCode, revealTimer);
 }
 
-/** Question suivante, ou fin de partie */
 /**
  * Un joueur part ou se déconnecte pendant la devinette : si ceux qui restent ont tous fini
  * (rapidité) ou tous voté « Passer », on révèle sans attendre la fin du chrono.
@@ -677,9 +676,6 @@ export function setupGameHandlers(socket, io) {
     restartGameWithCategories(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), chosenCategories ?? room.categories, timeLimit, normalizeQuestionCount(questionCount));
     roomRepository.update(roomCode, room);
     
-    // Programmer le timer
-    scheduleNextQuestionTimer(io, roomCode, room);
-    
     const gameStartedData = {
       currentQuestion: toPublicQuestion(room.questions[0]),
       questions: toPublicQuestions(room.questions),
@@ -725,9 +721,6 @@ export function setupGameHandlers(socket, io) {
     // Nouveau tirage dans le pool conservé depuis game:start (voir restartGame)
     restartGame(room);
     roomRepository.update(roomCode, room);
-    
-    // Programmer le timer
-    scheduleNextQuestionTimer(io, roomCode, room);
     
     const gameStartedData = {
       currentQuestion: toPublicQuestion(room.questions[0]),

@@ -143,13 +143,17 @@ export default function PlayersPanel({
                 />
                 <div className={gameStyles.gameInterfacePlayerInfo}>
                   <div className={gameStyles.gameInterfacePlayerName}>{player.name}</div>
-                  {!isGameEnded && isRevealPhase && playerAnswer && (
-                    <div
-                      className={`${gameStyles.gameInterfacePlayerAnswer} ${isPlayerCorrect ? gameStyles.gameInterfacePlayerAnswerCorrect : gameStyles.gameInterfacePlayerAnswerIncorrect}`}
-                    >
-                      "{playerAnswer}"
-                    </div>
-                  )}
+                  {/* Une seule ligne sous le nom : les points disent déjà qu'il avait bon */}
+                  {!isGameEnded &&
+                    isRevealPhase &&
+                    playerAnswer &&
+                    !(gained && isPlayerCorrect) && (
+                      <div
+                        className={`${gameStyles.gameInterfacePlayerAnswer} ${isPlayerCorrect ? gameStyles.gameInterfacePlayerAnswerCorrect : gameStyles.gameInterfacePlayerAnswerIncorrect}`}
+                      >
+                        "{playerAnswer}"
+                      </div>
+                    )}
                   {!isGameEnded && isRevealPhase && typeof gained === 'number' && gained > 0 && (
                     <div
                       className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}

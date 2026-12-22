@@ -24,3 +24,23 @@ test('sigle exact d\'un titre de trois mots ou plus', () => {
   assert.ok(!matchesAnswer('mhx', mha), 'pas de faute tolérée');
   assert.ok(!matchesAnswer('op', { answer: 'One Piece' }), 'deux mots : pas de sigle');
 });
+
+test('les espaces oubliés ou en trop ne comptent pas', () => {
+  assert.ok(matchesAnswer('hunterxhunter', { answer: 'Hunter x Hunter' }));
+  assert.ok(matchesAnswer('yu gi oh', { answer: 'Yu-Gi-Oh!' }));
+  assert.ok(matchesAnswer('nevergonnagiveyouup', { answer: 'Never Gonna Give You Up' }));
+  assert.ok(!matchesAnswer('attackon', { answer: 'Attack on Titan' }), 'un début de titre reste refusé');
+});
+
+test('un autre numéro est une autre œuvre, pas une faute de frappe', () => {
+  assert.ok(!matchesAnswer('Final Fantasy VIII', { answer: 'Final Fantasy VII' }));
+  assert.ok(!matchesAnswer('Final Fantasy 8', { answer: 'Final Fantasy VII' }));
+  assert.ok(!matchesAnswer('Persona 4', { answer: 'Persona 5' }));
+  assert.ok(matchesAnswer('final fantasy 7', { answer: 'Final Fantasy VII' }), 'chiffres romains ou arabes');
+  assert.ok(!matchesAnswer('Final Fantasy X', { answer: 'Final Fantasy VII' }));
+  assert.ok(matchesAnswer('finalfantasyvii', { answer: 'Final Fantasy VII' }));
+  assert.ok(matchesAnswer('ff10', { answer: 'Final Fantasy X' }));
+  assert.ok(matchesAnswer('Terminator II', { answer: 'Terminator 2' }));
+  assert.ok(matchesAnswer('personna 5', { answer: 'Persona 5' }), 'la faute de frappe reste tolérée');
+  assert.ok(matchesAnswer('seven', { answer: 'Se7en' }));
+});

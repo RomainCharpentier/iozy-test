@@ -7,6 +7,7 @@ import {
   createRoom, 
   isHost, 
   isWaiting, 
+  isPlaying,
   addPlayer, 
   removePlayer, 
   updatePlayerName, 
@@ -177,7 +178,7 @@ export function setupRoomHandlers(socket, io) {
       playerId,
       socket.id,
       finalPlayerName,
-      categories,
+      normalizeCategoryList(categories) ?? [],
       normalizeTimeLimit(defaultTimeLimit),
       normalizeAvatar(playerAvatar, DEFAULT_AVATAR)
     );
@@ -254,7 +255,7 @@ export function setupRoomHandlers(socket, io) {
     }
 
     // L'hôte a fermé les arrivées en pleine partie
-    if (!isWaiting(room) && room.lateJoin === false) {
+    if (isPlaying(room) && room.lateJoin === false) {
       sendError(socket, 'LATE_JOIN_CLOSED', 'La partie a commencé : l’hôte n’accepte plus de nouveaux joueurs.');
       return;
     }
@@ -465,8 +466,9 @@ export function setupRoomHandlers(socket, io) {
       io.sockets.sockets.get(targetSocketId)?.leave(roomCode);
     }
     broadcastRoomState(io, roomCode, room);
-    // Les autres attendaient peut-être seulement celui-ci pour démarrer
+    // Les autres attendaient peut-être seulement celui-ci pour démarrer ou pour révéler
     maybeStartQuestion(io, roomCode, room);
+    maybeEndGuessPhase(io, roomCode, room);
   }));
 
   // « Tu entends ? » (A-14) : le joueur a joué le son de test dans le salon
