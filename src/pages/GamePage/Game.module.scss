@@ -10,8 +10,8 @@
  *          └─ .gameInterfaceBody (ligne)
  *               ├─ colonne question : catégorie / zone média (flex: 1) / réponse / indice
  *               └─ classement (défile dans son propre panneau)
- *   La zone média absorbe la hauteur restante ; la vidéo du reveal y est dimensionnée
- *   en 16:9 à partir de la taille de la zone (container queries).
+ *   La zone média absorbe la hauteur restante ; à la révélation, elle devient un cadre 16:9
+ *   exact, centré, avec la bonne réponse en bandeau sur l'image (.mediaRow, RevealResult).
  *
  * < md : flux vertical classique, la page peut défiler ; la réponse reste sous le média.
  */
@@ -68,6 +68,8 @@
   background: transparent;
   border: none;
   padding: 0;
+  /* .mediaRow tire sa hauteur de cette largeur */
+  container-type: inline-size;
 }
 
 .questionCardGameInterfaceGame {
@@ -88,14 +90,14 @@
   box-shadow: var(--iozy-shadow-md);
 }
 
-/* L'extrait et, à la révélation, le résultat posé à sa droite (RevealResult) */
+/* L'extrait, puis à la révélation la vidéo en 16:9 exact dans la même place : rien d'autre ne
+   bouge. Au plus la hauteur d'un 16:9 de toute la largeur, la troupe prend le reste. */
 .mediaRow {
-  --reveal-side: clamp(14rem, 24vw, 24rem);
-  position: relative;
   display: flex;
-  flex: 1 1 0;
+  justify-content: center;
+  flex: 999 1 0;
   min-height: 9rem;
-  /* Le résultat se cale sur la hauteur de la vidéo */
+  max-height: calc(100cqw * 9 / 16);
   container-type: size;
 }
 
@@ -125,9 +127,14 @@
   --dial-size: min(clamp(8rem, 70cqmin, 15rem), var(--soundwave-height));
 }
 
-/* Le panneau ne change pas de taille : la vidéo se cale à gauche du résultat */
+/* Le cadre, c'est la vidéo : 16:9, sans marge ni bordure autour de l'image */
 .gameInterfaceMedia[data-reveal] {
-  padding-right: calc(var(--reveal-side) + 2 * var(--spacing-sm));
+  flex: none;
+  width: calc(100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  padding: 0;
+  border: 0;
 }
 
 /* Scène du lecteur : toute la zone pendant la devinette */
@@ -169,33 +176,25 @@
   background: #000;
 }
 
+.gameInterfaceMedia[data-reveal] .mediaStage {
+  border-radius: inherit;
+}
+
+/* Lecteur plus haut que son cadre : YouTube y centre l'image, et son titre et ses boutons
+   tombent dans les marges rognées. Une vidéo 4:3 remplit le cadre, rognée en haut et en bas. */
+.mediaStageVideo iframe {
+  position: relative;
+  top: -4rem;
+  height: calc(100% + 8rem) !important;
+}
+
 /* Révélation vidéo (UX-10) : voile au-dessus du lecteur (pas de survol, donc pas
-   d'habillage YouTube) et bandeau opaque, au thème de l'extrait, sur celui du haut */
+   d'habillage YouTube) */
 .revealShield {
   position: absolute;
   inset: 0;
   z-index: 2;
   border-radius: inherit;
-}
-
-.revealCard {
-  position: absolute;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 4.25rem;
-  box-sizing: border-box;
-  padding: var(--space-2) var(--space-4) var(--space-5);
-  color: var(--tone-violet);
-  font-weight: 700;
-  /* Opaque sur la hauteur du bandeau de YouTube, puis un fondu vers l'image */
-  background: linear-gradient(
-    to bottom,
-    var(--iozy-surface) 0,
-    var(--iozy-surface) calc(100% - var(--space-5)),
-    transparent 100%
-  );
 }
 
 .gameInterfaceAnswer {
@@ -217,6 +216,14 @@
 
 .gameInterfaceAnswer > * {
   width: 100%;
+}
+
+/* Large, à la révélation : la barre s'efface (AnswerInput), la scène des joueurs grandit d'autant
+   (Troupe) et l'extrait garde sa hauteur */
+@container (min-width: 56rem) {
+  .gameInterfaceAnswer[data-reveal] {
+    margin-top: calc(-1 * var(--spacing-sm));
+  }
 }
 
 /* Barre du haut : une seule ligne compacte (progression | chrono | score |
@@ -1184,9 +1191,11 @@
     min-height: 12rem;
     order: -2;
 
-    &,
+    padding: var(--spacing-xs);
+
     &[data-reveal] {
-      padding: var(--spacing-xs);
+      width: 100%;
+      padding: 0;
     }
   }
 

@@ -21,6 +21,15 @@ const YT_STATE = {
 /** Sans lecture après ce délai, le navigateur a sans doute refusé le son automatique */
 const STALLED_MS = 2500
 
+/** Sous-titres et paroles : YouTube les remet selon les réglages du joueur, et après un saut */
+function hideCaptions(player: YT.Player) {
+  try {
+    player.unloadModule?.('captions')
+  } catch {
+    // Sans sous-titres, rien à couper
+  }
+}
+
 interface YouTubePlayerProps {
   mediaUrl: string
   autoPlay?: boolean
@@ -206,12 +215,15 @@ export default function YouTubePlayer({
           // Même en cas d'erreur, signaler que le média est "prêt" pour ne pas bloquer
           callbacksRef.current.onMediaReady?.()
         },
+        // Le module des sous-titres vient de se charger
+        onApiChange: (event: YT.OnApiChangeEvent) => hideCaptions(event.target),
         onStateChange: (event: YT.OnStateChangeEvent) => {
           const state = event.data
           // L'API peut réécrire le titre de l'iframe à chaque changement d'état
           forceGenericIframeTitle(event.target.getIframe?.())
 
           if (state === YT_STATE.PLAYING) {
+            hideCaptions(event.target)
             setIsPlaying(true)
             if (!hasStartedRef.current) {
               hasStartedRef.current = true

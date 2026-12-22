@@ -21,9 +21,9 @@ export interface RevealRow {
 }
 
 const RESULTS: Record<Result, { icon: ReactNode; title: string }> = {
-  correct: { icon: <Check size={16} strokeWidth={3} />, title: 'Bien joué !' },
-  incorrect: { icon: <X size={16} strokeWidth={3} />, title: 'Raté !' },
-  none: { icon: <Timer size={16} strokeWidth={2.5} />, title: 'Pas de réponse' },
+  correct: { icon: <Check size={24} strokeWidth={3} />, title: 'Bien joué !' },
+  incorrect: { icon: <X size={24} strokeWidth={3} />, title: 'Raté !' },
+  none: { icon: <Timer size={24} strokeWidth={2.5} />, title: 'Pas de réponse' },
 }
 
 interface RevealResultProps {
@@ -42,8 +42,6 @@ interface RevealResultProps {
   durationSeconds?: number
 }
 
-const plural = (points: number) => `+${points} point${points > 1 ? 's' : ''}`
-
 /** Le total d'une question à plusieurs champs : « 2 sur 3 » */
 function summaryOf(rows: RevealRow[]) {
   const scored = rows.filter((row) => row.ok !== null)
@@ -56,9 +54,8 @@ function summaryOf(rows: RevealRow[]) {
 }
 
 /**
- * Le résultat du joueur et la bonne réponse, écrite ici seulement. Dans le panneau de l'extrait,
- * à droite de la vidéo et de sa hauteur : la place y est déjà, rien ne bouge à la révélation
- * (sous le champ sur téléphone).
+ * La bonne réponse et le résultat du joueur, en bandeau sur le bas de la vidéo, comme un titre
+ * d'émission. Toujours aux couleurs sombres : il est posé sur l'image, pas sur la page.
  */
 export default function RevealResult({
   mine,
@@ -76,75 +73,72 @@ export default function RevealResult({
   const won = rows ? rows.some((row) => row.ok) : isCorrect === true
   const result: Result = !answered ? 'none' : won ? 'correct' : 'incorrect'
   const summary = rows && summaryOf(rows)
+  const gained = (summary ? summary.total : points?.points) ?? 0
   return (
     <motion.div
-      className={`${styles.result} ${styles[result]}`}
+      className={`dark-theme ${styles.result} ${styles[result]}`}
       data-testid="reveal-result"
       data-result={result}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25, ease: 'easeOut' }}
     >
-      <div className={styles.head}>
-        <span className={styles.icon} aria-hidden="true">
-          {RESULTS[result].icon}
-        </span>
-        <span className={styles.title}>
-          {(answered && summary?.title) || RESULTS[result].title}
-        </span>
-      </div>
+      <span className={styles.icon} aria-hidden="true">
+        {RESULTS[result].icon}
+      </span>
       <div className={styles.content}>
-        {!rows && <p className={styles.answer}>{correctAnswer}</p>}
-        {rows && (
+        {rows ? (
           <div className={styles.rows} data-testid="reveal-rows">
             {rows.map((row, index) => (
               <div className={styles.row} key={row.key}>
-                <span className={styles.label}>{row.label}</span>
+                <span className={styles.label}>
+                  {/* Le grand titre se passe de « Titre » */}
+                  <span className={index === 0 ? styles.titleHidden : undefined}>{row.label}</span>
+                  {row.ok !== null && (
+                    <span className={`${styles.points} ${row.ok ? styles.ok : styles.ko}`}>
+                      {row.ok ? (
+                        <>
+                          <Check size={14} strokeWidth={3} role="img" aria-label="Juste" />+
+                          {row.points ?? 1}
+                        </>
+                      ) : (
+                        <X size={14} strokeWidth={3} role="img" aria-label="Faux" />
+                      )}
+                    </span>
+                  )}
+                </span>
                 <span className={index === 0 ? styles.answer : styles.value}>
                   {row.ok === false && (row.mine ?? '').trim() !== '' && (
                     <s className={styles.wrong}>{row.mine}</s>
                   )}
                   {row.correct}
-                  {/* Sous le titre, la première ligne : ce sont ses autres noms */}
-                  {index === 0 && <Accepted answers={acceptedAnswers} />}
-                </span>
-                <span
-                  className={`${styles.points} ${
-                    row.ok === null ? styles.note : row.ok ? styles.ok : styles.ko
-                  }`}
-                >
-                  {row.ok === null ? (
-                    'pas noté'
-                  ) : row.ok ? (
-                    <>
-                      <Check size={14} strokeWidth={3} role="img" aria-label="Juste" />+
-                      {row.points ?? 1}
-                    </>
-                  ) : (
-                    <X size={14} strokeWidth={3} role="img" aria-label="Faux" />
-                  )}
                 </span>
               </div>
             ))}
           </div>
+        ) : (
+          <p className={styles.answer}>{correctAnswer}</p>
         )}
-        {!rows && <Accepted answers={acceptedAnswers} />}
+        {acceptedAnswers.length > 0 && (
+          <p className={styles.accepted} data-testid="reveal-accepted">
+            Aussi accepté : {acceptedAnswers.join(' · ')}
+          </p>
+        )}
       </div>
-      {summary
-        ? summary.total > 0 && (
-            <p className={styles.total} data-testid="reveal-total">
-              {plural(summary.total)}
-            </p>
-          )
-        : points &&
-          points.points > 0 && (
-            <p className={styles.total} data-testid="reveal-points">
-              {plural(points.points)}
-              {typeof points.atMs === 'number' && (
-                <span className={styles.foundAt}> en {formatFoundAt(points.atMs)}</span>
-              )}
-            </p>
-          )}
+      <div className={styles.verdict}>
+        {/* Les points le disent déjà : le mot reste pour les lecteurs d'écran */}
+        <span className={gained ? styles.titleHidden : styles.title}>
+          {(answered && summary?.title) || RESULTS[result].title}
+        </span>
+        {gained > 0 && (
+          <span className={styles.total} data-testid={summary ? 'reveal-total' : 'reveal-points'}>
+            <b>+{gained}</b> point{gained > 1 ? 's' : ''}
+            {!summary && typeof points?.atMs === 'number'
+              ? ` en ${formatFoundAt(points.atMs)}`
+              : ''}
+          </span>
+        )}
+      </div>
       {typeof secondsRemaining === 'number' && !!durationSeconds && (
         <div
           className={styles.progressTrack}
@@ -163,14 +157,5 @@ export default function RevealResult({
         </div>
       )}
     </motion.div>
-  )
-}
-
-function Accepted({ answers }: { answers: string[] }) {
-  if (answers.length === 0) return null
-  return (
-    <span className={styles.accepted} data-testid="reveal-accepted">
-      Aussi accepté : {answers.join(' · ')}
-    </span>
   )
 }

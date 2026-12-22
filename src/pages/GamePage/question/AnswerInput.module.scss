@@ -22,19 +22,45 @@
   min-width: 0;
 }
 
-/* Au reveal, le champ est figé : contour neutre, sauf résultat (vert / rouge). */
+/* Révélation : la réponse est sur la vidéo (RevealResult) et l'essai dans la bulle du joueur.
+   Il ne reste que « Suivant » ; les champs gardent le focus et la lecture d'écran. */
 .answerActionsReveal {
-  border-color: var(--iozy-line-strong);
+  min-height: 3.5rem;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+
+  .inputWrapper {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  button.skipBtn {
+    flex: 1;
+    border: 1px solid var(--iozy-line-strong);
+    border-radius: var(--radius-lg);
+  }
 }
 
-.answerActionsCorrect {
-  border-color: var(--success);
-  background: var(--success-alpha);
-}
+/* Large : « Suivant » dans le coin de la scène des joueurs, qui prend la place de la barre */
+@container (min-width: 56rem) {
+  .answerInputWrapper:has(.answerActionsReveal) {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    width: auto;
 
-.answerActionsIncorrect {
-  border-color: var(--error);
-  background: var(--error-alpha);
+    .status {
+      display: none;
+    }
+  }
+
+  .answerActionsReveal {
+    min-height: 2.75rem;
+  }
 }
 
 .input {
@@ -59,11 +85,6 @@
    * l'outline natif du champ, rectangulaire et décalé par le bouton « Passer », ne
    * suivait pas la forme du bloc. */
   outline: none;
-}
-
-/* Figé, un essai resté sélectionné n'a plus à être surligné */
-.answerActionsReveal .input::selection {
-  background: transparent;
 }
 
 /* Au reveal, la couleur du résultat (vert / rouge) l'emporte sur celle du focus. */

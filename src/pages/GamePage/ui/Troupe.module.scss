@@ -3,8 +3,9 @@
 // La scène des joueurs sous l'extrait : une rangée de personnages, bulles au-dessus
 
 .troupe {
-  flex: none;
+  flex: 1 0 auto;
   display: grid;
+  align-content: center;
   grid-template-columns: repeat(auto-fit, minmax(6rem, 9rem));
   justify-content: center;
   align-items: end;
@@ -35,7 +36,7 @@
 // Les chibis suivent la hauteur de l'écran : grands sur un bureau, sans écraser l'extrait
 .body {
   width: 100%;
-  height: clamp(8rem, 20vh, 12rem);
+  height: var(--body, clamp(6.5rem, 13vh, 11rem));
   transition: filter 0.3s var(--ease-out-soft, ease-out);
 }
 
@@ -122,6 +123,49 @@
   color: var(--text-secondary);
 }
 
+/* Colonne large (`.questionCard`) : « Suivant » se pose dans le coin à la révélation, sa place est
+   gardée ; les personnages grandissent alors de la hauteur de la barre de réponse, disparue */
+@container (min-width: 56rem) {
+  .troupe[data-size='normal'] {
+    --bar: 5.875rem;
+    padding-inline: 8.5rem;
+
+    /* Six en pied, huit en pied, douze têtes sur deux rangées : la largeur maximale compte
+       dans le calcul des colonnes d'auto-fit */
+    &:has(> :nth-child(5)) {
+      grid-template-columns: repeat(auto-fit, minmax(0, 7.5rem));
+      padding-left: var(--space-3);
+    }
+
+    &:has(> :nth-child(7)) {
+      grid-template-columns: repeat(auto-fit, minmax(0, 5.5rem));
+    }
+
+    &[data-heads] {
+      grid-template-columns: repeat(auto-fit, minmax(0, 6.25rem));
+    }
+  }
+
+  .troupe[data-size='normal'][data-reveal] {
+    --body: calc(clamp(6.5rem, 13vh, 11rem) + var(--bar));
+  }
+
+  /* Sept ou huit en pied : la colonne borne leur taille, le reste de la hauteur va autour */
+  .troupe[data-size='normal'][data-reveal]:not([data-heads]):has(> :nth-child(7)) {
+    --rest: calc((clamp(6.5rem, 13vh, 11rem) + var(--bar) - 8.25rem) / 2);
+    --body: 8.25rem;
+    padding-block: calc(1.75rem + var(--rest)) calc(var(--space-2) + var(--rest));
+  }
+
+  .troupe[data-size='normal']:has(> :nth-child(5)) .bubble {
+    max-width: calc(100% + 0.5rem);
+  }
+
+  .troupe[data-size='normal'][data-heads][data-reveal] {
+    padding-block: calc(var(--space-6) + var(--bar) / 2) calc(var(--space-2) + var(--bar) / 2);
+  }
+}
+
 /* Téléphone : la scène reste une rangée basse, l'extrait et la réponse passent avant */
 @media (max-width: #{bp.$bp-sm - 1px}) {
   .troupe {
@@ -145,6 +189,7 @@
 
 /* Écran du salon : la scène se lit depuis le canapé */
 .troupe[data-size='large'] {
+  flex: none;
   width: 100%;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 13rem));
   padding-top: 3.5rem;

@@ -39,7 +39,8 @@ describe('résultat par champ', () => {
     const list = screen.getByTestId('reveal-rows')
     expect(list.textContent).toContain('Guren no Yumiya')
     expect(list.querySelector('s')?.textContent).toBe('Shinzou wo Sasageyo')
-    expect(list.textContent).toContain('pas noté')
+    // Un champ seulement affiché n'a ni coche ni croix
+    expect(list.querySelectorAll('[role="img"]')).toHaveLength(3)
     expect(screen.getByTestId('reveal-total').textContent).toBe('+2 points')
     expect(screen.getByText('2 sur 3')).toBeTruthy()
   })

@@ -561,19 +561,13 @@ export default function QuestionCard({
                   </RoundClockContext.Provider>
                 )}
                 {/* Révélation vidéo (UX-10) : un voile empêche le survol (qui montre le titre de
-                  la vidéo, le partage et « Plus de vidéos ») et le thème recouvre
-                  le bandeau du haut de YouTube */}
+                  la vidéo, le partage et « Plus de vidéos ») */}
                 {/* À l'image : le même voile pendant la devinette (survol, titre de la vidéo) */}
                 {veil !== undefined && !mediaOnScreen && (
                   <div className={gameStyles.revealShield} data-testid="image-shield" />
                 )}
                 {isVideoReveal && !mediaOnScreen && (
-                  <div className={gameStyles.revealShield} data-testid="reveal-shield">
-                    <div className={gameStyles.revealCard}>
-                      {categoryIcon}
-                      {label}
-                    </div>
-                  </div>
+                  <div className={gameStyles.revealShield} data-testid="reveal-shield" />
                 )}
               </div>
               {/* Thème au-dessus du cadran, indice dessous : pendant la devinette seulement */}
@@ -600,31 +594,33 @@ export default function QuestionCard({
               />
             </>
           )}
+          {showResult && (
+            <RevealResult
+              mine={userAnswer}
+              isCorrect={isCurrentPlayerCorrect}
+              correctAnswer={revealedAnswer}
+              acceptedAnswers={acceptedAnswers}
+              rows={revealRows}
+              points={
+                (speedOn || variant) && speed?.roundPoints && selfId
+                  ? {
+                      points: speed.roundPoints.points[selfId] ?? 0,
+                      atMs: speed.roundPoints.foundAt[selfId],
+                    }
+                  : undefined
+              }
+              secondsRemaining={timeRemaining}
+              durationSeconds={
+                serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
+              }
+            />
+          )}
         </div>
-        {showResult && (
-          <RevealResult
-            mine={userAnswer}
-            isCorrect={isCurrentPlayerCorrect}
-            correctAnswer={revealedAnswer}
-            acceptedAnswers={acceptedAnswers}
-            rows={revealRows}
-            points={
-              (speedOn || variant) && speed?.roundPoints && selfId
-                ? {
-                    points: speed.roundPoints.points[selfId] ?? 0,
-                    atMs: speed.roundPoints.foundAt[selfId],
-                  }
-                : undefined
-            }
-            secondsRemaining={timeRemaining}
-            durationSeconds={serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
-          />
-        )}
       </div>
 
       {stage}
 
-      <div className={gameStyles.gameInterfaceAnswer}>
+      <div className={gameStyles.gameInterfaceAnswer} data-reveal={isRevealPhase || undefined}>
         <AnswerInput
           value={userAnswer}
           onChange={handleAnswerChange}

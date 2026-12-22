@@ -1,256 +1,186 @@
-@use '../../../styles/breakpoints' as bp;
-
-/* À droite de la vidéo, dans le panneau de l'extrait, qui lui garde cette largeur
-   (`--reveal-side`, Game.module.scss) : hors du flux, il ne déplace rien. Au moins la hauteur
-   de la vidéo (même calcul que `.mediaStageVideo`), plus si le texte le demande. */
+/* Bandeau sur le bas de la vidéo : pastille, réponse, points. Les tailles suivent la largeur du
+   cadre (`.gameInterfaceMedia` est un conteneur). Couleurs `--iozy-*` : `.dark-theme` les pose
+   ici, l'image derrière est la même en mode clair. */
 .result {
-  /* Couleur du résultat (vert / rouge / neutre) : l'icône et le titre */
-  --result-color: var(--text-secondary);
+  --result-color: var(--iozy-text-dim);
   --result-ink: var(--iozy-bg);
-  --result-text: var(--text-primary);
+  --result-text: var(--iozy-text);
   position: absolute;
-  inset: 0 var(--spacing-sm) 0 auto;
-  margin-block: auto;
-  width: var(--reveal-side);
-  height: fit-content;
-  min-height: min(
-    100cqh - 2 * var(--spacing-sm),
-    (100cqw - var(--reveal-side) - 3 * var(--spacing-sm)) * 9 / 16
-  );
-  max-height: calc(100% - 2 * var(--spacing-sm));
+  inset: auto 0 0;
+  z-index: 3;
   box-sizing: border-box;
+  max-height: 100%;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid color-mix(in srgb, var(--result-color) 40%, transparent);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--result-color) 10%, var(--iozy-surface));
+  align-items: center;
+  gap: clamp(0.6rem, 2cqw, 1.25rem);
+  padding: clamp(2.5rem, 10cqw, 6rem) clamp(0.75rem, 3cqw, 1.75rem) clamp(0.75rem, 2.6cqw, 1.5rem);
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--iozy-bg) 78%, transparent) 45%,
+    color-mix(in srgb, var(--iozy-bg) 96%, transparent)
+  );
+  color: var(--iozy-text);
 }
 
 .correct {
-  --result-color: var(--success);
-  --result-ink: var(--success-ink);
-  --result-text: var(--success);
+  --result-color: var(--iozy-ok);
+  --result-ink: var(--iozy-ok-ink);
+  --result-text: var(--iozy-ok);
 }
 
 .incorrect {
-  --result-color: var(--error);
-  --result-ink: var(--error-ink);
-  --result-text: var(--error-text);
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin-block: auto;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-.head {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--space-2);
+  --result-color: var(--iozy-danger);
+  --result-ink: var(--iozy-danger-ink);
+  --result-text: var(--iozy-danger-text);
 }
 
 .icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: clamp(1.75rem, 5cqw, 2.75rem);
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--result-color);
   color: var(--result-ink);
+
+  svg {
+    width: 58%;
+    height: 58%;
+  }
 }
 
-.title {
-  font-size: 1.0625rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--result-text);
+.content {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
-.total {
-  flex: none;
-  margin: 0;
-  color: var(--text-primary);
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.foundAt {
-  margin-left: 0.15rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.rows {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-/* Libellé et points sur une ligne, la valeur dessous, entière */
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--space-2);
-  align-items: baseline;
-}
-
-.label {
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.answer,
-.value {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin: 0;
-  line-height: 1.25;
-  color: var(--text-primary);
-  overflow-wrap: anywhere;
-}
-
-/* La bonne réponse : le plus gros texte du bloc */
 .answer {
-  font-size: clamp(1.375rem, 2vw, 2.25rem);
+  margin: 0;
+  font-size: clamp(1.25rem, 4.9cqw, 3.25rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-/* Plusieurs champs : la place se partage entre les lignes */
-.rows .answer {
-  font-size: 1.25rem;
-}
-
-.value {
-  font-size: 0.875rem;
-  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 
 /* Les autres noms et les sigles : jamais coupés, ils sont là pour être tous lus */
 .accepted {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.35;
-  color: var(--text-secondary);
+  margin: 0.3rem 0 0;
+  font-size: clamp(0.75rem, 1.6cqw, 1rem);
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--iozy-text) 82%, transparent);
 }
 
-.rows .accepted {
-  margin-top: 0.15rem;
+.verdict {
+  flex: none;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: clamp(1rem, 2.6cqw, 1.625rem);
+  font-weight: 800;
+  color: var(--result-text);
+}
+
+.titleHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.total {
+  font-size: clamp(0.75rem, 1.5cqw, 0.9375rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  b {
+    display: block;
+    font-size: clamp(1.25rem, 3.4cqw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--iozy-ok);
+  }
+}
+
+/* Plusieurs champs : le titre en grand, les autres (artiste, année…) côte à côte dessous */
+.rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem clamp(0.75rem, 2.4cqw, 1.75rem);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.45rem;
+  min-width: 0;
+
+  &:first-child {
+    flex: 1 0 100%;
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: clamp(0.75rem, 1.6cqw, 0.9375rem);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--iozy-text) 82%, transparent);
+}
+
+.row:first-child .label {
+  order: 1;
+}
+
+.value {
+  font-size: clamp(0.875rem, 2cqw, 1.1875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .wrong {
   margin-right: 0.5rem;
+  font-size: max(0.75rem, 0.6em);
   font-weight: 600;
-  color: var(--error-text);
+  letter-spacing: 0;
+  color: var(--iozy-danger-text);
 }
 
 .points {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
-  font-size: 0.75rem;
+  gap: 0.15rem;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .ok {
-  color: var(--success);
+  color: var(--iozy-ok);
 }
 
 .ko {
-  color: var(--error-text);
+  color: var(--iozy-danger-text);
 }
 
-.note {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-/* Le compte à rebours vers la question suivante : se vide en continu */
+/* Le compte à rebours vers la question suivante : se vide en continu, au bas de l'image */
 .progressTrack {
-  flex: none;
+  position: absolute;
+  inset: auto 0 0;
   height: 4px;
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  background: color-mix(in srgb, var(--iozy-text) 16%, transparent);
 }
 
 .progressFill {
   height: 100%;
-  background: var(--tone-cyan);
+  background: var(--iozy-info);
   transition: width 1s linear;
-}
-
-/* Fenêtre basse : tout se resserre pour tenir sans défiler */
-@media (min-width: bp.$bp-md) and (max-height: 760px) {
-  .result {
-    gap: var(--space-2);
-    padding: var(--space-3);
-  }
-
-  .content {
-    gap: var(--space-1);
-  }
-
-  .rows {
-    gap: 0.2rem;
-  }
-
-  .icon {
-    width: 1.375rem;
-    height: 1.375rem;
-  }
-
-  .answer {
-    font-size: 1.25rem;
-  }
-
-  .rows .answer {
-    font-size: 1rem;
-  }
-
-  .total {
-    font-size: 1rem;
-  }
-
-  .value,
-  .accepted {
-    font-size: 0.75rem;
-  }
-}
-
-/* Téléphone : pas de place à côté de la vidéo, le bloc passe sous le champ */
-@media (max-width: #{bp.$bp-md - 1px}) {
-  .result {
-    position: relative;
-    inset: auto;
-    margin: 0;
-    width: 100%;
-    min-height: 0;
-    max-height: none;
-    padding: var(--space-3) var(--space-4);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

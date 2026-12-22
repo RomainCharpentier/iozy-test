@@ -84,6 +84,7 @@ declare namespace YT {
     getVideoUrl(): string
     getVideoEmbedCode(): string
     getOptions(): string[]
+    unloadModule(module: string): void
     getOption(option: string): unknown
     setOption(module: string, option: string, value: unknown): void
     setOptions(options: Record<string, unknown>): void

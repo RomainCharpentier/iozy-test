@@ -11,6 +11,7 @@ const VIDEO_TITLE = 'One Piece OP 1 - We Are! Lyrics'
 type Events = {
   onReady?: (event: { target: FakePlayer }) => void
   onStateChange?: (event: { target: FakePlayer; data: number }) => void
+  onApiChange?: (event: { target: FakePlayer }) => void
 }
 
 class FakePlayer {
@@ -34,6 +35,7 @@ class FakePlayer {
     this.isMutedFlag = false
   })
   isMuted = () => this.isMutedFlag
+  unloadModule = vi.fn()
   destroy = vi.fn()
 
   constructor(elementId: string, options: FakePlayer['options']) {
@@ -95,6 +97,15 @@ beforeEach(() => {
 })
 
 describe('YouTubePlayer - point de départ', () => {
+  it('coupe les sous-titres à leur chargement et à chaque reprise de lecture', () => {
+    const { player } = setup()
+    act(() => player.options.events.onApiChange?.({ target: player }))
+    act(() => player.setState(1))
+    act(() => player.setState(3))
+    act(() => player.setState(1))
+    expect(player.unloadModule.mock.calls).toEqual([['captions'], ['captions'], ['captions']])
+  })
+
   it('charge la vidéo au point de départ (playerVars.start)', () => {
     const { player } = setup(30)
     expect(player.options.playerVars.start).toBe(30)
