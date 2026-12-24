@@ -7,6 +7,7 @@ import { startGame, restartGameWithCategories, restartGame, storeAnswer, validat
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
+import { broadcastRoomState, sendError } from './emit.js';
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { buildPool, normalizeCategoryList, playableQuestions, questionKey } from '../domain/bank.js';
 import { loadDeadKeys, recordMediaReport } from '../infrastructure/linkCheckRepository.js';
@@ -30,16 +31,6 @@ import {
   normalizeAnswerInput,
   LIMITS
 } from './validation.js';
-
-/**
- * Envoie l'état de la room à tous les clients
- */
-function broadcastRoomState(io, roomCode, room) {
-  const state = getRoomState(room);
-  if (state) {
-    io.to(roomCode).emit('room:state', state);
-  }
-}
 
 // Avance du signal « go » sur le départ effectif du chrono (ms)
 const GO_LEAD_MS = 1000;
@@ -158,13 +149,6 @@ function emitAnimatorAnswer(io, room) {
       io.to(player.socketId).emit('game:animator-answer', animatorAnswerOf(room));
     }
   }
-}
-
-/**
- * Envoie une erreur standardisée
- */
-function sendError(socket, code, message) {
-  socket.emit('error', { code, message });
 }
 
 /**

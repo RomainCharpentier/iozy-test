@@ -19,5 +19,4 @@ Refaite le 2026-12-22 : la revue d'octobre 2026 était presque entièrement corr
 
 ## Doublons et restes
 
-- `broadcastRoomState` et `sendError` existent dans les trois fichiers de handlers.
 - `data/profiles.json` n'est plus lu par rien (routes `/api/profile*` retirées le 2026-12-22).

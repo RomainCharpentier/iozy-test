@@ -30,6 +30,7 @@ import {
 } from '../domain/room.js';
 import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
+import { broadcastRoomState, sendError } from './emit.js';
 import { maybeStartQuestion, maybeEndGuessPhase, syncPlayerToGame } from './gameHandlers.js';
 import { releaseScreenOfClosedRoom } from './screenHandlers.js';
 import { normalizeRules, CLASSIC_RULES } from '../domain/round.js';
@@ -72,24 +73,6 @@ function releasePreviousSocket(io, room, player, newSocketId) {
   if (!previous || previous === newSocketId) return;
   io.to(previous).emit('room:taken-over', { roomCode: room.code });
   io.in?.(previous)?.socketsLeave?.(room.code);
-}
-
-/**
- * Envoie l'état de la room à tous les clients
- */
-function broadcastRoomState(io, roomCode, room) {
-  const state = getRoomState(room);
-  if (state) {
-    // Broadcaster à tous les sockets dans la room
-    io.to(roomCode).emit('room:state', state);
-  }
-}
-
-/**
- * Envoie une erreur standardisée
- */
-function sendError(socket, code, message) {
-  socket.emit('error', { code, message });
 }
 
 // Résolution du compte du jeu d'un cookie de session ; remplaçable en test

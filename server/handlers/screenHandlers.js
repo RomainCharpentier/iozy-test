@@ -7,21 +7,13 @@
 
 import { getRoomState, isHost, pairScreen, verifyScreenToken } from '../domain/room.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
+import { broadcastRoomState, sendError } from './emit.js';
 import { screenRepository } from '../infrastructure/screenRepository.js';
 import { syncPlayerToGame, pauseGame, maybeStartQuestion } from './gameHandlers.js';
 import { withPayload, sendInvalidPayload, isValidRoomCode } from './validation.js';
 
 const SCREEN_CODE_RE = /^\d{4}$/;
 const SCREEN_TOKEN_MAX = 128;
-
-function sendError(socket, code, message) {
-  socket.emit('error', { code, message });
-}
-
-function broadcastRoomState(io, roomCode, room) {
-  const state = getRoomState(room);
-  if (state) io.to(roomCode).emit('room:state', state);
-}
 
 /** Sort un ancien écran du salon : prévenu, puis retiré du canal */
 function releaseScreenSocket(io, roomCode, socketId, reason = 'unpaired') {
