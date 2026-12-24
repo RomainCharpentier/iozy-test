@@ -652,6 +652,28 @@ describe('Réponse en ligne', () => {
     expect(screen.getByTestId('reveal-points').textContent).toContain('+2 points')
   })
 
+  it('manche éclair avec un artiste montré : le titre affiche ses 2 points, pas 1', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    const flash = [{ ...publicQuestions[0], variant: 'flash', timeLimit: 8 }, publicQuestions[1]]
+    server('game:start', { questions: flash, questionIndex: 0, players })
+    server('game:go', { durationMs: 8000 })
+    type('Naruto')
+    server('game:answers-validated', {
+      validatedAnswers: { me: true, _validated: true },
+      correctPlayers: ['me'],
+      players,
+      playerAnswers: { me: 'Naruto' },
+      questionIndex: 0,
+      correctAnswer: 'Naruto',
+      correctFields: { artist: 'Flow' },
+      roundPoints: { me: 2 },
+    })
+    server('game:reveal', { questionIndex: 0, durationMs: DURATION_MS, correctAnswer: 'Naruto' })
+    expect(screen.getByTestId('reveal-rows').textContent).toContain('+2')
+    expect(screen.getByTestId('reveal-total').textContent).toBe('+2 points')
+  })
+
   it('transition entre questions : écran « Question N sur M » puis signal sonore', () => {
     startOnlineGame()
     serverReveal({}, {})

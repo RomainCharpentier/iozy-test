@@ -486,6 +486,15 @@ export default function QuestionCard({
   const shownKeys = Object.keys(correctFields ?? {}).filter(
     (key) => !PUBLIC_FIELD_KEYS.includes(key) && !guessKeys.includes(key)
   )
+  // Points de la manche d'après le serveur (rapidité, manches spéciales), bonus de série compris
+  const roundTotal =
+    (speedOn || variant) && speed?.roundPoints && selfId
+      ? { points: speed.roundPoints.points[selfId] ?? 0, atMs: speed.roundPoints.foundAt[selfId] }
+      : undefined
+  // Manche spéciale en classique : le titre vaut ce que les champs (1 point chacun) n'expliquent pas
+  const titlePoints =
+    roundTotal &&
+    roundTotal.points - extraFields.filter(({ key }) => fieldsReveal?.validated?.[key]).length
   const revealRows: RevealRow[] | undefined =
     isRevealPhase && revealedAnswer && (extraFields.length > 0 || shownKeys.length > 0)
       ? [
@@ -495,7 +504,7 @@ export default function QuestionCard({
             correct: revealedAnswer,
             mine: trimmedAnswer,
             ok: isCurrentPlayerCorrect === true,
-            ...(speedOn ? { points: speed!.mainTarget.points ?? 0 } : {}),
+            points: speedOn ? (speed!.mainTarget.points ?? 0) : titlePoints,
           },
           ...extraFields.map(({ key, label }) => ({
             key,
@@ -629,14 +638,7 @@ export default function QuestionCard({
               correctAnswer={revealedAnswer}
               acceptedAnswers={acceptedAnswers}
               rows={revealRows}
-              points={
-                (speedOn || variant) && speed?.roundPoints && selfId
-                  ? {
-                      points: speed.roundPoints.points[selfId] ?? 0,
-                      atMs: speed.roundPoints.foundAt[selfId],
-                    }
-                  : undefined
-              }
+              points={roundTotal}
               secondsRemaining={timeRemaining}
               durationSeconds={
                 serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT

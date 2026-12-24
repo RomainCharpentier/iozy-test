@@ -73,7 +73,7 @@ export default function RevealResult({
   const won = rows ? rows.some((row) => row.ok) : isCorrect === true
   const result: Result = !answered ? 'none' : won ? 'correct' : 'incorrect'
   const summary = rows && summaryOf(rows)
-  const gained = (summary ? summary.total : points?.points) ?? 0
+  const gained = points?.points ?? summary?.total ?? 0
   return (
     <motion.div
       className={`dark-theme ${styles.result} ${styles[result]}`}
