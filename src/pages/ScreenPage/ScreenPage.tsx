@@ -14,6 +14,7 @@ import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/u
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { ScreenPlayer } from '@/pages/ScreenPage/useScreenSession'
 import { buildPodium, podiumTitle } from '@/lib/game/podium'
+import { fieldLabel } from '@/lib/questionFields'
 import { teamById, teamStandings, type TeamStanding } from '@/lib/game/teams'
 
 /** Horloge de l'écran : un rendu par quart de seconde suffit à un chrono en secondes */
@@ -224,6 +225,7 @@ export default function ScreenPage() {
   const doneCount = round.isReveal
     ? players.filter((p) => round.validatedAnswers[p.id]).length
     : doneIds.length
+  const credits = ['song', 'artist'].filter((key) => round.correctFields[key])
   return (
     <main className={`dark-theme ${styles.screen} ${styles.game}`} data-testid="screen-page">
       <header className={styles.gameHeader}>
@@ -260,6 +262,16 @@ export default function ScreenPage() {
             <p className={styles.answer} data-testid="screen-answer">
               {round.revealedAnswer}
             </p>
+            {credits.length > 0 && (
+              <p className={styles.credits} data-testid="screen-credits">
+                {credits.map((key) => (
+                  <span key={key}>
+                    <span className={styles.creditLabel}>{fieldLabel(key)}</span>{' '}
+                    {round.correctFields[key]}
+                  </span>
+                ))}
+              </p>
+            )}
             {round.acceptedAnswers.length > 0 && (
               <p className={styles.accepted} data-testid="screen-accepted">
                 Aussi accepté : {round.acceptedAnswers.join(' · ')}

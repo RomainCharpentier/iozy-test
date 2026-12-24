@@ -76,6 +76,25 @@ describe('la page de la télé', () => {
     expect(screen.getByText('1 sur 2 a trouvé')).toBeTruthy()
   })
 
+  it('révélation : la chanson et l’artiste sous la réponse, rien à l’extrait suivant', () => {
+    play('classic')
+    expect(screen.queryByTestId('screen-credits')).toBeNull()
+    receive('game:reveal', {
+      correctAnswer: 'Naruto',
+      correctFields: { type: 'Opening', artist: 'Stance Punks', song: 'No Boy, No Cry' },
+    })
+    expect(screen.getByTestId('screen-credits').textContent).toBe(
+      'Chanson No Boy, No CryArtiste Stance Punks'
+    )
+    receive('game:next', {
+      questionIndex: 1,
+      questions: [],
+      currentQuestion: { id: '2', type: 'video', mediaUrl: 'x', category: 'films' },
+    })
+    receive('game:reveal', { correctAnswer: 'Alien', correctFields: {} })
+    expect(screen.queryByTestId('screen-credits')).toBeNull()
+  })
+
   it('le vainqueur quitte le salon : le podium ne change pas', () => {
     play('classic')
     receive('game:end', { players: [player('Léa', 5), player('Karim', 2)] })

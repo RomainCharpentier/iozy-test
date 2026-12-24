@@ -37,6 +37,8 @@ export interface ScreenRound {
   frozenMs: number | null
   revealedAnswer: string | null
   acceptedAnswers: string[]
+  /** Champs de l'extrait (chanson, artiste…), connus à la révélation seulement */
+  correctFields: Record<string, string>
   foundIds: string[]
   /** Règle « classique » : qui a répondu (jamais quoi) */
   answeredIds: string[]
@@ -57,6 +59,7 @@ const EMPTY_ROUND: ScreenRound = {
   frozenMs: null,
   revealedAnswer: null,
   acceptedAnswers: [],
+  correctFields: {},
   foundIds: [],
   answeredIds: [],
   playerAnswers: {},
@@ -200,6 +203,7 @@ export function useScreenSession() {
       durationMs?: number
       correctAnswer?: string
       acceptedAnswers?: string[]
+      correctFields?: Record<string, string>
     }) => {
       setRound((r) => ({
         ...r,
@@ -207,6 +211,7 @@ export function useScreenSession() {
         isReveal: true,
         revealedAnswer: payload.correctAnswer ?? r.revealedAnswer,
         acceptedAnswers: payload.acceptedAnswers ?? [],
+        correctFields: payload.correctFields ?? {},
         deadline: Date.now() + (payload.durationMs ?? 8000),
       }))
     }

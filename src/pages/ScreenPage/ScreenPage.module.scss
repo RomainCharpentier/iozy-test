@@ -252,6 +252,21 @@
   animation: answer-in 400ms ease-out;
 }
 
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25em;
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.125rem, 3.4cqw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.creditLabel {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
 .accepted {
   margin: 0.25rem 0 0;
   font-size: clamp(1rem, 2.6cqw, 1.75rem);
