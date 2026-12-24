@@ -51,6 +51,14 @@ describe('Amis', () => {
   })
   afterEach(() => { roomRepository.rooms.clear(); return app.close() })
 
+  test('relire ses amis (toutes les 10 s sur l’accueil) ne lit le fichier des comptes qu’une fois', async (t) => {
+    const lea = client(app.url + '/api')
+    await lea('POST', '/account/signup', { pseudo: 'Léa', password: 'motdepasse1' })
+    const read = t.mock.method(fs, 'readFile')
+    assert.strictEqual((await lea('GET', '/account/friends')).status, 200)
+    assert.strictEqual(read.mock.calls.filter(c => String(c.arguments[0]) === process.env.ACCOUNTS_FILE).length, 1)
+  })
+
   test('une demande devient une amitié quand l’autre ajoute en retour ; le salon ne se voit qu’entre amis', async () => {
     const lea = client(app.url + '/api')
     const tom = client(app.url + '/api')

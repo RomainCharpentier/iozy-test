@@ -23,7 +23,7 @@ import {
 } from '../domain/account.js';
 import {
   PseudoTakenError, changeProgressOf, createAccount, createSession, deleteSession, findAccountByPseudo,
-  findSessionAccount, listAccounts, updateAccount,
+  findSessionAccount, readSession, listAccounts, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
 import {
@@ -266,10 +266,11 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
 
   /** Les amis du compte (et le salon où chacun joue, s'il l'a ajouté aussi) et les demandes reçues */
   async function friends(req, res) {
-    const { account } = await currentAccount(req);
+    // Relu toutes les 10 s par l'accueil : une seule lecture des comptes (une commande Redis)
+    const token = sessionTokenFromCookie(req.get('cookie'));
+    const { account, accounts } = token ? await readSession(token, now()) : {};
     if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
     res.set('Cache-Control', 'no-store');
-    const accounts = (await listAccounts(now())).map(entry => entry.account);
     res.json(friendsView(account, accounts, roomRepository.getAll()));
   }
 

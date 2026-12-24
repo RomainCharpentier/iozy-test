@@ -7,7 +7,7 @@ Refaite le 2026-12-22 : la revue d'octobre 2026 était presque entièrement corr
 - **`Game.tsx`** (~1 670 lignes) porte tout le déroulement côté client, et son effet socket lit des états figés (passer par des refs).
 - **Pas de contrat d'événements** partagé entre client et serveur : un nom ou un champ changé d'un seul côté ne casse aucun check.
 - **Salons en mémoire** : un redémarrage coupe les parties, et une seule instance est possible.
-- **Accueil avec un compte** : la liste d'amis est relue toutes les 10 s, et chaque relecture lit deux fois le fichier des comptes (deux commandes Redis, sur 500 000 par mois).
+- **Accueil avec un compte** : la liste d'amis est relue toutes les 10 s, et chaque relecture lit le fichier des comptes (une commande Redis, sur 500 000 par mois).
 
 ## Outillage
 

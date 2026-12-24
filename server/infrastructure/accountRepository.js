@@ -151,11 +151,16 @@ export function createSession(accountId, now = Date.now()) {
 
 /** Le compte d'un jeton de session encore valide, ou null */
 export async function findSessionAccount(token, now = Date.now()) {
+  return (await readSession(token, now)).account;
+}
+
+/** Le compte d'un jeton (ou null) et tous les comptes, en une seule lecture */
+export async function readSession(token, now = Date.now()) {
   const data = await readAll();
   const tokenHash = sessionTokenHash(token);
   const session = data.sessions.find(s => s.tokenHash === tokenHash && s.expiresAt > now);
-  if (!session) return null;
-  return data.accounts.find(a => a.id === session.accountId) ?? null;
+  const account = session ? data.accounts.find(a => a.id === session.accountId) : null;
+  return { account: account ?? null, accounts: data.accounts };
 }
 
 /** Ferme toutes les sessions d'un compte (déconnecté partout) */
