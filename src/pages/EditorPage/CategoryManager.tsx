@@ -21,6 +21,8 @@ interface CategoryManagerProps {
   onCategoriesChange: () => void
 }
 
+const sameName = (c: CategoryInfo, name: string) => c.name.toLowerCase() === name.toLowerCase()
+
 export default function CategoryManager({ onCategoriesChange }: CategoryManagerProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -102,9 +104,10 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
     }
 
     // Vérifier l'unicité
-    const existingCategory = categories.find((c) => c.id === generatedId)
+    // Le nom aussi : un thème renommé garde l'identifiant de son ancien nom
+    const existingCategory = categories.find((c) => c.id === generatedId || sameName(c, data.name))
     if (existingCategory) {
-      toast.error(`Une catégorie avec l'ID "${generatedId}" existe déjà`)
+      toast.error(`« ${existingCategory.name} » existe déjà. Choisis un autre nom.`)
       return
     }
 
@@ -133,8 +136,7 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
 
     try {
       // L'identifiant reste : les extraits, les succès et les parties enregistrées y tiennent
-      const sameName = (c: CategoryInfo) => c.name.toLowerCase() === data.name.toLowerCase()
-      if (categories.some((c) => c.id !== editingId && sameName(c))) {
+      if (categories.some((c) => c.id !== editingId && sameName(c, data.name))) {
         toast.error(`« ${data.name} » existe déjà. Choisis un autre nom.`)
         return
       }

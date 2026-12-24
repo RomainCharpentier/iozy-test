@@ -182,6 +182,22 @@ describe("Libellés de l'éditeur", () => {
     expect(service.createCategory).not.toHaveBeenCalled()
   })
 
+  it('un thème ne peut pas prendre le nom d’un autre, renommé ou non', async () => {
+    const service = await import('@/services/categoryService')
+    // Renommé : son identifiant n'est plus tiré de son nom
+    vi.mocked(service.loadCategories).mockResolvedValueOnce([
+      { id: 'films', name: 'Cinéma', emoji: '🎬' },
+    ])
+    render(<CategoryManager onCategoriesChange={vi.fn()} />)
+    fireEvent.click(await screen.findByRole('button', { name: /Ajouter|Nouvelle|Créer/ }))
+    const name = document.querySelector('form input') as HTMLInputElement
+    fireEvent.change(name, { target: { value: 'cinéma' } })
+    fireEvent.submit(name.closest('form') as HTMLFormElement)
+    const { toast } = await import('sonner')
+    await vi.waitFor(() => expect(toast.error).toHaveBeenCalled())
+    expect(service.createCategory).not.toHaveBeenCalled()
+  })
+
   it('dans la liste, « Modifier » mène à la page de modification de la question', async () => {
     render(
       <MemoryRouter>
