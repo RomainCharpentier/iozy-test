@@ -220,6 +220,10 @@ export default function ScreenPage() {
   const expected = players.filter(
     (p) => !p.isAnimator && (p.connected !== false || doneIds.includes(p.id))
   ).length
+  // À la révélation, on sait qui a trouvé, dans les deux règles
+  const doneCount = round.isReveal
+    ? players.filter((p) => round.validatedAnswers[p.id]).length
+    : doneIds.length
   return (
     <main className={`dark-theme ${styles.screen} ${styles.game}`} data-testid="screen-page">
       <header className={styles.gameHeader}>
@@ -272,7 +276,8 @@ export default function ScreenPage() {
           </p>
         ) : (
           <p className={styles.lead}>
-            {doneIds.length} sur {expected} ont {isSpeed ? 'trouvé' : 'répondu'}
+            {doneCount} sur {expected} {doneCount > 1 ? 'ont' : 'a'}{' '}
+            {isSpeed || round.isReveal ? 'trouvé' : 'répondu'}
           </p>
         )}
         <TeamBoard standings={standings} />

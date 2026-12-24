@@ -231,8 +231,8 @@
 .answer {
   margin: 0;
   font-family: var(--font-family-display);
-  // cqw et cqh : la taille de la scène, qui varie avec le nombre de joueurs
-  font-size: clamp(2.5rem, 6cqw, 4.5rem);
+  // cqw et cqh : la scène rétrécit quand les joueurs sont nombreux, un titre long doit y tenir
+  font-size: clamp(1.5rem, 6cqw, 4.5rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.08;
@@ -243,18 +243,18 @@
   position: absolute;
   inset: auto 0 0;
   z-index: 3;
-  padding: 18cqh 2rem 1.25rem;
+  padding: 18cqh 4cqw 3cqw;
   background: linear-gradient(
     transparent,
     color-mix(in srgb, var(--iozy-bg) 78%, transparent) 45%,
-    color-mix(in srgb, var(--iozy-bg) 96%, transparent)
+    color-mix(in srgb, var(--iozy-bg) 88%, transparent)
   );
   animation: answer-in 400ms ease-out;
 }
 
 .accepted {
   margin: 0.25rem 0 0;
-  font-size: clamp(1.25rem, 2.6cqw, 1.75rem);
+  font-size: clamp(1rem, 2.6cqw, 1.75rem);
   line-height: 1.25;
 }
 

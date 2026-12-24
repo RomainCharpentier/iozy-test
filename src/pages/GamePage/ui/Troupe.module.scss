@@ -128,9 +128,9 @@
 @mixin one-row {
   grid-template-columns: none;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 6.25rem);
+  grid-auto-columns: minmax(0, 9rem);
 
-  .bubble {
+  .bubble:not([data-tone='react']) {
     max-width: calc(100% + 0.5rem);
   }
 }
@@ -167,8 +167,8 @@
     gap: var(--space-1) var(--space-2);
   }
 
-  /* Jusqu'à cinq : une seule rangée sur toute la largeur, chaque bulle dans sa colonne */
-  .troupe:not([data-heads]):not(:has(> :nth-child(6))) {
+  /* Jusqu'à quatre : une seule rangée sur toute la largeur, chaque bulle dans sa colonne */
+  .troupe:not([data-heads]):not(:has(> :nth-child(5))) {
     grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
 
     .bubble {
@@ -246,6 +246,23 @@
   .bubble {
     display: block;
     white-space: nowrap;
+  }
+}
+
+/* Télé en 1080p : douze têtes sur une rangée, la vidéo double de surface */
+@media (min-width: 1600px) {
+  .troupe[data-size='large'][data-heads] {
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 8rem));
+    column-gap: 1rem;
+
+    .name {
+      font-size: 1.4rem;
+    }
+
+    .bubble {
+      max-width: 100%;
+      font-size: 1.25rem;
+    }
   }
 }
 

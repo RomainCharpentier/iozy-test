@@ -49,31 +49,31 @@ describe('la page de la télé', () => {
 
   it('classique : compte les réponses, personne n’a encore « trouvé »', () => {
     play('classic')
-    expect(screen.getByText('0 sur 2 ont répondu')).toBeTruthy()
+    expect(screen.getByText('0 sur 2 a répondu')).toBeTruthy()
     receive('game:answer-stored', { playerId: 'Léa' })
     receive('game:answer-stored', { playerId: 'Léa' })
-    expect(screen.getByText('1 sur 2 ont répondu')).toBeTruthy()
+    expect(screen.getByText('1 sur 2 a répondu')).toBeTruthy()
     receive('game:next', {
       questionIndex: 1,
       questions: [],
       currentQuestion: { id: '2', type: 'video', mediaUrl: 'x', category: 'films' },
     })
-    expect(screen.getByText('0 sur 2 ont répondu')).toBeTruthy()
+    expect(screen.getByText('0 sur 2 a répondu')).toBeTruthy()
   })
 
   it('un absent n’est plus attendu, sauf s’il a déjà répondu', () => {
     play('classic')
     const away = { ...player('Karim'), connected: false }
     receive('room:state', { players: [player('Léa'), away] })
-    expect(screen.getByText('0 sur 1 ont répondu')).toBeTruthy()
+    expect(screen.getByText('0 sur 1 a répondu')).toBeTruthy()
     receive('game:answer-stored', { playerId: 'Karim' })
-    expect(screen.getByText('1 sur 2 ont répondu')).toBeTruthy()
+    expect(screen.getByText('1 sur 2 a répondu')).toBeTruthy()
   })
 
   it('rapidité : compte ceux qui ont trouvé', () => {
     play('speed')
     receive('game:player-found', { playerId: 'Karim', questionIndex: 0 })
-    expect(screen.getByText('1 sur 2 ont trouvé')).toBeTruthy()
+    expect(screen.getByText('1 sur 2 a trouvé')).toBeTruthy()
   })
 
   it('égalité en tête : les deux premiers sont 1ers, personne sur la marche à zéro point', () => {
