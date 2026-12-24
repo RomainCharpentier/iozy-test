@@ -32,7 +32,8 @@ vi.mock('@/utils/socket', () => ({
   clearCurrentRoom: vi.fn(),
 }))
 
-import { useRoomSocketJoin } from '@/hooks/useRoomSocket'
+import { useRoomSocketCreate, useRoomSocketJoin } from '@/hooks/useRoomSocket'
+import { getPlayerId } from '@/utils/playerId'
 
 const fire = (event: string, payload?: unknown) =>
   [...(listeners[event] ?? [])].forEach((cb) => cb(payload))
@@ -81,5 +82,45 @@ describe('useRoomSocketJoin', () => {
     expect(onError).not.toHaveBeenCalled()
     act(() => fire('error', { code: 'ROOM_NOT_FOUND', message: 'Salon introuvable' }))
     expect(onError).toHaveBeenCalledWith('ROOM_NOT_FOUND', 'Salon introuvable')
+  })
+})
+
+describe('revenir au salon après une longue absence', () => {
+  const joins = () => fakeSocket.emit.mock.calls.filter(([event]) => event === 'room:join')
+
+  it('invité retiré pendant son absence : il rentre tout seul, sans erreur', () => {
+    fakeSocket.connected = true
+    const onError = vi.fn()
+    render(<Lobby onError={onError} />)
+    act(() => fire('room:joined', { room: { players: [] }, sessionToken: 't' }))
+    act(() => fire('error', { code: 'PLAYER_NOT_FOUND', message: 'Joueur introuvable' }))
+    expect(joins()).toHaveLength(2)
+    expect(onError).not.toHaveBeenCalled()
+  })
+
+  it('hôte retiré pendant son absence : il rentre, et apprend qu’il n’est plus hôte', () => {
+    fakeSocket.connected = true
+    const onHostLost = vi.fn()
+    const categories = ['pop']
+    function HostLobby() {
+      useRoomSocketCreate({
+        categories,
+        playerName: 'Léa',
+        timeLimit: 20,
+        enabled: true,
+        onHostLost,
+      })
+      return null
+    }
+    render(<HostLobby />)
+    const me = getPlayerId()
+    act(() =>
+      fire('room:created', { roomCode: 'ABC123', room: { players: [{ id: me, isHost: true }] } })
+    )
+    act(() => fire('error', { code: 'PLAYER_NOT_FOUND', message: 'Joueur introuvable' }))
+    expect(joins()).toHaveLength(1)
+    expect(onHostLost).not.toHaveBeenCalled()
+    act(() => fire('room:joined', { room: { players: [{ id: me, isHost: false }] } }))
+    expect(onHostLost).toHaveBeenCalled()
   })
 })

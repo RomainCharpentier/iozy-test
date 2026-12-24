@@ -10,6 +10,8 @@ const Q3 = [...QUESTIONS, { id: 'q3', category: 'pop', mediaUrl: 'https://youtu.
 
 // Lu à l'import des handlers, par startServer
 process.env.IOZYTEST_GAME_GRACE_MS = '150'
+process.env.IOZYTEST_GRACE_MS = '100'
+process.env.IOZYTEST_ALONE_GRACE_MS = '600'
 
 describe('Robustesse en ligne', () => {
   let server
@@ -70,6 +72,16 @@ describe('Robustesse en ligne', () => {
     await tabB.waitFor('room:state', s => s.settings.isPublic === true)
     await sleep(100)
     assert.strictEqual(tabA.received('room:state').length, before, 'l’ancien onglet ne reçoit plus rien')
+  })
+
+  test('l’hôte seul part envoyer son lien : le salon l’attend plus longtemps', async () => {
+    const host = await server.connect()
+    const roomCode = await createRoom(host)
+    host.close()
+    await sleep(300)
+    assert.ok(server.roomRepository.get(roomCode), 'encore ouvert après la grâce ordinaire')
+    await sleep(600)
+    assert.strictEqual(server.roomRepository.get(roomCode), undefined)
   })
 
   describe('téléphone verrouillé plus longtemps que la grâce', () => {

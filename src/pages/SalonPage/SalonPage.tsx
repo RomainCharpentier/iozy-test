@@ -116,7 +116,8 @@ export default function SalonPage() {
         roomCode={roomCode}
         playerName={gameState.playerName}
         onEndGame={leave}
-        onBackToLobby={role === 'host' ? () => updateGameState({ stage: 'lobby' }) : undefined}
+        // Bouton de l'hôte du moment, peut-être promu pendant la partie
+        onBackToLobby={() => updateGameState({ role: 'host', stage: 'lobby' })}
       />
     )
   }
@@ -130,13 +131,15 @@ export default function SalonPage() {
         playerName={gameState.playerName}
         initialQuestionCount={gameState.questionCount}
         initialTimeLimit={gameState.timeLimit}
-        preset={gameState.preset}
+        // Seulement à l'ouverture : ensuite, les réglages du salon font foi
+        preset={attachCode ? undefined : gameState.preset}
         existingRoomCode={attachCode}
         onRoomReady={(readyCode) => {
           updateGameState({ roomCode: readyCode })
           if (readyCode !== code) navigate(`/salon/${readyCode}`, { replace: true })
         }}
         onRoomCreated={(startedCode) => updateGameState({ roomCode: startedCode, stage: 'game' })}
+        onHostLost={() => updateGameState({ role: 'guest' })}
         onCategoriesChange={(next) => updateGameState({ categories: next })}
         onBack={leave}
       />

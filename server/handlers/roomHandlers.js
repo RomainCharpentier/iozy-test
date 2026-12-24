@@ -57,11 +57,15 @@ import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS
  * Délai avant de retirer un joueur déconnecté : 20 s au salon, 60 s en partie (un téléphone
  * qui se verrouille le temps d'un extrait garde sa place et son score). Réglable pour les
  * tests par `IOZYTEST_GRACE_MS` et `IOZYTEST_GAME_GRACE_MS`.
+ * Dernier présent au salon : 5 min (`IOZYTEST_ALONE_GRACE_MS`). Il ne fait attendre personne,
+ * et l'hôte qui change d'app pour envoyer son lien perdait le salon.
  */
 const LOBBY_GRACE_MS = Number(process.env.IOZYTEST_GRACE_MS ?? 20_000);
 const GAME_GRACE_MS = Number(process.env.IOZYTEST_GAME_GRACE_MS ?? 60_000);
+const ALONE_GRACE_MS = Number(process.env.IOZYTEST_ALONE_GRACE_MS ?? 300_000);
 function graceMsFor(room) {
-  return room?.gameState === 'playing' ? GAME_GRACE_MS : LOBBY_GRACE_MS;
+  if (room.gameState === 'playing') return GAME_GRACE_MS;
+  return room.players.some(p => p.connected) ? LOBBY_GRACE_MS : ALONE_GRACE_MS;
 }
 
 /**

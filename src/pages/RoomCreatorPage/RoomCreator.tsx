@@ -41,6 +41,8 @@ interface RoomCreatorProps {
   onRoomReady?: (roomCode: string) => void
   /** La partie a démarré (ou était déjà en cours au rechargement) */
   onRoomCreated: (roomCode: string) => void
+  /** Le rôle d'hôte est passé à un autre pendant une absence */
+  onHostLost?: () => void
   /** Thèmes cochés dans le salon : l'hôte peut encore les changer avant de lancer. */
   onCategoriesChange?: (categories: Category[]) => void
   onBack: () => void
@@ -61,6 +63,7 @@ export default function RoomCreator({
   existingRoomCode = null,
   onRoomReady,
   onRoomCreated,
+  onHostLost,
   onCategoriesChange,
   onBack,
   inviteExtra,
@@ -136,6 +139,7 @@ export default function RoomCreator({
     onGameInProgress: (code) => {
       onRoomCreated(code)
     },
+    onHostLost,
   })
 
   const {

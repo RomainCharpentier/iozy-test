@@ -67,6 +67,8 @@ export interface UseRoomSocketCreateParams {
   existingRoomCode?: string | null
   /** Le salon raccroché est déjà en partie : la page passe à la partie */
   onGameInProgress?: (roomCode: string) => void
+  /** Le rôle d'hôte est passé à un autre pendant une absence */
+  onHostLost?: () => void
 }
 
 export interface UseRoomSocketCreateResult {
@@ -190,6 +192,8 @@ export function useRoomSocketJoin(
     const handleError = ({ code, message }: { code: string; message: string }) => {
       if (code === 'GAME_ALREADY_STARTED') return
       if (code === 'INVALID_SESSION' && joined) return
+      // Retiré pendant une longue absence (téléphone verrouillé) : reprendre une place
+      if (code === 'PLAYER_NOT_FOUND') return join()
       callbacksRef.current.onError?.(code, message)
     }
 
@@ -200,7 +204,7 @@ export function useRoomSocketJoin(
     socket.on('error', handleError)
 
     // La reconnexion (room:rejoin) est gérée de façon centralisée dans utils/socket.ts
-    const join = () =>
+    const join = () => {
       socket.emit('room:join', {
         roomCode,
         playerId,
@@ -209,6 +213,7 @@ export function useRoomSocketJoin(
         sessionToken: getSessionToken(roomCode),
         deviceSecret: getDeviceSecret(),
       })
+    }
     // Pas encore connecté : attendre la connexion plutôt que mettre l'envoi en file. Un
     // envoi en file survit au nettoyage de l'effet (double effet de StrictMode, nom changé) :
     // les deux room:join partaient ensemble, le second sans jeton, d'où un faux INVALID_SESSION.
@@ -243,8 +248,9 @@ export function useRoomSocketCreate(
     onError,
     existingRoomCode = null,
     onGameInProgress,
+    onHostLost,
   } = params
-  const callbacksRef = useLatestRef({ onRoomCreated, onError, onGameInProgress })
+  const callbacksRef = useLatestRef({ onRoomCreated, onError, onGameInProgress, onHostLost })
   const [roomCode, setRoomCode] = useState<string | null>(null)
   const [shareLink, setShareLink] = useState('')
   const [players, setPlayers] = useState<Player[]>([])
@@ -272,20 +278,24 @@ export function useRoomSocketCreate(
     try {
       const socket = connectSocket()
 
+      const joinExisting = (code: string) => {
+        socket.emit('room:join', {
+          roomCode: code,
+          playerId,
+          playerName: playerName || 'Hôte',
+          playerAvatar: getLocalPlayerAvatar(),
+          sessionToken: getSessionToken(code),
+          deviceSecret: getDeviceSecret(),
+        })
+      }
+
       const handleConnect = () => {
         // Ne créer qu'un seul salon : si on a déjà un code (création précédente ou effect re-run), ne pas re-émettre
         if (roomCodeRef.current) return
         setIsConnecting(false)
         setError(null)
         if (existingRoomCode) {
-          socket.emit('room:join', {
-            roomCode: existingRoomCode,
-            playerId,
-            playerName: playerName || 'Hôte',
-            playerAvatar: getLocalPlayerAvatar(),
-            sessionToken: getSessionToken(existingRoomCode),
-            deviceSecret: getDeviceSecret(),
-          })
+          joinExisting(existingRoomCode)
           return
         }
         socket.emit('room:create', {
@@ -333,6 +343,11 @@ export function useRoomSocketCreate(
         callbacksRef.current.onRoomCreated?.(code, room)
       }
 
+      const checkHost = (list?: Player[]) => {
+        const me = list?.find((p) => p.id === playerId)
+        if (me?.isHost === false) callbacksRef.current.onHostLost?.()
+      }
+
       // Raccroché à un salon existant (rechargement) : même traitement qu'une création
       const handleRoomJoined = ({
         room,
@@ -341,9 +356,13 @@ export function useRoomSocketCreate(
         room: { players?: Player[]; phase?: string; code?: string; settings?: RoomSettings }
         sessionToken?: string
       }) => {
-        if (!existingRoomCode) return
-        handleRoomCreated({ roomCode: existingRoomCode, room, sessionToken })
-        if (room.phase === 'playing') callbacksRef.current.onGameInProgress?.(existingRoomCode)
+        const code = existingRoomCode ?? roomCodeRef.current
+        if (!code) return
+        // Rentré après une longue absence : les réglages affichés ici restent les bons
+        if (roomCodeRef.current) setSessionToken(code, sessionToken)
+        else handleRoomCreated({ roomCode: code, room, sessionToken })
+        checkHost(room.players)
+        if (room.phase === 'playing') callbacksRef.current.onGameInProgress?.(code)
       }
 
       const handleRoomState = (state: { players?: Player[] }) => {
@@ -352,10 +371,15 @@ export function useRoomSocketCreate(
           setPlayers(updatedPlayers)
           const myPlayer = updatedPlayers.find((p) => p.id === playerId)
           if (myPlayer) setCurrentPlayerName(myPlayer.name)
+          checkHost(updatedPlayers)
         }
       }
 
       const handleError = ({ code, message }: { code: string; message: string }) => {
+        if (code === 'PLAYER_NOT_FOUND' && roomCodeRef.current) {
+          joinExisting(roomCodeRef.current)
+          return
+        }
         // En mode création : ROOM_NOT_FOUND peut arriver après une reconnexion (ex: serveur redémarré)
         if (code === 'ROOM_NOT_FOUND' && existingRoomCode && !roomCodeRef.current) {
           setError('Ce salon n’existe plus. Retourne à l’accueil pour en ouvrir un autre.')
