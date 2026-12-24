@@ -7,7 +7,7 @@ import { render, screen, act } from '@testing-library/react'
 import type { Player } from '@/lib/game/types'
 import type { Question } from '@/types'
 
-const { fakeSocket, mediaProps, soundSpies } = vi.hoisted(() => {
+const { clearCurrentRoom, fakeSocket, mediaProps, soundSpies } = vi.hoisted(() => {
   const handlers = new Map<string, Set<(...args: any[]) => void>>()
   const fakeSocket = {
     connected: true,
@@ -45,6 +45,7 @@ const { fakeSocket, mediaProps, soundSpies } = vi.hoisted(() => {
   return {
     fakeSocket,
     mediaProps: { current: null as any },
+    clearCurrentRoom: vi.fn(),
     soundSpies: {} as Record<string, ReturnType<typeof vi.fn>>,
   }
 })
@@ -53,7 +54,7 @@ vi.mock('@/utils/socket', () => ({
   connectSocket: () => fakeSocket,
   getSocket: () => fakeSocket,
   setCurrentRoom: () => {},
-  clearCurrentRoom: () => {},
+  clearCurrentRoom: () => clearCurrentRoom(),
   disconnectSocketIfConnected: () => {},
 }))
 
@@ -316,4 +317,11 @@ describe('Minuteurs annulés quand la partie s’arrête', () => {
     advance(3100)
     expect(soundSpies.playStart).toHaveBeenCalledTimes(1)
   })
+})
+
+it('changer de page en pleine partie garde le salon : une coupure y ramène', () => {
+  const view = startLoading()
+  clearCurrentRoom.mockClear()
+  view.unmount()
+  expect(clearCurrentRoom).not.toHaveBeenCalled()
 })

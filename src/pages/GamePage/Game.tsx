@@ -29,7 +29,7 @@ import {
   submitAnswer,
   submitFields,
 } from '@/lib/game/roomActions'
-import { getSocket, connectSocket, setCurrentRoom, clearCurrentRoom } from '@/utils/socket'
+import { getSocket, connectSocket, setCurrentRoom } from '@/utils/socket'
 import { saveResume } from '@/lib/game/resume'
 import { getPlayerId } from '@/utils/playerId'
 import { getDeviceSecret } from '@/utils/deviceSecret'
@@ -1386,7 +1386,6 @@ export default function Game({
       socket.off('room:joined', handleRoomJoinedOrRejoined)
       socket.off('room:rejoined', handleRoomJoinedOrRejoined)
       clearTimeout(join.timeout)
-      clearCurrentRoom(roomCode)
       window.removeEventListener('beforeunload', handleBeforeUnload)
       clearGoFallback()
       clearTimerInterval()

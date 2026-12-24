@@ -9,6 +9,7 @@ Refaite le 2026-12-22 : la revue d'octobre 2026 était presque entièrement corr
 - **Pas d'identifiant de partie** dans les événements : un joueur coupé qui manque la fin d'une partie très courte et le « Rejouer » (en moins de 60 s) peut renvoyer sa réponse à l'extrait de même rang de la partie suivante.
 - **Écran de fin rechargé** après le départ d'un joueur : le podium se recompose sans lui (le serveur ne garde pas le classement final ; sans rechargement, il reste juste).
 - **Salons en mémoire** : un redémarrage coupe les parties, et une seule instance est possible.
+- Deux absences qui se croisent au salon (`roomHandlers.js`) : un ami entré puis reparti laisse 60 s à l'hôte au lieu de 5 min (`shortenHostGrace`) ; l'hôte retiré peut céder son rôle à un joueur lui aussi absent. Rare : on rentre toujours par le code tant que le salon vit.
 - **Accueil avec un compte** : la liste d'amis est relue toutes les 10 s, et chaque relecture lit le fichier des comptes (une commande Redis, sur 500 000 par mois).
 
 ## Outillage
