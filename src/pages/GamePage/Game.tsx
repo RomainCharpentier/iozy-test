@@ -767,8 +767,11 @@ export default function Game({
           if (!gameEndedRef.current) resetQuestionState()
         }
 
-        // Qui a répondu, pour qui recharge ou revient d'une coupure
-        if (state.game.answeredPlayers) setAnsweredPlayers(new Set(state.game.answeredPlayers))
+        // Qui a répondu, pour l'animateur qui recharge (les joueurs ne le savent pas)
+        const me = state.players?.find((p) => p.id === getPlayerId())
+        if (me?.isAnimator && state.game.answeredPlayers) {
+          setAnsweredPlayers(new Set(state.game.answeredPlayers))
+        }
 
         // Réponse présente seulement après validation (reconnexion pendant le reveal)
         if (
@@ -1546,8 +1549,10 @@ export default function Game({
   const currentRevealedAnswer = currentReveal?.answer
   // Résultat du joueur pour les annonces (n'existe qu'au reveal)
   const myValidation = validatedAnswers[myId]
+  const answered =
+    lastAnswerRef.current || playerAnswers[myId] || (speed.isSpeed && myValidation === false)
   const playerResult: PlayerResult =
-    myValidation === true ? 'correct' : lastAnswerRef.current ? 'incorrect' : 'none'
+    myValidation === true ? 'correct' : answered ? 'incorrect' : 'none'
   // Rapidité : ce que le joueur a déjà trouvé, crédité au score à la révélation (P2-9)
   const pendingPoints =
     speed.isSpeed && !isRevealPhase && !showScore
@@ -1638,7 +1643,7 @@ export default function Game({
                 players={gamePlayers.filter((p) => !p.isAnimator)}
                 foundIds={speed.isSpeed ? speed.foundPlayerIds : [...correctPlayers]}
                 answeredIds={speed.isSpeed ? undefined : [...answeredPlayers]}
-                validated={Object.keys(validatedAnswers).length > 0}
+                validated={currentRevealedAnswer !== undefined}
                 paused={control.pause !== null}
                 onPause={control.pauseGame}
                 onResume={control.resumeGame}

@@ -368,6 +368,44 @@ describe('Réponse en ligne', () => {
     expect(row?.textContent).toBe('Autrea trouvé')
   })
 
+  it('animateur : personne n’a répondu, tout le monde a raté à la révélation', () => {
+    const animated = [{ ...players[0], isAnimator: true }, players[1]]
+    render(<Game players={animated} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:state', {
+      phase: 'playing',
+      players: animated,
+      questions: publicQuestions,
+      game: { step: 'playing', questionIndex: 0, durationMs: DURATION_MS },
+    })
+    server('game:answers-validated', {
+      validatedAnswers: { _validated: true },
+      correctPlayers: [],
+      players: animated,
+      playerAnswers: {},
+      questionIndex: 0,
+      correctAnswer: 'Naruto',
+    })
+    server('game:reveal', { questionIndex: 0, durationMs: DURATION_MS, correctAnswer: 'Naruto' })
+    const row = screen.getByRole('list', { name: 'Les joueurs' }).querySelector('li')
+    expect(row?.textContent).toBe('Autreraté')
+  })
+
+  it('joueur : une arrivée ne lui dit pas qui a déjà répondu', () => {
+    startOnlineGame()
+    server('room:state', {
+      phase: 'playing',
+      players,
+      questions: publicQuestions,
+      game: {
+        step: 'playing',
+        questionIndex: 0,
+        durationMs: DURATION_MS,
+        answeredPlayers: ['other'],
+      },
+    })
+    expect(screen.queryByText('Répondu')).toBeNull()
+  })
+
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     // Séquence de game:get-state pour une question déjà validée

@@ -7,6 +7,7 @@ import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { otherAcceptedAnswers } from './answerUtils.js';
 import { cleanFields, SHOWN_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
+import { isSpeedRound } from './round.js';
 import { assignTeams, publicTeamScores } from './teams.js';
 
 // Avatar attribué quand le client n'en fournit pas (ou en fournit un invalide)
@@ -539,6 +540,13 @@ function getPublicGame(room) {
     // Déjà publiques après la validation (game:answers-validated) : un joueur qui recharge
     // pendant le reveal retrouve sa réponse
     game.playerAnswers = answers || {};
+    // Comme game:answers-validated : seulement quand une bonne réponse ne vaut pas toujours 1
+    const { questionIndex } = room.game;
+    const round = (room.roundHistory || []).find(r => r.questionIndex === questionIndex);
+    if (round && (isSpeedRound(room) || room.questions?.[questionIndex]?.variant)) {
+      game.roundPoints = round.roundPoints;
+      game.foundAt = round.foundAt;
+    }
   }
   return game;
 }

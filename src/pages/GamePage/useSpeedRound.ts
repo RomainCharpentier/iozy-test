@@ -88,9 +88,26 @@ export function useSpeedRound({
     const readSettingsRules = (data: { settings?: { rules?: unknown } } | undefined) => {
       if (data?.settings?.rules) setRules(readRules(data.settings.rules))
     }
+    const keepRoundPoints = (data: {
+      questionIndex?: number
+      roundPoints?: Record<string, number>
+      foundAt?: Record<string, number>
+    }) => {
+      if (!data.roundPoints || typeof data.questionIndex !== 'number') return
+      setRoundPoints({
+        questionIndex: data.questionIndex,
+        points: data.roundPoints,
+        foundAt: data.foundAt ?? {},
+      })
+    }
     const handleRoomState = (state?: {
       settings?: { rules?: unknown }
-      game?: { questionIndex?: number; foundPlayers?: string[] } | null
+      game?: {
+        questionIndex?: number
+        foundPlayers?: string[]
+        roundPoints?: Record<string, number>
+        foundAt?: Record<string, number>
+      } | null
     }) => {
       readSettingsRules(state)
       if (!state) return
@@ -98,11 +115,17 @@ export function useSpeedRound({
       if (g && typeof g.questionIndex === 'number' && Array.isArray(g.foundPlayers)) {
         setFound({ questionIndex: g.questionIndex, ids: g.foundPlayers })
       }
+      if (g) keepRoundPoints(g)
     }
     const handleRejoined = (data?: { room?: { settings?: { rules?: unknown } } }) =>
       readSettingsRules(data?.room)
     const handleStart = (data?: { rules?: unknown }) => {
       if (data?.rules) setRules(readRules(data.rules))
+      // Nouvelle partie : l'extrait de même rang repart de zéro. Simple retour en jeu :
+      // game:guess-state et room:state, qui suivent, rendent les essais et les points.
+      setGuess(null)
+      setLastGuess(null)
+      setRoundPoints(null)
     }
     const handleResult = (result: GuessResultPayload) => {
       const key = result.field ?? 'main'
@@ -181,19 +204,9 @@ export function useSpeedRound({
           : { questionIndex: index, ids: [playerId] }
       )
     }
-    const handleValidated = (data: {
-      questionIndex?: number
-      roundPoints?: Record<string, number>
-      foundAt?: Record<string, number>
-    }) => {
+    const handleValidated = (data: Parameters<typeof keepRoundPoints>[0]) => {
       setDeadline(null)
-      if (data.roundPoints && typeof data.questionIndex === 'number') {
-        setRoundPoints({
-          questionIndex: data.questionIndex,
-          points: data.roundPoints,
-          foundAt: data.foundAt ?? {},
-        })
-      }
+      keepRoundPoints(data)
     }
 
     socket.on('room:state', handleRoomState)

@@ -33,3 +33,33 @@ it('« go », pause, synchro, validation', () => {
   expect(result.current.deadline).toBeNull()
   vi.useRealTimers()
 })
+
+it('« Rejouer » : le premier extrait repart avec tous ses essais', () => {
+  const { result } = renderHook(() =>
+    useSpeedRound({ roomCode: 'ABCDEF', enabled: true, questionIndex: 0 })
+  )
+  act(() =>
+    handlers['game:guess-state']({
+      questionIndex: 0,
+      main: { attemptsLeft: 2, found: true, points: 90 },
+      fields: {},
+    })
+  )
+  expect(result.current.mainTarget.found).toBe(true)
+  act(() => handlers['game:start']({}))
+  expect(result.current.mainTarget.found).toBe(false)
+  expect(result.current.mainTarget.attemptsLeft).toBe(3)
+})
+
+it('rechargé pendant la révélation : les points de la manche reviennent', () => {
+  const { result } = renderHook(() =>
+    useSpeedRound({ roomCode: 'ABCDEF', enabled: true, questionIndex: 1 })
+  )
+  act(() =>
+    handlers['room:state']({
+      game: { questionIndex: 1, roundPoints: { me: 95 }, foundAt: { me: 1900 } },
+    })
+  )
+  expect(result.current.roundPoints?.points).toEqual({ me: 95 })
+  expect(result.current.roundPoints?.foundAt).toEqual({ me: 1900 })
+})
