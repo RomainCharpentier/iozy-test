@@ -267,8 +267,10 @@ export default function AnswerInput({
   }, [found])
   const out = !isReveal && !!attempts && !attempts.target.found && attempts.target.attemptsLeft <= 0
   const missed = !!attempts?.shakeKey && !attempts.target.found
-  // Jamais de suggestions pendant le reveal
-  const shouldOpen = open && suggestions.length > 0 && !isReveal && !disabled
+  // Jamais de suggestions pendant le reveal, ni quand la seule est déjà écrite
+  const nothingToAdd =
+    suggestions.length === 1 && normalizeAnswer(suggestions[0]) === normalizeAnswer(value)
+  const shouldOpen = open && suggestions.length > 0 && !nothingToAdd && !isReveal && !disabled
   const status = guessStatus({ attempts, saveStatus, missed, listOpen: shouldOpen })
   // « Proposer » (règle rapidité) : visible tant qu'on peut encore essayer
   const showPropose = !!attempts && !isReveal && !found && !out

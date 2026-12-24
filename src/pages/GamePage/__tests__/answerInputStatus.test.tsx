@@ -184,6 +184,20 @@ describe('saisie : le bouton « Proposer »', () => {
 })
 
 describe('saisie : réponse tapée en entier', () => {
+  it('réponse déjà écrite en entier : la liste se ferme, elle cachait les joueurs', () => {
+    render(
+      <AnswerInput
+        value="naruto"
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+        suggestionPool={['Naruto', 'Bleach']}
+      />
+    )
+    fireEvent.focus(screen.getByRole('combobox'))
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'naruto ' } })
+    expect(screen.queryByRole('listbox')).toBeNull()
+  })
+
   it('Entrée envoie quand la suggestion est déjà ce qui est tapé', () => {
     const onSubmit = vi.fn()
     render(

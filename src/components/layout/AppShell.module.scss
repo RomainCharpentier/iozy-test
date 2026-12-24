@@ -45,9 +45,11 @@
   bottom: -20px;
 }
 
+/* Pas de barre pleine ici : sans fond opaque, la page se lisait à travers le logo */
 .mobileHeader::before {
   top: 0;
   bottom: -0.75rem;
+  background: linear-gradient(180deg, var(--iozy-bg) 80%, transparent);
 }
 
 /* Le champ de recherche se resserre avant que la barre ne déborde. */
