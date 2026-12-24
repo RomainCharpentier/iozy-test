@@ -5,16 +5,23 @@ import { getSocket, clearCurrentRoom } from '@/utils/socket'
  * Le serveur valide les réponses et tient les scores : le client ne fait qu'envoyer.
  */
 
-/** Contenu du champ de réponse (une seule réponse par question, la dernière remplace) */
-export function submitAnswer(roomCode: string | null, answer: string): void {
+/**
+ * Contenu du champ de réponse (une seule réponse par question, la dernière remplace).
+ * `questionIndex` : renvoyée après une coupure, elle ne compte pas pour l'extrait suivant.
+ */
+export function submitAnswer(roomCode: string | null, questionIndex: number, answer: string): void {
   if (!roomCode) return
-  getSocket()?.emit('game:answer', { roomCode, answer: answer.trim() })
+  getSocket()?.emit('game:answer', { roomCode, questionIndex, answer: answer.trim() })
 }
 
 /** Champs à deviner en plus du titre (artiste…) */
-export function submitFields(roomCode: string | null, fields: Record<string, string>): void {
+export function submitFields(
+  roomCode: string | null,
+  questionIndex: number,
+  fields: Record<string, string>
+): void {
   if (!roomCode) return
-  getSocket()?.emit('game:answer', { roomCode, fields })
+  getSocket()?.emit('game:answer', { roomCode, questionIndex, fields })
 }
 
 /** L'extrait courant ne se lit pas chez ce joueur : « À vérifier » le saura (A-08) */

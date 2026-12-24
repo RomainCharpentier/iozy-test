@@ -823,7 +823,7 @@ export function setupGameHandlers(socket, io) {
     }
   }));
 
-  socket.on('game:answer', withPayload(socket, 'game:answer', ({ roomCode, answer, fields }) => {
+  socket.on('game:answer', withPayload(socket, 'game:answer', ({ roomCode, answer, fields, questionIndex }) => {
     // Réponse principale et/ou champs à deviner (artiste…) : au moins l'un des deux
     const safeAnswer = answer === undefined ? undefined : normalizeAnswerInput(answer);
     const safeFields = fields === undefined ? undefined : normalizeFieldAnswers(fields, LIMITS.ANSWER_MAX);
@@ -832,6 +832,7 @@ export function setupGameHandlers(socket, io) {
       || safeAnswer === null
       || safeFields === null
       || (safeAnswer === undefined && safeFields === undefined)
+      || (questionIndex !== undefined && !Number.isInteger(questionIndex))
     ) {
       sendInvalidPayload(socket);
       return;
@@ -839,6 +840,8 @@ export function setupGameHandlers(socket, io) {
 
     const room = roomRepository.get(roomCode);
     if (!room || room.pause) return;
+    // Renvoyée au retour d'une coupure alors que la salle est déjà à l'extrait suivant
+    if (questionIndex !== undefined && questionIndex !== room.game?.questionIndex) return;
 
     const player = findPlayerBySocketId(room, socket.id);
     // L'animateur ne joue pas (DR-10)

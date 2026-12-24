@@ -148,6 +148,15 @@ describe('Pause (F-05)', () => {
     assert.ok(go.goAt >= Date.now() - 1100)
   })
 
+  test('réponse renvoyée après une coupure pour un extrait déjà passé : ignorée', async () => {
+    const { paul, roomCode } = await playing({ rules: CLASSIC })
+    paul.emit('game:answer', { roomCode, questionIndex: 1, answer: 'Vieille réponse' })
+    await sleep(150)
+    assert.strictEqual(paul.received('game:answer-stored').length, 0)
+    paul.emit('game:answer', { roomCode, questionIndex: 0, answer: 'Le Roi Lion' })
+    await paul.waitFor('game:answer-stored')
+  })
+
   test('rechargement en devinette : chacun retrouve sa réponse, et seulement la sienne', async () => {
     const { host, paul, roomCode } = await playing({ rules: CLASSIC })
     paul.emit('game:answer', { roomCode, answer: 'Le Roi Lion' })

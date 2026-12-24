@@ -1,3 +1,4 @@
+import { questionKey } from '@/services/extractService'
 import type { RestoredAnswer } from '@/pages/GamePage/question/QuestionCard'
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useRef, useEffect, useCallback } from 'react'
@@ -151,6 +152,8 @@ export default function Game({
   // Réponse du joueur pour la question en cours (contenu du champ transmis) et accusés
   // game:answer-stored : « en cours d'envoi » tant que tous les envois ne sont pas confirmés
   const lastAnswerRef = useRef<string | null>(null)
+  // L'extrait auquel elle répond : `game:start` le redonne après une coupure
+  const answeredQuestionRef = useRef<Question | undefined>(undefined)
   // Réponse rendue par le serveur après un rechargement en devinette
   const [restoredAnswer, setRestoredAnswer] = useState<RestoredAnswer | null>(null)
   // Champs à deviner en plus du titre (artiste…) : dernières valeurs envoyées, renvoyées à la reconnexion
@@ -229,6 +232,7 @@ export default function Game({
   // utilisable depuis les handlers socket)
   const resetAnswerTracking = () => {
     lastAnswerRef.current = null
+    answeredQuestionRef.current = undefined
     lastFieldsRef.current = {}
     setRestoredAnswer(null)
     answerSyncRef.current = { sent: 0, acked: 0 }
@@ -663,7 +667,10 @@ export default function Game({
       setSkipVotes(new Set())
       setCorrectPlayers(new Set())
       setAnsweredPlayers(new Set())
-      resetAnswerTracking()
+      // Même extrait encore en chargement (coupure avant le « go ») : la saisie reste valable
+      const next = questionsRef.current[currentQuestionIndexRef.current]
+      const answered = answeredQuestionRef.current
+      if (!answered || !next || questionKey(answered) !== questionKey(next)) resetAnswerTracking()
       // Réinitialiser le debounce pour permettre le skip sur la nouvelle question
       lastSkipVoteTimeRef.current = 0
     }
@@ -879,8 +886,12 @@ export default function Game({
         acked: 0,
       }
       setAnswerAckPending(true)
-      if (lastAnswerRef.current !== null) submitAnswer(roomCode, lastAnswerRef.current)
-      if (hasFields) submitFields(roomCode, lastFieldsRef.current)
+      if (lastAnswerRef.current !== null) {
+        submitAnswer(roomCode, currentQuestionIndexRef.current, lastAnswerRef.current)
+      }
+      if (hasFields) {
+        submitFields(roomCode, currentQuestionIndexRef.current, lastFieldsRef.current)
+      }
     }
 
     const handleGameGo = ({ durationMs }: { durationMs: number }) => {
@@ -1386,9 +1397,10 @@ export default function Game({
 
     const trimmed = answer.trim()
     lastAnswerRef.current = trimmed
+    answeredQuestionRef.current = questionsRef.current[currentQuestionIndexRef.current]
     answerSyncRef.current.sent += 1
     setAnswerAckPending(true)
-    submitAnswer(roomCode ?? null, trimmed)
+    submitAnswer(roomCode ?? null, currentQuestionIndexRef.current, trimmed)
   }
 
   // Champ à deviner en plus du titre (artiste…) : même envoi automatique et mêmes accusés
@@ -1398,9 +1410,10 @@ export default function Game({
 
     const trimmed = value.trim()
     lastFieldsRef.current = { ...lastFieldsRef.current, [key]: trimmed }
+    answeredQuestionRef.current = questionsRef.current[currentQuestionIndexRef.current]
     answerSyncRef.current.sent += 1
     setAnswerAckPending(true)
-    submitFields(roomCode ?? null, { [key]: trimmed })
+    submitFields(roomCode ?? null, currentQuestionIndexRef.current, { [key]: trimmed })
   }
 
   const handleSkipVote = useCallback(() => {

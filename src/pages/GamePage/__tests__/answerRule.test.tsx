@@ -298,6 +298,30 @@ describe('Réponse en ligne', () => {
     expect(input().value).toBe('')
   })
 
+  it('coupure avant le « go » : la réponse déjà tapée part quand même au départ', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    type('Naruto')
+    advance(AUTO_SEND_DELAY_MS)
+    // Retour de coupure, chrono pas encore parti : le serveur renvoie game:start
+    server('room:rejoined')
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    fakeSocket.emitted = []
+    server('game:go', { durationMs: DURATION_MS })
+    expect(answersSent()).toEqual(['Naruto'])
+  })
+
+  it('chaque réponse porte le numéro de sa question', () => {
+    startOnlineGame()
+    type('Naruto')
+    advance(AUTO_SEND_DELAY_MS)
+    expect(fakeSocket.emitted.find((e) => e.event === 'game:answer')?.payload).toEqual({
+      roomCode: ROOM,
+      questionIndex: 0,
+      answer: 'Naruto',
+    })
+  })
+
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     // Séquence de game:get-state pour une question déjà validée
