@@ -108,7 +108,7 @@ test('déconnecté de son compte, le joueur revient au salon sans lui : plus de 
   await before.waitFor('room:state', s => s.players[0].level !== null)
   assert.strictEqual(player.accountId, account.id)
   before.close()
-  const after = await server.connect()
+  const after = await server.connect({ extraHeaders: { cookie: 'autre=1' } }) // cookie d'une autre app
   after.emit('room:rejoin', { roomCode, playerId: 'id-Mia', sessionToken })
   await after.waitFor('room:rejoined')
   assert.strictEqual(player.accountId, undefined)

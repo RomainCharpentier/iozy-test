@@ -49,6 +49,7 @@ import {
 import { normalizeCategoryList } from '../domain/bank.js';
 import { isValidDifficulty } from '../domain/difficulty.js';
 import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/identity.js';
+import { SESSION_COOKIE } from '../domain/account.js';
 import { lookupAccount } from './accountHandlers.js';
 import { emptyProgress, isBaseAllowed, isGatedBase, levelOf } from '../domain/progress.js';
 import { assignTeams, isValidTeamCount, resetTeamScores, setPlayerTeam, TEAM_IDS } from '../domain/teams.js';
@@ -150,8 +151,8 @@ export function setupRoomHandlers(socket, io) {
       // Sans compte : l'avatar « Invité », le même pour tous, dessiné par le client
       player.look = null;
       player.level = null;
-      // Déconnecté de son compte entre-temps. Avec un cookie, la lecture est encore en cours
-      if (!cookie) {
+      // Déconnecté de son compte entre-temps. Avec une session, la lecture est encore en cours
+      if (!cookie?.includes(`${SESSION_COOKIE}=`)) {
         delete player.accountKey;
         delete player.accountId;
       }
