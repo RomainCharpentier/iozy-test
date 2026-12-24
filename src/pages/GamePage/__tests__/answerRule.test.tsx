@@ -274,14 +274,23 @@ describe('Réponse en ligne', () => {
 
   it('rechargement en devinette : le champ retrouve la réponse gardée par le serveur', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
-    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
-    server('game:sync', {
-      startedAt: Date.now() - 5000,
-      durationMs: DURATION_MS,
-      timeRemainingMs: 15000,
-      serverTime: Date.now(),
-      questionIndex: 0,
+    // Reçus d'un bloc, comme sur le réseau
+    act(() => {
+      fakeSocket.serverEmit('game:start', {
+        questions: publicQuestions,
+        questionIndex: 0,
+        players,
+      })
+      fakeSocket.serverEmit('game:sync', {
+        startedAt: Date.now() - 5000,
+        durationMs: DURATION_MS,
+        timeRemainingMs: 15000,
+        serverTime: Date.now(),
+        questionIndex: 0,
+      })
     })
+    // Le temps restant du serveur, pas la durée pleine, même avant le départ de l'extrait
+    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[45]/)
     server('game:my-answer', { questionIndex: 0, text: 'Naruto', fields: {} })
     expect(input().value).toBe('Naruto')
 

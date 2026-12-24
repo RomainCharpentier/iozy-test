@@ -339,7 +339,13 @@ export default function Game({
         q.variant === 'flash' && q.timeLimit
           ? q.timeLimit
           : GameService.validateTimeLimit(q.timeLimit)
-      setTimeRemaining(limit)
+      // Arrivée ou rechargement en pleine question : le temps restant du serveur
+      const synced = syncedDeadlineRef.current
+      setTimeRemaining(
+        synced?.questionIndex === currentQuestionIndex
+          ? Math.max(0, (synced.deadline - Date.now()) / 1000)
+          : limit
+      )
     }
   }, [currentQuestionIndex, gameQuestions, showScore])
 
