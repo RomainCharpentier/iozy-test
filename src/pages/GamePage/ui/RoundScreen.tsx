@@ -1,5 +1,8 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
-import QuestionCard, { type FieldsReveal } from '@/pages/GamePage/question/QuestionCard'
+import QuestionCard, {
+  type FieldsReveal,
+  type RestoredAnswer,
+} from '@/pages/GamePage/question/QuestionCard'
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import Troupe from '@/pages/GamePage/ui/Troupe'
 import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
@@ -35,6 +38,7 @@ interface RoundScreenProps {
   revealStartTime: number | undefined
   answerAckPending: boolean
   readyPlayerIds?: string[]
+  restoredAnswer?: RestoredAnswer | null
   selfId?: string
   onAnswer: (answer: string, timeRemaining: number, playerId?: string) => void
   onFieldAnswer?: (key: string, value: string) => void
@@ -83,6 +87,7 @@ export default function RoundScreen({
   revealStartTime,
   answerAckPending,
   readyPlayerIds,
+  restoredAnswer,
   selfId,
   teamStandings,
   onAnswer,
@@ -131,6 +136,7 @@ export default function RoundScreen({
         myRevealedAnswer={selfId ? playerAnswers[selfId] : undefined}
         muted={muted}
         answerAckPending={answerAckPending}
+        restoredAnswer={restoredAnswer}
         questionNumber={currentQuestionIndex + 1}
         totalQuestions={totalQuestions}
         readyPlayerIds={readyPlayerIds}

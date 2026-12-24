@@ -78,6 +78,7 @@ interface QuestionCardProps {
   validatedAnswers?: Record<string, boolean> // Réponses validées par le serveur (mode multijoueur)
   myRevealedAnswer?: string // En ligne : sa propre réponse telle que validée (rechargement pendant le reveal)
   muted?: boolean // Son du média coupé localement (bouton « Son » de la barre du haut)
+  restoredAnswer?: RestoredAnswer | null // En ligne : sa réponse en cours, rendue après un rechargement
   answerAckPending?: boolean // En ligne : une réponse envoyée attend l'accusé du serveur
   questionNumber?: number // Pour l'écran de transition entre questions
   totalQuestions?: number
@@ -91,6 +92,13 @@ interface QuestionCardProps {
   revealDurationSeconds?: number
   /** La scène des joueurs (personnages), entre l'extrait et la réponse */
   stage?: ReactNode
+}
+
+/** Réponse en cours du joueur local, rendue par le serveur (`game:my-answer`) */
+export interface RestoredAnswer {
+  questionIndex: number
+  text: string
+  fields: Record<string, string>
 }
 
 /** Ce que le serveur révèle des champs d'une question, et le résultat du joueur local */
@@ -126,6 +134,7 @@ export default function QuestionCard({
   validatedAnswers = {},
   myRevealedAnswer,
   muted = false,
+  restoredAnswer,
   answerAckPending = false,
   questionNumber,
   totalQuestions,
@@ -287,6 +296,14 @@ export default function QuestionCard({
     delayMs: sendImmediately ? 0 : AUTO_SEND_DELAY_MS,
     send: (answer) => onAnswer(answer, timeRemaining),
   })
+
+  // Une seule fois par réponse rendue : effacée ensuite par le joueur, elle ne revient pas
+  const restoredMain = restoredAnswer?.text
+  useEffect(() => {
+    if (!restoredMain) return
+    setUserAnswer(restoredMain)
+    autoSend.submit(restoredMain)
+  }, [restoredMain, autoSend.submit])
 
   // Champs à deviner en plus du titre (artiste, chanson…). Chacun a son propre envoi
   // automatique ; la carte garde de quoi les vider avant un vote « Passer ».
@@ -660,6 +677,7 @@ export default function QuestionCard({
                     key={key}
                     fieldKey={key}
                     label={label}
+                    restored={restoredAnswer?.fields[key]}
                     active={isGuessActive}
                     isReveal={isRevealPhase}
                     delayMs={sendImmediately ? 0 : AUTO_SEND_DELAY_MS}

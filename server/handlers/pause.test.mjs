@@ -148,6 +148,21 @@ describe('Pause (F-05)', () => {
     assert.ok(go.goAt >= Date.now() - 1100)
   })
 
+  test('rechargement en devinette : chacun retrouve sa réponse, et seulement la sienne', async () => {
+    const { host, paul, roomCode } = await playing({ rules: CLASSIC })
+    paul.emit('game:answer', { roomCode, answer: 'Le Roi Lion' })
+    await paul.waitFor('game:answer-stored')
+
+    paul.emit('game:get-state', { roomCode })
+    const mine = await paul.waitFor('game:my-answer')
+    assert.deepStrictEqual(mine, { questionIndex: 0, text: 'Le Roi Lion', fields: {} })
+
+    host.emit('game:get-state', { roomCode })
+    await host.waitFor('game:sync')
+    await sleep(100)
+    assert.strictEqual(host.received('game:my-answer').length, 0)
+  })
+
   test('pause pendant la révélation : la suivante attend le resume, puis le reste de la révélation', async () => {
     const { host, paul, roomCode } = await playing({ rules: CLASSIC })
     host.emit('game:reveal-now', { roomCode })

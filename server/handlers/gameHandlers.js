@@ -88,6 +88,13 @@ export function syncPlayerToGame(socket, room) {
   if (isAnimator(player) && room.game.startedAt) {
     socket.emit('game:animator-answer', animatorAnswerOf(room));
   }
+
+  // Classique : sa propre réponse déjà enregistrée, perdue à l'écran par un rechargement
+  const text = room.game.answers?.[player?.id] ?? '';
+  const fields = room.game.fieldAnswers?.[player?.id] ?? {};
+  if (!isSpeedRound(room) && !room.game.validatedAnswers?._validated && (text || Object.keys(fields).length > 0)) {
+    socket.emit('game:my-answer', { questionIndex: room.game.questionIndex, text, fields });
+  }
 }
 
 /**

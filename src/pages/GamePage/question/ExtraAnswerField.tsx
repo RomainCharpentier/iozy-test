@@ -7,6 +7,8 @@ import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 interface ExtraAnswerFieldProps {
   fieldKey: string
   label: string
+  /** Valeur rendue par le serveur après un rechargement en devinette */
+  restored?: string
   /** Phase de devinette en cours : en dehors, le champ est figé et plus rien n'est envoyé */
   active: boolean
   isReveal: boolean
@@ -39,6 +41,7 @@ interface ExtraAnswerFieldProps {
 export default function ExtraAnswerField({
   fieldKey,
   label,
+  restored,
   active,
   isReveal,
   delayMs,
@@ -54,6 +57,13 @@ export default function ExtraAnswerField({
     delayMs,
     send: (answer) => send(fieldKey, answer),
   })
+
+  const { submit } = autoSend
+  useEffect(() => {
+    if (!restored) return
+    setValue(restored)
+    submit(restored)
+  }, [restored, submit])
 
   const flushRef = useRef(autoSend.flush)
   flushRef.current = autoSend.flush

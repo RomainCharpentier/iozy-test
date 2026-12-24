@@ -401,7 +401,9 @@ describe('Confirmation de sortie', () => {
   })
 
   it('texte du message selon le rôle', () => {
-    expect(getQuitConfirmMessage(false, false)).toBe("Tu ne pourras revenir qu'avec le lien du salon.")
+    expect(getQuitConfirmMessage(false, false)).toBe(
+      "Tu ne pourras revenir qu'avec le lien du salon."
+    )
     expect(getQuitConfirmMessage(true, false)).toBe(
       "Tu ne pourras revenir qu'avec le lien du salon. L'hôte sera transmis à un autre joueur."
     )

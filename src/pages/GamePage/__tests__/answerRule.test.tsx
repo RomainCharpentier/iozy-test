@@ -272,6 +272,32 @@ describe('Réponse en ligne', () => {
     expect(input().readOnly).toBe(false)
   })
 
+  it('rechargement en devinette : le champ retrouve la réponse gardée par le serveur', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    server('game:sync', {
+      startedAt: Date.now() - 5000,
+      durationMs: DURATION_MS,
+      timeRemainingMs: 15000,
+      serverTime: Date.now(),
+      questionIndex: 0,
+    })
+    server('game:my-answer', { questionIndex: 0, text: 'Naruto', fields: {} })
+    expect(input().value).toBe('Naruto')
+
+    // Effacée ensuite, elle ne revient pas
+    type('')
+    advance(AUTO_SEND_DELAY_MS)
+    expect(input().value).toBe('')
+    expect(answersSent().at(-1)).toBe('')
+
+    // Partie suivante : même numéro de question, champ neuf
+    server('game:end', { players })
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    server('game:go', { durationMs: DURATION_MS })
+    expect(input().value).toBe('')
+  })
+
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     // Séquence de game:get-state pour une question déjà validée

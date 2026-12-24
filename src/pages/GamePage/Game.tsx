@@ -1,3 +1,4 @@
+import type { RestoredAnswer } from '@/pages/GamePage/question/QuestionCard'
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
@@ -150,6 +151,8 @@ export default function Game({
   // Réponse du joueur pour la question en cours (contenu du champ transmis) et accusés
   // game:answer-stored : « en cours d'envoi » tant que tous les envois ne sont pas confirmés
   const lastAnswerRef = useRef<string | null>(null)
+  // Réponse rendue par le serveur après un rechargement en devinette
+  const [restoredAnswer, setRestoredAnswer] = useState<RestoredAnswer | null>(null)
   // Champs à deviner en plus du titre (artiste…) : dernières valeurs envoyées, renvoyées à la reconnexion
   const lastFieldsRef = useRef<Record<string, string>>({})
   const answerSyncRef = useRef({ sent: 0, acked: 0 })
@@ -227,6 +230,7 @@ export default function Game({
   const resetAnswerTracking = () => {
     lastAnswerRef.current = null
     lastFieldsRef.current = {}
+    setRestoredAnswer(null)
     answerSyncRef.current = { sent: 0, acked: 0 }
     setAnswerAckPending(false)
   }
@@ -1258,6 +1262,15 @@ export default function Game({
     }
     socket.on('game:answer-stored', handleAnswerStored)
 
+    const handleMyAnswer = (mine: RestoredAnswer) => {
+      // Une simple coupure n'a rien effacé : la saisie d'ici est la plus récente
+      if (lastAnswerRef.current !== null || Object.keys(lastFieldsRef.current).length > 0) return
+      if (mine.text) lastAnswerRef.current = mine.text
+      lastFieldsRef.current = mine.fields
+      setRestoredAnswer(mine)
+    }
+    socket.on('game:my-answer', handleMyAnswer)
+
     const handleRejoined = () => {
       joinFallbackSent = false
       // Un « Rejouer » parti pendant la coupure a pu se perdre : le bouton refonctionne
@@ -1321,6 +1334,7 @@ export default function Game({
       socket.off('game:start', handleGameStarted)
       socket.off('game:go', handleGameGo)
       socket.off('game:sync', handleGameSync)
+      socket.off('game:my-answer', handleMyAnswer)
       socket.off('game:next', handleNextQuestion)
       socket.off('game:reveal', handleGameReveal)
       socket.off('game:answers-validated', handleAnswersValidated)
@@ -1620,6 +1634,9 @@ export default function Game({
                 correctPlayers={correctPlayers}
                 answeredPlayers={answeredPlayers}
                 playerAnswers={playerAnswers}
+                restoredAnswer={
+                  restoredAnswer?.questionIndex === currentQuestionIndex ? restoredAnswer : null
+                }
                 validatedAnswers={validatedAnswers}
                 answerSuggestions={answerSuggestions}
                 revealedAnswer={currentRevealedAnswer}
