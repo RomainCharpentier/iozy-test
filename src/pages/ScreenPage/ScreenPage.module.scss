@@ -194,11 +194,23 @@
   // Une rangée de la hauteur de la scène : sinon le lecteur 16:9 suit la largeur et la vidéo est rognée
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   flex: 1;
+  // Cadre 16:9 exact, comme en partie : pas de bandes noires autour de la vidéo
+  align-self: center;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
   place-items: center;
   min-height: 0;
   border-radius: var(--iozy-radius-card-lg);
   background: var(--iozy-surface);
   overflow: hidden;
+}
+
+// Révélation : lecteur plus haut que son cadre, le titre et les boutons de YouTube tombent
+// dans les marges rognées (même réglage que `.mediaStageVideo iframe` en partie)
+.stage[data-reveal] iframe {
+  position: relative;
+  top: -4rem;
+  height: calc(100% + 8rem) !important;
 }
 
 .overlayText {
@@ -219,20 +231,39 @@
 .answer {
   margin: 0;
   font-family: var(--font-family-display);
-  font-size: 4.5rem;
-  line-height: var(--line-height-tight);
+  // cqw et cqh : la taille de la scène, qui varie avec le nombre de joueurs
+  font-size: clamp(2.5rem, 6cqw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   overflow-wrap: anywhere;
+}
+
+.result {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  padding: 18cqh 2rem 1.25rem;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--iozy-bg) 78%, transparent) 45%,
+    color-mix(in srgb, var(--iozy-bg) 96%, transparent)
+  );
   animation: answer-in 400ms ease-out;
+}
+
+.accepted {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.25rem, 2.6cqw, 1.75rem);
+  line-height: 1.25;
 }
 
 @keyframes answer-in {
   from {
     opacity: 0;
-    transform: translateY(0.5rem);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -326,10 +357,6 @@
     font-size: 2rem;
   }
 
-  .answer {
-    font-size: 3rem;
-  }
-
   .gameFooter {
     gap: 1rem;
   }
@@ -341,7 +368,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .answer {
+  .result {
     animation: none;
   }
 }

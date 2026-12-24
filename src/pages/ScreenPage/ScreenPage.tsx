@@ -250,28 +250,29 @@ export default function ScreenPage() {
           mediaDuration={getQuestionPlayableEnd(question)}
         />
         {round.waitingForGo && <p className={styles.overlayText}>Ça commence…</p>}
-      </div>
-
-      <footer className={styles.gameFooter}>
-        {round.isReveal && round.revealedAnswer ? (
-          <div>
+        {/* En bandeau sur la vidéo, comme en partie : rien ne bouge à la révélation */}
+        {round.isReveal && round.revealedAnswer && (
+          <div className={styles.result}>
             <p className={styles.answer} data-testid="screen-answer">
               {round.revealedAnswer}
             </p>
             {round.acceptedAnswers.length > 0 && (
-              <p className={styles.detail} data-testid="screen-accepted">
+              <p className={styles.accepted} data-testid="screen-accepted">
                 Aussi accepté : {round.acceptedAnswers.join(' · ')}
               </p>
             )}
           </div>
+        )}
+      </div>
+
+      <footer className={styles.gameFooter}>
+        {round.isReveal && live.news?.questionIndex === round.questionIndex ? (
+          <p className={styles.lead} data-testid="screen-streak-news">
+            {live.news.text}
+          </p>
         ) : (
           <p className={styles.lead}>
             {doneIds.length} sur {expected} ont {isSpeed ? 'trouvé' : 'répondu'}
-          </p>
-        )}
-        {round.isReveal && live.news?.questionIndex === round.questionIndex && (
-          <p className={styles.lead} data-testid="screen-streak-news">
-            {live.news.text}
           </p>
         )}
         <TeamBoard standings={standings} />
