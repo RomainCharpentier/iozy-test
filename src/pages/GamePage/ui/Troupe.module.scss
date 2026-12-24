@@ -189,6 +189,37 @@
   }
 }
 
+/* En têtes (neuf et plus) : le moins de rangées possible, la dernière centrée. Avec quatre
+   colonnes en 800 × 600, douze joueurs laissaient 256 × 144 à la vidéo. */
+.troupe[data-size='normal'][data-heads] {
+  --per-row: 6;
+  --head-gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--head-gap);
+
+  .actor {
+    flex: 0 0 calc((100% - (var(--per-row) - 1) * var(--head-gap)) / var(--per-row) - 0.5px);
+    max-width: 6.5rem;
+  }
+}
+
+@media (max-width: #{bp.$bp-sm - 1px}) {
+  .troupe[data-size='normal'][data-heads] {
+    --per-row: 4;
+  }
+}
+
+@container (min-width: 56rem) {
+  .troupe[data-size='normal'][data-heads] {
+    --per-row: 10;
+  }
+
+  .troupe[data-size='normal'][data-heads]:not(:has(> :nth-child(13))) {
+    --per-row: 12;
+  }
+}
+
 /* Écran du salon : la scène se lit depuis le canapé */
 .troupe[data-size='large'] {
   flex: none;
