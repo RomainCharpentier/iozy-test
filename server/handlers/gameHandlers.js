@@ -742,16 +742,14 @@ export function setupGameHandlers(socket, io) {
     }
     
     const gameState = getGameState(room);
-    const roomState = getRoomState(room);
-    
-    // Envoyer l'état complet de la room
-    socket.emit('room:state', roomState);
-    
+
     if (gameState.gameState === 'playing') {
       syncPlayerToGame(socket, room);
     } else {
       socket.emit('game:state', { gameState: gameState.gameState });
     }
+    // Après game:start, qui remet à zéro les points de la manche côté client
+    socket.emit('room:state', getRoomState(room));
   }));
 
   socket.on('game:ready', withPayload(socket, 'game:ready', ({ roomCode }) => {

@@ -84,6 +84,27 @@ describe('Robustesse en ligne', () => {
     assert.strictEqual(server.roomRepository.get(roomCode), undefined)
   })
 
+  test('un ami entre pendant l’absence de l’hôte : il n’attend pas cinq minutes', async () => {
+    const host = await server.connect()
+    const paul = await server.connect()
+    const roomCode = await createRoom(host)
+    host.close()
+    await sleep(50)
+    await joinRoom(paul, roomCode, 'Paul')
+    await paul.waitFor('room:state', s => s.hostPlayerId === 'id-Paul', 400)
+  })
+
+  test('rechargé pendant la révélation : les points de la manche arrivent en dernier', async () => {
+    const { host, paul, roomCode } = await playing()
+    host.emit('game:reveal-now', { roomCode })
+    await paul.waitFor('game:reveal')
+    const order = []
+    paul.socket.onAny(event => order.push(event))
+    paul.emit('game:get-state', { roomCode })
+    await sleep(100)
+    assert.ok(order.lastIndexOf('room:state') > order.lastIndexOf('game:start'), order.join())
+  })
+
   describe('téléphone verrouillé plus longtemps que la grâce', () => {
     const scoreOf = (room, id) => room.players.find(p => p.id === id)?.score
 

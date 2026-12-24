@@ -68,6 +68,51 @@ function graceMsFor(room) {
   return room.players.some(p => p.connected) ? LOBBY_GRACE_MS : ALONE_GRACE_MS;
 }
 
+/** Retire un joueur déconnecté s'il n'est pas revenu à la fin du délai */
+function startGrace(io, room, playerId, graceMs = graceMsFor(room)) {
+  const roomCode = room.code;
+  // `room.questions` est refait à chaque partie : il dit si c'est encore la même
+  const questions = room.gameState === 'playing' ? room.questions : null;
+  roomRepository.startGracePeriod(roomCode, playerId, safeTimerCallback('grace', () => {
+    const currentRoom = roomRepository.get(roomCode);
+    const absent = currentRoom && findPlayer(currentRoom, playerId);
+    if (!absent || absent.connected) return;
+
+    // Téléphone verrouillé en pleine partie : place et score attendent jusqu'à la fin,
+    // tant qu'il reste quelqu'un ; seul le rôle d'hôte passe à un autre
+    const sameGame = questions && currentRoom.gameState === 'playing' && currentRoom.questions === questions;
+    if (sameGame && currentRoom.players.some(p => p.connected)) {
+      if (currentRoom.hostPlayerId === playerId) {
+        transferHost(currentRoom);
+        broadcastRoomState(io, roomCode, currentRoom);
+      }
+      startGrace(io, currentRoom, playerId);
+      return;
+    }
+
+    removePlayer(currentRoom, playerId);
+    if (currentRoom.hostPlayerId === playerId && currentRoom.players.length > 0) {
+      transferHost(currentRoom);
+    }
+    if (canDeleteRoom(currentRoom)) {
+      releaseScreenOfClosedRoom(io, currentRoom);
+      roomRepository.delete(roomCode);
+    } else {
+      roomRepository.update(roomCode, currentRoom);
+      broadcastRoomState(io, roomCode, currentRoom);
+      maybeStartQuestion(io, roomCode, currentRoom);
+      maybeEndGuessPhase(io, roomCode, currentRoom);
+    }
+  }), graceMs);
+}
+
+/** Quelqu'un entre alors que tout le monde était absent : il n'attend plus l'hôte 5 min */
+function shortenHostGrace(io, room) {
+  const host = findPlayer(room, room.hostPlayerId);
+  if (room.gameState === 'playing' || !host || room.players.some(p => p.connected)) return;
+  startGrace(io, room, host.id, GAME_GRACE_MS);
+}
+
 /**
  * Un autre onglet (même playerId, même jeton) reprend ce joueur : l'ancien est prévenu et
  * sort du canal, au lieu de continuer à afficher une partie où ses actions sont ignorées.
@@ -217,6 +262,7 @@ export function setupRoomHandlers(socket, io) {
       }
       // Reconnecter le joueur. Le nom n'est remplacé que par un nom explicite non vide
       // (jamais par le défaut « Joueur ») ; idem pour l'avatar, remplacé seulement s'il est valide
+      shortenHostGrace(io, room);
       releasePreviousSocket(io, room, existingPlayer, socket.id);
       reconnectPlayer(room, playerId, socket.id);
       const explicitName = normalizePlayerName(playerName, null);
@@ -246,6 +292,8 @@ export function setupRoomHandlers(socket, io) {
       sendError(socket, 'LATE_JOIN_CLOSED', 'La partie a commencé : l’hôte n’accepte plus de nouveaux joueurs.');
       return;
     }
+
+    shortenHostGrace(io, room);
 
     // Nouveau joueur - vérifier que la partie n'a pas commencé
     // Si la partie a commencé, permettre quand même la reconnexion et envoyer l'état actuel
@@ -315,6 +363,7 @@ export function setupRoomHandlers(socket, io) {
 
 
     // Reconnecter le joueur
+    shortenHostGrace(io, room);
     releasePreviousSocket(io, room, existingPlayer, socket.id);
     reconnectPlayer(room, playerId, socket.id);
     bindIdentity(room, existingPlayer, deviceSecret, existingPlayer.avatar);
@@ -542,49 +591,7 @@ export function setupRoomHandlers(socket, io) {
       markPlayerDisconnected(room, socket.id);
       roomRepository.update(roomCode, room);
       
-      // `room.questions` est refait à chaque partie : il dit si c'est encore la même
-      const questions = room.gameState === 'playing' ? room.questions : null;
-      const graceMs = graceMsFor(room);
-
-      // Démarrer le grace period
-      const startGrace = () => roomRepository.startGracePeriod(roomCode, playerId, safeTimerCallback('grace', () => {
-        // Grace period expirée - supprimer le joueur
-        const currentRoom = roomRepository.get(roomCode);
-        if (!currentRoom) return;
-
-        const stillDisconnected = findPlayer(currentRoom, playerId);
-        if (stillDisconnected && !stillDisconnected.connected) {
-          // Téléphone verrouillé en pleine partie : place et score attendent jusqu'à la fin,
-          // tant qu'il reste quelqu'un ; seul le rôle d'hôte passe à un autre
-          const sameGame = questions && currentRoom.gameState === 'playing' && currentRoom.questions === questions;
-          if (sameGame && currentRoom.players.some(p => p.connected)) {
-            if (currentRoom.hostPlayerId === playerId) {
-              transferHost(currentRoom);
-              broadcastRoomState(io, roomCode, currentRoom);
-            }
-            startGrace();
-            return;
-          }
-
-          removePlayer(currentRoom, playerId);
-          
-          // Vérifier si le host est parti
-          if (currentRoom.hostPlayerId === playerId && currentRoom.players.length > 0) {
-            transferHost(currentRoom);
-          }
-          
-          if (canDeleteRoom(currentRoom)) {
-            releaseScreenOfClosedRoom(io, currentRoom);
-            roomRepository.delete(roomCode);
-          } else {
-            roomRepository.update(roomCode, currentRoom);
-            broadcastRoomState(io, roomCode, currentRoom);
-            maybeStartQuestion(io, roomCode, currentRoom);
-            maybeEndGuessPhase(io, roomCode, currentRoom);
-          }
-        }
-      }), graceMs);
-      startGrace();
+      startGrace(io, room, playerId);
       
       // Broadcast immédiat de l'état (joueur déconnecté)
       broadcastRoomState(io, roomCode, room);

@@ -78,10 +78,16 @@ export default function SalonPage() {
       toast('Cette partie continue dans un autre onglet.')
       navigate('/', { replace: true })
     }
+    // Retiré pendant une coupure : seul le refus au retour le dit
+    const handleError = ({ code: reason }: { code?: string } = {}) => {
+      if (reason === 'KICKED' && code) handleKicked({ roomCode: code })
+    }
     socket.on('room:kicked', handleKicked)
+    socket.on('error', handleError)
     socket.on('room:taken-over', handleTakenOver)
     return () => {
       socket.off('room:kicked', handleKicked)
+      socket.off('error', handleError)
       socket.off('room:taken-over', handleTakenOver)
     }
   }, [clearGameState, navigate, code])

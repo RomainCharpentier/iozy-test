@@ -1,7 +1,7 @@
 /**
  * Quitter une partie ramène à l'accueil, jamais à l'invitation du salon qu'on vient de fermer.
  */
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { vi } from 'vitest'
 import type { ReactNode } from 'react'
@@ -10,8 +10,14 @@ import type { GameState } from '@/lib/game/types'
 import { saveResume } from '@/lib/game/resume'
 import SalonPage from '@/pages/SalonPage/SalonPage'
 
+const { listeners } = vi.hoisted(() => ({
+  listeners: {} as Record<string, (payload: unknown) => void>,
+}))
 vi.mock('@/utils/socket', () => ({
-  connectSocket: () => ({ on: vi.fn(), off: vi.fn() }),
+  connectSocket: () => ({
+    on: (event: string, cb: (payload: unknown) => void) => (listeners[event] = cb),
+    off: vi.fn(),
+  }),
   clearCurrentRoom: vi.fn(),
   getSocket: () => null,
 }))
@@ -119,4 +125,11 @@ it('l’hôte remplacé pendant son absence retrouve le salon côté invité', a
   open({ role: 'host', stage: 'lobby' })
   fireEvent.click(await screen.findByText(/^Hôte/))
   expect(await screen.findByText('Invité')).toBeTruthy()
+})
+
+it('retiré par l’hôte pendant une coupure : il l’apprend en revenant', async () => {
+  open({ role: 'guest', stage: 'game' })
+  await screen.findByRole('button', { name: 'Quitter' })
+  act(() => listeners.error({ code: 'KICKED', message: 'L’hôte t’a retiré de ce salon.' }))
+  expect(screen.queryByRole('button', { name: 'Quitter' })).toBeNull()
 })
