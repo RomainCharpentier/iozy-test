@@ -17,7 +17,8 @@ interface GameAnnouncerProps {
   /** Bonne réponse, connue seulement au reveal */
   correctAnswer?: string
   result: PlayerResult
-  score: number
+  /** Absent pour l'hôte qui anime */
+  score?: number
   /** Rang final du joueur (1 = premier) ; absent : pas classé (animateur) */
   rank?: number
   isGameEnded: boolean
@@ -71,13 +72,13 @@ export default function GameAnnouncer({
     if (isGameEnded || !isReveal || !correctAnswer) return
     announce(
       `reveal-${questionKey}`,
-      `Temps écoulé. La bonne réponse était : ${correctAnswer}. ${RESULT_TEXT[result]} Score : ${score}.`
+      `Temps écoulé. La bonne réponse était : ${correctAnswer}.${score === undefined ? '' : ` ${RESULT_TEXT[result]} Score : ${score}.`}`
     )
   }, [questionKey, isReveal, correctAnswer, result, score, isGameEnded])
 
   useEffect(() => {
     if (!isGameEnded) return
-    const pts = `${score} point${score > 1 ? 's' : ''}`
+    const pts = `${score ?? 0} point${(score ?? 0) > 1 ? 's' : ''}`
     announce(
       `end-${questionKey}`,
       rank ? `Partie terminée. Tu finis ${rankLabel(rank)} avec ${pts}.` : 'Partie terminée.'

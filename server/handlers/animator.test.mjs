@@ -126,9 +126,12 @@ describe('Hôte animateur (DR-10)', () => {
   })
 
   test('reveal-now (hôte seul) : même chemin que la fin du chrono', async () => {
-    const { host, paul, roomCode } = await animated({ rules: CLASSIC })
+    const { host, paul, lea, roomCode } = await animated({ rules: CLASSIC })
     paul.emit('game:answer', { roomCode, answer: 'Le Roi Lion' })
     await paul.waitFor('game:answer-stored')
+    // L'animateur voit qui a répondu, pas quoi ; les autres joueurs, rien
+    assert.deepStrictEqual(await host.waitFor('game:answer-stored'), { playerId: 'id-Paul' })
+    assert.strictEqual(lea.received('game:answer-stored').length, 0)
 
     paul.emit('game:reveal-now', { roomCode })
     assert.strictEqual((await paul.waitFor('error')).code, 'UNAUTHORIZED')

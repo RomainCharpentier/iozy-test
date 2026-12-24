@@ -12,7 +12,8 @@ interface GameTopBarProps {
   currentQuestionIndex: number
   totalQuestions: number
   timeRemaining: number
-  score: number
+  /** Absent pour l'hôte qui anime */
+  score?: number
   onQuit: () => void // Ouvre la confirmation de sortie (voir QuitGameDialog)
   isGameEnded?: boolean
   inviteLink?: string | null
@@ -114,13 +115,13 @@ export default function GameTopBar({
   // score précédent plutôt que d'écouter un évènement dédié : ça marche quel que soit le
   // mode (solo/en ligne) sans dépendre du flux d'évènements socket.
   const volume = useMediaVolume()
-  const previousScoreRef = useRef(score)
+  const previousScoreRef = useRef(score ?? 0)
   const [scorePop, setScorePop] = useState<{ id: number; value: number } | null>(null)
   const scorePopIdRef = useRef(0)
 
   useEffect(() => {
-    const delta = score - previousScoreRef.current
-    previousScoreRef.current = score
+    const delta = (score ?? 0) - previousScoreRef.current
+    previousScoreRef.current = score ?? 0
     if (delta > 0) {
       scorePopIdRef.current += 1
       setScorePop({ id: scorePopIdRef.current, value: delta })
@@ -350,36 +351,38 @@ export default function GameTopBar({
             </div>
             <div className={gameStyles.gameInterfaceTimerValue}>{formatTime(timeRemaining)}</div>
           </div>
-          <div className={gameStyles.gameInterfaceScoreSection}>
-            <div className={gameStyles.gameInterfaceScoreLabel}>Score</div>
-            <div className={gameStyles.gameInterfaceScoreValue}>{score}</div>
-            {pendingPoints > 0 && (
-              <div
-                className={gameStyles.gameInterfaceScorePending}
-                title={`+${pendingPoints} à la révélation`}
-                data-testid="score-pending"
-              >
-                +{pendingPoints}
-                <span className={gameStyles.visuallyHidden}> à la révélation</span>
-              </div>
-            )}
-            <AnimatePresence>
-              {scorePop && (
-                <motion.div
-                  key={scorePop.id}
-                  className={gameStyles.gameInterfaceScorePop}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.8, ease: 'easeOut' }}
-                  onAnimationComplete={() => setScorePop(null)}
-                  aria-hidden="true"
+          {score !== undefined && (
+            <div className={gameStyles.gameInterfaceScoreSection}>
+              <div className={gameStyles.gameInterfaceScoreLabel}>Score</div>
+              <div className={gameStyles.gameInterfaceScoreValue}>{score}</div>
+              {pendingPoints > 0 && (
+                <div
+                  className={gameStyles.gameInterfaceScorePending}
+                  title={`+${pendingPoints} à la révélation`}
+                  data-testid="score-pending"
                 >
-                  +{scorePop.value}
-                </motion.div>
+                  +{pendingPoints}
+                  <span className={gameStyles.visuallyHidden}> à la révélation</span>
+                </div>
               )}
-            </AnimatePresence>
-          </div>
+              <AnimatePresence>
+                {scorePop && (
+                  <motion.div
+                    key={scorePop.id}
+                    className={gameStyles.gameInterfaceScorePop}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    onAnimationComplete={() => setScorePop(null)}
+                    aria-hidden="true"
+                  >
+                    +{scorePop.value}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
       </div>
       {actions}

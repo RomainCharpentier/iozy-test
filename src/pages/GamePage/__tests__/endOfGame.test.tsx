@@ -96,6 +96,13 @@ describe('Écran de fin (phase 3)', () => {
     expect(rows[1].textContent).toContain('pas répondu')
   })
 
+  it('l’hôte qui animait n’a rien raté : ni filtre, ni colonne « Toi »', () => {
+    renderEnd({ selfId: 'animateur' })
+    expect(screen.queryByRole('radio', { name: /ratés/ })).toBeNull()
+    expect(screen.queryByRole('columnheader', { name: 'Toi' })).toBeNull()
+    expect(screen.queryByText('pas répondu')).toBeNull()
+  })
+
   it('« Ceux que j’ai ratés » filtre la liste', () => {
     renderEnd({ selfId: 'lea' })
     fireEvent.click(screen.getByRole('radio', { name: /Ceux que j’ai ratés 1/ }))

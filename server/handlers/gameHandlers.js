@@ -859,6 +859,11 @@ export function setupGameHandlers(socket, io) {
     if (room.screen?.connected) {
       io.to(room.screen.socketId).emit('game:answer-stored', { playerId: player.id });
     }
+    // L'animateur aussi : il révèle quand tout le monde a répondu
+    const animator = room.players.find(isAnimator);
+    if (animator?.socketId) {
+      io.to(animator.socketId).emit('game:answer-stored', { playerId: player.id });
+    }
   }));
 
   // Règle « rapidité » (A-01) : chaque essai est jugé tout de suite, par le serveur

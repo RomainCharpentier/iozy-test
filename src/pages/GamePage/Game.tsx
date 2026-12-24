@@ -1508,7 +1508,10 @@ export default function Game({
       : null
 
   const myId = getPlayerId() ?? ''
-  const displayScore = gamePlayers.find((p) => p.id === myId)?.score ?? 0
+  // L'hôte qui anime ne marque pas : ni score, ni résultat
+  const displayScore = control.isAnimator
+    ? undefined
+    : (gamePlayers.find((p) => p.id === myId)?.score ?? 0)
   const currentReveal =
     revealedAnswer?.questionIndex === currentQuestionIndex ? revealedAnswer : undefined
   const currentRevealedAnswer = currentReveal?.answer
@@ -1604,6 +1607,7 @@ export default function Game({
                 revealedAnswer={currentRevealedAnswer}
                 players={gamePlayers.filter((p) => !p.isAnimator)}
                 foundIds={speed.isSpeed ? speed.foundPlayerIds : [...correctPlayers]}
+                answeredIds={speed.isSpeed ? undefined : [...answeredPlayers]}
                 paused={control.pause !== null}
                 onPause={control.pauseGame}
                 onResume={control.resumeGame}

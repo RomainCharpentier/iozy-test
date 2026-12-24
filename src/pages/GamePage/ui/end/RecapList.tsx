@@ -30,6 +30,7 @@ export default function RecapList({
   recap,
   players,
   selfId,
+  played,
   replayingIndex,
   replayPlayer,
   onReplay,
@@ -37,6 +38,8 @@ export default function RecapList({
   recap: GameRecap
   players: PlayerLike[]
   selfId: string
+  /** Faux pour l'hôte qui animait : rien à dire de ses réponses */
+  played: boolean
   replayingIndex: number | null
   /** Le lecteur « Réécouter », déplié sous l'extrait en cours de réécoute */
   replayPlayer?: ReactNode
@@ -55,27 +58,29 @@ export default function RecapList({
         <h3 id="recap-title" className={styles.recapTitle}>
           Les {recap.rounds.length} extrait{recap.rounds.length > 1 ? 's' : ''}
         </h3>
-        <div className={styles.segmented} role="radiogroup" aria-label="Extraits affichés">
-          <button
-            type="button"
-            role="radio"
-            aria-checked={!onlyMissed}
-            className={`${styles.segment} ${!onlyMissed ? styles.segmentSelected : ''}`}
-            onClick={() => setOnlyMissed(false)}
-          >
-            Tous
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={onlyMissed}
-            className={`${styles.segment} ${onlyMissed ? styles.segmentSelected : ''}`}
-            onClick={() => setOnlyMissed(true)}
-            disabled={missedCount === 0}
-          >
-            Ceux que j’ai ratés {missedCount}
-          </button>
-        </div>
+        {played && (
+          <div className={styles.segmented} role="radiogroup" aria-label="Extraits affichés">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={!onlyMissed}
+              className={`${styles.segment} ${!onlyMissed ? styles.segmentSelected : ''}`}
+              onClick={() => setOnlyMissed(false)}
+            >
+              Tous
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={onlyMissed}
+              className={`${styles.segment} ${onlyMissed ? styles.segmentSelected : ''}`}
+              onClick={() => setOnlyMissed(true)}
+              disabled={missedCount === 0}
+            >
+              Ceux que j’ai ratés {missedCount}
+            </button>
+          </div>
+        )}
       </header>
 
       <div className={styles.tableWrap}>
@@ -89,7 +94,7 @@ export default function RecapList({
               <th scope="col">Réponse</th>
               <th scope="col">Qui a trouvé</th>
               {speed && <th scope="col">Le plus rapide</th>}
-              <th scope="col">Toi</th>
+              {played && <th scope="col">Toi</th>}
               <th scope="col">
                 <span className="iozy-sr-only">Réécouter</span>
               </th>
@@ -105,7 +110,7 @@ export default function RecapList({
               return (
                 <Fragment key={round.index}>
                   <tr
-                    className={`${styles.row} ${self.kind === 'missed' ? styles.rowMissed : ''}`}
+                    className={`${styles.row} ${played && self.kind === 'missed' ? styles.rowMissed : ''}`}
                     data-testid="recap-row"
                   >
                     <td className={styles.thumbCell}>
@@ -162,22 +167,24 @@ export default function RecapList({
                           : '—'}
                       </td>
                     )}
-                    <td className={styles.selfCell} data-label="Toi">
-                      {self.kind === 'found' && (
-                        <span className={`${styles.pill} ${styles.pillFound}`}>
-                          {speed && typeof self.atMs === 'number'
-                            ? `${formatFoundAt(self.atMs)} · +${self.points ?? 0}`
-                            : 'trouvé'}
-                        </span>
-                      )}
-                      {/* Rien proposé : on ne sait pas s'il a voté « Passer » (P2-12) */}
-                      {self.kind === 'silent' && <span className={styles.pill}>pas répondu</span>}
-                      {self.kind === 'missed' && (
-                        <span className={`${styles.pill} ${styles.pillMissed}`}>
-                          raté · « {self.text} »
-                        </span>
-                      )}
-                    </td>
+                    {played && (
+                      <td className={styles.selfCell} data-label="Toi">
+                        {self.kind === 'found' && (
+                          <span className={`${styles.pill} ${styles.pillFound}`}>
+                            {speed && typeof self.atMs === 'number'
+                              ? `${formatFoundAt(self.atMs)} · +${self.points ?? 0}`
+                              : 'trouvé'}
+                          </span>
+                        )}
+                        {/* Rien proposé : on ne sait pas s'il a voté « Passer » (P2-12) */}
+                        {self.kind === 'silent' && <span className={styles.pill}>pas répondu</span>}
+                        {self.kind === 'missed' && (
+                          <span className={`${styles.pill} ${styles.pillMissed}`}>
+                            raté · « {self.text} »
+                          </span>
+                        )}
+                      </td>
+                    )}
                     <td className={styles.actionCell}>
                       <button
                         type="button"
@@ -196,7 +203,7 @@ export default function RecapList({
                   </tr>
                   {playing && replayPlayer && (
                     <tr className={styles.replayRow}>
-                      <td colSpan={speed ? 7 : 6}>{replayPlayer}</td>
+                      <td colSpan={5 + Number(speed) + Number(played)}>{replayPlayer}</td>
                     </tr>
                   )}
                 </Fragment>

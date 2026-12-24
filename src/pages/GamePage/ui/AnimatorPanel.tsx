@@ -22,6 +22,7 @@ export default function AnimatorPanel({
   revealedAnswer,
   players,
   foundIds,
+  answeredIds,
   paused,
   onPause,
   onResume,
@@ -41,6 +42,8 @@ export default function AnimatorPanel({
   players: Player[]
   /** Qui a trouvé l'extrait en cours */
   foundIds: string[]
+  /** Classique : qui a répondu, faute de savoir qui a trouvé avant la révélation */
+  answeredIds?: string[]
   paused: boolean
   onPause: () => void
   onResume: () => void
@@ -67,6 +70,8 @@ export default function AnimatorPanel({
   const [peekedIndex, setPeekedIndex] = useState<number | null>(null)
   const visible = isRevealPhase || peekedIndex === questionIndex
   const found = new Set(foundIds)
+  const answered = new Set(answeredIds)
+  const done = answeredIds ? answered : found
 
   return (
     <section className={styles.panel} aria-labelledby="animator-title">
@@ -110,7 +115,7 @@ export default function AnimatorPanel({
           ? 'Les joueurs chargent l’extrait…'
           : isRevealPhase
             ? `Révélation · ${Math.ceil(timeRemaining)} s`
-            : `${Math.ceil(timeRemaining)} s · ${found.size} sur ${players.length} ${found.size > 1 ? 'ont' : 'a'} trouvé`}
+            : `${Math.ceil(timeRemaining)} s · ${done.size} sur ${players.length} ${done.size > 1 ? 'ont' : 'a'} ${answeredIds ? 'répondu' : 'trouvé'}`}
       </p>
       {players.length > 0 && (
         <ul className={styles.players} aria-label="Les joueurs">
@@ -123,7 +128,8 @@ export default function AnimatorPanel({
                     <Check size={14} aria-hidden="true" />a trouvé
                   </>
                 ) : (
-                  'cherche encore'
+                  (isRevealPhase && 'raté') ||
+                  (answered.has(player.id) ? 'a répondu' : 'cherche encore')
                 )}
               </span>
             </li>

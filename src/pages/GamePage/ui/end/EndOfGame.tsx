@@ -95,6 +95,7 @@ export default function EndOfGame({
           recap={recap}
           players={people}
           selfId={podium.selfId}
+          played={!!self && !self.isAnimator}
           replayingIndex={replaying?.index ?? null}
           replayPlayer={
             replaying && (

@@ -87,6 +87,20 @@ describe('AnimatorPanel (DR-10)', () => {
     expect(screen.queryByText('Bleach')).toBeNull()
   })
 
+  it('classique : qui a répondu pendant la devinette, qui a raté à la révélation', () => {
+    const states = () =>
+      Array.from(screen.getByRole('list', { name: 'Les joueurs' }).querySelectorAll('li')).map(
+        (li) => li.textContent
+      )
+    const { rerender } = render(
+      <AnimatorPanel {...base} answer={null} foundIds={[]} answeredIds={['a', 'b']} />
+    )
+    expect(screen.getByText(/2 sur 3 ont répondu/)).toBeTruthy()
+    expect(states()).toEqual(['Léaa répondu', 'Toma répondu', 'Zoécherche encore'])
+    rerender(<AnimatorPanel {...base} answer={null} isRevealPhase answeredIds={['a', 'b']} />)
+    expect(states()).toEqual(['Léaa trouvé', 'Tomraté', 'Zoératé'])
+  })
+
   it('révélation : la réponse s’affiche sans rien demander', () => {
     render(
       <AnimatorPanel {...base} isRevealPhase answer={{ questionIndex: 2, answer: 'Naruto' }} />
