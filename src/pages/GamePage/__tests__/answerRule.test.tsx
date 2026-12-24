@@ -351,6 +351,23 @@ describe('Réponse en ligne', () => {
     expect(screen.getByTestId('answer-worth').textContent).toContain('3')
   })
 
+  it('animateur : rechargé, il retrouve qui a répondu, puis qui a trouvé', () => {
+    const animated = [{ ...players[0], isAnimator: true }, players[1]]
+    const state = (game: object) =>
+      server('room:state', {
+        phase: 'playing',
+        players: animated,
+        questions: publicQuestions,
+        game: { step: 'playing', questionIndex: 0, durationMs: DURATION_MS, ...game },
+      })
+    render(<Game players={animated} roomCode={ROOM} onEndGame={() => {}} />)
+    state({ answeredPlayers: ['other'] })
+    expect(screen.getByText(/1 sur 1 a répondu/)).toBeTruthy()
+    state({ correctAnswer: 'Naruto', validatedAnswers: { other: true, _validated: true } })
+    const row = screen.getByRole('list', { name: 'Les joueurs' }).querySelector('li')
+    expect(row?.textContent).toBe('Autrea trouvé')
+  })
+
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     // Séquence de game:get-state pour une question déjà validée

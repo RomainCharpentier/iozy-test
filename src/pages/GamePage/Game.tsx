@@ -153,7 +153,7 @@ export default function Game({
   // game:answer-stored : « en cours d'envoi » tant que tous les envois ne sont pas confirmés
   const lastAnswerRef = useRef<string | null>(null)
   // L'extrait auquel elle répond : `game:start` le redonne après une coupure
-  const answeredQuestionRef = useRef<Question | undefined>(undefined)
+  const answeredQuestionRef = useRef<string | null>(null)
   // Réponse rendue par le serveur après un rechargement en devinette
   const [restoredAnswer, setRestoredAnswer] = useState<RestoredAnswer | null>(null)
   // Champs à deviner en plus du titre (artiste…) : dernières valeurs envoyées, renvoyées à la reconnexion
@@ -230,9 +230,16 @@ export default function Game({
 
   // Suivi de la réponse : à remettre à zéro à chaque nouvelle question (refs + setter stables,
   // utilisable depuis les handlers socket)
+  // Le rang compte aussi : une autre partie peut reprendre le même extrait ailleurs
+  const currentQuestionKey = () => {
+    const index = currentQuestionIndexRef.current
+    const question = questionsRef.current[index]
+    return question ? `${index}:${questionKey(question)}` : ''
+  }
+
   const resetAnswerTracking = () => {
     lastAnswerRef.current = null
-    answeredQuestionRef.current = undefined
+    answeredQuestionRef.current = null
     lastFieldsRef.current = {}
     setRestoredAnswer(null)
     answerSyncRef.current = { sent: 0, acked: 0 }
@@ -674,9 +681,7 @@ export default function Game({
       setCorrectPlayers(new Set())
       setAnsweredPlayers(new Set())
       // Même extrait encore en chargement (coupure avant le « go ») : la saisie reste valable
-      const next = questionsRef.current[currentQuestionIndexRef.current]
-      const answered = answeredQuestionRef.current
-      if (!answered || !next || questionKey(answered) !== questionKey(next)) resetAnswerTracking()
+      if (answeredQuestionRef.current !== currentQuestionKey()) resetAnswerTracking()
       // Réinitialiser le debounce pour permettre le skip sur la nouvelle question
       lastSkipVoteTimeRef.current = 0
     }
@@ -710,6 +715,7 @@ export default function Game({
         step?: string
         questionIndex?: number
         readyPlayers?: string[]
+        answeredPlayers?: string[]
         correctAnswer?: string
         acceptedAnswers?: string[]
         correctFields?: Record<string, string>
@@ -761,6 +767,9 @@ export default function Game({
           if (!gameEndedRef.current) resetQuestionState()
         }
 
+        // Qui a répondu, pour qui recharge ou revient d'une coupure
+        if (state.game.answeredPlayers) setAnsweredPlayers(new Set(state.game.answeredPlayers))
+
         // Réponse présente seulement après validation (reconnexion pendant le reveal)
         if (
           typeof state.game.correctAnswer === 'string' &&
@@ -786,6 +795,7 @@ export default function Game({
           const { _validated, ...validated } = state.game.validatedAnswers
           if (questionIndex === currentQuestionIndexRef.current) {
             setValidatedAnswers(validated)
+            setCorrectPlayers(new Set(Object.keys(validated).filter((id) => validated[id])))
             if (state.game.playerAnswers) setPlayerAnswers(state.game.playerAnswers)
           }
           markQuestionValidated(questionIndex)
@@ -1403,7 +1413,7 @@ export default function Game({
 
     const trimmed = answer.trim()
     lastAnswerRef.current = trimmed
-    answeredQuestionRef.current = questionsRef.current[currentQuestionIndexRef.current]
+    answeredQuestionRef.current = currentQuestionKey()
     answerSyncRef.current.sent += 1
     setAnswerAckPending(true)
     submitAnswer(roomCode ?? null, currentQuestionIndexRef.current, trimmed)
@@ -1416,7 +1426,7 @@ export default function Game({
 
     const trimmed = value.trim()
     lastFieldsRef.current = { ...lastFieldsRef.current, [key]: trimmed }
-    answeredQuestionRef.current = questionsRef.current[currentQuestionIndexRef.current]
+    answeredQuestionRef.current = currentQuestionKey()
     answerSyncRef.current.sent += 1
     setAnswerAckPending(true)
     submitFields(roomCode ?? null, currentQuestionIndexRef.current, { [key]: trimmed })
@@ -1628,6 +1638,7 @@ export default function Game({
                 players={gamePlayers.filter((p) => !p.isAnimator)}
                 foundIds={speed.isSpeed ? speed.foundPlayerIds : [...correctPlayers]}
                 answeredIds={speed.isSpeed ? undefined : [...answeredPlayers]}
+                validated={Object.keys(validatedAnswers).length > 0}
                 paused={control.pause !== null}
                 onPause={control.pauseGame}
                 onResume={control.resumeGame}

@@ -23,6 +23,7 @@ export default function AnimatorPanel({
   players,
   foundIds,
   answeredIds,
+  validated = false,
   paused,
   onPause,
   onResume,
@@ -44,6 +45,8 @@ export default function AnimatorPanel({
   foundIds: string[]
   /** Classique : qui a répondu, faute de savoir qui a trouvé avant la révélation */
   answeredIds?: string[]
+  /** Le serveur a jugé l'extrait : avant, personne n'a encore raté */
+  validated?: boolean
   paused: boolean
   onPause: () => void
   onResume: () => void
@@ -128,7 +131,7 @@ export default function AnimatorPanel({
                     <Check size={14} aria-hidden="true" />a trouvé
                   </>
                 ) : (
-                  (isRevealPhase && 'raté') ||
+                  (validated && 'raté') ||
                   (answered.has(player.id) ? 'a répondu' : 'cherche encore')
                 )}
               </span>

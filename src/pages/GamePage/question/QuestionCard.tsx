@@ -550,7 +550,7 @@ export default function QuestionCard({
                   <div
                     className={gameStyles.onScreen}
                     role="status"
-                    data-reveal={isRevealPhase || undefined}
+                    data-reveal={showResult || undefined}
                   >
                     <Tv size={40} aria-hidden="true" />
                     <p>Le son est sur l’écran du salon.</p>

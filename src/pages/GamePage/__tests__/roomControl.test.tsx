@@ -115,7 +115,14 @@ describe('AnimatorPanel (DR-10)', () => {
     )
     expect(screen.getByText(/2 sur 3 ont répondu/)).toBeTruthy()
     expect(states()).toEqual(['Léaa répondu', 'Toma répondu', 'Zoécherche encore'])
-    rerender(<AnimatorPanel {...base} answer={null} isRevealPhase answeredIds={['a', 'b']} />)
+    // Chrono fini ici, verdict du serveur pas encore reçu : personne n'a encore raté
+    rerender(
+      <AnimatorPanel {...base} answer={null} isRevealPhase foundIds={[]} answeredIds={['a', 'b']} />
+    )
+    expect(states()).toEqual(['Léaa répondu', 'Toma répondu', 'Zoécherche encore'])
+    rerender(
+      <AnimatorPanel {...base} answer={null} isRevealPhase validated answeredIds={['a', 'b']} />
+    )
     expect(states()).toEqual(['Léaa trouvé', 'Tomraté', 'Zoératé'])
   })
 
