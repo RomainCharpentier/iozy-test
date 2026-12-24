@@ -862,6 +862,23 @@ export default function Game({
       resendReadyIfLoaded()
     }
 
+    // Le serveur ignore une réponse reçue avant le départ du chrono, en pause, ou émise
+    // pendant une coupure (elle part avant room:rejoin) : on la renvoie au départ, à la
+    // reprise et à la reconnexion, tant que la question n'est pas validée.
+    const resendAnswer = () => {
+      if (phaseRef.current !== 'guess') return
+      if (validatedQuestionIndexRef.current === currentQuestionIndexRef.current) return
+      const hasFields = Object.keys(lastFieldsRef.current).length > 0
+      if (lastAnswerRef.current === null && !hasFields) return
+      answerSyncRef.current = {
+        sent: (lastAnswerRef.current !== null ? 1 : 0) + (hasFields ? 1 : 0),
+        acked: 0,
+      }
+      setAnswerAckPending(true)
+      if (lastAnswerRef.current !== null) submitAnswer(roomCode, lastAnswerRef.current)
+      if (hasFields) submitFields(roomCode, lastFieldsRef.current)
+    }
+
     const handleGameGo = ({ durationMs }: { durationMs: number }) => {
       // Ne pas réinitialiser showScore si la partie est terminée
       if (gameEndedRef.current) {
@@ -869,6 +886,7 @@ export default function Game({
       }
 
       gameDurationMsRef.current = durationMs
+      resendAnswer()
 
       // Démarrer immédiatement (pas de synchronisation complexe)
       setWaitingForGo(false)
@@ -1061,6 +1079,9 @@ export default function Game({
         return
       }
 
+      // Retardataire (la salle est partie sans game:go pour lui) ou reprise après une pause
+      resendAnswer()
+
       if (phaseRef.current === 'guess' && phaseStartTimeRef.current !== null) {
         // Chrono déjà lancé (resynchronisation après coupure) : le réaligner sur le serveur
         phaseStartTimeRef.current = deadline - durationMs
@@ -1237,26 +1258,13 @@ export default function Game({
     }
     socket.on('game:answer-stored', handleAnswerStored)
 
-    // Reconnexion : les messages émis pendant la coupure partent avant room:rejoin et le
-    // serveur les ignore (joueur retrouvé par socketId). On renvoie donc la réponse en cours
-    // tant que la question n'est pas validée.
     const handleRejoined = () => {
       joinFallbackSent = false
       // Un « Rejouer » parti pendant la coupure a pu se perdre : le bouton refonctionne
       restartPendingRef.current = false
       setConnectionLost(false)
       resendReadyIfLoaded()
-      if (phaseRef.current !== 'guess') return
-      if (validatedQuestionIndexRef.current === currentQuestionIndexRef.current) return
-      const hasFields = Object.keys(lastFieldsRef.current).length > 0
-      if (lastAnswerRef.current === null && !hasFields) return
-      answerSyncRef.current = {
-        sent: (lastAnswerRef.current !== null ? 1 : 0) + (hasFields ? 1 : 0),
-        acked: 0,
-      }
-      setAnswerAckPending(true)
-      if (lastAnswerRef.current !== null) submitAnswer(roomCode, lastAnswerRef.current)
-      if (hasFields) submitFields(roomCode, lastFieldsRef.current)
+      resendAnswer()
     }
     socket.on('room:rejoined', handleRejoined)
 

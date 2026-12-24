@@ -204,7 +204,8 @@ export function storeAnswer(room, socketId, answer, fieldAnswers = null) {
     // Enregistrer la réponse sans la valider
     // `answer` absent : seuls des champs (artiste…) sont envoyés, la réponse principale reste
     if (room.game) {
-        if (answer !== undefined) {
+        // Un renvoi identique (reconnexion, reprise après une pause) garde son palier
+        if (answer !== undefined && answer !== room.game.answers[player.id]) {
             room.game.answers[player.id] = answer;
             // Instant de la dernière modification : le palier d'une manche par paliers
             room.game.answeredAt = room.game.answeredAt || {};

@@ -446,6 +446,31 @@ describe('Réponse en ligne', () => {
     expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:0[6-8]/)
   })
 
+  // Le serveur ignore toute réponse avant le départ du chrono : elle doit repartir avec lui
+  it.each([
+    ['game:go', { durationMs: DURATION_MS }],
+    [
+      'game:sync',
+      {
+        startedAt: 0,
+        durationMs: DURATION_MS,
+        timeRemainingMs: DURATION_MS - 2000,
+        serverTime: 0,
+        questionIndex: 0,
+      },
+    ],
+  ])('réponse tapée avant le départ : renvoyée à %s', (event, payload) => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    type('Naruto')
+    advance(AUTO_SEND_DELAY_MS + 50)
+
+    fakeSocket.emitted = []
+    server(event, payload)
+    expect(answersSent()).toEqual(['Naruto'])
+  })
+
   it('thème au-dessus du cadran, indice à mi-chrono', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     server('room:rejoined')

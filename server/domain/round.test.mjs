@@ -81,6 +81,7 @@ describe('Manches spéciales (X-02)', () => {
     storeAnswer(room, 's2', 'Friends');
     room.game.startedAt = Date.now() - 15000; // troisième palier
     storeAnswer(room, 's2', 'How I met your mother');
+    storeAnswer(room, 's1', 'How I met your mother'); // renvoi identique (reconnexion, pause) : palier gardé
     const result = validateAnswers(room);
     assert.deepStrictEqual(result.roundPoints, { p1: 3, p2: 1 });
     assert.deepStrictEqual(room.players.map(p => p.score), [3, 1]);
