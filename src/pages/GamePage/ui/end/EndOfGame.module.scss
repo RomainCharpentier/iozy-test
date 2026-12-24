@@ -2,6 +2,8 @@
    côté, la soirée et les moments ; dessous, les extraits. Toute la colonne défile. */
 
 .layout {
+  /* Ancre les textes réservés aux lecteurs d'écran : sans elle, ils étirent la page sous la fin */
+  position: relative;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
