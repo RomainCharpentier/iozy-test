@@ -40,7 +40,7 @@ export default function TeamStandings({
             <span className={styles.name}>
               <span className={styles.dot} aria-hidden="true" />
               {s.team.name}
-              {s.team.id === selfTeam && <span className={styles.self}> · ton équipe</span>}
+              {s.team.id === selfTeam && <span className={styles.self}> · toi</span>}
             </span>
             {final && (
               <span className={styles.members}>{s.members.map((m) => m.name).join(', ')}</span>
