@@ -37,7 +37,7 @@ export interface TroupeRound {
 
 /**
  * Ce que fait un chibi à un instant de la manche. Pendant la devinette, jamais la
- * réponse : seulement « Trouvé ! » ou « Réponse envoyée » (même règle que le classement).
+ * réponse : seulement « Trouvé ! » ou « Répondu » (même règle que le classement).
  * Au reveal, ce qu'il a tapé (déjà diffusé par `game:answers-validated`) et son visage.
  */
 export function actorStateOf(playerId: string, round: TroupeRound): ActorState {
@@ -46,7 +46,7 @@ export function actorStateOf(playerId: string, round: TroupeRound): ActorState {
       return { pose: 'happy', bubble: 'Trouvé !', tone: 'found', points: null }
     }
     if (round.answeredPlayers.has(playerId)) {
-      return { pose: 'neutral', bubble: 'Réponse envoyée', tone: 'wait', points: null }
+      return { pose: 'neutral', bubble: 'Répondu', tone: 'wait', points: null }
     }
     return { pose: 'neutral', bubble: null, tone: 'none', points: null }
   }

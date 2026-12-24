@@ -23,7 +23,7 @@ const players: Player[] = [
 ]
 
 describe('Troupe', () => {
-  it('devinette : « Trouvé ! » sans la réponse ; classique : « Réponse envoyée »', () => {
+  it('devinette : « Trouvé ! » sans la réponse ; classique : « Répondu »', () => {
     const r = round({
       foundPlayerIds: ['lea'],
       answeredPlayers: new Set(['paul']),
@@ -34,7 +34,7 @@ describe('Troupe', () => {
       bubble: 'Trouvé !',
       tone: 'found',
     })
-    expect(actorStateOf('paul', r)).toMatchObject({ bubble: 'Réponse envoyée', tone: 'wait' })
+    expect(actorStateOf('paul', r)).toMatchObject({ bubble: 'Répondu', tone: 'wait' })
     render(<Troupe players={players} selfId="paul" questionIndex={0} {...r} />)
     expect(screen.getByTestId('troupe').textContent).not.toMatch(/Roi Lion/)
     // L'animateur ne monte pas sur scène ; soi-même, c'est « Toi »

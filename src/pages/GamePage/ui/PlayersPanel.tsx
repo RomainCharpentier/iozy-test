@@ -179,7 +179,7 @@ export default function PlayersPanel({
                     !speedRound &&
                     !isRequestingSkip &&
                     hasAnswered && (
-                      <div className={gameStyles.gameInterfacePlayerAnswer}>Réponse envoyée</div>
+                      <div className={gameStyles.gameInterfacePlayerAnswer}>Répondu</div>
                     )}
                 </div>
                 {/* Un seul format de score : « X / N » en fin de partie, le nombre de points sinon */}

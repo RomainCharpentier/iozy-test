@@ -123,6 +123,30 @@
   color: var(--text-secondary);
 }
 
+/* En pied, une seule rangée dès qu'elle tient : à deux, la vidéo devenait minuscule sur un
+   petit écran (256 × 144 en 800 × 600 à six joueurs) */
+@mixin one-row {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 6.25rem);
+
+  .bubble {
+    max-width: calc(100% + 0.5rem);
+  }
+}
+
+@container (min-width: 30rem) {
+  .troupe[data-size='normal']:not([data-heads]):has(> :nth-child(4)):not(:has(> :nth-child(7))) {
+    @include one-row;
+  }
+}
+
+@container (min-width: 40rem) {
+  .troupe[data-size='normal']:not([data-heads]):has(> :nth-child(7)) {
+    @include one-row;
+  }
+}
+
 /* Colonne large (`.questionCard`) : cinq à huit en pied sur une rangée, douze têtes sur deux.
    auto-fit compte les colonnes sur leur largeur maximale. */
 @container (min-width: 56rem) {
