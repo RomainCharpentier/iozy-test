@@ -622,7 +622,7 @@ export default function VideoImportPage() {
     setImportProgress({ current: 0, total: videosToImport.length })
 
     try {
-      const newQuestions: Question[] = []
+      const imported = new Set<string>()
 
       for (let i = 0; i < videosToImport.length; i++) {
         const video = videosToImport[i]
@@ -645,7 +645,8 @@ export default function VideoImportPage() {
             ...(video.duration ? { duration: video.duration } : {}),
             ...(video.still ? { still: true } : {}),
           }
-          newQuestions.push(await QuestionService.addQuestion(newQuestion))
+          await QuestionService.addQuestion(newQuestion)
+          imported.add(video.videoUrl)
         } catch (error) {
           console.error(`Error importing video ${video.title}:`, error)
           // 409 à l'ajout : la vidéo est déjà dans la banque (le serveur dit laquelle)
@@ -657,8 +658,13 @@ export default function VideoImportPage() {
         }
       }
 
-      toast.success(`${newQuestions.length} question(s) importée(s)`)
-      navigate('/editeur', { state: { imported: newQuestions.length } })
+      if (imported.size > 0) toast.success(`${imported.size} question(s) importée(s)`)
+      // Un échec garde la page : la saisie de ce qui n'est pas passé resterait perdue
+      if (videosToImport.some((v) => !imported.has(v.videoUrl))) {
+        setVideos((prev) => prev.filter((v) => !imported.has(v.videoUrl)))
+        return
+      }
+      navigate('/editeur', { state: { imported: imported.size } })
     } catch (error) {
       console.error('Error importing videos:', error)
       const errorMessage =

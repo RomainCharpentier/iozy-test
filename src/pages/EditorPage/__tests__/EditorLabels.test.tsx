@@ -13,10 +13,18 @@ const { getPlaylistVideos } = vi.hoisted(() => ({
 
 vi.mock('@/services/categoryService', () => ({
   loadCategories: vi.fn().mockResolvedValue([{ id: 'anime', name: 'Anime', emoji: '📺' }]),
+  createCategory: vi.fn(),
+  deleteCategory: vi.fn(),
+  updateCategory: vi.fn().mockResolvedValue({}),
 }))
 
 vi.mock('@/services/questionService', () => ({
-  QuestionService: { getAllQuestions: vi.fn(), saveQuestions: vi.fn() },
+  QuestionService: {
+    getAllQuestions: vi.fn(),
+    saveQuestions: vi.fn(),
+    addQuestion: vi.fn(),
+    isConflict: () => false,
+  },
 }))
 
 vi.mock('@/utils/youtube', () => ({
@@ -38,6 +46,7 @@ vi.mock('sonner', () => ({
 
 import VideoImportPage from '@/pages/EditorPage/VideoImportPage'
 import QuestionEditor from '@/pages/EditorPage/QuestionEditor'
+import CategoryManager from '@/pages/EditorPage/CategoryManager'
 
 const question: Question = {
   id: 'a',
@@ -127,6 +136,50 @@ describe("Libellés de l'éditeur", () => {
         expect.objectContaining({ id: 'a', answer: 'Réponse A', startTime: 30, endTime: 95 })
       )
     )
+  })
+
+  it('import interrompu : ce qui a échoué reste à l’écran, réponse comprise', async () => {
+    const { QuestionService } = await import('@/services/questionService')
+    vi.mocked(QuestionService.addQuestion)
+      .mockResolvedValueOnce(question)
+      .mockRejectedValueOnce(new Error('réseau coupé'))
+    const video = (n: string) => ({
+      videoId: n,
+      videoUrl: `https://example.com/${n}`,
+      title: `Générique ${n}`,
+      thumbnailUrl: '',
+    })
+    getPlaylistVideos.mockResolvedValue([video('v1'), video('v2')])
+    render(
+      <MemoryRouter>
+        <VideoImportPage />
+        <LocationProbe />
+      </MemoryRouter>
+    )
+    fireEvent.change(screen.getByLabelText("Lien d'une vidéo ou d'une playlist"), {
+      target: { value: 'https://example.com/playlist' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Charger' }))
+    const answers = await screen.findAllByLabelText('Réponse')
+    fireEvent.change(answers[0], { target: { value: 'Un' } })
+    fireEvent.change(answers[1], { target: { value: 'Deux' } })
+    fireEvent.click(screen.getByRole('button', { name: /Anime/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^(Importer|Ajouter)/ }))
+    await vi.waitFor(() => expect(screen.getAllByLabelText(/^(Titre|Réponse)/)).toHaveLength(1))
+    expect((screen.getByLabelText(/^(Titre|Réponse)/) as HTMLInputElement).value).toBe('Deux')
+    expect(screen.getByTestId('probe').textContent).toBe('/')
+  })
+
+  it('renommer un thème garde son identifiant : ses extraits ne bougent pas', async () => {
+    const service = await import('@/services/categoryService')
+    render(<CategoryManager onCategoriesChange={vi.fn()} />)
+    fireEvent.click(await screen.findByRole('button', { name: /Modifier/ }))
+    fireEvent.change(screen.getByDisplayValue('Anime'), { target: { value: 'Dessins' } })
+    fireEvent.submit(screen.getByDisplayValue('Dessins').closest('form') as HTMLFormElement)
+    await vi.waitFor(() =>
+      expect(service.updateCategory).toHaveBeenCalledWith('anime', { name: 'Dessins', emoji: '📺' })
+    )
+    expect(service.createCategory).not.toHaveBeenCalled()
   })
 
   it('dans la liste, « Modifier » mène à la page de modification de la question', async () => {

@@ -4,7 +4,7 @@
  */
 import { vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import type { Question } from '@/types'
 
 vi.mock('@/services/categoryService', () => ({
@@ -85,4 +85,17 @@ describe("Liens à réparer dans l'éditeur", () => {
     expect(screen.getByText(/3 questions/)).toBeTruthy()
     expect(within(document.body).getByText('Réponse a3')).toBeTruthy()
   })
+})
+
+it('deux plages d’une même vidéo : « Modifier » ouvre la bonne', async () => {
+  const Probe = () => <p data-testid="probe">{useLocation().search}</p>
+  const twin = (id: string) => ({ ...q(id), mediaUrl: 'https://example.com/meme-video' })
+  render(
+    <MemoryRouter>
+      <QuestionEditor questions={[twin('b1'), twin('b2')]} />
+      <Probe />
+    </MemoryRouter>
+  )
+  fireEvent.click((await screen.findAllByTitle('Modifier'))[1])
+  expect(screen.getByTestId('probe').textContent).toBe('?edit=b2')
 })

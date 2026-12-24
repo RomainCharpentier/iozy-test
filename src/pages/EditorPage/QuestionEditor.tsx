@@ -368,9 +368,7 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
                       const questionId = question.id || question.mediaUrl
                       // Trouver l'index réel dans filteredQuestions pour handleEdit/handleDelete
                       const realIndex = filteredQuestions.findIndex(
-                        (q) =>
-                          (q.id && question.id && q.id === question.id) ||
-                          q.mediaUrl === question.mediaUrl
+                        (q) => questionKey(q) === questionKey(question)
                       )
                       const metadata = questionMetadata[question.mediaUrl]
                       const thumbnailUrl =

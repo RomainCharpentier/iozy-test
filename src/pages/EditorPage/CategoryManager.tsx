@@ -28,7 +28,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
   const [editingId, setEditingId] = useState<string | null>(null)
   const [iconSearch, setIconSearch] = useState('')
   const [emojiCategory, setEmojiCategory] = useState<string>('all')
-  const [originalCategoryName, setOriginalCategoryName] = useState<string>('')
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean
     title?: string
@@ -133,71 +132,18 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
     }
 
     try {
-      const originalCategory = categories.find((c) => c.id === editingId)
-      if (!originalCategory) {
-        toast.error('Catégorie introuvable')
+      // L'identifiant reste : les extraits, les succès et les parties enregistrées y tiennent
+      const sameName = (c: CategoryInfo) => c.name.toLowerCase() === data.name.toLowerCase()
+      if (categories.some((c) => c.id !== editingId && sameName(c))) {
+        toast.error(`« ${data.name} » existe déjà. Choisis un autre nom.`)
         return
       }
-
-      const nameChanged = originalCategoryName !== data.name
-
-      if (nameChanged) {
-        const newId = generateIdFromName(data.name)
-        if (!newId) {
-          toast.error('Impossible de générer un ID valide à partir du nom')
-          return
-        }
-
-        const existingCategoryWithNewId = categories.find(
-          (c) => c.id === newId && c.id !== editingId
-        )
-        if (existingCategoryWithNewId) {
-          toast.error(`Une catégorie avec l'ID "${newId}" existe déjà. Choisis un autre nom.`)
-          return
-        }
-
-        const allQuestions = await QuestionService.getAllQuestions()
-        const questionsToUpdate = allQuestions.filter((q) => {
-          const questionCategories = Array.isArray(q.category) ? q.category : [q.category]
-          return questionCategories.includes(editingId)
-        })
-
-        if (questionsToUpdate.length > 0) {
-          for (const question of questionsToUpdate) {
-            const oldCategories = Array.isArray(question.category)
-              ? question.category
-              : [question.category]
-            const newCategories = oldCategories.map((cat) => (cat === editingId ? newId : cat))
-            const updatedQuestion = {
-              ...question,
-              category: newCategories.length === 1 ? newCategories[0] : newCategories,
-            }
-
-            const questionId = question.id || question.mediaUrl
-            await QuestionService.deleteQuestion(questionId, editingId)
-            await QuestionService.addQuestion(updatedQuestion)
-          }
-        }
-
-        await createCategory({
-          id: newId,
-          name: data.name,
-          emoji: data.emoji,
-        })
-
-        await deleteCategory(editingId)
-      } else {
-        await updateCategory(editingId, {
-          name: data.name,
-          emoji: data.emoji,
-        })
-      }
+      await updateCategory(editingId, { name: data.name, emoji: data.emoji })
 
       await loadCategoriesList()
       onCategoriesChange()
       reset()
       setEditingId(null)
-      setOriginalCategoryName('')
       toast.success('Catégorie mise à jour avec succès')
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
@@ -249,7 +195,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
 
   const handleEdit = (category: CategoryInfo) => {
     setEditingId(category.id)
-    setOriginalCategoryName(category.name)
     setShowAddForm(false)
     reset({
       name: category.name,
@@ -263,7 +208,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
     setEmojiCategory('all')
     setEditingId(null)
     setShowAddForm(false)
-    setOriginalCategoryName('')
   }
 
   // Validation personnalisée pour l'unicité du nom
@@ -277,16 +221,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
 
     if (existingCategory) {
       setValue('name', watchedName, { shouldValidate: true })
-    }
-
-    if (editingId) {
-      const generatedId = generateIdFromName(watchedName)
-      if (generatedId && generatedId !== editingId) {
-        const existingCategoryWithNewId = categories.find((c) => c.id === generatedId)
-        if (existingCategoryWithNewId) {
-          setValue('name', watchedName, { shouldValidate: true })
-        }
-      }
     }
   }, [watchedName, categories, showAddForm, editingId, setValue])
 
