@@ -9,16 +9,19 @@ import type { RoomPause } from '@/pages/GamePage/useRoomControl'
  */
 export default function PauseOverlay({
   pause,
+  screenConnected = false,
   isHost,
   onResume,
   onContinueWithoutScreen,
 }: {
   pause: RoomPause
+  /** La télé est revenue : on peut reprendre avec elle */
+  screenConnected?: boolean
   isHost: boolean
   onResume: () => void
   onContinueWithoutScreen: () => void
 }) {
-  const screenLost = pause.reason === 'screen-lost'
+  const screenLost = pause.reason === 'screen-lost' && !screenConnected
   return (
     <div
       className={styles.scrim}
@@ -36,18 +39,14 @@ export default function PauseOverlay({
         {!isHost && <p className={styles.detail}>En attente de l’hôte…</p>}
         {isHost && (
           <div className={styles.actions}>
-            {screenLost && (
-              <button
-                type="button"
-                className={`${ds.btn} ${ds.btnSecondary}`}
-                onClick={onContinueWithoutScreen}
-              >
-                Continuer sans écran
-              </button>
-            )}
-            <button type="button" className={`${ds.btn} ${ds.btnPrimary}`} onClick={onResume}>
+            {/* Le serveur refuse de reprendre tant que la télé manque */}
+            <button
+              type="button"
+              className={`${ds.btn} ${ds.btnPrimary}`}
+              onClick={screenLost ? onContinueWithoutScreen : onResume}
+            >
               <Play size={16} aria-hidden="true" />
-              Reprendre
+              {screenLost ? 'Continuer sans écran' : 'Reprendre'}
             </button>
           </div>
         )}

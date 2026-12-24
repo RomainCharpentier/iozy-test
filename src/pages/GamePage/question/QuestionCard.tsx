@@ -99,6 +99,8 @@ export interface RestoredAnswer {
   questionIndex: number
   text: string
   fields: Record<string, string>
+  /** Donnée à ce moment du chrono (ms) : sa valeur en manche par paliers */
+  atMs?: number
 }
 
 /** Ce que le serveur révèle des champs d'une question, et le résultat du joueur local */
@@ -299,9 +301,14 @@ export default function QuestionCard({
 
   // Une seule fois par réponse rendue : effacée ensuite par le joueur, elle ne revient pas
   const restoredMain = restoredAnswer?.text
+  const restoredAtMs = restoredAnswer?.atMs
   useEffect(() => {
     if (!restoredMain) return
     setUserAnswer(restoredMain)
+    if (variant === 'steps' && restoredAtMs !== undefined) {
+      const { worth } = stepState(restoredAtMs / 1000, roundSeconds)
+      answerWorthRef.current = { id: question.id, worth }
+    }
     autoSend.submit(restoredMain)
   }, [restoredMain, autoSend.submit])
 

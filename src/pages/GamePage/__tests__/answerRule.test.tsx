@@ -331,6 +331,26 @@ describe('Réponse en ligne', () => {
     })
   })
 
+  it('par paliers : rechargée, la réponse garde la valeur du palier où elle a été donnée', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    const questions = publicQuestions.map((q) => ({ ...q, variant: 'steps' }))
+    server('game:start', { questions, questionIndex: 0, players })
+    server('game:sync', {
+      startedAt: Date.now() - 15000,
+      durationMs: DURATION_MS,
+      timeRemainingMs: DURATION_MS - 15000,
+      serverTime: Date.now(),
+      questionIndex: 0,
+    })
+    server('game:my-answer', { questionIndex: 0, text: 'Naruto', fields: {}, atMs: 2000 })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(200)
+    expect(screen.getByTestId('answer-worth').textContent).toContain('3')
+  })
+
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     // Séquence de game:get-state pour une question déjà validée

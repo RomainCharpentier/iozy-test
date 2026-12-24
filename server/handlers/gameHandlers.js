@@ -93,7 +93,8 @@ export function syncPlayerToGame(socket, room) {
   const text = room.game.answers?.[player?.id] ?? '';
   const fields = room.game.fieldAnswers?.[player?.id] ?? {};
   if (!isSpeedRound(room) && !room.game.validatedAnswers?._validated && (text || Object.keys(fields).length > 0)) {
-    socket.emit('game:my-answer', { questionIndex: room.game.questionIndex, text, fields });
+    const atMs = room.game.answeredAt?.[player?.id];
+    socket.emit('game:my-answer', { questionIndex: room.game.questionIndex, text, fields, atMs });
   }
 }
 

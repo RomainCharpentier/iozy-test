@@ -1699,6 +1699,7 @@ export default function Game({
         {control.pause && !showScore && (
           <PauseOverlay
             pause={control.pause}
+            screenConnected={control.screenConnected}
             isHost={isHost}
             onResume={control.resumeGame}
             onContinueWithoutScreen={control.continueWithoutScreen}

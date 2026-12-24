@@ -164,7 +164,9 @@ describe('Pause (F-05)', () => {
 
     paul.emit('game:get-state', { roomCode })
     const mine = await paul.waitFor('game:my-answer')
-    assert.deepStrictEqual(mine, { questionIndex: 0, text: 'Le Roi Lion', fields: {} })
+    const { atMs, ...rest } = mine
+    assert.deepStrictEqual(rest, { questionIndex: 0, text: 'Le Roi Lion', fields: {} })
+    assert.ok(atMs >= 0 && atMs < 5000, 'quand elle a été donnée : sa valeur en manche par paliers')
 
     host.emit('game:get-state', { roomCode })
     await host.waitFor('game:sync')

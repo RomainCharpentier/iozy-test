@@ -39,8 +39,26 @@ describe('PauseOverlay (F-05)', () => {
       />
     )
     expect(screen.getByText(/écran du salon s’est coupé/)).toBeTruthy()
+    // Le serveur refuse de reprendre tant que la télé n'est pas revenue
+    expect(screen.queryByRole('button', { name: 'Reprendre' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Continuer sans écran' }))
     expect(onContinue).toHaveBeenCalled()
+  })
+
+  it('écran revenu : reprendre avec lui', () => {
+    const onResume = vi.fn()
+    render(
+      <PauseOverlay
+        pause={{ reason: 'screen-lost' }}
+        screenConnected
+        isHost
+        onResume={onResume}
+        onContinueWithoutScreen={vi.fn()}
+      />
+    )
+    expect(screen.queryByText(/s’est coupé/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Reprendre' }))
+    expect(onResume).toHaveBeenCalled()
   })
 })
 
