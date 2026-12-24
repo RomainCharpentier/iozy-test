@@ -185,6 +185,7 @@
 
 .eveningLink {
   align-self: flex-start;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -433,12 +434,12 @@
     display: block;
   }
 
-  .row {
+  .table .row {
     display: grid;
     grid-template-columns: 5.5rem minmax(0, 1fr);
     column-gap: 0.75rem;
     row-gap: 0.25rem;
-    padding: 0.75rem 0;
+    padding: 0.75rem;
     border-top: 1px solid var(--iozy-line);
   }
 
