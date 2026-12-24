@@ -1669,6 +1669,7 @@ export default function Game({
         <QuitGameDialog
           isOpen={showQuitConfirm}
           isHost={isHost}
+          alone={gamePlayers.length === 1}
           isGameEnded={showScore}
           onLeaveRoom={leaveRoom}
           onEndGame={onEndGame}

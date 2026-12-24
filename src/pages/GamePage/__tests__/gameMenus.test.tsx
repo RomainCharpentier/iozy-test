@@ -78,6 +78,7 @@ function TopBarWithQuit({
       <QuitGameDialog
         isOpen={open}
         isHost={isHost}
+        alone={false}
         isGameEnded={false}
         onLeaveRoom={onLeaveRoom}
         onEndGame={onEndGame}
@@ -400,10 +401,11 @@ describe('Confirmation de sortie', () => {
   })
 
   it('texte du message selon le rôle', () => {
-    expect(getQuitConfirmMessage(false)).toBe("Tu ne pourras revenir qu'avec le lien du salon.")
-    expect(getQuitConfirmMessage(true)).toBe(
+    expect(getQuitConfirmMessage(false, false)).toBe("Tu ne pourras revenir qu'avec le lien du salon.")
+    expect(getQuitConfirmMessage(true, false)).toBe(
       "Tu ne pourras revenir qu'avec le lien du salon. L'hôte sera transmis à un autre joueur."
     )
+    expect(getQuitConfirmMessage(true, true)).toBe('Le salon se ferme avec toi.')
   })
 })
 
