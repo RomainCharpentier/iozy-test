@@ -4,7 +4,7 @@
  */
 import { test, describe, before, after, beforeEach } from 'node:test'
 import assert from 'node:assert'
-import { startServer, createRoom, joinRoom, pairScreen, startGame, sleep, CLASSIC } from './socketTestKit.mjs'
+import { startServer, createRoom, joinRoom, pairScreen, startGame, sleep, CLASSIC, SPEED } from './socketTestKit.mjs'
 
 describe('Pause (F-05)', () => {
   let server
@@ -125,6 +125,19 @@ describe('Pause (F-05)', () => {
     const result = await paul.waitFor('game:guess-result')
     assert.strictEqual(result.correct, true)
     assert.ok(result.atMs < 700, `atMs = ${result.atMs} : le temps de pause n’est pas compté`)
+  })
+
+  test('le dernier qui cherchait part pendant la pause : révélation dès la reprise', async () => {
+    const { host, paul, roomCode } = await playing({ rules: SPEED })
+    host.emit('game:guess', { roomCode, text: 'Le Roi Lion' })
+    host.emit('game:guess', { roomCode, text: 'Elton John', field: 'artist' })
+    await sleep(50)
+    host.emit('game:pause', { roomCode })
+    await host.waitFor('game:paused')
+    paul.emit('room:leave', { roomCode })
+    await sleep(50)
+    host.emit('game:resume', { roomCode })
+    await host.waitFor('game:reveal', () => true, 1000)
   })
 
   test('pause avant le « go » : au resume, le départ repart normalement', async () => {

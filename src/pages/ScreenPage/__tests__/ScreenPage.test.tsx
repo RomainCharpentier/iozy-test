@@ -76,6 +76,13 @@ describe('la page de la télé', () => {
     expect(screen.getByText('1 sur 2 a trouvé')).toBeTruthy()
   })
 
+  it('le vainqueur quitte le salon : le podium ne change pas', () => {
+    play('classic')
+    receive('game:end', { players: [player('Léa', 5), player('Karim', 2)] })
+    receive('room:state', { phase: 'finished', players: [player('Karim', 2)] })
+    expect(screen.getAllByText('Léa').length).toBeGreaterThan(0)
+  })
+
   it('égalité en tête : les deux premiers sont 1ers, personne sur la marche à zéro point', () => {
     play('classic')
     receive('game:end', { players: [player('Léa', 5), player('Karim', 5), player('Zoé', 0)] })

@@ -543,6 +543,8 @@ export function resumeGame(io, roomCode, room) {
     if (maybeStartQuestion(io, roomCode, room)) return true;
   }
   broadcastRoomState(io, roomCode, room);
+  // Le dernier qui cherchait a pu partir pendant la pause
+  maybeEndGuessPhase(io, roomCode, room);
   return true;
 }
 

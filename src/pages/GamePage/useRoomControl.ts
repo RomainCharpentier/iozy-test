@@ -29,6 +29,7 @@ interface PublicPlayer {
 }
 
 interface RoomStatePayload {
+  phase?: string
   players?: PublicPlayer[]
   screen?: { connected: boolean } | null
   pause?: RoomPause | null
@@ -56,14 +57,18 @@ export function useRoomControl({
     const socket = getSocket()
     if (!socket || !roomCode) return
 
+    // Écran de fin : équipes et scores restent ceux de la partie jusqu'à la suivante
+    let ended = false
+
     const handleRoomState = (state: RoomStatePayload) => {
+      if (state.phase === 'playing') ended = false
       if (state.screen !== undefined) setScreen(state.screen ?? null)
       if (state.pause !== undefined) setPause(state.pause ?? null)
       if (state.settings) {
-        setTeams(state.settings.teams ?? 0)
+        if (!ended) setTeams(state.settings.teams ?? 0)
         setLateJoin(state.settings.lateJoin !== false)
       }
-      if (state.teamScores !== undefined) setTeamScores(state.teamScores ?? null)
+      if (state.teamScores !== undefined && !ended) setTeamScores(state.teamScores ?? null)
       const me = state.players?.find((p) => p.id === playerId)
       // Le serveur pose isAnimator (au réglage et au départ de chaque partie) : un hôte qui
       // reprend la main en cours de partie reste joueur, même si « J'anime » était réglé
@@ -78,6 +83,7 @@ export function useRoomControl({
       if (payload?.teamScores) setTeamScores(payload.teamScores)
     }
     const handleGameEnd = (payload: { teams?: { id: string; score: number }[] }) => {
+      ended = true
       if (Array.isArray(payload?.teams)) {
         setTeamScores(Object.fromEntries(payload.teams.map((t) => [t.id, t.score])))
       }

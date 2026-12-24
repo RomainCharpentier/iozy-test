@@ -104,6 +104,8 @@ export function useScreenSession() {
 
   useEffect(() => {
     const socket = connectSocket()
+    // Podium affiché : joueurs, équipes et scores restent ceux de la partie jusqu'à la suivante
+    let ended = false
 
     const applyRoomState = (state: {
       players?: ScreenPlayer[]
@@ -112,12 +114,13 @@ export function useScreenSession() {
       settings?: { teams?: number; rules?: { mode?: string } }
       teamScores?: Record<string, number> | null
     }) => {
-      if (state.players) setPlayers(state.players)
-      if (state.settings) {
+      if (state.phase === 'playing') ended = false
+      if (state.players && !ended) setPlayers(state.players)
+      if (state.settings && !ended) {
         setTeams(state.settings.teams ?? 0)
         setIsSpeed(state.settings.rules?.mode === 'speed')
       }
-      if (state.teamScores !== undefined) setTeamScores(state.teamScores ?? null)
+      if (state.teamScores !== undefined && !ended) setTeamScores(state.teamScores ?? null)
       if (state.pause !== undefined) setPaused(state.pause?.reason ?? null)
       if (state.phase === 'waiting') setStage((s) => (s === 'end' ? s : 'lobby'))
     }
@@ -152,6 +155,7 @@ export function useScreenSession() {
         )
       }
       pairing.current = null
+      ended = false
       setRoomCode(null)
       setStage('code')
       setRound(EMPTY_ROUND)
@@ -169,6 +173,7 @@ export function useScreenSession() {
       questionIndex?: number
     }) => {
       readySentFor.current = null
+      ended = false
       setStage('game')
       setRound({
         ...EMPTY_ROUND,
@@ -273,6 +278,7 @@ export function useScreenSession() {
       if (Array.isArray(payload.teams)) {
         setTeamScores(Object.fromEntries(payload.teams.map((t) => [t.id, t.score])))
       }
+      ended = true
       setStage('end')
     }
 
