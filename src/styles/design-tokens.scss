@@ -10,9 +10,16 @@
    Thèmes : le clair est posé sur :root et le sombre sur `.dark-theme` ;
    settingsService pose `.dark-theme` / `.light-theme` sur <html>, et index.html
    part en `dark-theme` (le défaut de l'app) pour ne pas voir le clair avant le
-   premier script. */
+   premier script.
 
-:root {
+   Un alias se calcule là où il est déclaré : les couleurs sont donc redéclarées sur
+   `.dark-theme` et `[data-theme='dark']`, sinon une scène de nuit (podium, invitation)
+   garderait l'encre du thème clair. Les tailles restent sur :root seul, que les
+   réglages (settings.scss) surchargent. */
+
+:root,
+.dark-theme,
+[data-theme='dark'] {
   /* ---- Alias de la charte ---- */
   --color-primary: var(--iozy-accent);
   --color-primary-light: var(--iozy-accent-text);
@@ -58,6 +65,19 @@
   --focus-ring: 0 0 0 2px var(--iozy-accent);
 
   --hover-brightness: var(--iozy-hover-brightness);
+
+  --shadow-sm: var(--iozy-shadow-sm);
+  --shadow-md: var(--iozy-shadow-md);
+  --shadow-lg: var(--iozy-shadow-lg);
+  --shadow-accent: var(--iozy-shadow-accent);
+  /* « Glow » historique = l'ombre d'accent de la charte : une ombre, pas un halo. */
+  --shadow-glow: var(--shadow-accent);
+
+  /* Fin du « dégradé » de fond du body = le fond : la charte est mate. */
+  --gradient-end: var(--iozy-bg);
+}
+
+:root {
   --control-height: var(--iozy-control-height);
 
   --font-family-display: var(--iozy-font-display);
@@ -72,16 +92,6 @@
   --radius-xl: var(--iozy-radius-card-lg);
   --radius-2xl: var(--iozy-radius-sheet);
   --radius-full: var(--iozy-radius-pill);
-
-  --shadow-sm: var(--iozy-shadow-sm);
-  --shadow-md: var(--iozy-shadow-md);
-  --shadow-lg: var(--iozy-shadow-lg);
-  --shadow-accent: var(--iozy-shadow-accent);
-  /* « Glow » historique = l'ombre d'accent de la charte : une ombre, pas un halo. */
-  --shadow-glow: var(--shadow-accent);
-
-  /* Fin du « dégradé » de fond du body = le fond : la charte est mate. */
-  --gradient-end: var(--iozy-bg);
 
   /* ---- Propre à l'app ---- */
   --space-0: 0;
@@ -172,7 +182,8 @@
   --shadow-glow-lg: 0 12px 28px rgba(194, 26, 94, 0.3);
 }
 
-.dark-theme {
+.dark-theme,
+[data-theme='dark'] {
   --color-primary-dark: #e0337a;
   --color-secondary-dark: #c21a5e;
   --color-success-dark: #2b7a36;
@@ -188,7 +199,9 @@
 
 /* Alias historiques courts : les composants lisent ces noms. Ne pas leur
    donner de valeur en dur, ils suivent les tokens ci-dessus dans les deux thèmes. */
-:root {
+:root,
+.dark-theme,
+[data-theme='dark'] {
   --primary-color: var(--color-primary);
   --primary-dark: var(--color-primary-dark);
   --secondary-color: var(--color-secondary);
@@ -212,6 +225,9 @@
   --warning: var(--color-warning);
   --error: var(--color-error);
   --error-dark: var(--color-error-dark);
+}
+
+:root {
   --spacing-xs: var(--space-2);
   --spacing-sm: var(--space-3);
   --spacing-md: var(--space-4);
