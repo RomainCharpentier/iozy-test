@@ -1584,7 +1584,8 @@ export default function Game({
           score={displayScore}
           inviteLink={inviteLink}
           muted={mediaMuted}
-          onToggleMute={toggleMediaMuted}
+          // Le son sort de la télé : rien à régler ici
+          onToggleMute={control.screenConnected ? undefined : toggleMediaMuted}
           onQuit={() => setShowQuitConfirm(true)}
           isGameEnded={showScore}
           onPause={isHost && !control.isAnimator && !control.pause ? control.pauseGame : undefined}

@@ -41,6 +41,19 @@
   list-style: none;
 }
 
+// Téléphone : deux par ligne, la manche remonte
+@media (max-width: 767px) {
+  .block:not(.final) .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .block:not(.final) .row {
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    padding: var(--space-1) var(--space-2);
+  }
+}
+
 // Le ton de l'équipe ne colore que le repère ; le texte reste en encre
 .row {
   display: grid;

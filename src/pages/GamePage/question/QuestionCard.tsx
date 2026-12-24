@@ -547,7 +547,11 @@ export default function QuestionCard({
                 className={`${gameStyles.mediaStage} ${isVideoReveal || veil !== undefined ? gameStyles.mediaStageVideo : ''} ${isRevealPhase ? gameStyles.mediaStageReveal : ''}`}
               >
                 {mediaOnScreen ? (
-                  <div className={gameStyles.onScreen} role="status">
+                  <div
+                    className={gameStyles.onScreen}
+                    role="status"
+                    data-reveal={isRevealPhase || undefined}
+                  >
                     <Tv size={40} aria-hidden="true" />
                     <p>Le son est sur l’écran du salon.</p>
                   </div>

@@ -1431,6 +1431,11 @@
   color: var(--text-secondary);
   text-align: center;
 
+  // La réponse se pose dessus
+  &[data-reveal] {
+    visibility: hidden;
+  }
+
   p {
     margin: 0;
     font-size: var(--font-size-lg);
