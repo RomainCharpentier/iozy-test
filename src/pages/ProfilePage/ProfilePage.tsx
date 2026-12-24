@@ -3,9 +3,10 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Gem, LogIn, Pencil, Sparkles, Undo2, UserPlus } from 'lucide-react'
+import { CloudOff, Gem, LogIn, Pencil, Sparkles, Undo2, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
 import BackLink from '@/components/common/BackLink'
+import EmptyState from '@/components/common/EmptyState'
 import EveningsPage from '@/pages/EveningsPage/EveningsPage'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
 import { settingsService } from '@/services/settingsService'
@@ -228,6 +229,8 @@ export default function ProfilePage() {
   const account = useAccount()
   const { update } = useAccountActions()
   const [progress, setProgress] = useState<AccountProgress | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [trial, setTrial] = useState<Trial | null>(null)
   const [pack, setPack] = useState<PackPiece[] | null>(null)
   const [busy, setBusy] = useState(false)
@@ -240,17 +243,20 @@ export default function ProfilePage() {
       return
     }
     let alive = true
+    setFailed(false)
     loadProgress()
       .then((next) => {
         if (alive) setProgress(next)
       })
       .catch(() => {
-        if (alive) setProgress(null)
+        if (!alive) return
+        setProgress(null)
+        setFailed(true)
       })
     return () => {
       alive = false
     }
-  }, [account])
+  }, [account, attempt])
 
   useEffect(() => {
     document.title = 'Profil · IozyTest'
@@ -436,6 +442,20 @@ export default function ProfilePage() {
               <AccountForm />
               <RecentGames />
             </>
+          ) : failed ? (
+            <EmptyState
+              icon={CloudOff}
+              title="Ta progression ne répond pas"
+              action={
+                <button
+                  type="button"
+                  className={`${ds.btn} ${ds.btnSecondary}`}
+                  onClick={() => setAttempt((n) => n + 1)}
+                >
+                  Réessayer
+                </button>
+              }
+            />
           ) : !progress || !wornChibi ? (
             <Loading />
           ) : view === 'cabine' ? (

@@ -507,6 +507,20 @@ describe('Profil : la cabine', () => {
     await waitFor(() => expect(screen.queryByTestId('pack-opening')).toBeNull())
   })
 
+  it('progression illisible : « Réessayer » la relit, au lieu de charger sans fin', async () => {
+    let down = true
+    serve(PROGRESS, (url) =>
+      down && url.endsWith('/api/account/progress') ? reply(500, { error: 'panne' }) : undefined
+    )
+    await renderProfile()
+    const retry = await screen.findByRole('button', { name: 'Réessayer' })
+    down = false
+    fireEvent.click(retry)
+    expect(await screen.findByRole('button', { name: /Personnaliser/ })).toBeTruthy()
+    await waitFor(() => expect(screen.queryByText('Chargement…')).toBeNull())
+    expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
+  })
+
   it('aucun paquet : ni bouton « Paquets » sur la carte, ni « Ouvrir » grisé', async () => {
     serve({ ...PROGRESS, packs: { earned: 1, opened: 1, available: 0 } })
     await renderProfile()
