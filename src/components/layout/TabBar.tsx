@@ -11,7 +11,7 @@ export default function TabBar() {
   const { pathname } = useLocation()
   const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
   return (
-    <nav className={`iozy-verre iozy-onglets ${styles.tabBar}`} aria-label="Navigation principale">
+    <nav className={`iozy-verre iozy-verre--fort iozy-onglets ${styles.tabBar}`} aria-label="Navigation principale">
       {navItems.map(({ to, label, icon: Icone, activeWhen }) => {
         const actif = activeWhen(pathname)
         return (
