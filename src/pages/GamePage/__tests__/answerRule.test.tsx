@@ -390,6 +390,21 @@ describe('Réponse en ligne', () => {
     expect(row?.textContent).toBe('Autreraté')
   })
 
+  it('écran de fin : le vainqueur qui part garde sa première place', () => {
+    vi.useFakeTimers()
+    startOnlineGame()
+    const final = [
+      { ...players[0], score: 1 },
+      { ...players[1], score: 3 },
+    ]
+    server('game:end', { players: final })
+    act(() => void vi.advanceTimersByTime(300))
+    server('room:state', { phase: 'finished', players: [{ ...final[0], isHost: true }] })
+    expect(screen.getAllByText(/Autre/).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/Tu l.emportes/)).toBeNull()
+    vi.useRealTimers()
+  })
+
   it('joueur : une arrivée ne lui dit pas qui a déjà répondu', () => {
     startOnlineGame()
     server('room:state', {

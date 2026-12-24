@@ -726,7 +726,13 @@ export default function Game({
       }
     }) => {
       if (state.players?.length) {
-        setGamePlayers(state.players)
+        const current = state.players
+        // Écran de fin : le classement reste celui de la partie, même si quelqu'un part ou arrive
+        setGamePlayers((prev) =>
+          gameEndedRef.current && state.phase !== 'playing' && prev.length
+            ? prev.map((p) => ({ ...p, isHost: current.some((c) => c.id === p.id && c.isHost) }))
+            : current
+        )
         const myPlayer = state.players.find((p: Player) => p.id === playerId)
         setIsHost(myPlayer?.isHost || false)
         myNameRef.current = pickPlayerName(myPlayer?.name, myNameRef.current)
