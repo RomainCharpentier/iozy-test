@@ -13,6 +13,10 @@ import {
 // Un seul état pour toute l'app : l'accueil et le salon voient les mêmes préférences
 let state: GamePrefs = EMPTY_PREFS
 let loadedFor: string | null = null
+// Vrai une fois la lecture réussie : avant, enregistrer effacerait ce qu'on n'a pas lu
+let ready = false
+let lastWrite = 0
+let writes: Promise<unknown> = Promise.resolve()
 const listeners = new Set<() => void>()
 const set = (next: GamePrefs) => {
   state = next
@@ -26,7 +30,23 @@ const subscribe = (listener: () => void) => {
 /** Oublie les préférences chargées : la prochaine lecture repart du stockage (tests) */
 export function forgetPrefs() {
   loadedFor = null
+  ready = false
   set(EMPTY_PREFS)
+}
+
+function load(owner: string, signedIn: boolean) {
+  loadedFor = owner
+  ready = false
+  set(EMPTY_PREFS)
+  loadPrefs(signedIn)
+    .then((prefs) => {
+      if (loadedFor !== owner) return
+      ready = true
+      set(prefs)
+    })
+    .catch(() => {
+      if (loadedFor === owner) loadedFor = null
+    })
 }
 
 /** Thèmes préférés et types de partie enregistrés, du compte ou de l'appareil */
@@ -36,30 +56,35 @@ export function usePrefs() {
   const owner = account ? `compte:${account.pseudo}` : 'appareil'
 
   useEffect(() => {
-    if (loadedFor === owner) return
-    loadedFor = owner
-    set(EMPTY_PREFS)
-    loadPrefs(signedIn)
-      .then((prefs) => loadedFor === owner && set(prefs))
-      .catch(() => {
-        loadedFor = null
-      })
+    if (loadedFor !== owner) load(owner, signedIn)
   }, [owner, signedIn])
 
   const prefs = useSyncExternalStore(subscribe, () => state)
 
   const change = useCallback(
     (update: (prefs: GamePrefs) => GamePrefs) => {
+      if (!ready) {
+        if (loadedFor !== owner) load(owner, signedIn)
+        toast.error('Pas enregistré : tes préférences ne sont pas encore lues. Réessaie.')
+        return
+      }
       const before = state
-      set(update(state))
-      savePrefs(state, signedIn)
-        .then(set)
+      const next = update(state)
+      set(next)
+      const write = ++lastWrite
+      // L'une après l'autre ; seule la réponse à la dernière compte
+      const isLast = () => write === lastWrite && loadedFor === owner
+      writes = writes
+        .then(() => savePrefs(next, signedIn))
+        .then((saved) => {
+          if (isLast()) set(saved)
+        })
         .catch(() => {
-          set(before)
+          if (isLast()) set(before)
           toast.error('Pas enregistré : le serveur ne répond pas.')
         })
     },
-    [signedIn]
+    [owner, signedIn]
   )
 
   const toggleFavorite = useCallback(

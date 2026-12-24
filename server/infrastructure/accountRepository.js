@@ -89,7 +89,8 @@ export function updateAccount(id, { pseudo, avatar, look, role, passwordHash, fr
       next.pseudoKey = pseudoKey;
     }
     if (avatar !== undefined) next.avatar = avatar;
-    if (look !== undefined) next.look = look;
+    // Une fonction calcule le look depuis la version à jour (deux pièces portées à la suite)
+    if (look !== undefined) next.look = typeof look === 'function' ? look(next) : look;
     // 'admin' ou 'editeur' gardés ; null ou 'joueur' retirent le rôle
     if (role === 'admin' || role === 'editeur') next.role = role;
     else if (role !== undefined) delete next.role;

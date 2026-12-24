@@ -1,0 +1,79 @@
+/**
+ * Compte et préférences : le socket suit la connexion (le serveur lit le cookie à la poignée
+ * de main), et une préférence cliquée n'écrase jamais celles qu'on n'a pas pu lire.
+ */
+import { act, renderHook, waitFor } from '@testing-library/react'
+import { beforeEach, expect, it, vi } from 'vitest'
+import type { ReactNode } from 'react'
+
+const mocks = vi.hoisted(() => ({
+  reconnectSocket: vi.fn(),
+  prefs: vi.fn(),
+  savePrefs: vi.fn(),
+  account: null as null | { pseudo: string; avatar: string; createdAt: string },
+}))
+vi.mock('@/utils/socket', () => ({ reconnectSocket: mocks.reconnectSocket }))
+vi.mock('sonner', () => ({ toast: { error: vi.fn() } }))
+vi.mock('@/api/account', async (original) => ({
+  ...(await original<object>()),
+  accountApi: {
+    me: async () => ({ account: mocks.account }),
+    login: async () => ({ account: LEA }),
+    logout: async () => ({}),
+    prefs: mocks.prefs,
+    savePrefs: mocks.savePrefs,
+  },
+}))
+
+import { AccountProvider, useAccount, useAccountActions } from '@/lib/account/GameAccount'
+import { forgetPrefs, usePrefs } from '@/lib/account/usePrefs'
+
+const LEA = { pseudo: 'Léa', avatar: '🎸', createdAt: 'x' }
+const SAVED = { favoriteThemes: ['films'], gameTypes: [] }
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <AccountProvider>{children}</AccountProvider>
+)
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  localStorage.clear()
+  forgetPrefs()
+  mocks.account = null
+})
+
+it('se connecter ou se déconnecter renoue le socket', async () => {
+  const { result } = renderHook(() => ({ me: useAccount(), ...useAccountActions() }), { wrapper })
+  await waitFor(() => expect(result.current).not.toBeNull())
+  await act(async () => void (await result.current.login('Léa', 'motdepasse')))
+  expect(mocks.reconnectSocket).toHaveBeenCalledTimes(1)
+  await act(async () => void (await result.current.logout()))
+  expect(mocks.reconnectSocket).toHaveBeenCalledTimes(2)
+})
+
+it('préférences pas lues : un clic n’enregistre rien, puis les relit', async () => {
+  mocks.account = LEA
+  mocks.prefs.mockRejectedValueOnce(new Error('panne')).mockResolvedValue(SAVED)
+  const { result } = renderHook(() => usePrefs(), { wrapper })
+  await waitFor(() => expect(mocks.prefs).toHaveBeenCalledTimes(1))
+  await act(async () => result.current.toggleFavorite('jeux'))
+  expect(mocks.savePrefs).not.toHaveBeenCalled()
+  await waitFor(() => expect(result.current.prefs.favoriteThemes).toEqual(['films']))
+})
+
+it('deux clics rapides : la première réponse n’efface pas le second', async () => {
+  mocks.account = LEA
+  mocks.prefs.mockResolvedValue(SAVED)
+  const answers: (() => void)[] = []
+  mocks.savePrefs.mockImplementation((p) => new Promise((ok) => answers.push(() => ok(p))))
+  const { result } = renderHook(() => usePrefs(), { wrapper })
+  await waitFor(() => expect(result.current.prefs.favoriteThemes).toEqual(['films']))
+  await act(async () => result.current.toggleFavorite('jeux'))
+  await act(async () => result.current.toggleFavorite('disney'))
+  await act(async () => answers[0]())
+  expect(result.current.prefs.favoriteThemes).toEqual(['films', 'jeux', 'disney'])
+  await act(async () => answers[1]())
+  expect(mocks.savePrefs).toHaveBeenLastCalledWith({
+    favoriteThemes: ['films', 'jeux', 'disney'],
+    gameTypes: [],
+  })
+})

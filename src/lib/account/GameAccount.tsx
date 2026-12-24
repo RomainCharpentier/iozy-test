@@ -4,6 +4,7 @@ import { settingsService } from '@/services/settingsService'
 import * as accountService from '@/services/accountService'
 import type { AccountChange, GameAccount } from '@/services/accountService'
 import { isAvatarChoice } from '@/utils/playerAvatar'
+import { reconnectSocket } from '@/utils/socket'
 
 /**
  * Le compte du jeu : un compte par app, rien de commun avec IozyCore. Le serveur pose
@@ -80,14 +81,23 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return next
   }, [])
 
+  const signIn = useCallback(
+    (next: GameAccount) => {
+      reconnectSocket()
+      return enter(next)
+    },
+    [enter]
+  )
+
   const value = useMemo<AccountContextValue>(
     () => ({
       account: account ?? null,
       signup: async (pseudo, password, avatar) =>
-        enter(await accountService.signup(pseudo, password, avatar)),
-      login: async (pseudo, password) => enter(await accountService.login(pseudo, password)),
+        signIn(await accountService.signup(pseudo, password, avatar)),
+      login: async (pseudo, password) => signIn(await accountService.login(pseudo, password)),
       logout: async () => {
         await accountService.logout()
+        reconnectSocket()
         dropAccountName()
         setAccount(null)
       },
@@ -97,7 +107,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         if (lookup.status === 'account') enter(lookup.account)
       },
     }),
-    [account, enter]
+    [account, enter, signIn]
   )
 
   if (account === undefined) return null

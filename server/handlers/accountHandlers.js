@@ -220,7 +220,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     if (body.look !== undefined) {
       const checked = checkLook(body.look, account.look, progress);
       if (checked.error) return res.status(400).json({ error: checked.error, field: 'look' });
-      change.look = checked.look;
+      change.look = current => checkLook(body.look, current.look, progress).look ?? current.look;
     }
     try {
       const next = await updateAccount(account.id, change, now());

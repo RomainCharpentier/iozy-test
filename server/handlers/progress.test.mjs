@@ -98,6 +98,23 @@ describe('Progression en fin de partie', () => {
   })
 })
 
+test('déconnecté de son compte, le joueur revient au salon sans lui : plus de gain', async () => {
+  const account = await createAccount({ pseudo: 'Mia', passwordHash: 'scrypt$x$y', avatar: '🦊' })
+  const { token } = await createSession(account.id)
+  const before = await server.connect({ extraHeaders: { cookie: `${SESSION_COOKIE}=${token}` } })
+  before.emit('room:create', { playerId: 'id-Mia', playerName: 'Mia', categories: ['pop'] })
+  const { roomCode, sessionToken } = await before.waitFor('room:created')
+  const player = server.roomRepository.get(roomCode).players[0]
+  await before.waitFor('room:state', s => s.players[0].level !== null)
+  assert.strictEqual(player.accountId, account.id)
+  before.close()
+  const after = await server.connect()
+  after.emit('room:rejoin', { roomCode, playerId: 'id-Mia', sessionToken })
+  await after.waitFor('room:rejoined')
+  assert.strictEqual(player.accountId, undefined)
+  assert.strictEqual(player.accountKey, undefined)
+})
+
 describe('Personnage d’un invité', () => {
   test('sans compte : aucun personnage diffusé (avatar « Invité »), même s’il en envoie un', async () => {
     const host = await server.connect()

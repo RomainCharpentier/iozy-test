@@ -116,6 +116,14 @@ describe('Comptes du jeu', () => {
     assert.deepStrictEqual([back.status, back.body.account.pseudo], [200, 'Léa B'])
   })
 
+  test('deux pièces portées à la suite : aucune ne se perd', async () => {
+    const me = client(app.url)
+    await me.call('POST', '/test/api/account/signup', { pseudo: 'admin', password: 'motdepasse1' })
+    await Promise.all([{ bg: 'rose' }, { frame: 'or' }].map(look => me.call('PATCH', '/test/api/account/me', { look })))
+    const { look } = (await me.call('GET', '/test/api/account/me')).body.account
+    assert.deepStrictEqual([look.bg, look.frame], ['rose', 'or'])
+  })
+
   test('écritures en JSON seulement ; trop d’échecs → 429', async () => {
     const me = client(app.url)
     assert.strictEqual((await me.call('POST', '/test/api/account/signup', { pseudo: 'Max', password: 'motdepasse1' }, { json: false })).status, 415)

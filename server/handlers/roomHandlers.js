@@ -150,6 +150,11 @@ export function setupRoomHandlers(socket, io) {
       // Sans compte : l'avatar « Invité », le même pour tous, dessiné par le client
       player.look = null;
       player.level = null;
+      // Déconnecté de son compte entre-temps. Avec un cookie, la lecture est encore en cours
+      if (!cookie) {
+        delete player.accountKey;
+        delete player.accountId;
+      }
     }
     // Un personnage à débloquer n'est porté que par un compte qui l'a
     if (!isBaseAllowed(player.avatar, account?.progress ?? emptyProgress()) && isGatedBase(player.avatar)) {
