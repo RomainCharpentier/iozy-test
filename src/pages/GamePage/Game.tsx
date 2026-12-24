@@ -727,9 +727,11 @@ export default function Game({
     }) => {
       if (state.players?.length) {
         const current = state.players
-        // Écran de fin : le classement reste celui de la partie, même si quelqu'un part ou arrive
+        // Écran de fin : le classement reste celui de la partie, même si quelqu'un part ou arrive.
+        // Lu ici, pas dans le setter : React peut l'appeler plus tard, la partie marquée finie.
+        const frozen = gameEndedRef.current && state.phase !== 'playing'
         setGamePlayers((prev) =>
-          gameEndedRef.current && state.phase !== 'playing' && prev.length
+          frozen && prev.length
             ? prev.map((p) => ({ ...p, isHost: current.some((c) => c.id === p.id && c.isHost) }))
             : current
         )

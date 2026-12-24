@@ -405,6 +405,19 @@ describe('Réponse en ligne', () => {
     vi.useRealTimers()
   })
 
+  it('coupé pendant la fin de partie : le podium prend les derniers scores', () => {
+    startOnlineGame()
+    server('room:state', {
+      phase: 'finished',
+      settings: { rules: { mode: 'classic' } },
+      players: [
+        { ...players[0], score: 1 },
+        { ...players[1], score: 7 },
+      ],
+    })
+    expect(screen.getAllByText('7').length).toBeGreaterThan(0)
+  })
+
   it('joueur : une arrivée ne lui dit pas qui a déjà répondu', () => {
     startOnlineGame()
     server('room:state', {
