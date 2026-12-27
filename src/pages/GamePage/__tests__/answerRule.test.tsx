@@ -248,6 +248,11 @@ describe('Réponse en ligne', () => {
       .map((e) => e.event)
       .filter((e) => e === 'game:answer' || e === 'game:skip-vote')
     expect(relevant).toEqual(['game:answer', 'game:skip-vote'])
+    expect(fakeSocket.emitted.find((e) => e.event === 'game:skip-vote')?.payload).toEqual({
+      roomCode: ROOM,
+      questionIndex: 0,
+      phase: 'guess',
+    })
     expect(answersSent()).toEqual(['Naruto'])
 
     // Après le vote, le guess continue : la réponse reste modifiable

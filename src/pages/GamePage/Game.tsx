@@ -1431,7 +1431,12 @@ export default function Game({
     if (roomCode) {
       const socket = getSocket()
       if (socket) {
-        socket.emit('game:skip-vote', { roomCode })
+        const questionIndex = currentQuestionIndexRef.current
+        socket.emit('game:skip-vote', {
+          roomCode,
+          questionIndex,
+          phase: validatedQuestionIndexRef.current === questionIndex ? 'reveal' : 'guess',
+        })
       }
     }
   }, [roomCode, waitingForGo, skipVotes])

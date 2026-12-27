@@ -147,6 +147,22 @@ describe('Départ de l\'hôte, attente du chargement et votes avant le « go »'
     assert.ok(!io._getRoomEvents(CODE).some(e => e.event === 'game:skip-vote-updated'))
   })
 
+  test('« Passer » cliqué quand la réponse tombe : la révélation n\'est pas sautée', () => {
+    host._trigger('game:start', { roomCode: CODE, questions: QUESTIONS, defaultTimeLimit: 20 })
+    host._trigger('game:ready', { roomCode: CODE })
+    guest._trigger('game:ready', { roomCode: CODE })
+    host._trigger('game:reveal-now', { roomCode: CODE })
+    const vote = extra => host._trigger('game:skip-vote', { roomCode: CODE, questionIndex: 0, ...extra })
+
+    vote({ phase: 'guess' })
+    assert.strictEqual(roomRepository.get(CODE).game.questionIndex, 0)
+    vote({ phase: 'reveal', questionIndex: 1 })
+    assert.strictEqual(roomRepository.get(CODE).game.questionIndex, 0)
+    // Le vrai « Suivant » passe toujours
+    vote({ phase: 'reveal' })
+    assert.strictEqual(roomRepository.get(CODE).game.questionIndex, 1)
+  })
+
   test('pendant la transition vers la question 2, un skip ne compte pas la question deux fois', (t) => {
     t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() })
     const bothReady = () => {

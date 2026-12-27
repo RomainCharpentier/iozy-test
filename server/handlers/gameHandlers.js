@@ -920,7 +920,7 @@ export function setupGameHandlers(socket, io) {
     io.to(roomCode).emit('game:chat', { playerId: player.id, text: message });
   }));
 
-  socket.on('game:skip-vote', withPayload(socket, 'game:skip-vote', ({ roomCode }) => {
+  socket.on('game:skip-vote', withPayload(socket, 'game:skip-vote', ({ roomCode, questionIndex, phase }) => {
     if (!isValidRoomCode(roomCode)) {
       sendInvalidPayload(socket);
       return;
@@ -935,6 +935,11 @@ export function setupGameHandlers(socket, io) {
     if (room.gameState !== 'playing' || room.pause) {
       return;
     }
+    // « Passer » parti juste avant la révélation : arrivé après, il vaudrait « Suivant »
+    // et sauterait la réponse (même chose d'un extrait à l'autre)
+    const currentPhase = room.game?.validatedAnswers?._validated === true ? 'reveal' : 'guess';
+    if (questionIndex !== undefined && questionIndex !== room.game?.questionIndex) return;
+    if (phase !== undefined && phase !== currentPhase) return;
 
     const player = findPlayerBySocketId(room, socket.id);
     // L'animateur ne vote pas (DR-10)
