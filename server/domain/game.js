@@ -26,6 +26,7 @@ export const QUESTION_TRANSITION_MS = 3000;
 function resetGameMemory(room) {
     room.roundHistory = [];
     room.lastRecap = null;
+    room.finalPlayers = null;
     room.players.forEach(player => {
         player.score = 0;
     });

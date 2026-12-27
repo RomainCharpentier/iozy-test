@@ -690,6 +690,7 @@ export default function Game({
     const handleRoomState = (state: {
       phase?: string
       players?: Player[]
+      finalPlayers?: Player[] | null
       questions?: Question[]
       game?: {
         step?: string
@@ -710,11 +711,14 @@ export default function Game({
         // Écran de fin : le classement reste celui de la partie, même si quelqu'un part ou arrive.
         // Lu ici, pas dans le setter : React peut l'appeler plus tard, la partie marquée finie.
         const frozen = gameEndedRef.current && state.phase !== 'playing'
-        setGamePlayers((prev) =>
-          frozen && prev.length
-            ? prev.map((p) => ({ ...p, isHost: current.some((c) => c.id === p.id && c.isHost) }))
+        // Rechargé sur l'écran de fin : `finalPlayers` garde aussi ceux qui sont partis
+        const final = state.phase === 'finished' ? state.finalPlayers : null
+        setGamePlayers((prev) => {
+          const ranked = final?.length ? final : frozen ? prev : []
+          return ranked.length
+            ? ranked.map((p) => ({ ...p, isHost: current.some((c) => c.id === p.id && c.isHost) }))
             : current
-        )
+        })
         const myPlayer = state.players.find((p: Player) => p.id === playerId)
         setIsHost(myPlayer?.isHost || false)
         myNameRef.current = pickPlayerName(myPlayer?.name, myNameRef.current)

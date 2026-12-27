@@ -423,6 +423,19 @@ describe('Réponse en ligne', () => {
     expect(screen.getAllByText('7').length).toBeGreaterThan(0)
   })
 
+  it('écran de fin rechargé : le vainqueur parti reste sur le podium', () => {
+    startOnlineGame()
+    server('room:state', {
+      phase: 'finished',
+      players: [{ ...players[0], score: 1, isHost: true }],
+      finalPlayers: [
+        { ...players[1], score: 7 },
+        { ...players[0], score: 1 },
+      ],
+    })
+    expect(screen.getAllByText('7').length).toBeGreaterThan(0)
+  })
+
   it('joueur : une arrivée ne lui dit pas qui a déjà répondu', () => {
     startOnlineGame()
     server('room:state', {

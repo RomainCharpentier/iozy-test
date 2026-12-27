@@ -317,9 +317,10 @@ export function advanceQuestion(io, roomCode, room) {
     // Mémoire (phase 7) : l'id de la soirée existe avant game:end, l'écriture suit
     rememberFinishedGame(result.room);
     awardProgress(io, result.room, result.teams || []);
+    room.finalPlayers = toPublicPlayers(result.players);
     broadcastRoomState(io, roomCode, result.room);
     io.to(roomCode).emit('game:end', {
-      players: toPublicPlayers(result.players),
+      players: room.finalPlayers,
       // Ce que la partie laisse : les extraits (A-04) et la soirée (N-07)
       recap: result.room.lastRecap,
       evening: getPublicEvening(result.room),

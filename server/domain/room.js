@@ -593,6 +593,8 @@ export function getRoomState(room) {
     evening: getPublicEvening(room),
     // Après la partie : récapitulatif (A-04), pour qui recharge
     recap: room.gameState === 'finished' ? room.lastRecap ?? null : null,
+    // Le classement de la partie, entier même si quelqu'un est parti depuis
+    finalPlayers: room.gameState === 'finished' ? room.finalPlayers ?? null : null,
     questions: toPublicQuestions(room.questions), // Questions sans les réponses
     updatedAt: room.updatedAt
   };

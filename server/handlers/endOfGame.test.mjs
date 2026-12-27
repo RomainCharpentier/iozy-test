@@ -108,6 +108,19 @@ describe('Fin de partie (A-04, N-07)', () => {
     assert.deepStrictEqual(getRoomState(room).recap, end.recap)
   })
 
+  test('le classement final reste entier après un départ, pour qui recharge', (t) => {
+    const room = playGame(t)
+    const end = io._events('game:end').at(-1)
+    host._trigger('room:leave', { roomCode: CODE })
+    const state = getRoomState(room)
+    assert.deepStrictEqual(state.players.map(p => p.id), ['paul'])
+    assert.deepStrictEqual(state.finalPlayers, end.players)
+    assert.deepStrictEqual(state.finalPlayers.map(p => p.id), ['host', 'paul'])
+    // Une nouvelle partie l'oublie
+    paul._trigger('game:start', { roomCode: CODE, questions: QUESTIONS, defaultTimeLimit: 20, rules: SPEED })
+    assert.strictEqual(getRoomState(roomRepository.get(CODE)).finalPlayers, null)
+  })
+
   test('classement de la soirée : points cumulés et victoires sur deux parties', (t) => {
     playGame(t)
     let evening = io._events('game:end').at(-1).evening
