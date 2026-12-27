@@ -66,6 +66,44 @@ const EMPTY_ROUND: ScreenRound = {
   validatedAnswers: {},
 }
 
+/** L'extrait en cours dans `room:state` ; la réponse n'y est qu'une fois révélée */
+interface RoomGame {
+  questionIndex: number
+  answeredPlayers?: string[]
+  foundPlayers?: string[]
+  correctAnswer?: string
+  acceptedAnswers?: string[]
+  correctFields?: Record<string, string>
+  playerAnswers?: Record<string, string>
+  validatedAnswers?: Record<string, boolean>
+  roundPoints?: Record<string, number>
+  foundAt?: Record<string, number>
+}
+
+/** Rend à la télé ce qu'une coupure lui a fait manquer sur l'extrait en cours */
+function catchUp(round: ScreenRound, game: RoomGame): ScreenRound {
+  if (game.questionIndex !== round.questionIndex) return round
+  const seen = {
+    ...round,
+    answeredIds: game.answeredPlayers ?? round.answeredIds,
+    foundIds: [...new Set([...round.foundIds, ...(game.foundPlayers ?? [])])],
+  }
+  if (game.correctAnswer === undefined) return seen
+  const validated = game.validatedAnswers ?? {}
+  const winners = Object.keys(validated).filter((id) => id !== '_validated' && validated[id])
+  return {
+    ...seen,
+    foundIds: [...new Set([...seen.foundIds, ...winners])],
+    revealedAnswer: game.correctAnswer,
+    acceptedAnswers: game.acceptedAnswers ?? [],
+    correctFields: game.correctFields ?? {},
+    playerAnswers: game.playerAnswers ?? round.playerAnswers,
+    validatedAnswers: validated,
+    roundPoints: game.roundPoints ?? round.roundPoints,
+    foundAt: game.foundAt ?? round.foundAt,
+  }
+}
+
 /** Temps restant affiché (secondes entières, arrondi au-dessus) */
 export function secondsLeft(round: Pick<ScreenRound, 'deadline' | 'frozenMs'>, now: number) {
   if (round.frozenMs !== null) return Math.ceil(round.frozenMs / 1000)
@@ -116,6 +154,7 @@ export function useScreenSession() {
       pause?: { reason: string } | null
       settings?: { teams?: number; rules?: { mode?: string } }
       teamScores?: Record<string, number> | null
+      game?: RoomGame | null
     }) => {
       if (state.phase === 'playing') ended = false
       if (state.players && !ended) setPlayers(state.players)
@@ -125,6 +164,8 @@ export function useScreenSession() {
       }
       if (state.teamScores !== undefined && !ended) setTeamScores(state.teamScores ?? null)
       if (state.pause !== undefined) setPaused(state.pause?.reason ?? null)
+      const game = state.phase === 'playing' ? state.game : null
+      if (game) setRound((r) => catchUp(r, game))
       if (state.phase === 'waiting') setStage((s) => (s === 'end' ? s : 'lobby'))
     }
 
@@ -190,14 +231,21 @@ export function useScreenSession() {
       const remaining = payload.startedAt + payload.durationMs - payload.serverTime
       setRound((r) => ({ ...r, waitingForGo: false, deadline: Date.now() + remaining }))
     }
-    const onSync = (payload: { timeRemainingMs: number; questionIndex?: number }) => {
-      setRound((r) =>
-        payload.questionIndex !== undefined && payload.questionIndex !== r.questionIndex
-          ? r
-          : r.isReveal
-            ? r
-            : { ...r, waitingForGo: false, deadline: Date.now() + payload.timeRemainingMs }
-      )
+    const onSync = (payload: {
+      timeRemainingMs: number
+      questionIndex?: number
+      phase?: 'guess' | 'reveal'
+      revealRemainingMs?: number
+    }) => {
+      setRound((r) => {
+        if (payload.questionIndex !== undefined && payload.questionIndex !== r.questionIndex) {
+          return r
+        }
+        const isReveal = payload.phase === 'reveal'
+        if (r.isReveal && !isReveal) return r
+        const remainingMs = isReveal ? (payload.revealRemainingMs ?? 0) : payload.timeRemainingMs
+        return { ...r, waitingForGo: false, isReveal, deadline: Date.now() + remainingMs }
+      })
     }
     const onReveal = (payload: {
       durationMs?: number

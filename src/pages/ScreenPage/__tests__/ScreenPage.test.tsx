@@ -95,6 +95,49 @@ describe('la page de la télé', () => {
     expect(screen.queryByTestId('screen-credits')).toBeNull()
   })
 
+  it('reconnectée pendant la révélation, la télé remontre la réponse', () => {
+    play('classic')
+    // Ordre du serveur après screen:rejoin : l'extrait, le chrono, puis l'état du salon
+    receive('game:start', {
+      questionIndex: 0,
+      questions: [
+        { id: '1', type: 'video', mediaUrl: 'https://youtu.be/aaaaaaaaaaa', category: 'films' },
+      ],
+    })
+    receive('game:sync', {
+      questionIndex: 0,
+      timeRemainingMs: 0,
+      phase: 'reveal',
+      revealRemainingMs: 5000,
+    })
+    receive('room:state', {
+      phase: 'playing',
+      players: [player('Léa', 1), player('Karim')],
+      game: {
+        questionIndex: 0,
+        correctAnswer: 'Naruto',
+        acceptedAnswers: [],
+        correctFields: { song: 'No Boy, No Cry' },
+        validatedAnswers: { _validated: true, Léa: true, Karim: false },
+        playerAnswers: { Léa: 'naruto', Karim: 'Bleach' },
+        answeredPlayers: ['Léa', 'Karim'],
+        foundPlayers: [],
+      },
+    })
+    expect(screen.getByTestId('screen-credits').textContent).toBe('Chanson No Boy, No Cry')
+    expect(screen.getAllByText('Naruto').length).toBeGreaterThan(0)
+    expect(screen.queryByText(/a répondu/)).toBeNull()
+  })
+
+  it('reconnectée pendant la devinette, la télé sait encore qui a répondu', () => {
+    play('classic')
+    receive('room:state', {
+      phase: 'playing',
+      game: { questionIndex: 0, answeredPlayers: ['Léa'], foundPlayers: [] },
+    })
+    expect(screen.getByText('1 sur 2 a répondu')).toBeTruthy()
+  })
+
   it('le vainqueur quitte le salon : le podium ne change pas', () => {
     play('classic')
     receive('game:end', { players: [player('Léa', 5), player('Karim', 2)] })
