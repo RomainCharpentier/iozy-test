@@ -79,7 +79,7 @@ export default function ChatPanel({
           onChange={(e) => setDraft(e.target.value)}
           maxLength={CHAT_MAX_LENGTH}
           disabled={!open}
-          placeholder={open ? 'Écris un message…' : 'Le chat rouvre à la réponse'}
+          placeholder={open ? 'Ton message…' : 'Chat fermé'}
           aria-label="Ton message"
           autoComplete="off"
           enterKeyHint="send"

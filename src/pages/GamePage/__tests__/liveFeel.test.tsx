@@ -99,7 +99,7 @@ describe('Chat', () => {
     render(<ChatPanel messages={[]} nameOf={nameOf} onSend={() => true} open={false} />)
     const input = screen.getByLabelText('Ton message') as HTMLInputElement
     expect(input.disabled).toBe(true)
-    expect(input.placeholder).toBe('Le chat rouvre à la réponse')
+    expect(input.placeholder).toBe('Chat fermé')
     expect(screen.getByRole('button', { name: 'Envoyer' })).toHaveProperty('disabled', true)
   })
 })
