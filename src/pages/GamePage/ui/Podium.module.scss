@@ -76,7 +76,8 @@
 .step {
   --marche: min(120px, 14vh);
   --avatar: 4.75rem;
-  --chiffre: 3.5rem;
+  /* Bornés par la largeur : quatre chiffres tiennent sur une marche étroite */
+  --chiffre: min(3.5rem, 6vw);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -89,7 +90,7 @@
   order: 2;
   --marche: min(170px, 20vh);
   --avatar: 6rem;
-  --chiffre: 5rem;
+  --chiffre: min(5rem, 6.5vw);
 }
 
 .step[data-rank='2'] {
@@ -165,7 +166,7 @@
 }
 
 .stepName {
-  max-width: 12rem;
+  max-width: min(12rem, 100%);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -185,8 +186,9 @@
   justify-content: center;
   gap: 0.125rem;
   width: 100%;
-  height: var(--marche);
-  min-height: 4.5rem;
+  /* Un minimum : sur un écran bas, la marche grandit avec son texte au lieu de le couper */
+  min-height: var(--marche);
+  padding: 0.25rem 0 0.5rem;
   border-radius: 22px 22px 0 0;
 }
 
@@ -504,7 +506,7 @@
   }
 
   .block {
-    min-height: 0;
+    padding: 0;
   }
 
   .unit {
