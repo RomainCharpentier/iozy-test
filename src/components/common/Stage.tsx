@@ -50,7 +50,13 @@ export function StageChibi({ look, pose = 'happy' }: { look?: PlayerLook | null;
 }
 
 /** Les joueurs d'un salon côte à côte sur la scène ; au-delà de 6, les premiers et « +n » */
-export function StageCast({ looks }: { looks: { id: string; look?: PlayerLook | null }[] }) {
+export function StageCast({
+  looks,
+  pose = 'happy',
+}: {
+  looks: { id: string; look?: PlayerLook | null }[]
+  pose?: Pose
+}) {
   const shown = looks.slice(0, 6)
   const more = looks.length - shown.length
   return (
@@ -59,7 +65,7 @@ export function StageCast({ looks }: { looks: { id: string; look?: PlayerLook | 
         <ChibiView
           key={p.id}
           look={chibiOf(p.look)}
-          pose="happy"
+          pose={pose}
           delayMs={i * 180}
           label=""
           className={styles.castChibi}

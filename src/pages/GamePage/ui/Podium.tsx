@@ -128,7 +128,7 @@ export default function Podium({
         {steps.map(renderStep)}
       </ol>
     ) : (
-      <StageCast looks={actors.map((p) => ({ id: p.id, look: p.look }))} />
+      <StageCast looks={actors.map((p) => ({ id: p.id, look: p.look }))} pose="sad" />
     )
 
   return (
