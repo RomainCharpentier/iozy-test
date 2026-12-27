@@ -169,17 +169,7 @@ describe('YouTubePlayer - relance au reveal', () => {
     player.playVideo.mockClear()
     player.currentTime = 44 // 14 s de devinette après le départ à 30 s
 
-    // Nouveau callback fourni seulement au reveal : il doit être appelé (pas de closure figée)
-    const onRevealVideoStart = vi.fn()
-    rerender(
-      <YouTubePlayer
-        {...baseProps}
-        autoPlay
-        shouldPause={false}
-        showVideo
-        onRevealVideoStart={onRevealVideoStart}
-      />
-    )
+    rerender(<YouTubePlayer {...baseProps} autoPlay shouldPause={false} showVideo />)
     // Laisser passer d'éventuels traitements différés (l'ancien code faisait seekTo(0) après 100 ms)
     await act(() => new Promise((resolve) => setTimeout(resolve, 150)))
 
@@ -191,7 +181,6 @@ describe('YouTubePlayer - relance au reveal', () => {
     expect(player.seekTo).toHaveBeenCalledWith(30, true)
     expect(player.currentTime).toBe(30)
     expect(player.playVideo).not.toHaveBeenCalled()
-    expect(onRevealVideoStart).toHaveBeenCalledTimes(1)
     // Le chrono de devinette n'est pas relancé
     expect(onMediaStart).toHaveBeenCalledTimes(1)
   })
@@ -204,21 +193,11 @@ describe('YouTubePlayer - relance au reveal', () => {
     player.playVideo.mockClear()
     player.currentTime = 40
 
-    const onRevealVideoStart = vi.fn()
-    rerender(
-      <YouTubePlayer
-        {...baseProps}
-        autoPlay
-        shouldPause={false}
-        showVideo
-        onRevealVideoStart={onRevealVideoStart}
-      />
-    )
+    rerender(<YouTubePlayer {...baseProps} autoPlay shouldPause={false} showVideo />)
 
     expect(player.seekTo).toHaveBeenCalledWith(30, true)
     expect(player.playVideo).toHaveBeenCalledTimes(1)
     expect(player.currentTime).toBe(30)
-    expect(onRevealVideoStart).toHaveBeenCalledTimes(1)
     expect(onMediaStart).toHaveBeenCalledTimes(1)
   })
 

@@ -47,7 +47,6 @@ interface RoundScreenProps {
   onMediaReady?: () => void
   onMediaStart?: () => void
   onMediaError?: () => void
-  onRevealVideoStart?: () => void
   speed?: SpeedRound
   /** Petit chat et séries */
   live?: LiveFeel
@@ -97,7 +96,6 @@ export default function RoundScreen({
   onMediaReady,
   onMediaStart,
   onMediaError,
-  onRevealVideoStart,
   speed,
   live,
   nameOf,
@@ -118,7 +116,6 @@ export default function RoundScreen({
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
         onMediaError={onMediaError}
-        onRevealVideoStart={onRevealVideoStart}
         mediaOnScreen={mediaOnScreen}
         shouldPause={paused}
         waitingForGo={waitingForGo}

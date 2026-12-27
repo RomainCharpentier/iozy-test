@@ -44,6 +44,8 @@ import { MotionConfig } from 'motion/react'
 // Marge appliquée à l'échéance reçue par game:sync : le champ se fige un peu avant la
 // validation serveur plutôt qu'après (la dernière saisie part au gel du champ)
 const SYNC_DEADLINE_MARGIN_MS = 300
+// Révélation d'un serveur qui n'en dit pas la durée (A-05)
+const DEFAULT_REVEAL_MS = 8000
 
 interface GameProps {
   players: Player[]
@@ -93,8 +95,6 @@ export default function Game({
   }, [control.pause])
   // Durée du reveal annoncée par le serveur (A-05 : 8 s fixes)
   const [revealSeconds, setRevealSeconds] = useState<number | undefined>(undefined)
-  // Même durée, lue par handleRevealVideoStart (callback hors de l'effet socket)
-  const revealMsRef = useRef<number | null>(null)
   const [gamePlayers, setGamePlayers] = useState<Player[]>(players)
   // Petit chat et annonces de séries (« en feu »)
   const nameOfPlayer = (id: string) =>
@@ -611,26 +611,6 @@ export default function Game({
     }
   }
 
-  const handleRevealVideoStart = useCallback(() => {
-    const now = Date.now()
-    phaseStartTimeRef.current = now
-    revealStartTimeRef.current = now
-
-    const currentQuestion = gameQuestions[currentQuestionIndex]
-    // La durée annoncée par le serveur (8 s) ; à défaut, le chrono de la question
-    const revealDurationMs =
-      revealMsRef.current ?? GameService.validateTimeLimit(currentQuestion?.timeLimit) * 1000
-
-    // Mettre à jour la durée pour le timer reveal
-    gameDurationMsRef.current = revealDurationMs
-
-    // Initialiser le temps restant avec la durée complète de reveal
-    setTimeRemaining(revealDurationMs / 1000)
-
-    // S'assurer que isRevealPhase est true pour que le timer utilise la logique reveal
-    setIsRevealPhase(true)
-  }, [gameQuestions, currentQuestionIndex])
-
   useEffect(() => {
     if (!roomCode) return
 
@@ -1090,18 +1070,60 @@ export default function Game({
       }
     }
 
+    // Compte à rebours de la révélation : le serveur seul en donne la durée et le reste
+    const startRevealTimer = (remainingMs: number, totalMs: number) => {
+      clearTimerInterval()
+      const startedAt = Date.now() - (totalMs - remainingMs)
+      phaseStartTimeRef.current = startedAt
+      revealStartTimeRef.current = startedAt
+      gameDurationMsRef.current = totalMs
+      setRevealSeconds(totalMs / 1000)
+      setTimeRemaining(remainingMs / 1000)
+      setIsRevealPhase(true)
+
+      const tick = () => {
+        if (gameEndedRef.current || pausedRef.current) return
+        if (gameDurationMsRef.current === null || phaseStartTimeRef.current === null) return
+        const elapsed = Math.max(0, Date.now() - phaseStartTimeRef.current)
+        setTimeRemaining(Math.max(0, (gameDurationMsRef.current - elapsed) / 1000))
+      }
+      timerTickRef.current = tick
+      timerIntervalRef.current = window.setInterval(tick, 100)
+    }
+
     // Écouter tous les événements
     const handleGameSync = ({
       durationMs,
       questionIndex,
       timeRemainingMs,
+      phase: serverPhase,
+      revealRemainingMs,
+      revealDurationMs,
     }: {
       startedAt: number
       durationMs: number
       timeRemainingMs: number
       serverTime: number
       questionIndex: number
+      phase?: 'guess' | 'reveal'
+      revealRemainingMs?: number
+      revealDurationMs?: number
     }) => {
+      // Le reste reçu tient déjà compte de la pause : ne pas y rajouter sa durée
+      if (pausedAtRef.current !== null) pausedAtRef.current = Date.now()
+
+      // Révélation en cours (retour d'une pause, rechargement) : le chrono de la devinette
+      // peut avoir encore du temps, si elle a été passée
+      if (serverPhase === 'reveal' && revealRemainingMs !== undefined) {
+        clearGoFallback()
+        setWaitingForGo(false)
+        setGameStep('playing')
+        setQuestionIndex(questionIndex)
+        markQuestionValidated(questionIndex)
+        startRevealTimer(revealRemainingMs, revealDurationMs ?? DEFAULT_REVEAL_MS)
+        return
+      }
+
       // Synchronisation d'un joueur qui (re)joint une question en cours. Le temps restant
       // du serveur fixe l'échéance locale (marge : mieux vaut figer le champ un peu avant
       // la validation serveur qu'après, pour que la dernière saisie soit bien prise).
@@ -1163,64 +1185,14 @@ export default function Game({
       if (correctFields) mergeRevealFields(questionIndex, { correct: correctFields })
       markQuestionValidated(questionIndex ?? currentQuestionIndexRef.current)
 
-      // Arrêter le timer existant pour le redémarrer avec la logique de reveal
-      clearTimerInterval()
-
       // Jouer le son de révélation
       soundManager.playReveal()
-
-      // Initialiser le timer du reveal
-      const now = Date.now()
-      phaseStartTimeRef.current = now
-      revealStartTimeRef.current = now
-
-      // Utiliser la durée du serveur si disponible, sinon celle de la question, sinon la valeur par défaut
-      const currentQuestion = questionsRef.current[currentQuestionIndexRef.current]
-      const revealDurationMs =
-        durationMs || GameService.validateTimeLimit(currentQuestion?.timeLimit) * 1000
-      gameDurationMsRef.current = revealDurationMs
-      if (durationMs) {
-        revealMsRef.current = durationMs
-        setRevealSeconds(durationMs / 1000)
-      }
-
-      // Mettre à jour le temps restant pour le reveal
-      setTimeRemaining(revealDurationMs / 1000)
-      setIsRevealPhase(true)
 
       // Réinitialiser les votes skip pour la phase reveal
       setSkipVotes(new Set())
 
-      // Redémarrer le timer avec la logique de reveal
-      const updateRevealTimer = () => {
-        if (gameEndedRef.current || pausedRef.current) {
-          return
-        }
-
-        if (gameDurationMsRef.current === null || phaseStartTimeRef.current === null) {
-          return
-        }
-
-        const clientNow = Date.now()
-        const elapsed = Math.max(0, clientNow - phaseStartTimeRef.current)
-        const revealRemaining = Math.max(0, (gameDurationMsRef.current - elapsed) / 1000)
-
-        setTimeRemaining(revealRemaining)
-        setIsRevealPhase(true)
-
-        // Si le reveal est terminé, le serveur devrait envoyer game:next
-        if (revealRemaining <= 0.1) {
-          setTimeRemaining(0)
-          setIsRevealPhase(true)
-        }
-      }
-
-      // Mettre à jour immédiatement
-      updateRevealTimer()
-      timerTickRef.current = updateRevealTimer
-
-      // Démarrer le timer
-      timerIntervalRef.current = window.setInterval(updateRevealTimer, 100)
+      const totalMs = durationMs ?? DEFAULT_REVEAL_MS
+      startRevealTimer(totalMs, totalMs)
     }
     socket.on('game:reveal', handleGameReveal)
 
@@ -1714,7 +1686,6 @@ export default function Game({
                 onSkipVote={handleSkipVote}
                 onMediaReady={handleMediaReady}
                 onMediaStart={handleMediaStart}
-                onRevealVideoStart={handleRevealVideoStart}
               />
             )}
           </div>

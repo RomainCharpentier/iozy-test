@@ -111,6 +111,7 @@ function buildSyncPayload(room) {
     payload.revealRemainingMs = room.pause?.phase === 'reveal'
       ? room.pause.remainingMs
       : Math.max(0, (game.revealEndsAt ?? now) - now);
+    payload.revealDurationMs = REVEAL_MS;
   } else {
     payload.phase = 'guess';
   }

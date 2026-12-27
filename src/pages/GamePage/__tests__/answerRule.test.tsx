@@ -580,6 +580,53 @@ describe('Réponse en ligne', () => {
     expect(answersSent()).toEqual(['Bleach'])
   })
 
+  it.each([
+    ['rechargement', false],
+    ['reprise après une pause', true],
+  ])('%s pendant la révélation : la barre reprend au vrai reste', (_cas, dejaLa) => {
+    if (dejaLa) {
+      startOnlineGame()
+      serverReveal({}, {})
+      server('game:paused', { reason: 'host', questionIndex: 0, remainingMs: 6000 })
+      advance(5000)
+      server('game:resumed', { questionIndex: 0, remainingMs: 6000 })
+    } else {
+      render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+      server('room:rejoined')
+      server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    }
+    // Révélation avancée par « Passer » : il reste du temps au chrono de la devinette
+    server('game:sync', {
+      startedAt: Date.now() - 5000,
+      durationMs: DURATION_MS,
+      timeRemainingMs: 15000,
+      serverTime: Date.now(),
+      questionIndex: 0,
+      phase: 'reveal',
+      revealRemainingMs: 6000,
+      revealDurationMs: 8000,
+    })
+    server('room:state', {
+      phase: 'playing',
+      players,
+      questions: publicQuestions,
+      game: {
+        questionIndex: 0,
+        step: 'playing',
+        durationMs: DURATION_MS,
+        validatedAnswers: { _validated: true },
+        correctAnswer: 'Naruto',
+      },
+    })
+    const bar = () =>
+      screen.getByRole('progressbar', { name: 'Temps restant avant la question suivante' })
+    expect(bar().getAttribute('aria-valuemax')).toBe('8')
+    advance(100)
+    expect(bar().getAttribute('aria-valuenow')).toBe('6')
+    advance(4000)
+    expect(bar().getAttribute('aria-valuenow')).toBe('2')
+  })
+
   it('reconnexion pendant le guess : saisie conservée, renvoyée, chrono réaligné', () => {
     startOnlineGame()
     type('Naruto')

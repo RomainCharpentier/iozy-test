@@ -19,7 +19,6 @@ interface MediaPlayerProps {
   onMediaReady?: () => void
   onMediaStart?: () => void // Appelé quand le média commence vraiment à jouer
   onMediaError?: (code: number) => void // L'extrait YouTube ne se lit pas (A-08)
-  onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   startTime?: number // Timestamp serveur pour synchroniser le démarrage
   startSeconds?: number // Point de départ de l'extrait dans le média (secondes), voir getQuestionStartTime
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
@@ -42,7 +41,6 @@ export default function MediaPlayer({
   onMediaReady,
   onMediaStart,
   onMediaError,
-  onRevealVideoStart,
   startTime,
   startSeconds = 0,
   startFraction,
@@ -92,7 +90,6 @@ export default function MediaPlayer({
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
         onMediaError={onMediaError}
-        onRevealVideoStart={onRevealVideoStart}
         startTime={startTime}
         startSeconds={startSeconds}
         startFraction={startFraction}
@@ -160,7 +157,6 @@ export default function MediaPlayer({
         onVideoRestarted={onVideoRestarted}
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
-        onRevealVideoStart={onRevealVideoStart}
         startTime={startTime}
         timeLimit={timeLimit}
         startSeconds={startSeconds}

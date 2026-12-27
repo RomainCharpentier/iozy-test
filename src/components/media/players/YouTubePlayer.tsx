@@ -42,7 +42,6 @@ interface YouTubePlayerProps {
   onMediaStart?: () => void
   /** L'extrait ne se lit pas (vidéo retirée, privée, intégration refusée) : A-08 */
   onMediaError?: (code: number) => void
-  onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   startTime?: number // Timestamp serveur pour synchroniser le démarrage
   startSeconds?: number // Point de départ de l'extrait dans la vidéo (secondes)
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
@@ -73,7 +72,6 @@ export default function YouTubePlayer({
   onMediaReady,
   onMediaStart,
   onMediaError,
-  onRevealVideoStart,
   timeLimit,
   startSeconds = 0,
   startFraction,
@@ -88,7 +86,6 @@ export default function YouTubePlayer({
   const containerRef = useRef<HTMLDivElement>(null)
   const playerIdRef = useRef(`youtube-player-${Math.random().toString(36).substr(2, 9)}`)
   const hasStartedRef = useRef(false)
-  const revealVideoStartCalledRef = useRef(false) // Flag pour éviter d'appeler onRevealVideoStart plusieurs fois
   const previousShowVideoRef = useRef(false) // Pour détecter le changement de showVideo
   const [isPlaying, setIsPlaying] = useState(false)
   const [isPlayerReady, setIsPlayerReady] = useState(false)
@@ -136,15 +133,8 @@ export default function YouTubePlayer({
   const volume = useMediaVolume()
   const volumeRef = useRef(volume)
   volumeRef.current = volume
-  const callbacksRef = useRef({ onMediaReady, onMediaStart, onRevealVideoStart, onMediaError })
-  callbacksRef.current = { onMediaReady, onMediaStart, onRevealVideoStart, onMediaError }
-
-  // Signale le début de la vidéo en phase reveal (une seule fois par reveal)
-  const notifyRevealVideoStart = () => {
-    if (revealVideoStartCalledRef.current) return
-    revealVideoStartCalledRef.current = true
-    callbacksRef.current.onRevealVideoStart?.()
-  }
+  const callbacksRef = useRef({ onMediaReady, onMediaStart, onMediaError })
+  callbacksRef.current = { onMediaReady, onMediaStart, onMediaError }
 
   // Initialiser le player quand l'API est prête
   useEffect(() => {
@@ -238,10 +228,6 @@ export default function YouTubePlayer({
                 callbacksRef.current.onMediaStart?.()
               }
             }
-            // Phase reveal : la vidéo (re)joue
-            if (showVideoRef.current) {
-              notifyRevealVideoStart()
-            }
           } else if (state === YT_STATE.ENDED) {
             // Vidéo plus courte que le chrono (ou fin atteinte) : on boucle depuis le début.
             // hasStartedRef reste vrai : onMediaStart ne repart pas (chrono non relancé).
@@ -297,16 +283,10 @@ export default function YouTubePlayer({
 
     // Détecter le passage de false à true (transition vers reveal)
     if (showVideo && !previousShowVideoRef.current) {
-      // Réinitialiser le flag pour permettre l'appel de onRevealVideoStart
-      revealVideoStartCalledRef.current = false
-
       try {
         const state = playerRef.current.getPlayerState()
         playerRef.current.seekTo(getPlayableStart(), true)
-        if (state === YT_STATE.PLAYING) {
-          // Déjà en lecture : le chrono du reveal part maintenant, avec la relance
-          notifyRevealVideoStart()
-        } else if (
+        if (
           !shouldPause &&
           (state === YT_STATE.PAUSED ||
             state === YT_STATE.CUED ||
@@ -314,17 +294,12 @@ export default function YouTubePlayer({
             state === YT_STATE.ENDED ||
             state === YT_STATE.BUFFERING)
         ) {
-          // Relancer la lecture (onRevealVideoStart partira au PLAYING)
+          // Relancer la lecture
           playerRef.current.playVideo()
         }
       } catch (error) {
         console.error('Error resuming video in reveal phase:', error)
       }
-    }
-
-    // Si on sort de la phase reveal, réinitialiser le flag
-    if (!showVideo && previousShowVideoRef.current) {
-      revealVideoStartCalledRef.current = false
     }
 
     previousShowVideoRef.current = showVideo
@@ -398,7 +373,6 @@ export default function YouTubePlayer({
     if (videoId) {
       playerRef.current.loadVideoById(videoId, startAtRef.current)
       hasStartedRef.current = false
-      revealVideoStartCalledRef.current = false // Réinitialiser aussi ce flag
       if (onVideoRestarted) {
         onVideoRestarted()
       }
@@ -417,7 +391,6 @@ export default function YouTubePlayer({
     if (currentVideoId !== videoId) {
       playerRef.current.loadVideoById(videoId, startAtRef.current)
       hasStartedRef.current = false
-      revealVideoStartCalledRef.current = false // Réinitialiser aussi ce flag
     }
   }, [videoId, isPlayerReady])
 

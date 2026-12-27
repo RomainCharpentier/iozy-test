@@ -14,7 +14,6 @@ interface VideoPlayerProps {
   onVideoRestarted?: () => void
   onMediaReady?: () => void
   onMediaStart?: () => void
-  onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   startTime?: number // Timestamp serveur pour synchroniser le démarrage (phase guess si showVideo=false, phase reveal si showVideo=true)
   timeLimit?: number // Durée en secondes pour limiter la vidéo en phase reveal
   startSeconds?: number // Point de départ de l'extrait (secondes)
@@ -33,7 +32,6 @@ export default function VideoPlayer({
   onVideoRestarted,
   onMediaReady,
   onMediaStart,
-  onRevealVideoStart,
   startSeconds = 0,
   startFraction,
   mediaDuration,
@@ -45,11 +43,10 @@ export default function VideoPlayer({
   const hasStartedRef = useRef(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const revealStartedRef = useRef(false) // Flag pour éviter de relancer la vidéo plusieurs fois en phase reveal
-  const revealVideoStartCalledRef = useRef(false) // Flag pour éviter d'appeler onRevealVideoStart plusieurs fois
 
   // Callbacks, phase et point de départ lus via des refs : les écouteurs ne sont branchés qu'une fois
-  const callbacksRef = useRef({ onMediaReady, onMediaStart, onRevealVideoStart })
-  callbacksRef.current = { onMediaReady, onMediaStart, onRevealVideoStart }
+  const callbacksRef = useRef({ onMediaReady, onMediaStart })
+  callbacksRef.current = { onMediaReady, onMediaStart }
   const showVideoRef = useRef(showVideo)
   showVideoRef.current = showVideo
   const startAtRef = useRef(normalizeStartTime(startSeconds))
@@ -263,23 +260,6 @@ export default function VideoPlayer({
       })
   }, [showVideo])
 
-  useEffect(() => {
-    const displayVideo = displayVideoRef.current
-    if (!displayVideo) return
-
-    const handlePlay = () => {
-      if (showVideoRef.current && !revealVideoStartCalledRef.current) {
-        revealVideoStartCalledRef.current = true
-        callbacksRef.current.onRevealVideoStart?.()
-      }
-    }
-
-    displayVideo.addEventListener('play', handlePlay)
-    return () => {
-      displayVideo.removeEventListener('play', handlePlay)
-    }
-  }, [])
-
   // Son coupé localement : propriété DOM (l'attribut seul n'est lu qu'au montage).
   // La vidéo d'affichage reste muette pendant la devinette (c'est la vidéo audio qui joue le son)
   useEffect(() => {
@@ -296,7 +276,6 @@ export default function VideoPlayer({
   useEffect(() => {
     hasStartedRef.current = false
     revealStartedRef.current = false
-    revealVideoStartCalledRef.current = false
   }, [mediaUrl])
 
   // Pendant la phase de devinette (showVideo = false), cacher la vidéo mais jouer l'audio et afficher les soundwaves

@@ -203,6 +203,8 @@ describe('Pause (F-05)', () => {
     assert.strictEqual(resumed.remainingMs, paused.remainingMs)
     const sync = await paul.waitFor('game:sync')
     assert.strictEqual(sync.phase, 'reveal')
+    assert.strictEqual(sync.revealDurationMs, 600)
+    assert.ok(sync.revealRemainingMs <= paused.remainingMs)
     const next = await paul.waitFor('game:next', () => true, 2000)
     assert.strictEqual(next.questionIndex, 1)
   })

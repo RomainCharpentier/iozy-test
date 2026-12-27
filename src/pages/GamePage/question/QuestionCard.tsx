@@ -63,7 +63,6 @@ interface QuestionCardProps {
    * Il est prêt tout de suite et son chrono part au « go ».
    */
   mediaOnScreen?: boolean
-  onRevealVideoStart?: () => void // Callback appelé quand la vidéo display démarre en phase reveal
   waitingForGo?: boolean
   gameStep?: string // loading, ready, starting, playing
   externalTimeRemaining?: number // Temps restant, calculé par Game
@@ -119,7 +118,6 @@ export default function QuestionCard({
   onMediaStart,
   onMediaError,
   mediaOnScreen = false,
-  onRevealVideoStart,
   waitingForGo = false,
   gameStep = 'loading',
   externalTimeRemaining,
@@ -579,7 +577,6 @@ export default function QuestionCard({
                       shouldPause={
                         shouldPause || waitingForGo || (steps !== null && !steps.playing)
                       }
-                      onRevealVideoStart={onRevealVideoStart}
                       onMediaReady={handleMediaReady}
                       onMediaStart={() => {
                         if (onMediaStart) {
