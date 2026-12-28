@@ -87,6 +87,8 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
   const loadCategoriesList = async () => {
     const cats = await loadCategories()
     setCategories(cats)
+    // Le thème retenu a pu être supprimé entre-temps
+    setFilterCategory((kept) => (cats.some((c) => c.id === kept) ? kept : 'all'))
   }
 
   useEffect(() => {

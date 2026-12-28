@@ -29,6 +29,7 @@ vi.mock('@/utils/youtube', async (original) => ({
   getYouTubeMetadata,
 }))
 
+import { loadCategories } from '@/services/categoryService'
 import QuestionEditor, { forgetEditorView } from '@/pages/EditorPage/QuestionEditor'
 
 beforeEach(() => forgetEditorView())
@@ -110,6 +111,16 @@ describe("Liste de l'éditeur", () => {
     expect(search().value).toBe('réponse')
     expect((await screen.findByRole('button', { name: /^Films/ })).ariaPressed).toBe('true')
     expect(screen.getByText('Page 2 sur 3')).toBeTruthy()
+  })
+
+  it('revient à « Toutes » si le thème retenu a été supprimé', async () => {
+    const view = renderEditor()
+    fireEvent.click(await screen.findByRole('button', { name: /^Films/ }))
+    view.unmount()
+    vi.mocked(loadCategories).mockResolvedValueOnce([{ id: 'animes', name: 'Animes', emoji: '🎌' }])
+    renderEditor([q('a1', 'animes')])
+    expect(await screen.findByText('Réponse a1')).toBeTruthy()
+    expect(chip(/Toutes/).ariaPressed).toBe('true')
   })
 
   it('ne demande à YouTube que les titres de la page affichée', async () => {

@@ -105,6 +105,22 @@ test('stockage Redis : une lecture récente resservie, à jour des écritures', 
   assert.equal(await store.readRecent(file), null);
 });
 
+test('stockage Redis : écriture faite mais réponse perdue, une lecture déjà partie ne garde pas l’ancienne valeur', async () => {
+  const upstash = fakeUpstash();
+  const fetchImpl = async (url, options) => {
+    const reply = await upstash.fetchImpl(url, options);
+    if (JSON.parse(options.body)[0] === 'SET') throw new Error('réseau coupé');
+    return reply;
+  };
+  const store = createRedisStore({ url: 'u', token: 't', fetchImpl, dataDir: os.tmpdir() });
+  const file = path.join(os.tmpdir(), 'perdu.json');
+  upstash.db.set(keyOf(file, os.tmpdir()), Buffer.from('ancien').toString('base64'));
+  const slow = store.readRecent(file);
+  await assert.rejects(store.write(file, 'neuf'));
+  await slow;
+  assert.equal((await store.readRecent(file)).toString(), 'neuf');
+});
+
 test('stockage Redis : une panne lève une erreur, rien en silence', async () => {
   const upstash = fakeUpstash({ failOn: 'SET' });
   const store = createRedisStore({ url: 'u', token: 't', fetchImpl: upstash.fetchImpl, dataDir: os.tmpdir() });

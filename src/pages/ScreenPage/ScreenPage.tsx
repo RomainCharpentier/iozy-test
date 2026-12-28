@@ -1,6 +1,7 @@
 import styles from '@/pages/ScreenPage/ScreenPage.module.scss'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Pause, TvMinimal } from 'lucide-react'
+import { useHeardSeconds } from '@/hooks/useHeardSeconds'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { LogoMark } from '@/components/common/Logo'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
@@ -97,8 +98,10 @@ export default function ScreenPage() {
   const standings = teamStandings(players, teams, teamScores)
   const now = useNow(stage === 'game' || stage === 'code')
   // Quand l'extrait s'est vraiment fait entendre (paliers)
-  const soundAtRef = useRef<number | null>(null)
-  if (round.waitingForGo) soundAtRef.current = null
+  const { heard, markSound } = useHeardSeconds(
+    `${round.questionIndex}-${round.question?.mediaUrl}`,
+    paused !== null
+  )
   // Messages des joueurs et annonces de séries, jouées par la troupe
   const live = useLiveFeel({
     roomCode,
@@ -224,7 +227,6 @@ export default function ScreenPage() {
   const total = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
   const guessing = !round.waitingForGo && !round.isReveal && round.deadline !== null
   const elapsed = guessing ? Math.max(0, total - (round.deadline! - now) / 1000) : 0
-  const heard = soundAtRef.current === null ? 0 : (now - soundAtRef.current) / 1000
   const silent =
     question.variant === 'steps' && guessing && !stepState(elapsed, total, heard).playing
   const veil = question.variant === 'image' && guessing ? imageBlur(elapsed, total) : undefined
@@ -264,9 +266,7 @@ export default function ScreenPage() {
           loudness={question.loudness}
           veil={veil}
           onMediaReady={mediaReady}
-          onMediaStart={() => {
-            soundAtRef.current ??= Date.now()
-          }}
+          onMediaStart={markSound}
           startSeconds={getQuestionStartTime(question)}
           startFraction={question.startFraction}
           mediaDuration={getQuestionPlayableEnd(question)}

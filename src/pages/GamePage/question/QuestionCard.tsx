@@ -35,6 +35,7 @@ import {
 import type { AnswerSaveStatus } from '@/pages/GamePage/question/AnswerInput'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { CLASSIC_RULES, imageBlur, secondsUntilHint, stepState } from '@/lib/game/rules'
+import { useHeardSeconds } from '@/hooks/useHeardSeconds'
 import { useTypeToAnswer } from '@/pages/GamePage/question/useTypeToAnswer'
 
 /** Marge avant la fin de la devinette (serveur) pour proposer un texte resté dans un champ */
@@ -337,9 +338,7 @@ export default function QuestionCard({
   const elapsed =
     chronoStartedRef.current === question.id ? roundSeconds - Math.max(0, timeRemaining) : 0
   // Quand l'extrait s'est vraiment fait entendre (le chrono, lui, suit le serveur)
-  const soundAtRef = useRef<number | null>(null)
-  if (waitingForGo) soundAtRef.current = null
-  const heard = soundAtRef.current === null ? 0 : (Date.now() - soundAtRef.current) / 1000
+  const { heard, markSound } = useHeardSeconds(question.id ?? question.mediaUrl, shouldPause)
   const steps = variant === 'steps' && guessing ? stepState(elapsed, roundSeconds, heard) : null
   const veil = variant === 'image' && guessing ? imageBlur(elapsed, roundSeconds) : undefined
   // Ce que vaut la réponse : figé au palier de sa dernière modification
@@ -583,7 +582,7 @@ export default function QuestionCard({
                       }
                       onMediaReady={handleMediaReady}
                       onMediaStart={() => {
-                        soundAtRef.current ??= Date.now()
+                        markSound()
                         if (onMediaStart) {
                           onMediaStart()
                         }

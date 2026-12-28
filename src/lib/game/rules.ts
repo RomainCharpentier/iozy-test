@@ -174,12 +174,14 @@ const STEP_PLAY_SECONDS = [1, 3]
 
 /**
  * Palier (0, 1, 2) et son état `elapsed` secondes après le départ. `heard` : secondes
- * depuis que le son est vraiment parti, un lecteur en retard ne mange pas le premier palier.
+ * de son vraiment entendues ; elles seules comptent au premier palier (le son part un peu avant
+ * ou après le chrono).
  */
-export function stepState(elapsed: number, totalSeconds: number, heard = Infinity) {
+export function stepState(elapsed: number, totalSeconds: number, heard = elapsed) {
   const third = totalSeconds / 3
   const step = Math.min(2, Math.max(0, Math.floor(elapsed / third)))
-  const playing = step === 2 || Math.min(elapsed - step * third, heard) < STEP_PLAY_SECONDS[step]
+  const played = step === 0 ? heard : Math.min(elapsed - third, heard)
+  const playing = step === 2 || played < STEP_PLAY_SECONDS[step]
   return { step, playing, worth: 3 - step }
 }
 

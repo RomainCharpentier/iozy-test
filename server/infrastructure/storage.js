@@ -124,8 +124,8 @@ export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA
         // Pas les images des skins
         if (file.endsWith('.json')) recent.set(key, { data: bytes, at: now() });
       } catch (error) {
-        // Écrit ou pas, on ne sait pas : la prochaine lecture le dira
-        recent.delete(key);
+        // Écrit ou pas, on ne sait pas : la prochaine lecture le dira, pas une déjà partie
+        recent.set(key, { data: null, at: -Infinity });
         throw error;
       }
     },
