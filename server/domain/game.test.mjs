@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
-import { startGame, nextQuestion, voteSkip, restartGame, restartGameWithCategories } from './game.js'
+import { startGame, nextQuestion, voteSkip, restartGame } from './game.js'
 import { createRoom, addPlayer } from './room.js'
 
 // Question sans la fraction de départ aléatoire tirée à chaque partie
@@ -118,7 +118,7 @@ describe('Soirée sans redite', () => {
       const first = keys(room)
       restartGame(room)
       const second = keys(room)
-      restartGameWithCategories(room, pool, ['films'], 20, 10)
+      startGame(room, pool, 20, 10)
       const third = keys(room)
       assert.strictEqual(new Set([...first, ...second, ...third]).size, 30)
     }

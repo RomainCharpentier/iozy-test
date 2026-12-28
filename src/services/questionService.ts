@@ -58,7 +58,7 @@ export class QuestionService {
   }
 
   /**
-   * Prépare le pool envoyé au serveur (game:start / game:restart-with-categories) :
+   * Prépare le pool envoyé au serveur (game:start) :
    * dédupliqué, mélangé et borné à QUESTION_COUNT.POOL_MAX.
    * Le serveur tire lui-même les questions de chaque partie dans ce pool, y compris au « Rejouer ».
    */

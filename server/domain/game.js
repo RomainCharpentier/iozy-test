@@ -112,39 +112,6 @@ export function startGame(room, questions, defaultTimeLimit, questionCount = nul
 }
 
 /**
- * Relance une partie avec de nouvelles catégories
- */
-export function restartGameWithCategories(room, questions, categories, defaultTimeLimit, questionCount = null) {
-    if (!room) return null;
-
-    // Comme « Rejouer » : on évite autant que possible les extraits déjà joués dans la soirée
-    setQuestionPool(room, questions, questionCount);
-    room.categories = categories;
-    room.currentQuestionIndex = 0;
-    room.gameState = 'playing';
-    room.defaultTimeLimit = defaultTimeLimit || room.defaultTimeLimit || DEFAULT_TIME_LIMIT;
-    room.updatedAt = Date.now();
-
-    // Réinitialiser l'état de jeu
-    // TOUJOURS utiliser room.defaultTimeLimit pour garantir une durée cohérente
-    const durationMs = room.defaultTimeLimit * 1000;
-
-    room.game = {
-        questionIndex: 0,
-        startedAt: null, // Sera défini au moment du "go"
-        goAt: null,
-        durationMs: durationMs,
-        answers: {},
-        fieldAnswers: {}, // { playerId: { clé: réponse } } - champs à deviner (artiste…)
-        readyPlayers: new Set(),
-        skipVotes: new Set(),
-        validatedAnswers: {}
-    };
-
-    return room;
-}
-
-/**
  * Relance une partie dans les mêmes catégories, avec un nouveau tirage :
  * même nombre de questions, en évitant autant que possible celles déjà jouées dans la soirée,
  * et au minimum dans un nouvel ordre.

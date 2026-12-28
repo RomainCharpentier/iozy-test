@@ -3,7 +3,7 @@
  */
 
 import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator, playingPlayers } from '../domain/room.js';
-import { startGame, restartGameWithCategories, restartGame, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getAcceptedAnswers, getCorrectFields } from '../domain/game.js';
+import { startGame, restartGame, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getAcceptedAnswers, getCorrectFields } from '../domain/game.js';
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
@@ -626,66 +626,6 @@ export function setupGameHandlers(socket, io) {
     // Pas de timeout de sécurité - on attend vraiment que tous les joueurs soient prêts
   }));
 
-  socket.on('game:restart-with-categories', withPayload(socket, 'game:restart-with-categories', async ({ roomCode, questions, categories, defaultTimeLimit, questionCount, rules }) => {
-    if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null)) {
-      sendInvalidPayload(socket);
-      return;
-    }
-
-    const room = roomRepository.get(roomCode);
-    
-    if (!room) {
-      sendError(socket, 'ROOM_NOT_FOUND', 'Salon non trouvé');
-      return;
-    }
-    
-    if (!isHost(room, socket.id)) {
-      sendError(socket, 'UNAUTHORIZED', 'Seul l\'hôte peut relancer la partie');
-      return;
-    }
-    
-    const chosenCategories = normalizeCategoryList(categories);
-    const timeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
-    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit);
-    if (resolved instanceof Promise) {
-      resolved = await resolved;
-      if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
-    }
-    if (resolved.error) {
-      sendError(socket, ...resolved.error);
-      return;
-    }
-    // Difficulté réglée dans le salon (D-02)
-    let ranks = resolveDifficultyRanks(room.difficulty);
-    if (ranks instanceof Promise) {
-      ranks = await ranks;
-      if (roomRepository.get(roomCode) !== room || !isHost(room, socket.id)) return;
-    }
-    room.difficultyRanks = ranks;
-    // Équipes (N-04) : au moins deux équipes avec des joueurs
-    if (refuseUnbalancedTeams(socket, room)) return;
-
-    // Nettoyer les timers précédents
-    roomRepository.clearGameTimer(roomCode);
-
-    room.rules = normalizeRules(rules, room.rules ?? CLASSIC_RULES);
-    restartGameWithCategories(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), chosenCategories ?? room.categories, timeLimit, normalizeQuestionCount(questionCount));
-    roomRepository.update(roomCode, room);
-    
-    const gameStartedData = {
-      currentQuestion: toPublicQuestion(room.questions[0]),
-      questions: toPublicQuestions(room.questions),
-      questionIndex: 0,
-      players: toPublicPlayers(room.players),
-      defaultTimeLimit: room.defaultTimeLimit,
-      durationMs: room.game.durationMs,
-      rules: room.rules ?? null
-    };
-    
-    broadcastRoomState(io, roomCode, room);
-    io.to(roomCode).emit('game:start', gameStartedData);
-  }));
-
   socket.on('game:restart', withPayload(socket, 'game:restart', ({ roomCode }) => {
     if (!isValidRoomCode(roomCode)) {
       sendInvalidPayload(socket);
@@ -741,7 +681,6 @@ export function setupGameHandlers(socket, io) {
     const room = roomRepository.get(roomCode);
     
     if (!room) {
-      socket.emit('game:state', { gameState: 'waiting' });
       return;
     }
     
@@ -749,8 +688,6 @@ export function setupGameHandlers(socket, io) {
 
     if (gameState.gameState === 'playing') {
       syncPlayerToGame(socket, room);
-    } else {
-      socket.emit('game:state', { gameState: gameState.gameState });
     }
     // Après game:start, qui remet à zéro les points de la manche côté client
     socket.emit('room:state', getRoomState(room));

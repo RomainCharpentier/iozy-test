@@ -206,13 +206,14 @@ describe('Banque - le serveur tire les extraits (game:start sans questions)', ()
     assert.strictEqual(roomRepository.get(ROOM).gameState, 'waiting')
   })
 
-  test('« Changer les thèmes » tire aussi dans la banque', async () => {
+  test('relancer avec d’autres thèmes tire aussi dans la banque', async () => {
     const io = createMockIO()
     const host = createMockSocket('socket-host')
     setupGameHandlers(host, io)
     await host._trigger('game:start', { roomCode: ROOM, categories: ['anime'], questionCount: 2 })
 
-    await host._trigger('game:restart-with-categories', { roomCode: ROOM, categories: ['musique'], questionCount: 1 })
+    roomRepository.get(ROOM).gameState = 'finished'
+    await host._trigger('game:start', { roomCode: ROOM, categories: ['musique'], questionCount: 1 })
 
     const room = roomRepository.get(ROOM)
     assert.deepStrictEqual(room.categories, ['musique'])

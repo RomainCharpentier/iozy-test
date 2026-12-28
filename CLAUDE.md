@@ -11,7 +11,7 @@ npm run dev:all        # front :5173 + back :3001 (à utiliser par défaut)
 npm test               # tests back (node:test, server/*/*.test.mjs)
 npm run test:unit      # tests front (vitest + jsdom, src/**/*.test.ts[x])
 npm run typecheck      # tsc --noEmit — le seul check TS fiable
-npm run lint           # eslint src (ne bloque jamais : --max-warnings 999)
+npm run lint           # eslint src (un avertissement bloque : --max-warnings 0)
 npm run format         # prettier sur src/
 ```
 
