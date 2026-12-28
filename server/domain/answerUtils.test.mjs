@@ -64,3 +64,8 @@ test('un nombre se tape en chiffres ou en lettres', () => {
   // Les sigles montrés à la révélation ne changent pas
   assert.deepStrictEqual(otherAcceptedAnswers({ answer: 'Seven Deadly Sins' }), ['SDS']);
 });
+
+test('l’apostrophe courbe des téléphones vaut l’apostrophe droite', () => {
+  assert.equal(compareAnswers("L'Azziza", "L'Aziza"), true);
+  assert.equal(compareAnswers('L’Azziza', "L'Aziza"), true);
+});
