@@ -1104,7 +1104,8 @@ export default function Game({
       // La manche est déjà en route : le chrono part tout de suite, même si l'extrait ne se
       // lance jamais (son automatique refusé, vidéo indisponible)
       gameDurationMsRef.current = durationMs
-      startClock()
+      // Le serveur recale aussitôt un joueur lent : c'est encore le départ, il s'annonce
+      startClock(durationMs - timeRemainingMs < 500)
     }
 
     socket.on('room:state', handleRoomState)

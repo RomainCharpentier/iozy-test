@@ -11,7 +11,10 @@ export default function ConnectionBanner() {
     const onBack = () => setLost(false)
     socket.on('disconnect', onLost)
     socket.on('connect', onBack)
+    // Ouvert pendant une coupure : aucun événement ne viendra la dire
+    const timer = socket.connected ? 0 : window.setTimeout(() => setLost(!socket.connected), 2000)
     return () => {
+      clearTimeout(timer)
       socket.off('disconnect', onLost)
       socket.off('connect', onBack)
     }

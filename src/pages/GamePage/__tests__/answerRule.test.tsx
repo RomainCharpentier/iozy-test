@@ -315,17 +315,18 @@ describe('Réponse en ligne', () => {
   it.each([
     ['retour en pleine manche', 'sync'],
     ['extrait pas encore chargé au départ', 'go'],
+    ['départ aussitôt recalé par le serveur (joueur lent)', 'go puis sync'],
   ])('%s, vidéo qui ne part pas : le chrono descend quand même', (_cas, how) => {
     soundSpies.playStart?.mockClear()
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     act(() => {
       fakeSocket.serverEmit('game:start', { questions: publicQuestions, questionIndex: 0, players })
-      if (how === 'go') fakeSocket.serverEmit('game:go', { durationMs: DURATION_MS })
-      else
+      if (how !== 'sync') fakeSocket.serverEmit('game:go', { durationMs: DURATION_MS })
+      if (how !== 'go')
         fakeSocket.serverEmit('game:sync', {
           startedAt: 0,
           durationMs: DURATION_MS,
-          timeRemainingMs: DURATION_MS,
+          timeRemainingMs: how === 'sync' ? DURATION_MS - 600 : DURATION_MS,
           serverTime: 0,
           questionIndex: 0,
         })
@@ -339,7 +340,7 @@ describe('Réponse en ligne', () => {
     advance(1000)
     expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[01]/)
     // Revenu en pleine manche, il n'y a pas de départ à annoncer
-    expect(soundSpies.playStart?.mock.calls.length ?? 0).toBe(how === 'go' ? 1 : 0)
+    expect(soundSpies.playStart?.mock.calls.length ?? 0).toBe(how === 'sync' ? 0 : 1)
   })
 
   it('rechargé pendant une pause : le chrono montre le temps figé, et repart de là', () => {
