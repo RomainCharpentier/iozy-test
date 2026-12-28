@@ -134,6 +134,15 @@ describe('manches spéciales (X-02)', () => {
     ])
   })
 
+  it('par paliers : un son parti en retard joue quand même sa première seconde', () => {
+    // Parti 2 s après le départ, puis 0,8 s avant (le « go » précède le départ d'une seconde)
+    expect([2.2, 2.9, 3.1].map((t) => stepState(t, 21, t - 2).playing)).toEqual([true, true, false])
+    expect([0, 0.1, 0.3].map((t) => stepState(t, 21, t + 0.8).playing)).toEqual([true, true, true])
+    // Pas encore parti : rien à couper
+    expect(stepState(5, 21, 0).playing).toBe(true)
+    expect(stepState(7.5, 21, 5.5)).toEqual({ step: 1, playing: true, worth: 2 })
+  })
+
   it('l’indice d’une manche par paliers attend le troisième, même « dès le début »', () => {
     expect(secondsUntilHint(DEFAULT_RULES, 20, 21, 'steps')).toBe(13)
     expect(secondsUntilHint({ ...DEFAULT_RULES, hintAtStart: true }, 20, 21, 'steps')).toBe(13)

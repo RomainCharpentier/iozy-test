@@ -336,7 +336,11 @@ export default function QuestionCard({
   }
   const elapsed =
     chronoStartedRef.current === question.id ? roundSeconds - Math.max(0, timeRemaining) : 0
-  const steps = variant === 'steps' && guessing ? stepState(elapsed, roundSeconds) : null
+  // Quand l'extrait s'est vraiment fait entendre (le chrono, lui, suit le serveur)
+  const soundAtRef = useRef<number | null>(null)
+  if (waitingForGo) soundAtRef.current = null
+  const heard = soundAtRef.current === null ? 0 : (Date.now() - soundAtRef.current) / 1000
+  const steps = variant === 'steps' && guessing ? stepState(elapsed, roundSeconds, heard) : null
   const veil = variant === 'image' && guessing ? imageBlur(elapsed, roundSeconds) : undefined
   // Ce que vaut la réponse : figé au palier de sa dernière modification
   const answerWorthRef = useRef<{ id?: string; worth: number } | null>(null)
@@ -358,7 +362,7 @@ export default function QuestionCard({
 
   // Rapidité : un texte laissé dans un champ sans être proposé (suggestion cliquée, Entrée
   // oubliée, essai refusé trop tôt) part tout seul LAST_CALL_LEAD_MS avant la fin de la
-  // devinette selon le serveur (`speed.deadline`, pas le chrono affiché, qui suit le média).
+  // devinette selon le serveur (`speed.deadline`, pas le chrono affiché).
   const fieldDraftsRef = useRef<Record<string, string>>({})
   useEffect(() => {
     fieldDraftsRef.current = {}
@@ -579,6 +583,7 @@ export default function QuestionCard({
                       }
                       onMediaReady={handleMediaReady}
                       onMediaStart={() => {
+                        soundAtRef.current ??= Date.now()
                         if (onMediaStart) {
                           onMediaStart()
                         }

@@ -319,6 +319,31 @@ describe('Minuteurs annulés quand la partie s’arrête', () => {
   })
 })
 
+describe('Le chrono suit le serveur, pas le lecteur', () => {
+  const shown = (view: ReturnType<typeof render>) =>
+    view.container.textContent?.match(/0:\d\d/)?.[0]
+  // Le serveur prévient une seconde avant le départ
+  const go = () =>
+    server('game:go', { startedAt: 6_000, serverTime: 5_000, durationMs: DURATION_MS })
+
+  it('un extrait qui part 2 s après le « go » : 19 s restent, pas 20', () => {
+    const view = startLoading()
+    mediaReady()
+    go()
+    advance(2000)
+    act(() => mediaProps.current.onMediaStart())
+    expect(shown(view)).toBe('0:19')
+  })
+
+  it('lecture jamais partie : le repli de 3 s compte aussi depuis le « go »', () => {
+    const view = startLoading()
+    mediaReady()
+    go()
+    advance(3000)
+    expect(shown(view)).toBe('0:18')
+  })
+})
+
 it('changer de page en pleine partie garde le salon : une coupure y ramène', () => {
   const view = startLoading()
   clearCurrentRoom.mockClear()

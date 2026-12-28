@@ -419,8 +419,8 @@ export default function Game({
     mediaStartTimeRef.current = now
     mediaReadyRef.current = true
 
-    // Question en cours lors d'une reconnexion / arrivée tardive : le chrono part du temps
-    // restant annoncé par game:sync, pas de la durée complète
+    // Le temps restant est celui du serveur (game:go, ou game:sync en cours de question) : il
+    // n'attend pas un lecteur lent, et la réponse tombait avant la fin du chrono affiché
     let startedAt = now
     const synced = syncedDeadlineRef.current
     if (synced && synced.questionIndex === currentQuestionIndexRef.current) {
@@ -905,13 +905,25 @@ export default function Game({
       }
     }
 
-    const handleGameGo = ({ durationMs }: { durationMs: number }) => {
+    const handleGameGo = ({
+      durationMs,
+      startedAt = 0,
+      serverTime = startedAt,
+    }: {
+      durationMs: number
+      startedAt?: number
+      serverTime?: number
+    }) => {
       // Ne pas réinitialiser showScore si la partie est terminée
       if (gameEndedRef.current) {
         return
       }
 
       gameDurationMsRef.current = durationMs
+      syncedDeadlineRef.current = {
+        questionIndex: currentQuestionIndexRef.current,
+        deadline: Date.now() + startedAt - serverTime + durationMs,
+      }
       resendAnswer()
 
       // Démarrer immédiatement (pas de synchronisation complexe)
@@ -938,17 +950,7 @@ export default function Game({
           phaseStartTimeRef.current === null
         ) {
           console.warn('[Game] Fallback: onMediaStart pas appelé après 3s, démarrage du timer')
-          const fallbackNow = Date.now()
-          mediaStartTimeRef.current = fallbackNow
-          startTimerCalculation(
-            fallbackNow,
-            gameDurationMsRef.current,
-            fallbackNow,
-            undefined,
-            undefined
-          )
-          setTimeRemaining(gameDurationMsRef.current / 1000)
-          setIsRevealPhase(false)
+          handleMediaStart()
         }
       }, 3000)
     }

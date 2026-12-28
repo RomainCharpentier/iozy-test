@@ -1,5 +1,5 @@
 import styles from '@/pages/ScreenPage/ScreenPage.module.scss'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Pause, TvMinimal } from 'lucide-react'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { LogoMark } from '@/components/common/Logo'
@@ -96,6 +96,9 @@ export default function ScreenPage() {
   } = useScreenSession()
   const standings = teamStandings(players, teams, teamScores)
   const now = useNow(stage === 'game' || stage === 'code')
+  // Quand l'extrait s'est vraiment fait entendre (paliers)
+  const soundAtRef = useRef<number | null>(null)
+  if (round.waitingForGo) soundAtRef.current = null
   // Messages des joueurs et annonces de séries, jouées par la troupe
   const live = useLiveFeel({
     roomCode,
@@ -221,7 +224,9 @@ export default function ScreenPage() {
   const total = question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
   const guessing = !round.waitingForGo && !round.isReveal && round.deadline !== null
   const elapsed = guessing ? Math.max(0, total - (round.deadline! - now) / 1000) : 0
-  const silent = question.variant === 'steps' && guessing && !stepState(elapsed, total).playing
+  const heard = soundAtRef.current === null ? 0 : (now - soundAtRef.current) / 1000
+  const silent =
+    question.variant === 'steps' && guessing && !stepState(elapsed, total, heard).playing
   const veil = question.variant === 'image' && guessing ? imageBlur(elapsed, total) : undefined
   const doneIds = isSpeed ? round.foundIds : round.answeredIds
   // Un absent ne compte que s'il avait déjà répondu
@@ -259,6 +264,9 @@ export default function ScreenPage() {
           loudness={question.loudness}
           veil={veil}
           onMediaReady={mediaReady}
+          onMediaStart={() => {
+            soundAtRef.current ??= Date.now()
+          }}
           startSeconds={getQuestionStartTime(question)}
           startFraction={question.startFraction}
           mediaDuration={getQuestionPlayableEnd(question)}
