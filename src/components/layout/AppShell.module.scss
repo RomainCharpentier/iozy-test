@@ -141,6 +141,22 @@
   gap: 0.75rem;
 }
 
+/* Très petit téléphone (320 px) ou texte agrandi : l'en-tête débordait, toute la page glissait */
+@media (max-width: 22.5rem) {
+  .mobileHeader {
+    gap: 0.25rem;
+    padding-inline: 0.75rem;
+  }
+
+  .mobileHeader .shortcuts {
+    gap: 0.25rem;
+  }
+
+  .mobileHeader .wordmark {
+    gap: 0.4rem;
+  }
+}
+
 /* Bouton-icône de l'en-tête : 40 px au bureau, 44 px au pouce. */
 .iconBtn {
   display: flex;

@@ -47,6 +47,7 @@
 /* ---- Les formats (DR-14) : un groupe compact, le choisi en neutre ---- */
 .formats {
   display: inline-flex;
+  flex-wrap: wrap;
   align-self: flex-start;
   gap: 0.25rem;
   padding: 0.25rem;
@@ -80,6 +81,12 @@
     background: var(--iozy-surface2);
     border-color: var(--iozy-line-strong);
     color: var(--iozy-text);
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .format {
+    padding-inline: 0.4rem;
   }
 }
 
