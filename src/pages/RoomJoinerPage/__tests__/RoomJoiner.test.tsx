@@ -71,6 +71,14 @@ beforeEach(() => {
 })
 
 describe('RoomJoiner', () => {
+  it('salon disparu (serveur redémarré) : retour à l’accueil, pas une attente sans fin', () => {
+    const onBack = vi.fn()
+    render(<RoomJoiner roomCode="ABC123" playerName="Invité" onJoined={vi.fn()} onBack={onBack} />)
+    act(() => hookState.onError?.('ROOM_NOT_FOUND', 'Salon introuvable'))
+    expect(toastError).toHaveBeenCalledWith('Ce salon n’existe plus.')
+    expect(onBack).toHaveBeenCalled()
+  })
+
   it('un invité devenu hôte lance la partie avec les réglages du salon', async () => {
     renderJoiner()
     expect(screen.getByText('Tu es maintenant l’hôte.')).toBeTruthy()

@@ -729,6 +729,7 @@ describe('Réponse en ligne', () => {
     server('disconnect')
     expect(screen.getByTestId('connection-lost')).toBeTruthy()
 
+    server('connect')
     server('room:rejoined')
     expect(answersSent()).toEqual(['Naruto', 'Naruto'])
     expect(screen.queryByTestId('connection-lost')).toBeNull()

@@ -1,0 +1,19 @@
+/* Coupure réseau : bandeau superposé (n'ajoute pas de hauteur à l'écran sans scroll) */
+.banner {
+  position: fixed;
+  top: calc(var(--game-banner-height) + var(--spacing-xs));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-overlay);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--error);
+  background: color-mix(in srgb, var(--bg-secondary) 85%, var(--error) 15%);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}

@@ -55,6 +55,12 @@ export default function RoomJoiner({
         onBack()
         return
       }
+      // Fermé, ou serveur redémarré pendant l'attente : il n'y a plus rien à attendre
+      if (code === 'ROOM_NOT_FOUND') {
+        toast.error('Ce salon n’existe plus.')
+        onBack()
+        return
+      }
       if (code === 'LATE_JOIN_CLOSED') {
         toast.error(message)
         onBack()

@@ -5,6 +5,7 @@ import { useGameState } from '@/lib/game/GameContext'
 import { clearResume, loadResume, saveResume } from '@/lib/game/resume'
 import { connectSocket, clearCurrentRoom } from '@/utils/socket'
 import { normalizeRoomCode } from '@/services/roomService'
+import ConnectionBanner from '@/components/common/ConnectionBanner'
 import RoomCreator from '@/pages/RoomCreatorPage/RoomCreator'
 import RoomJoiner from '@/pages/RoomJoinerPage/RoomJoiner'
 import Game from '@/pages/GamePage/Game'
@@ -132,35 +133,41 @@ export default function SalonPage() {
     // `/salon/nouveau` sans partie préparée (lien direct) : rien à créer
     if (isNew && gameState.categories.length === 0) return <Navigate to="/" replace />
     return (
-      <RoomCreator
-        categories={gameState.categories}
-        playerName={gameState.playerName}
-        initialQuestionCount={gameState.questionCount}
-        initialTimeLimit={gameState.timeLimit}
-        // Seulement à l'ouverture : ensuite, les réglages du salon font foi
-        preset={attachCode ? undefined : gameState.preset}
-        existingRoomCode={attachCode}
-        onRoomReady={(readyCode) => {
-          updateGameState({ roomCode: readyCode })
-          if (readyCode !== code) navigate(`/salon/${readyCode}`, { replace: true })
-        }}
-        onRoomCreated={(startedCode) => updateGameState({ roomCode: startedCode, stage: 'game' })}
-        onHostLost={() => updateGameState({ role: 'guest' })}
-        onCategoriesChange={(next) => updateGameState({ categories: next })}
-        onBack={leave}
-      />
+      <>
+        <ConnectionBanner />
+        <RoomCreator
+          categories={gameState.categories}
+          playerName={gameState.playerName}
+          initialQuestionCount={gameState.questionCount}
+          initialTimeLimit={gameState.timeLimit}
+          // Seulement à l'ouverture : ensuite, les réglages du salon font foi
+          preset={attachCode ? undefined : gameState.preset}
+          existingRoomCode={attachCode}
+          onRoomReady={(readyCode) => {
+            updateGameState({ roomCode: readyCode })
+            if (readyCode !== code) navigate(`/salon/${readyCode}`, { replace: true })
+          }}
+          onRoomCreated={(startedCode) => updateGameState({ roomCode: startedCode, stage: 'game' })}
+          onHostLost={() => updateGameState({ role: 'guest' })}
+          onCategoriesChange={(next) => updateGameState({ categories: next })}
+          onBack={leave}
+        />
+      </>
     )
   }
 
   if (!code) return <Navigate to="/" replace />
   return (
-    <RoomJoiner
-      roomCode={code}
-      playerName={gameState.playerName}
-      onJoined={(joinedCode, playerName) =>
-        updateGameState({ roomCode: joinedCode, playerName, stage: 'game' })
-      }
-      onBack={leave}
-    />
+    <>
+      <ConnectionBanner />
+      <RoomJoiner
+        roomCode={code}
+        playerName={gameState.playerName}
+        onJoined={(joinedCode, playerName) =>
+          updateGameState({ roomCode: joinedCode, playerName, stage: 'game' })
+        }
+        onBack={leave}
+      />
+    </>
   )
 }

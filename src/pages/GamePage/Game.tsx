@@ -39,6 +39,7 @@ import { getSavedUsername, pickPlayerName } from '@/utils/playerName'
 import { GameService, TIMING } from '@/services/gameService'
 import { toast } from 'sonner'
 import { soundManager } from '@/utils/sounds'
+import ConnectionBanner from '@/components/common/ConnectionBanner'
 import { MotionConfig } from 'motion/react'
 
 // Marge appliquée à l'échéance reçue par game:sync : le champ se fige un peu avant la
@@ -159,7 +160,6 @@ export default function Game({
   const lastFieldsRef = useRef<Record<string, string>>({})
   const answerSyncRef = useRef({ sent: 0, acked: 0 })
   const [answerAckPending, setAnswerAckPending] = useState(false)
-  const [connectionLost, setConnectionLost] = useState(false)
   const [fatalError, setFatalError] = useState<string | null>(null)
   const phaseStartTimeRef = useRef<number | null>(null) // Timestamp du début de la phase actuelle (guess ou reveal)
   const gameDurationMsRef = useRef<number | null>(null)
@@ -1232,16 +1232,10 @@ export default function Game({
       joinFallbackSent = false
       // Un « Rejouer » parti pendant la coupure a pu se perdre : le bouton refonctionne
       restartPendingRef.current = false
-      setConnectionLost(false)
       resendReadyIfLoaded()
       resendAnswer()
     }
     socket.on('room:rejoined', handleRejoined)
-
-    const handleDisconnect = () => setConnectionLost(true)
-    const handleConnect = () => setConnectionLost(false)
-    socket.on('disconnect', handleDisconnect)
-    socket.on('connect', handleConnect)
 
     socket.on('game:end', handleGameEnded)
 
@@ -1298,8 +1292,6 @@ export default function Game({
       socket.off('game:skip-vote-updated', handleSkipVoteUpdated)
       socket.off('game:answer-stored', handleAnswerStored)
       socket.off('room:rejoined', handleRejoined)
-      socket.off('disconnect', handleDisconnect)
-      socket.off('connect', handleConnect)
       socket.off('game:end', handleGameEnded)
       socket.off('error', handleError)
       socket.off('room:joined', handleRoomJoinedOrRejoined)
@@ -1520,11 +1512,7 @@ export default function Game({
           rank={myRank}
           isGameEnded={showScore}
         />
-        {connectionLost && !showScore && (
-          <div className={gameStyles.connectionBanner} role="status" data-testid="connection-lost">
-            Connexion perdue · reconnexion…
-          </div>
-        )}
+        {!showScore && <ConnectionBanner />}
         <GameTopBar
           currentQuestionIndex={currentQuestionIndex}
           totalQuestions={gameQuestions.length}
