@@ -85,3 +85,21 @@ test('stockage : clés et choix du disque ou de Redis', () => {
   assert.equal(storeFromEnv({ UPSTASH_REDIS_REST_URL: 'u', UPSTASH_REDIS_REST_TOKEN: 't', NODE_TEST_CONTEXT: 'child' }), diskStore, 'jamais la vraie base sous node --test');
   assert.notEqual(storeFromEnv({ UPSTASH_REDIS_REST_URL: 'u', UPSTASH_REDIS_REST_TOKEN: 't' }), diskStore);
 });
+
+test('disque : écrire pendant des lectures ne rate jamais', async () => {
+  // Sous Windows, rename refuse (EPERM) de remplacer un fichier ouvert
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'iozytest-lu-')), 'a.json');
+  await diskStore.write(file, '0');
+  let done = false;
+  const readers = Array.from({ length: 6 }, async () => {
+    while (!done) await diskStore.read(file);
+  });
+  try {
+    for (let i = 1; i <= 50; i++) await diskStore.write(file, String(i));
+  } finally {
+    done = true;
+    await Promise.all(readers);
+  }
+  assert.equal(String(await diskStore.read(file)), '50');
+  fs.rmSync(path.dirname(file), { recursive: true });
+});

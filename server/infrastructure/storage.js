@@ -14,9 +14,23 @@ import { DATA_DIR } from './dataFile.js';
 
 const KEY_PREFIX = 'iozytest:';
 
+/**
+ * Lire et remplacer un même fichier, chacun son tour : sous Windows, remplacer un fichier
+ * ouvert en lecture est refusé (EPERM) et l'écriture était perdue.
+ */
+const turns = new Map();
+function inTurn(file, task) {
+  const run = (turns.get(file) ?? Promise.resolve()).then(task);
+  const done = run.catch(() => {}).then(() => {
+    if (turns.get(file) === done) turns.delete(file);
+  });
+  turns.set(file, done);
+  return run;
+}
+
 async function readDisk(file) {
   try {
-    return await fs.readFile(file);
+    return await inTurn(file, () => fs.readFile(file));
   } catch (error) {
     if (error.code === 'ENOENT') return null;
     throw error;
@@ -29,7 +43,7 @@ async function writeDisk(file, data) {
   const tmpFile = `${file}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`;
   try {
     await fs.writeFile(tmpFile, data);
-    await fs.rename(tmpFile, file);
+    await inTurn(file, () => fs.rename(tmpFile, file));
   } catch (error) {
     await fs.rm(tmpFile, { force: true }).catch(() => {});
     throw error;
