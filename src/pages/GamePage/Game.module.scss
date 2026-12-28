@@ -1261,6 +1261,31 @@
   }
 }
 
+/* Téléphone couché : la page défile et la réponse passe avant la scène des chibis, sinon elle
+   sortait de l'écran sans qu'on puisse l'atteindre */
+@media (min-width: #{bp.$bp-md}) and (max-height: 499px) {
+  .gameScreen {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .gameMain,
+  .gameInterfaceBody,
+  .questionCard {
+    flex-basis: auto;
+  }
+
+  .mediaRow {
+    flex: none;
+    height: 9rem;
+    order: -2;
+  }
+
+  .gameInterfaceAnswer {
+    order: -1;
+  }
+}
+
 /* Sous 1024 px, quatre boutons libellés mangeaient « Question 1 sur 5 » :
    icône seule (aria-label et infobulle conservés) */
 @media (max-width: #{bp.$bp-lg - 1px}) {

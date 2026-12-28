@@ -280,6 +280,32 @@
   }
 }
 
+/* En pied, toujours une seule rangée : à deux ou trois, le champ de réponse sortait de l'écran */
+@media (min-width: #{bp.$bp-md}) {
+  .troupe:not([data-size='large']):not([data-heads]) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 9rem);
+  }
+}
+
+@media (min-width: #{bp.$bp-md}) and (max-width: #{bp.$bp-lg - 1px}) {
+  .troupe:not([data-size='large']):not([data-heads]) {
+    column-gap: var(--space-1);
+
+    .bubble {
+      max-width: 100%;
+    }
+  }
+}
+
+/* Téléphone couché : juste sous la réponse, sans s'étirer à la hauteur du classement */
+@media (min-width: #{bp.$bp-md}) and (max-height: 499px) {
+  .troupe {
+    flex-grow: 0;
+  }
+}
+
 /* Télé en 1080p : douze têtes sur une rangée, la vidéo double de surface */
 @media (min-width: 1600px) {
   .troupe[data-size='large'][data-heads] {
