@@ -3,6 +3,8 @@
  * Aucune dépendance externe. Aucune fonction ne mute ses entrées.
  */
 
+import { normalizeAnswer } from './answerUtils.js';
+
 // Nombre maximal de mélanges tentés pour obtenir un ordre différent du précédent
 const MAX_RESHUFFLE_ATTEMPTS = 20;
 
@@ -69,6 +71,8 @@ function sameOrder(a, b) {
  *   elles, et si la sélection est identique on garantit au moins un nouvel ordre.
  * - `avoid` (parties plus anciennes de la soirée, la plus ancienne d'abord) : évitées comme
  *   `previous` ; s'il faut resservir, les extraits joués il y a le plus longtemps d'abord.
+ * - Une même réponse (deux openings de « Naruto ») ne sort deux fois que faute d'autres
+ *   questions non jouées.
  * - `priority(question)` (facultatif, D-02) : rang de tirage, le plus petit d'abord
  *   (difficulté demandée, puis extraits pas encore classés, puis les autres). À rang égal,
  *   les questions non jouées passent d'abord. Sans `priority`, tirage inchangé.
@@ -89,15 +93,31 @@ export function drawQuestions(pool, count, { previous = [], avoid = [], random =
   const ageOf = question => Math.max(-1, ...questionKeys(question).map(key => playedIn.get(key) ?? -1));
   const fresh = unique.filter(question => ageOf(question) < 0);
   const reused = unique.filter(question => ageOf(question) >= 0);
-  // Mélangés, puis les plus anciens d'abord (tri stable : l'aléa reste à âge égal)
-  const oldestFirst = questions => shuffle(questions, random).sort((a, b) => ageOf(a) - ageOf(b));
+  // Les réponses pas encore sorties d'abord, les répétitions ensuite
+  const answers = new Set();
+  const newAnswersFirst = questions => {
+    const repeated = [];
+    const first = questions.filter(question => {
+      const answer = normalizeAnswer(question.answer);
+      if (answer && answers.has(answer)) return repeated.push(question), false;
+      answers.add(answer);
+      return true;
+    });
+    return [...first, ...repeated];
+  };
+  // Mélangés, puis les plus anciens d'abord (tri stable : le reste de l'ordre tient à âge égal)
+  const oldestFirst = questions =>
+    newAnswersFirst(shuffle(questions, random)).sort((a, b) => ageOf(a) - ageOf(b));
 
   // Priorité aux questions non jouées, complétées si besoin par les plus anciennes ;
   // avec `priority`, rang par rang
   const ranks = priority ? [...new Set(unique.map(priority))].sort((a, b) => a - b) : [null];
   const ordered = ranks.flatMap(rank => {
     const inRank = question => rank === null || priority(question) === rank;
-    return [...shuffle(fresh.filter(inRank), random), ...oldestFirst(reused.filter(inRank))];
+    return [
+      ...newAnswersFirst(shuffle(fresh.filter(inRank), random)),
+      ...oldestFirst(reused.filter(inRank)),
+    ];
   });
   const selection = ordered.slice(0, size);
 

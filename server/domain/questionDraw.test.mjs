@@ -158,6 +158,18 @@ describe('drawQuestions', () => {
     }
   })
 
+  test('une même réponse ne sort deux fois que faute d’autres', () => {
+    const of = (id, answer) => ({ ...q(id), answer })
+    const pool = [of('a', 'Naruto'), of('b', 'naruto '), of('c', 'Naruto'), of('d', 'Bleach'), of('e', 'One Piece')]
+    for (let i = 0; i < 200; i++) {
+      assert.strictEqual(new Set(drawQuestions(pool, 3).map(x => x.answer.trim().toLowerCase())).size, 3)
+      assert.strictEqual(drawQuestions(pool, 5).length, 5)
+      // Un inédit d'une œuvre déjà sortie passe avant un extrait déjà joué
+      const next = drawQuestions(pool, 3, { previous: [pool[3], pool[4]] })
+      assert.deepStrictEqual(ids(next).sort(), ['a', 'b', 'c'])
+    }
+  })
+
   test('aléa dégénéré : l’ordre change quand même (filet de sécurité)', () => {
     const pool = [q('a'), q('b')]
     const random = () => 0.999999
