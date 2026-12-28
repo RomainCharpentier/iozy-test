@@ -957,7 +957,6 @@ export default function Game({
           !gameEndedRef.current &&
           mediaStartTimeRef.current === null &&
           gameDurationMsRef.current &&
-          mediaReadyRef.current &&
           phaseStartTimeRef.current === null
         ) {
           console.warn('[Game] Fallback: onMediaStart pas appelé après 3s, démarrage du timer')
@@ -1171,10 +1170,10 @@ export default function Game({
         return
       }
 
-      // Sinon, le chrono démarrera avec le média (handleMediaStart lit syncedDeadlineRef)
+      // La manche est déjà en route : le chrono part tout de suite, même si l'extrait ne se
+      // lance jamais (son automatique refusé, vidéo indisponible)
       gameDurationMsRef.current = durationMs
-      setIsRevealPhase(false)
-      setTimeRemaining(Math.max(0, (deadline - now) / 1000))
+      handleMediaStart()
     }
 
     socket.on('room:state', handleRoomState)

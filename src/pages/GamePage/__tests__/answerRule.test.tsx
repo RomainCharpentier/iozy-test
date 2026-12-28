@@ -312,6 +312,35 @@ describe('Réponse en ligne', () => {
     expect(input().value).toBe('')
   })
 
+  it.each([
+    ['retour en pleine manche', 'sync'],
+    ['extrait pas encore chargé au départ', 'go'],
+  ])('%s, vidéo qui ne part pas : le chrono descend quand même', (_cas, how) => {
+    soundSpies.playStart?.mockClear()
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    act(() => {
+      fakeSocket.serverEmit('game:start', { questions: publicQuestions, questionIndex: 0, players })
+      if (how === 'go') fakeSocket.serverEmit('game:go', { durationMs: DURATION_MS })
+      else
+        fakeSocket.serverEmit('game:sync', {
+          startedAt: 0,
+          durationMs: DURATION_MS,
+          timeRemainingMs: DURATION_MS,
+          serverTime: 0,
+          questionIndex: 0,
+        })
+    })
+    advance(8000)
+    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[12]/)
+    // Le lecteur finit par partir : le chrono ne recule pas, le signal ne se rejoue pas
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(1000)
+    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[01]/)
+    expect(soundSpies.playStart).toHaveBeenCalledTimes(1)
+  })
+
   it('coupure avant le « go » : la réponse déjà tapée part quand même au départ', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
