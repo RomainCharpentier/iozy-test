@@ -426,7 +426,7 @@
 
 // Le titre que le compte porte, sous le nom
 .stepTitle {
-  max-width: 12rem;
+  max-width: min(12rem, 100%);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

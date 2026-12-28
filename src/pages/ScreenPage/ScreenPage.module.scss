@@ -179,6 +179,7 @@
   align-items: center;
   gap: 1rem;
   font-size: 2.5rem;
+  white-space: nowrap;
 }
 
 .timer {
@@ -361,6 +362,10 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.podiumStep .playerScore {
+  font-size: min(2rem, calc(var(--carte) * 0.24));
+}
+
 /* Une télé en 720p : à ces tailles, la troupe écrasait l'extrait à 22 px, vidéo du reveal comprise */
 @media (max-height: 800px) {
   .screen {
@@ -387,8 +392,14 @@
     gap: 1rem;
   }
 
-  .game .team {
-    padding: 0.25rem 1rem;
+  /* Quatre équipes à quatre chiffres tiennent sur la ligne du haut */
+  .teams {
+    gap: 0.5rem;
+  }
+
+  .team {
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
     font-size: 1.5rem;
   }
 
