@@ -3,7 +3,7 @@
  * Aucune dépendance externe
  */
 
-import { matchesAnswer, normalizeAnswer, otherAcceptedAnswers } from './answerUtils.js';
+import { matchesAnswer, otherAcceptedAnswers } from './answerUtils.js';
 import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
@@ -241,27 +241,6 @@ export function validateAnswers(room) {
         const answer = room.game.answers[playerId];
         // Utiliser la fonction de normalisation pour gérer les accents et caractères spéciaux
         const isCorrect = answer !== undefined && matchesAnswer(answer, currentQuestion);
-
-        // Log pour déboguer
-        if (answer !== undefined && !isCorrect) {
-            const normalizedUser = normalizeAnswer(answer);
-            const normalizedCorrect = normalizeAnswer(currentQuestion.answer);
-            // Calculer la distance pour le debug
-            const maxLength = Math.max(normalizedUser.length, normalizedCorrect.length);
-            const distance = normalizedUser.length !== normalizedCorrect.length
-                ? Math.abs(normalizedUser.length - normalizedCorrect.length)
-                : Array.from(normalizedUser).filter((char, i) => char !== normalizedCorrect[i]).length;
-            console.log('[validateAnswers] Réponse incorrecte:', {
-                playerId,
-                userAnswer: answer,
-                correctAnswer: currentQuestion.answer,
-                normalizedUser,
-                normalizedCorrect,
-                distance,
-                maxLength,
-                maxAllowedDistance: maxLength <= 5 ? 1 : Math.max(1, Math.floor(maxLength * 0.1))
-            });
-        }
 
         validatedAnswers[playerId] = isCorrect;
 

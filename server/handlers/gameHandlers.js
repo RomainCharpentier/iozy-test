@@ -699,19 +699,10 @@ export function setupGameHandlers(socket, io) {
       return;
     }
 
-    console.log('[game:ready] Événement reçu', { roomCode, socketId: socket.id });
-    
     const room = roomRepository.get(roomCode);
     if (!room?.game) {
-      console.log('[game:ready] Room ou game non trouvé', { roomCode, hasRoom: !!room, hasGame: !!room?.game });
       return;
     }
-
-    console.log('[game:ready] Joueurs dans la room', { 
-      roomCode, 
-      players: room.players.map(p => ({ id: p.id, socketId: p.socketId, name: p.name, connected: p.connected })),
-      socketId: socket.id
-    });
 
     // L'écran de salon (N-03) : la salle attend aussi qu'il ait chargé l'extrait
     if (isScreenSocket(room, socket.id)) {
@@ -725,15 +716,8 @@ export function setupGameHandlers(socket, io) {
 
     const player = findPlayerBySocketId(room, socket.id);
     if (!player) {
-      console.log('[game:ready] Joueur non trouvé par socketId', { 
-        roomCode, 
-        socketId: socket.id,
-        players: room.players.map(p => ({ id: p.id, socketId: p.socketId, name: p.name }))
-      });
       return;
     }
-
-    console.log('[game:ready] Joueur prêt', { roomCode, playerId: player.id, playerName: player.name, socketId: socket.id });
 
     if (!(room.game.readyPlayers instanceof Set)) {
       room.game.readyPlayers = new Set();
