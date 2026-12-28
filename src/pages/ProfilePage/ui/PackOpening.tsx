@@ -131,14 +131,12 @@ function Opening({
 
   return (
     <div className={styles.stage} data-best={best} data-phase={phase}>
+      {/* La ligne garde sa place avant le résultat : les cartes ne bougent pas */}
       <Dialog.Description className={styles.lead} aria-live="polite">
-        {phase !== 'cards'
-          ? 'Ouvre le paquet pour découvrir tes trois pièces.'
-          : !done
-            ? 'Retourne les cartes. La plus rare est la dernière.'
-            : shards > 0
-              ? `Les doublons sont rendus en éclats : +${shards} pour toi.`
-              : 'Tout est nouveau !'}
+        {done &&
+          (shards > 0
+            ? `Les doublons sont rendus en éclats : +${shards} pour toi.`
+            : 'Tout est nouveau !')}
       </Dialog.Description>
 
       {phase !== 'cards' ? (
