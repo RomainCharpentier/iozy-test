@@ -738,7 +738,9 @@ export default function Game({
           // Le timer sera démarré dans handleMediaStart quand le média commence vraiment à jouer
           setWaitingForGo(false)
           setIsRevealPhase(false)
-          setTimeRemaining(0) // Sera mis à jour dans handleMediaStart
+          // Sera mis à jour dans handleMediaStart ; déjà lancé, il garde sa valeur (en pause,
+          // aucun tick ne la rendrait)
+          if (phaseStartTimeRef.current === null) setTimeRemaining(0)
         } else {
           setWaitingForGo(true)
         }
@@ -1092,6 +1094,7 @@ export default function Game({
         // Chrono déjà lancé (resynchronisation après coupure) : le réaligner sur le serveur
         phaseStartTimeRef.current = deadline - durationMs
         gameDurationMsRef.current = durationMs
+        setTimeRemaining((deadline - now) / 1000)
         timerTickRef.current?.()
         return
       }

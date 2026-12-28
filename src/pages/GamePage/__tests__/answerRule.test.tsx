@@ -341,6 +341,50 @@ describe('Réponse en ligne', () => {
     expect(soundSpies.playStart).toHaveBeenCalledTimes(1)
   })
 
+  it('rechargé pendant une pause : le chrono montre le temps figé, et repart de là', () => {
+    const pause = { reason: 'host', since: Date.now() }
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    const state = {
+      phase: 'playing',
+      players,
+      pause,
+      questions: publicQuestions,
+      game: { questionIndex: 0, step: 'playing', durationMs: DURATION_MS, timeRemainingMs: 11000 },
+    }
+    // Le vrai ordre : room:rejoin et game:get-state répondent en rafale
+    act(() => {
+      fakeSocket.serverEmit('room:rejoined')
+      for (let i = 0; i < 2; i++) {
+        fakeSocket.serverEmit('room:state', state)
+        fakeSocket.serverEmit('game:start', {
+          questions: publicQuestions,
+          questionIndex: 0,
+          players,
+        })
+        fakeSocket.serverEmit('game:sync', {
+          startedAt: 0,
+          durationMs: DURATION_MS,
+          timeRemainingMs: 11000,
+          serverTime: 0,
+          questionIndex: 0,
+          phase: 'guess',
+          paused: true,
+        })
+        fakeSocket.serverEmit('game:paused', {
+          reason: 'host',
+          questionIndex: 0,
+          remainingMs: 11000,
+        })
+      }
+      fakeSocket.serverEmit('room:state', state)
+    })
+    advance(5000)
+    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[01]/)
+    server('game:resumed', { questionIndex: 0, remainingMs: 11000 })
+    advance(2000)
+    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:0[89]/)
+  })
+
   it('coupure avant le « go » : la réponse déjà tapée part quand même au départ', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
