@@ -296,6 +296,11 @@
     .bubble {
       max-width: 100%;
     }
+
+    // Dès cinq, les points prenaient la place du nom ; le classement, à côté, les donne
+    &:has(> :nth-child(5)) .points {
+      display: none;
+    }
   }
 }
 
