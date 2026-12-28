@@ -338,7 +338,8 @@ describe('Réponse en ligne', () => {
     })
     advance(1000)
     expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[01]/)
-    expect(soundSpies.playStart).toHaveBeenCalledTimes(1)
+    // Revenu en pleine manche, il n'y a pas de départ à annoncer
+    expect(soundSpies.playStart?.mock.calls.length ?? 0).toBe(how === 'go' ? 1 : 0)
   })
 
   it('rechargé pendant une pause : le chrono montre le temps figé, et repart de là', () => {

@@ -405,11 +405,13 @@ export default function Game({
     // (cela sera géré dans handleGameGo)
   }, [roomCode])
 
-  const handleMediaStart = () => {
+  const handleMediaStart = () => startClock(true)
+
+  const startClock = (announce = false) => {
     // Le média commence vraiment à jouer maintenant
     // C'est le bon moment pour démarrer le timer (durée annoncée par le serveur)
     if (!gameDurationMsRef.current) {
-      console.warn('[Game] handleMediaStart: gameDurationMsRef non disponible')
+      console.warn('[Game] startClock: gameDurationMsRef non disponible')
       return
     }
     const durationMs = gameDurationMsRef.current
@@ -435,7 +437,7 @@ export default function Game({
     setTimeRemaining(initialRemaining)
 
     // Démarrer le timer maintenant que le média joue vraiment
-    startTimerCalculation(startedAt, durationMs)
+    startTimerCalculation(startedAt, durationMs, announce)
   }
 
   // Nettoyer le timer de calcul du temps restant
@@ -456,15 +458,15 @@ export default function Game({
     }
   }
 
-  const startTimerCalculation = (startedAt: number, durationMs: number) => {
+  const startTimerCalculation = (startedAt: number, durationMs: number, announce: boolean) => {
     // Éviter le double démarrage du timer
     if (phaseStartTimeRef.current !== null && gameDurationMsRef.current !== null) {
       return
     }
 
     clearTimerInterval()
-    // Signal sonore du début de la devinette (le chrono part maintenant)
-    soundManager.playStart()
+    // Signal du début de la devinette, pas pour qui revient en pleine manche
+    if (announce) soundManager.playStart()
 
     // Réinitialiser les états au démarrage du timer
     setIsRevealPhase(false)
@@ -1102,7 +1104,7 @@ export default function Game({
       // La manche est déjà en route : le chrono part tout de suite, même si l'extrait ne se
       // lance jamais (son automatique refusé, vidéo indisponible)
       gameDurationMsRef.current = durationMs
-      handleMediaStart()
+      startClock()
     }
 
     socket.on('room:state', handleRoomState)
