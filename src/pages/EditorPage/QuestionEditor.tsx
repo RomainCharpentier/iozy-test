@@ -292,7 +292,7 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
       <div className={styles.editorPanel}>
         <div className={styles.panelHeader}>
           <div className={styles.titleRow}>
-            <h2>Questions</h2>
+            <h1>Questions</h1>
             <button className={styles.addButton} onClick={() => navigate('/editeur/importer')}>
               <Plus size={18} aria-hidden="true" />
               Importer une vidéo

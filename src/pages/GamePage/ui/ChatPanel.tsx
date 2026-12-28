@@ -33,7 +33,7 @@ export default function ChatPanel({
   news,
 }: ChatPanelProps) {
   const [draft, setDraft] = useState('')
-  const logRef = useRef<HTMLOListElement>(null)
+  const logRef = useRef<HTMLDivElement>(null)
 
   // Le dernier message reste en vue
   useEffect(() => {
@@ -51,26 +51,26 @@ export default function ChatPanel({
       <h2 id="game-chat-title" className={styles.title}>
         Chat
       </h2>
-      <ol ref={logRef} className={styles.log} role="log" aria-label="Messages">
+      <div ref={logRef} className={styles.log} role="log" aria-label="Messages">
         {news && (
-          <li className={styles.news} data-testid="streak-news">
+          <div className={styles.news} data-testid="streak-news">
             <Flame size={14} strokeWidth={2.5} aria-hidden="true" />
             {news}
-          </li>
+          </div>
         )}
         {messages.map((m) => (
-          <li
+          <div
             key={m.seq}
             className={styles.message}
             data-self={m.playerId === selfId ? 'true' : undefined}
           >
             <span className={styles.author}>{nameOf(m.playerId)}</span> {m.text}
-          </li>
+          </div>
         ))}
         {messages.length === 0 && !news && (
-          <li className={styles.empty}>Personne n’a encore écrit.</li>
+          <div className={styles.empty}>Personne n’a encore écrit.</div>
         )}
-      </ol>
+      </div>
       <form className={styles.form} onSubmit={submit}>
         <input
           className={styles.input}

@@ -11,14 +11,16 @@
 
 .panelHeader {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-4);
   margin-bottom: var(--space-8);
   padding-bottom: var(--space-6);
   border-bottom: var(--border-width-thin) solid var(--color-border);
 }
 
-.panelHeader h2 {
+.panelHeader h1 {
   /* Le titre d'une section, à l'échelle des apps Iozy (lot 234) : 28 px. */
   margin: 0;
   font-family: var(--font-family-display);
@@ -35,20 +37,6 @@
 
 .panelSection {
   margin-bottom: var(--space-8);
-}
-
-.sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--space-6);
-  gap: var(--space-4);
-}
-
-.sectionHeader h3 {
-  margin: 0;
-  font-size: 1.3rem;
-  color: var(--text-color);
 }
 
 .modalOverlay {
@@ -466,4 +454,3 @@
   background: var(--error-alpha);
   color: var(--error-text);
 }
-

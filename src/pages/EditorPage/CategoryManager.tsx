@@ -248,7 +248,16 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
       />
       <div className={styles.editorPanel}>
         <div className={styles.panelHeader}>
-          <h2>Catégories</h2>
+          <h1>Catégories</h1>
+          <button
+            className={styles.addButton}
+            onClick={() => {
+              cancelEdit()
+              setShowAddForm(true)
+            }}
+          >
+            <Plus size={16} aria-hidden="true" /> Ajouter une catégorie
+          </button>
         </div>
 
         {(showAddForm || editingId !== null) && (
@@ -397,19 +406,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
 
         <div className={styles.panelContent}>
           <div className={styles.panelSection}>
-            <div className={styles.sectionHeader}>
-              <h3>Catégories existantes</h3>
-              <button
-                className={styles.addButton}
-                onClick={() => {
-                  cancelEdit()
-                  setShowAddForm(true)
-                }}
-              >
-                <Plus size={16} aria-hidden="true" /> Ajouter une catégorie
-              </button>
-            </div>
-
             <div className={styles.categoriesGridManager}>
               {categories.map((category) => (
                 <div key={category.id} className={styles.categoryCardManager}>
