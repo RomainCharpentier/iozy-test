@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
-import { matchesAnswer, otherAcceptedAnswers } from './answerUtils.js';
+import { compareAnswers, matchesAnswer, otherAcceptedAnswers } from './answerUtils.js';
 
 test('sigle exact d\'un titre de trois mots ou plus', () => {
   const mha = { answer: 'My Hero Academia' };
@@ -43,4 +43,14 @@ test('un autre numéro est une autre œuvre, pas une faute de frappe', () => {
   assert.ok(matchesAnswer('Terminator II', { answer: 'Terminator 2' }));
   assert.ok(matchesAnswer('personna 5', { answer: 'Persona 5' }), 'la faute de frappe reste tolérée');
   assert.ok(matchesAnswer('seven', { answer: 'Se7en' }));
+});
+
+test('deux lettres voisines inversées ne font qu’une faute de frappe', () => {
+  assert.equal(compareAnswers('Desapcito', 'Despacito'), true);
+  assert.equal(compareAnswers('Naurto', 'Naruto'), true);
+  assert.equal(compareAnswers('Luipn', 'Lupin'), true);
+  // Deux inversions dans un titre court : trop loin
+  assert.equal(compareAnswers('aNurot', 'Naruto'), false);
+  // Un numéro inversé est un autre titre
+  assert.equal(compareAnswers('FIFA 12', 'FIFA 21'), false);
 });

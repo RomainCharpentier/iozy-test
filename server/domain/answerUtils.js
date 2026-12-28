@@ -28,7 +28,8 @@ export function normalizeAnswer(answer) {
 }
 
 /**
- * Calcule la distance de Levenshtein entre deux chaînes
+ * Distance de Levenshtein entre deux chaînes ; deux lettres voisines inversées
+ * (« Naurto ») comptent pour une faute, pas deux
  */
 function levenshteinDistance(str1, str2) {
     const len1 = str1.length;
@@ -52,6 +53,9 @@ function levenshteinDistance(str1, str2) {
                     matrix[i][j - 1] + 1,
                     matrix[i - 1][j - 1] + 1
                 );
+                if (i > 1 && j > 1 && str1[i - 1] === str2[j - 2] && str1[i - 2] === str2[j - 1]) {
+                    matrix[i][j] = Math.min(matrix[i][j], matrix[i - 2][j - 2] + 1);
+                }
             }
         }
     }
