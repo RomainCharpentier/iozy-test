@@ -304,6 +304,15 @@
   }
 }
 
+/* Trop de rangées pour l'écran : la troupe défile, le champ de réponse garde sa place */
+@media (min-width: #{bp.$bp-md}) and (min-height: 500px) {
+  .troupe[data-heads]:not([data-size='large']) {
+    flex-shrink: 1;
+    align-content: safe center;
+    overflow-y: auto;
+  }
+}
+
 /* Téléphone couché : juste sous la réponse, sans s'étirer à la hauteur du classement */
 @media (min-width: #{bp.$bp-md}) and (max-height: 499px) {
   .troupe {
