@@ -6,7 +6,10 @@ import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
 import { Tv } from 'lucide-react'
-import AnswerInput from '@/pages/GamePage/question/AnswerInput'
+import AnswerInput, { guessStatus } from '@/pages/GamePage/question/AnswerInput'
+import ChoiceGrid from '@/pages/GamePage/question/ChoiceGrid'
+import choiceStyles from '@/pages/GamePage/question/ChoiceGrid.module.scss'
+import SkipVoteButton from '@/pages/GamePage/question/SkipVoteButton'
 import RevealResult, { type RevealRow } from '@/pages/GamePage/question/RevealResult'
 import ExtraAnswerField from '@/pages/GamePage/question/ExtraAnswerField'
 import {
@@ -525,6 +528,35 @@ export default function QuestionCard({
       : undefined
   const showResult = isRevealPhase && !!revealedAnswer
 
+  const attempts = speedOn
+    ? {
+        target: speed!.mainTarget,
+        pending: !!speed!.pending.main,
+        early: speed!.tooEarly(),
+        shakeKey: lastGuess && !lastGuess.field && !lastGuess.correct ? lastGuess.seq : 0,
+      }
+    : undefined
+  const skipNeeded = speedOn
+    ? Math.floor(players.filter((p) => p.connected !== false).length / 2) + 1
+    : undefined
+
+  // « Quatre choix » : un seul essai, le premier titre choisi reste
+  const choices = question.choices
+  const choiceLocked = speedOn ? mainLocked || attempts!.pending : trimmedAnswer !== ''
+  const handlePick = (title: string) => {
+    // En pause, le serveur ne reçoit rien : les touches ne choisissent pas sous le voile
+    if (choiceLocked || !guessing || shouldPause) return
+    if (steps) answerWorthRef.current = { id: question.id, worth: steps.worth }
+    handleSubmit(title)
+  }
+  const choiceStatus = () => {
+    if (isRevealPhase) return { tone: 'info', text: '' }
+    if (choiceLocked || attempts?.early) {
+      return guessStatus({ attempts, saveStatus, missed: false, listOpen: false })
+    }
+    return { tone: 'info', text: worth ? `${worth} point${worth > 1 ? 's' : ''}` : '' }
+  }
+
   return (
     <div className={`${gameStyles.questionCard} ${gameStyles.questionCardGameInterfaceGame}`}>
       <div className={gameStyles.mediaRow}>
@@ -637,7 +669,7 @@ export default function QuestionCard({
               mine={userAnswer}
               isCorrect={isCurrentPlayerCorrect}
               correctAnswer={revealedAnswer}
-              acceptedAnswers={acceptedAnswers}
+              acceptedAnswers={choices ? undefined : acceptedAnswers}
               rows={revealRows}
               points={roundTotal}
               secondsRemaining={timeRemaining}
@@ -652,84 +684,98 @@ export default function QuestionCard({
       {stage}
 
       <div className={gameStyles.gameInterfaceAnswer}>
-        <AnswerInput
-          value={userAnswer}
-          onChange={handleAnswerChange}
-          onSubmit={handleSubmit}
-          // Classique : modifiable pendant tout le guess, figé au reveal. Rapidité :
-          // figé aussi une fois trouvé ou sans essai
-          disabled={isRevealPhase || mainLocked}
-          inputRef={(el) => {
-            inputRefs.current['online'] = el
-          }}
-          saveStatus={saveStatus}
-          suggestionPool={rules.typingHelp ? answerSuggestions : []}
-          attempts={
-            speedOn
-              ? {
-                  target: speed!.mainTarget,
-                  pending: !!speed!.pending.main,
-                  early: speed!.tooEarly(),
-                  shakeKey: lastGuess && !lastGuess.field && !lastGuess.correct ? lastGuess.seq : 0,
-                }
-              : undefined
-          }
-          worth={worth}
-          skipNeeded={
-            speedOn
-              ? Math.floor(players.filter((p) => p.connected !== false).length / 2) + 1
-              : undefined
-          }
-          isReveal={isRevealPhase}
-          isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
-          label={extraFields.length > 0 ? 'Titre' : undefined}
-          placeholder={kindPlaceholder ?? (extraFields.length > 0 ? 'Titre' : undefined)}
-          extra={
-            extraFields.length > 0
-              ? extraFields.map(({ key, label }) => (
-                  <ExtraAnswerField
-                    key={key}
-                    fieldKey={key}
-                    label={label}
-                    restored={restoredAnswer?.fields[key]}
-                    active={isGuessActive}
-                    isReveal={isRevealPhase}
-                    delayMs={sendImmediately ? 0 : AUTO_SEND_DELAY_MS}
-                    send={(fieldKey, value) => {
-                      fieldValuesRef.current[fieldKey] = value
-                      onFieldAnswer?.(fieldKey, value)
-                    }}
-                    registerFlush={registerFieldFlush}
-                    isCorrect={fieldsReveal?.validated?.[key]}
-                    ackPending={answerAckPending}
-                    guess={
-                      speedOn
-                        ? {
-                            target: speed!.fieldTarget(key),
-                            pending: !!speed!.pending[key],
-                            onDraft: (fieldKey, value) => {
-                              fieldDraftsRef.current[fieldKey] = value
-                            },
-                            submit: (fieldKey, value) => {
-                              fieldValuesRef.current[fieldKey] = value
-                              speed!.submitGuess(value, fieldKey)
-                            },
-                            shakeKey:
-                              lastGuess?.field === key && !lastGuess.correct ? lastGuess.seq : 0,
-                          }
-                        : undefined
-                    }
-                  />
-                ))
-              : undefined
-          }
-          onSkipVote={handleSkipVote}
-          skipVotes={skipVotes}
-          players={players}
-          isGameEnded={isGameEnded}
-          isMediaReady={isMediaReady}
-          waitingForGo={waitingForGo}
-        />
+        {choices ? (
+          <ChoiceGrid
+            choices={choices}
+            hidden={waitingForGo && !isRevealPhase}
+            picked={trimmedAnswer}
+            locked={choiceLocked}
+            onPick={handlePick}
+            verdict={mainLocked ? speed!.mainTarget.found : undefined}
+            correct={isRevealPhase ? revealedAnswer : undefined}
+            status={choiceStatus()}
+            skip={
+              handleSkipVote && (
+                <SkipVoteButton
+                  className={choiceStyles.skip}
+                  onVote={handleSkipVote}
+                  skipVotes={skipVotes}
+                  players={players}
+                  isReveal={isRevealPhase}
+                  isGameEnded={isGameEnded}
+                  ready={isMediaReady && !waitingForGo}
+                  needed={skipNeeded}
+                />
+              )
+            }
+          />
+        ) : (
+          <AnswerInput
+            value={userAnswer}
+            onChange={handleAnswerChange}
+            onSubmit={handleSubmit}
+            // Classique : modifiable pendant tout le guess, figé au reveal. Rapidité :
+            // figé aussi une fois trouvé ou sans essai
+            disabled={isRevealPhase || mainLocked}
+            inputRef={(el) => {
+              inputRefs.current['online'] = el
+            }}
+            saveStatus={saveStatus}
+            suggestionPool={rules.typingHelp ? answerSuggestions : []}
+            attempts={attempts}
+            worth={worth}
+            skipNeeded={skipNeeded}
+            isReveal={isRevealPhase}
+            isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
+            label={extraFields.length > 0 ? 'Titre' : undefined}
+            placeholder={kindPlaceholder ?? (extraFields.length > 0 ? 'Titre' : undefined)}
+            extra={
+              extraFields.length > 0
+                ? extraFields.map(({ key, label }) => (
+                    <ExtraAnswerField
+                      key={key}
+                      fieldKey={key}
+                      label={label}
+                      restored={restoredAnswer?.fields[key]}
+                      active={isGuessActive}
+                      isReveal={isRevealPhase}
+                      delayMs={sendImmediately ? 0 : AUTO_SEND_DELAY_MS}
+                      send={(fieldKey, value) => {
+                        fieldValuesRef.current[fieldKey] = value
+                        onFieldAnswer?.(fieldKey, value)
+                      }}
+                      registerFlush={registerFieldFlush}
+                      isCorrect={fieldsReveal?.validated?.[key]}
+                      ackPending={answerAckPending}
+                      guess={
+                        speedOn
+                          ? {
+                              target: speed!.fieldTarget(key),
+                              pending: !!speed!.pending[key],
+                              onDraft: (fieldKey, value) => {
+                                fieldDraftsRef.current[fieldKey] = value
+                              },
+                              submit: (fieldKey, value) => {
+                                fieldValuesRef.current[fieldKey] = value
+                                speed!.submitGuess(value, fieldKey)
+                              },
+                              shakeKey:
+                                lastGuess?.field === key && !lastGuess.correct ? lastGuess.seq : 0,
+                            }
+                          : undefined
+                      }
+                    />
+                  ))
+                : undefined
+            }
+            onSkipVote={handleSkipVote}
+            skipVotes={skipVotes}
+            players={players}
+            isGameEnded={isGameEnded}
+            isMediaReady={isMediaReady}
+            waitingForGo={waitingForGo}
+          />
+        )}
       </div>
     </div>
   )

@@ -550,16 +550,31 @@ export default function RoomConfigPanel({
                   {
                     value: 'classic' as const,
                     label: 'Classique',
-                    hint: 'Une réponse modifiable, 1 point',
+                    hint: rules.choices
+                      ? 'Un seul essai, 1 point'
+                      : 'Une réponse modifiable, 1 point',
                   },
                   {
                     value: 'speed' as const,
                     label: 'Rapidité',
-                    hint: '3 essais, plus tu trouves vite, plus tu marques',
+                    hint: rules.choices
+                      ? 'Un seul essai, plus tu trouves vite, plus tu marques'
+                      : '3 essais, plus tu trouves vite, plus tu marques',
                   },
                 ]}
               />
-              {rules.mode === 'speed' && (
+              <Segmented
+                id="room-choices"
+                label="Réponse"
+                small
+                value={rules.choices}
+                onChange={(choices) => setRules({ choices })}
+                options={[
+                  { value: false, label: 'Écrire', testId: 'choices-off' },
+                  { value: true, label: 'Choisir parmi quatre', testId: 'choices-on' },
+                ]}
+              />
+              {rules.mode === 'speed' && !rules.choices && (
                 <Segmented
                   id="room-attempts"
                   label="Essais par extrait"
@@ -652,17 +667,19 @@ export default function RoomConfigPanel({
                   { value: 'never' as const, label: 'Jamais', testId: 'hints-never' },
                 ]}
               />
-              <label className={styles.toggle}>
-                <input
-                  type="checkbox"
-                  checked={rules.typingHelp}
-                  onChange={(e) => {
-                    soundManager.playClick()
-                    setRules({ typingHelp: e.target.checked })
-                  }}
-                />
-                Aide à la saisie
-              </label>
+              {!rules.choices && (
+                <label className={styles.toggle}>
+                  <input
+                    type="checkbox"
+                    checked={rules.typingHelp}
+                    onChange={(e) => {
+                      soundManager.playClick()
+                      setRules({ typingHelp: e.target.checked })
+                    }}
+                  />
+                  Aide à la saisie
+                </label>
+              )}
             </Group>
           )}
 

@@ -7,6 +7,7 @@ import { matchesAnswer, otherAcceptedAnswers } from './answerUtils.js';
 import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
+import { withChoices } from './choices.js';
 import { isSpeedRound, totalizeSpeedRound, withVariants, guessDurationMs, classicPoints } from './round.js';
 import { buildRecap, recordEvening, recordRound } from './recap.js';
 import { refreshAnimators, isAnimator, playingPlayers } from './room.js';
@@ -76,7 +77,7 @@ function setQuestionPool(room, questions, questionCount) {
     resetGameMemory(room);
     const selection = questionCount == null ? pool : drawForEvening(room, pool, questionCount);
     // Nouveau point de départ aléatoire pour chaque question, à chaque partie
-    room.questions = withVariants(withStartFractions(selection), room.rules);
+    room.questions = withChoices(withVariants(withStartFractions(selection), room.rules), room.rules, pool);
     room.questionCount = room.questions.length;
 }
 
@@ -123,7 +124,7 @@ export function restartGame(room) {
     if (room.questions && room.questions.length > 0) {
         const pool = room.questionPool && room.questionPool.length > 0 ? room.questionPool : room.questions;
         const count = room.questionCount || room.questions.length;
-        room.questions = withVariants(withStartFractions(drawForEvening(room, pool, count)), room.rules);
+        room.questions = withChoices(withVariants(withStartFractions(drawForEvening(room, pool, count)), room.rules), room.rules, pool);
     }
 
     room.currentQuestionIndex = 0;
@@ -168,6 +169,12 @@ export function storeAnswer(room, socketId, answer, fieldAnswers = null) {
 
     // Pas de réponse avant le « go » (chrono non parti) ni après la validation (reveal)
     if (!room.game?.startedAt || room.game.validatedAnswers?._validated) return { isValid: false };
+
+    // « Quatre choix » : un titre de la liste, et le premier choisi reste
+    if (currentQuestion.choices && answer !== undefined) {
+        const kept = room.game.answers[player.id];
+        if (!currentQuestion.choices.includes(answer) || (kept && kept !== answer)) return { isValid: false };
+    }
 
     // Enregistrer la réponse sans la valider
     // `answer` absent : seuls des champs (artiste…) sont envoyés, la réponse principale reste

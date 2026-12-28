@@ -2,11 +2,10 @@ import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
 import { useState, useEffect, useId, useRef } from 'react'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { Check, CornerDownLeft, SkipForward } from 'lucide-react'
+import { CornerDownLeft } from 'lucide-react'
 import * as Popover from '@radix-ui/react-popover'
 import type { Player } from '@/lib/game/types'
-import { getPlayerId } from '@/utils/playerId'
-import { getSkipButtonState } from '@/pages/GamePage/question/skipButton'
+import SkipVoteButton from '@/pages/GamePage/question/SkipVoteButton'
 import { SUGGESTION_MIN_CHARS, formatFoundAt } from '@/lib/game/rules'
 import { normalizeAnswer } from '@/utils/answerNormalization'
 import { matchRange, rankSuggestions } from '@/pages/GamePage/question/suggestionMatch'
@@ -71,7 +70,7 @@ const essais = (n: number) => `${n} essai${n > 1 ? 's' : ''}`
  * La ligne sous le champ pendant la devinette : comment répondre, ce que l'essai a donné,
  * et ce qui se passe ensuite. Lue par les lecteurs d'écran à chaque changement.
  */
-function guessStatus({
+export function guessStatus({
   attempts,
   saveStatus,
   missed,
@@ -299,44 +298,6 @@ export default function AnswerInput({
       }
     : {}
 
-  // Bouton « Passer » / « Suivant » : un vote (tous les joueurs connectés, ou la majorité)
-  const playerId = getPlayerId() || ''
-  const connectedIds = new Set(players.filter((p) => p.connected !== false).map((p) => p.id))
-  const baseSkip = getSkipButtonState({
-    isReveal,
-    ready: !isGameEnded && isMediaReady && !waitingForGo,
-    hasVoted: skipVotes.has(playerId),
-    // Seuls les votes des joueurs encore connectés comptent (un joueur parti ou
-    // déconnecté reste dans skipVotes côté serveur mais ne fait plus partie du total)
-    votes: [...skipVotes].filter((id) => connectedIds.has(id)).length,
-    total: connectedIds.size,
-    needed: isReveal ? skipNeeded : undefined,
-  })
-  // Le bouton « Passer » devient « Suivant » au même endroit dès le passage en reveal :
-  // un double-clic impatient sur « Passer » (très courant en fin de chrono) peut donc
-  // atterrir, sans que le joueur l'ait voulu, sur « Suivant » et sauter la révélation
-  // avant même qu'il l'ait lue. On verrouille brièvement « Suivant » à l'entrée du reveal.
-  // Initialisé à isReveal (pas à false) : un montage qui démarre déjà en reveal
-  // (rejoint en cours de partie, remontage) ne doit pas déclencher le verrou, qui ne
-  // protège que contre une vraie transition guess → reveal pendant que le joueur regarde.
-  const wasRevealRef = useRef(isReveal)
-  const [revealJustStarted, setRevealJustStarted] = useState(false)
-  useEffect(() => {
-    if (isReveal && !wasRevealRef.current) {
-      setRevealJustStarted(true)
-      const timeoutId = window.setTimeout(() => setRevealJustStarted(false), 700)
-      wasRevealRef.current = isReveal
-      return () => window.clearTimeout(timeoutId)
-    }
-    wasRevealRef.current = isReveal
-  }, [isReveal])
-  const skip = {
-    ...baseSkip,
-    disabled: baseSkip.disabled || (isReveal && revealJustStarted),
-    title: isReveal && revealJustStarted ? 'La réponse vient de s’afficher…' : baseSkip.title,
-  }
-  const showSkip = Boolean(onSkipVote) && !isGameEnded
-
   return (
     <Popover.Root
       open={shouldOpen}
@@ -444,27 +405,19 @@ export default function AnswerInput({
                 <span className={styles.visuallyHidden}>ma réponse</span>
               </button>
             )}
-            {showSkip && (
-              <button
-                type="button"
-                className={`${styles.skipBtn} ${skip.disabled ? styles.skipBtnDisabled : ''}`}
-                onClick={() => {
+            {onSkipVote && (
+              <SkipVoteButton
+                onVote={() => {
                   closeSuggestions(value)
-                  onSkipVote?.()
+                  onSkipVote()
                 }}
-                disabled={skip.disabled}
-                title={skip.title}
-                aria-label={`${skip.label} (${skip.title})`}
-                data-testid="skip-button"
-              >
-                <span className={styles.skipIcon} aria-hidden="true">
-                  {skip.icon === '✓' ? <Check size={16} /> : <SkipForward size={16} />}
-                </span>
-                <span className={styles.skipLabel}>{skip.label}</span>
-                <span className={styles.skipShortLabel} aria-hidden="true">
-                  {skip.shortLabel}
-                </span>
-              </button>
+                skipVotes={skipVotes}
+                players={players}
+                isReveal={isReveal}
+                isGameEnded={isGameEnded}
+                ready={isMediaReady && !waitingForGo}
+                needed={skipNeeded}
+              />
             )}
             {shouldOpen && (
               <div

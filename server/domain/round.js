@@ -40,7 +40,7 @@ export const SPECIAL_RATES = Object.freeze({ never: 0, sometimes: 0.25, often: 0
 export const FLASH_SECONDS = 8;
 export const FLASH_POINTS = 2;
 
-export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, hints: true, typingHelp: true, specials: 'never', variants: VARIANTS });
+export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, hints: true, typingHelp: true, choices: false, specials: 'never', variants: VARIANTS });
 
 /**
  * Règles reçues d'un client : `mode`, `hintAtStart` (indice dès le début, sinon à
@@ -56,6 +56,8 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
     // Faux : aucun indice de la partie (retirés des questions au tirage, `withVariants`)
     hints: typeof input.hints === 'boolean' ? input.hints : (fallback.hints ?? true),
     typingHelp: typeof input.typingHelp === 'boolean' ? input.typingHelp : fallback.typingHelp,
+    // « Quatre choix » : des titres à choisir au lieu d'écrire, un seul essai (`choices.js`)
+    choices: typeof input.choices === 'boolean' ? input.choices : (fallback.choices ?? false),
     attempts: ATTEMPT_CHOICES.includes(input.attempts) ? input.attempts : (fallback.attempts ?? MAX_ATTEMPTS),
     specials: Object.hasOwn(SPECIAL_RATES, input.specials) ? input.specials : (fallback.specials ?? 'never'),
     variants: Array.isArray(input.variants)
@@ -117,8 +119,9 @@ export function classicPoints(question, answeredAtMs, durationMs) {
   return 1;
 }
 
-/** Essais par cible dans ce salon (3 par défaut) */
+/** Essais par cible dans ce salon (3 par défaut) ; un seul quand les titres sont proposés */
 export function attemptsOf(room) {
+  if (room?.questions?.[room.game?.questionIndex]?.choices) return 1;
   return ATTEMPT_CHOICES.includes(room?.rules?.attempts) ? room.rules.attempts : MAX_ATTEMPTS;
 }
 
@@ -203,6 +206,8 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
   const trimmed = typeof text === 'string' ? text.trim() : '';
   if (!trimmed) return { ok: false, reason: 'EMPTY' };
 
+  if (question.choices && !question.choices.includes(trimmed)) return { ok: false, reason: 'UNKNOWN_CHOICE' };
+
   let expected = null;
   if (field) {
     if (!guessKeys(question).includes(field)) return { ok: false, reason: 'UNKNOWN_FIELD' };
@@ -244,16 +249,18 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
 
 /**
  * Tous les joueurs connectés en ont fini avec la question : titre et champs trouvés,
- * ou plus d'essai. La manche peut alors s'arrêter sans attendre la fin du chrono.
+ * ou plus d'essai (en classique, seulement avec « Quatre choix » : chacun a choisi). La manche peut alors s'arrêter sans attendre la fin du chrono.
  */
 export function everyoneDone(room) {
   const game = room?.game;
-  if (!game || !isSpeedRound(room)) return false;
-  const question = room.questions?.[game.questionIndex];
+  const question = room?.questions?.[game?.questionIndex];
+  const speed = isSpeedRound(room);
+  if (!game || (!speed && !question?.choices)) return false;
   const keys = guessKeys(question);
   // L'animateur ne joue pas (DR-10) : on ne l'attend pas
   const connected = room.players.filter(p => p.connected !== false && p.isAnimator !== true);
   if (connected.length === 0) return false;
+  if (!speed) return connected.every(p => Boolean(game.answers[p.id]));
   const max = attemptsOf(room);
   const done = target => !!target && (target.found || target.attempts >= max);
   return connected.every(p => {

@@ -63,3 +63,20 @@ it('rechargé pendant la révélation : les points de la manche reviennent', () 
   expect(result.current.roundPoints?.points).toEqual({ me: 95 })
   expect(result.current.roundPoints?.foundAt).toEqual({ me: 1900 })
 })
+
+it('essai perdu dans une coupure : au retour, on peut rejouer et il ne passe pas pour envoyé', () => {
+  const { result } = renderHook(() =>
+    useSpeedRound({ roomCode: 'ABCDEF', enabled: true, questionIndex: 0 })
+  )
+  act(() => void result.current.submitGuess('Naruto'))
+  expect(result.current.pending.main).toBe(true)
+  act(() =>
+    handlers['game:guess-state']({
+      questionIndex: 0,
+      main: { attemptsLeft: 1, found: false },
+      fields: {},
+    })
+  )
+  expect(result.current.pending.main).toBeFalsy()
+  expect(result.current.lastSent()).toBeUndefined()
+})

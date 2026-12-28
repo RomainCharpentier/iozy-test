@@ -114,7 +114,8 @@ export function buildGameRecord(room, endedAt) {
       foundBy: foundIds.map(id => keys[id]),
       fastest: fastest ? { participant: keys[fastest.id], ms: Math.round(fastest.ms) } : null,
     });
-    stats.push({ questionKey: key, players: classed.length, found: foundIds.length, foundMs: timed.map(e => e.ms) });
+    // Avec « Quatre choix », on trouve bien plus souvent : la difficulté mesurée serait faussée
+    if (!question.choices) stats.push({ questionKey: key, players: classed.length, found: foundIds.length, foundMs: timed.map(e => e.ms) });
   }
 
   const categories = Array.isArray(room.categories) ? room.categories.filter(c => typeof c === 'string') : [];

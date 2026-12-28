@@ -777,6 +777,8 @@ export function setupGameHandlers(socket, io) {
     if (animator?.socketId) {
       io.to(animator.socketId).emit('game:answer-stored', { playerId: player.id });
     }
+    // « Quatre choix » : tout le monde a choisi, rien ne changera plus
+    maybeEndGuessPhase(io, roomCode, room);
   }));
 
   // Règle « rapidité » (A-01) : chaque essai est jugé tout de suite, par le serveur

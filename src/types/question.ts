@@ -23,6 +23,8 @@ export interface Question {
   startFraction?: number
   /** Manche spéciale tirée par le serveur (X-02) : par paliers, à l'image, éclair */
   variant?: 'steps' | 'image' | 'flash'
+  /** « Quatre choix » : les titres proposés par le serveur, à la place du champ */
+  choices?: string[]
   /** Durée du média en secondes, relevée par l'éditeur : départ calculable avant la lecture */
   duration?: number
   /** Image fixe (pochette, paroles) : jamais de manche à l'image (X-02) */

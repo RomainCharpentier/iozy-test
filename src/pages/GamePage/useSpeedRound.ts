@@ -187,7 +187,14 @@ export function useSpeedRound({
     }
     // En pause, plus d'échéance ; à la reprise, game:sync en redonne une
     const handlePaused = () => setDeadline(null)
-    const handleGuessState = (state: GuessState) => setGuess(state)
+    // Reçu au retour en jeu : un essai encore attendu s'est perdu dans la coupure
+    const handleGuessState = (state: GuessState) => {
+      setGuess(state)
+      setPending((prev) => {
+        for (const key of Object.keys(prev)) if (prev[key]) delete sentRef.current.texts[key]
+        return {}
+      })
+    }
     const handleFound = ({
       playerId,
       field,
@@ -263,8 +270,8 @@ export function useSpeedRound({
   )
 
   const current = guess?.questionIndex === questionIndex ? guess : null
-  // Le nombre d'essais est réglé dans le salon (1, 3 ou 5)
-  const max = rules.attempts
+  // Le nombre d'essais est réglé dans le salon (1, 3 ou 5) ; un seul avec « Quatre choix »
+  const max = rules.choices ? 1 : rules.attempts
   const fresh: TargetState = { attemptsLeft: max, found: false, max }
   const withMax = (t: TargetState | undefined) => (t ? { ...t, max } : fresh)
   return {

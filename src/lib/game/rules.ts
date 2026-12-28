@@ -28,6 +28,8 @@ export interface GameRules {
   hints: boolean
   /** Suggestions pendant la frappe (A-03) */
   typingHelp: boolean
+  /** « Quatre choix » : un titre à choisir parmi quatre au lieu d'écrire, un seul essai */
+  choices: boolean
   /** Essais par cible en règle « rapidité » : 1, 3 ou 5 */
   attempts: number
   /** Fréquence des manches spéciales (les deux règles) */
@@ -41,6 +43,7 @@ export const DEFAULT_RULES: GameRules = {
   hintAtStart: false,
   hints: true,
   typingHelp: true,
+  choices: false,
   attempts: 3,
   // Éclair (8 s), à l'image (sans son) et par paliers (son haché) se demandent : personne ne
   // s'attend à les voir tomber après avoir choisi un chrono
@@ -53,6 +56,7 @@ export const CLASSIC_RULES: GameRules = {
   hintAtStart: true,
   hints: true,
   typingHelp: true,
+  choices: false,
   attempts: 3,
   specials: 'never',
   variants: VARIANTS,
@@ -77,6 +81,7 @@ export function readRules(input: unknown, fallback: GameRules = CLASSIC_RULES): 
     hintAtStart: typeof raw.hintAtStart === 'boolean' ? raw.hintAtStart : fallback.hintAtStart,
     hints: typeof raw.hints === 'boolean' ? raw.hints : fallback.hints,
     typingHelp: typeof raw.typingHelp === 'boolean' ? raw.typingHelp : fallback.typingHelp,
+    choices: typeof raw.choices === 'boolean' ? raw.choices : fallback.choices,
     attempts:
       typeof raw.attempts === 'number' &&
       (ATTEMPT_CHOICES as readonly number[]).includes(raw.attempts)
@@ -127,10 +132,14 @@ export function describeGame({
 /** La règle en une ligne, pour le salon et l'écran « Rejoindre » (A-06) */
 export function describeRules(rules: GameRules): string {
   const specials = rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
+  const oneTry = rules.choices || rules.attempts === 1
   return [
+    rules.choices && 'Quatre titres au choix',
     rules.mode === 'speed'
-      ? `Plus tu trouves vite, plus tu marques · ${rules.attempts === 1 ? '1 seul essai' : `${rules.attempts} essais`}`
-      : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point',
+      ? `Plus tu trouves vite, plus tu marques · ${oneTry ? '1 seul essai' : `${rules.attempts} essais`}`
+      : rules.choices
+        ? '1 seul essai · 1 point'
+        : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point',
     specials && 'manches spéciales',
     rules.hints === false && 'sans indice',
   ]
@@ -149,10 +158,14 @@ export function rulesBrief(rules: GameRules): string {
         : 'indice à mi-chrono'
   const specials = rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
   const mode =
-    rules.mode === 'speed'
-      ? `Rapidité, ${rules.attempts === 1 ? '1 essai' : `${rules.attempts} essais`}`
-      : 'Classique'
-  return [mode, specials && 'manches spéciales', hint].filter(Boolean).join(', ')
+    rules.mode !== 'speed'
+      ? 'Classique'
+      : rules.choices
+        ? 'Rapidité'
+        : `Rapidité, ${rules.attempts === 1 ? '1 essai' : `${rules.attempts} essais`}`
+  return [mode, rules.choices && 'quatre choix', specials && 'manches spéciales', hint]
+    .filter(Boolean)
+    .join(', ')
 }
 
 /** Secondes avant l'ouverture de l'indice (0 : déjà ouvert) : dès le début si l'hôte
