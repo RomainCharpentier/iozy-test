@@ -1,6 +1,7 @@
 import { AlertTriangle, Info, X } from 'lucide-react'
 import styles from '@/components/common/ConfirmDialog.module.scss'
 import * as Dialog from '@radix-ui/react-dialog'
+import { useReturnFocus } from '@/hooks/useReturnFocus'
 
 interface ConfirmDialogProps {
   isOpen: boolean
@@ -26,6 +27,7 @@ export default function ConfirmDialog({
   onCancel,
   variant = 'danger',
 }: ConfirmDialogProps) {
+  const returnFocus = useReturnFocus()
   const tone = variant === 'info' ? 'Info' : 'Danger'
   const Icon = tone === 'Info' ? Info : AlertTriangle
   return (
@@ -34,6 +36,7 @@ export default function ConfirmDialog({
         <Dialog.Overlay className={styles.overlay} />
         <Dialog.Content
           className={styles.dialog}
+          {...returnFocus}
           onEscapeKeyDown={onCancel}
           onInteractOutside={onCancel}
         >

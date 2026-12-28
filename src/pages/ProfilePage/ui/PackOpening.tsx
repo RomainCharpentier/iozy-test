@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MutableRefObject 
 import { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { sceneOf } from '@/lib/avatar/player'
 import {
   RARITY_NAMES,
@@ -53,6 +54,7 @@ interface PackOpeningProps {
  * cartes (P1-2), la fenêtre ne se ferme qu'une fois les pièces montrées.
  */
 export default function PackOpening({ pieces, ...rest }: PackOpeningProps) {
+  const returnFocus = useReturnFocus()
   // Rend vrai si la fermeture a servi à montrer les pièces encore cachées
   const revealOnClose = useRef<() => boolean>(() => false)
   return (
@@ -62,7 +64,7 @@ export default function PackOpening({ pieces, ...rest }: PackOpeningProps) {
     >
       <Dialog.Portal>
         <Dialog.Overlay className={styles.overlay} />
-        <Dialog.Content className={styles.dialog} data-testid="pack-opening">
+        <Dialog.Content className={styles.dialog} data-testid="pack-opening" {...returnFocus}>
           <Dialog.Title className={styles.title}>Ton paquet</Dialog.Title>
           <Dialog.Close asChild>
             <button type="button" className={styles.close} aria-label="Fermer">
