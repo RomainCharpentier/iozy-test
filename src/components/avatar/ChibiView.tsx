@@ -6,8 +6,19 @@ import type { AvatarLook, Pose } from '@/lib/avatar/manifest'
 /** Mouvements faits par le moteur (la charte n'en dessine aucun) : coupés sous mouvement réduit. */
 export type ChibiMotion = 'breath' | 'hop' | 'cheer' | 'shake' | 'slump'
 
-/** `full` : en pied, 2:3, pieds en bas. `head` : la tête dans un carré (pastilles, listes, petites tailles). */
-export type ChibiCrop = 'full' | 'head'
+/** `full` : en pied, 2:3, pieds en bas. `head` : la tête dans un carré (pastilles, listes, petites
+ *  tailles). `bust` : la tête et le haut du corps, 28:29 (places de la partie). */
+export type ChibiCrop = 'full' | 'head' | 'bust'
+
+type Rect = [number, number, number, number]
+
+/** Le buste se déduit de la tête : la même échelle pour tous, mascottes comprises */
+const bustOf = ([x, y, side]: Rect): Rect => [
+  x - side * 0.2,
+  Math.max(0, y - side * 0.06),
+  side * 1.4,
+  side * 1.45,
+]
 
 type Baked = Awaited<ReturnType<typeof bakeAvatar>>
 
@@ -69,7 +80,9 @@ export default function ChibiView({
     const frame = frameRef.current
     if (!canvas || !frame || !baked) return
     const { image, framing } = baked
-    const [sx, sy, sw, sh] = framing[crop] ?? [0, 0, image.width, image.height]
+    const [sx, sy, sw, sh] = (crop === 'bust' && framing.head
+      ? bustOf(framing.head)
+      : framing[crop]) ?? [0, 0, image.width, image.height]
     let drawn = ''
     const draw = () => {
       const dpr = window.devicePixelRatio || 1

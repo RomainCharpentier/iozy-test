@@ -138,6 +138,8 @@ describe('Équipes (N-04) : salon et partie', () => {
     const started = await startGame(host, roomCode, CLASSIC)
     assert.deepStrictEqual(Object.fromEntries(started.players.map(p => [p.name, p.team])), teamsOf(state))
     const all = [host, paul, lea, max]
+    const idOf = name => started.players.find(p => p.name === name).id
+    const ids = new Map([[host, idOf('Hugo')], [paul, idOf('Paul')], [lea, idOf('Lea')], [max, idOf('Max')]])
     const go = async index => {
       for (const client of all) client.emit('game:ready', { roomCode })
       const signal = await paul.waitFor('game:go', () => true, 5000)
@@ -155,7 +157,7 @@ describe('Équipes (N-04) : salon et partie', () => {
     ]
     for (const [client, payload] of answers) {
       client.emit('game:answer', { roomCode, ...payload })
-      await client.waitFor('game:answer-stored')
+      await client.waitFor('game:answer-stored', d => d.playerId === ids.get(client))
     }
     host.emit('game:reveal-now', { roomCode })
     const first = await paul.waitFor('game:answers-validated')
@@ -166,7 +168,7 @@ describe('Équipes (N-04) : salon et partie', () => {
     await paul.waitFor('game:next', () => true, 3000)
     await go(1)
     max.emit('game:answer', { roomCode, answer: 'Song 2' })
-    await max.waitFor('game:answer-stored')
+    await max.waitFor('game:answer-stored', d => d.playerId === ids.get(max))
     host.emit('game:reveal-now', { roomCode })
     const second = await paul.waitFor('game:answers-validated', v => v.questionIndex === 1)
     assert.deepStrictEqual(second.teamPoints, { rose: 0, violet: 1 })

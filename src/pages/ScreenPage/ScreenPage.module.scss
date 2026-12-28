@@ -397,7 +397,7 @@
   font-size: min(2rem, calc(var(--carte) * 0.24));
 }
 
-/* Une télé en 720p : à ces tailles, la troupe écrasait l'extrait à 22 px, vidéo du reveal comprise */
+/* Une télé en 720p : à ces tailles, les personnages écrasaient l'extrait à 22 px, vidéo du reveal comprise */
 @media (max-height: 800px) {
   .screen {
     padding: 2rem;

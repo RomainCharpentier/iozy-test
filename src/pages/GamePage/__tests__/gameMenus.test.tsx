@@ -89,7 +89,7 @@ function TopBarWithQuit({
 }
 
 describe('Barre du haut', () => {
-  it('affiche Inviter, Son et Quitter avec libellé, aria-label et infobulle, sans Paramètres', () => {
+  it('affiche Inviter, Son et Quitter en icônes, nommées par aria-label et infobulle, sans Paramètres', () => {
     render(
       <GameTopBar
         currentQuestionIndex={0}
@@ -102,16 +102,40 @@ describe('Barre du haut', () => {
       />
     )
     for (const [testId, label] of [
-      ['invite-button', 'Inviter'],
-      ['mute-button', 'Son'],
+      ['invite-button', 'inviter'],
+      ['mute-button', 'son'],
       ['quit-button', 'Quitter'],
     ]) {
       const button = screen.getByTestId(testId)
-      expect(button.textContent).toContain(label)
-      expect(button.getAttribute('aria-label')).toBeTruthy()
+      expect(button.getAttribute('aria-label')).toContain(label)
       expect(button.getAttribute('title')).toBe(button.getAttribute('aria-label'))
     }
     expect(screen.queryByTitle(/Paramètres/)).toBeNull()
+  })
+
+  it('chat : une pastille qui s’ouvre et compte les messages non lus', () => {
+    const onToggle = vi.fn()
+    const bar = (chat?: { open: boolean; unread: number; onToggle: () => void }) => (
+      <GameTopBar
+        currentQuestionIndex={0}
+        totalQuestions={5}
+        timeRemaining={12}
+        onQuit={() => {}}
+        chat={chat}
+      />
+    )
+    const { rerender } = render(bar({ open: false, unread: 2, onToggle }))
+    const button = screen.getByRole('button', { name: 'Chat, 2 non lus' })
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(button)
+    expect(onToggle).toHaveBeenCalledOnce()
+    rerender(bar({ open: false, unread: 1, onToggle }))
+    expect(screen.getByRole('button', { name: 'Chat, 1 non lu' })).toBeTruthy()
+    rerender(bar({ open: true, unread: 0, onToggle }))
+    expect(screen.getByRole('button', { name: 'Chat' }).getAttribute('aria-expanded')).toBe('true')
+    // Seul : pas de chat
+    rerender(bar())
+    expect(screen.queryByTestId('chat-button')).toBeNull()
   })
 
   it('menu « … » (petits écrans, UX-9) : Inviter, Pause et Quitter, libellés', () => {

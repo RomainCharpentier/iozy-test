@@ -1,10 +1,19 @@
 /**
- * La mini-carte d'un joueur, sur sa ligne du classement.
+ * La mini-carte d'un joueur, sur sa place en partie.
  */
 import { vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
+import Seats from '@/pages/GamePage/ui/Seats'
 import type { Player } from '@/lib/game/types'
+
+const round = {
+  questionIndex: 0,
+  isRevealPhase: false,
+  foundPlayerIds: [],
+  answeredPlayers: new Set<string>(),
+  playerAnswers: {},
+  validatedAnswers: {},
+}
 
 const players: Player[] = [
   {
@@ -20,8 +29,8 @@ const players: Player[] = [
   { id: 'zoe', name: 'Zoé', score: 20 },
 ]
 
-it('un clic sur une ligne ouvre son profil en mini', async () => {
-  render(<PlayersPanel players={players} selfId="me" />)
+it('un clic sur une place ouvre son profil en mini', async () => {
+  render(<Seats {...round} players={players} selfId="me" />)
   fireEvent.click(screen.getByRole('button', { name: /Léa/ }))
   const card = await screen.findByTestId('player-mini-card')
   expect(within(card).getByText('Léa')).toBeTruthy()
@@ -33,7 +42,7 @@ it('un clic sur une ligne ouvre son profil en mini', async () => {
 })
 
 it('sans compte : « Invité » ; égalité de score, même rang ; l’hôte est dit', async () => {
-  render(<PlayersPanel players={players} selfId="me" />)
+  render(<Seats {...round} players={players} selfId="me" />)
   fireEvent.click(screen.getByRole('button', { name: /Paul/ }))
   const card = await screen.findByTestId('player-mini-card')
   expect(card.textContent).toContain('Invité, sans compte')
@@ -44,7 +53,8 @@ it('sans compte : « Invité » ; égalité de score, même rang ; l’hôte est
 
 it('à 0 point, pas de rang', async () => {
   render(
-    <PlayersPanel
+    <Seats
+      {...round}
       players={[
         { id: 'a', name: 'Ana', score: 0 },
         { id: 'b', name: 'Bob', score: 0 },
@@ -78,7 +88,7 @@ it('avec un compte et le salon : ses chiffres, ses thèmes forts, ses succès, v
         ]
     return { ok: true, status: 200, headers: new Headers(), json: async () => body } as Response
   })
-  render(<PlayersPanel players={players} selfId="me" roomCode="ABC123" />)
+  render(<Seats {...round} players={players} selfId="me" roomCode="ABC123" />)
   fireEvent.click(screen.getByRole('button', { name: /Léa/ }))
   const card = await screen.findByTestId('player-mini-card')
   expect((await within(card).findByTestId('player-versus')).textContent).toContain('1 – 3')

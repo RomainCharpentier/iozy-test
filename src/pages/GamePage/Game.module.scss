@@ -1,97 +1,81 @@
 @use '../../styles/breakpoints' as bp;
 
 /*
- * Layout de l'écran de jeu.
+ * L'écran de partie « grand écran » (maquette F, 2026-12-28).
  *
- * ≥ md : l'écran occupe exactement la hauteur du viewport (pas de défilement de page).
- *   .gameScreen (colonne, 100dvh)
- *     ├─ barre du haut (hauteur fixe, compacte)
- *     └─ .gameMain (flex: 1)
- *          └─ .gameInterfaceBody (ligne)
- *               ├─ colonne question : catégorie / zone média (flex: 1) / réponse / indice
- *               └─ classement (défile dans son propre panneau)
- *   La zone média absorbe la hauteur restante ; à la révélation, elle devient un cadre 16:9
- *   exact, centré, avec la bonne réponse en bandeau sur l'image (.mediaRow, RevealResult).
+ * ≥ md : exactement la hauteur de la fenêtre, sans défilement.
+ *   .gameScreen
+ *     ├─ barre du haut : deux pastilles posées sur l'extrait (aucune hauteur prise)
+ *     └─ .questionCard (colonne) : l'extrait en 16:9 collé en haut, la réponse, les places
+ *   L'extrait prend la hauteur que la réponse et les places laissent.
  *
- * < md : flux vertical classique, la page peut défiler ; la réponse reste sous le média.
+ * < md : la barre, l'extrait bord à bord, la réponse, les places ; la page peut défiler.
  */
 .gameScreen {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
   width: 100%;
-  /* Grand écran : la partie s'élargit (la vidéo du reveal suit la place), sans s'étirer à l'infini */
   max-width: 120rem;
-  /* Annule le padding vertical de .app (App.module.scss) pour occuper tout le viewport */
+  /* Annule le padding vertical de .app (App.module.scss) pour occuper toute la fenêtre */
   margin: calc(-1 * var(--container-padding)) auto;
-  /* Le bandeau fixe « Devine la musique » est réservé ici : rien ne passe dessous */
-  padding: var(--game-banner-height) 0 var(--spacing-sm);
+  padding: 0 0 var(--spacing-sm);
   height: max(100dvh, 30rem);
   min-height: 0;
   box-sizing: border-box;
 }
 
 .gameMain {
+  isolation: isolate;
+}
+
+.gameMain,
+.gameInterfaceBody {
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
   min-width: 0;
   min-height: 0;
-  box-sizing: border-box;
 }
 
-/* Corps : ligne (question + classement) sur desktop, colonne sur mobile */
-.gameInterfaceBody {
-  display: flex;
-  flex-direction: row;
-  flex: 1 1 0;
-  gap: var(--spacing-md);
-  min-width: 0;
-  min-height: 0;
-  align-items: stretch;
+/* Animateur, choix du thème : rien à mettre derrière la barre */
+.gameInterfaceBody:not(:has(> .questionCard)) {
+  padding-top: 5.25rem;
 }
 
-.gameInterfaceBodyNoSidebar {
-  justify-content: center;
+.gameScreen:has(> .gameInterfaceHeaderEnd) .gameInterfaceBody {
+  padding-top: 0;
 }
 
-/* Colonne question : catégorie, zone média (flexible), réponse, indice */
 .questionCard {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
-  flex: 1 1 auto;
+  gap: 0.625rem;
+  /* L'extrait d'abord : les places ne grandissent que lorsqu'il a toute sa largeur */
+  flex: 999 1 0;
   min-height: 0;
   min-width: 0;
   width: 100%;
-  margin: 0 auto;
-  background: transparent;
-  border: none;
-  padding: 0;
   /* .mediaRow tire sa hauteur de cette largeur */
   container-type: inline-size;
 }
 
-.questionCardGameInterfaceGame {
-  min-width: 0;
-}
-
-.questionHeader {
-  flex-shrink: 0;
-  margin-bottom: 0;
-}
-
-/* Habillage visuel de la zone média : une surface calme, une ligne, une ombre. */
+/* Toujours sombre (`data-theme="dark"`) : le décor du thème sous un voile pendant l'écoute */
 .mediaContainer {
-  margin: 0;
-  background: color-mix(in srgb, var(--iozy-surface) 82%, transparent);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--iozy-line);
+  border-radius: 0 0 var(--iozy-radius-sheet) var(--iozy-radius-sheet);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--iozy-bg) 72%, transparent),
+      color-mix(in srgb, var(--iozy-bg) 72%, transparent)
+    ),
+    var(--decor) var(--decor-focus, 50% 45%) / cover,
+    var(--iozy-bg);
+  color: var(--iozy-text);
   box-shadow: var(--iozy-shadow-md);
 }
 
 /* L'extrait, en 16:9 exact dès la devinette : à la révélation, la vidéo prend le même cadre et
-   rien ne bouge. Au plus la hauteur d'un 16:9 de toute la largeur, la troupe prend le reste. */
+   rien ne bouge. Au plus la hauteur d'un 16:9 de toute la largeur, les places prennent le reste. */
 .mediaRow {
   display: flex;
   justify-content: center;
@@ -99,6 +83,8 @@
   min-height: 9rem;
   max-height: calc(100cqw * 9 / 16);
   container-type: size;
+  /* L'annonce et les étiquettes restent sous la barre du haut et le chat */
+  isolation: isolate;
 }
 
 /*
@@ -117,21 +103,13 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: var(--spacing-sm);
   box-sizing: border-box;
   /* Hauteur du cadran (Soundwave.module.scss) : bornée par la hauteur de la zone, moins
      la place du thème au-dessus et de l'indice dessous (StageLabels) */
   --stage-label-gap: 0.9rem;
-  --soundwave-height: clamp(4rem, calc(100cqh - 5.5rem), 15rem);
+  --soundwave-height: calc(100cqh - 5.5rem);
   /* Même calcul que la largeur de `.dial` : thème et indice se posent sur son bord */
-  --dial-size: min(clamp(8rem, 70cqmin, 15rem), var(--soundwave-height));
-}
-
-/* L'image remplit le cadre, sans marge ni bordure (manche « À l'image » comprise) */
-.gameInterfaceMedia[data-reveal],
-.gameInterfaceMedia:has(.mediaStageVideo) {
-  padding: 0;
-  border: 0;
+  --dial-size: min(clamp(8rem, 56cqmin, 26rem), var(--soundwave-height));
 }
 
 /* Scène du lecteur : toute la zone pendant la devinette */
@@ -167,8 +145,12 @@
 .mediaStageVideo {
   width: min(100cqw, 100cqh * 16 / 9);
   height: min(100cqh, 100cqw * 9 / 16);
-  border-radius: var(--radius-lg);
   background: #000;
+
+  // Manette : la vidéo est sur la télé, le décor reste
+  &:has(.onScreen) {
+    background: none;
+  }
 }
 
 .gameInterfaceMedia[data-reveal] .mediaStage {
@@ -193,77 +175,74 @@
 }
 
 .gameInterfaceAnswer {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  gap: 0;
   position: relative;
+  z-index: 2;
+  flex-shrink: 0;
   width: 100%;
+  max-width: 56rem;
   min-width: 0;
-  border-radius: 0;
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  overflow: visible;
+  margin-inline: auto;
 }
 
-.gameInterfaceAnswer > * {
-  width: 100%;
-}
-
-/* Barre du haut : une seule ligne compacte (progression | chrono | score |
-   actions), sur une surface calme ; une seule couleur d'action, le rose. */
+/* Barre du haut : deux pastilles sur l'extrait, sombres comme lui (`data-theme="dark"`) */
 .gameInterfaceHeader {
-  padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-md);
-  background: var(--iozy-glass-surface-strong);
-  backdrop-filter: blur(var(--iozy-glass-blur)) saturate(var(--iozy-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--iozy-glass-blur)) saturate(var(--iozy-glass-saturate));
-  border-radius: var(--radius-xl);
+  position: absolute;
+  z-index: 5;
+  top: 1rem;
+  left: 0.5rem;
+  right: 0.5rem;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: nowrap;
+  align-items: flex-start;
   gap: var(--spacing-sm);
-  flex-shrink: 0;
-  min-width: 0;
-  overflow: hidden;
+  color: var(--iozy-text);
+  /* Entre les deux pastilles, l'extrait garde ses clics (bouton ▶) */
+  pointer-events: none;
+}
+
+.gameInterfaceHeaderMain,
+.gameInterfaceHeaderActions {
+  display: flex;
+  align-items: center;
   box-sizing: border-box;
-  border: 1px solid var(--iozy-line);
-  box-shadow: var(--iozy-shadow-md);
+  min-height: 3.5rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-card);
+  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
+  pointer-events: auto;
 }
 
 .gameInterfaceHeaderMain {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
+  gap: 1rem;
   min-width: 0;
-  flex-wrap: nowrap;
+  padding: 0.375rem 1rem;
+}
+
+.gameInterfaceHeaderActions {
+  flex-shrink: 0;
+  gap: 0.25rem;
+  padding: 0.3125rem;
 }
 
 .gameInterfaceMeta {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: 1rem;
   flex-shrink: 0;
 }
 
 .gameInterfaceProgressSection {
-  flex: 1 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .gameInterfaceProgressHeader {
   display: flex;
   align-items: baseline;
   gap: 0.35rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.3;
   min-width: 0;
   overflow: hidden;
@@ -294,13 +273,13 @@
    cours en cyan, les suivantes en surface. */
 .gameInterfaceProgressBar {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   width: 100%;
 }
 
 .gameInterfaceProgressSegment {
   flex: 1;
-  height: 4px;
+  height: 3px;
   border-radius: 2px;
   background: var(--iozy-surface2);
   transition: background-color 0.4s ease;
@@ -318,13 +297,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  height: 38px;
-  padding: 0 0.75rem;
-  background: var(--iozy-surface);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--iozy-line);
   color: var(--tone-cyan);
-  box-sizing: border-box;
 }
 
 .gameInterfaceTimerIcon {
@@ -344,7 +317,6 @@
  * douce sur l'état critique, coupée pour qui préfère moins d'animations. */
 .gameInterfaceTimerSectionWarning {
   color: var(--warning);
-  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
 }
 
 .gameInterfaceTimerSectionWarning .gameInterfaceTimerValue {
@@ -353,8 +325,6 @@
 
 .gameInterfaceTimerSectionDanger {
   color: var(--error-text);
-  border-color: color-mix(in srgb, var(--error) 55%, transparent);
-  background: var(--error-alpha);
 }
 
 .gameInterfaceTimerSectionDanger .gameInterfaceTimerValue {
@@ -383,13 +353,7 @@
   flex-direction: row;
   align-items: center;
   gap: 0.4rem;
-  height: 38px;
-  padding: 0 0.75rem;
-  background: var(--iozy-surface);
-  border: 1px solid var(--iozy-line);
-  border-radius: var(--radius-md);
   position: relative;
-  box-sizing: border-box;
 }
 
 .gameInterfaceScoreLabel {
@@ -435,13 +399,6 @@
   white-space: nowrap;
 }
 
-.gameInterfaceHeaderActions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  flex-shrink: 0;
-}
-
 /* Volume des extraits, propre à chaque joueur : neutre comme le reste de la barre */
 .gameVolume {
   width: 96px;
@@ -449,39 +406,31 @@
   cursor: pointer;
 }
 
-@media (max-width: 767px) {
+/* Téléphone : ses propres touches de volume suffisent */
+@media (max-width: #{bp.$bp-md - 1px}) {
   .gameVolume {
-    width: 72px;
+    display: none;
   }
 }
 
-/* Actions de la barre du haut : icône + libellé court (libellé masqué < md),
-   neutres : le rose reste à l'action principale de l'écran. */
+/* Actions de la barre du haut : des icônes neutres, nommées par leur infobulle */
 .gameInterfaceActionBtn {
-  height: 38px;
-  padding: 0 var(--space-3);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
-  background: var(--iozy-surface);
-  border: var(--border-width-thin) solid var(--iozy-line);
+  background: transparent;
   color: var(--text-primary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  white-space: nowrap;
   cursor: pointer;
-  transition:
-    background var(--transition-base),
-    border-color var(--transition-base),
-    transform 0.18s ease;
+  transition: background var(--transition-base);
 }
 
 .gameInterfaceActionBtn:hover {
   background: var(--iozy-surface2);
-  border-color: var(--iozy-line-strong);
-  transform: translateY(-2px);
 }
 
 .gameInterfaceActionBtn:focus-visible {
@@ -503,8 +452,22 @@
   line-height: 1;
 }
 
-.gameInterfaceActionLabel {
-  line-height: 1;
+/* Messages arrivés le chat fermé */
+.unread {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  min-width: 1.125rem;
+  padding: 0 0.25rem;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.125rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .gameInterfaceActionBtnDanger {
@@ -516,396 +479,35 @@
   border-color: var(--error);
 }
 
-/* Barre du haut de l'écran de fin : « Partie terminée » est sur le podium, reste Inviter */
+/* Écran de fin : « Partie terminée » est sur le podium, reste « Inviter », dans le flux */
 .gameInterfaceHeaderEnd {
+  position: static;
   justify-content: flex-end;
-  /* Fin de partie : plus de barre, seul « Inviter » reste, à droite */
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-color: transparent;
-  box-shadow: none;
+  padding: var(--spacing-sm) 0;
 }
 
-/* Classement : colonne de la hauteur du corps, la liste défile dans le panneau */
-.gamePlayersPanel {
-  flex: 0 0 clamp(13.75rem, 20vw, 24rem);
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
+/* Le chat, ouvert par sa pastille : sous elle, par-dessus l'extrait */
+.chatDrawer {
+  position: absolute;
+  z-index: 6;
+  top: 5.25rem;
+  right: 0.5rem;
+  width: min(20rem, calc(100% - 1rem));
+  height: min(24rem, calc(100% - 6rem));
 }
 
-.gameInterfaceSidebar {
-  flex: 0 1 auto;
-  min-height: 0;
-  padding: var(--spacing-sm);
-  background: color-mix(in srgb, var(--iozy-surface) 82%, transparent);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--iozy-line);
-  overflow-y: auto;
-  overflow-x: hidden;
-  box-shadow: var(--iozy-shadow-md);
-}
-
-.gameInterfaceSidebarHeader {
-  display: flex;
+/* Téléphone : combien ont répondu, sur l'extrait (le clavier cache les places) */
+.doneCount {
+  position: absolute;
+  z-index: 3;
+  right: 0.75rem;
+  bottom: 0.625rem;
+  display: none;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.6rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--iozy-line);
-}
-
-.gameInterfaceSidebarTitleWrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.gameInterfaceSidebarTitle {
-  font-family: var(--iozy-font-display);
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-}
-
-.gameInterfaceSidebarCount {
-  font-size: 0.68rem;
-  /* Un compte, pas une action : neutre (le rose reste aux actions) */
-  color: var(--text-secondary);
-  background: var(--iozy-surface2);
-  min-width: 22px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  font-weight: 700;
-}
-
-.gameInterfaceSidebarNote {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--warning);
-  white-space: nowrap;
-}
-
-.gameInterfacePlayers {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.gameInterfacePlayer {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.6rem;
-  /* Nom et réponse : la place des deux lignes est prise d'avance, le chat ne descend pas */
-  min-height: 54px;
-  box-sizing: border-box;
-  background: transparent;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-  animation: playerRise var(--duration-enter, 0.6s) var(--ease-out-soft, ease-out) both;
-  /* Un bouton : il ouvre la mini-carte du joueur (survol, toucher, Entrée) */
-  width: 100%;
-  font: inherit;
-  color: inherit;
-  text-align: start;
-  cursor: pointer;
-
-  &:hover,
-  &[data-state='open'] {
-    border-color: var(--iozy-line-strong);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--iozy-accent);
-    outline-offset: 2px;
-  }
-
-  /* Absent ; sur les enfants, l'animation d'entrée garde l'opacité de la ligne */
-  &[data-away] > * {
-    opacity: 0.5;
-  }
-}
-
-/* « Survie », éliminé : le chibi en gris, le texte reste lisible */
-.gameInterfacePlayer[data-out] {
-  /* « éliminé, extrait 4 » a besoin de la place des trois cœurs vides (sauf au téléphone) */
-  @media (min-width: bp.$bp-md) {
-    .gameInterfacePlayerScore {
-      display: none;
-    }
-  }
-
-  @media (max-width: #{bp.$bp-xl - 1px}) {
-    .gameInterfacePlayerRank {
-      display: none;
-    }
-  }
-
-  .gameInterfacePlayerAvatar {
-    filter: grayscale(1);
-    opacity: 0.6;
-  }
-
-  .gameInterfacePlayerName {
-    color: var(--text-secondary);
-  }
-}
-
-.gameInterfacePlayer:nth-child(2) {
-  animation-delay: 0.07s;
-}
-
-.gameInterfacePlayer:nth-child(3) {
-  animation-delay: 0.14s;
-}
-
-.gameInterfacePlayer:nth-child(n + 4) {
-  animation-delay: 0.21s;
-}
-
-.gameInterfacePlayer:hover {
-  background: var(--iozy-hover-surface);
-}
-
-/* En tête du classement : la surface 2, sans halo. */
-.gameInterfacePlayerTop {
-  background: var(--iozy-surface2);
-}
-
-@keyframes playerRise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.gameInterfacePlayerWinner {
-  position: relative;
-}
-
-.gameInterfacePlayerCorrect {
-  border-color: color-mix(in srgb, var(--success) 45%, transparent);
-  background: var(--success-alpha);
-}
-
-.gameInterfacePlayerIncorrect {
-  border-color: color-mix(in srgb, var(--error) 40%, transparent);
-  background: var(--error-alpha);
-}
-
-.gameInterfacePlayerSkipRequesting .gameInterfacePlayerAnswer {
-  /* « Veut passer » se dit en ambre, sans cadre : à 3 sur 4 le panneau virait au jaune */
-  color: var(--warning);
-}
-
-.gameInterfacePlayerRank {
-  font-size: 0.75rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-secondary);
-  min-width: 20px;
-}
-
-/* Vainqueur : la couronne remplace le rang, dans la même colonne de la grille */
-.gameInterfaceWinnerCrown {
-  font-size: var(--font-size-lg);
-  line-height: 1;
-  text-align: center;
-}
-
-.gameInterfacePlayerAvatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  /* La couleur seule : le décor d'un compte (PlayerAvatar, data-bg) reste visible */
-  background-color: var(--iozy-surface2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--iozy-text);
-  font-weight: 600;
-  font-size: 0.92rem;
-  flex-shrink: 0;
-}
-
-/* Un cadre (ombre portée jusqu'à 8 px) ne doit pas mordre sur le rang ni sur le nom */
-.gameInterfacePlayerAvatar[data-frame] {
-  margin-inline: 0.375rem;
-}
-
-.gameInterfacePlayerInfo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.gameInterfacePlayerName {
-  font-weight: 700;
-  color: var(--text-color);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.86rem;
-}
-
-.gameInterfacePlayerAnswer {
+  gap: 0.25rem;
   font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  font-style: normal;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.gameInterfacePlayerAnswerCorrect {
-  color: var(--success);
-}
-
-.gameInterfacePlayerAnswerIncorrect {
-  color: var(--error-text);
-}
-
-.gameInterfacePlayerScore {
-  font-size: 0.9375rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-  min-width: 30px;
-  text-align: right;
-}
-
-.gameInterfacePlayerBadge {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.875rem;
-  flex-shrink: 0;
-}
-
-.gameInterfacePlayerBadgeCorrect {
-  background: var(--success);
-  color: var(--success-ink);
-}
-
-.gameInterfacePlayerBadgeIncorrect {
-  background: var(--error);
-  color: var(--error-ink);
-}
-
-.gameInterfacePlayerScoreTotal {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.answerBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--accent-alpha-2);
-  color: var(--accent-primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.validationIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.validationIconCorrect {
-  background: var(--success);
-  color: var(--success-ink);
-}
-
-.validationIconIncorrect {
-  background: var(--error);
-  color: var(--error-ink);
-}
-
-.gameModalOverlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.9);
-  z-index: var(--z-game-modal-overlay);
-  animation: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.gameModalContent {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: var(--card-bg);
-  border-radius: 1.5rem;
-  padding: 2.5rem;
-  max-width: 500px;
-  width: 90%;
-  max-height: 85vh;
-  overflow-y: auto;
-  border: 2px solid var(--border-color);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  z-index: var(--z-game-modal);
-  animation: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.gameModalContent:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-@keyframes overlayShow {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes contentShow {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -48%) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
 }
 
 .noQuestions {
@@ -938,242 +540,18 @@
   margin-bottom: 16px;
 }
 
-.mediaLoading {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(10px);
-  z-index: var(--z-dropdown);
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-.gameSettingsPopup {
-  max-width: 600px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.gameSettingsHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--border-color);
-}
-
-.gameSettingsHeader h2 {
-  margin: 0;
-  font-size: 1.8rem;
-  color: var(--text-color);
-}
-
-.closeButton {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  font-size: 1.5rem;
-  cursor: pointer;
-  padding: 0.5rem;
-  line-height: 1;
-  transition: color 0.3s ease;
-}
-
-.closeButton:hover {
-  color: var(--text-color);
-}
-
-.gameSettingsSection {
-  margin-bottom: 2rem;
-}
-
-.gameSettingsSection h3 {
-  margin: 0 0 1rem 0;
-  font-size: 1.2rem;
-  color: var(--text-color);
-}
-
-.noCategories {
-  color: var(--text-secondary);
-  font-style: italic;
-}
-
-.selectedCategoriesList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.selectedCategoryBadge {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--card-bg);
-  border: 2px solid var(--border-color);
-  border-radius: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.categoryEmoji {
-  font-size: 1.2rem;
-}
-
-.categoryName {
-  font-weight: 600;
-}
-
-.configButtonSecondary {
-  padding: 0.75rem 1.5rem;
-  background: var(--bg-tertiary);
-  border: 2px solid var(--border-color);
-  border-radius: 0.5rem;
-  color: var(--text-color);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.configButtonSecondary:hover {
-  border-color: var(--primary-color);
-  background: var(--accent-alpha-1);
-}
-
-.configButtonPrimary {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  border: none;
-  border-radius: 0.5rem;
-  color: var(--accent-ink);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.configButtonPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
-}
-
-.categorySelectorInline {
-  margin: 1rem 0;
-  padding: 1rem;
-  background: var(--bg-color);
-  border-radius: 0.5rem;
-  border: 2px solid var(--border-color);
-}
-
-.categorySelectorHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.categorySelectorHeader h3 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.closeInlineButton {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  font-size: 1.2rem;
-  cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  line-height: 1;
-}
-
-.closeInlineButton:hover {
-  color: var(--text-color);
-}
-
-.timerConfig {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.timerConfigLabel {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-}
-
-.timerSlider {
-  width: 100%;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--bg-color);
-  outline: none;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-/* outline: none plus haut masque le focus du kit : on le rend visible au clavier. */
-.timerSlider:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.timerSlider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--primary-color);
-  cursor: pointer;
-}
-
-.timerPreview {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.timerValue {
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-.timerHint {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.gameSettingsActions {
-  display: flex;
-  gap: 1rem;
-  justify-content: flex-end;
-  margin-top: 1.5rem;
-}
-
-/* Responsive */
-
-/* Mobile : flux vertical, la page peut défiler ; média en 16:9 puis réponse juste dessous */
+/* Téléphone : la barre dans le flux, l'extrait bord à bord, puis la réponse et les places */
 @media (max-width: #{bp.$bp-md - 1px}) {
   .gameScreen {
     width: auto;
     height: auto;
     min-height: 100dvh;
-    /* Récupère une partie du padding horizontal de .app, sans dépasser du viewport */
     margin-inline: calc(var(--spacing-sm) - var(--container-padding));
   }
 
@@ -1183,111 +561,69 @@
     flex: none;
   }
 
-  .gameInterfaceBody {
-    flex-direction: column;
-    gap: var(--spacing-sm);
+  .gameInterfaceBody:not(:has(> .questionCard)) {
+    padding-top: 0;
   }
 
-  .questionCard {
-    max-width: none;
+  .gameInterfaceHeader {
+    position: static;
+    align-items: center;
+    padding: 0.5rem 0;
   }
 
-  /* Le résultat rejoint la colonne, entre le champ et la scène des chibis */
-  .mediaRow {
-    display: contents;
+  .gameInterfaceHeaderMain,
+  .gameInterfaceHeaderActions {
+    min-height: 3rem;
   }
 
-  .gameInterfaceMedia {
-    flex: none;
-    aspect-ratio: 16 / 9;
-    min-height: 12rem;
-    order: -2;
-    width: 100%;
-    padding: var(--spacing-xs);
+  .gameInterfaceHeaderMain {
+    gap: 0.75rem;
+    padding: 0.25rem 0.875rem;
   }
 
-  /* La réponse avant la scène des chibis : dès six joueurs, elle passait sous l'écran */
-  .gameInterfaceAnswer {
-    order: -1;
+  .gameInterfaceHeaderActions {
+    gap: 0;
+    padding: 0.0625rem;
   }
 
-  /* Classement en bandeau compact au-dessus de la manche : les 3 premiers et toi (UX-9) */
-  /* Le panneau s'efface : le classement monte en tête, le chat descend sous la manche */
-  .gamePlayersPanel {
-    display: contents;
+  .gameInterfaceMeta {
+    gap: 0.75rem;
   }
 
-  .gameInterfaceSidebar {
-    flex: none;
-    order: -1;
-    padding: var(--space-1) var(--space-2);
+  .gameInterfaceProgressHeader {
+    font-size: 0.9375rem;
   }
 
-  .gameInterfaceSidebarHeader {
-    margin-bottom: var(--space-1);
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  .gameInterfacePlayers {
-    flex-direction: row;
-    gap: var(--space-1);
-    overflow-x: auto;
-  }
-
-  /* Cases égales d'au moins 6,75 rem : au-delà de trois joueurs le bandeau défile (la
-     case suivante dépasse du bord) au lieu de couper les noms à une lettre */
-  /* Le score passe sous le nom : à côté, il laissait au nom quatre lettres */
-  .gameInterfacePlayer {
-    flex: 1 0 6.75rem;
-    min-width: 0;
-    min-height: 0;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.35rem;
-    row-gap: 0;
-    padding: 0.2rem 0.4rem;
-  }
-
-  .gameInterfacePlayerRank {
+  .gameInterfaceScoreLabel {
     display: none;
   }
 
-  .gameInterfacePlayerAvatar {
-    grid-row: 1 / 3;
-    width: 26px;
-    height: 26px;
+  .mediaRow {
+    flex: none;
+    min-height: 0;
+    max-height: none;
+    margin-inline: calc(-1 * var(--spacing-sm));
+    container-type: normal;
   }
 
-  .gameInterfacePlayerName {
-    font-size: 0.8125rem;
-    line-height: 1.2;
+  .gameInterfaceMedia {
+    width: 100%;
+    border-radius: 0;
   }
 
-  .gameInterfacePlayerScore {
-    grid-column: 2;
-    min-width: 0;
-    font-size: 0.8125rem;
-    line-height: 1.2;
-    text-align: left;
+  .doneCount {
+    display: inline-flex;
   }
 
-  /* Les suivants et le détail de la manche (déjà sur la scène des chibis) restent lus */
-  .gameInterfacePlayer:nth-child(n + 4):not([data-self]),
-  .gameInterfacePlayerAnswer {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  .chatDrawer {
+    top: 4rem;
+    right: 0;
+    width: 100%;
+    height: 18rem;
   }
 }
 
-/* Téléphone couché : la page défile et la réponse passe avant la scène des chibis, sinon elle
-   sortait de l'écran sans qu'on puisse l'atteindre */
+/* Téléphone couché : l'extrait et la réponse tiennent dans la fenêtre, les places défilent */
 @media (min-width: #{bp.$bp-md}) and (max-height: 499px) {
   .gameScreen {
     height: auto;
@@ -1302,25 +638,11 @@
 
   .mediaRow {
     flex: none;
-    height: 9rem;
-    order: -2;
+    height: max(9rem, calc(100dvh - 7rem));
   }
 
-  .gameInterfaceAnswer {
-    order: -1;
-  }
-}
-
-/* Sous 1024 px, quatre boutons libellés mangeaient « Question 1 sur 5 » :
-   icône seule (aria-label et infobulle conservés) */
-@media (max-width: #{bp.$bp-lg - 1px}) {
-  .gameInterfaceActionBtn {
-    width: 38px;
-    padding: 0;
-  }
-
-  .gameInterfaceActionLabel {
-    display: none;
+  .gameInterfaceHeader {
+    top: 0.5rem;
   }
 }
 
@@ -1384,40 +706,20 @@
   }
 }
 
-/* Petit mobile : la barre du haut passe sur deux lignes (progression / timer, score, actions) */
+/* Petit téléphone : les traits de progression disent déjà le total */
 @media (max-width: #{bp.$bp-sm - 1px}) {
-  .gameInterfaceHeader {
-    flex-wrap: wrap;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    row-gap: var(--spacing-xs);
-  }
-
   .gameInterfaceHeaderMain {
-    display: contents;
+    gap: 0.5rem;
+    padding-inline: 0.625rem;
   }
 
   .gameInterfaceProgressSection {
-    flex: 1 1 100%;
+    flex: none;
   }
 
-  .gameInterfaceTimerSection,
-  .gameInterfaceScoreSection {
-    padding: 0.25rem 0.5rem;
-  }
-
-  .gameInterfaceTimerValue,
-  .gameInterfaceScoreValue {
-    font-size: 1.05rem;
-  }
-
-  /* Cibles de 44 px au pouce, 8 px entre elles (P2-8) */
-  .gameInterfaceHeaderActions {
-    gap: var(--space-2);
-  }
-
-  .gameInterfaceActionBtn {
-    width: 44px;
-    height: 44px;
+  .gameInterfaceSeparator,
+  .gameInterfaceTotal {
+    display: none;
   }
 }
 
@@ -1437,9 +739,6 @@
 /* Animations décoratives coupées pour les utilisateurs qui préfèrent moins de mouvement
  * (le pulse du chrono critique est déjà conditionné à no-preference) */
 @media (prefers-reduced-motion: reduce) {
-  .gameModalOverlay,
-  .gameModalContent,
-  .gameInterfacePlayer,
   .gameInterfaceProgressSegment {
     animation: none;
     transition: none;

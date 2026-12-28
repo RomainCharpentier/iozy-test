@@ -2,7 +2,7 @@
  * Gestionnaires d'événements Socket.io pour le jeu
  */
 
-import { isHost, getRoomState, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator, playingPlayers } from '../domain/room.js';
+import { isHost, getRoomState, hasAnswered, findPlayerBySocketId, toPublicPlayers, toPublicQuestion, toPublicQuestions, readyStatus, isScreenSocket, isAnimator, playingPlayers } from '../domain/room.js';
 import { startGame, restartGame, storeAnswer, validateAnswers, voteSkip, resetSkipVotes, nextQuestion, getGameState, getCorrectAnswer, getAcceptedAnswers, getCorrectFields } from '../domain/game.js';
 import { sanitizeQuestionsStartTime } from '../domain/questionMedia.js';
 import { sanitizeQuestionsFields, normalizeFieldAnswers } from '../domain/questionFields.js';
@@ -778,19 +778,12 @@ export function setupGameHandlers(socket, io) {
 
     roomRepository.update(roomCode, room);
 
-    // Informer le joueur que sa réponse a été stockée
-    socket.emit('game:answer-stored', {
-      playerId: player.id
+    // Accusé de réception pour le joueur ; la salle (places, télé, animateur) voit qui a
+    // répondu, jamais quoi
+    io.to(roomCode).emit('game:answer-stored', {
+      playerId: player.id,
+      answered: hasAnswered(room.game, player.id),
     });
-    // La télé compte les réponses (règle classique), sans jamais les voir
-    if (room.screen?.connected) {
-      io.to(room.screen.socketId).emit('game:answer-stored', { playerId: player.id });
-    }
-    // L'animateur aussi : il révèle quand tout le monde a répondu
-    const animator = room.players.find(isAnimator);
-    if (animator?.socketId) {
-      io.to(animator.socketId).emit('game:answer-stored', { playerId: player.id });
-    }
     // « Quatre choix » : tout le monde a choisi, rien ne changera plus
     maybeEndGuessPhase(io, roomCode, room);
   }));

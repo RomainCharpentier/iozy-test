@@ -30,22 +30,17 @@ describe('styles IozyTest - contrastes du kit', () => {
     expect(css).not.toContain('--accent-ink')
   })
 
-  it('pose le compteur de joueurs en neutre lisible (texte secondaire sur surface 2)', () => {
-    const css = rule(game, '.gameInterfaceSidebarCount')
-    expect(css).toContain('color: var(--text-secondary);')
-    expect(css).toContain('background: var(--iozy-surface2);')
-    expect(css).not.toContain('--accent-ink')
+  it('pose les étiquettes des places avec l’encre de leur fond', () => {
+    const css = read('pages/GamePage/ui/Seats.module.scss')
+    for (const tone of ['ok', 'danger']) {
+      expect(css).toContain(`background: var(--iozy-${tone});\n    color: var(--iozy-${tone}-ink);`)
+    }
   })
 
   it('prend un anneau de focus en accent plein (3:1), pas une teinte à 30 %', () => {
     const tokens = read('styles/design-tokens.scss')
     expect(tokens).toContain('--focus-ring: 0 0 0 2px var(--iozy-accent);')
     expect(tokens).not.toMatch(/--focus-ring:[^;]*alpha/)
-  })
-
-  it('montre le focus clavier des curseurs de réglage', () => {
-    const css = rule(game, '.timerSlider:focus-visible')
-    expect(css).toContain('outline: 2px solid var(--accent-primary);')
   })
 
   it("n'utilise plus de teintes rouge, verte ou ambre codées en dur", () => {

@@ -512,7 +512,7 @@ describe('Réponse en ligne', () => {
     expect(screen.getAllByText('7').length).toBeGreaterThan(0)
   })
 
-  it('joueur : une arrivée ne lui dit pas qui a déjà répondu', () => {
+  it('joueur : une arrivée ou un rechargement lui rend qui a déjà répondu, jamais quoi', () => {
     startOnlineGame()
     server('room:state', {
       phase: 'playing',
@@ -525,7 +525,18 @@ describe('Réponse en ligne', () => {
         answeredPlayers: ['other'],
       },
     })
+    expect(screen.getByText('Répondu')).toBeTruthy()
+  })
+
+  it('qui a répondu : un champ vidé ne compte plus, un joueur parti non plus', () => {
+    startOnlineGame()
+    server('game:answer-stored', { playerId: 'other' })
+    expect(screen.getByText('Répondu')).toBeTruthy()
+    server('game:answer-stored', { playerId: 'other', answered: false })
     expect(screen.queryByText('Répondu')).toBeNull()
+    expect(screen.getByText(/0 \/ 2/)).toBeTruthy()
+    server('game:answer-stored', { playerId: 'parti' })
+    expect(screen.getByText(/0 \/ 2/)).toBeTruthy()
   })
 
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {

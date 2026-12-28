@@ -4,6 +4,7 @@
  */
 import { test, describe, before, after, beforeEach } from 'node:test'
 import assert from 'node:assert'
+import { getRoomState } from '../domain/room.js'
 import { startServer, createRoom, joinRoom, pairScreen, startGame, sleep } from './socketTestKit.mjs'
 
 describe('Écran de salon (N-03)', () => {
@@ -87,7 +88,7 @@ describe('Écran de salon (N-03)', () => {
     await screen.waitFor('room:state', s => s.settings.questionCount === 7)
   })
 
-  test('classique : l’écran sait qui a répondu, jamais quoi ; les autres joueurs ne le savent pas', async () => {
+  test('classique : toute la salle sait qui a répondu, jamais quoi', async () => {
     const host = await server.connect()
     const paul = await server.connect()
     const tv = await server.connect()
@@ -101,9 +102,20 @@ describe('Écran de salon (N-03)', () => {
 
     paul.emit('game:answer', { roomCode, answer: 'Le Roi Lion' })
     const own = await paul.waitFor('game:answer-stored')
-    assert.deepStrictEqual(await tv.waitFor('game:answer-stored'), { playerId: own.playerId })
+    const stored = { playerId: own.playerId, answered: true }
+    assert.deepStrictEqual(await tv.waitFor('game:answer-stored'), stored)
+    assert.deepStrictEqual(await host.waitFor('game:answer-stored'), stored)
+    // Une seule fois chacun
     await sleep(50)
-    assert.strictEqual(host.received('game:answer-stored').length, 0)
+    assert.strictEqual(paul.received('game:answer-stored').length, 1)
+    assert.strictEqual(tv.received('game:answer-stored').length, 1)
+
+    // Réponse effacée : il n'a plus répondu, pour la salle comme pour qui recharge
+    paul.emit('game:answer', { roomCode, answer: '' })
+    await sleep(100)
+    assert.strictEqual(host.received('game:answer-stored').at(-1).answered, false)
+    const room = server.roomRepository.get(roomCode)
+    assert.deepStrictEqual(getRoomState(room).game.answeredPlayers, [])
   })
 
   test('un second écran remplace le premier, qui reçoit screen:released', async () => {

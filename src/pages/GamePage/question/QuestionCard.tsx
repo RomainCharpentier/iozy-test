@@ -1,5 +1,7 @@
+import { stageOf } from '@/lib/avatar/player'
+import { themeLookOf } from '@/lib/game/themeLook'
 import gameStyles from '@/pages/GamePage/Game.module.scss'
-import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react'
+import { useState, useEffect, useRef, useCallback, type CSSProperties, type ReactNode } from 'react'
 import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
@@ -95,8 +97,8 @@ interface QuestionCardProps {
   revealDurationSeconds?: number
   /** « Le dernier choisit » : par-dessus l'extrait, le temps que le thème soit choisi */
   interlude?: ReactNode
-  /** La scène des joueurs (personnages), entre l'extrait et la réponse */
-  stage?: ReactNode
+  /** Posé sur l'extrait pendant la devinette (combien ont répondu) */
+  overlay?: ReactNode
 }
 
 /** Réponse en cours du joueur local, rendue par le serveur (`game:my-answer`) */
@@ -149,7 +151,7 @@ export default function QuestionCard({
   speed,
   revealDurationSeconds: serverRevealSeconds,
   interlude,
-  stage,
+  overlay,
 }: QuestionCardProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
 
@@ -483,6 +485,7 @@ export default function QuestionCard({
 
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
+  const themeLook = themeLookOf(categoryId)
   const label = getCategoryLabel(question.category)
   // « Opening d’animé » le dit déjà
   const songType = formatSongType(question.publicFields)
@@ -564,11 +567,18 @@ export default function QuestionCard({
   }
 
   return (
-    <div className={`${gameStyles.questionCard} ${gameStyles.questionCardGameInterfaceGame}`}>
+    <div className={gameStyles.questionCard}>
       <div className={gameStyles.mediaRow}>
         <div
           className={`${gameStyles.mediaContainer} ${gameStyles.gameInterfaceMedia}`}
           data-testid="media-container"
+          data-theme="dark"
+          style={
+            {
+              '--decor': `url(${stageOf(themeLook.decor)})`,
+              '--decor-focus': themeLook.focus,
+            } as CSSProperties
+          }
           data-reveal={showResult || undefined}
         >
           {question.mediaUrl && (
@@ -699,11 +709,10 @@ export default function QuestionCard({
               }
             />
           )}
+          {overlay}
           {interlude}
         </div>
       </div>
-
-      {stage}
 
       <div className={gameStyles.gameInterfaceAnswer}>
         {choices ? (

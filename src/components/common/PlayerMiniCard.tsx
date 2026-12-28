@@ -26,6 +26,8 @@ interface PlayerMiniCardProps {
   isSelf?: boolean
   /** Le salon : de quoi lire sa carte (chiffres, thèmes, succès, vos parties) s'il a un compte */
   roomCode?: string | null
+  /** Où s'ouvre la carte en bureau : à côté d'une ligne, au-dessus d'une place en partie */
+  side?: 'left' | 'top'
   /** La ligne du classement : un seul `<button>`, qui ouvre la carte */
   children: ReactNode
 }
@@ -41,6 +43,7 @@ export default function PlayerMiniCard({
   rank,
   isSelf,
   roomCode,
+  side = 'left',
   children,
 }: PlayerMiniCardProps) {
   const [open, setOpen] = useState(false)
@@ -95,7 +98,7 @@ export default function PlayerMiniCard({
       <Popover.Portal>
         <Popover.Content
           className={styles.card}
-          side={narrow ? 'bottom' : 'left'}
+          side={narrow ? 'bottom' : side}
           align="start"
           sideOffset={8}
           collisionPadding={12}

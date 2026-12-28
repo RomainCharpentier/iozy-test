@@ -1,16 +1,15 @@
-@use '../../../styles/breakpoints' as bp;
-
-// Le petit chat de la partie, sous le classement
+// Le petit chat de la partie : remplit son tiroir (`.chatDrawer`), par-dessus l'extrait
 
 .chat {
-  flex: 1 1 auto;
-  min-height: 10rem;
+  height: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--spacing-sm);
-  background: color-mix(in srgb, var(--iozy-surface) 82%, transparent);
-  border: 1px solid var(--iozy-line);
+  background: var(--iozy-surface);
+  border: 1px solid var(--iozy-line-strong);
+  box-shadow: var(--iozy-shadow-lg);
   border-radius: var(--radius-xl);
 }
 
@@ -129,19 +128,5 @@
   &:disabled {
     opacity: 0.4;
     cursor: default;
-  }
-}
-
-// Téléphone et tablette : le chat passe sous la manche, le fil reste court
-@media (max-width: #{bp.$bp-md - 1px}) {
-  .chat {
-    order: 1;
-    flex: none;
-    min-height: 0;
-  }
-
-  .log {
-    flex: none;
-    max-height: 9rem;
   }
 }

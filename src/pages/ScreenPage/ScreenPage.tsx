@@ -7,7 +7,7 @@ import { LogoMark } from '@/components/common/Logo'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf, stageOf } from '@/lib/avatar/player'
-import Troupe from '@/pages/GamePage/ui/Troupe'
+import Seats from '@/pages/GamePage/ui/Seats'
 import { getQuestionPlayableEnd, getQuestionStartTime, playSecondsOf } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
 import { imageBlur, stepState, tempoLabel } from '@/lib/game/rules'
@@ -104,7 +104,7 @@ export default function ScreenPage() {
     `${round.questionIndex}-${round.question?.mediaUrl}`,
     paused !== null
   )
-  // Messages des joueurs et annonces de séries, jouées par la troupe
+  // Messages des joueurs et annonces de séries, posées sur les places
   const live = useLiveFeel({
     roomCode,
     nameOf: (id) => players.find((p) => p.id === id)?.name ?? 'Quelqu’un',
@@ -240,7 +240,7 @@ export default function ScreenPage() {
   // À la révélation, on sait qui a trouvé, dans les deux règles
   const doneCount = round.isReveal
     ? players.filter((p) => round.validatedAnswers[p.id]).length
-    : doneIds.length
+    : players.filter((p) => doneIds.includes(p.id)).length
   const chooser = players.find((p) => p.id === choosingId)
   const credits = ['song', 'artist'].filter((key) => round.correctFields[key])
   return (
@@ -328,10 +328,10 @@ export default function ScreenPage() {
             {isSpeed || round.isReveal ? 'trouvé' : 'répondu'}
           </p>
         )}
-        {/* La troupe : les personnages des joueurs, en grand sur la télé */}
-        <Troupe
+        {/* Les places des joueurs, en grand sur la télé */}
+        <Seats
           players={players}
-          size="large"
+          tv
           questionIndex={round.questionIndex}
           isRevealPhase={round.isReveal && !choosingId}
           foundPlayerIds={choosingId ? [] : round.foundIds}
@@ -340,6 +340,7 @@ export default function ScreenPage() {
           validatedAnswers={round.validatedAnswers}
           roundPoints={round.roundPoints}
           foundAt={round.foundAt}
+          choosingId={choosingId}
           bubbles={live.bubbles}
         />
       </footer>

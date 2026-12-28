@@ -540,6 +540,12 @@ export function canDeleteRoom(room) {
   return room && room.players.length === 0;
 }
 
+/** Un champ vidé (réponse effacée) ne compte pas comme une réponse */
+export function hasAnswered(game, playerId) {
+  return [game?.answers?.[playerId], ...Object.values(game?.fieldAnswers?.[playerId] || {})]
+    .some((text) => Boolean(text?.trim()));
+}
+
 /**
  * État de jeu diffusable : les réponses des joueurs sont remplacées par la liste
  * de ceux qui ont répondu ; la bonne réponse n'apparaît qu'après la validation (reveal).
@@ -553,7 +559,8 @@ function getPublicGame(room) {
     const remainingMs = room.pause?.remainingMs ?? Math.max(0, room.game.revealEndsAt - Date.now());
     game.themePick = { playerId, themes, durationMs, remainingMs };
   }
-  game.answeredPlayers = [...new Set([...Object.keys(answers || {}), ...Object.keys(fieldAnswers || {})])];
+  game.answeredPlayers = [...new Set([...Object.keys(answers || {}), ...Object.keys(fieldAnswers || {})])]
+    .filter((id) => hasAnswered(room.game, id));
   // Règle « rapidité » : qui a trouvé le titre (jamais quoi ni combien d'essais)
   game.foundPlayers = Object.keys(guesses || {}).filter(id => guesses[id].main.found);
   if (room.game.validatedAnswers?._validated === true) {

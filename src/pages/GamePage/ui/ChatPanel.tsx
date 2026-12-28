@@ -20,8 +20,8 @@ interface ChatPanelProps {
 }
 
 /**
- * Le petit chat de la partie, sous le classement : le fil des messages et un champ.
- * Chaque message s'affiche aussi en bulle au-dessus du chibi de son auteur.
+ * Le petit chat de la partie, dans son tiroir : le fil des messages et un champ.
+ * Chaque message se pose aussi sur la place de son auteur.
  */
 export default function ChatPanel({
   messages,
@@ -34,6 +34,21 @@ export default function ChatPanel({
 }: ChatPanelProps) {
   const [draft, setDraft] = useState('')
   const logRef = useRef<HTMLDivElement>(null)
+
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  // Au clavier, le tiroir s'ouvre dans son champ et rend le focus en se fermant. Pas au
+  // doigt : le clavier du téléphone couvrirait le fil
+  useEffect(() => {
+    const opener = document.activeElement
+    if (window.matchMedia?.('(pointer: coarse)').matches) return
+    inputRef.current?.focus()
+    const input = inputRef.current
+    return () => {
+      const lost = document.activeElement === input || document.activeElement === document.body
+      if (lost && opener instanceof HTMLElement) opener.focus()
+    }
+  }, [])
 
   // Le dernier message reste en vue
   useEffect(() => {
@@ -73,6 +88,7 @@ export default function ChatPanel({
       </div>
       <form className={styles.form} onSubmit={submit}>
         <input
+          ref={inputRef}
           className={styles.input}
           type="text"
           value={draft}

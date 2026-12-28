@@ -3,7 +3,7 @@
  */
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { vi } from 'vitest'
-import Troupe from '@/pages/GamePage/ui/Troupe'
+import Seats from '@/pages/GamePage/ui/Seats'
 import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
 import { isOnFire, streakNews } from '@/lib/game/liveFeel'
 import type { Player } from '@/lib/game/types'
@@ -44,19 +44,18 @@ describe('Séries', () => {
       { id: 'lea', name: 'Léa', score: 0, streak: 4 },
       { id: 'paul', name: 'Paul', score: 0, streak: 1 },
     ]
-    render(<Troupe players={players} questionIndex={0} {...round} />)
-    const [lea, paul] = screen.getAllByTestId('troupe-actor')
-    expect(lea.getAttribute('data-fire')).toBe('true')
-    expect(within(lea).getByTestId('troupe-fire').textContent).toBe('4')
-    expect(paul.getAttribute('data-fire')).toBeNull()
+    render(<Seats players={players} questionIndex={0} {...round} />)
+    const [lea, paul] = screen.getAllByTestId('seat')
+    expect(within(lea).getByTestId('seat-fire').textContent).toBe('4 d’affilée')
+    expect(within(paul).queryByTestId('seat-fire')).toBeNull()
   })
 })
 
 describe('Chat', () => {
-  it('le message prend la bulle du personnage, le temps qu’il dure', () => {
+  it('le message se pose sur la place du joueur, le temps qu’il dure', () => {
     const players: Player[] = [{ id: 'lea', name: 'Léa', score: 0 }]
     const { rerender } = render(
-      <Troupe
+      <Seats
         players={players}
         questionIndex={0}
         {...round}
@@ -64,7 +63,7 @@ describe('Chat', () => {
       />
     )
     expect(screen.getByText('trop facile')).toBeTruthy()
-    rerender(<Troupe players={players} questionIndex={0} {...round} bubbles={{}} />)
+    rerender(<Seats players={players} questionIndex={0} {...round} bubbles={{}} />)
     expect(screen.queryByText('trop facile')).toBeNull()
     expect(screen.getByText('Le Roi Lion')).toBeTruthy()
   })

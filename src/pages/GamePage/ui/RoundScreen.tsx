@@ -1,10 +1,11 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
+import { Check } from 'lucide-react'
 import QuestionCard, {
   type FieldsReveal,
   type RestoredAnswer,
 } from '@/pages/GamePage/question/QuestionCard'
-import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
-import Troupe from '@/pages/GamePage/ui/Troupe'
+import Seats from '@/pages/GamePage/ui/Seats'
+import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
 import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
 import { ThemePickWait } from '@/pages/GamePage/ui/ThemePick'
 import type { ThemePick } from '@/pages/GamePage/useRoomControl'
@@ -25,7 +26,6 @@ interface RoundScreenProps {
   timeRemaining: number
   isRevealPhase: boolean
   skipVotes: Set<string>
-  correctPlayers: Set<string>
   answeredPlayers: Set<string>
   playerAnswers: Record<string, string>
   validatedAnswers: Record<string, boolean>
@@ -59,10 +59,13 @@ interface RoundScreenProps {
   mediaOnScreen?: boolean
   /** Partie en pause (F-05) : l'extrait s'arrête */
   paused?: boolean
-  /** Équipes (N-04) : leur classement au-dessus des joueurs */
+  /** Équipes (N-04) : leurs scores au-dessus des places */
   teamStandings?: TeamStanding[]
   /** « Le dernier choisit » : un autre joueur choisit le thème du prochain extrait */
   themePick?: ThemePick | null
+  /** Le chat, ouvert par sa pastille de la barre du haut */
+  chatOpen?: boolean
+  onCloseChat?: () => void
 }
 
 export default function RoundScreen({
@@ -75,7 +78,6 @@ export default function RoundScreen({
   timeRemaining,
   isRevealPhase,
   skipVotes,
-  correctPlayers,
   answeredPlayers,
   playerAnswers,
   validatedAnswers,
@@ -107,11 +109,19 @@ export default function RoundScreen({
   mediaOnScreen = false,
   paused = false,
   themePick,
+  chatOpen = false,
+  onCloseChat,
 }: RoundScreenProps) {
-  // Pendant le choix, l'extrait passé est rangé : la troupe et le classement reviennent au calme
+  // Pendant le choix, l'extrait passé est rangé : les places reviennent au calme
   const shownReveal = isRevealPhase && !themePick
   const answered = themePick ? new Set<string>() : answeredPlayers
   const found = speed?.isSpeed && !themePick ? speed.foundPlayerIds : []
+  const doneIds = speed?.isSpeed ? found : [...answered]
+  // Un absent ne compte que s'il avait déjà répondu, un joueur parti jamais
+  const counted = players.filter(
+    (p) => !p.isAnimator && (p.connected !== false || doneIds.includes(p.id))
+  )
+  const doneCount = counted.filter((p) => doneIds.includes(p.id)).length
   return (
     <>
       <QuestionCard
@@ -158,51 +168,50 @@ export default function RoundScreen({
         selfId={selfId}
         speed={speed}
         revealDurationSeconds={revealDurationSeconds}
-        stage={
-          <>
-            <Troupe
-              players={players}
-              selfId={selfId}
-              questionIndex={currentQuestionIndex}
-              isRevealPhase={shownReveal}
-              foundPlayerIds={found}
-              answeredPlayers={answered}
-              playerAnswers={playerAnswers}
-              validatedAnswers={validatedAnswers}
-              roundPoints={speed?.roundPoints?.points}
-              foundAt={speed?.roundPoints?.foundAt}
-              bubbles={live?.bubbles}
-              selfMissKey={speed?.lastGuess && !speed.lastGuess.correct ? speed.lastGuess.seq : 0}
-            />
-          </>
+        overlay={
+          !shownReveal &&
+          !themePick &&
+          !waitingForGo &&
+          counted.length > 1 && (
+            <span className={gameStyles.doneCount} aria-hidden="true">
+              <Check size={14} strokeWidth={3} />
+              {doneCount} / {counted.length}
+            </span>
+          )
         }
       />
 
-      <div className={gameStyles.gamePlayersPanel}>
-        <PlayersPanel
-          roomCode={roomCode}
-          players={players}
-          teamStandings={teamStandings}
-          selfId={selfId}
-          correctPlayers={correctPlayers}
-          answeredPlayers={answered}
-          isRevealPhase={shownReveal}
-          choosingId={themePick?.playerId}
-          playerAnswers={playerAnswers}
-          validatedAnswers={validatedAnswers}
-          skipVotes={themePick ? new Set() : skipVotes}
-          isGameEnded={false}
-          speedRound={
-            speed?.isSpeed
-              ? {
-                  foundPlayerIds: found,
-                  roundPoints: speed.roundPoints?.points,
-                  foundAt: speed.roundPoints?.foundAt,
-                }
-              : undefined
-          }
+      {teamStandings && teamStandings.length > 0 && (
+        <TeamStandings
+          standings={teamStandings}
+          selfTeam={players.find((p) => p.id === selfId)?.team ?? null}
         />
-        {live && nameOf && (
+      )}
+      <Seats
+        roomCode={roomCode}
+        players={players}
+        selfId={selfId}
+        questionIndex={currentQuestionIndex}
+        // Le chrono finit ici un instant avant le verdict du serveur : pas de moue d'ici là
+        isRevealPhase={shownReveal && revealedAnswer !== undefined}
+        foundPlayerIds={found}
+        answeredPlayers={answered}
+        playerAnswers={playerAnswers}
+        validatedAnswers={validatedAnswers}
+        roundPoints={speed?.roundPoints?.points}
+        foundAt={speed?.roundPoints?.foundAt}
+        bubbles={live?.bubbles}
+        skipVotes={themePick ? undefined : skipVotes}
+        choosingId={themePick?.playerId}
+        selfMissKey={speed?.lastGuess && !speed.lastGuess.correct ? speed.lastGuess.seq : 0}
+      />
+
+      {live && nameOf && chatOpen && (
+        <div
+          className={gameStyles.chatDrawer}
+          id="game-chat"
+          onKeyDown={(event) => event.key === 'Escape' && onCloseChat?.()}
+        >
           <ChatPanel
             messages={live.messages}
             nameOf={nameOf}
@@ -216,8 +225,8 @@ export default function RoundScreen({
                 : null
             }
           />
-        )}
-      </div>
+        </div>
+      )}
     </>
   )
 }

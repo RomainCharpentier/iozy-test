@@ -107,6 +107,10 @@ export default function Game({
   const live = useLiveFeel({ roomCode: roomCode ?? null, nameOf: nameOfPlayer })
   // Équipes (N-04) : le serveur calcule les scores, on ne fait que classer (calcul léger)
   const teamRanking = computeTeamStandings(gamePlayers, control.teams, control.teamScores)
+  // Le chat s'ouvre par sa pastille ; ce qui s'est dit au salon est déjà lu
+  const lastMessageSeq = live.messages.at(-1)?.seq ?? 0
+  const [chatOpen, setChatOpen] = useState(false)
+  const [chatSeen, setChatSeen] = useState(lastMessageSeq)
   const [showScore, setShowScore] = useState(false)
   const [isHost, setIsHost] = useState(true)
   const [gameStarted, setGameStarted] = useState(false)
@@ -186,6 +190,17 @@ export default function Game({
   const [skipVotes, setSkipVotes] = useState<Set<string>>(new Set()) // Joueurs qui ont voté skip
   const [correctPlayers, setCorrectPlayers] = useState<Set<string>>(new Set()) // Joueurs qui ont répondu correctement (pour surlignage vert)
   const [answeredPlayers, setAnsweredPlayers] = useState<Set<string>>(new Set()) // Joueurs ayant soumis pendant la phase guess
+  const toggleChat = (open: boolean) => {
+    setChatSeen(lastMessageSeq)
+    setChatOpen(open)
+  }
+  // Sur téléphone, le tiroir couvre la réponse : il se ferme quand on se remet à deviner
+  const guessing = !waitingForGo && !isRevealPhase
+  useEffect(() => {
+    if (guessing && window.matchMedia?.('(max-width: 767px), (max-height: 499px)').matches) {
+      toggleChat(false)
+    }
+  }, [guessing])
   const [validatedAnswers, setValidatedAnswers] = useState<Record<string, boolean>>({}) // Réponses validées par le serveur (mode multijoueur)
   const [playerAnswers, setPlayerAnswers] = useState<Record<string, string>>({}) // Réponses des joueurs
   // Champs de la question révélés au reveal (artiste, année…) et résultat de chaque joueur,
@@ -684,9 +699,8 @@ export default function Game({
           if (!gameEndedRef.current) resetQuestionState()
         }
 
-        // Qui a répondu, pour l'animateur qui recharge (les joueurs ne le savent pas)
-        const me = state.players?.find((p) => p.id === getPlayerId())
-        if (me?.isAnimator && state.game.answeredPlayers) {
+        // Qui a répondu (jamais quoi), pour qui recharge en pleine manche
+        if (state.game.answeredPlayers) {
           setAnsweredPlayers(new Set(state.game.answeredPlayers))
         }
 
@@ -1207,9 +1221,21 @@ export default function Game({
     }
     socket.on('game:skip-vote-updated', handleSkipVoteUpdated)
 
-    const handleAnswerStored = ({ playerId: storedPlayerId }: { playerId: string }) => {
-      // Ajouter le joueur à la liste des joueurs ayant répondu
-      setAnsweredPlayers((prev) => new Set([...prev, storedPlayerId]))
+    const handleAnswerStored = ({
+      playerId: storedPlayerId,
+      answered = true,
+    }: {
+      playerId: string
+      answered?: boolean
+    }) => {
+      // Qui a répondu ; un champ vidé n'est plus une réponse
+      setAnsweredPlayers((prev) => {
+        if (prev.has(storedPlayerId) === answered) return prev
+        const next = new Set(prev)
+        if (answered) next.add(storedPlayerId)
+        else next.delete(storedPlayerId)
+        return next
+      })
       // Accusé de réception de notre réponse (le serveur traite nos envois dans l'ordre)
       if (storedPlayerId === playerId) {
         answerSyncRef.current.acked += 1
@@ -1542,6 +1568,17 @@ export default function Game({
           showTimer={!themePick && (control.isAnimator || control.screenConnected)}
           pendingPoints={pendingPoints}
           inert={behindPause}
+          chat={
+            alone || control.isAnimator || themePick?.playerId === myId
+              ? undefined
+              : {
+                  open: chatOpen,
+                  unread: chatOpen
+                    ? 0
+                    : live.messages.filter((m) => m.seq > chatSeen && m.playerId !== myId).length,
+                  onToggle: () => toggleChat(!chatOpen),
+                }
+          }
         />
 
         {/* Main: Zone media/waveform centrée */}
@@ -1607,12 +1644,13 @@ export default function Game({
                 onMediaError={() => reportMediaError(roomCode ?? null, currentQuestionIndex)}
                 totalQuestions={totalQuestions}
                 themePick={themePick}
+                chatOpen={chatOpen}
+                onCloseChat={() => toggleChat(false)}
                 players={gamePlayers}
                 teamStandings={teamRanking}
                 timeRemaining={timeRemaining}
                 isRevealPhase={isRevealPhase}
                 skipVotes={skipVotes}
-                correctPlayers={correctPlayers}
                 answeredPlayers={answeredPlayers}
                 playerAnswers={playerAnswers}
                 restoredAnswer={

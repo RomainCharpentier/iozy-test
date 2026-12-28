@@ -4,7 +4,16 @@ import { toast } from 'sonner'
 import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import * as Popover from '@radix-ui/react-popover'
-import { Ellipsis, LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
+import {
+  Ellipsis,
+  MessageCircle,
+  LogOut,
+  Pause,
+  Timer,
+  UserPlus,
+  Volume2,
+  VolumeX,
+} from 'lucide-react'
 import Lives from '@/components/common/Lives'
 import { survivalSegments } from '@/lib/game/survival'
 import { soundManager } from '@/utils/sounds'
@@ -35,28 +44,33 @@ interface GameTopBarProps {
   pendingPoints?: number
   /** Pause : la barre passe derrière le voile (UX-26) */
   inert?: boolean
+  /** Le chat : absent quand on joue seul */
+  chat?: { open: boolean; unread: number; onToggle: () => void }
 }
 
 interface ActionButtonProps {
   icon: ReactNode
-  label: string
-  description: string // aria-label et infobulle (le libellé est masqué sur petit écran)
+  description: string // aria-label et infobulle
   onClick: () => void
   danger?: boolean
   pressed?: boolean
   testId?: string
+  /** Le panneau que le bouton ouvre */
+  expanded?: boolean
+  children?: ReactNode
   /** Sous 1024 px, rangé dans le menu « … » (UX-9) */
   wide?: boolean
 }
 
 function ActionButton({
   icon,
-  label,
   description,
   onClick,
   danger = false,
   pressed,
   testId,
+  expanded,
+  children,
   wide = false,
 }: ActionButtonProps) {
   return (
@@ -67,12 +81,14 @@ function ActionButton({
       title={description}
       aria-label={description}
       aria-pressed={pressed}
+      aria-expanded={expanded}
+      aria-controls={expanded ? 'game-chat' : undefined}
       data-testid={testId}
     >
       <span className={gameStyles.gameInterfaceActionIcon} aria-hidden="true">
         {icon}
       </span>
-      <span className={gameStyles.gameInterfaceActionLabel}>{label}</span>
+      {children}
     </button>
   )
 }
@@ -116,6 +132,7 @@ export default function GameTopBar({
   showTimer = true,
   pendingPoints = 0,
   inert,
+  chat,
 }: GameTopBarProps) {
   // Petit « +N » qui s'envole au-dessus du score à chaque gain de points. On compare au
   // score précédent plutôt que d'écouter un évènement dédié : ça marche quel que soit le
@@ -163,19 +180,19 @@ export default function GameTopBar({
   const menuItems = [
     inviteLink && {
       key: 'invite',
-      icon: <UserPlus size={17} />,
+      icon: <UserPlus size={19} />,
       label: 'Inviter des joueurs',
       onSelect: handleCopyInviteLink,
     },
     onPause && {
       key: 'pause',
-      icon: <Pause size={17} />,
+      icon: <Pause size={19} />,
       label: 'Mettre en pause',
       onSelect: onPause,
     },
     {
       key: 'quit',
-      icon: <LogOut size={17} />,
+      icon: <LogOut size={19} />,
       label: 'Quitter la partie',
       onSelect: quit,
       danger: true,
@@ -198,7 +215,7 @@ export default function GameTopBar({
           data-testid="more-button"
         >
           <span className={gameStyles.gameInterfaceActionIcon} aria-hidden="true">
-            <Ellipsis size={17} />
+            <Ellipsis size={19} />
           </span>
         </button>
       </Popover.Trigger>
@@ -235,8 +252,7 @@ export default function GameTopBar({
       {inviteLink && (
         <ActionButton
           wide={!isGameEnded}
-          icon={<UserPlus size={17} />}
-          label="Inviter"
+          icon={<UserPlus size={19} />}
           description="Copier le lien du salon pour inviter des joueurs"
           onClick={handleCopyInviteLink}
           testId="invite-button"
@@ -244,8 +260,7 @@ export default function GameTopBar({
       )}
       {!isGameEnded && onToggleMute && (
         <ActionButton
-          icon={muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-          label="Son"
+          icon={muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
           description={muted ? 'Rétablir le son' : 'Couper le son'}
           pressed={muted}
           onClick={onToggleMute}
@@ -272,8 +287,7 @@ export default function GameTopBar({
       {!isGameEnded && onPause && (
         <ActionButton
           wide
-          icon={<Pause size={17} />}
-          label="Pause"
+          icon={<Pause size={19} />}
           description="Mettre la partie en pause pour tout le monde"
           onClick={onPause}
           testId="pause-button"
@@ -283,8 +297,7 @@ export default function GameTopBar({
       {!isGameEnded && (
         <ActionButton
           wide
-          icon={<LogOut size={17} />}
-          label="Quitter"
+          icon={<LogOut size={19} />}
           description="Quitter la partie"
           onClick={quit}
           danger
@@ -292,6 +305,23 @@ export default function GameTopBar({
         />
       )}
       {!isGameEnded && moreMenu}
+      {!isGameEnded && chat && (
+        <ActionButton
+          icon={<MessageCircle size={19} />}
+          description={
+            chat.unread > 0 ? `Chat, ${chat.unread} non lu${chat.unread > 1 ? 's' : ''}` : 'Chat'
+          }
+          expanded={chat.open}
+          onClick={chat.onToggle}
+          testId="chat-button"
+        >
+          {chat.unread > 0 && (
+            <span className={gameStyles.unread} aria-hidden="true">
+              {Math.min(chat.unread, 99)}
+            </span>
+          )}
+        </ActionButton>
+      )}
     </div>
   )
 
@@ -312,7 +342,12 @@ export default function GameTopBar({
   }
 
   return (
-    <header className={gameStyles.gameInterfaceHeader} data-testid="game-topbar" inert={inert}>
+    <header
+      className={gameStyles.gameInterfaceHeader}
+      data-testid="game-topbar"
+      data-theme="dark"
+      inert={inert}
+    >
       <div className={gameStyles.gameInterfaceHeaderMain}>
         <div className={gameStyles.gameInterfaceProgressSection}>
           <div className={gameStyles.gameInterfaceProgressHeader}>

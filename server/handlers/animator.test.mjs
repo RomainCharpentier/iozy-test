@@ -129,9 +129,9 @@ describe('Hôte animateur (DR-10)', () => {
     const { host, paul, lea, roomCode } = await animated({ rules: CLASSIC })
     paul.emit('game:answer', { roomCode, answer: 'Le Roi Lion' })
     await paul.waitFor('game:answer-stored')
-    // L'animateur voit qui a répondu, pas quoi ; les autres joueurs, rien
-    assert.deepStrictEqual(await host.waitFor('game:answer-stored'), { playerId: 'id-Paul' })
-    assert.strictEqual(lea.received('game:answer-stored').length, 0)
+    // Toute la salle voit qui a répondu, jamais quoi
+    assert.deepStrictEqual(await host.waitFor('game:answer-stored'), { playerId: 'id-Paul', answered: true })
+    assert.deepStrictEqual(await lea.waitFor('game:answer-stored'), { playerId: 'id-Paul', answered: true })
 
     paul.emit('game:reveal-now', { roomCode })
     assert.strictEqual((await paul.waitFor('error')).code, 'UNAUTHORIZED')

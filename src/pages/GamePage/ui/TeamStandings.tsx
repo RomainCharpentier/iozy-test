@@ -1,6 +1,6 @@
 import styles from '@/pages/GamePage/ui/TeamStandings.module.scss'
 import { Crown } from 'lucide-react'
-import type { TeamStanding } from '@/lib/game/teams'
+import { TEAMS, type TeamStanding } from '@/lib/game/teams'
 
 /**
  * Le classement des équipes (N-04) : pendant la manche, une ligne par équipe ;
@@ -18,6 +18,10 @@ export default function TeamStandings({
   if (standings.length === 0) return null
   const winner =
     final && standings[0].score > 0 && standings.filter((s) => s.rank === 1).length === 1
+  // Pendant la manche, les pastilles gardent leur place : rien ne bouge à la révélation
+  const shown = final
+    ? standings
+    : TEAMS.flatMap((team) => standings.filter((s) => s.team.id === team.id))
   return (
     <section
       className={`${styles.block} ${final ? styles.final : ''}`}
@@ -28,7 +32,7 @@ export default function TeamStandings({
         {final ? (winner ? `L’équipe ${standings[0].team.name} gagne` : 'Les équipes') : 'Équipes'}
       </h2>
       <ol className={styles.list}>
-        {standings.map((s) => (
+        {shown.map((s) => (
           <li
             key={s.team.id}
             className={`${styles.row} ${s.team.id === selfTeam ? styles.mine : ''}`}

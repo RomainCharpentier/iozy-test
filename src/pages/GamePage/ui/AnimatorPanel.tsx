@@ -79,7 +79,8 @@ export default function AnimatorPanel({
   const visible = isRevealPhase || peekedIndex === questionIndex
   const found = new Set(foundIds)
   const answered = new Set(answeredIds)
-  const done = answeredIds ? answered : found
+  const doneIds = answeredIds ? answered : found
+  const doneCount = players.filter((p) => doneIds.has(p.id)).length
 
   return (
     <section className={styles.panel} aria-labelledby="animator-title">
@@ -126,7 +127,7 @@ export default function AnimatorPanel({
             ? 'Les joueurs chargent l’extrait…'
             : isRevealPhase
               ? `Révélation · ${Math.ceil(timeRemaining)} s`
-              : `${Math.ceil(timeRemaining)} s · ${done.size} sur ${players.length} ${done.size > 1 ? 'ont' : 'a'} ${answeredIds ? 'répondu' : 'trouvé'}`}
+              : `${Math.ceil(timeRemaining)} s · ${doneCount} sur ${players.length} ${doneCount > 1 ? 'ont' : 'a'} ${answeredIds ? 'répondu' : 'trouvé'}`}
       </p>
       {players.length > 0 && (
         <ul className={styles.players} aria-label="Les joueurs">

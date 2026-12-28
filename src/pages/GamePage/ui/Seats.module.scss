@@ -1,0 +1,458 @@
+@use '../../../styles/breakpoints' as bp;
+
+// Les places des joueurs (maquette F). Tout est en `em` : la télé ne change que la taille du texte.
+
+@mixin read-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.seats {
+  --gap: 0.75em;
+  flex: 1 0 clamp(6.5em, 14.5dvh, 8em);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 15em));
+  grid-auto-rows: minmax(0, 1fr);
+  justify-content: center;
+  gap: var(--gap);
+  width: 100%;
+  max-width: 73em;
+  max-height: 11em;
+  min-height: 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+.seat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 0.5em 0 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 2px solid var(--iozy-line);
+  border-radius: 1.25em;
+  background: var(--iozy-surface);
+  color: var(--iozy-text);
+  font: inherit;
+  text-align: start;
+  transition: border-color 0.2s ease;
+
+  &[data-self] {
+    background: color-mix(in srgb, var(--iozy-accent) 16%, var(--iozy-surface));
+  }
+
+  // Absent (téléphone verrouillé, onglet fermé) : sa place attend
+  &[data-away] {
+    opacity: 0.5;
+  }
+
+  &[data-tone='done'] {
+    border-color: var(--iozy-text);
+  }
+
+  &[data-tone='ok'] {
+    border-color: var(--iozy-ok);
+  }
+
+  &[data-tone='ko'] {
+    border-color: var(--iozy-danger);
+  }
+
+  // « Survie », éliminé : il joue encore, en gris
+  &[data-out] {
+    .bust,
+    .head {
+      filter: grayscale(1);
+      opacity: 0.5;
+    }
+
+    .name {
+      color: var(--iozy-text-dim);
+    }
+  }
+}
+
+button.seat {
+  cursor: pointer;
+
+  &:hover,
+  &[data-state='open'] {
+    box-shadow: 0 0 0 2px var(--iozy-line-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+}
+
+.bust {
+  align-self: stretch;
+  aspect-ratio: 28 / 29;
+  margin: 0 -0.5em 0 -1.25em;
+}
+
+// Jusqu'à quatre, la place ne manque pas : le nom ne touche pas le personnage
+.seats[data-busts]:not([data-tight]) .bust {
+  margin-inline: -0.75em 0.25em;
+}
+
+.text {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  gap: 0.3em;
+  /* Lisible sur une manche ou une oreille claire du personnage */
+  text-shadow:
+    0 0 0.2em var(--iozy-surface),
+    0 0 0.4em var(--iozy-surface);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  min-width: 0;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team {
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  overflow: hidden;
+  font-size: 0.9375em;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.unit {
+  color: var(--iozy-text-dim);
+}
+
+.points {
+  color: var(--iozy-ok);
+  font-weight: 800;
+}
+
+.fire {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1em;
+  color: var(--tone-amber);
+}
+
+// Un message du chat, par-dessus le nom et le score le temps de sa lecture
+.say {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-box-pack: center;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 0.35em 0.5em;
+  border-radius: 0.75em;
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+  font-size: 0.8125em;
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  transform: translateY(-50%);
+  animation: say-in 0.2s var(--ease-out-soft, ease-out);
+}
+
+@keyframes say-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.tag {
+  position: absolute;
+  z-index: 1;
+  top: 0.45em;
+  right: 0.45em;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  max-width: 62%;
+  min-height: 1.75em;
+  padding: 0 0.6em;
+  box-sizing: border-box;
+  border-radius: 99em;
+  background: var(--iozy-surface2);
+  color: var(--iozy-text-dim);
+  font-size: 0.8125em;
+  font-weight: 800;
+
+  &[data-tone='done'] {
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+
+  &[data-tone='ok'] {
+    background: var(--iozy-ok);
+    color: var(--iozy-ok-ink);
+  }
+
+  &[data-tone='ko'] {
+    background: var(--iozy-danger);
+    color: var(--iozy-danger-ink);
+  }
+
+  &[data-tone='skip'] {
+    background: var(--tone-amber);
+    color: var(--iozy-bg);
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
+.tagText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag[data-quiet] .tagText {
+  @include read-only;
+}
+
+// Le nom passe sous l'étiquette, à la même place avec ou sans elle
+.seats[data-busts] .text {
+  padding-top: 1.5em;
+}
+
+/* Cases serrées : la tête, le nom, le score, et l'étiquette réduite à son symbole */
+@mixin compact {
+  --gap: 0.5em;
+
+  .seat {
+    gap: 0.5em;
+    padding: 0 0.5em;
+    border-radius: 1em;
+  }
+
+  .bust {
+    display: none;
+  }
+
+  .head {
+    display: block;
+    width: min(2.875em, 34cqw);
+  }
+
+  .text {
+    padding-top: 0;
+    gap: 0.1em;
+  }
+
+  .name {
+    font-size: 0.875em;
+  }
+
+  .score {
+    font-size: 0.8125em;
+  }
+
+  .unit {
+    display: none;
+  }
+
+  .tag {
+    top: auto;
+    right: auto;
+    left: 0.25em;
+    bottom: 0.2em;
+    justify-content: center;
+    width: 1.4em;
+    min-height: 1.4em;
+    padding: 0;
+    border: 2px solid var(--iozy-surface);
+    box-sizing: content-box;
+    font-size: 0.6875em;
+
+    &[data-tone='out'] {
+      display: none;
+    }
+  }
+
+  .tagText {
+    @include read-only;
+  }
+
+  .say {
+    -webkit-line-clamp: 2;
+    padding: 0.15em 0.35em;
+    font-size: 0.75em;
+  }
+}
+
+.head {
+  display: none;
+  aspect-ratio: 1;
+  background: var(--iozy-bg);
+}
+
+.seats:not([data-busts]) {
+  @include compact;
+  overflow-y: auto;
+}
+
+@media (min-width: #{bp.$bp-md}) and (max-width: #{bp.$bp-lg - 1px}) {
+  .seats {
+    grid-template-columns: repeat(var(--cols-md), minmax(0, 15em));
+  }
+
+  .seats[data-tight] {
+    @include compact;
+  }
+}
+
+/* Trois rangées à la hauteur de deux : la tête suit */
+@media (min-width: #{bp.$bp-md}) {
+  .seats:not([data-busts]) .seat {
+    min-height: 1.95em;
+  }
+
+  .seats:not([data-busts]) .head {
+    max-height: calc(100% - 0.35em);
+    width: auto;
+    height: 2.875em;
+  }
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .seats {
+    --gap: 0.5em;
+    flex: none;
+    grid-template-columns: repeat(var(--cols-sm), minmax(0, 1fr));
+    grid-auto-rows: 6.125em;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .seats:not([data-busts]) {
+    grid-auto-rows: 3.625em;
+    overflow: visible;
+
+    .seat {
+      gap: 0.35em;
+      padding: 0 0.3em;
+    }
+  }
+
+  /* Trois et quatre colonnes : la place va au nom */
+  .seats:not([data-busts]) .head {
+    width: calc(3em - var(--cols-sm) * 0.25em);
+  }
+
+  .seats:not([data-busts]) .name {
+    font-size: 0.8125em;
+  }
+
+  .seats:not([data-busts]) .score {
+    gap: 0.25em;
+    font-size: 0.75em;
+  }
+}
+
+/* Téléphone couché : la page défile, les places gardent leur hauteur */
+@media (min-width: #{bp.$bp-md}) and (max-height: 499px) {
+  .seats {
+    flex: none;
+    height: 8em;
+  }
+}
+
+/* La foule : tête réduite, nom presque entier, message sur toute la case */
+.seats[data-crowd] {
+  row-gap: 0.375em;
+
+  .seat {
+    gap: 0.3em;
+    padding: 0 0.3em;
+  }
+
+  .head {
+    width: auto;
+    height: min(2.25em, 100% - 0.25em);
+  }
+
+  .text {
+    position: static;
+    gap: 0;
+  }
+
+  .name {
+    gap: 0.2em;
+    font-size: 0.8125em;
+    line-height: 1.15;
+  }
+
+  .score {
+    font-size: 0.75em;
+    line-height: 1.15;
+  }
+
+  .say {
+    inset: 0;
+    padding: 0 0.4em;
+    border-radius: 0.9em;
+    line-height: 1.15;
+    transform: none;
+  }
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .seats[data-crowd] .head {
+    height: 1.75em;
+  }
+}
+
+/* La télé, lue du canapé */
+.seats[data-tv] {
+  max-width: none;
+  font-size: clamp(1.25rem, 2.6vh, 2.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say {
+    animation: none;
+  }
+
+  .seat {
+    transition: none;
+  }
+}

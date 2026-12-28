@@ -280,10 +280,12 @@ export function useScreenSession() {
           : r
       )
     }
-    const onAnswered = ({ playerId }: { playerId: string }) =>
-      setRound((r) =>
-        r.answeredIds.includes(playerId) ? r : { ...r, answeredIds: [...r.answeredIds, playerId] }
-      )
+    const onAnswered = ({ playerId, answered = true }: { playerId: string; answered?: boolean }) =>
+      setRound((r) => {
+        if (r.answeredIds.includes(playerId) === answered) return r
+        const others = r.answeredIds.filter((id) => id !== playerId)
+        return { ...r, answeredIds: answered ? [...others, playerId] : others }
+      })
     // Règle « classique » : qui a trouvé n'est connu qu'à la validation
     const onValidated = (payload: {
       correctPlayers?: string[]
