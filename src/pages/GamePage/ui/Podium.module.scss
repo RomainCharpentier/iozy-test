@@ -251,6 +251,11 @@
   color: var(--text-secondary);
 }
 
+/* Personne n'a marqué : pas de rang, donc pas de colonne vide */
+.restRank:empty {
+  display: none;
+}
+
 /* Avatar et nom : un seul bouton, qui ouvre la carte */
 .restWho {
   display: flex;
