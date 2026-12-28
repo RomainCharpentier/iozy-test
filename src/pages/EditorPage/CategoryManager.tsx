@@ -248,7 +248,7 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
       />
       <div className={styles.editorPanel}>
         <div className={styles.panelHeader}>
-          <h2>📁 Catégories</h2>
+          <h2>Catégories</h2>
         </div>
 
         {(showAddForm || editingId !== null) && (

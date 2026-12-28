@@ -1,6 +1,7 @@
 import ThemeIcon from '@/components/common/ThemeIcon'
 import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
+import { normalizeAnswer } from '@/utils/answerNormalization'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
 import {
@@ -27,6 +28,13 @@ import {
   type LinkIssue,
 } from '@/services/extractService'
 
+// Recherche, thème et page : gardés le temps d'aller modifier un extrait et de revenir
+const FIRST_VIEW = { category: 'all' as Category | 'all', search: '', page: 1 }
+let lastView = FIRST_VIEW
+export const forgetEditorView = () => {
+  lastView = FIRST_VIEW
+}
+
 interface QuestionEditorProps {
   questions: Question[]
 }
@@ -36,13 +44,13 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
   const location = useLocation()
 
   const [localQuestions, setLocalQuestions] = useState<Question[]>(questions)
-  const [filterCategory, setFilterCategory] = useState<Category | 'all'>('all')
-  const [searchQuery, setSearchQuery] = useState<string>('')
-  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>('')
+  const [filterCategory, setFilterCategory] = useState<Category | 'all'>(lastView.category)
+  const [searchQuery, setSearchQuery] = useState<string>(lastView.search)
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>(lastView.search)
   const [questionMetadata, setQuestionMetadata] = useState<
     Record<string, { title: string; thumbnailUrl: string }>
   >({})
-  const [currentPage, setCurrentPage] = useState<number>(1)
+  const [currentPage, setCurrentPage] = useState<number>(lastView.page)
   const questionsPerPage = 20
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   // Liens morts ou signalés (A-08), par clé d'extrait : un badge sur la carte, un filtre
@@ -93,10 +101,23 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
     return () => clearTimeout(timer)
   }, [searchQuery])
 
-  // Réinitialiser la page quand les filtres changent
+  // Réinitialiser la page quand les filtres changent (pas au retour d'une modification)
+  const filterKey = JSON.stringify([filterCategory, debouncedSearchQuery, onlyBroken])
+  const shownFilterRef = useRef(filterKey)
   useEffect(() => {
+    if (shownFilterRef.current === filterKey) return
+    shownFilterRef.current = filterKey
     setCurrentPage(1)
-  }, [filterCategory, debouncedSearchQuery, onlyBroken])
+  }, [filterKey])
+
+  useEffect(() => {
+    lastView = {
+      category: filterCategory,
+      search: searchQuery,
+      // « Liens à réparer » ne revient pas : sa page non plus
+      page: onlyBroken ? 1 : currentPage,
+    }
+  }, [filterCategory, searchQuery, currentPage, onlyBroken])
 
   const filteredQuestions = useMemo(() => {
     let filtered = localQuestions
@@ -115,8 +136,12 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
     // Filtre par recherche (réponse, URL, catégorie)
     if (debouncedSearchQuery.trim()) {
       const query = debouncedSearchQuery.toLowerCase().trim()
+      // « pokemon » trouve « Pokémon »
+      const plainQuery = normalizeAnswer(query)
       filtered = filtered.filter((q) => {
-        const answerMatch = q.answer.toLowerCase().includes(query)
+        const answerMatch =
+          q.answer.toLowerCase().includes(query) ||
+          (plainQuery !== '' && normalizeAnswer(q.answer).includes(plainQuery))
         const urlMatch = q.mediaUrl.toLowerCase().includes(query)
         const hintMatch = q.hint?.toLowerCase().includes(query)
         const categoryMatch = (() => {
@@ -135,11 +160,17 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
 
   // Calculer le nombre total de pages
   const totalPages = Math.ceil(filteredQuestions.length / questionsPerPage)
+  // Le dernier extrait de la dernière page supprimé : la page d'avant, pas une page vide
+  const page = Math.min(currentPage, Math.max(1, totalPages))
+  const pageQuestions = useMemo(
+    () => filteredQuestions.slice((page - 1) * questionsPerPage, page * questionsPerPage),
+    [filteredQuestions, page]
+  )
 
   // Charger les métadonnées YouTube pour les questions affichées
   useEffect(() => {
     const loadMetadata = async () => {
-      const questionsToLoad = filteredQuestions
+      const questionsToLoad = pageQuestions
         .filter((q) => isYouTubeUrl(q.mediaUrl) && !questionMetadata[q.mediaUrl])
         .slice(0, 10) // Limiter à 10 requêtes simultanées pour éviter la surcharge
 
@@ -174,7 +205,7 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
     }
 
     loadMetadata()
-  }, [filteredQuestions, questionMetadata])
+  }, [pageQuestions, questionMetadata])
 
   // La modification se fait sur la même page que l'ajout (VideoImportPage, mode `edit`)
   const handleEdit = (index: number) => {
@@ -362,108 +393,106 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
             ) : (
               <>
                 <div className={styles.questionsGrid}>
-                  {filteredQuestions
-                    .slice((currentPage - 1) * questionsPerPage, currentPage * questionsPerPage)
-                    .map((question) => {
-                      const questionId = question.id || question.mediaUrl
-                      // Trouver l'index réel dans filteredQuestions pour handleEdit/handleDelete
-                      const realIndex = filteredQuestions.findIndex(
-                        (q) => questionKey(q) === questionKey(question)
-                      )
-                      const metadata = questionMetadata[question.mediaUrl]
-                      const thumbnailUrl =
-                        metadata?.thumbnailUrl ||
-                        (question.type === 'video' && isYouTubeUrl(question.mediaUrl)
-                          ? getYouTubeThumbnailFromUrl(question.mediaUrl)
-                          : null)
-                      const videoTitle = metadata?.title
-                      const linkIssue = linkIssues[questionKey(question)]
+                  {pageQuestions.map((question) => {
+                    const questionId = question.id || question.mediaUrl
+                    // Trouver l'index réel dans filteredQuestions pour handleEdit/handleDelete
+                    const realIndex = filteredQuestions.findIndex(
+                      (q) => questionKey(q) === questionKey(question)
+                    )
+                    const metadata = questionMetadata[question.mediaUrl]
+                    const thumbnailUrl =
+                      metadata?.thumbnailUrl ||
+                      (question.type === 'video' && isYouTubeUrl(question.mediaUrl)
+                        ? getYouTubeThumbnailFromUrl(question.mediaUrl)
+                        : null)
+                    const videoTitle = metadata?.title
+                    const linkIssue = linkIssues[questionKey(question)]
 
-                      return (
-                        <div key={questionId} className={styles.questionCardEditor}>
-                          <div className={styles.questionCardHeader}>
-                            <span className={styles.questionCategory}>
-                              {getCategoryLabel(question.category)}
-                            </span>
-                            {linkIssue && (
-                              <span
-                                className={`${styles.linkBadge} ${linkIssue.status === 'dead' ? styles.linkBadgeDead : styles.linkBadgeReported}`}
-                                title={describeLinkIssue(linkIssue).detail}
-                                data-testid={`link-issue-${questionId}`}
-                              >
-                                <TriangleAlert size={13} aria-hidden="true" />
-                                {describeLinkIssue(linkIssue).label}
-                                <span className="iozy-sr-only">
-                                  {' : '}
-                                  {describeLinkIssue(linkIssue).detail}
-                                </span>
+                    return (
+                      <div key={questionId} className={styles.questionCardEditor}>
+                        <div className={styles.questionCardHeader}>
+                          <span className={styles.questionCategory}>
+                            {getCategoryLabel(question.category)}
+                          </span>
+                          {linkIssue && (
+                            <span
+                              className={`${styles.linkBadge} ${linkIssue.status === 'dead' ? styles.linkBadgeDead : styles.linkBadgeReported}`}
+                              title={describeLinkIssue(linkIssue).detail}
+                              data-testid={`link-issue-${questionId}`}
+                            >
+                              <TriangleAlert size={13} aria-hidden="true" />
+                              {describeLinkIssue(linkIssue).label}
+                              <span className="iozy-sr-only">
+                                {' : '}
+                                {describeLinkIssue(linkIssue).detail}
                               </span>
+                            </span>
+                          )}
+                        </div>
+                        <div className={styles.questionCardBody}>
+                          <div className={styles.questionMedia}>
+                            {thumbnailUrl && (
+                              <div className={styles.youtubeThumbnailWrapper}>
+                                <img
+                                  src={thumbnailUrl}
+                                  alt={videoTitle || 'YouTube thumbnail'}
+                                  className={styles.youtubeThumbnailSmall}
+                                  title={videoTitle || undefined}
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = 'none'
+                                  }}
+                                />
+                                {videoTitle && (
+                                  <div className={styles.youtubeTitleOverlay}>
+                                    <span className={styles.youtubeTitleText}>{videoTitle}</span>
+                                  </div>
+                                )}
+                              </div>
                             )}
                           </div>
-                          <div className={styles.questionCardBody}>
-                            <div className={styles.questionMedia}>
-                              {thumbnailUrl && (
-                                <div className={styles.youtubeThumbnailWrapper}>
-                                  <img
-                                    src={thumbnailUrl}
-                                    alt={videoTitle || 'YouTube thumbnail'}
-                                    className={styles.youtubeThumbnailSmall}
-                                    title={videoTitle || undefined}
-                                    onError={(e) => {
-                                      e.currentTarget.style.display = 'none'
-                                    }}
-                                  />
-                                  {videoTitle && (
-                                    <div className={styles.youtubeTitleOverlay}>
-                                      <span className={styles.youtubeTitleText}>{videoTitle}</span>
-                                    </div>
-                                  )}
-                                </div>
-                              )}
+                          <div className={styles.questionInfoCompact}>
+                            <div className={styles.questionAnswerCompact}>
+                              <strong>{question.answer}</strong>
                             </div>
-                            <div className={styles.questionInfoCompact}>
-                              <div className={styles.questionAnswerCompact}>
-                                <strong>{question.answer}</strong>
+                            {videoTitle && videoTitle !== question.answer && (
+                              <div className={styles.questionVideoTitle}>{videoTitle}</div>
+                            )}
+                            {question.hint && (
+                              <div className={styles.questionHintCompact}>{question.hint}</div>
+                            )}
+                            {isValidStartTime(question.startTime) && question.startTime > 0 && (
+                              <div className={styles.questionHintCompact}>
+                                Début : {formatTimecode(question.startTime)}
                               </div>
-                              {videoTitle && videoTitle !== question.answer && (
-                                <div className={styles.questionVideoTitle}>{videoTitle}</div>
-                              )}
-                              {question.hint && (
-                                <div className={styles.questionHintCompact}>{question.hint}</div>
-                              )}
-                              {isValidStartTime(question.startTime) && question.startTime > 0 && (
-                                <div className={styles.questionHintCompact}>
-                                  Début : {formatTimecode(question.startTime)}
-                                </div>
-                              )}
-                              {isValidStartTime(question.endTime) && (
-                                <div className={styles.questionHintCompact}>
-                                  Fin : {formatTimecode(question.endTime)}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          <div className={styles.questionCardActions}>
-                            <button
-                              className={styles.editButtonSmall}
-                              onClick={() => handleEdit(realIndex)}
-                              title="Modifier"
-                              aria-label={`Modifier « ${question.answer} »`}
-                            >
-                              <Pencil size={16} aria-hidden="true" />
-                            </button>
-                            <button
-                              className={styles.deleteButtonSmall}
-                              onClick={() => handleDelete(realIndex)}
-                              title="Supprimer"
-                              aria-label={`Supprimer « ${question.answer} »`}
-                            >
-                              <Trash2 size={16} aria-hidden="true" />
-                            </button>
+                            )}
+                            {isValidStartTime(question.endTime) && (
+                              <div className={styles.questionHintCompact}>
+                                Fin : {formatTimecode(question.endTime)}
+                              </div>
+                            )}
                           </div>
                         </div>
-                      )
-                    })}
+                        <div className={styles.questionCardActions}>
+                          <button
+                            className={styles.editButtonSmall}
+                            onClick={() => handleEdit(realIndex)}
+                            title="Modifier"
+                            aria-label={`Modifier « ${question.answer} »`}
+                          >
+                            <Pencil size={16} aria-hidden="true" />
+                          </button>
+                          <button
+                            className={styles.deleteButtonSmall}
+                            onClick={() => handleDelete(realIndex)}
+                            title="Supprimer"
+                            aria-label={`Supprimer « ${question.answer} »`}
+                          >
+                            <Trash2 size={16} aria-hidden="true" />
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })}
                 </div>
 
                 {/* Pagination */}
@@ -475,19 +504,19 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
                   >
                     <button
                       className={styles.paginationButton}
-                      onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                      disabled={currentPage === 1}
+                      onClick={() => setCurrentPage(Math.max(1, page - 1))}
+                      disabled={page === 1}
                     >
                       <ChevronLeft size={16} aria-hidden="true" />
                       Précédent
                     </button>
                     <span className={styles.paginationInfo} aria-current="page">
-                      Page {currentPage} sur {totalPages}
+                      Page {page} sur {totalPages}
                     </span>
                     <button
                       className={styles.paginationButton}
-                      onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
-                      disabled={currentPage === totalPages}
+                      onClick={() => setCurrentPage(Math.min(totalPages, page + 1))}
+                      disabled={page === totalPages}
                     >
                       Suivant
                       <ChevronRight size={16} aria-hidden="true" />
