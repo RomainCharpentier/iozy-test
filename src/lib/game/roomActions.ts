@@ -7,21 +7,28 @@ import { getSocket, clearCurrentRoom } from '@/utils/socket'
 
 /**
  * Contenu du champ de réponse (une seule réponse par question, la dernière remplace).
- * `questionIndex` : renvoyée après une coupure, elle ne compte pas pour l'extrait suivant.
+ * `questionIndex` et `extract` (sa clé) : renvoyée après une coupure, elle ne compte ni pour
+ * l'extrait suivant ni pour celui de même rang d'une autre partie.
  */
-export function submitAnswer(roomCode: string | null, questionIndex: number, answer: string): void {
+export function submitAnswer(
+  roomCode: string | null,
+  questionIndex: number,
+  extract: string | undefined,
+  answer: string
+): void {
   if (!roomCode) return
-  getSocket()?.emit('game:answer', { roomCode, questionIndex, answer: answer.trim() })
+  getSocket()?.emit('game:answer', { roomCode, questionIndex, extract, answer: answer.trim() })
 }
 
 /** Champs à deviner en plus du titre (artiste…) */
 export function submitFields(
   roomCode: string | null,
   questionIndex: number,
+  extract: string | undefined,
   fields: Record<string, string>
 ): void {
   if (!roomCode) return
-  getSocket()?.emit('game:answer', { roomCode, questionIndex, fields })
+  getSocket()?.emit('game:answer', { roomCode, questionIndex, extract, fields })
 }
 
 /** L'extrait courant ne se lit pas chez ce joueur : « À vérifier » le saura (A-08) */

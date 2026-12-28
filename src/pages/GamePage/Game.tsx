@@ -230,12 +230,13 @@ export default function Game({
 
   // Suivi de la réponse : à remettre à zéro à chaque nouvelle question (refs + setter stables,
   // utilisable depuis les handlers socket)
-  // Le rang compte aussi : une autre partie peut reprendre le même extrait ailleurs
-  const currentQuestionKey = () => {
-    const index = currentQuestionIndexRef.current
-    const question = questionsRef.current[index]
-    return question ? `${index}:${questionKey(question)}` : ''
+  const currentExtract = () => {
+    const question = questionsRef.current[currentQuestionIndexRef.current]
+    return question ? questionKey(question) : undefined
   }
+
+  // Le rang compte aussi : une autre partie peut reprendre le même extrait ailleurs
+  const currentQuestionKey = () => `${currentQuestionIndexRef.current}:${currentExtract() ?? ''}`
 
   const resetAnswerTracking = () => {
     lastAnswerRef.current = null
@@ -898,10 +899,20 @@ export default function Game({
       }
       setAnswerAckPending(true)
       if (lastAnswerRef.current !== null) {
-        submitAnswer(roomCode, currentQuestionIndexRef.current, lastAnswerRef.current)
+        submitAnswer(
+          roomCode,
+          currentQuestionIndexRef.current,
+          currentExtract(),
+          lastAnswerRef.current
+        )
       }
       if (hasFields) {
-        submitFields(roomCode, currentQuestionIndexRef.current, lastFieldsRef.current)
+        submitFields(
+          roomCode,
+          currentQuestionIndexRef.current,
+          currentExtract(),
+          lastFieldsRef.current
+        )
       }
     }
 
@@ -1404,7 +1415,7 @@ export default function Game({
     answeredQuestionRef.current = currentQuestionKey()
     answerSyncRef.current.sent += 1
     setAnswerAckPending(true)
-    submitAnswer(roomCode ?? null, currentQuestionIndexRef.current, trimmed)
+    submitAnswer(roomCode ?? null, currentQuestionIndexRef.current, currentExtract(), trimmed)
   }
 
   // Champ à deviner en plus du titre (artiste…) : même envoi automatique et mêmes accusés
@@ -1417,7 +1428,9 @@ export default function Game({
     answeredQuestionRef.current = currentQuestionKey()
     answerSyncRef.current.sent += 1
     setAnswerAckPending(true)
-    submitFields(roomCode ?? null, currentQuestionIndexRef.current, { [key]: trimmed })
+    submitFields(roomCode ?? null, currentQuestionIndexRef.current, currentExtract(), {
+      [key]: trimmed,
+    })
   }
 
   const handleSkipVote = useCallback(() => {

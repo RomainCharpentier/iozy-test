@@ -325,13 +325,14 @@ describe('Réponse en ligne', () => {
     expect(answersSent()).toEqual(['Naruto'])
   })
 
-  it('chaque réponse porte le numéro de sa question', () => {
+  it('chaque réponse porte le numéro et la clé de son extrait', () => {
     startOnlineGame()
     type('Naruto')
     advance(AUTO_SEND_DELAY_MS)
     expect(fakeSocket.emitted.find((e) => e.event === 'game:answer')?.payload).toEqual({
       roomCode: ROOM,
       questionIndex: 0,
+      extract: 'q1',
       answer: 'Naruto',
     })
   })
