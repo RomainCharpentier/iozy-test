@@ -103,17 +103,19 @@
   --chiffre: 3rem;
 }
 
-/* Une égalité : la marche s'élargit, les ex æquo se tiennent côte à côte */
+/* Une égalité : la marche s'élargit avec le nombre d'ex æquo, toujours sur une rangée ;
+   à court de place, les personnages rétrécissent (une 2e rangée sortait du décor) */
 .step:has(.stepPlayer + .stepPlayer) {
-  flex-basis: 26rem;
+  flex: var(--places) 1 calc(var(--places) * 13rem);
+  max-width: calc(var(--places) * 13rem);
 }
 
 .stepPlayers {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: center;
-  gap: 0.5rem 0.75rem;
-  max-width: 100%;
+  gap: min(0.75rem, 1vw);
+  width: 100%;
 }
 
 .stepPlayer {
@@ -122,6 +124,11 @@
   align-items: center;
   gap: 0.375rem;
   min-width: 0;
+  max-width: 100%;
+}
+
+.stepPlayers:has(.stepPlayer + .stepPlayer) .stepPlayer {
+  flex: 0 1 10rem;
 }
 
 .avatar {
@@ -395,22 +402,8 @@
     gap: 0.5rem;
   }
 
-  .step {
-    --avatar: 3.25rem;
-    --chiffre: 2.5rem;
-  }
-
-  .step[data-rank='1'] {
-    --avatar: 4rem;
-    --chiffre: 3.25rem;
-  }
-
-  .step[data-rank='3'] {
-    --chiffre: 2.25rem;
-  }
-
   .stepName {
-    max-width: 6.5rem;
+    max-width: min(6.5rem, 100%);
     font-size: 0.875rem;
   }
 
@@ -444,6 +437,7 @@
 /* Le personnage en pied sur sa marche (proportions du dessin : 240 × 300) */
 .figure {
   width: calc(var(--avatar) * 1.5);
+  max-width: 100%;
   aspect-ratio: 240 / 300;
   filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--iozy-bg) 70%, transparent));
 }
@@ -492,11 +486,13 @@
   }
 
   .step {
+    --avatar: 3.25rem;
     --marche: 4.25rem;
     --chiffre: 2rem;
   }
 
   .step[data-rank='1'] {
+    --avatar: 4rem;
     --marche: 5.5rem;
     --chiffre: 2.5rem;
   }

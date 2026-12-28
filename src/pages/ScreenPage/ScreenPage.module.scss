@@ -297,12 +297,14 @@
   background: var(--iozy-scrim);
 }
 
+// Toutes les cartes sur une rangée et dans l'écran, égalités comprises : elles se mesurent
+// à la hauteur de la télé et à leur nombre (`--cartes`)
 .podium {
+  --carte: calc((100vw - 8rem) / var(--cartes));
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: flex-end;
-  gap: 2rem;
+  gap: min(2rem, calc(var(--carte) * 0.1));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -313,8 +315,9 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  min-width: 14rem;
-  padding: 2rem 1.5rem;
+  min-width: min(14rem, calc(var(--carte) * 0.9));
+  max-width: calc(var(--carte) * 0.9);
+  padding: 2rem min(1.5rem, calc(var(--carte) * 0.06));
   border-radius: var(--iozy-radius-card-lg);
   background: var(--iozy-surface);
 
@@ -341,16 +344,20 @@
 }
 
 .podiumFigure {
-  width: 11rem;
+  width: min(11rem, 14vh, calc(var(--carte) * 0.66));
   aspect-ratio: 240 / 300;
 }
 
 .podiumStep[data-rank='1'] .podiumFigure {
-  width: 14rem;
+  width: min(14rem, 17vh, calc(var(--carte) * 0.76));
 }
 
 .podiumName {
-  font-size: 2.5rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: min(2.5rem, calc(var(--carte) * 0.16));
   font-weight: var(--font-weight-semibold);
 }
 
@@ -383,6 +390,23 @@
   .game .team {
     padding: 0.25rem 1rem;
     font-size: 1.5rem;
+  }
+
+  .center:has(.podium) {
+    gap: 1rem;
+  }
+
+  .podiumStep,
+  .podiumStep[data-rank='1'] {
+    padding-block: 1rem;
+  }
+
+  .podiumRank {
+    font-size: 3rem;
+  }
+
+  .podiumName {
+    font-size: min(1.75rem, calc(var(--carte) * 0.16));
   }
 }
 

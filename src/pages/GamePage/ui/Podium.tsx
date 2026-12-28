@@ -81,6 +81,8 @@ export default function Podium({
     <li
       key={step.rank}
       className={styles.step}
+      // Place prise par la marche : un ex æquo de plus compte pour un peu plus d'une demie
+      style={{ '--places': 1 + (step.players.length - 1) * 0.6 } as React.CSSProperties}
       data-rank={Math.min(step.rank, 3)}
       aria-label={`${rankLabel(step.rank)} : ${step.players.map(spokenName).join(', ')}, ${points(step.score)}`}
     >

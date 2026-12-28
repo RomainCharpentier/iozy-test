@@ -162,7 +162,14 @@ export default function ScreenPage() {
               <TeamBoard standings={standings} />
             </>
           )}
-          <ol className={styles.podium}>
+          <ol
+            className={styles.podium}
+            style={
+              {
+                '--cartes': steps.reduce((n, step) => n + step.players.length, 0),
+              } as React.CSSProperties
+            }
+          >
             {steps.flatMap(({ rank, players: tied }) =>
               tied.map((p) => (
                 <li key={p.id} className={styles.podiumStep} data-rank={rank}>
