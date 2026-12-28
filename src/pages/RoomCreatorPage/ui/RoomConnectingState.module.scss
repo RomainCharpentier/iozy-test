@@ -8,6 +8,11 @@
   text-align: center;
 }
 
+/* Même hauteur que l'attente d'une page (App) : ni la roue ni le pied de page ne sautent */
+.container[role='status'] {
+  min-height: 100vh;
+}
+
 .container > * {
   width: 100%;
   max-width: 28rem;
