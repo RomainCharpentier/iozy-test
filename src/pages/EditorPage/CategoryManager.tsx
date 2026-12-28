@@ -1,5 +1,5 @@
 import styles from '@/pages/EditorPage/CategoryManager.module.scss'
-import { Pencil, Trash2, X } from 'lucide-react'
+import { Pencil, Plus, Save, Trash2, TriangleAlert, X } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -231,7 +231,7 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
   ).filter((emoji) => iconSearch === '' || emoji === iconSearch)
 
   if (isLoading) {
-    return <div className={styles.loadingState}>⏳ Chargement des catégories...</div>
+    return <div className={styles.loadingState}>Chargement des catégories…</div>
   }
 
   return (
@@ -288,12 +288,13 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
                         placeholder="ex: Musique française"
                         className={errors.name ? styles.inputError : ''}
                       />
-                      <small>L'ID sera généré automatiquement à partir du nom</small>
                       {errors.name && (
                         <div className={styles.youtubeErrorMessage}>
-                          <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
-                            ⚠️
-                          </span>
+                          <TriangleAlert
+                            size={16}
+                            className={styles.errorIcon}
+                            aria-hidden="true"
+                          />
                           <span>{errors.name.message}</span>
                         </div>
                       )}
@@ -353,9 +354,11 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
                           <div
                             className={`${styles.youtubeErrorMessage} ${styles.fieldErrorInline}`}
                           >
-                            <span className={styles.errorIcon} style={{ fontSize: '16px' }}>
-                              ⚠️
-                            </span>
+                            <TriangleAlert
+                              size={16}
+                              className={styles.errorIcon}
+                              aria-hidden="true"
+                            />
                             <span>{errors.emoji.message}</span>
                           </div>
                         )}
@@ -371,21 +374,14 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
                       title={errors.name || errors.emoji ? 'Corrige les erreurs du formulaire' : ''}
                     >
                       {isSubmitting ? (
-                        <>
-                          <span className={styles.spinner} style={{ fontSize: '16px' }}>
-                            ⏳
-                          </span>{' '}
-                          Chargement...
-                        </>
+                        'Chargement…'
                       ) : editingId !== null ? (
                         <>
-                          <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>💾</span> Mettre
-                          à jour
+                          <Save size={16} aria-hidden="true" /> Mettre à jour
                         </>
                       ) : (
                         <>
-                          <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>➕</span>{' '}
-                          Ajouter
+                          <Plus size={16} aria-hidden="true" /> Ajouter
                         </>
                       )}
                     </button>
@@ -410,8 +406,7 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
                   setShowAddForm(true)
                 }}
               >
-                <span style={{ marginRight: '0.5rem', fontSize: '16px' }}>➕</span> Ajouter une
-                catégorie
+                <Plus size={16} aria-hidden="true" /> Ajouter une catégorie
               </button>
             </div>
 

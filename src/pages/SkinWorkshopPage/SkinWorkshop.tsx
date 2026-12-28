@@ -273,11 +273,7 @@ export default function SkinWorkshop() {
 
   return (
     <div className={styles.page}>
-      <SectionHeader
-        level={1}
-        title="Atelier des skins"
-        subtitle="ChatGPT dessine la tenue à partir de la planche d’origine, l’app découpe les trois poses."
-      />
+      <SectionHeader level={1} title="Atelier des skins" />
 
       <section className={styles.step} aria-labelledby="step-who">
         <h2 id="step-who" className={styles.stepTitle}>

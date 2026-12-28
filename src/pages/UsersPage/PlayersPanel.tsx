@@ -119,7 +119,7 @@ export default function PlayersPanel() {
         title="Utilisateurs"
         subtitle={
           accounts
-            ? `${total} compte${total > 1 ? 's' : ''} : ${admins} admin${admins > 1 ? 's' : ''}, ${editors} éditeur${editors > 1 ? 's' : ''}. Un éditeur gère la banque de sons ; un admin aussi, plus les joueurs, avec toutes les pièces de décor.`
+            ? `${total} compte${total > 1 ? 's' : ''} : ${admins} admin${admins > 1 ? 's' : ''}, ${editors} éditeur${editors > 1 ? 's' : ''}`
             : 'Les comptes du jeu.'
         }
       />
