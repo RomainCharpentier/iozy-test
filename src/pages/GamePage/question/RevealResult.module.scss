@@ -1,3 +1,11 @@
+@mixin read-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* Bandeau sur le bas de la vidéo : pastille, réponse, points. Les tailles suivent la largeur du
    cadre (`.gameInterfaceMedia` est un conteneur). Couleurs `--iozy-*` : `.dark-theme` les pose
    ici, l'image derrière est la même en mode clair. */
@@ -85,11 +93,15 @@
 }
 
 .titleHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  @include read-only;
+}
+
+/* Téléphone couché : le cadre fait 256 px, la pastille dit déjà le résultat, la réponse prend
+   la place (« Goldor-ak » se coupait en deux) */
+@container (max-width: 18.75rem) {
+  .title {
+    @include read-only;
+  }
 }
 
 .total {
