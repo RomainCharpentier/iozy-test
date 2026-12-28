@@ -126,6 +126,17 @@ export function findPlayer(room, playerId) {
 }
 
 /**
+ * Le nom porté dans le salon : « Léa 2 » s'il y a déjà une Léa, sinon le classement et les
+ * bulles ne disent plus qui est qui
+ */
+export function freeName(room, name, playerId) {
+  const taken = new Set(room.players.filter(p => p.id !== playerId).map(p => p.name?.toLowerCase()));
+  let free = name;
+  for (let n = 2; taken.has(free?.toLowerCase()); n++) free = `${name.slice(0, 27)} ${n}`;
+  return free;
+}
+
+/**
  * Ajoute un joueur à un salon.
  * Sans avatar fourni : DEFAULT_AVATAR pour un nouveau joueur, avatar conservé pour un joueur existant.
  */
@@ -140,7 +151,7 @@ export function addPlayer(room, playerId, socketId, playerName, playerAvatar) {
     existingPlayer.connected = true;
     existingPlayer.disconnectedAt = undefined;
     // Mettre à jour aussi le nom et avatar au cas où ils auraient changé
-    if (playerName) existingPlayer.name = playerName;
+    if (playerName) existingPlayer.name = freeName(room, playerName, playerId);
     if (playerAvatar) existingPlayer.avatar = playerAvatar;
     room.updatedAt = Date.now();
     return room;
@@ -149,7 +160,7 @@ export function addPlayer(room, playerId, socketId, playerName, playerAvatar) {
   const player = {
     id: playerId, // UUID persistant
     socketId, // socket.id actuel
-    name: playerName,
+    name: freeName(room, playerName, playerId),
     avatar: playerAvatar || DEFAULT_AVATAR,
     score: 0,
     isHost: false,
@@ -303,7 +314,7 @@ export function updatePlayerName(room, socketId, newName) {
 
   const player = findPlayerBySocketId(room, socketId) || findPlayer(room, socketId);
   if (player) {
-    player.name = newName;
+    player.name = freeName(room, newName, player.id);
     room.updatedAt = Date.now();
   }
 

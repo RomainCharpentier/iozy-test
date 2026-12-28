@@ -8,7 +8,7 @@ import {
   isHost, 
   isWaiting, 
   isPlaying,
-  addPlayer, 
+  addPlayer,
   removePlayer, 
   updatePlayerName, 
   transferHost, 
@@ -17,6 +17,7 @@ import {
   reconnectPlayer,
   findPlayerBySocketId,
   findPlayer,
+  freeName,
   getRoomState,
   issueSessionToken,
   verifySessionToken,
@@ -281,7 +282,7 @@ export function setupRoomHandlers(socket, io) {
       releasePreviousSocket(io, room, existingPlayer, socket.id);
       reconnectPlayer(room, playerId, socket.id);
       const explicitName = normalizePlayerName(playerName, null);
-      if (explicitName) existingPlayer.name = explicitName;
+      if (explicitName) existingPlayer.name = freeName(room, explicitName, playerId);
       existingPlayer.avatar = normalizeAvatar(playerAvatar, existingPlayer.avatar || DEFAULT_AVATAR);
       bindIdentity(room, existingPlayer, deviceSecret, playerAvatar);
       roomRepository.cancelGracePeriod(roomCode, playerId);

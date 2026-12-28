@@ -151,6 +151,29 @@ describe('Nom des joueurs existants (room:join / room:rejoin)', () => {
     assert.strictEqual(nameOf(hostAgain._last('room:joined').data.room.players, 'host-id'), 'Hôtesse');
   });
 
+  test('deux joueurs du même nom : le second devient « Invite 2 », même après une reconnexion', async () => {
+    const twin = newClient(io, 'socket-twin');
+    twin._trigger('room:join', { roomCode, playerId: 'twin-id', playerName: 'invite' });
+    await flush();
+    const joined = twin._last('room:joined').data;
+    assert.strictEqual(nameOf(joined.room.players, 'twin-id'), 'invite 2');
+    assert.strictEqual(nameOf(joined.room.players, 'guest-id'), 'Invite');
+
+    // Son appareil renvoie le nom d'origine ; le premier garde le sien
+    for (const [playerId, playerName, sessionToken, expected] of [
+      ['twin-id', 'invite', joined.sessionToken, 'invite 2'],
+      ['guest-id', 'Invite', guestToken, 'Invite']
+    ]) {
+      const again = newClient(io, `${playerId}-bis`);
+      again._trigger('room:join', { roomCode, playerId, playerName, sessionToken });
+      await flush();
+      assert.strictEqual(nameOf(again._last('room:joined').data.room.players, playerId), expected);
+    }
+
+    host._trigger('update-player-name', { roomCode, playerName: 'Invite' });
+    assert.strictEqual(nameOf(io._last(roomCode, 'room:state').data.players, 'host-id'), 'Invite 3');
+  });
+
   test('un nouveau joueur sans nom reçoit toujours le nom par défaut', async () => {
     const fresh = newClient(io, 'socket-fresh');
     fresh._trigger('room:join', { roomCode, playerId: 'fresh-id' });
