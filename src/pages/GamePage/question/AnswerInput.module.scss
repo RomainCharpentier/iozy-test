@@ -311,6 +311,8 @@
 
 .suggestion {
   position: relative;
+  /* Peu de hauteur (téléphone couché, clavier ouvert) : la liste défile, sans écraser les lignes */
+  flex-shrink: 0;
   padding: 0.7rem 1rem 0.7rem 1.5rem;
   border-radius: var(--radius-md);
   font-size: 0.9375rem;
