@@ -79,6 +79,13 @@ function startGrace(io, room, playerId, graceMs = graceMsFor(room)) {
     const absent = currentRoom && findPlayer(currentRoom, playerId);
     if (!absent || absent.connected) return;
 
+    // Celui qui l'attendait est reparti : plus personne à faire attendre, donc le délai long
+    const patience = graceMsFor(currentRoom);
+    if (graceMs < patience && !currentRoom.players.some(p => p.connected)) {
+      startGrace(io, currentRoom, playerId, patience);
+      return;
+    }
+
     // Téléphone verrouillé en pleine partie : place et score attendent jusqu'à la fin,
     // tant qu'il reste quelqu'un ; seul le rôle d'hôte passe à un autre
     const sameGame = questions && currentRoom.gameState === 'playing' && currentRoom.questions === questions;

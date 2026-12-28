@@ -94,6 +94,22 @@ describe('Robustesse en ligne', () => {
     await paul.waitFor('room:state', s => s.hostPlayerId === 'id-Paul', 400)
   })
 
+  test('un ami ne fait que passer pendant l’absence de l’hôte : il retrouve son salon et son rôle', async () => {
+    const host = await server.connect()
+    const roomCode = await createRoom(host)
+    const { sessionToken } = host.received('room:created')[0]
+    host.close()
+    await sleep(30)
+    const paul = await server.connect()
+    await joinRoom(paul, roomCode, 'Paul')
+    paul.close()
+    await sleep(300) // plus que les 150 ms laissées à l'hôte quand quelqu'un l'attend
+    const back = await server.connect()
+    back.emit('room:rejoin', { roomCode, playerId: 'id-Hugo', sessionToken })
+    await back.waitFor('room:rejoined')
+    assert.strictEqual(server.roomRepository.get(roomCode).hostPlayerId, 'id-Hugo')
+  })
+
   test('rechargé pendant la révélation : les points de la manche arrivent en dernier', async () => {
     const { host, paul, roomCode } = await playing()
     host.emit('game:reveal-now', { roomCode })
