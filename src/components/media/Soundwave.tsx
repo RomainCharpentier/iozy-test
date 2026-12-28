@@ -27,7 +27,9 @@ export default function Soundwave({ isPlaying }: SoundwaveProps) {
   const urgent = clock !== null && seconds <= 5
 
   return (
-    <div className={`${styles.dial} ${urgent ? styles.dialUrgent : ''}`.trim()}>
+    <div
+      className={`${styles.dial} ${clock?.tempo ? styles.dialTempo : ''} ${urgent ? styles.dialUrgent : ''}`}
+    >
       <span className={styles.halo} aria-hidden="true" />
       <svg className={styles.ring} viewBox="0 0 208 208" aria-hidden="true">
         <circle className={styles.ringTrack} cx="104" cy="104" r={RADIUS} />

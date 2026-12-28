@@ -69,6 +69,8 @@ const EMPTY_ROUND: ScreenRound = {
 /** L'extrait en cours dans `room:state` ; la réponse n'y est qu'une fois révélée */
 interface RoomGame {
   questionIndex: number
+  /** « Le dernier choisit » : qui choisit le thème du prochain extrait */
+  themePick?: { playerId: string }
   answeredPlayers?: string[]
   foundPlayers?: string[]
   correctAnswer?: string
@@ -129,6 +131,7 @@ export function useScreenSession() {
   const [isSpeed, setIsSpeed] = useState(false)
   const [teamScores, setTeamScores] = useState<Record<string, number> | null>(null)
   const [round, setRound] = useState<ScreenRound>(EMPTY_ROUND)
+  const [choosingId, setChoosingId] = useState<string | null>(null)
   const [paused, setPaused] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   // Pourquoi la télé est revenue au code (salon fermé, écran détaché) : reste affiché
@@ -166,6 +169,7 @@ export function useScreenSession() {
       if (state.pause !== undefined) setPaused(state.pause?.reason ?? null)
       const game = state.phase === 'playing' ? state.game : null
       if (game) setRound((r) => catchUp(r, game))
+      setChoosingId(game?.themePick?.playerId ?? null)
       if (state.phase === 'waiting') setStage((s) => (s === 'end' ? s : 'lobby'))
     }
 
@@ -218,6 +222,7 @@ export function useScreenSession() {
     }) => {
       readySentFor.current = null
       ended = false
+      setChoosingId(null)
       setStage('game')
       setRound({
         ...EMPTY_ROUND,
@@ -400,6 +405,7 @@ export function useScreenSession() {
     teamScores,
     isSpeed,
     round,
+    choosingId,
     paused,
     error,
     notice,

@@ -15,6 +15,7 @@ import { questionKey } from './bank.js';
 import { rankOf } from './difficulty.js';
 import { resetTeamScores, scoreTeamRound, teamStandings } from './teams.js';
 import { applyStreaks, resetStreaks } from './streak.js';
+import { isSurvival, loseLives, resetLives, survivalOver, survivalPoints, SURVIVAL_QUESTIONS } from './survival.js';
 
 // Durée par défaut d'une question (secondes), alignée sur TIME_LIMIT.DEFAULT (handlers/validation.js)
 const DEFAULT_TIME_LIMIT = 20;
@@ -38,13 +39,15 @@ function resetGameMemory(room) {
     resetTeamScores(room);
     // Séries : chacun repart de zéro
     resetStreaks(room);
+    // « Survie » : trois vies à chacun
+    resetLives(room);
 }
 
 /**
  * Ordre de tirage selon la difficulté choisie (D-02) : `room.difficultyRanks`, posé par
  * le handler avant le départ ({ clé: 0|1|2 }) ; null = tirage habituel.
  */
-function drawPriority(room) {
+export function drawPriority(room) {
     const ranks = room.difficultyRanks;
     return ranks ? question => rankOf(ranks, questionKey(question)) : null;
 }
@@ -64,6 +67,14 @@ function drawForEvening(room, pool, count) {
     return drawQuestions(pool, count, { avoid: played.slice(0, -1), previous: played.at(-1) ?? [], priority: drawPriority(room) });
 }
 
+/** Prépare des extraits tirés : départ au hasard, manches spéciales, titres à choisir */
+export function prepareQuestions(room, selection) {
+    const pool = room.questionPool?.length ? room.questionPool : selection;
+    const prepared = withChoices(withVariants(withStartFractions(selection), room.rules), room.rules, pool);
+    // « Survie » : le titre seul sauve une vie, pas de champ en plus
+    return isSurvival(room) ? prepared.map(({ guess: _guess, ...question }) => question) : prepared;
+}
+
 /**
  * Enregistre le pool de questions de la room et tire la sélection de la partie.
  * - `questionCount` absent (null/undefined) : on garde toutes les questions reçues, dans l'ordre
@@ -75,10 +86,12 @@ function setQuestionPool(room, questions, questionCount) {
     const pool = dedupeQuestions(questions);
     room.questionPool = pool;
     resetGameMemory(room);
-    const selection = questionCount == null ? pool : drawForEvening(room, pool, questionCount);
+    // « Survie » : assez d'extraits pour aller jusqu'au dernier debout
+    const count = questionCount != null && isSurvival(room) ? SURVIVAL_QUESTIONS : questionCount;
+    const selection = count == null ? pool : drawForEvening(room, pool, count);
     // Nouveau point de départ aléatoire pour chaque question, à chaque partie
-    room.questions = withChoices(withVariants(withStartFractions(selection), room.rules), room.rules, pool);
-    room.questionCount = room.questions.length;
+    room.questions = prepareQuestions(room, selection);
+    room.questionCount = isSurvival(room) ? questionCount : room.questions.length;
 }
 
 /**
@@ -123,8 +136,9 @@ export function restartGame(room) {
     resetGameMemory(room);
     if (room.questions && room.questions.length > 0) {
         const pool = room.questionPool && room.questionPool.length > 0 ? room.questionPool : room.questions;
-        const count = room.questionCount || room.questions.length;
-        room.questions = withChoices(withVariants(withStartFractions(drawForEvening(room, pool, count)), room.rules), room.rules, pool);
+        // Les réglages ont pu changer depuis : « Survie » a sa propre longueur
+        const count = isSurvival(room) ? SURVIVAL_QUESTIONS : room.questionCount || room.questions.length;
+        room.questions = prepareQuestions(room, drawForEvening(room, pool, count));
     }
 
     room.currentQuestionIndex = 0;
@@ -223,7 +237,7 @@ export function validateAnswers(room) {
         room.game.validatedAnswers = result.validatedAnswers;
         room.game.validatedFields = result.validatedFields;
         // Séries : le bonus « en feu » entre dans les points de la manche (équipes, récap)
-        const streak = applyStreaks(room, result.correctPlayers.map(p => p.id), result.roundPoints);
+        const streak = applyStreaks(room, result.correctPlayers.map(p => p.id), isSurvival(room) ? null : result.roundPoints);
         recordRound(room, {
             found: result.correctPlayers.map(p => p.id),
             foundAt: result.foundAt,
@@ -232,6 +246,8 @@ export function validateAnswers(room) {
         });
         // Équipes (N-04) : chaque équipe marque la meilleure réponse de ses membres
         const teams = scoreTeamRound(room, result.roundPoints);
+        loseLives(room, result.correctPlayers.map(p => p.id));
+        if (isSurvival(room)) delete result.roundPoints;
         room.updatedAt = Date.now();
         return { validated: true, ...result, ...streak, ...(teams || {}), players: room.players };
     }
@@ -255,10 +271,12 @@ export function validateAnswers(room) {
         const fieldResults = validateFieldAnswers(currentQuestion, fieldAnswers[playerId]);
         if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
         const mainPoints = classicPoints(currentQuestion, room.game.answeredAt?.[playerId], room.game.durationMs);
-        const gained = (isCorrect ? mainPoints : 0) + Object.values(fieldResults).filter(Boolean).length;
+        const player = room.players.find(p => p.id === playerId);
+        const gained = isSurvival(room)
+            ? survivalPoints(player, isCorrect)
+            : (isCorrect ? mainPoints : 0) + Object.values(fieldResults).filter(Boolean).length;
         roundPoints[playerId] = gained;
 
-        const player = room.players.find(p => p.id === playerId);
         if (player) {
             player.score += gained;
             if (isCorrect) correctPlayers.push(player);
@@ -278,6 +296,7 @@ export function validateAnswers(room) {
     });
     // Équipes (N-04) : chaque équipe marque la meilleure réponse de ses membres
     const teams = scoreTeamRound(room, roundPoints);
+    loseLives(room, correctPlayers.map(p => p.id));
     room.updatedAt = Date.now();
 
     return {
@@ -286,7 +305,7 @@ export function validateAnswers(room) {
         validatedFields,
         correctPlayers,
         // Manche spéciale : les points de chacun, pour le « +3 » du champ
-        ...(currentQuestion.variant ? { roundPoints } : {}),
+        ...(currentQuestion.variant && !isSurvival(room) ? { roundPoints } : {}),
         ...streak,
         ...(teams || {}),
         players: room.players
@@ -358,6 +377,9 @@ export function nextQuestion(room) {
 
     room.currentQuestionIndex += 1;
     room.updatedAt = Date.now();
+
+    // « Survie » : la partie s'arrête au dernier debout, les extraits pas joués n'en sont pas
+    if (survivalOver(room)) room.questions = room.questions.slice(0, room.currentQuestionIndex);
 
     if (room.currentQuestionIndex >= room.questions.length) {
         // Fin de la partie : récapitulatif (A-04) et classement de la soirée (N-07)

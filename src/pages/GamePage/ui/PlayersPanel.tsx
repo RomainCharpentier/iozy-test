@@ -1,6 +1,8 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import type { Player } from '@/lib/game/types'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
+import Lives from '@/components/common/Lives'
+import { isOut } from '@/lib/game/survival'
 import { formatFoundAt } from '@/lib/game/rules'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
 import PlayerMiniCard from '@/components/common/PlayerMiniCard'
@@ -25,6 +27,8 @@ interface PlayersPanelProps {
   /** Équipes (N-04) : classement des équipes au-dessus des joueurs */
   teamStandings?: TeamStanding[]
   selfId?: string
+  /** « Le dernier choisit » : qui choisit le thème en ce moment */
+  choosingId?: string
   /** Le salon : la carte d'un joueur se lit avec */
   roomCode?: string | null
 }
@@ -42,6 +46,7 @@ export default function PlayersPanel({
   speedRound,
   teamStandings,
   selfId,
+  choosingId,
   roomCode = null,
 }: PlayersPanelProps) {
   // L'animateur ne joue pas : il n'est pas classé
@@ -94,6 +99,10 @@ export default function PlayersPanel({
           const isPlayerCorrect = validatedAnswers[player.id] === true
           const isRequestingSkip = skipVotes.has(player.id)
           // « Léa a trouvé » pendant la devinette, sans la réponse (A-01)
+          // « Survie » : une seule ligne sous le nom, sa chute passe avant le reste
+          const out = !isGameEnded && isOut(player)
+          const choosing = player.id === choosingId
+          const busy = out || choosing
           const hasFound = !isRevealPhase && !!speedRound?.foundPlayerIds.includes(player.id)
           const gained = isRevealPhase ? speedRound?.roundPoints?.[player.id] : undefined
           const foundAt = isRevealPhase ? speedRound?.foundAt?.[player.id] : undefined
@@ -111,6 +120,7 @@ export default function PlayersPanel({
               <button
                 type="button"
                 data-self={player.id === selfId ? 'true' : undefined}
+                data-out={out ? 'true' : undefined}
                 data-away={!isGameEnded && player.connected === false ? 'true' : undefined}
                 className={`${gameStyles.gameInterfacePlayer} ${hasFound ? gameStyles.gameInterfacePlayerCorrect : ''} ${index === 0 && isGameEnded && isUniqueWinner ? `${gameStyles.gameInterfacePlayerTop} ${gameStyles.gameInterfacePlayerWinner}` : index === 0 ? gameStyles.gameInterfacePlayerTop : ''} ${isCorrect ? gameStyles.gameInterfacePlayerCorrect : ''} ${isRevealPhase && isValidated && !isPlayerCorrect ? gameStyles.gameInterfacePlayerIncorrect : ''} ${isRequestingSkip ? gameStyles.gameInterfacePlayerSkipRequesting : ''}`}
               >
@@ -144,7 +154,16 @@ export default function PlayersPanel({
                 <div className={gameStyles.gameInterfacePlayerInfo}>
                   <div className={gameStyles.gameInterfacePlayerName}>{player.name}</div>
                   {/* Une seule ligne sous le nom : les points disent déjà qu'il avait bon */}
+                  {out && (
+                    <div className={gameStyles.gameInterfacePlayerAnswer} data-testid="player-out">
+                      éliminé, extrait {player.outAt}
+                    </div>
+                  )}
+                  {choosing && !out && (
+                    <div className={gameStyles.gameInterfacePlayerAnswer}>choisit</div>
+                  )}
                   {!isGameEnded &&
+                    !busy &&
                     isRevealPhase &&
                     playerAnswer &&
                     !(gained && isPlayerCorrect) && (
@@ -154,16 +173,20 @@ export default function PlayersPanel({
                         {playerAnswer}
                       </div>
                     )}
-                  {!isGameEnded && isRevealPhase && typeof gained === 'number' && gained > 0 && (
-                    <div
-                      className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
-                      data-testid="player-round-points"
-                    >
-                      +{gained}
-                      {typeof foundAt === 'number' ? ` · ${formatFoundAt(foundAt)}` : ''}
-                    </div>
-                  )}
-                  {!isGameEnded && hasFound && (
+                  {!isGameEnded &&
+                    !busy &&
+                    isRevealPhase &&
+                    typeof gained === 'number' &&
+                    gained > 0 && (
+                      <div
+                        className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
+                        data-testid="player-round-points"
+                      >
+                        +{gained}
+                        {typeof foundAt === 'number' ? ` · ${formatFoundAt(foundAt)}` : ''}
+                      </div>
+                    )}
+                  {!isGameEnded && !busy && hasFound && (
                     <div
                       className={`${gameStyles.gameInterfacePlayerAnswer} ${gameStyles.gameInterfacePlayerAnswerCorrect}`}
                       data-testid="player-found"
@@ -171,10 +194,11 @@ export default function PlayersPanel({
                       A trouvé
                     </div>
                   )}
-                  {!isGameEnded && !isRevealPhase && !hasFound && isRequestingSkip && (
+                  {!isGameEnded && !busy && !isRevealPhase && !hasFound && isRequestingSkip && (
                     <div className={gameStyles.gameInterfacePlayerAnswer}>Veut passer</div>
                   )}
                   {!isGameEnded &&
+                    !busy &&
                     !isRevealPhase &&
                     !speedRound &&
                     !isRequestingSkip &&
@@ -184,7 +208,11 @@ export default function PlayersPanel({
                 </div>
                 {/* Un seul format de score : « X / N » en fin de partie, le nombre de points sinon */}
                 <div className={gameStyles.gameInterfacePlayerScore}>
-                  {player.score}
+                  {!isGameEnded && typeof player.lives === 'number' ? (
+                    <Lives lives={player.lives} size={14} />
+                  ) : (
+                    player.score
+                  )}
                   {isGameEnded && totalQuestions > 0 && (
                     <span className={gameStyles.gameInterfacePlayerScoreTotal}>
                       {' '}

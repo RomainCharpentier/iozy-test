@@ -8,6 +8,8 @@ export interface RoundClock {
   totalSeconds: number
   /** Manche par paliers : le palier en cours (0, 1, 2) */
   step?: number
+  /** « Vitesse folle » : l'anneau en ambre */
+  tempo?: boolean
 }
 
 export const RoundClockContext = createContext<RoundClock | null>(null)

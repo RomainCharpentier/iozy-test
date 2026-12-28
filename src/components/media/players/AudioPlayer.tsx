@@ -17,6 +17,7 @@ interface AudioPlayerProps {
   timeLimit?: number // Durée du chrono : le départ est avancé si l'extrait serait trop court
   muted?: boolean // Son coupé localement
   gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
+  rate?: number // Vitesse de la devinette (« Vitesse folle »)
 }
 
 export default function AudioPlayer({
@@ -30,6 +31,7 @@ export default function AudioPlayer({
   mediaDuration,
   timeLimit,
   muted = false,
+  rate = 1,
 }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const hasStartedRef = useRef(false)
@@ -154,6 +156,13 @@ export default function AudioPlayer({
   useEffect(() => {
     if (audioRef.current) audioRef.current.muted = muted
   }, [muted])
+
+  // Vitesse par défaut aussi : un média qui se recharge y revient
+  useEffect(() => {
+    if (!audioRef.current) return
+    audioRef.current.defaultPlaybackRate = rate
+    audioRef.current.playbackRate = rate
+  }, [rate])
 
   const volume = useMediaVolume()
   useEffect(() => {

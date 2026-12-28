@@ -6,6 +6,8 @@ import QuestionCard, {
 import PlayersPanel from '@/pages/GamePage/ui/PlayersPanel'
 import Troupe from '@/pages/GamePage/ui/Troupe'
 import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
+import { ThemePickWait } from '@/pages/GamePage/ui/ThemePick'
+import type { ThemePick } from '@/pages/GamePage/useRoomControl'
 import type { LiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { Question } from '@/types'
 import type { Player } from '@/lib/game/types'
@@ -18,7 +20,7 @@ interface RoundScreenProps {
   question: Question
   instanceKey: number
   currentQuestionIndex: number
-  totalQuestions: number
+  totalQuestions?: number
   players: Player[]
   timeRemaining: number
   isRevealPhase: boolean
@@ -59,6 +61,8 @@ interface RoundScreenProps {
   paused?: boolean
   /** Équipes (N-04) : leur classement au-dessus des joueurs */
   teamStandings?: TeamStanding[]
+  /** « Le dernier choisit » : un autre joueur choisit le thème du prochain extrait */
+  themePick?: ThemePick | null
 }
 
 export default function RoundScreen({
@@ -102,7 +106,12 @@ export default function RoundScreen({
   revealDurationSeconds,
   mediaOnScreen = false,
   paused = false,
+  themePick,
 }: RoundScreenProps) {
+  // Pendant le choix, l'extrait passé est rangé : la troupe et le classement reviennent au calme
+  const shownReveal = isRevealPhase && !themePick
+  const answered = themePick ? new Set<string>() : answeredPlayers
+  const found = speed?.isSpeed && !themePick ? speed.foundPlayerIds : []
   return (
     <>
       <QuestionCard
@@ -125,7 +134,16 @@ export default function RoundScreen({
         skipVotes={skipVotes}
         startTime={revealStartTime}
         isGameEnded={isGameEnded}
-        isMediaReady={isMediaReady}
+        isMediaReady={isMediaReady && !themePick}
+        interlude={
+          themePick && (
+            <ThemePickWait
+              pick={themePick}
+              player={players.find((p) => p.id === themePick.playerId)}
+              paused={paused}
+            />
+          )
+        }
         answerSuggestions={answerSuggestions}
         revealedAnswer={revealedAnswer}
         acceptedAnswers={acceptedAnswers}
@@ -146,9 +164,9 @@ export default function RoundScreen({
               players={players}
               selfId={selfId}
               questionIndex={currentQuestionIndex}
-              isRevealPhase={isRevealPhase}
-              foundPlayerIds={speed?.isSpeed ? speed.foundPlayerIds : []}
-              answeredPlayers={answeredPlayers}
+              isRevealPhase={shownReveal}
+              foundPlayerIds={found}
+              answeredPlayers={answered}
               playerAnswers={playerAnswers}
               validatedAnswers={validatedAnswers}
               roundPoints={speed?.roundPoints?.points}
@@ -167,16 +185,17 @@ export default function RoundScreen({
           teamStandings={teamStandings}
           selfId={selfId}
           correctPlayers={correctPlayers}
-          answeredPlayers={answeredPlayers}
-          isRevealPhase={isRevealPhase}
+          answeredPlayers={answered}
+          isRevealPhase={shownReveal}
+          choosingId={themePick?.playerId}
           playerAnswers={playerAnswers}
           validatedAnswers={validatedAnswers}
-          skipVotes={skipVotes}
+          skipVotes={themePick ? new Set() : skipVotes}
           isGameEnded={false}
           speedRound={
             speed?.isSpeed
               ? {
-                  foundPlayerIds: speed.foundPlayerIds,
+                  foundPlayerIds: found,
                   roundPoints: speed.roundPoints?.points,
                   foundAt: speed.roundPoints?.foundAt,
                 }

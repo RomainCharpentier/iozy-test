@@ -16,6 +16,7 @@ import { FIELD_KEY_RE, cleanFields, guessKeys } from '../domain/questionFields.j
 import { getPublicEvening } from '../domain/recap.js';
 import { rememberFinishedGame, awardProgress } from './eveningRecorder.js';
 import { isValidDifficulty, difficultyRanks } from '../domain/difficulty.js';
+import { applyThemePick, startThemePick } from '../domain/themePick.js';
 import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
 import { assignTeams, teamsReady } from '../domain/teams.js';
 import { normalizeChatMessage, tryChat } from '../domain/chat.js';
@@ -251,7 +252,8 @@ export function endGuessPhase(io, roomCode, room) {
       correctAnswer: getCorrectAnswer(room), // Révélée seulement maintenant
       acceptedAnswers: getAcceptedAnswers(room),
       // Règle « rapidité » : points de la manche et instant de la bonne réponse
-      ...(validationResult.roundPoints ? { roundPoints: validationResult.roundPoints, foundAt: validationResult.foundAt } : {}),
+      ...(validationResult.roundPoints ? { roundPoints: validationResult.roundPoints } : {}),
+      ...(validationResult.foundAt ? { foundAt: validationResult.foundAt } : {}),
       // Séries : longueur de chacune, bonus « en feu », séries qui s'éteignent
       streaks: validationResult.streaks,
       streakBonus: validationResult.streakBonus,
@@ -308,6 +310,18 @@ export function advanceQuestion(io, roomCode, room) {
   if (room.pause) return;
   roomRepository.clearGameTimer(roomCode);
   resetSkipVotes(room);
+
+  // « Le dernier choisit » : la révélation se prolonge le temps du choix ; au bout, le hasard
+  if (room.game?.themePick) {
+    applyThemePick(room);
+  } else if (startThemePick(room)) {
+    const { durationMs } = room.game.themePick;
+    room.game.revealEndsAt = Date.now() + durationMs;
+    roomRepository.update(roomCode, room);
+    scheduleRevealTimer(io, roomCode, room, durationMs);
+    broadcastRoomState(io, roomCode, room);
+    return;
+  }
 
   const result = nextQuestion(room);
   if (!result) return;
@@ -858,7 +872,7 @@ export function setupGameHandlers(socket, io) {
     }
 
     // Vérifier que la partie est toujours en cours, et pas en pause (F-05)
-    if (room.gameState !== 'playing' || room.pause) {
+    if (room.gameState !== 'playing' || room.pause || room.game?.themePick) {
       return;
     }
     // « Passer » parti juste avant la révélation : arrivé après, il vaudrait « Suivant »
@@ -913,13 +927,27 @@ export function setupGameHandlers(socket, io) {
       sendError(socket, 'UNAUTHORIZED', 'Seul l\'hôte peut passer à la question suivante');
       return;
     }
-    if (room.gameState !== 'playing' || !room.game || room.pause) return;
+    if (room.gameState !== 'playing' || !room.game || room.pause || room.game.themePick) return;
     // Double clic : le second « Suivant » vise une question déjà passée, il ne saute rien
     if (questionIndex !== undefined && questionIndex !== room.game.questionIndex) return;
 
     // Question suivante tout de suite, quelle que soit la règle (outil d'hôte et
     // d'animateur ; à la révélation, le « Suivant » d'un hôte joueur peut aussi passer
     // par game:skip-vote, où sa voix décide)
+    advanceQuestion(io, roomCode, room);
+  }));
+
+  // « Le dernier choisit » : son thème, et la partie repart
+  socket.on('game:pick-theme', withPayload(socket, 'game:pick-theme', ({ roomCode, theme }) => {
+    if (!isValidRoomCode(roomCode) || typeof theme !== 'string') {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    if (room?.gameState !== 'playing' || room.pause) return;
+    const player = findPlayerBySocketId(room, socket.id);
+    if (!player || player.id !== room.game?.themePick?.playerId) return;
+    if (!applyThemePick(room, theme)) return;
     advanceQuestion(io, roomCode, room);
   }));
 

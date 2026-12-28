@@ -8,7 +8,9 @@
   right: 0;
   z-index: 3;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.25rem 1.5rem;
   padding: 0 var(--spacing-md);
   pointer-events: none;
 }
@@ -40,6 +42,7 @@
 }
 
 .theme,
+.tempo,
 .hint {
   margin: 0;
   max-width: 36rem;
@@ -58,6 +61,14 @@
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--tone-violet);
+}
+
+.tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  color: var(--tone-amber);
 }
 
 .icon {
@@ -101,6 +112,7 @@
 
 @media (max-width: #{bp.$bp-md - 1px}) {
   .theme,
+  .tempo,
   .hint {
     font-size: 0.9375rem;
   }

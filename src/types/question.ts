@@ -22,7 +22,9 @@ export interface Question {
    */
   startFraction?: number
   /** Manche spéciale tirée par le serveur (X-02) : par paliers, à l'image, éclair */
-  variant?: 'steps' | 'image' | 'flash'
+  variant?: 'steps' | 'image' | 'flash' | 'tempo'
+  /** « Vitesse folle » : la vitesse de lecture pendant la devinette (0,5 ou 2) */
+  rate?: number
   /** « Quatre choix » : les titres proposés par le serveur, à la place du champ */
   choices?: string[]
   /** Durée du média en secondes, relevée par l'éditeur : départ calculable avant la lecture */

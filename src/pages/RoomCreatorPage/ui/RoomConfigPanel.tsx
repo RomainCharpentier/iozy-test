@@ -20,6 +20,7 @@ import {
   VARIANT_INFO,
   describeGame,
   rulesBrief,
+  rulesWithTeams,
 } from '@/lib/game/rules'
 import { DIFFICULTY_CHOICES, type GameDifficulty } from '@/services/eveningService'
 import { TEAM_COUNTS } from '@/lib/game/teams'
@@ -250,6 +251,9 @@ export default function RoomConfigPanel({
     onRulesChange({ ...rules, ...patch })
   }
 
+  const activeRules = rules && rulesWithTeams(rules, teams)
+  const survival = activeRules?.survival ?? false
+
   // Le format se déduit des valeurs : Express, Soirée, Marathon, sinon Perso (UX-1)
   const activeFormat = GAME_FORMATS.find(
     (f) => Math.min(f.questionCount, safeMax) === safeCount && f.timeLimit === timeLimit
@@ -276,6 +280,7 @@ export default function RoomConfigPanel({
             ? ['tous les thèmes']
             : selectedCategories.map((id) => getCategoryInfo(id).name),
           timeLimitSeconds: timeLimit,
+          survival,
         })
       : null
 
@@ -299,23 +304,26 @@ export default function RoomConfigPanel({
         </div>
       )}
 
-      <Segmented
-        id="room-format"
-        label="Format"
-        grid={4}
-        value={showSliders || !activeFormat ? 'perso' : activeFormat.id}
-        onChange={chooseFormat}
-        options={[
-          ...GAME_FORMATS.map((f) => ({
-            value: f.id as string,
-            label: f.label,
-            hint: describeFormat(f, availableCount || undefined),
-          })),
-          { value: 'perso', label: 'Perso', hint: 'Choisis le chrono et le nombre d’extraits' },
-        ]}
-      />
+      {/* « Survie » n'a pas de nombre d'extraits : il ne reste que le chrono */}
+      {!survival && (
+        <Segmented
+          id="room-format"
+          label="Format"
+          grid={4}
+          value={showSliders || !activeFormat ? 'perso' : activeFormat.id}
+          onChange={chooseFormat}
+          options={[
+            ...GAME_FORMATS.map((f) => ({
+              value: f.id as string,
+              label: f.label,
+              hint: describeFormat(f, availableCount || undefined),
+            })),
+            { value: 'perso', label: 'Perso', hint: 'Choisis le chrono et le nombre d’extraits' },
+          ]}
+        />
+      )}
 
-      {showSliders && (
+      {(showSliders || survival) && (
         <>
           <div className={styles.section}>
             <label className={styles.label} htmlFor="room-time-limit">
@@ -342,26 +350,28 @@ export default function RoomConfigPanel({
             </div>
           </div>
 
-          <div className={styles.section}>
-            <label className={styles.label} htmlFor="room-question-count">
-              Nombre d’extraits
-            </label>
-            <div className={styles.sliderRow}>
-              <input
-                id="room-question-count"
-                type="range"
-                min={MIN_COUNT}
-                max={safeMax}
-                value={safeCount}
-                onChange={(e) => handleQuestionCountChange(parseInt(e.target.value, 10))}
-                disabled={availableCount === 0}
-                className={styles.slider}
-              />
-              <output className={styles.sliderValue} htmlFor="room-question-count">
-                {safeCount}
-              </output>
+          {!survival && (
+            <div className={styles.section}>
+              <label className={styles.label} htmlFor="room-question-count">
+                Nombre d’extraits
+              </label>
+              <div className={styles.sliderRow}>
+                <input
+                  id="room-question-count"
+                  type="range"
+                  min={MIN_COUNT}
+                  max={safeMax}
+                  value={safeCount}
+                  onChange={(e) => handleQuestionCountChange(parseInt(e.target.value, 10))}
+                  disabled={availableCount === 0}
+                  className={styles.slider}
+                />
+                <output className={styles.sliderValue} htmlFor="room-question-count">
+                  {safeCount}
+                </output>
+              </div>
             </div>
-          </div>
+          )}
         </>
       )}
 
@@ -489,10 +499,10 @@ export default function RoomConfigPanel({
       >
         <SlidersHorizontal size={16} aria-hidden="true" className={styles.moreIcon} />
         Règles
-        {rules && (
+        {activeRules && (
           <span className={styles.moreValue} data-testid="rules-brief">
             {/* Une règle ne se coupe jamais en deux (« mi-chrono ») : la ligne passe entre deux */}
-            {rulesBrief(rules)
+            {rulesBrief(activeRules)
               .split(', ')
               .map((rule, i) => (
                 <Fragment key={rule}>
@@ -541,6 +551,24 @@ export default function RoomConfigPanel({
 
           {rules && onRulesChange && (
             <Group id="room-group-rules" title="Règles">
+              {/* Une équipe n'a pas de vies */}
+              {teams === 0 && (
+                <Segmented
+                  id="room-survival"
+                  label="Survie"
+                  value={rules.survival}
+                  onChange={(survival) => setRules({ survival })}
+                  options={[
+                    { value: false, label: 'Non', testId: 'survival-off' },
+                    {
+                      value: true,
+                      label: 'Trois vies',
+                      hint: 'Le dernier debout gagne',
+                      testId: 'survival-on',
+                    },
+                  ]}
+                />
+              )}
               <Segmented
                 id="room-rules"
                 label="Règle"
@@ -550,16 +578,14 @@ export default function RoomConfigPanel({
                   {
                     value: 'classic' as const,
                     label: 'Classique',
-                    hint: rules.choices
-                      ? 'Un seul essai, 1 point'
-                      : 'Une réponse modifiable, 1 point',
+                    hint: `${rules.choices ? 'Un seul essai' : 'Une réponse modifiable'}${survival ? '' : ', 1 point'}`,
                   },
                   {
                     value: 'speed' as const,
                     label: 'Rapidité',
-                    hint: rules.choices
-                      ? 'Un seul essai, plus tu trouves vite, plus tu marques'
-                      : '3 essais, plus tu trouves vite, plus tu marques',
+                    hint: survival
+                      ? 'Réponse jugée tout de suite'
+                      : `${rules.choices ? 'Un seul essai' : '3 essais'}, plus tu trouves vite, plus tu marques`,
                   },
                 ]}
               />
@@ -667,6 +693,18 @@ export default function RoomConfigPanel({
                   { value: 'never' as const, label: 'Jamais', testId: 'hints-never' },
                 ]}
               />
+              <label className={styles.toggle}>
+                <input
+                  type="checkbox"
+                  checked={rules.lastPicks}
+                  onChange={(e) => {
+                    soundManager.playClick()
+                    setRules({ lastPicks: e.target.checked })
+                  }}
+                  data-testid="room-last-picks"
+                />
+                Le dernier choisit le thème, tous les trois extraits
+              </label>
               {!rules.choices && (
                 <label className={styles.toggle}>
                   <input

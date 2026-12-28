@@ -3,6 +3,7 @@ import * as Popover from '@radix-ui/react-popover'
 import { Crown, Flame, Trophy } from 'lucide-react'
 import styles from '@/components/common/PlayerMiniCard.module.scss'
 import ChibiView from '@/components/avatar/ChibiView'
+import Lives from '@/components/common/Lives'
 import { loadCategories } from '@/services/categoryService'
 import { loadPlayerCard, type PlayerCardData } from '@/services/roomService'
 import { chibiOf, stageOf } from '@/lib/avatar/player'
@@ -187,7 +188,11 @@ export default function PlayerMiniCard({
                       <strong>{rankLabel(rank)}</strong> ·{' '}
                     </>
                   )}
-                  {player.score} {player.score > 1 ? 'points' : 'point'}
+                  {typeof player.lives === 'number' ? (
+                    <Lives lives={player.lives} size={13} />
+                  ) : (
+                    `${player.score} ${player.score > 1 ? 'points' : 'point'}`
+                  )}
                 </li>
               )}
               {onFire && (

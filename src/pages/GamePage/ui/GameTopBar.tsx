@@ -5,15 +5,20 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import * as Popover from '@radix-ui/react-popover'
 import { Ellipsis, LogOut, Pause, Timer, UserPlus, Volume2, VolumeX } from 'lucide-react'
+import Lives from '@/components/common/Lives'
+import { survivalSegments } from '@/lib/game/survival'
 import { soundManager } from '@/utils/sounds'
 import { setMediaVolume, useMediaVolume } from '@/hooks/useMediaVolume'
 
 interface GameTopBarProps {
   currentQuestionIndex: number
-  totalQuestions: number
+  /** Absent en « Survie » : la partie dure jusqu'au dernier debout */
+  totalQuestions?: number
   timeRemaining: number
   /** Absent pour l'hôte qui anime */
   score?: number
+  /** « Survie » : les vies restantes, à la place du score */
+  lives?: number
   onQuit: () => void // Ouvre la confirmation de sortie (voir QuitGameDialog)
   isGameEnded?: boolean
   inviteLink?: string | null
@@ -100,6 +105,7 @@ export default function GameTopBar({
   totalQuestions,
   timeRemaining,
   score,
+  lives,
   onQuit,
   isGameEnded = false,
   inviteLink,
@@ -289,6 +295,8 @@ export default function GameTopBar({
     </div>
   )
 
+  const segments = totalQuestions ?? survivalSegments(currentQuestionIndex)
+
   // Écran de fin : « Partie terminée » est dit par le podium, la barre ne garde qu'Inviter
   if (isGameEnded) {
     if (!inviteLink) return null
@@ -311,19 +319,23 @@ export default function GameTopBar({
             <span className={gameStyles.gameInterfaceQuestion}>
               Question {currentQuestionIndex + 1}
             </span>
-            <span className={gameStyles.gameInterfaceSeparator}>sur</span>
-            <span className={gameStyles.gameInterfaceTotal}>{totalQuestions}</span>
+            {totalQuestions !== undefined && (
+              <>
+                <span className={gameStyles.gameInterfaceSeparator}>sur</span>
+                <span className={gameStyles.gameInterfaceTotal}>{totalQuestions}</span>
+              </>
+            )}
           </div>
           <div className={gameStyles.gameInterfaceProgressContainer}>
             <div
               className={gameStyles.gameInterfaceProgressBar}
               role="progressbar"
-              aria-label={`Question ${currentQuestionIndex + 1} sur ${totalQuestions}`}
+              aria-label={`Question ${currentQuestionIndex + 1}${totalQuestions === undefined ? '' : ` sur ${totalQuestions}`}`}
               aria-valuemin={1}
-              aria-valuemax={totalQuestions}
+              aria-valuemax={segments}
               aria-valuenow={currentQuestionIndex + 1}
             >
-              {Array.from({ length: totalQuestions }, (_, i) => (
+              {Array.from({ length: segments }, (_, i) => (
                 <span
                   key={i}
                   className={`${gameStyles.gameInterfaceProgressSegment} ${
@@ -351,7 +363,12 @@ export default function GameTopBar({
             </div>
             <div className={gameStyles.gameInterfaceTimerValue}>{formatTime(timeRemaining)}</div>
           </div>
-          {score !== undefined && (
+          {lives !== undefined && (
+            <div className={gameStyles.gameInterfaceScoreSection}>
+              <Lives lives={lives} size={20} />
+            </div>
+          )}
+          {lives === undefined && score !== undefined && (
             <div className={gameStyles.gameInterfaceScoreSection}>
               <div className={gameStyles.gameInterfaceScoreLabel}>Score</div>
               <div className={gameStyles.gameInterfaceScoreValue}>{score}</div>

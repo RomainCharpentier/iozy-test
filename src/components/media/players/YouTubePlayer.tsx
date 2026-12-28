@@ -30,6 +30,14 @@ function hideCaptions(player: YT.Player) {
   }
 }
 
+function applyRate(player: YT.Player, rate: number) {
+  try {
+    if (player.getPlaybackRate?.() !== rate) player.setPlaybackRate?.(rate)
+  } catch {
+    // Lecteur pas encore prêt : la lecture la reposera
+  }
+}
+
 interface YouTubePlayerProps {
   mediaUrl: string
   autoPlay?: boolean
@@ -48,6 +56,7 @@ interface YouTubePlayerProps {
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   muted?: boolean // Son coupé localement
   gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
+  rate?: number // Vitesse de lecture (« Vitesse folle ») ; 1 à la révélation
   /** Manche « À l'image » : la vidéo visible pendant la devinette, floutée de N px */
   veil?: number
 }
@@ -78,6 +87,7 @@ export default function YouTubePlayer({
   startFraction,
   mediaDuration,
   muted = false,
+  rate = 1,
   veil,
 }: YouTubePlayerProps) {
   // Visible : à la révélation, ou floutée pendant une manche « À l'image »
@@ -140,6 +150,8 @@ export default function YouTubePlayer({
   }
   const mutedRef = useRef(muted)
   mutedRef.current = muted
+  const rateRef = useRef(rate)
+  rateRef.current = rate
   const volume = useMediaVolume()
   const volumeRef = useRef(volume)
   volumeRef.current = volume
@@ -224,6 +236,8 @@ export default function YouTubePlayer({
 
           if (state === YT_STATE.PLAYING) {
             hideCaptions(event.target)
+            // YouTube oublie une vitesse demandée avant la lecture
+            applyRate(event.target, rateRef.current)
             setIsPlaying(true)
             if (!hasStartedRef.current) {
               hasStartedRef.current = true
@@ -373,6 +387,10 @@ export default function YouTubePlayer({
   useEffect(() => {
     if (isPlayerReady) playerRef.current?.setVolume?.(Math.round(volume))
   }, [volume, isPlayerReady])
+
+  useEffect(() => {
+    if (isPlayerReady && playerRef.current) applyRate(playerRef.current, rate)
+  }, [rate, isPlayerReady])
 
   // Gérer le redémarrage
   useEffect(() => {

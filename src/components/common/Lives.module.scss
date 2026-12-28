@@ -1,0 +1,15 @@
+.lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.full {
+  color: var(--iozy-danger);
+  fill: currentColor;
+}
+
+.empty {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}

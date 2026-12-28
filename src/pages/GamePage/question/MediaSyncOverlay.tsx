@@ -4,7 +4,7 @@ import styles from '@/pages/GamePage/question/MediaSyncOverlay.module.scss'
 import { motion } from 'motion/react'
 import type { ReadyStatus } from '@/pages/GamePage/question/readyStatus'
 import { THEME_LAYOUT_ID } from '@/pages/GamePage/question/StageLabels'
-import { VARIANT_INFO, type RoundVariant } from '@/lib/game/rules'
+import { VARIANT_INFO, tempoLabel, type RoundVariant } from '@/lib/game/rules'
 import { VARIANT_ICONS } from '@/lib/game/variantIcons'
 
 interface MediaSyncOverlayProps {
@@ -17,6 +17,10 @@ interface MediaSyncOverlayProps {
   readyStatus?: ReadyStatus // En ligne : qui la salle attend pendant le chargement
   /** Manche spéciale : son nom et sa règle sous le thème */
   variant?: RoundVariant
+  /** « Vitesse folle » : annoncée en grand, avant le son */
+  rate?: number
+  /** Ce que vaut l'extrait, quand il vaut plus d'un point */
+  worth?: number
 }
 
 /**
@@ -32,6 +36,8 @@ export default function MediaSyncOverlay({
   categoryIcon,
   readyStatus,
   variant,
+  rate,
+  worth,
 }: MediaSyncOverlayProps) {
   const VariantIcon = variant ? VARIANT_ICONS[variant] : null
   const getMessage = () => {
@@ -66,7 +72,7 @@ export default function MediaSyncOverlay({
         {categoryLabel && (
           <motion.p
             layoutId={THEME_LAYOUT_ID}
-            className={styles.category}
+            className={`${styles.category} ${rate ? styles.categorySmall : ''}`}
             transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
           >
             {categoryIcon && (
@@ -77,7 +83,15 @@ export default function MediaSyncOverlay({
             {categoryLabel}
           </motion.p>
         )}
-        {variant && VariantIcon && (
+        {rate && VariantIcon && (
+          <p className={styles.tempo} data-testid="round-variant">
+            <VariantIcon aria-hidden="true" />
+            <span>{tempoLabel(rate).name}</span>
+            <span className={styles.tempoFactor}>{tempoLabel(rate).factor}</span>
+          </p>
+        )}
+        {rate && worth && <p className={styles.worth}>{worth} points</p>}
+        {!rate && variant && VariantIcon && (
           <p className={styles.variant} data-testid="round-variant">
             <VariantIcon size={18} aria-hidden="true" />
             {VARIANT_INFO[variant].name}

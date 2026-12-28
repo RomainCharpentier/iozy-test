@@ -65,6 +65,13 @@ export function pickPlayableStart(
   return Math.min(latest, earliest + Math.floor(clamped * (latest - earliest + 1)))
 }
 
+/** Secondes de l'extrait qu'un chrono fait défiler : le double en « Vitesse folle » accélérée */
+export function playSecondsOf(timeLimit: number, rate?: number): number
+export function playSecondsOf(timeLimit: number | undefined, rate?: number): number | undefined
+export function playSecondsOf(timeLimit: number | undefined, rate = 1) {
+  return timeLimit && timeLimit * Math.max(1, rate)
+}
+
 /** Fraction de départ aléatoire (solo ; en ligne, c'est le serveur qui la tire) */
 export function randomStartFraction(random: () => number = Math.random): number {
   return Math.min(0.9999, Math.max(0, Math.floor(random() * 10000) / 10000))

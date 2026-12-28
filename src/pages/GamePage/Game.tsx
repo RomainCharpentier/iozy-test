@@ -18,6 +18,8 @@ import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import { teamStandings as computeTeamStandings } from '@/lib/game/teams'
 import { rankPlayers } from '@/lib/game/podium'
 import { guessFieldsOf } from '@/lib/questionFields'
+import { isSurvival } from '@/lib/game/survival'
+import { ThemePickChoice } from '@/pages/GamePage/ui/ThemePick'
 import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
 import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
@@ -57,6 +59,8 @@ interface GameProps {
   /** Fin de partie : retour au salon, pour tout régler avant la suivante */
   onBackToLobby?: () => void
 }
+
+const listKeyOf = (questions: Question[] = []) => questions.map((q) => q.id || q.mediaUrl).join('|')
 
 export default function Game({
   players,
@@ -214,7 +218,9 @@ export default function Game({
   } | null>(null)
   const answerSuggestions = useAnswerSuggestions(gameQuestions)
 
-  const previousQuestionsRef = useRef<string>('')
+  // La liste d'extraits de la partie en cours. « Le dernier choisit » et la fin d'une « Survie »
+  // la changent en route : seul `game:start` décide qu'une autre partie commence.
+  const gameListRef = useRef('')
   const gameInstanceKeyRef = useRef<number>(0)
   const countdownWarningPlayedRef = useRef<boolean>(false)
   const countdownEndPlayedRef = useRef<boolean>(false)
@@ -294,25 +300,14 @@ export default function Game({
     if (gameQuestions.length === 0) return
     questionsRef.current = gameQuestions
 
-    const currentQuestionsKey = JSON.stringify(gameQuestions.map((q) => q.id || q.mediaUrl))
-    const isNewGame =
-      previousQuestionsRef.current !== '' && previousQuestionsRef.current !== currentQuestionsKey
-
-    if (isNewGame) {
-      resetGameState()
-      gameInstanceKeyRef.current += 1
-    }
-
-    previousQuestionsRef.current = currentQuestionsKey
-
     if (currentQuestionIndex >= gameQuestions.length) {
       setCurrentQuestionIndex(0)
     }
-    if (!gameEndedRef.current && !isNewGame) {
+    if (!gameEndedRef.current) {
       setShowScore(false)
     }
     isTransitioningRef.current = false
-  }, [gameQuestions, resetGameState])
+  }, [gameQuestions])
 
   useEffect(() => {
     if (gameQuestions.length === 0) return
@@ -780,7 +775,11 @@ export default function Game({
       // Un game:start reçu après la fin d'une partie est forcément une nouvelle partie
       // (« Rejouer » / « Changer les thèmes » de l'hôte). Ne pas compter sur un changement
       // de la liste des questions : le nouveau tirage peut être identique à l'ancien.
-      if (gameEndedRef.current) {
+      // Sans fin reçue (coupure), une autre liste la révèle.
+      const list = listKeyOf(serverQuestions)
+      const otherList = gameListRef.current !== '' && list !== '' && gameListRef.current !== list
+      if (list) gameListRef.current = list
+      if (gameEndedRef.current || otherList) {
         resetGameStateRef.current()
         gameInstanceKeyRef.current += 1
       }
@@ -913,6 +912,7 @@ export default function Game({
       if (serverQuestions?.length) {
         setGameQuestions(serverQuestions)
         questionsRef.current = serverQuestions
+        gameListRef.current = listKeyOf(serverQuestions)
       }
 
       clearGoFallback()
@@ -1470,6 +1470,14 @@ export default function Game({
   const displayScore = control.isAnimator
     ? undefined
     : (gamePlayers.find((p) => p.id === myId)?.score ?? 0)
+  const survival = isSurvival(gamePlayers)
+  const lives = gamePlayers.find((p) => p.id === myId)?.lives ?? undefined
+  // « Survie » : personne ne sait combien d'extraits il reste
+  const totalQuestions = survival ? undefined : gameQuestions.length
+  // « Le dernier choisit » : on parle déjà du prochain extrait
+  const themePick = showScore ? null : control.themePick
+  const shownIndex = currentQuestionIndex + (themePick ? 1 : 0)
+  const picker = gamePlayers.find((p) => p.id === themePick?.playerId)
   const currentReveal =
     revealedAnswer?.questionIndex === currentQuestionIndex ? revealedAnswer : undefined
   const currentRevealedAnswer = currentReveal?.answer
@@ -1499,12 +1507,13 @@ export default function Game({
         <h1 className={gameStyles.visuallyHidden}>
           {showScore
             ? 'Partie terminée'
-            : `Question ${currentQuestionIndex + 1} sur ${gameQuestions.length}`}
+            : `Question ${shownIndex + 1}${totalQuestions === undefined ? '' : ` sur ${totalQuestions}`}`}
         </h1>
         <GameAnnouncer
           questionKey={`${gameInstanceKeyRef.current}-${currentQuestionIndex}`}
           questionNumber={currentQuestionIndex + 1}
-          totalQuestions={gameQuestions.length}
+          totalQuestions={totalQuestions}
+          lives={lives}
           isReveal={isRevealPhase}
           timeRemaining={timeRemaining}
           correctAnswer={currentRevealedAnswer}
@@ -1515,10 +1524,11 @@ export default function Game({
         />
         {!showScore && <ConnectionBanner />}
         <GameTopBar
-          currentQuestionIndex={currentQuestionIndex}
-          totalQuestions={gameQuestions.length}
+          currentQuestionIndex={shownIndex}
+          totalQuestions={totalQuestions}
           timeRemaining={timeRemaining}
           score={displayScore}
+          lives={lives}
           inviteLink={inviteLink}
           muted={mediaMuted}
           // Le son sort de la télé : rien à régler ici
@@ -1529,7 +1539,7 @@ export default function Game({
           isReveal={isRevealPhase}
           // Ici seulement sans cadran d'écoute (P3-1). Jamais en cours de manche : la pastille
           // ajoutait une ligne à la barre sur téléphone, et tout descendait à la révélation
-          showTimer={control.isAnimator || control.screenConnected}
+          showTimer={!themePick && (control.isAnimator || control.screenConnected)}
           pendingPoints={pendingPoints}
           inert={behindPause}
         />
@@ -1543,7 +1553,7 @@ export default function Game({
                 roomCode={roomCode ?? null}
                 end={endOfGame}
                 defaultTimeLimit={getCurrentTimeLimit()}
-                totalQuestions={gameQuestions.length}
+                totalQuestions={endOfGame.recap?.totalQuestions ?? gameQuestions.length}
                 players={gamePlayers.filter((p) => !p.isAnimator)}
                 teamStandings={teamRanking}
                 isHost={isHost}
@@ -1553,10 +1563,18 @@ export default function Game({
                 onQuit={() => setShowQuitConfirm(true)}
                 onSoundPlayed={handleScoreSoundPlayed}
               />
+            ) : themePick?.playerId === myId ? (
+              <ThemePickChoice
+                pick={themePick}
+                player={picker}
+                paused={control.pause !== null}
+                onPick={control.pickTheme}
+              />
             ) : control.isAnimator ? (
               <AnimatorPanel
                 questionIndex={currentQuestionIndex}
-                totalQuestions={gameQuestions.length}
+                totalQuestions={totalQuestions}
+                choosing={themePick ? (picker?.name ?? 'Le dernier') : undefined}
                 timeRemaining={timeRemaining}
                 isRevealPhase={isRevealPhase}
                 waitingForGo={waitingForGo}
@@ -1587,7 +1605,8 @@ export default function Game({
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
                 onMediaError={() => reportMediaError(roomCode ?? null, currentQuestionIndex)}
-                totalQuestions={gameQuestions.length}
+                totalQuestions={totalQuestions}
+                themePick={themePick}
                 players={gamePlayers}
                 teamStandings={teamRanking}
                 timeRemaining={timeRemaining}

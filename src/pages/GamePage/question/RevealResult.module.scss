@@ -92,6 +92,11 @@
   color: var(--result-text);
 }
 
+/* Rouge aussi sans réponse : la vie est perdue pareil */
+.lostLife {
+  color: var(--iozy-danger-text);
+}
+
 .titleHidden {
   @include read-only;
 }

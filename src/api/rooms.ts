@@ -15,6 +15,7 @@ export interface RoomPreview {
     categories: string[]
     defaultTimeLimit?: number
     questionCount?: number | null
+    teams?: number
     rules?: GameRules | null
     /** Salon public et son plafond */
     isPublic?: boolean
@@ -40,6 +41,7 @@ export interface PublicRoom {
     categories: string[]
     mode: 'speed' | 'classic'
     questionCount: number | null
+    survival?: boolean
     teams: number
   }
 }

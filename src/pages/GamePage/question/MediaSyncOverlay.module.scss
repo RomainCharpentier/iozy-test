@@ -50,6 +50,45 @@
   color: var(--tone-violet);
 }
 
+.categorySmall {
+  margin-bottom: 0;
+  font-size: clamp(1.125rem, 4cqmin, 1.5rem);
+}
+
+/* « Vitesse folle » : le son va surprendre, l'annonce se voit avant lui */
+.tempo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.35em;
+  margin: 0;
+  font-size: clamp(2rem, 11cqmin, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--tone-amber);
+
+  svg {
+    width: 0.9em;
+    height: 0.9em;
+  }
+}
+
+.tempoFactor {
+  font-variant-numeric: tabular-nums;
+}
+
+.worth {
+  margin: 0 0 var(--spacing-xs);
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--tone-amber);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--tone-amber);
+}
+
 .categoryIcon {
   display: inline-flex;
   font-size: 1.1em;

@@ -22,6 +22,14 @@ export interface AnimatorAnswer {
   guess?: string[]
 }
 
+/** « Le dernier choisit » : qui choisit le thème du prochain extrait, et entre quoi */
+export interface ThemePick {
+  playerId: string
+  themes: string[]
+  durationMs: number
+  remainingMs: number
+}
+
 interface PublicPlayer {
   id: string
   isHost?: boolean
@@ -33,6 +41,7 @@ interface RoomStatePayload {
   players?: PublicPlayer[]
   screen?: { connected: boolean } | null
   pause?: RoomPause | null
+  game?: { themePick?: ThemePick } | null
   settings?: { hostPlays?: boolean; teams?: number; lateJoin?: boolean }
   /** Équipes (N-04) : score cumulé par équipe, calculé par le serveur */
   teamScores?: Record<string, number> | null
@@ -47,6 +56,7 @@ export function useRoomControl({
 }) {
   const [screen, setScreen] = useState<{ connected: boolean } | null>(null)
   const [pause, setPause] = useState<RoomPause | null>(null)
+  const [themePick, setThemePick] = useState<ThemePick | null>(null)
   const [isAnimator, setIsAnimator] = useState(false)
   const [animatorAnswer, setAnimatorAnswer] = useState<AnimatorAnswer | null>(null)
   const [teams, setTeams] = useState(0)
@@ -64,6 +74,7 @@ export function useRoomControl({
       if (state.phase === 'playing') ended = false
       if (state.screen !== undefined) setScreen(state.screen ?? null)
       if (state.pause !== undefined) setPause(state.pause ?? null)
+      setThemePick((state.phase === 'playing' && state.game?.themePick) || null)
       if (state.settings) {
         if (!ended) setTeams(state.settings.teams ?? 0)
         setLateJoin(state.settings.lateJoin !== false)
@@ -76,6 +87,7 @@ export function useRoomControl({
     }
     const handlePaused = ({ reason }: { reason: PauseReason }) =>
       setPause({ reason, since: Date.now() })
+    const clearPick = () => setThemePick(null)
     const handleResumed = () => setPause(null)
     const handleAnimatorAnswer = (payload: AnimatorAnswer) => setAnimatorAnswer(payload)
     // Le cumul des équipes suit chaque validation et la fin de partie
@@ -84,6 +96,7 @@ export function useRoomControl({
     }
     const handleGameEnd = (payload: { teams?: { id: string; score: number }[] }) => {
       ended = true
+      setThemePick(null)
       if (Array.isArray(payload?.teams)) {
         setTeamScores(Object.fromEntries(payload.teams.map((t) => [t.id, t.score])))
       }
@@ -95,9 +108,13 @@ export function useRoomControl({
     socket.on('game:animator-answer', handleAnimatorAnswer)
     socket.on('game:answers-validated', handleTeamScores)
     socket.on('game:end', handleGameEnd)
+    socket.on('game:start', clearPick)
+    socket.on('game:next', clearPick)
     return () => {
       socket.off('game:answers-validated', handleTeamScores)
       socket.off('game:end', handleGameEnd)
+      socket.off('game:start', clearPick)
+      socket.off('game:next', clearPick)
       socket.off('room:state', handleRoomState)
       socket.off('game:paused', handlePaused)
       socket.off('game:resumed', handleResumed)
@@ -117,6 +134,7 @@ export function useRoomControl({
     screenConnected: screen?.connected === true,
     hasScreen: screen !== null,
     pause,
+    themePick,
     isAnimator,
     animatorAnswer,
     /** Nombre d'équipes réglé (0 = chacun pour soi) */
@@ -130,6 +148,9 @@ export function useRoomControl({
     continueWithoutScreen: () => {
       emit('screen:unpair')
       emit('game:resume')
+    },
+    pickTheme: (theme: string) => {
+      if (roomCode) getSocket()?.emit('game:pick-theme', { roomCode, theme })
     },
     revealNow: () => emit('game:reveal-now'),
     /** Question suivante ; l'index évite qu'un double clic saute un extrait */

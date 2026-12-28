@@ -12,6 +12,7 @@ export const PUBLIC_ROOMS_REFRESH_MS = 10_000
 /** « Rapidité · 10 extraits · Films, Animes » : ce qui attend dans le salon */
 export function describePublicRoom(room: PublicRoom): string {
   const parts = [room.settings.mode === 'speed' ? 'Rapidité' : 'Classique']
+  if (room.settings.survival) parts.push('Survie')
   if (room.settings.questionCount) parts.push(`${room.settings.questionCount} extraits`)
   if (room.settings.categories.length > 0) {
     const n = room.settings.categories.length
@@ -23,9 +24,8 @@ export function describePublicRoom(room: PublicRoom): string {
 
 function statusOf(room: PublicRoom): string {
   if (room.phase === 'playing') {
-    return room.questionIndex !== null && room.totalQuestions
-      ? `En partie · extrait ${room.questionIndex + 1} sur ${room.totalQuestions}`
-      : 'En partie'
+    if (room.questionIndex === null) return 'En partie'
+    return `En partie · extrait ${room.questionIndex + 1}${room.totalQuestions ? ` sur ${room.totalQuestions}` : ''}`
   }
   if (room.phase === 'finished') return 'Entre deux parties'
   return 'Attend des joueurs'

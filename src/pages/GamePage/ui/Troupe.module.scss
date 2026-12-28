@@ -71,6 +71,20 @@
   opacity: 0.5;
 }
 
+/* « Survie », éliminé : il joue encore, en gris */
+.actor[data-out] .body {
+  filter: grayscale(1) brightness(0.8);
+  opacity: 0.55;
+}
+
+.lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  margin-right: 0.35em;
+  color: var(--iozy-danger);
+}
+
 .actor[data-self] .name {
   background: var(--iozy-accent);
   color: var(--accent-ink);
@@ -116,6 +130,11 @@
   background: var(--error-alpha);
   color: var(--error-text);
   text-decoration: line-through;
+}
+
+.bubble[data-tone='out'] {
+  background: var(--iozy-danger);
+  color: var(--iozy-danger-ink);
 }
 
 .bubble[data-tone='wait'] {

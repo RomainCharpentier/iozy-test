@@ -3,7 +3,7 @@ import { Trash2 } from 'lucide-react'
 import SceneRow, { sceneRowStyles as row } from '@/components/common/SceneRow'
 import { usePrefs } from '@/lib/account/usePrefs'
 import { themeLookOf } from '@/lib/game/themeLook'
-import { readRules, rulesBrief } from '@/lib/game/rules'
+import { readRules, rulesBrief, rulesWithTeams } from '@/lib/game/rules'
 import type { GameType } from '@/services/prefsService'
 import { soundManager } from '@/utils/sounds'
 
@@ -26,10 +26,11 @@ export default function MyGames({ disabled, onPlay }: MyGamesProps) {
       <ul className={styles.grid}>
         {prefs.gameTypes.map((type) => {
           const look = themeLookOf(type.categories[0] ?? '')
+          const rules = rulesWithTeams(readRules(type.rules), type.teams)
           const meta = [
-            `${type.questionCount} extraits · ${type.timeLimit} s`,
+            `${rules.survival ? 'Survie' : `${type.questionCount} extraits`} · ${type.timeLimit} s`,
             type.teams ? `${type.teams} équipes` : null,
-            rulesBrief(readRules(type.rules)).split(',')[0],
+            rulesBrief(rules).split(',')[0],
           ]
             .filter(Boolean)
             .join(' · ')

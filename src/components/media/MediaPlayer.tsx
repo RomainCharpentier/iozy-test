@@ -25,6 +25,8 @@ interface MediaPlayerProps {
   mediaDuration?: number // Durée connue du média (relevée par l'éditeur), en secondes
   muted?: boolean // Son coupé localement (bouton « Son » de la barre du haut)
   loudness?: number // Niveau mesuré de l'extrait (dB), voir loudnessGain
+  /** Vitesse de lecture (« Vitesse folle ») ; 1 à la révélation */
+  rate?: number
   /** Manche « À l'image » : la vidéo montrée floutée pendant la devinette (px) */
   veil?: number
 }
@@ -47,6 +49,7 @@ export default function MediaPlayer({
   mediaDuration,
   muted = false,
   loudness,
+  rate = 1,
   veil,
 }: MediaPlayerProps) {
   const gain = loudnessGain(loudness)
@@ -96,6 +99,7 @@ export default function MediaPlayer({
         mediaDuration={mediaDuration}
         muted={muted}
         gain={gain}
+        rate={rate}
         veil={veil}
       />
     )
@@ -142,6 +146,7 @@ export default function MediaPlayer({
         timeLimit={timeLimit}
         muted={muted}
         gain={gain}
+        rate={rate}
       />
     )
   }
@@ -164,6 +169,7 @@ export default function MediaPlayer({
         mediaDuration={mediaDuration}
         muted={muted}
         gain={gain}
+        rate={rate}
       />
     )
   }

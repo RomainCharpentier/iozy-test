@@ -8,6 +8,7 @@ import { otherAcceptedAnswers } from './answerUtils.js';
 import { cleanFields, SHOWN_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
 import { isSpeedRound } from './round.js';
+import { isSurvival, joinSurvival } from './survival.js';
 import { assignTeams, publicTeamScores } from './teams.js';
 
 // Avatar attribué quand le client n'en fournit pas (ou en fournit un invalide)
@@ -171,6 +172,7 @@ export function addPlayer(room, playerId, socketId, playerName, playerAvatar) {
   room.players.push(player);
   // Équipes (N-04) : le nouveau venu rejoint la plus petite équipe
   assignTeams(room);
+  joinSurvival(room, player);
   room.updatedAt = Date.now();
   return room;
 }
@@ -239,6 +241,10 @@ export function toPublicPlayer(player) {
     team: typeof player.team === 'string' ? player.team : null,
     // Série en cours : extraits trouvés d'affilée (3 et plus : « en feu »)
     streak: Number.isInteger(player.streak) ? player.streak : 0,
+    // « Survie » : vies restantes (null hors survie), extraits de la dernière vie perdue et de la chute
+    lives: player.lives ?? null,
+    lostAt: player.lostAt ?? null,
+    outAt: player.outAt ?? null,
     // Avatar composé d'un compte (fond, cadre, accessoire, titre), ou null
     look: player.look ?? null,
     // Niveau du compte (mini-carte du classement), null sans compte
@@ -449,7 +455,7 @@ export function getRoomPreview(room) {
     host: host ? { name: host.name, avatar: host.avatar || DEFAULT_AVATAR } : null,
     players: room.players.map(p => ({ name: p.name, avatar: p.avatar || DEFAULT_AVATAR, look: p.look ?? null, isHost: !!p.isHost })),
     questionIndex: room.gameState === 'playing' ? room.game?.questionIndex ?? 0 : null,
-    totalQuestions: room.gameState === 'playing' ? room.questions?.length ?? 0 : null,
+    totalQuestions: room.gameState === 'playing' && !isSurvival(room) ? room.questions?.length ?? 0 : null,
     settings: {
       categories: room.categories,
       defaultTimeLimit: room.defaultTimeLimit,
@@ -511,11 +517,12 @@ export function listPublicRooms(rooms) {
       maxPlayers: maxPlayersOf(room),
       full: isRoomFull(room),
       questionIndex: room.gameState === 'playing' ? room.game?.questionIndex ?? 0 : null,
-      totalQuestions: room.gameState === 'playing' ? room.questions?.length ?? 0 : null,
+      totalQuestions: room.gameState === 'playing' && !isSurvival(room) ? room.questions?.length ?? 0 : null,
       settings: {
         categories: room.categories,
         mode: room.rules?.mode ?? 'classic',
-        questionCount: room.lobbyQuestionCount ?? null,
+        survival: isSurvival(room),
+        questionCount: isSurvival(room) ? null : room.lobbyQuestionCount ?? null,
         teams: room.teams ?? 0,
       },
       createdAt: room.createdAt,
@@ -539,7 +546,13 @@ export function canDeleteRoom(room) {
  */
 function getPublicGame(room) {
   if (!room.game) return null;
-  const { answers, fieldAnswers, guesses, ...game } = room.game;
+  const { answers, fieldAnswers, guesses, themePick, ...game } = room.game;
+  // « Le dernier choisit » : qui, entre quoi, et le temps qu'il lui reste (figé en pause)
+  if (themePick) {
+    const { playerId, themes, durationMs } = themePick;
+    const remainingMs = room.pause?.remainingMs ?? Math.max(0, room.game.revealEndsAt - Date.now());
+    game.themePick = { playerId, themes, durationMs, remainingMs };
+  }
   game.answeredPlayers = [...new Set([...Object.keys(answers || {}), ...Object.keys(fieldAnswers || {})])];
   // Règle « rapidité » : qui a trouvé le titre (jamais quoi ni combien d'essais)
   game.foundPlayers = Object.keys(guesses || {}).filter(id => guesses[id].main.found);
@@ -555,7 +568,8 @@ function getPublicGame(room) {
     const { questionIndex } = room.game;
     const round = (room.roundHistory || []).find(r => r.questionIndex === questionIndex);
     if (round && (isSpeedRound(room) || room.questions?.[questionIndex]?.variant)) {
-      game.roundPoints = round.roundPoints;
+      // « Survie » : des vies, pas de points
+      if (!isSurvival(room)) game.roundPoints = round.roundPoints;
       game.foundAt = round.foundAt;
     }
   }

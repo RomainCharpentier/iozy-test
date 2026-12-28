@@ -15,6 +15,7 @@
 
 import { matchesAnswer, compareAnswers } from './answerUtils.js';
 import { cleanFields, guessKeys } from './questionFields.js';
+import { isOut, isSurvival, survivalPoints } from './survival.js';
 
 export const MAX_ATTEMPTS = 3;
 /** Essais au choix de l'hôte (règle « rapidité ») */
@@ -32,15 +33,18 @@ export const RULE_MODES = ['speed', 'classic'];
  * Manches spéciales (X-02, règle classique seulement) : de temps en temps, une manche
  * change de règle. `steps` (par paliers : 1 s, 3 s puis le reste, 3/2/1 points selon le
  * palier de la dernière modification), `image` (la vidéo floutée, sans le son), `flash`
- * (8 s, 2 points, pas d'indice). Tirées par le serveur au départ de la partie, jamais sur
+ * (8 s, 2 points, pas d'indice), `tempo` (« Vitesse folle » : ralenti ou accéléré,
+ * `question.rate`, 2 points). Tirées par le serveur au départ de la partie, jamais sur
  * la première manche ni deux de suite.
  */
-export const VARIANTS = ['steps', 'image', 'flash'];
+export const VARIANTS = ['steps', 'image', 'flash', 'tempo'];
 export const SPECIAL_RATES = Object.freeze({ never: 0, sometimes: 0.25, often: 0.5 });
 export const FLASH_SECONDS = 8;
 export const FLASH_POINTS = 2;
+export const TEMPO_RATES = [0.5, 2];
+export const TEMPO_POINTS = 2;
 
-export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, hints: true, typingHelp: true, choices: false, specials: 'never', variants: VARIANTS });
+export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, hints: true, typingHelp: true, choices: false, survival: false, lastPicks: false, specials: 'never', variants: VARIANTS });
 
 /**
  * Règles reçues d'un client : `mode`, `hintAtStart` (indice dès le début, sinon à
@@ -58,6 +62,10 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
     typingHelp: typeof input.typingHelp === 'boolean' ? input.typingHelp : fallback.typingHelp,
     // « Quatre choix » : des titres à choisir au lieu d'écrire, un seul essai (`choices.js`)
     choices: typeof input.choices === 'boolean' ? input.choices : (fallback.choices ?? false),
+    // « Survie » : trois vies, sans équipes seulement (`survival.js`)
+    survival: typeof input.survival === 'boolean' ? input.survival : (fallback.survival ?? false),
+    // « Le dernier choisit » le thème, tous les trois extraits (`themePick.js`)
+    lastPicks: typeof input.lastPicks === 'boolean' ? input.lastPicks : (fallback.lastPicks ?? false),
     attempts: ATTEMPT_CHOICES.includes(input.attempts) ? input.attempts : (fallback.attempts ?? MAX_ATTEMPTS),
     specials: Object.hasOwn(SPECIAL_RATES, input.specials) ? input.specials : (fallback.specials ?? 'never'),
     variants: Array.isArray(input.variants)
@@ -68,11 +76,23 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
 
 /**
  * Variantes jouables sur cette question : l'image et les paliers veulent une vidéo, et
- * l'image une vidéo qui bouge (`still` : pochette fixe, paroles, rien à deviner à l'œil)
+ * l'image une vidéo qui bouge (`still` : pochette fixe, paroles, rien à deviner à l'œil) ;
+ * la vitesse, quelque chose à lire
  */
-function variantsFor(question, allowed) {
+export function variantsFor(question, allowed) {
   const isVideo = question?.type === 'video' || question?.type === 'youtube';
-  return allowed.filter(v => v === 'flash' || (isVideo && !(v === 'image' && question.still === true)));
+  return allowed.filter(v => v === 'flash'
+    || (v === 'tempo' ? question?.type !== 'image' : isVideo && !(v === 'image' && question.still === true)));
+}
+
+/** Pose une variante et ce qui va avec : le chrono de l'éclair, la vitesse de « Vitesse folle » */
+export function withVariant(question, variant, random = Math.random) {
+  return {
+    ...question,
+    variant,
+    ...(variant === 'flash' ? { timeLimit: FLASH_SECONDS } : {}),
+    ...(variant === 'tempo' ? { rate: TEMPO_RATES[Math.floor(random() * TEMPO_RATES.length)] } : {}),
+  };
 }
 
 /**
@@ -87,7 +107,7 @@ export function withVariants(questions, rules, random = Math.random) {
   let previous = null;
   return questions.map((question, index) => {
     if (question === null || typeof question !== 'object') return question;
-    const { variant: _ignored, ...plain } = question;
+    const { variant: _variant, rate: _rate, ...plain } = question;
     if (rules?.hints === false) delete plain.hint;
     const choices = variantsFor(plain, allowed);
     if (index === 0 || previous || choices.length === 0 || random() >= rate) {
@@ -95,9 +115,7 @@ export function withVariants(questions, rules, random = Math.random) {
       return plain;
     }
     previous = choices[Math.floor(random() * choices.length)];
-    return previous === 'flash'
-      ? { ...plain, variant: previous, timeLimit: FLASH_SECONDS }
-      : { ...plain, variant: previous };
+    return withVariant(plain, previous, random);
   });
 }
 
@@ -115,6 +133,7 @@ export function stepAt(atMs, durationMs) {
 /** Points d'une bonne réponse sur le titre, en règle classique */
 export function classicPoints(question, answeredAtMs, durationMs) {
   if (question?.variant === 'flash') return FLASH_POINTS;
+  if (question?.variant === 'tempo') return TEMPO_POINTS;
   if (question?.variant === 'steps') return 3 - stepAt(answeredAtMs ?? durationMs, durationMs);
   return 1;
 }
@@ -241,6 +260,8 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
       target.first = !someoneFound;
       target.points = speedPoints(atMs, game.durationMs, { hintShown: isHintShown(room, question, atMs) })
         + (target.first ? FIRST_BONUS : 0);
+      // « Survie » : on garde ses vies, pas de points à annoncer
+      if (isSurvival(room)) delete target.points;
     }
   }
   room.updatedAt = now;
@@ -257,8 +278,8 @@ export function everyoneDone(room) {
   const speed = isSpeedRound(room);
   if (!game || (!speed && !question?.choices)) return false;
   const keys = guessKeys(question);
-  // L'animateur ne joue pas (DR-10) : on ne l'attend pas
-  const connected = room.players.filter(p => p.connected !== false && p.isAnimator !== true);
+  // L'animateur ne joue pas (DR-10), un éliminé ne joue plus pour les vies : on ne les attend pas
+  const connected = room.players.filter(p => p.connected !== false && p.isAnimator !== true && !isOut(p));
   if (connected.length === 0) return false;
   if (!speed) return connected.every(p => Boolean(game.answers[p.id]));
   const max = attemptsOf(room);
@@ -285,11 +306,11 @@ export function totalizeSpeedRound(room) {
     const fieldResults = {};
     for (const [key, target] of Object.entries(g.fields)) fieldResults[key] = target.found;
     if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
-    const gained = (g.main.found ? g.main.points : 0)
+    const player = room.players.find(p => p.id === playerId);
+    const gained = isSurvival(room) ? survivalPoints(player, g.main.found) : (g.main.found ? g.main.points : 0)
       + Object.values(g.fields).reduce((sum, t) => sum + (t.found ? t.points : 0), 0);
     roundPoints[playerId] = gained;
     if (g.main.found) foundAt[playerId] = g.main.atMs;
-    const player = room.players.find(p => p.id === playerId);
     if (player) {
       player.score += gained;
       if (g.main.found) correctPlayers.push(player);

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Lightbulb } from 'lucide-react'
+import { Gauge, Lightbulb } from 'lucide-react'
 import styles from '@/pages/GamePage/question/StageLabels.module.scss'
 import { formatTimecode } from '@/utils/timecode'
+import { tempoLabel } from '@/lib/game/rules'
 
 /** Identifiant partagé avec l'annonce (`MediaSyncOverlay`) : le thème y glisse d'un écran à l'autre */
 export const THEME_LAYOUT_ID = 'round-theme'
@@ -21,6 +22,8 @@ interface StageLabelsProps {
   hint?: { text: string; secondsLeft: number }
   /** Manche « À l'image » : thème en haut et indice en bas de la scène, sur des voiles */
   spread?: boolean
+  /** « Vitesse folle » : la vitesse, en ambre sous le cadran */
+  rate?: number
 }
 
 /**
@@ -35,6 +38,7 @@ export default function StageLabels({
   detail,
   hint,
   spread = false,
+  rate,
 }: StageLabelsProps) {
   const open = !!hint && hint.secondsLeft <= 0
   const edge = spread ? styles.slotEdge : ''
@@ -61,7 +65,7 @@ export default function StageLabels({
           </motion.p>
         </motion.div>
       )}
-      {visible && hint && (
+      {visible && (hint || rate) && (
         <motion.div
           key="hint"
           className={`${styles.slot} ${styles.slotBelow} ${edge}`}
@@ -69,35 +73,43 @@ export default function StageLabels({
           animate={{ opacity: 1 }}
           exit={{ ...BLUR_OUT, y: 8, transition: { duration: 0.2 } }}
         >
-          <p className={styles.hint} role="note">
-            <AnimatePresence initial={false}>
-              {open ? (
-                <motion.span
-                  key="open"
-                  className={`${styles.hintLine} ${styles.hintOpen}`}
-                  data-testid="round-hint"
-                  initial={{ ...BLUR_OUT, y: 4 }}
-                  animate={SHARP}
-                  transition={{ duration: 0.35, delay: 0.12 }}
-                >
-                  <Lightbulb className={styles.bulb} size={18} aria-hidden="true" />
-                  <span className="iozy-sr-only">Indice : </span>
-                  {hint.text}
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="wait"
-                  className={styles.hintLine}
-                  data-testid="round-hint-wait"
-                  exit={{ ...BLUR_OUT, y: -4, transition: { duration: 0.3 } }}
-                >
-                  <Lightbulb size={18} aria-hidden="true" />
-                  <span className="iozy-sr-only">Indice dans </span>
-                  <span className={styles.time}>{formatTimecode(hint.secondsLeft)}</span>
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </p>
+          {rate && (
+            <p className={styles.tempo} data-testid="round-tempo">
+              <Gauge size={18} aria-hidden="true" />
+              {tempoLabel(rate).name} {tempoLabel(rate).factor}
+            </p>
+          )}
+          {hint && (
+            <p className={styles.hint} role="note">
+              <AnimatePresence initial={false}>
+                {open ? (
+                  <motion.span
+                    key="open"
+                    className={`${styles.hintLine} ${styles.hintOpen}`}
+                    data-testid="round-hint"
+                    initial={{ ...BLUR_OUT, y: 4 }}
+                    animate={SHARP}
+                    transition={{ duration: 0.35, delay: 0.12 }}
+                  >
+                    <Lightbulb className={styles.bulb} size={18} aria-hidden="true" />
+                    <span className="iozy-sr-only">Indice : </span>
+                    {hint.text}
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="wait"
+                    className={styles.hintLine}
+                    data-testid="round-hint-wait"
+                    exit={{ ...BLUR_OUT, y: -4, transition: { duration: 0.3 } }}
+                  >
+                    <Lightbulb size={18} aria-hidden="true" />
+                    <span className="iozy-sr-only">Indice dans </span>
+                    <span className={styles.time}>{formatTimecode(hint.secondsLeft)}</span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </p>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

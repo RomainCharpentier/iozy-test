@@ -37,6 +37,8 @@ interface RevealResultProps {
   rows?: RevealRow[]
   /** Points de la manche et instant de la bonne réponse (rapidité, manches spéciales) */
   points?: { points: number; atMs?: number }
+  /** « Survie » : pas de points, et ce que coûte un extrait manqué */
+  survival?: { lostLife: boolean; out: boolean }
   /** Temps restant avant la question suivante, et durée totale de la révélation */
   secondsRemaining?: number
   durationSeconds?: number
@@ -64,6 +66,7 @@ export default function RevealResult({
   acceptedAnswers = [],
   rows,
   points,
+  survival,
   secondsRemaining,
   durationSeconds,
 }: RevealResultProps) {
@@ -73,7 +76,7 @@ export default function RevealResult({
   const won = rows ? rows.some((row) => row.ok) : isCorrect === true
   const result: Result = !answered ? 'none' : won ? 'correct' : 'incorrect'
   const summary = rows && summaryOf(rows)
-  const gained = points?.points ?? summary?.total ?? 0
+  const gained = survival ? 0 : (points?.points ?? summary?.total ?? 0)
   return (
     <motion.div
       className={`dark-theme ${styles.result} ${styles[result]}`}
@@ -98,8 +101,8 @@ export default function RevealResult({
                     <span className={`${styles.points} ${row.ok ? styles.ok : styles.ko}`}>
                       {row.ok ? (
                         <>
-                          <Check size={14} strokeWidth={3} role="img" aria-label="Juste" />+
-                          {row.points ?? 1}
+                          <Check size={14} strokeWidth={3} role="img" aria-label="Juste" />
+                          {!survival && `+${row.points ?? 1}`}
                         </>
                       ) : (
                         <X size={14} strokeWidth={3} role="img" aria-label="Faux" />
@@ -127,8 +130,18 @@ export default function RevealResult({
       </div>
       <div className={styles.verdict}>
         {/* Les points le disent déjà : le mot reste pour les lecteurs d'écran */}
-        <span className={gained ? styles.titleHidden : styles.title}>
-          {(answered && summary?.title) || RESULTS[result].title}
+        <span
+          className={
+            gained
+              ? styles.titleHidden
+              : `${styles.title} ${survival?.lostLife ? styles.lostLife : ''}`
+          }
+        >
+          {survival?.lostLife
+            ? survival.out
+              ? 'Éliminé'
+              : 'Une vie en moins'
+            : (answered && summary?.title) || RESULTS[result].title}
         </span>
         {gained > 0 && (
           <span className={styles.total} data-testid={summary ? 'reveal-total' : 'reveal-points'}>

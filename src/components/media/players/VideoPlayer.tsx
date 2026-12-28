@@ -21,6 +21,7 @@ interface VideoPlayerProps {
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   muted?: boolean // Son coupé localement
   gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
+  rate?: number // Vitesse de la devinette (« Vitesse folle »)
 }
 
 export default function VideoPlayer({
@@ -37,6 +38,7 @@ export default function VideoPlayer({
   mediaDuration,
   timeLimit,
   muted = false,
+  rate = 1,
 }: VideoPlayerProps) {
   const audioVideoRef = useRef<HTMLVideoElement>(null) // Vidéo pour l'audio (toujours présente, invisible)
   const displayVideoRef = useRef<HTMLVideoElement>(null) // Vidéo pour l'affichage (visible seulement en reveal)
@@ -266,6 +268,13 @@ export default function VideoPlayer({
     if (audioVideoRef.current) audioVideoRef.current.muted = muted
     if (displayVideoRef.current) displayVideoRef.current.muted = muted || !showVideo
   }, [muted, showVideo])
+
+  // Vitesse par défaut aussi : un média qui se recharge y revient
+  useEffect(() => {
+    if (!audioVideoRef.current) return
+    audioVideoRef.current.defaultPlaybackRate = rate
+    audioVideoRef.current.playbackRate = rate
+  }, [rate])
 
   const volume = useMediaVolume()
   useEffect(() => {

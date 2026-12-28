@@ -14,7 +14,13 @@ import {
   normalizeRoomCode,
   type PreviewResult,
 } from '@/services/roomService'
-import { describeGame, describeRules, readRules, DEFAULT_RULES } from '@/lib/game/rules'
+import {
+  describeGame,
+  describeRules,
+  readRules,
+  rulesWithTeams,
+  DEFAULT_RULES,
+} from '@/lib/game/rules'
 import { soundManager } from '@/utils/sounds'
 import { TIMING } from '@/services/gameService'
 import Stage, { StageCast, StageChibi } from '@/components/common/Stage'
@@ -166,7 +172,10 @@ export default function InvitePage() {
   const { preview } = result
   const hostName = preview.host?.name ?? 'Quelqu’un'
   const names = preview.players.map((p) => p.name)
-  const rules = readRules(preview.settings.rules, DEFAULT_RULES)
+  const rules = rulesWithTeams(
+    readRules(preview.settings.rules, DEFAULT_RULES),
+    preview.settings.teams
+  )
   const questionCount = preview.settings.questionCount ?? null
   const playing = preview.phase === 'playing'
   // L'hôte a fermé les arrivées en pleine partie
@@ -198,6 +207,7 @@ export default function InvitePage() {
               <li>
                 {describeGame({
                   questionCount,
+                  survival: rules.survival,
                   themeNames: preview.settings.categories.map((id) => themeNameOf(id, themeNames)),
                   totalThemes: Object.keys(themeNames).length,
                   timeLimitSeconds: preview.settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
@@ -208,9 +218,8 @@ export default function InvitePage() {
             {playing && (
               <li className={styles.playing} role="status">
                 La partie a commencé
-                {preview.questionIndex !== null && preview.totalQuestions
-                  ? ` (extrait ${preview.questionIndex + 1} sur ${preview.totalQuestions})`
-                  : ''}
+                {preview.questionIndex !== null &&
+                  ` (extrait ${preview.questionIndex + 1}${preview.totalQuestions ? ` sur ${preview.totalQuestions}` : ''})`}
               </li>
             )}
             {preview.phase === 'finished' && <li>La partie vient de finir</li>}

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Flame } from 'lucide-react'
+import { Flame, Heart } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/Troupe.module.scss'
 import ChibiView from '@/components/avatar/ChibiView'
 import type { Pose } from '@/lib/avatar/manifest'
 import { chibiOf } from '@/lib/avatar/player'
 import { formatFoundAt } from '@/lib/game/rules'
+import { isOut } from '@/lib/game/survival'
 import { isOnFire } from '@/lib/game/liveFeel'
 import type { LiveBubble } from '@/pages/GamePage/useLiveFeel'
 import type { Player } from '@/lib/game/types'
@@ -122,7 +123,13 @@ export default function Troupe({
         // Essai raté pendant l'écoute : son propre chibi fait la moue, puis revient
         const missed =
           player.id === selfId && selfSad && !round.isRevealPhase && base.pose === 'neutral'
-        const state = withBubble(missed ? { ...base, pose: 'sad' } : base, live)
+        const out = isOut(player)
+        // « Survie » : la bulle dit la chute, à la révélation de son dernier extrait
+        const fell = out && round.isRevealPhase && player.outAt === questionIndex + 1
+        const state = withBubble(
+          fell ? { ...base, bubble: 'éliminé' } : missed ? { ...base, pose: 'sad' } : base,
+          live
+        )
         const found = state.tone === 'found' || state.tone === 'ok'
         const onFire = isOnFire(player.streak)
         return (
@@ -132,12 +139,13 @@ export default function Troupe({
             data-tone={state.tone}
             data-self={player.id === selfId ? 'true' : undefined}
             data-away={player.connected === false ? 'true' : undefined}
+            data-out={out ? 'true' : undefined}
             data-fire={onFire ? 'true' : undefined}
             data-testid="troupe-actor"
             data-pose={state.pose}
           >
             {state.bubble && (
-              <span className={styles.bubble} data-tone={state.tone}>
+              <span className={styles.bubble} data-tone={fell && !live?.text ? 'out' : state.tone}>
                 {state.bubble}
               </span>
             )}
@@ -155,6 +163,13 @@ export default function Troupe({
               {/* Devant le nom : une ligne de plus faisait rétrécir la vidéo à la révélation */}
               {typeof state.points === 'number' && state.points > 0 && (
                 <span className={styles.points}>+{state.points}</span>
+              )}
+              {/* La télé n'a pas de classement : les vies se lisent ici */}
+              {size === 'large' && typeof player.lives === 'number' && player.lives > 0 && (
+                <span className={styles.lives}>
+                  <Heart size="0.8em" fill="currentColor" />
+                  {player.lives}
+                </span>
               )}
               {onFire && (
                 <span className={styles.fire} data-testid="troupe-fire">

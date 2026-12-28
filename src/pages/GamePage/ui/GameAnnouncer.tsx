@@ -11,7 +11,8 @@ interface GameAnnouncerProps {
   /** Identifie la question (partie + index) : chaque annonce part au plus une fois par question */
   questionKey: string
   questionNumber: number
-  totalQuestions: number
+  /** Absent en « Survie » */
+  totalQuestions?: number
   isReveal: boolean
   timeRemaining: number
   /** Bonne réponse, connue seulement au reveal */
@@ -19,6 +20,8 @@ interface GameAnnouncerProps {
   result: PlayerResult
   /** Absent pour l'hôte qui anime */
   score?: number
+  /** « Survie » : les vies restantes, dites à la place du score */
+  lives?: number
   /** Rang final du joueur (1 = premier) ; absent : pas classé (animateur) */
   rank?: number
   isGameEnded: boolean
@@ -44,6 +47,7 @@ export default function GameAnnouncer({
   correctAnswer,
   result,
   score,
+  lives,
   rank,
   isGameEnded,
 }: GameAnnouncerProps) {
@@ -58,7 +62,12 @@ export default function GameAnnouncer({
 
   useEffect(() => {
     if (isGameEnded) return
-    announce(`question-${questionKey}`, `Question ${questionNumber} sur ${totalQuestions}.`)
+    announce(
+      `question-${questionKey}`,
+      totalQuestions === undefined
+        ? `Question ${questionNumber}.`
+        : `Question ${questionNumber} sur ${totalQuestions}.`
+    )
   }, [questionKey, isGameEnded])
 
   useEffect(() => {
@@ -72,9 +81,9 @@ export default function GameAnnouncer({
     if (isGameEnded || !isReveal || !correctAnswer) return
     announce(
       `reveal-${questionKey}`,
-      `Temps écoulé. La bonne réponse était : ${correctAnswer}.${score === undefined ? '' : ` ${RESULT_TEXT[result]} Score : ${score}.`}`
+      `Temps écoulé. La bonne réponse était : ${correctAnswer}.${score === undefined ? '' : ` ${RESULT_TEXT[result]} ${lives === undefined ? `Score : ${score}.` : `Vies : ${lives}.`}`}`
     )
-  }, [questionKey, isReveal, correctAnswer, result, score, isGameEnded])
+  }, [questionKey, isReveal, correctAnswer, result, score, lives, isGameEnded])
 
   useEffect(() => {
     if (!isGameEnded) return

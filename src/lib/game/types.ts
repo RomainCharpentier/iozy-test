@@ -24,6 +24,9 @@ export interface Player {
   soundChecked?: boolean // « Tu entends ? » : son testé dans le salon (A-14)
   isAnimator?: boolean // l'hôte qui anime ne joue pas (DR-10)
   team?: string | null // équipe choisie dans le salon (N-04)
+  lives?: number | null // « Survie » : vies restantes (null hors survie)
+  lostAt?: number | null // « Survie » : numéro de l'extrait de sa dernière vie perdue
+  outAt?: number | null // « Survie » : numéro de l'extrait qui l'a éliminé
   streak?: number // extraits trouvés d'affilée (3 et plus : « en feu »)
   look?: PlayerLook | null // avatar composé du compte
   level?: number | null // niveau du compte (mini-carte du classement), null sans compte

@@ -40,7 +40,7 @@ function mediaOf(question) {
     mediaUrl: question.mediaUrl,
     type: question.type,
   };
-  for (const key of ['startTime', 'endTime', 'duration', 'startFraction', 'timeLimit']) {
+  for (const key of ['startTime', 'endTime', 'duration', 'startFraction', 'timeLimit', 'rate']) {
     if (typeof question[key] === 'number') media[key] = question[key];
   }
   return media;

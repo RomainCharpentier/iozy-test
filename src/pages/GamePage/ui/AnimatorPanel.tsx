@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Eye, EyeOff, Pause, Play, SkipForward } from 'lucide-react'
 import type { AnimatorAnswer } from '@/pages/GamePage/useRoomControl'
 import type { Player } from '@/lib/game/types'
+import Lives from '@/components/common/Lives'
 import { fieldLabel } from '@/lib/questionFields'
 
 /**
@@ -25,6 +26,7 @@ export default function AnimatorPanel({
   answeredIds,
   validated = false,
   paused,
+  choosing,
   onPause,
   onResume,
   onReveal,
@@ -33,7 +35,8 @@ export default function AnimatorPanel({
   onStart,
 }: {
   questionIndex: number
-  totalQuestions: number
+  /** Absent en « Survie » */
+  totalQuestions?: number
   timeRemaining: number
   isRevealPhase: boolean
   waitingForGo: boolean
@@ -48,6 +51,8 @@ export default function AnimatorPanel({
   /** Le serveur a jugé l'extrait : avant, personne n'a encore raté */
   validated?: boolean
   paused: boolean
+  /** « Le dernier choisit » : le nom de qui choisit le prochain thème */
+  choosing?: string
   onPause: () => void
   onResume: () => void
   onReveal: () => void
@@ -79,7 +84,8 @@ export default function AnimatorPanel({
   return (
     <section className={styles.panel} aria-labelledby="animator-title">
       <h2 id="animator-title" className={styles.kicker}>
-        Tu animes · extrait {questionIndex + 1} sur {totalQuestions}
+        Tu animes · extrait {questionIndex + 1}
+        {totalQuestions !== undefined && ` sur ${totalQuestions}`}
       </h2>
       {!shown ? (
         <p className={styles.answer}>La réponse arrive avec l’extrait…</p>
@@ -114,17 +120,20 @@ export default function AnimatorPanel({
       )}
 
       <p className={styles.status} role="status">
-        {waitingForGo
-          ? 'Les joueurs chargent l’extrait…'
-          : isRevealPhase
-            ? `Révélation · ${Math.ceil(timeRemaining)} s`
-            : `${Math.ceil(timeRemaining)} s · ${done.size} sur ${players.length} ${done.size > 1 ? 'ont' : 'a'} ${answeredIds ? 'répondu' : 'trouvé'}`}
+        {choosing
+          ? `${choosing} choisit le thème`
+          : waitingForGo
+            ? 'Les joueurs chargent l’extrait…'
+            : isRevealPhase
+              ? `Révélation · ${Math.ceil(timeRemaining)} s`
+              : `${Math.ceil(timeRemaining)} s · ${done.size} sur ${players.length} ${done.size > 1 ? 'ont' : 'a'} ${answeredIds ? 'répondu' : 'trouvé'}`}
       </p>
       {players.length > 0 && (
         <ul className={styles.players} aria-label="Les joueurs">
           {players.map((player) => (
             <li key={player.id} data-found={found.has(player.id) ? 'true' : undefined}>
               <span className={styles.playerName}>{player.name}</span>
+              {typeof player.lives === 'number' && <Lives lives={player.lives} />}
               <span className={styles.playerState}>
                 {found.has(player.id) ? (
                   <>
@@ -167,7 +176,7 @@ export default function AnimatorPanel({
             type="button"
             className={`${ds.btn} ${ds.btnPrimary}`}
             onClick={onNext}
-            disabled={paused}
+            disabled={paused || !!choosing}
           >
             <SkipForward size={16} aria-hidden="true" />
             Extrait suivant

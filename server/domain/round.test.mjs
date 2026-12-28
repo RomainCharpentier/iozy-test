@@ -55,6 +55,18 @@ describe('Manches spéciales (X-02)', () => {
     assert.strictEqual(withVariants(still, classic('often', ['image', 'steps']), () => 0)[1].variant, 'steps');
   });
 
+  test('vitesse folle : une vitesse tirée, sur tout ce qui se lit, 2 points', () => {
+    const only = classic('often', ['tempo']);
+    const rates = new Set(Array.from({ length: 60 }, () => withVariants(videos(2), only, Math.random)[1].rate));
+    assert.deepStrictEqual([...rates].filter(Boolean).sort(), [0.5, 2]);
+    const medias = type => [{ id: 'a', type }, { id: 'b', type }];
+    assert.strictEqual(withVariants(medias('audio'), only, () => 0)[1].variant, 'tempo');
+    assert.strictEqual(withVariants(medias('image'), only, () => 0)[1].variant, undefined);
+    // Une vitesse de la partie d'avant ne reste pas
+    assert.strictEqual(withVariants([{ ...videos(1)[0], variant: 'tempo', rate: 2 }], only)[0].rate, undefined);
+    assert.strictEqual(classicPoints({ variant: 'tempo', rate: 2 }, 1000, 20000), 2);
+  });
+
   test('règles reçues : fréquence et variantes inconnues écartées', () => {
     const rules = normalizeRules({ mode: 'classic', specials: 'parfois', variants: ['image', 'envers'] });
     assert.strictEqual(rules.specials, 'never');

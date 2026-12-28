@@ -8,10 +8,11 @@ import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf, stageOf } from '@/lib/avatar/player'
 import Troupe from '@/pages/GamePage/ui/Troupe'
-import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
+import { getQuestionPlayableEnd, getQuestionStartTime, playSecondsOf } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
-import { imageBlur, stepState } from '@/lib/game/rules'
+import { imageBlur, stepState, tempoLabel } from '@/lib/game/rules'
 import { rankPlayers, secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
+import { isSurvival } from '@/lib/game/survival'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { ScreenPlayer } from '@/pages/ScreenPage/useScreenSession'
 import { buildPodium, podiumTitle } from '@/lib/game/podium'
@@ -90,6 +91,7 @@ export default function ScreenPage() {
     teamScores,
     isSpeed,
     round,
+    choosingId,
     paused,
     error,
     notice,
@@ -239,16 +241,18 @@ export default function ScreenPage() {
   const doneCount = round.isReveal
     ? players.filter((p) => round.validatedAnswers[p.id]).length
     : doneIds.length
+  const chooser = players.find((p) => p.id === choosingId)
   const credits = ['song', 'artist'].filter((key) => round.correctFields[key])
   return (
     <main className={`dark-theme ${styles.screen} ${styles.game}`} data-testid="screen-page">
       <header className={styles.gameHeader}>
         <span>
-          Extrait {round.questionIndex + 1} sur {round.total}
+          Extrait {round.questionIndex + (choosingId ? 2 : 1)}
+          {!isSurvival(players) && ` sur ${round.total}`}
         </span>
         <TeamBoard standings={standings} />
         <span className={styles.timer} data-testid="screen-timer">
-          {round.waitingForGo ? '…' : left !== null ? `${left} s` : ''}
+          {round.waitingForGo || choosingId ? '…' : left !== null ? `${left} s` : ''}
         </span>
       </header>
 
@@ -260,8 +264,9 @@ export default function ScreenPage() {
           autoPlay={!round.waitingForGo}
           showVideo={round.isReveal}
           restartVideo={false}
-          timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
-          shouldPause={round.waitingForGo || paused !== null || silent}
+          timeLimit={playSecondsOf(total, question.rate)}
+          rate={round.isReveal ? 1 : question.rate}
+          shouldPause={round.waitingForGo || paused !== null || silent || !!choosingId}
           muted={veil !== undefined}
           loudness={question.loudness}
           veil={veil}
@@ -271,9 +276,24 @@ export default function ScreenPage() {
           startFraction={question.startFraction}
           mediaDuration={getQuestionPlayableEnd(question)}
         />
-        {round.waitingForGo && <p className={styles.overlayText}>Ça commence…</p>}
+        {question.rate && !round.isReveal ? (
+          <p
+            className={`${styles.overlayText} ${styles.tempo}`}
+            data-playing={round.waitingForGo ? undefined : 'true'}
+          >
+            {tempoLabel(question.rate).name} {tempoLabel(question.rate).factor}
+          </p>
+        ) : (
+          round.waitingForGo && <p className={styles.overlayText}>Ça commence…</p>
+        )}
+        {choosingId && (
+          <div className={styles.choosing} role="status" data-testid="screen-choosing">
+            <ChibiView look={chibiOf(chooser?.look)} label="" className={styles.choosingChibi} />
+            <p className={styles.answer}>{chooser?.name ?? 'Le dernier'} choisit le thème</p>
+          </div>
+        )}
         {/* En bandeau sur la vidéo, comme en partie : rien ne bouge à la révélation */}
-        {round.isReveal && round.revealedAnswer && (
+        {!choosingId && round.isReveal && round.revealedAnswer && (
           <div className={styles.result}>
             <p className={styles.answer} data-testid="screen-answer">
               {round.revealedAnswer}
@@ -313,9 +333,9 @@ export default function ScreenPage() {
           players={players}
           size="large"
           questionIndex={round.questionIndex}
-          isRevealPhase={round.isReveal}
-          foundPlayerIds={round.foundIds}
-          answeredPlayers={new Set(round.answeredIds)}
+          isRevealPhase={round.isReveal && !choosingId}
+          foundPlayerIds={choosingId ? [] : round.foundIds}
+          answeredPlayers={new Set(choosingId ? [] : round.answeredIds)}
           playerAnswers={round.playerAnswers}
           validatedAnswers={round.validatedAnswers}
           roundPoints={round.roundPoints}

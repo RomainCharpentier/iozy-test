@@ -860,6 +860,110 @@ describe('Réponse en ligne', () => {
     expect(screen.getByTestId('reveal-points').textContent).toContain('+2 points')
   })
 
+  it('vitesse folle : annoncée, lue à sa vitesse, normale à la révélation', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    server('game:start', {
+      questions: [
+        { ...publicQuestions[0], variant: 'tempo', rate: 2, timeLimit: 15 },
+        publicQuestions[1],
+      ],
+      questionIndex: 0,
+      players,
+      rules: { mode: 'classic', hintAtStart: true, typingHelp: true },
+    })
+    expect(screen.getByTestId('round-variant').textContent).toContain('Accéléré×\u00a02')
+    server('game:go', { durationMs: 15000 })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(500)
+    // Deux fois plus vite : le départ garde trente secondes de média devant lui
+    expect(mediaProps.current).toMatchObject({ rate: 2, timeLimit: 30 })
+    expect(screen.getByTestId('round-tempo').textContent).toContain('Accéléré')
+    expect(screen.getByTestId('answer-worth').textContent).toBe('2 pts')
+    server('game:answers-validated', {
+      validatedAnswers: { me: false, _validated: true },
+      correctPlayers: [],
+      players,
+      questionIndex: 0,
+      correctAnswer: 'Naruto',
+    })
+    server('game:reveal', { questionIndex: 0, durationMs: DURATION_MS, correctAnswer: 'Naruto' })
+    expect(mediaProps.current).toMatchObject({ rate: 1, timeLimit: 30 })
+  })
+
+  it('survie : des vies à la place du score, ni « sur N » ni points', () => {
+    const alive = players.map((p) => ({ ...p, lives: 3, outAt: null }))
+    render(<Game players={alive} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players: alive })
+    server('game:go', { durationMs: DURATION_MS })
+    const bar = () => screen.getByTestId('game-topbar')
+    expect(bar().textContent).toContain('Question 1')
+    expect(bar().textContent).not.toContain('sur')
+    expect(bar().textContent).not.toContain('Score')
+    expect(bar().querySelector('[data-testid="lives"]')?.getAttribute('data-lives')).toBe('3')
+    // Sans réponse, le serveur ne juge personne : la vie est perdue quand même
+    server('game:answers-validated', {
+      validatedAnswers: { _validated: true },
+      correctPlayers: [],
+      players: alive.map((p) => (p.id === 'me' ? { ...p, lives: 2, lostAt: 1 } : p)),
+      questionIndex: 0,
+      correctAnswer: 'Naruto',
+    })
+    server('game:reveal', { questionIndex: 0, durationMs: DURATION_MS, correctAnswer: 'Naruto' })
+    expect(screen.getByTestId('reveal-result').textContent).toContain('Une vie en moins')
+    expect(bar().querySelector('[data-testid="lives"]')?.getAttribute('data-lives')).toBe('2')
+    // Dernier debout : le serveur retire les extraits pas joués, le podium reste
+    server('game:end', { players: alive })
+    advance(500)
+    server('room:state', {
+      phase: 'finished',
+      players: alive,
+      questions: publicQuestions.slice(0, 1),
+    })
+    advance(500)
+    expect(screen.queryByTestId('answer-status')).toBeNull()
+    expect(bar().textContent).not.toContain('Question')
+  })
+
+  it('le dernier choisit : trois thèmes pour lui, puis l’extrait suivant', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    server('room:rejoined')
+    server('game:start', { questions: publicQuestions, questionIndex: 0, players })
+    const state = (playerId: string) =>
+      server('room:state', {
+        phase: 'playing',
+        players,
+        game: {
+          questionIndex: 0,
+          step: 'playing',
+          themePick: { playerId, themes: ['films', 'jeux'], durationMs: 8000, remainingMs: 8000 },
+        },
+      })
+    state('autre')
+    expect(screen.getByTestId('theme-pick-wait').textContent).toContain('choisit le thème')
+    expect(screen.getByTestId('game-topbar').textContent).toContain('Question 2')
+    state('me')
+    fireEvent.click(screen.getByRole('button', { name: 'Films' }))
+    expect(fakeSocket.emitted.find((e) => e.event === 'game:pick-theme')?.payload).toEqual({
+      roomCode: ROOM,
+      theme: 'films',
+    })
+    expect(screen.getByRole('button', { name: 'Jeux vidéo' }).hasAttribute('disabled')).toBe(true)
+    // Le thème choisi remplace l'extrait qui suit : même partie, question et scores gardés
+    const scored = players.map((p) => ({ ...p, score: 4 }))
+    server('room:state', { phase: 'playing', players: scored, game: { questionIndex: 0 } })
+    server('game:next', {
+      questions: [publicQuestions[0], { ...publicQuestions[1], id: 'autre', category: 'films' }],
+      questionIndex: 1,
+    })
+    expect(screen.queryByTestId('theme-pick')).toBeNull()
+    expect(screen.getByTestId('game-topbar').textContent).toContain('Question 2')
+    expect(screen.getByTestId('game-topbar').textContent).toContain('Score4')
+  })
+
   it('manche éclair avec un artiste montré : le titre affiche ses 2 points, pas 1', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     server('room:rejoined')

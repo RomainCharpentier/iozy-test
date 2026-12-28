@@ -4,7 +4,12 @@
  * purs de l'écran de fin (moments, réécoute). Même modèle que `server/domain/recap.js`.
  */
 import type { Player } from '@/lib/game/types'
-import { getQuestionPlayableEnd, getQuestionStartTime, pickPlayableStart } from '@/utils/timecode'
+import {
+  getQuestionPlayableEnd,
+  getQuestionStartTime,
+  pickPlayableStart,
+  playSecondsOf,
+} from '@/utils/timecode'
 import { formatFoundAt } from '@/lib/game/rules'
 
 export interface RecapRound {
@@ -21,6 +26,8 @@ export interface RecapRound {
   duration?: number
   startFraction?: number
   timeLimit?: number
+  /** « Vitesse folle » : la vitesse de la devinette */
+  rate?: number
   /** Qui a trouvé le titre */
   found: string[]
   /** Instant de la bonne réponse (règle rapidité), en ms depuis le départ du chrono */
@@ -208,7 +215,7 @@ export function replayStartOf(round: RecapRound, defaultTimeLimit?: number): num
   return pickPlayableStart(
     getQuestionStartTime(round),
     getQuestionPlayableEnd(round),
-    round.timeLimit ?? defaultTimeLimit,
+    playSecondsOf(round.timeLimit ?? defaultTimeLimit, round.rate),
     round.startFraction
   )
 }

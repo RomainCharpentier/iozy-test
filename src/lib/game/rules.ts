@@ -9,8 +9,8 @@
 export type RuleMode = 'speed' | 'classic'
 
 /** Manches spéciales (X-02, règle classique) : même liste que `server/domain/round.js` */
-export type RoundVariant = 'steps' | 'image' | 'flash'
-export const VARIANTS: RoundVariant[] = ['steps', 'image', 'flash']
+export type RoundVariant = 'steps' | 'image' | 'flash' | 'tempo'
+export const VARIANTS: RoundVariant[] = ['steps', 'image', 'flash', 'tempo']
 export type SpecialsRate = 'never' | 'sometimes' | 'often'
 export const SPECIALS_CHOICES: SpecialsRate[] = ['never', 'sometimes', 'often']
 /** Nom et règle en trois mots, pour le salon et l'annonce de la manche */
@@ -18,6 +18,15 @@ export const VARIANT_INFO: Record<RoundVariant, { name: string; rule: string }> 
   steps: { name: 'Par paliers', rule: '1 s, 3 s, puis le reste' },
   image: { name: 'À l’image', rule: 'sans le son' },
   flash: { name: 'Éclair', rule: '8 s, 2 points' },
+  tempo: { name: 'Vitesse folle', rule: 'au ralenti ou accéléré, 2 points' },
+}
+
+/** « Vitesse folle » : « Au ralenti », « × 0,5 » */
+export function tempoLabel(rate: number) {
+  return {
+    name: rate < 1 ? 'Au ralenti' : 'Accéléré',
+    factor: `×\u00a0${rate.toLocaleString('fr-FR')}`,
+  }
 }
 
 export interface GameRules {
@@ -30,6 +39,10 @@ export interface GameRules {
   typingHelp: boolean
   /** « Quatre choix » : un titre à choisir parmi quatre au lieu d'écrire, un seul essai */
   choices: boolean
+  /** « Survie » : trois vies, la partie s'arrête au dernier debout (sans équipes seulement) */
+  survival: boolean
+  /** « Le dernier choisit » le thème, tous les trois extraits */
+  lastPicks: boolean
   /** Essais par cible en règle « rapidité » : 1, 3 ou 5 */
   attempts: number
   /** Fréquence des manches spéciales (les deux règles) */
@@ -44,6 +57,8 @@ export const DEFAULT_RULES: GameRules = {
   hints: true,
   typingHelp: true,
   choices: false,
+  survival: false,
+  lastPicks: false,
   attempts: 3,
   // Éclair (8 s), à l'image (sans son) et par paliers (son haché) se demandent : personne ne
   // s'attend à les voir tomber après avoir choisi un chrono
@@ -57,6 +72,8 @@ export const CLASSIC_RULES: GameRules = {
   hints: true,
   typingHelp: true,
   choices: false,
+  survival: false,
+  lastPicks: false,
   attempts: 3,
   specials: 'never',
   variants: VARIANTS,
@@ -82,6 +99,8 @@ export function readRules(input: unknown, fallback: GameRules = CLASSIC_RULES): 
     hints: typeof raw.hints === 'boolean' ? raw.hints : fallback.hints,
     typingHelp: typeof raw.typingHelp === 'boolean' ? raw.typingHelp : fallback.typingHelp,
     choices: typeof raw.choices === 'boolean' ? raw.choices : fallback.choices,
+    survival: typeof raw.survival === 'boolean' ? raw.survival : fallback.survival,
+    lastPicks: typeof raw.lastPicks === 'boolean' ? raw.lastPicks : fallback.lastPicks,
     attempts:
       typeof raw.attempts === 'number' &&
       (ATTEMPT_CHOICES as readonly number[]).includes(raw.attempts)
@@ -108,14 +127,17 @@ export function describeGame({
   themeNames,
   timeLimitSeconds,
   totalThemes,
+  survival = false,
 }: {
   questionCount: number
   themeNames: string[]
   timeLimitSeconds: number
   /** Nombre de thèmes de la banque : tous cochés, on écrit « tous les thèmes » */
   totalThemes?: number
+  /** « Survie » : ni nombre d'extraits ni durée connus d'avance */
+  survival?: boolean
 }): string {
-  const parts = [`${questionCount} extrait${questionCount > 1 ? 's' : ''}`]
+  const parts = [survival ? 'Survie' : `${questionCount} extrait${questionCount > 1 ? 's' : ''}`]
   if (totalThemes && totalThemes > 1 && themeNames.length >= totalThemes) {
     parts.push('tous les thèmes')
   } else if (themeNames.length > 0) {
@@ -125,8 +147,13 @@ export function describeGame({
         : themeNames.join(', ')
     )
   }
-  parts.push(`environ ${estimateMinutes(questionCount, timeLimitSeconds)} min`)
+  if (!survival) parts.push(`environ ${estimateMinutes(questionCount, timeLimitSeconds)} min`)
   return parts.join(' · ')
+}
+
+/** Une équipe n'a pas de vies : « Survie » ne vaut que chacun pour soi (comme au serveur) */
+export function rulesWithTeams(rules: GameRules, teams = 0): GameRules {
+  return teams > 0 ? { ...rules, survival: false } : rules
 }
 
 /** La règle en une ligne, pour le salon et l'écran « Rejoindre » (A-06) */
@@ -135,11 +162,20 @@ export function describeRules(rules: GameRules): string {
   const oneTry = rules.choices || rules.attempts === 1
   return [
     rules.choices && 'Quatre titres au choix',
-    rules.mode === 'speed'
-      ? `Plus tu trouves vite, plus tu marques · ${oneTry ? '1 seul essai' : `${rules.attempts} essais`}`
-      : rules.choices
-        ? '1 seul essai · 1 point'
-        : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point',
+    rules.survival
+      ? `Trois vies · ${
+          oneTry
+            ? '1 seul essai'
+            : rules.mode === 'speed'
+              ? `${rules.attempts} essais`
+              : 'une réponse par extrait, modifiable jusqu’à la fin'
+        }`
+      : rules.mode === 'speed'
+        ? `Plus tu trouves vite, plus tu marques · ${oneTry ? '1 seul essai' : `${rules.attempts} essais`}`
+        : rules.choices
+          ? '1 seul essai · 1 point'
+          : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point',
+    rules.lastPicks && 'le dernier choisit le thème',
     specials && 'manches spéciales',
     rules.hints === false && 'sans indice',
   ]
@@ -163,7 +199,14 @@ export function rulesBrief(rules: GameRules): string {
       : rules.choices
         ? 'Rapidité'
         : `Rapidité, ${rules.attempts === 1 ? '1 essai' : `${rules.attempts} essais`}`
-  return [mode, rules.choices && 'quatre choix', specials && 'manches spéciales', hint]
+  return [
+    mode,
+    rules.survival && 'survie',
+    rules.choices && 'quatre choix',
+    rules.lastPicks && 'le dernier choisit',
+    specials && 'manches spéciales',
+    hint,
+  ]
     .filter(Boolean)
     .join(', ')
 }

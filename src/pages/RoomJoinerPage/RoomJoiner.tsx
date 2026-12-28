@@ -19,7 +19,7 @@ import Stage, { StageCast } from '@/components/common/Stage'
 import LobbyChat from '@/components/common/LobbyChat'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
-import { describeGame, describeRules, readRules } from '@/lib/game/rules'
+import { describeGame, describeRules, readRules, rulesWithTeams } from '@/lib/game/rules'
 
 interface RoomJoinerProps {
   roomCode: string
@@ -282,6 +282,7 @@ export default function RoomJoiner({
                 <p className={styles.summaryLine}>
                   {describeGame({
                     questionCount: settings.questionCount,
+                    survival: rulesWithTeams(readRules(settings.rules), settings.teams).survival,
                     themeNames: settings.categories.map((id) => themeNameOf(id, themeNames)),
                     totalThemes: Object.keys(themeNames).length,
                     timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
@@ -289,7 +290,9 @@ export default function RoomJoiner({
                 </p>
               ) : null}
               {settings.rules && (
-                <p className={styles.summaryRule}>{describeRules(readRules(settings.rules))}</p>
+                <p className={styles.summaryRule}>
+                  {describeRules(rulesWithTeams(readRules(settings.rules), settings.teams))}
+                </p>
               )}
             </section>
           )}

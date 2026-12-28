@@ -25,7 +25,7 @@ import StageLabels from '@/pages/GamePage/question/StageLabels'
 import { getReadyStatus } from '@/pages/GamePage/question/readyStatus'
 import { TIMING } from '@/services/gameService'
 import { getPlayerId } from '@/utils/playerId'
-import { getQuestionPlayableEnd, getQuestionStartTime } from '@/utils/timecode'
+import { getQuestionPlayableEnd, getQuestionStartTime, playSecondsOf } from '@/utils/timecode'
 import ThemeIcon from '@/components/common/ThemeIcon'
 import type { CategoryInfo } from '@/types'
 import { DEFAULT_CATEGORIES } from '@/types'
@@ -93,6 +93,8 @@ interface QuestionCardProps {
   speed?: SpeedRound
   /** Durée de la révélation annoncée par le serveur (8 s, A-05) */
   revealDurationSeconds?: number
+  /** « Le dernier choisit » : par-dessus l'extrait, le temps que le thème soit choisi */
+  interlude?: ReactNode
   /** La scène des joueurs (personnages), entre l'extrait et la réponse */
   stage?: ReactNode
 }
@@ -146,6 +148,7 @@ export default function QuestionCard({
   selfId,
   speed,
   revealDurationSeconds: serverRevealSeconds,
+  interlude,
   stage,
 }: QuestionCardProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
@@ -329,6 +332,7 @@ export default function QuestionCard({
   const speedOn = !!speed?.isSpeed
   const rules = speed?.rules ?? CLASSIC_RULES
 
+  const me = players.find((p) => p.id === currentPlayerId)
   // Manche spéciale (X-02), tirée par le serveur en règle classique
   const variant = question.variant
   const guessing = !isRevealPhase && !waitingForGo
@@ -349,13 +353,14 @@ export default function QuestionCard({
   const kept = answerWorthRef.current
   const keptWorth = kept && kept.id === question.id && userAnswer.trim() ? kept.worth : undefined
   // Valeur de la réponse (classique) : à la rapidité, les points viennent du temps
-  const worth = speedOn
-    ? undefined
-    : variant === 'flash'
-      ? 2
-      : steps
-        ? (keptWorth ?? steps.worth)
-        : undefined
+  const worth =
+    speedOn || me?.lives != null
+      ? undefined
+      : variant === 'flash' || variant === 'tempo'
+        ? 2
+        : steps
+          ? (keptWorth ?? steps.worth)
+          : undefined
   const mainLocked = speedOn && (speed!.mainTarget.found || speed!.mainTarget.attemptsLeft <= 0)
 
   // Sans souris : une lettre tapée n'importe où pendant la devinette va dans la réponse
@@ -473,6 +478,7 @@ export default function QuestionCard({
           secondsRemaining: timeRemaining,
           totalSeconds: question.timeLimit || TIMING.DEFAULT_TIME_LIMIT,
           ...(steps ? { step: steps.step } : {}),
+          tempo: variant === 'tempo',
         }
 
   const categoryId = getCategoryId(question.category)
@@ -577,6 +583,8 @@ export default function QuestionCard({
                   categoryLabel={label}
                   categoryIcon={categoryIcon}
                   variant={variant}
+                  rate={question.rate}
+                  worth={worth}
                   readyStatus={
                     readyPlayerIds
                       ? getReadyStatus(players, readyPlayerIds, selfId, mediaReady)
@@ -605,12 +613,16 @@ export default function QuestionCard({
                       autoPlay={shouldStartMedia && !waitingForGo && mediaReady}
                       showVideo={isRevealPhase}
                       restartVideo={false}
-                      timeLimit={question.timeLimit || TIMING.DEFAULT_TIME_LIMIT}
+                      timeLimit={playSecondsOf(totalSeconds, question.rate)}
+                      rate={isRevealPhase ? 1 : question.rate}
                       onVideoRestarted={() => {}}
                       // Pendant la transition, l'extrait se charge mais ne joue pas
                       // Par paliers : silence entre deux paliers
                       shouldPause={
-                        shouldPause || waitingForGo || (steps !== null && !steps.playing)
+                        shouldPause ||
+                        waitingForGo ||
+                        !!interlude ||
+                        (steps !== null && !steps.playing)
                       }
                       onMediaReady={handleMediaReady}
                       onMediaStart={() => {
@@ -647,6 +659,7 @@ export default function QuestionCard({
                 label={label}
                 detail={songType && !label.startsWith(songType) ? songType : undefined}
                 spread={veil !== undefined}
+                rate={question.rate}
                 hint={
                   question.hint && variant !== 'flash'
                     ? {
@@ -672,12 +685,21 @@ export default function QuestionCard({
               acceptedAnswers={choices ? undefined : acceptedAnswers}
               rows={revealRows}
               points={roundTotal}
+              survival={
+                me?.lives == null
+                  ? undefined
+                  : {
+                      lostLife: me.lostAt === questionNumber,
+                      out: me.lives === 0,
+                    }
+              }
               secondsRemaining={timeRemaining}
               durationSeconds={
                 serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
               }
             />
           )}
+          {interlude}
         </div>
       </div>
 
