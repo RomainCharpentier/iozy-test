@@ -10,6 +10,7 @@ import QuitGameDialog from '@/pages/GamePage/ui/QuitGameDialog'
 import GameAnnouncer from '@/pages/GamePage/ui/GameAnnouncer'
 import type { PlayerResult } from '@/pages/GamePage/ui/GameAnnouncer'
 import { useMediaMuted } from '@/hooks/useMediaMuted'
+import { inviteLinkOf } from '@/lib/game/invite'
 import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggestions'
 import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
 import { useEndOfGame } from '@/pages/GamePage/useEndOfGame'
@@ -17,7 +18,6 @@ import { useRoomControl } from '@/pages/GamePage/useRoomControl'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
 import { teamStandings as computeTeamStandings } from '@/lib/game/teams'
 import { rankPlayers } from '@/lib/game/podium'
-import { guessFieldsOf } from '@/lib/questionFields'
 import { isSurvival } from '@/lib/game/survival'
 import { ThemePickChoice } from '@/pages/GamePage/ui/ThemePick'
 import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
@@ -115,7 +115,7 @@ export default function Game({
   const [isHost, setIsHost] = useState(true)
   const [gameStarted, setGameStarted] = useState(false)
   const [showQuitConfirm, setShowQuitConfirm] = useState(false)
-  const [mediaMuted, toggleMediaMuted] = useMediaMuted()
+  const mediaMuted = useMediaMuted()
   // Questions de la partie : envoyées par le serveur (game:start, game:next, room:state)
   const [gameQuestions, setGameQuestions] = useState<Question[]>([])
   const [timeRemaining, setTimeRemaining] = useState<number>(0)
@@ -1486,10 +1486,7 @@ export default function Game({
 
   // Seul et salon fermé aux arrivées (le solo) : ni invitation ni chat
   const alone = !control.lateJoin && gamePlayers.length === 1
-  const inviteLink =
-    typeof window !== 'undefined' && roomCode && !alone
-      ? `${window.location.origin}${import.meta.env.BASE_URL}rejoindre/${roomCode}`
-      : null
+  const inviteLink = roomCode && !alone ? inviteLinkOf(roomCode) : null
 
   const myId = getPlayerId() ?? ''
   // L'hôte qui anime ne marque pas : ni score, ni résultat
@@ -1513,14 +1510,6 @@ export default function Game({
     lastAnswerRef.current || playerAnswers[myId] || (speed.isSpeed && myValidation === false)
   const playerResult: PlayerResult =
     myValidation === true ? 'correct' : answered ? 'incorrect' : 'none'
-  // Rapidité : ce que le joueur a déjà trouvé, crédité au score à la révélation (P2-9)
-  const pendingPoints =
-    speed.isSpeed && !isRevealPhase && !showScore
-      ? [
-          speed.mainTarget,
-          ...guessFieldsOf(currentQuestion).map(({ key }) => speed.fieldTarget(key)),
-        ].reduce((sum, t) => sum + (t.found ? (t.points ?? 0) : 0), 0)
-      : 0
   const myRank = showScore
     ? rankPlayers(gamePlayers.filter((p) => !p.isAnimator)).find((r) => r.player.id === myId)?.rank
     : undefined
@@ -1529,11 +1518,11 @@ export default function Game({
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className={gameStyles.gameScreen} data-testid="game-screen">
+      <div className={gameStyles.gameScreen} data-testid="game-screen">
         <h1 className={gameStyles.visuallyHidden}>
           {showScore
             ? 'Partie terminée'
-            : `Question ${shownIndex + 1}${totalQuestions === undefined ? '' : ` sur ${totalQuestions}`}`}
+            : `Extrait ${shownIndex + 1}${totalQuestions === undefined ? '' : ` sur ${totalQuestions}`}`}
         </h1>
         <GameAnnouncer
           questionKey={`${gameInstanceKeyRef.current}-${currentQuestionIndex}`}
@@ -1550,26 +1539,17 @@ export default function Game({
         />
         {!showScore && <ConnectionBanner />}
         <GameTopBar
-          currentQuestionIndex={shownIndex}
-          totalQuestions={totalQuestions}
-          timeRemaining={timeRemaining}
-          score={displayScore}
-          lives={lives}
+          roomCode={roomCode ?? ''}
+          playerCount={gamePlayers.filter((p) => p.connected !== false).length}
           inviteLink={inviteLink}
-          muted={mediaMuted}
-          // Le son sort de la télé : rien à régler ici
-          onToggleMute={control.screenConnected ? undefined : toggleMediaMuted}
           onQuit={() => setShowQuitConfirm(true)}
-          isGameEnded={showScore}
-          onPause={isHost && !control.isAnimator && !control.pause ? control.pauseGame : undefined}
-          isReveal={isRevealPhase}
-          // Ici seulement sans cadran d'écoute (P3-1). Jamais en cours de manche : la pastille
-          // ajoutait une ligne à la barre sur téléphone, et tout descendait à la révélation
-          showTimer={!themePick && (control.isAnimator || control.screenConnected)}
-          pendingPoints={pendingPoints}
-          inert={behindPause}
+          onPause={
+            isHost && !control.isAnimator && !control.pause && !showScore
+              ? control.pauseGame
+              : undefined
+          }
           chat={
-            alone || control.isAnimator || themePick?.playerId === myId
+            showScore || alone || control.isAnimator || themePick?.playerId === myId
               ? undefined
               : {
                   open: chatOpen,
@@ -1701,7 +1681,7 @@ export default function Game({
           />
         )}
 
-        {/* Sortie confirmée : room:leave puis retour à l'accueil (barre du haut et écran de fin) */}
+        {/* Sortie confirmée : room:leave puis retour à l'accueil (en-tête et écran de fin) */}
         <QuitGameDialog
           isOpen={showQuitConfirm}
           isHost={isHost}
@@ -1711,7 +1691,7 @@ export default function Game({
           onEndGame={onEndGame}
           onCancel={() => setShowQuitConfirm(false)}
         />
-      </main>
+      </div>
     </MotionConfig>
   )
 }

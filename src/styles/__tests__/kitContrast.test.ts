@@ -22,11 +22,11 @@ function moduleFiles(dir: string): string[] {
 }
 
 describe('styles IozyTest - contrastes du kit', () => {
-  const game = read('pages/GamePage/Game.module.scss')
+  const header = read('components/layout/Header.module.scss')
 
-  it('écrit les libellés de la barre du haut en encre du texte, pas accent-ink', () => {
-    const css = rule(game, '.gameInterfaceActionBtn')
-    expect(css).toContain('color: var(--text-primary);')
+  it('écrit les boutons de l’en-tête en encre du texte, pas accent-ink', () => {
+    const css = rule(header, '.iconBtn')
+    expect(css).toContain('color: var(--iozy-text-dim);')
     expect(css).not.toContain('--accent-ink')
   })
 

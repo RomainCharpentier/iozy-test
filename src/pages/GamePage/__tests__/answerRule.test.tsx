@@ -262,7 +262,7 @@ describe('Réponse en ligne', () => {
   it('guess : un room:state diffusé ne remet pas le chrono à zéro ni la saisie', () => {
     startOnlineGame()
     type('Naruto')
-    const before = screen.getByTestId('game-topbar').textContent
+    const before = screen.getByTestId('round-badge').textContent
     expect(before).toContain('0:19')
 
     server('room:state', {
@@ -272,7 +272,7 @@ describe('Réponse en ligne', () => {
       game: { questionIndex: 0, step: 'playing', durationMs: DURATION_MS, timeRemainingMs: 19000 },
     })
     // Avant tout nouveau tick du chrono : rien n'a été réinitialisé
-    expect(screen.getByTestId('game-topbar').textContent).toContain('0:19')
+    expect(screen.getByTestId('round-badge').textContent).toContain('0:19')
     expect(input().value).toBe('Naruto')
     expect(input().readOnly).toBe(false)
   })
@@ -295,7 +295,7 @@ describe('Réponse en ligne', () => {
       })
     })
     // Le temps restant du serveur, pas la durée pleine, même avant le départ de l'extrait
-    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[45]/)
+    expect(screen.getByTestId('round-badge').textContent).toMatch(/0:1[45]/)
     server('game:my-answer', { questionIndex: 0, text: 'Naruto', fields: {} })
     expect(input().value).toBe('Naruto')
 
@@ -332,13 +332,13 @@ describe('Réponse en ligne', () => {
         })
     })
     advance(8000)
-    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[12]/)
+    expect(screen.getByTestId('round-badge').textContent).toMatch(/0:1[12]/)
     // Le lecteur finit par partir : le chrono ne recule pas, le signal ne se rejoue pas
     act(() => {
       mediaProps.current.onMediaStart()
     })
     advance(1000)
-    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[01]/)
+    expect(screen.getByTestId('round-badge').textContent).toMatch(/0:1[01]/)
     // Revenu en pleine manche, il n'y a pas de départ à annoncer
     expect(soundSpies.playStart?.mock.calls.length ?? 0).toBe(how === 'sync' ? 0 : 1)
   })
@@ -381,10 +381,10 @@ describe('Réponse en ligne', () => {
       fakeSocket.serverEmit('room:state', state)
     })
     advance(5000)
-    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:1[01]/)
+    expect(screen.getByTestId('round-badge').textContent).toMatch(/0:1[01]/)
     server('game:resumed', { questionIndex: 0, remainingMs: 11000 })
     advance(2000)
-    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:0[89]/)
+    expect(screen.getByTestId('round-badge').textContent).toMatch(/0:0[89]/)
   })
 
   it('coupure avant le « go » : la réponse déjà tapée part quand même au départ', () => {
@@ -534,9 +534,8 @@ describe('Réponse en ligne', () => {
     expect(screen.getByText('Répondu')).toBeTruthy()
     server('game:answer-stored', { playerId: 'other', answered: false })
     expect(screen.queryByText('Répondu')).toBeNull()
-    expect(screen.getByText(/0 \/ 2/)).toBeTruthy()
     server('game:answer-stored', { playerId: 'parti' })
-    expect(screen.getByText(/0 \/ 2/)).toBeTruthy()
+    expect(screen.queryByText('Répondu')).toBeNull()
   })
 
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
@@ -758,7 +757,7 @@ describe('Réponse en ligne', () => {
     expect(input().value).toBe('Naruto')
     expect(input().readOnly).toBe(false)
     // Le chrono suit le serveur (~8 s, marge de sécurité incluse), pas la durée complète
-    expect(screen.getByTestId('game-topbar').textContent).toMatch(/0:0[6-8]/)
+    expect(screen.getByTestId('round-badge').textContent).toMatch(/0:0[6-8]/)
   })
 
   // Le serveur ignore toute réponse avant le départ du chrono : elle doit repartir avec lui
@@ -910,11 +909,12 @@ describe('Réponse en ligne', () => {
     server('room:rejoined')
     server('game:start', { questions: publicQuestions, questionIndex: 0, players: alive })
     server('game:go', { durationMs: DURATION_MS })
-    const bar = () => screen.getByTestId('game-topbar')
-    expect(bar().textContent).toContain('Question 1')
-    expect(bar().textContent).not.toContain('sur')
-    expect(bar().textContent).not.toContain('Score')
-    expect(bar().querySelector('[data-testid="lives"]')?.getAttribute('data-lives')).toBe('3')
+    const mine = () => screen.getAllByTestId('seat').find((seat) => seat.dataset.self)
+    const lives = () => mine()?.querySelector('[data-testid="lives"]')?.getAttribute('data-lives')
+    expect(screen.getByTestId('round-badge').textContent).toContain('Extrait 1')
+    expect(screen.getByTestId('round-badge').textContent).not.toContain('sur')
+    expect(mine()?.textContent).not.toContain('pt')
+    expect(lives()).toBe('3')
     // Sans réponse, le serveur ne juge personne : la vie est perdue quand même
     server('game:answers-validated', {
       validatedAnswers: { _validated: true },
@@ -925,7 +925,7 @@ describe('Réponse en ligne', () => {
     })
     server('game:reveal', { questionIndex: 0, durationMs: DURATION_MS, correctAnswer: 'Naruto' })
     expect(screen.getByTestId('reveal-result').textContent).toContain('Une vie en moins')
-    expect(bar().querySelector('[data-testid="lives"]')?.getAttribute('data-lives')).toBe('2')
+    expect(lives()).toBe('2')
     // Dernier debout : le serveur retire les extraits pas joués, le podium reste
     server('game:end', { players: alive })
     advance(500)
@@ -936,7 +936,7 @@ describe('Réponse en ligne', () => {
     })
     advance(500)
     expect(screen.queryByTestId('answer-status')).toBeNull()
-    expect(bar().textContent).not.toContain('Question')
+    expect(screen.queryByTestId('round-badge')).toBeNull()
   })
 
   it('le dernier choisit : trois thèmes pour lui, puis l’extrait suivant', () => {
@@ -955,7 +955,7 @@ describe('Réponse en ligne', () => {
       })
     state('autre')
     expect(screen.getByTestId('theme-pick-wait').textContent).toContain('choisit le thème')
-    expect(screen.getByTestId('game-topbar').textContent).toContain('Question 2')
+    expect(screen.getByTestId('round-badge').textContent).toContain('Extrait 2')
     state('me')
     fireEvent.click(screen.getByRole('button', { name: 'Films' }))
     expect(fakeSocket.emitted.find((e) => e.event === 'game:pick-theme')?.payload).toEqual({
@@ -971,8 +971,8 @@ describe('Réponse en ligne', () => {
       questionIndex: 1,
     })
     expect(screen.queryByTestId('theme-pick')).toBeNull()
-    expect(screen.getByTestId('game-topbar').textContent).toContain('Question 2')
-    expect(screen.getByTestId('game-topbar').textContent).toContain('Score4')
+    expect(screen.getByTestId('round-badge').textContent).toContain('Extrait 2')
+    expect(screen.getAllByTestId('seat')[0].textContent).toContain('4pts')
   })
 
   it('manche éclair avec un artiste montré : le titre affiche ses 2 points, pas 1', () => {
@@ -1002,7 +1002,7 @@ describe('Réponse en ligne', () => {
     serverReveal({}, {})
     server('game:next', { questions: publicQuestions, questionIndex: 1 })
     const intro = screen.getByTestId('question-intro')
-    expect(intro.textContent).toContain('Question 2')
+    expect(intro.textContent).toContain('Extrait 2')
     expect(intro.textContent).toContain('sur 2')
     expect(intro.textContent).toContain('Animé')
 

@@ -285,13 +285,14 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
 })
 
 describe('RoomCreator : la grande scène du salon', () => {
-  it('montre le code une seule fois, le jeu en titre et tous les joueurs', async () => {
+  it('montre le code, le jeu en titre et tous les joueurs', async () => {
     renderCreator()
     expect(await screen.findByRole('heading', { level: 1, name: /Code du salon/ })).toBeTruthy()
     expect(screen.getByRole('heading', { level: 2, name: 'Classique' })).toBeTruthy()
     expect(screen.getByRole('group', { name: '2 joueurs' }).textContent).toContain('Invité')
     expect(screen.getByLabelText(/Code du salon : A B C 1 2 3/)).toBeTruthy()
-    expect(screen.getAllByText('ABC123')).toHaveLength(1)
+    // Sur la scène et dans la pastille de l'en-tête, nulle part ailleurs
+    expect(screen.getAllByText('ABC123')).toHaveLength(2)
   })
 
   it('le QR s’affiche en grand, Échap le ferme', async () => {

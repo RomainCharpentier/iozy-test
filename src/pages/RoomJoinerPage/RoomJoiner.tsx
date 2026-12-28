@@ -18,6 +18,9 @@ import SoundCheckButton from '@/components/common/SoundCheckButton'
 import LobbyStage, { LobbyCast } from '@/components/common/LobbyStage'
 import { modeOf } from '@/lib/game/modes'
 import LobbyChat from '@/components/common/LobbyChat'
+import { HeaderSlot } from '@/components/layout/HeaderSlots'
+import RoomChip from '@/components/layout/RoomChip'
+import { inviteLinkOf } from '@/lib/game/invite'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
 import { describeGame, describeRules, readRules, rulesWithTeams } from '@/lib/game/rules'
@@ -222,6 +225,14 @@ export default function RoomJoiner({
   // là ; « Tester le son » en action principale, « Quitter » en lien discret, en bas.
   return (
     <div className={styles.page}>
+      <HeaderSlot name="room">
+        <RoomChip
+          code={roomCode}
+          count={connected}
+          inviteLink={inviteLinkOf(roomCode)}
+          onQuit={handleBack}
+        />
+      </HeaderSlot>
       <LobbyStage
         mode={modeOf(rules)}
         labelledBy="joiner-code"
@@ -304,11 +315,6 @@ export default function RoomJoiner({
         </section>
         {roomCode && <LobbyChat roomCode={roomCode} players={players} />}
       </div>
-
-      <button type="button" className={styles.leave} onClick={handleBack}>
-        <ArrowLeft size={15} aria-hidden="true" />
-        Quitter le salon
-      </button>
     </div>
   )
 }

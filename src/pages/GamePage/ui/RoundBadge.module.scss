@@ -1,0 +1,61 @@
+@use '../../../styles/breakpoints' as bp;
+
+/* Toujours aux couleurs sombres : posé sur l'extrait (`data-theme="dark"`) */
+.badge {
+  position: absolute;
+  z-index: 4;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  border-radius: var(--iozy-radius-control);
+  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
+  color: var(--iozy-text);
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  font-size: 1.25em;
+  font-weight: 800;
+}
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--tone-cyan);
+  font-weight: 800;
+
+  &[data-urgency='warning'] {
+    color: var(--iozy-warn);
+  }
+
+  &[data-urgency='danger'] {
+    color: var(--iozy-danger-text);
+  }
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  /* La place va au nom du thème, juste à côté ; le mot reste lu */
+  .word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .badge {
+    top: 0.5rem;
+    left: 0.5rem;
+    min-height: 1.875rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+}

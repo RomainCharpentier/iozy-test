@@ -20,8 +20,8 @@ import type { GameDifficulty } from '@/services/eveningService'
 import { teamsReady } from '@/lib/game/teams'
 import RoomCode from '@/pages/RoomCreatorPage/ui/RoomCode'
 import LobbyChat from '@/components/common/LobbyChat'
-import ds from '@/styles/shared/DesignSystem.module.scss'
-import { ArrowLeft } from 'lucide-react'
+import { HeaderSlot } from '@/components/layout/HeaderSlots'
+import RoomChip from '@/components/layout/RoomChip'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { settingsService } from '@/services/settingsService'
 
@@ -387,6 +387,7 @@ export default function RoomCreator({
     return null
   }
 
+  const connected = players.filter((p) => p.connected !== false).length
   // « Lancer » ne bloque jamais sur le son (UX-02) : une ligne, près des joueurs, dit qui ne
   // l'a pas testé
   const notChecked = players.filter((p) => p.connected !== false && !p.soundChecked)
@@ -397,6 +398,18 @@ export default function RoomCreator({
 
   return (
     <div className={styles.layout}>
+      <HeaderSlot name="room">
+        <RoomChip
+          code={roomCode}
+          count={connected}
+          inviteLink={shareLink}
+          confirm={connected > 1 ? 'Les autres joueurs restent dans le salon.' : undefined}
+          onQuit={() => {
+            leaveRoom()
+            onBack()
+          }}
+        />
+      </HeaderSlot>
       <RoomConfigPanel
         categories={selectedCategories}
         onCategoriesChange={handleCategoriesChange}
@@ -484,18 +497,6 @@ export default function RoomCreator({
           {!preset?.screen && <ScreenPairPanel roomCode={roomCode} />}
         </div>
       </div>
-
-      <button
-        type="button"
-        className={`${ds.btn} ${ds.btnTertiary} ${styles.leave}`}
-        onClick={() => {
-          leaveRoom()
-          onBack()
-        }}
-      >
-        <ArrowLeft size={15} aria-hidden="true" />
-        Quitter le salon
-      </button>
 
       <ConfirmDialog
         isOpen={removing !== null}

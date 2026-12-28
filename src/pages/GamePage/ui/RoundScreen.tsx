@@ -1,9 +1,9 @@
 import gameStyles from '@/pages/GamePage/Game.module.scss'
-import { Check } from 'lucide-react'
 import QuestionCard, {
   type FieldsReveal,
   type RestoredAnswer,
 } from '@/pages/GamePage/question/QuestionCard'
+import RoundBadge from '@/pages/GamePage/ui/RoundBadge'
 import Seats from '@/pages/GamePage/ui/Seats'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
 import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
@@ -116,12 +116,6 @@ export default function RoundScreen({
   const shownReveal = isRevealPhase && !themePick
   const answered = themePick ? new Set<string>() : answeredPlayers
   const found = speed?.isSpeed && !themePick ? speed.foundPlayerIds : []
-  const doneIds = speed?.isSpeed ? found : [...answered]
-  // Un absent ne compte que s'il avait déjà répondu, un joueur parti jamais
-  const counted = players.filter(
-    (p) => !p.isAnimator && (p.connected !== false || doneIds.includes(p.id))
-  )
-  const doneCount = counted.filter((p) => doneIds.includes(p.id)).length
   return (
     <>
       <QuestionCard
@@ -169,15 +163,14 @@ export default function RoundScreen({
         speed={speed}
         revealDurationSeconds={revealDurationSeconds}
         overlay={
-          !shownReveal &&
-          !themePick &&
-          !waitingForGo &&
-          counted.length > 1 && (
-            <span className={gameStyles.doneCount} aria-hidden="true">
-              <Check size={14} strokeWidth={3} />
-              {doneCount} / {counted.length}
-            </span>
-          )
+          <RoundBadge
+            // « Le dernier choisit » : on parle déjà du prochain extrait
+            number={currentQuestionIndex + (themePick ? 2 : 1)}
+            total={totalQuestions}
+            timeRemaining={timeRemaining}
+            isReveal={isRevealPhase}
+            showTimer={mediaOnScreen && !themePick}
+          />
         }
       />
 

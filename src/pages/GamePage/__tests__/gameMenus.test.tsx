@@ -30,8 +30,8 @@ vi.mock('@/utils/playerId', () => ({
   getPlayerId: () => 'me',
 }))
 
-import gameStyles from '@/pages/GamePage/Game.module.scss'
 import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
+import RoundBadge from '@/pages/GamePage/ui/RoundBadge'
 import QuitGameDialog, { getQuitConfirmMessage } from '@/pages/GamePage/ui/QuitGameDialog'
 import AnswerInput from '@/pages/GamePage/question/AnswerInput'
 import RevealResult from '@/pages/GamePage/question/RevealResult'
@@ -67,12 +67,9 @@ function TopBarWithQuit({
   return (
     <>
       <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
+        roomCode="ABC123"
+        playerCount={2}
         inviteLink={INVITE}
-        onToggleMute={() => {}}
         onQuit={() => setOpen(true)}
       />
       <QuitGameDialog
@@ -89,40 +86,29 @@ function TopBarWithQuit({
 }
 
 describe('Barre du haut', () => {
-  it('affiche Inviter, Son et Quitter en icônes, nommées par aria-label et infobulle, sans Paramètres', () => {
-    render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
-        inviteLink={INVITE}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
+  it('nomme Inviter et Quitter par aria-label et infobulle, avec le code et le nombre de joueurs', () => {
+    render(<GameTopBar roomCode="ABC123" playerCount={2} inviteLink={INVITE} onQuit={() => {}} />)
     for (const [testId, label] of [
       ['invite-button', 'inviter'],
-      ['mute-button', 'son'],
       ['quit-button', 'Quitter'],
     ]) {
       const button = screen.getByTestId(testId)
       expect(button.getAttribute('aria-label')).toContain(label)
       expect(button.getAttribute('title')).toBe(button.getAttribute('aria-label'))
     }
-    expect(screen.queryByTitle(/Paramètres/)).toBeNull()
+    expect(screen.getByTestId('room-chip').textContent).toBe('2 joueursABC123')
+  })
+
+  it('en solo : ni code ni invitation, seulement la sortie', () => {
+    render(<GameTopBar roomCode="ABC123" playerCount={1} onQuit={() => {}} />)
+    expect(screen.getAllByRole('button')).toHaveLength(1)
+    expect(screen.getByTestId('quit-button')).toBeTruthy()
   })
 
   it('chat : une pastille qui s’ouvre et compte les messages non lus', () => {
     const onToggle = vi.fn()
     const bar = (chat?: { open: boolean; unread: number; onToggle: () => void }) => (
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        onQuit={() => {}}
-        chat={chat}
-      />
+      <GameTopBar roomCode="ABC123" playerCount={2} onQuit={() => {}} chat={chat} />
     )
     const { rerender } = render(bar({ open: false, unread: 2, onToggle }))
     const button = screen.getByRole('button', { name: 'Chat, 2 non lus' })
@@ -138,97 +124,10 @@ describe('Barre du haut', () => {
     expect(screen.queryByTestId('chat-button')).toBeNull()
   })
 
-  it('menu « … » (petits écrans, UX-9) : Inviter, Pause et Quitter, libellés', () => {
-    const onQuit = vi.fn()
-    const onPause = vi.fn()
-    render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
-        inviteLink={INVITE}
-        onToggleMute={() => {}}
-        onPause={onPause}
-        onQuit={onQuit}
-      />
-    )
-    // Les boutons libellés de la barre sont cachés en CSS sous 1024 px : on lit le menu seul
-    const menu = () => within(screen.getByRole('dialog', { name: 'Plus d’actions' }))
-    fireEvent.click(screen.getByTestId('more-button'))
-    expect(menu().getByRole('button', { name: 'Inviter des joueurs' })).toBeTruthy()
-    fireEvent.click(menu().getByRole('button', { name: 'Mettre en pause' }))
-    expect(onPause).toHaveBeenCalledTimes(1)
-    fireEvent.click(screen.getByTestId('more-button'))
-    fireEvent.click(menu().getByRole('button', { name: 'Quitter la partie' }))
-    expect(onQuit).toHaveBeenCalledTimes(1)
-  })
-
-  it('le bouton Son reflète et bascule l’état muet', () => {
-    const onToggleMute = vi.fn()
-    const { rerender } = render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
-        onToggleMute={onToggleMute}
-        onQuit={() => {}}
-      />
-    )
-    const button = screen.getByTestId('mute-button')
-    expect(button.getAttribute('aria-pressed')).toBe('false')
-    expect(button.getAttribute('aria-label')).toBe('Couper le son')
-    fireEvent.click(button)
-    expect(onToggleMute).toHaveBeenCalledTimes(1)
-
-    rerender(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
-        muted
-        onToggleMute={onToggleMute}
-        onQuit={() => {}}
-      />
-    )
-    expect(screen.getByTestId('mute-button').getAttribute('aria-pressed')).toBe('true')
-    expect(screen.getByTestId('mute-button').getAttribute('aria-label')).toBe('Rétablir le son')
-  })
-
-  it('écran de fin : seulement Inviter (la sortie est sous le podium)', () => {
-    render(
-      <GameTopBar
-        currentQuestionIndex={4}
-        totalQuestions={5}
-        timeRemaining={0}
-        score={3}
-        inviteLink={INVITE}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-        isGameEnded
-      />
-    )
-    expect(screen.getByTestId('invite-button')).toBeTruthy()
-    expect(screen.queryByTestId('quit-button')).toBeNull()
-    expect(screen.queryByTestId('mute-button')).toBeNull()
-    expect(screen.getAllByRole('button')).toHaveLength(1)
-  })
-
   it('Inviter copie le lien et affiche un toast', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-    render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
-        inviteLink={INVITE}
-        onQuit={() => {}}
-      />
-    )
+    render(<GameTopBar roomCode="ABC123" playerCount={2} inviteLink={INVITE} onQuit={() => {}} />)
     await act(async () => {
       fireEvent.click(screen.getByTestId('invite-button'))
     })
@@ -240,16 +139,7 @@ describe('Barre du haut', () => {
     const writeText = vi.fn().mockRejectedValue(new Error('refus'))
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
-        inviteLink={INVITE}
-        onQuit={() => {}}
-      />
-    )
+    render(<GameTopBar roomCode="ABC123" playerCount={2} inviteLink={INVITE} onQuit={() => {}} />)
     await act(async () => {
       fireEvent.click(screen.getByTestId('invite-button'))
     })
@@ -260,124 +150,22 @@ describe('Barre du haut', () => {
     )
   })
 
-  it('chrono : couleur neutre au-delà de 10s, avertissement puis urgence en dessous', () => {
-    const { rerender, container } = render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={15}
-        score={0}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
-    const timerSection = () => container.querySelector(`.${gameStyles.gameInterfaceTimerSection}`)
-    expect(timerSection()?.className).not.toContain(gameStyles.gameInterfaceTimerSectionWarning)
-    expect(timerSection()?.className).not.toContain(gameStyles.gameInterfaceTimerSectionDanger)
-
-    rerender(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={8}
-        score={0}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
-    expect(timerSection()?.className).toContain(gameStyles.gameInterfaceTimerSectionWarning)
-    expect(timerSection()?.className).not.toContain(gameStyles.gameInterfaceTimerSectionDanger)
-
-    rerender(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={3}
-        score={0}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
-    expect(timerSection()?.className).toContain(gameStyles.gameInterfaceTimerSectionDanger)
-  })
-
-  it('chrono : neutre pendant la révélation, plus rien à faire', () => {
-    const { container } = render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={3}
-        score={0}
-        isReveal
-        onQuit={() => {}}
-      />
-    )
-    const timer = container.querySelector(`.${gameStyles.gameInterfaceTimerSection}`)
-    expect(timer?.className).not.toContain(gameStyles.gameInterfaceTimerSectionDanger)
-  })
-
-  it('rapidité : les points trouvés attendent la révélation à côté du score', () => {
-    render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={10}
-        score={0}
-        pendingPoints={109}
-        onQuit={() => {}}
-      />
-    )
-    expect(screen.getByTestId('score-pending').textContent).toBe('+109 à la révélation')
-  })
-
-  it('score : un « +N » apparaît quand le score augmente', () => {
-    const { rerender } = render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={2}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
-    expect(screen.queryByText('+1')).toBeNull()
-
-    rerender(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={3}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
-    expect(screen.getByText('+1')).toBeTruthy()
-  })
-
-  it('score : une baisse (ex: changement de question) ne déclenche pas de « +N »', () => {
-    const { rerender } = render(
-      <GameTopBar
-        currentQuestionIndex={0}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={3}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
-    rerender(
-      <GameTopBar
-        currentQuestionIndex={1}
-        totalQuestions={5}
-        timeRemaining={12}
-        score={0}
-        onToggleMute={() => {}}
-        onQuit={() => {}}
-      />
-    )
-    expect(screen.queryByText(/^\+/)).toBeNull()
+  it('chrono : couleur neutre au-delà de 10 s, avertissement puis urgence, neutre à la révélation', () => {
+    const urgency = (timeRemaining: number, isReveal = false) => {
+      const { unmount } = render(
+        <RoundBadge number={3} total={10} {...{ timeRemaining, isReveal }} showTimer />
+      )
+      const value = screen.getByTestId('round-timer').getAttribute('data-urgency')
+      expect(screen.getByTestId('round-badge').textContent).toContain('Extrait 3 sur 10')
+      unmount()
+      return value
+    }
+    expect([urgency(15), urgency(8), urgency(3), urgency(3, true)]).toEqual([
+      null,
+      'warning',
+      'danger',
+      null,
+    ])
   })
 })
 

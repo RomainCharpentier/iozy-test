@@ -1,6 +1,7 @@
 .scrim {
   position: fixed;
-  inset: 0;
+  /* L'en-tête reste libre : régler le son, quitter */
+  inset: var(--header-h, 0px) 0 0;
   z-index: var(--z-game-modal-overlay);
   display: grid;
   place-items: center;

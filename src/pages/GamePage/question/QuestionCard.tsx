@@ -97,7 +97,7 @@ interface QuestionCardProps {
   revealDurationSeconds?: number
   /** « Le dernier choisit » : par-dessus l'extrait, le temps que le thème soit choisi */
   interlude?: ReactNode
-  /** Posé sur l'extrait pendant la devinette (combien ont répondu) */
+  /** Posé sur l'extrait : où en est la partie */
   overlay?: ReactNode
 }
 
@@ -709,8 +709,8 @@ export default function QuestionCard({
               }
             />
           )}
-          {overlay}
           {interlude}
+          {overlay}
         </div>
       </div>
 

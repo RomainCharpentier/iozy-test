@@ -11,9 +11,8 @@ import RoomJoiner from '@/pages/RoomJoinerPage/RoomJoiner'
 import Game from '@/pages/GamePage/Game'
 
 /**
- * Le salon qu'on vient de quitter (bouton, retrait, autre onglet). En sortant d'une partie la
- * coquille change (AppShell), donc cette page est recréée : un état local serait perdu et la
- * page, encore sur `/salon/CODE` sans partie, renverrait vers l'invitation d'un salon disparu.
+ * Le salon qu'on vient de quitter (bouton, retrait, autre onglet) : sans lui, la page, encore
+ * sur `/salon/CODE` sans partie, renverrait vers l'invitation d'un salon disparu.
  * Oublié dès qu'une partie reprend un état.
  */
 let leftRoom: string | null = null
@@ -33,7 +32,7 @@ export default function SalonPage() {
   // Salon ouvert par un rechargement de cette adresse : l'hôte s'y raccroche au lieu
   // d'en créer un autre. Calculé une fois : `/salon/nouveau` → `/salon/K7QF2M` garde la page.
   // Revenir dans son salon (pastille de l'en-tête, fin de partie) s'y raccroche aussi.
-  const [attachCode] = useState<string | null>(() => (isNew || !code ? null : code))
+  const [attachCode, setAttachCode] = useState<string | null>(() => (isNew || !code ? null : code))
 
   // Rechargement : reconstruire le contexte depuis la reprise de l'onglet
   const resume = !gameState && code ? loadResume() : null
@@ -124,7 +123,10 @@ export default function SalonPage() {
         playerName={gameState.playerName}
         onEndGame={leave}
         // Bouton de l'hôte du moment, peut-être promu pendant la partie
-        onBackToLobby={() => updateGameState({ role: 'host', stage: 'lobby' })}
+        onBackToLobby={() => {
+          setAttachCode(roomCode)
+          updateGameState({ role: 'host', stage: 'lobby' })
+        }}
       />
     )
   }

@@ -23,12 +23,7 @@ export default function PauseOverlay({
 }) {
   const screenLost = pause.reason === 'screen-lost' && !screenConnected
   return (
-    <div
-      className={styles.scrim}
-      role="alertdialog"
-      aria-modal="true"
-      aria-labelledby="pause-title"
-    >
+    <div className={styles.scrim} role="alertdialog" aria-labelledby="pause-title">
       <div className={`iozy-verre--fort ${styles.card}`}>
         <span className={styles.icon} aria-hidden="true">
           {screenLost ? <TvMinimal size={28} /> : <Pause size={28} />}

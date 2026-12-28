@@ -64,7 +64,7 @@ export default function MediaSyncOverlay({
       >
         {questionNumber !== undefined && (
           <p className={styles.questionNumber}>
-            Question {questionNumber}
+            Extrait {questionNumber}
             {totalQuestions ? <span className={styles.total}> sur {totalQuestions}</span> : null}
           </p>
         )}

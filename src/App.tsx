@@ -17,7 +17,7 @@ import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
 import { AccountProvider } from '@/lib/account/GameAccount'
-import { useIsLightTheme } from '@/components/layout/ThemeButton'
+import { useIsLightTheme } from '@/hooks/useIsLightTheme'
 import Stage, { StageChibi } from '@/components/common/Stage'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 
@@ -80,8 +80,8 @@ function AppToaster() {
     <Toaster
       theme={light ? 'light' : 'dark'}
       position="top-right"
-      offset={{ top: 92, right: 24 }}
-      mobileOffset={{ top: 80, left: 12, right: 12 }}
+      offset={{ top: 84, right: 24 }}
+      mobileOffset={{ top: 70, left: 12, right: 12 }}
       closeButton
     />
   )
@@ -96,8 +96,7 @@ function App() {
         {/* Qui est connecté (le compte du jeu), demandé une fois avant tout : son
             pseudo est le nom de joueur, son avatar celui des parties. */}
         <AccountProvider>
-          {/* La coquille (en-tête, grille, barre au pouce) habille tout sauf la
-            partie et la porte d'entrée, qui gardent l'ancien conteneur. */}
+          {/* La coquille (en-tête, grille, barre au pouce) habille tout, sauf la télé. */}
           <AppShell>
             <ErrorBoundary>
               <Suspense

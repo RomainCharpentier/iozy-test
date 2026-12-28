@@ -4,7 +4,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { vi } from 'vitest'
-import type { ReactNode } from 'react'
 import { GameProvider, useGameState } from '@/lib/game/GameContext'
 import type { GameState } from '@/lib/game/types'
 import { saveResume } from '@/lib/game/resume'
@@ -43,24 +42,16 @@ vi.mock('@/pages/GamePage/Game', () => ({
   ),
 }))
 
-/** Comme AppShell : la partie vit hors de la coquille, donc la page est recréée en sortant */
-function Shell({ children }: { children: ReactNode }) {
-  const { gameState } = useGameState()
-  return gameState?.stage === 'game' ? <div>{children}</div> : <main>{children}</main>
-}
-
 it('« Quitter » en partie mène à l’accueil', async () => {
   saveResume('ABCDEF', 'Léa', { role: 'guest', stage: 'game' })
   render(
     <GameProvider>
       <MemoryRouter initialEntries={['/salon/ABCDEF']}>
-        <Shell>
-          <Routes>
-            <Route path="/" element={<p>Accueil</p>} />
-            <Route path="/rejoindre/:code" element={<p>Invitation</p>} />
-            <Route path="/salon/:code" element={<SalonPage />} />
-          </Routes>
-        </Shell>
+        <Routes>
+          <Route path="/" element={<p>Accueil</p>} />
+          <Route path="/rejoindre/:code" element={<p>Invitation</p>} />
+          <Route path="/salon/:code" element={<SalonPage />} />
+        </Routes>
       </MemoryRouter>
     </GameProvider>
   )
@@ -96,12 +87,10 @@ function open(state: Partial<GameState>) {
     <GameProvider>
       <Seed state={state} />
       <MemoryRouter initialEntries={['/salon/ABCDEF']}>
-        <Shell>
-          <Routes>
-            <Route path="/rejoindre/:code" element={<Navigate to="/salon/ABCDEF" replace />} />
-            <Route path="/salon/:code" element={<Opened />} />
-          </Routes>
-        </Shell>
+        <Routes>
+          <Route path="/rejoindre/:code" element={<Navigate to="/salon/ABCDEF" replace />} />
+          <Route path="/salon/:code" element={<Opened />} />
+        </Routes>
       </MemoryRouter>
     </GameProvider>
   )

@@ -65,8 +65,8 @@ export default function GameAnnouncer({
     announce(
       `question-${questionKey}`,
       totalQuestions === undefined
-        ? `Question ${questionNumber}.`
-        : `Question ${questionNumber} sur ${totalQuestions}.`
+        ? `Extrait ${questionNumber}.`
+        : `Extrait ${questionNumber} sur ${totalQuestions}.`
     )
   }, [questionKey, isGameEnded])
 

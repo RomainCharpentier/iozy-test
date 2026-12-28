@@ -2,18 +2,17 @@ import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useGameState } from '@/lib/game/GameContext'
 import { useSiteVersion } from '@/services/versionService'
-import DesktopHeader from '@/components/layout/DesktopHeader'
-import MobileHeader from '@/components/layout/MobileHeader'
+import Header from '@/components/layout/Header'
+import { HeaderSlotsProvider } from '@/components/layout/HeaderSlots'
 import TabBar from '@/components/layout/TabBar'
-import RoomReturn from '@/components/layout/RoomReturn'
 import styles from '@/components/layout/AppShell.module.scss'
 import appStyles from '@/App.module.scss'
 
-/** Trois largeurs de contenu nommées plutôt que des tests de route épars :
+/** Quatre largeurs de contenu nommées plutôt que des tests de route épars :
  *  `wide` pour l'accueil, le salon et l'éditeur (la largeur de l'en-tête),
  *  `narrow` pour les réglages (formulaire),
- *  `medium` pour tout ce qui se joue (et le Profil : la carte du joueur et ses choix). */
-type ContentWidth = 'wide' | 'medium' | 'narrow'
+ *  `game` pour la partie (elle remplit la fenêtre sous l'en-tête), `medium` pour le reste. */
+type ContentWidth = 'wide' | 'medium' | 'narrow' | 'game'
 
 function contentWidthFor(pathname: string): ContentWidth {
   // L'accueil occupe toute la largeur de l'en-tête (DA 4b)
@@ -28,9 +27,8 @@ function contentWidthFor(pathname: string): ContentWidth {
 }
 
 /**
- * La coquille : en-tête (bureau) ou en-tête compact + barre au pouce (mobile),
- * la grille de page, le pied de page. Un seul point de bascule, 1024 px, tenu
- * par le CSS de AppShell.module.scss. Le pied de chaque page porte la version en
+ * La coquille : l'en-tête, le même partout (2026-12-29), la barre au pouce sous 1024 px,
+ * la grille de page, le pied de page. Le pied de chaque page porte la version en
  * ligne (demande du propriétaire, 2026-12-22 ; elle était dans les Réglages).
  */
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -38,46 +36,46 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const { gameState } = useGameState()
   const site = useSiteVersion()
 
-  // La partie (plein écran, son propre bandeau et sa propre barre) vit HORS de la
-  // coquille, sous la même adresse que son salon (`/salon/:code`).
-  // L'écran du salon (`/ecran`, N-03) aussi : une télé n'a pas de navigation.
-  if (pathname.startsWith('/salon/') && gameState?.stage === 'game') {
-    // Toute la largeur : `.gameScreen` se borne lui-même, plus large que les pages
-    return <div className={`${appStyles.app} ${appStyles.appWide}`}>{children}</div>
-  }
+  // L'écran du salon (`/ecran`, N-03) vit hors de la coquille : une télé n'a pas de navigation.
   if (pathname === '/ecran') {
     return <div className={appStyles.app}>{children}</div>
   }
 
+  const inRoom = pathname.startsWith('/salon/')
+  const inGame = inRoom && gameState?.stage === 'game'
+
   return (
-    <div className={styles.shell}>
-      {/* Le premier arrêt de tabulation : sauter l'en-tête (P2-2) */}
-      <a href="#contenu" className={styles.skipLink}>
-        Aller au contenu
-      </a>
-      <DesktopHeader />
-      <MobileHeader />
-      <main
-        id="contenu"
-        tabIndex={-1}
-        data-width={contentWidthFor(pathname)}
-        className={styles.main}
-      >
-        {children}
-      </main>
-      <footer className={styles.footer}>
-        {/* Servie sous /test à côté d'IozyCore, l'app a la page d'accueil à la
+    <HeaderSlotsProvider>
+      <div className={styles.shell}>
+        {/* Le premier arrêt de tabulation : sauter l'en-tête (P2-2) */}
+        <a href="#contenu" className={styles.skipLink}>
+          Aller au contenu
+        </a>
+        <Header />
+        <main
+          id="contenu"
+          tabIndex={-1}
+          data-width={inGame ? 'game' : contentWidthFor(pathname)}
+          className={styles.main}
+        >
+          {children}
+        </main>
+        {!inGame && (
+          <footer className={styles.footer}>
+            {/* Servie sous /test à côté d'IozyCore, l'app a la page d'accueil à la
             racine du même site ; seule et à la racine (Vercel, dev), elle n'en a pas. */}
-        {import.meta.env.BASE_URL !== '/' && <a href="/">Toutes les apps</a>}
-        {site && (
-          <span data-testid="site-version">
-            {site.version && `v${site.version} · `}
-            {site.commit?.slice(0, 7)}
-          </span>
+            {import.meta.env.BASE_URL !== '/' && <a href="/">Toutes les apps</a>}
+            {site && (
+              <span data-testid="site-version">
+                {site.version && `v${site.version} · `}
+                {site.commit?.slice(0, 7)}
+              </span>
+            )}
+          </footer>
         )}
-      </footer>
-      <RoomReturn />
-      <TabBar />
-    </div>
+        {/* Dans un salon, le pouce trouve « Lancer » ou la réponse ; la marque ramène à l'accueil */}
+        {!inRoom && <TabBar />}
+      </div>
+    </HeaderSlotsProvider>
   )
 }

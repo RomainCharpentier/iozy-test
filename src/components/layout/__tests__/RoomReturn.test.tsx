@@ -37,5 +37,5 @@ it('ne montre rien quand le salon a disparu', async () => {
   loadRoomPreview.mockResolvedValue({ status: 'not-found' })
   await reload()
   await waitFor(() => expect(loadRoomPreview).toHaveBeenCalledWith('K7QF2M'))
-  expect(screen.queryByTestId('room-return')).toBeNull()
+  expect(screen.queryByTestId('room-chip')).toBeNull()
 })
