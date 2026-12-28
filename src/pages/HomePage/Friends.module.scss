@@ -1,4 +1,4 @@
-// La colonne de droite de l'accueil (4b) : les amis, ou la carte de l'« Invité »
+// Les amis, sur l'accueil
 .panel {
   display: flex;
   flex-direction: column;
@@ -157,67 +157,5 @@
   &:disabled {
     color: var(--iozy-text-dim);
     cursor: not-allowed;
-  }
-}
-
-/* ---- Sans compte ---- */
-.guest {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.guestHead {
-  width: 3.25rem;
-  height: 3.25rem;
-  font-size: 1.6rem;
-  background: var(--iozy-surface2);
-  overflow: hidden;
-}
-
-.guestName {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.perks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.perk {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.6rem;
-  border-radius: 999px;
-  background: var(--iozy-surface2);
-  color: var(--iozy-text-dim);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.wide {
-  justify-content: center;
-}
-
-.secondary {
-  display: grid;
-  place-items: center;
-  height: 2.625rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--iozy-line-strong);
-  color: var(--iozy-text);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-
-  &:hover {
-    background: var(--iozy-hover-surface);
   }
 }

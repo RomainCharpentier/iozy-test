@@ -3,7 +3,7 @@
  * il n'y a plus de place, « Rejoindre » passe par la page d'invitation.
  */
 import { vi, afterEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom'
 
 vi.mock('@/utils/sounds', () => ({
@@ -104,17 +104,14 @@ describe('Parties publiques', () => {
       'disabled',
       true
     )
-    expect(screen.getByText('2 salons ouverts à tous.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Rejoindre le salon de Romain' }))
     expect(await screen.findByText('invitation ABCDEF')).toBeTruthy()
   })
 
-  it('aucun salon : le dit ; serveur muet : le dit', async () => {
+  it('aucun salon, ou serveur muet : la section disparaît', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ rooms: [] }))
     renderList()
-    expect(await screen.findByText('Aucun salon ouvert')).toBeTruthy()
-    fetchMock.mockRejectedValue(new Error('réseau'))
-    fireEvent.click(screen.getByRole('button', { name: 'Actualiser la liste' }))
-    expect(await screen.findByText('La liste ne répond pas pour l’instant.')).toBeTruthy()
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled())
+    expect(screen.queryByTestId('public-rooms')).toBeNull()
   })
 })

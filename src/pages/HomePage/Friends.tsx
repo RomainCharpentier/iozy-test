@@ -1,9 +1,9 @@
 import styles from '@/pages/HomePage/Friends.module.scss'
 import { sceneRowStyles as row } from '@/components/common/SceneRow'
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Check, Gift, Lock, Star, UserPlus, Users, X } from 'lucide-react'
+import { Check, UserPlus, X } from 'lucide-react'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { soundManager } from '@/utils/sounds'
 import { useAccount } from '@/lib/account/GameAccount'
@@ -29,46 +29,10 @@ function statusOf(friend: Friend): { text: string; state: State } {
   return { text: `Dans son salon · ${n} joueur${n > 1 ? 's' : ''}`, state: 'waiting' }
 }
 
-/** Ce qu'un compte ouvre, verrouillé pour l'« Invité » */
-const PERKS = [
-  { label: 'Amis', Icon: Users },
-  { label: 'Paquets', Icon: Gift },
-  { label: 'Succès', Icon: Star },
-]
-
-/** Sans compte (accueil 4b) : l'« Invité », ce qu'un compte ouvre, créer ou se connecter */
-function GuestCard() {
-  return (
-    <section className={styles.panel} aria-labelledby="guest-title" data-testid="guest-card">
-      <div className={styles.guest}>
-        <PlayerAvatar className={styles.guestHead} look={null} />
-        <h2 id="guest-title" className={styles.guestName}>
-          Invité
-        </h2>
-      </div>
-      <ul className={styles.perks}>
-        {PERKS.map(({ label, Icon }) => (
-          <li key={label} className={styles.perk}>
-            <Icon size={15} aria-hidden="true" />
-            {label}
-            <Lock size={11} aria-label="verrouillé" />
-          </li>
-        ))}
-      </ul>
-      <Link to="/profil" className={`${row.pill} ${styles.wide}`}>
-        Créer un compte
-      </Link>
-      <Link to="/profil" className={styles.secondary}>
-        Se connecter
-      </Link>
-    </section>
-  )
-}
-
 /**
  * Les amis (accueil, avec un compte) : deux comptes qui se sont ajoutés l'un l'autre se
  * voient en jeu et se rejoignent sans lien. Relu toutes les 10 s quand l'onglet est visible.
- * Sans compte, la carte de l'« Invité » à la place.
+ * Sans compte, rien : « Connexion » est dans l'en-tête.
  */
 export default function Friends() {
   const account = useAccount()
@@ -94,7 +58,7 @@ export default function Friends() {
     }
   }, [account])
 
-  if (!account) return <GuestCard />
+  if (!account) return null
 
   const run = async (action: () => Promise<FriendsView>) => {
     setBusy(true)

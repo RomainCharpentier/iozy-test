@@ -1,40 +1,42 @@
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import MyGames from '@/pages/HomePage/MyGames'
-import type { GameType } from '@/services/prefsService'
+import styles from '@/pages/HomePage/HomePage.module.scss'
 import { useEffect, useState } from 'react'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
-import HomeMenu, { type BankSize } from '@/pages/HomePage/HomeMenu'
+import Doors from '@/pages/HomePage/Doors'
+import Replay from '@/pages/HomePage/Replay'
+import ThemeTiles from '@/pages/HomePage/ThemeTiles'
 import PublicRooms from '@/pages/HomePage/PublicRooms'
 import Friends from '@/pages/HomePage/Friends'
-import ForYou from '@/pages/HomePage/ForYou'
-import WaysToPlay from '@/pages/HomePage/WaysToPlay'
 import PlayerStrip from '@/pages/HomePage/PlayerStrip'
-import { countForCategories } from '@/services/bankService'
-import type { Category } from '@/types'
+import { countForCategories, type BankSummary } from '@/services/bankService'
+import { loadCategories } from '@/services/categoryService'
+import { DEFAULT_CATEGORIES, type Category, type CategoryInfo } from '@/types'
 import { useEnsureName } from '@/components/common/NameSheet'
 import { useGameState, type RoomPreset } from '@/lib/game/GameContext'
 import { settingsService } from '@/services/settingsService'
 import { buildQuickGame, loadQuestionBank } from '@/services/quickGameService'
 import { normalizeRoomCode } from '@/services/roomService'
-import { getFormat, type GameFormatId } from '@/lib/game/formats'
-import type { BankSummary } from '@/services/bankService'
+import { getFormat } from '@/lib/game/formats'
+import type { RecentGame } from '@/lib/game/recentGames'
 import { useAccount } from '@/lib/account/GameAccount'
 
-/**
- * L'accueil (UX-01) : le format, puis « Partie rapide » ; rejoindre par code à côté.
- * Aucune page avant lui : le nom se demande au premier geste qui en a besoin.
- */
-/** Ce qu'un type de partie règle dans le salon, en plus des thèmes, du nombre et du chrono */
-const presetOf = (t: Omit<GameType, 'categories' | 'questionCount' | 'timeLimit'>): RoomPreset => ({
-  rules: t.rules,
-  teams: t.teams,
-  hostPlays: t.hostPlays,
-  difficulty: t.difficulty,
-  isPublic: t.isPublic,
-  maxPlayers: t.maxPlayers,
-  lateJoin: t.lateJoin,
+/** Ce qu'une partie gardée règle dans le salon, en plus des thèmes, du nombre et du chrono */
+const presetOf = (g: RecentGame): RoomPreset => ({
+  solo: g.solo,
+  rules: g.rules,
+  teams: g.teams,
+  hostPlays: g.hostPlays,
+  difficulty: g.difficulty,
+  isPublic: g.isPublic,
+  maxPlayers: g.maxPlayers,
+  lateJoin: g.lateJoin,
 })
 
+/**
+ * L'accueil (2026-12-29) : trois portes (un salon, un code, seul), « Rejouer » pour l'habitué,
+ * puis les thèmes, les salons ouverts et les amis.
+ * Aucune page avant lui : le nom se demande au premier geste qui en a besoin.
+ */
 export default function HomePage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -42,13 +44,12 @@ export default function HomePage() {
   const { setGameState } = useGameState()
   const { ensureName, sheet } = useEnsureName()
   const account = useAccount()
-  // Le résumé de la banque est lu dès l'arrivée : la phrase dit combien d'extraits
-  // il y a, et le clic sur « Partie rapide » n'attend plus le réseau.
+  // Le résumé de la banque est lu dès l'arrivée : les thèmes s'affichent,
+  // et le clic sur « Créer un salon » n'attend plus le réseau.
   const [bank, setBank] = useState<BankSummary | null | undefined>(undefined)
   const [isPreparing, setIsPreparing] = useState(false)
-  const [formatId, setFormatId] = useState<GameFormatId>(
-    () => getFormat(settingsService.getSetting('gameFormat')).id
-  )
+  const [infos, setInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
+  const [format] = useState(() => getFormat(settingsService.getSetting('gameFormat')))
 
   useEffect(() => {
     document.title = 'On joue ? · IozyTest'
@@ -60,6 +61,9 @@ export default function HomePage() {
     loadQuestionBank().then((summary) => {
       if (!cancelled) setBank(summary)
     })
+    loadCategories().then((list) => {
+      if (!cancelled && list.length > 0) setInfos(list)
+    })
     return () => {
       cancelled = true
     }
@@ -70,12 +74,7 @@ export default function HomePage() {
     return <Navigate to={`/rejoindre/${normalizeRoomCode(roomParam)}`} replace />
   }
 
-  const changeFormat = (next: GameFormatId) => {
-    setFormatId(next)
-    settingsService.updateSetting('gameFormat', next)
-  }
-
-  // `themes` : un salon recommandé ; sans, toute la banque. `preset` : une façon de jouer
+  // `themes` : les seuls thèmes du salon ; sans, toute la banque. `preset` : ses réglages
   const createRoom = async (
     name: string,
     themes?: Category[],
@@ -92,7 +91,6 @@ export default function HomePage() {
         return
       }
       setBank(summary)
-      const format = getFormat(formatId)
       const setup = buildQuickGame(summary, format.questionCount)
       if (!setup) {
         toast.error('Aucun extrait dans la banque : ajoute-en dans l’éditeur.')
@@ -125,43 +123,66 @@ export default function HomePage() {
     }
   }
 
-  const bankSize: BankSize = bank === undefined ? undefined : bank === null ? null : bank.total
+  const empty = bank?.total === 0
 
   return (
-    <>
-      <HomeMenu
-        bankSize={bankSize}
-        isPreparing={isPreparing}
-        formatId={formatId}
-        onFormatChange={changeFormat}
-        onQuickGame={() => ensureName(createRoom)}
+    <div className={styles.home}>
+      <header className={styles.head}>
+        <h1 className={styles.title}>On joue ?</h1>
+        <PlayerStrip />
+      </header>
+      {(bank === null || empty) && (
+        <p className={styles.status} role="status">
+          {empty ? (
+            <>
+              La banque est vide. <Link to="/editeur">Ouvrir l’éditeur</Link>
+            </>
+          ) : (
+            'La banque d’extraits ne répond pas pour l’instant.'
+          )}
+        </p>
+      )}
+
+      <Doors
+        disabled={isPreparing || empty}
+        busy={isPreparing}
+        format={format}
+        available={bank?.total}
         look={account?.look}
-        who={<PlayerStrip />}
-        main={
-          <>
-            <PublicRooms />
-            <MyGames
-              disabled={isPreparing}
-              onPlay={({ categories, questionCount, timeLimit, ...rest }) =>
-                ensureName((name) =>
-                  createRoom(name, categories, presetOf(rest), { questionCount, timeLimit })
-                )
-              }
-            />
-            <ForYou
-              summary={bank}
-              disabled={isPreparing}
-              onPlay={(themes) => ensureName((name) => createRoom(name, themes))}
-            />
-            <WaysToPlay
-              disabled={isPreparing || !bank?.total}
-              onPlay={(preset) => ensureName((name) => createRoom(name, undefined, preset))}
-            />
-          </>
+        onCreate={() => ensureName(createRoom)}
+        onSolo={() =>
+          ensureName((name) => createRoom(name, undefined, { solo: true, lateJoin: false }))
         }
-        aside={<Friends />}
       />
+
+      <div className={styles.replay}>
+        <Replay
+          summary={bank}
+          infos={infos}
+          disabled={isPreparing || empty}
+          onPlay={(game) =>
+            ensureName((name) =>
+              createRoom(name, game.categories, presetOf(game), {
+                questionCount: game.questionCount,
+                timeLimit: game.timeLimit,
+              })
+            )
+          }
+        />
+      </div>
+
+      <ThemeTiles
+        summary={bank}
+        infos={infos}
+        disabled={isPreparing}
+        onPlay={(themes) => ensureName((name) => createRoom(name, themes))}
+      />
+
+      <div className={styles.people}>
+        <PublicRooms />
+        <Friends />
+      </div>
       {sheet}
-    </>
+    </div>
   )
 }

@@ -6,8 +6,8 @@ import { useAccount } from '@/lib/account/GameAccount'
 import { loadProgress, type AccountProgress } from '@/services/accountService'
 
 /**
- * Le joueur en haut de la scène de l'accueil : pseudo, niveau, barre d'expérience jusqu'au
- * suivant, paquets à ouvrir. Sans compte, « Invité ». Mène au Profil.
+ * Le joueur en haut de l'accueil : pseudo, niveau, barre d'expérience jusqu'au
+ * suivant, paquets à ouvrir. Mène au Profil. Sans compte, rien.
  */
 export default function PlayerStrip() {
   const account = useAccount()
@@ -24,13 +24,7 @@ export default function PlayerStrip() {
     }
   }, [account])
 
-  if (!account) {
-    return (
-      <Link to="/profil" className={styles.strip} data-testid="player-strip">
-        Invité
-      </Link>
-    )
-  }
+  if (!account) return null
 
   const level = progress?.level ?? account.level
   const ratio = progress

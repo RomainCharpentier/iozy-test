@@ -15,6 +15,7 @@ import RoomPlayersPanel from '@/pages/RoomCreatorPage/ui/RoomPlayersPanel'
 import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
 import ScreenPairPanel from '@/pages/RoomCreatorPage/ui/ScreenPairPanel'
 import SaveGameType from '@/pages/RoomCreatorPage/ui/SaveGameType'
+import { rememberGame } from '@/lib/game/recentGames'
 import { usePrefs } from '@/lib/account/usePrefs'
 import type { GameDifficulty } from '@/services/eveningService'
 import { teamsReady } from '@/lib/game/teams'
@@ -268,6 +269,20 @@ export default function RoomCreator({
     getSocket()?.emit('room:kick', { roomCode, playerId: target.id })
   }
 
+  /** Les réglages du salon, à garder pour rejouer cette partie */
+  const currentGame = () => ({
+    categories: selectedCategories,
+    questionCount: questionCount >= QUESTION_COUNT.MIN ? questionCount : QUESTION_COUNT.DEFAULT,
+    timeLimit,
+    rules,
+    teams,
+    hostPlays,
+    difficulty,
+    isPublic,
+    maxPlayers,
+    lateJoin,
+  })
+
   const resetStarting = () => setIsStartingGame(false)
 
   const handleStartGame = async () => {
@@ -310,6 +325,7 @@ export default function RoomCreator({
         socket.off('game:start', handleGameStarted)
         socket.off('error', handleError)
         setIsStartingGame(false)
+        rememberGame({ ...currentGame(), solo: preset?.solo })
         // Ne pas remettre la ref à false ici : au démontage, useRoomSocket ne doit pas
         // appeler leaveRoom(), le salon reste actif pendant la partie.
         onRoomCreated(roomCode)
@@ -455,19 +471,7 @@ export default function RoomCreator({
               <SaveGameType
                 disabled={selectedCategories.length === 0}
                 onSave={(name) => {
-                  saveGameType({
-                    name,
-                    categories: selectedCategories,
-                    questionCount: questionCount >= QUESTION_COUNT.MIN ? questionCount : 10,
-                    timeLimit,
-                    rules,
-                    teams,
-                    hostPlays,
-                    difficulty,
-                    isPublic,
-                    maxPlayers,
-                    lateJoin,
-                  })
+                  saveGameType({ name, ...currentGame() })
                   toast.success(`Enregistrée : ${name}`)
                 }}
               />

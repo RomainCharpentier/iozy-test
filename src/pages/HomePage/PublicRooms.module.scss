@@ -1,15 +1,8 @@
-// « En ce moment » : le titre, une pastille d'état, puis une ligne par salon
+// « Salons ouverts » : une ligne par salon
 .panel {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-}
-
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
 }
 
 .title {
@@ -18,55 +11,6 @@
   font-family: var(--iozy-font-display);
   font-size: 1.25rem;
   font-weight: 800;
-}
-
-.status {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--iozy-text-dim);
-}
-
-// Personne : la même pastille grise que la maquette, à côté du titre
-.status[data-empty='true'] {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--iozy-surface);
-  border: 1px solid var(--iozy-line);
-
-  &::before {
-    content: '';
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    background: var(--iozy-text-muted);
-  }
-}
-
-.refresh {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin-left: auto;
-  border: none;
-  border-radius: 0.625rem;
-  background: transparent;
-  color: var(--iozy-text-dim);
-  cursor: pointer;
-
-  &:hover {
-    background: var(--iozy-hover-surface);
-    color: var(--iozy-text);
-  }
-
-  &:focus-visible {
-    outline: 3px solid var(--accent-text);
-    outline-offset: 2px;
-  }
 }
 
 .list {
@@ -83,16 +27,4 @@
   align-items: center;
   gap: 0.3rem;
   font-variant-numeric: tabular-nums;
-}
-
-// Téléphone : le titre, la pastille et « Actualiser » tiennent sur une ligne
-@media (max-width: 420px) {
-  .header {
-    gap: 0.5rem;
-  }
-
-  .status[data-empty='true'] {
-    padding: 0.25rem 0.55rem;
-    font-size: 0.75rem;
-  }
 }

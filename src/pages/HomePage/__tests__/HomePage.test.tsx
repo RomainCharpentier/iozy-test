@@ -1,5 +1,5 @@
 /**
- * « On joue ? » (UX-01) : le format, puis la partie rapide ouvre le salon ; le nom se
+ * « On joue ? » : trois portes, « Rejouer », les thèmes ; le nom se
  * demande au premier geste qui en a besoin, jamais avant l'accueil.
  */
 import { vi, beforeEach } from 'vitest'
@@ -25,6 +25,8 @@ vi.mock('@/utils/sounds', () => ({
 
 import HomePage from '@/pages/HomePage/HomePage'
 import { GameProvider, useGameState } from '@/lib/game/GameContext'
+import { rememberGame } from '@/lib/game/recentGames'
+import { DEFAULT_RULES } from '@/lib/game/rules'
 import { settingsService } from '@/services/settingsService'
 
 const q = (id: string, category: string): Question => ({
@@ -68,27 +70,18 @@ beforeEach(() => {
   settingsService.updateSetting('username', 'Romain')
   settingsService.updateSetting('gameFormat', 'soiree')
   localStorage.removeItem('iozytest-prefs')
+  localStorage.removeItem('iozytest-recent')
   forgetPrefs()
 })
 
 describe('On joue ?', () => {
-  it('dit combien d’extraits la partie rapide tire', async () => {
-    getAll.mockResolvedValue({
-      films: Array.from({ length: 24 }, (_, i) => q(`f${i}`, 'films')),
-    })
-    renderHome()
-    expect(screen.getByRole('heading', { level: 1, name: 'On joue ?' })).toBeTruthy()
-    expect(await screen.findByText('10 extraits tirés parmi 24')).toBeTruthy()
-  })
-
-  it('Partie rapide : un clic ouvre le salon, tous thèmes, 10 extraits, le joueur en hôte', async () => {
+  it('« Créer un salon » : un clic ouvre le salon, tous thèmes, 10 extraits, le joueur en hôte', async () => {
     getAll.mockResolvedValue({
       films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
       animes: [q('a1', 'animes')],
     })
     renderHome()
-    await screen.findByText(/parmi 13/)
-    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Créer un salon/ }))
 
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.gameMode).toBe('online')
@@ -102,7 +95,7 @@ describe('On joue ?', () => {
     expect(lastState?.origin).toBe('quick')
   })
 
-  it('un salon recommandé ouvre le salon sur ce seul thème', async () => {
+  it('un thème ouvre le salon sur ce seul thème', async () => {
     getAll.mockResolvedValue({
       films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
       animes: Array.from({ length: 3 }, (_, i) => q(`a${i}`, 'animes')),
@@ -114,13 +107,50 @@ describe('On joue ?', () => {
     expect(lastState?.questionCount).toBe(3)
   })
 
-  it('une façon de jouer ouvre un salon préréglé sur toute la banque', async () => {
-    getAll.mockResolvedValue({ films: [q('f1', 'films')], animes: [q('a1', 'animes')] })
+  it('« En solo » : une partie fermée, au format retenu sur l’appareil', async () => {
+    settingsService.updateSetting('gameFormat', 'express')
+    getAll.mockResolvedValue({
+      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
+    })
     renderHome()
-    fireEvent.click(await screen.findByRole('button', { name: 'Lancer : En équipes' }))
+    expect(await screen.findByText(/^5.extraits/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Jouer en solo' }))
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
-    expect(lastState?.preset).toEqual({ teams: 2 })
-    expect([...(lastState?.categories ?? [])].sort()).toEqual(['animes', 'films'])
+    expect(lastState?.preset).toEqual({ solo: true, lateJoin: false })
+    expect(lastState?.questionCount).toBe(5)
+    expect(lastState?.timeLimit).toBe(15)
+  })
+
+  it('« Rejouer » : absent au début, puis la dernière partie avec ses réglages', async () => {
+    getAll.mockResolvedValue({
+      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
+      animes: [q('a1', 'animes')],
+    })
+    const first = renderHome()
+    await screen.findByRole('button', { name: /Jouer : Films/ })
+    expect(screen.queryByRole('heading', { name: 'Rejouer' })).toBeNull()
+    first.unmount()
+
+    const game = {
+      categories: ['films'],
+      questionCount: 8,
+      timeLimit: 15,
+      rules: { ...DEFAULT_RULES, mode: 'speed' as const },
+      solo: true,
+    }
+    rememberGame({ ...game, categories: ['films', 'animes'], solo: false })
+    rememberGame(game)
+    rememberGame(game)
+    renderHome()
+    expect(await screen.findAllByTestId('replay')).toHaveLength(2)
+    expect(await screen.findByRole('button', { name: /8 extraits · Tous les thèmes/ })).toBeTruthy()
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Rejouer : Rapidité, En solo · 8 extraits · Films' })
+    )
+    expect(await screen.findByText('Salon ouvert')).toBeTruthy()
+    expect(lastState?.categories).toEqual(['films'])
+    expect(lastState?.questionCount).toBe(8)
+    expect(lastState?.preset).toMatchObject({ solo: true, rules: { mode: 'speed' } })
   })
 
   it('une partie enregistrée rouvre le salon avec ses thèmes, son nombre, son chrono et ses règles', async () => {
@@ -146,7 +176,7 @@ describe('On joue ?', () => {
       animes: [q('a1', 'animes')],
     })
     renderHome()
-    fireEvent.click(await screen.findByRole('button', { name: 'Jouer : Ciné du dimanche' }))
+    fireEvent.click(await screen.findByRole('button', { name: /Rejouer : Ciné/ }))
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.categories).toEqual(['films'])
     expect(lastState?.questionCount).toBe(5)
@@ -155,37 +185,12 @@ describe('On joue ?', () => {
     expect(lastState?.preset?.rules?.mode).toBe('speed')
   })
 
-  it('un thème mis en préféré devient un salon « Tes thèmes »', async () => {
-    getAll.mockResolvedValue({
-      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
-      animes: Array.from({ length: 3 }, (_, i) => q(`a${i}`, 'animes')),
-    })
-    renderHome()
-    fireEvent.click(await screen.findByRole('button', { name: /Tes thèmes/ }))
-    fireEvent.click(await screen.findByRole('button', { name: /Films/, pressed: false }))
-    expect(await screen.findByTestId('foryou-mine')).toBeTruthy()
-    expect(JSON.parse(localStorage.getItem('iozytest-prefs') ?? '{}').favoriteThemes).toEqual([
-      'films',
-    ])
-  })
-
-  it('ne compte pas les extraits sans thème, que la partie ne tire jamais', async () => {
-    getAll.mockResolvedValue({
-      films: [q('f1', 'films'), q('f2', 'films')],
-      autres: [q('x', '')],
-    })
-    renderHome()
-    expect(await screen.findByText('2 extraits tirés parmi 2')).toBeTruthy()
-  })
-
-  it('banque vide : pas de partie rapide, l’éditeur est proposé', async () => {
+  it('banque vide : pas de salon à créer, l’éditeur est proposé', async () => {
     getAll.mockResolvedValue({})
     renderHome()
+    expect(await screen.findByText(/La banque est vide\./)).toBeTruthy()
     expect(
-      await screen.findByText(/La banque est vide : ajoute des extraits dans l’éditeur./)
-    ).toBeTruthy()
-    expect(
-      (screen.getByRole('button', { name: /Partie rapide/ }) as HTMLButtonElement).disabled
+      (screen.getByRole('button', { name: /Créer un salon/ }) as HTMLButtonElement).disabled
     ).toBe(true)
     expect(screen.getByRole('link', { name: 'Ouvrir l’éditeur' })).toBeTruthy()
   })
@@ -194,7 +199,7 @@ describe('On joue ?', () => {
     getAll.mockRejectedValue(new Error('réseau'))
     renderHome()
     await screen.findByText('La banque d’extraits ne répond pas pour l’instant.')
-    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Créer un salon/ }))
     await waitFor(() =>
       expect(toastError).toHaveBeenCalledWith(
         'La banque d’extraits ne répond pas. Réessaie dans un instant.'
@@ -204,28 +209,12 @@ describe('On joue ?', () => {
     expect(screen.queryByText('Salon ouvert')).toBeNull()
   })
 
-  it('format Express : 5 extraits de 15 s, retenu sur l’appareil', async () => {
-    getAll.mockResolvedValue({
-      films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
-    })
-    renderHome()
-    await screen.findByText(/parmi 12/)
-    fireEvent.click(screen.getByRole('radio', { name: /Express/ }))
-    expect(settingsService.getSetting('gameFormat')).toBe('express')
-    expect(screen.getByText('5 extraits tirés parmi 12')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
-    await screen.findByText('Salon ouvert')
-    expect(lastState?.questionCount).toBe(5)
-    expect(lastState?.timeLimit).toBe(15)
-  })
-
   it('sans nom : la feuille le demande au clic, puis le salon s’ouvre', async () => {
     settingsService.updateSetting('username', '')
     getAll.mockResolvedValue({ films: [q('f1', 'films'), q('f2', 'films')] })
     renderHome()
     // L'accueil s'affiche d'abord : aucune page avant lui
-    await screen.findByText(/parmi 2/)
-    fireEvent.click(screen.getByRole('button', { name: /Partie rapide/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Créer un salon/ }))
     const field = await screen.findByRole('textbox', { name: 'Ton nom de joueur' })
     fireEvent.change(field, { target: { value: 'Léa' } })
     fireEvent.click(screen.getByRole('button', { name: 'C’est parti' }))
@@ -234,12 +223,11 @@ describe('On joue ?', () => {
     expect(settingsService.getSetting('username')).toBe('Léa')
   })
 
-  it('fermer la feuille du nom rend le focus à « Partie rapide »', async () => {
+  it('fermer la feuille du nom rend le focus à « Créer un salon »', async () => {
     settingsService.updateSetting('username', '')
     getAll.mockResolvedValue({ films: [q('f1', 'films')] })
     renderHome()
-    await screen.findByText(/parmi 1/)
-    const quick = screen.getByRole('button', { name: /Partie rapide/ })
+    const quick = screen.getByRole('button', { name: /Créer un salon/ })
     quick.focus()
     fireEvent.click(quick)
     await screen.findByRole('textbox', { name: 'Ton nom de joueur' })
@@ -265,30 +253,12 @@ describe('On joue ?', () => {
     })
     const join = screen.getByRole('button', { name: 'Rejoindre' }) as HTMLButtonElement
     expect(join.disabled).toBe(true)
-    expect(screen.getByText('Il manque 4 lettres.')).toBeTruthy()
-  })
-
-  it('formats : un seul arrêt de tabulation, les flèches changent le choix', async () => {
-    getAll.mockResolvedValue({ films: [q('f1', 'films')] })
-    renderHome()
-    const radios = screen.getAllByRole('radio')
-    expect(radios.map((r) => r.tabIndex)).toEqual([-1, 0, -1])
-    radios[1].focus()
-    fireEvent.keyDown(screen.getByRole('radiogroup', { name: 'Format de la partie' }), {
-      key: 'ArrowRight',
-    })
-    expect(settingsService.getSetting('gameFormat')).toBe('marathon')
+    expect(screen.getByText('Encore 4 lettres')).toBeTruthy()
   })
 
   it('ancien lien d’invitation (/?room=) : la page d’invitation', async () => {
     getAll.mockResolvedValue({})
     renderHome('/?room=abc234')
     expect((await screen.findByTestId('where')).textContent).toBe('/rejoindre/ABC234')
-  })
-
-  it('n’offre pas le choix des thèmes : il se fait à la création d’une partie', async () => {
-    getAll.mockResolvedValue({ films: [q('f', 'films')] })
-    renderHome()
-    expect(screen.queryByRole('button', { name: /thèmes/i })).toBeNull()
   })
 })
