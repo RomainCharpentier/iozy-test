@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // Types pour l'API YouTube IFrame Player
 declare global {
@@ -37,7 +37,6 @@ let scriptLoaded = false
 export function useYouTubeAPI(): UseYouTubeAPIReturn {
   const [isReady, setIsReady] = useState(false)
   const [error, setError] = useState<Error | null>(null)
-  const callbackRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     // Si l'API est déjà chargée
@@ -46,25 +45,18 @@ export function useYouTubeAPI(): UseYouTubeAPIReturn {
       return
     }
 
-    // Créer un callback unique pour ce hook
+    // Appelé au chargement comme à l'échec : un lecteur monté entre-temps doit aussi l'apprendre
     const callback = () => {
-      if (window.YT && window.YT.Player) {
-        setIsReady(true)
-      }
+      if (window.YT && window.YT.Player) setIsReady(true)
+      else setError(new Error('Failed to load YouTube IFrame API'))
     }
-    callbackRef.current = callback
-
-    // Si le script est déjà chargé, on attend juste le callback
-    if (scriptLoaded) {
-      apiReadyCallbacks.add(callback)
-      return
+    apiReadyCallbacks.add(callback)
+    const cleanup = () => {
+      apiReadyCallbacks.delete(callback)
     }
 
-    // Si le script est en cours de chargement, ajouter le callback
-    if (scriptLoading) {
-      apiReadyCallbacks.add(callback)
-      return
-    }
+    // Le script est déjà là, ou en route
+    if (scriptLoaded || scriptLoading) return cleanup
 
     // Charger le script de l'API YouTube
     scriptLoading = true
@@ -74,8 +66,9 @@ export function useYouTubeAPI(): UseYouTubeAPIReturn {
     script.defer = true
 
     script.onerror = () => {
-      setError(new Error('Failed to load YouTube IFrame API'))
       scriptLoading = false
+      apiReadyCallbacks.forEach((cb) => cb())
+      apiReadyCallbacks.clear()
     }
 
     // Callback global quand l'API est prête
@@ -87,15 +80,8 @@ export function useYouTubeAPI(): UseYouTubeAPIReturn {
       apiReadyCallbacks.clear()
     }
 
-    apiReadyCallbacks.add(callback)
     document.head.appendChild(script)
-
-    return () => {
-      // Retirer le callback quand le composant est démonté
-      if (callbackRef.current) {
-        apiReadyCallbacks.delete(callbackRef.current)
-      }
-    }
+    return cleanup
   }, [])
 
   return {
