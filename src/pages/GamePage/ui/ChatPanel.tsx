@@ -13,6 +13,8 @@ interface ChatPanelProps {
   onSend: (text: string) => boolean
   /** Fermé pendant qu'on devine : sinon on souffle la réponse */
   open: boolean
+  /** En partie : le tiroir s'ouvre dans son champ. Au salon, le chat est posé dans la page */
+  drawer?: boolean
   /** Juste après un message : le bouton attend un instant */
   coolingDown?: boolean
   /** L'annonce des séries de l'extrait (« Léa : 3 d’affilée, en feu ! ») */
@@ -29,6 +31,7 @@ export default function ChatPanel({
   selfId,
   onSend,
   open,
+  drawer = false,
   coolingDown = false,
   news,
 }: ChatPanelProps) {
@@ -41,14 +44,14 @@ export default function ChatPanel({
   // doigt : le clavier du téléphone couvrirait le fil
   useEffect(() => {
     const opener = document.activeElement
-    if (window.matchMedia?.('(pointer: coarse)').matches) return
-    inputRef.current?.focus()
+    if (!drawer || window.matchMedia?.('(pointer: coarse)').matches) return
+    inputRef.current?.focus({ preventScroll: true })
     const input = inputRef.current
     return () => {
       const lost = document.activeElement === input || document.activeElement === document.body
       if (lost && opener instanceof HTMLElement) opener.focus()
     }
-  }, [])
+  }, [drawer])
 
   // Le dernier message reste en vue
   useEffect(() => {

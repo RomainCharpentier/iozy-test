@@ -213,6 +213,7 @@ export default function RoundScreen({
           onKeyDown={(event) => event.key === 'Escape' && onCloseChat?.()}
         >
           <ChatPanel
+            drawer
             messages={live.messages}
             nameOf={nameOf}
             selfId={selfId}

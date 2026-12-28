@@ -68,6 +68,15 @@ describe('Chat', () => {
     expect(screen.getByText('Le Roi Lion')).toBeTruthy()
   })
 
+  it('au salon, le chat ne prend pas le curseur ; en partie, le tiroir s’ouvre dedans', () => {
+    const props = { messages: [], nameOf, onSend: () => true, open: true }
+    const { unmount } = render(<ChatPanel {...props} />)
+    expect(document.activeElement).toBe(document.body)
+    unmount()
+    render(<ChatPanel {...props} drawer />)
+    expect(document.activeElement).toBe(screen.getByTestId('chat-input'))
+  })
+
   it('le fil montre les messages et les séries ; Entrée envoie et vide le champ', () => {
     const onSend = vi.fn(() => true)
     render(
