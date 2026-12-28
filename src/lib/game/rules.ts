@@ -61,7 +61,6 @@ export const CLASSIC_RULES: GameRules = {
 export const MAX_ATTEMPTS = 3
 /** Essais au choix de l'hôte (même liste que le serveur) */
 export const ATTEMPT_CHOICES = [1, 3, 5] as const
-export const FIELD_POINTS = 30
 /** Révélation fixe côté serveur (REVEAL_MS), transition et avance du « go » */
 export const REVEAL_SECONDS = 8
 const TRANSITION_SECONDS = 3

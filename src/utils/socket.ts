@@ -125,15 +125,6 @@ export const connectSocket = (): Socket => {
   return s
 }
 
-export const disconnectSocket = () => {
-  if (socket) {
-    socket.disconnect()
-    socket = null
-  }
-  hasConnectedOnce = false
-  currentRoomCode = null
-}
-
 /**
  * Renoue la connexion ouverte : le serveur lit le cookie du compte à la poignée de main, il
  * faut donc la refaire après une connexion ou une déconnexion. Le salon reprend tout seul.

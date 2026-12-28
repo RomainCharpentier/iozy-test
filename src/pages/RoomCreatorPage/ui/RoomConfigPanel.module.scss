@@ -132,21 +132,11 @@
   accent-color: var(--tone-violet);
 }
 
-.toggleBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
 /* Le texte d'aide sous un réglage : lisible, aligné à gauche */
 .help {
   margin: 0;
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
-}
-
-.toggleBlock .help {
-  padding-left: 1.625rem;
 }
 
 .select {

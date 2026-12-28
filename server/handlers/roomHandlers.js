@@ -29,7 +29,6 @@ import {
   isValidMaxPlayers,
   normalizeRoomCodeInput
 } from '../domain/room.js';
-import { getGameState } from '../domain/game.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { broadcastRoomState, sendError } from './emit.js';
 import { maybeStartQuestion, maybeEndGuessPhase, syncPlayerToGame } from './gameHandlers.js';

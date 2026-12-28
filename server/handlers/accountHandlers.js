@@ -75,11 +75,6 @@ export async function accountOfRequest(req) {
   }
 }
 
-/** Vrai si la requête vient d'un compte admin connecté */
-export async function isAdminRequest(req) {
-  return isAdmin(await accountOfRequest(req));
-}
-
 /** Vrai si la requête vient d'un compte qui gère la banque (éditeur ou admin) */
 export async function isEditorRequest(req) {
   return isEditor(await accountOfRequest(req));

@@ -197,38 +197,6 @@ export async function getYouTubeDuration(url: string): Promise<number | null> {
   }
 }
 
-export function getYouTubeEmbedUrl(
-  videoId: string,
-  autoplay: boolean = false,
-  showControls: boolean = false,
-  loop: boolean = false
-): string {
-  // Note: YouTube ne permet pas de désactiver les publicités via les paramètres d'embed
-  // Les publicités dépendent de la monétisation de la vidéo et sont gérées par YouTube
-  // Les bloqueurs de publicités (uBlock, AdBlock, etc.) peuvent bloquer les pubs côté client
-  const params: Record<string, string> = {
-    enablejsapi: '1',
-    origin: window.location.origin,
-    autoplay: autoplay ? '1' : '0',
-    controls: showControls ? '1' : '0',
-    rel: '0', // Ne pas afficher de vidéos suggérées à la fin
-    modestbranding: '1', // Logo YouTube minimal
-    disablekb: '1', // Désactiver le clavier
-    fs: '0', // Désactiver le plein écran
-    iv_load_policy: '3', // Masquer les annotations
-    playsinline: '1', // Lecture inline sur mobile
-  }
-
-  // Ajouter loop et playlist seulement si loop est activé
-  if (loop) {
-    params.loop = '1'
-    params.playlist = videoId // Nécessaire pour que loop fonctionne
-  }
-
-  const urlParams = new URLSearchParams(params)
-  return `https://www.youtube.com/embed/${videoId}?${urlParams.toString()}`
-}
-
 /**
  * Génère l'URL de la miniature YouTube
  * @param videoId L'ID de la vidéo YouTube
@@ -257,7 +225,9 @@ export function getYouTubeThumbnailFromUrl(url: string): string | null {
  * valeur de départ de « Image fixe » à l'import, que l'éditeur peut changer
  */
 export function looksStill(title: string): boolean {
-  return /official audio|audio only|\(audio\)|\[audio\]|lyrics?\b|paroles|visuali[sz]er/i.test(title)
+  return /official audio|audio only|\(audio\)|\[audio\]|lyrics?\b|paroles|visuali[sz]er/i.test(
+    title
+  )
 }
 
 export interface YouTubeMetadata {

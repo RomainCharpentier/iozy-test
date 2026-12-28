@@ -130,8 +130,6 @@ export const RARITY = {
   'palette:maestra:sensei': 'mythique',
   'palette:maestra:platine': 'mythique',
 };
-export const PACK_SLOTS = ['bg', 'frame', 'effect', 'palette'];
-
 /** À tout le monde dès le départ : « aucun », le Club et la palette dessinée de chaque avatar */
 export const STARTERS = new Set([
   'bg:aucun', 'bg:rose', 'frame:aucun', 'effect:aucun',

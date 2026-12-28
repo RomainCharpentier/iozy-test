@@ -9,9 +9,6 @@ import { cleanFields } from './questionFields.js';
  * { answer, hint, source } dédoublonnées.
  */
 
-/** Genres reconnus, du plus spécifique au plus général. */
-export const KINDS = ['anime', 'song', 'game', 'series', 'film', 'other'];
-
 const KIND_PATTERNS = [
   ['anime', /anim[eé]s?|manga/],
   ['song', /chanson|musique|music|song|single|tube/],

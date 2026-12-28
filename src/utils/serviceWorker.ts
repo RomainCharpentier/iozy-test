@@ -198,11 +198,3 @@ export function registerServiceWorker() {
     console.warn('[SW] Service Workers are not supported in this browser')
   }
 }
-
-export function unregisterServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.ready.then((registration) => {
-      registration.unregister()
-    })
-  }
-}

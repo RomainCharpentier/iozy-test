@@ -8,8 +8,6 @@
  */
 
 export const DIFFICULTY_LEVELS = ['mixed', 'easy', 'expert'];
-export const DEFAULT_DIFFICULTY = 'mixed';
-
 /** Sous ce nombre de joueurs, l'extrait n'est pas classé */
 export const MIN_PLAYERS_FOR_LABEL = 5;
 export const EASY_RATE = 0.6;

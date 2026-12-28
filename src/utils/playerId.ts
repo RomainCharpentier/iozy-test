@@ -41,14 +41,3 @@ export function getPlayerId(): string {
     return generateUUID()
   }
 }
-
-/**
- * Réinitialise le playerId (utile pour les tests)
- */
-export function resetPlayerId(): void {
-  try {
-    localStorage.removeItem(PLAYER_ID_KEY)
-  } catch {
-    console.warn('Impossible de réinitialiser le playerId')
-  }
-}

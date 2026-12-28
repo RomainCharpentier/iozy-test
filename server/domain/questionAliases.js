@@ -40,10 +40,3 @@ export function isValidAliases(aliases) {
   );
 }
 
-/** Copie de la question avec ses alias nettoyés ; `aliases` retiré s'il est vide */
-export function sanitizeQuestionAliases(question) {
-  if (!question || typeof question !== 'object' || !('aliases' in question)) return question;
-  const { aliases, ...rest } = question;
-  const clean = cleanAliases(aliases, question.answer);
-  return clean.length > 0 ? { ...rest, aliases: clean } : rest;
-}

@@ -38,11 +38,6 @@ export function normalizeRoomCode(code: string): string {
   return code.replace(/[\s-]/g, '').toUpperCase()
 }
 
-/** Un code plausible : 4 à 8 lettres ou chiffres */
-export function isPlausibleRoomCode(code: string): boolean {
-  return /^[A-Z0-9]{4,8}$/.test(normalizeRoomCode(code))
-}
-
 export async function loadRoomPreview(code: string): Promise<PreviewResult> {
   try {
     const preview = await roomsApi.preview(normalizeRoomCode(code))

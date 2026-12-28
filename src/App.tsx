@@ -11,7 +11,7 @@ import {
 } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { MapPinOff } from 'lucide-react'
-import { GameProvider, useGameState } from '@/lib/game/GameContext'
+import { GameProvider } from '@/lib/game/GameContext'
 import { loadResume } from '@/lib/game/resume'
 import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
@@ -33,13 +33,6 @@ const EveningPage = lazy(() => import('@/pages/EveningsPage/EveningPage'))
 const UsersPage = lazy(() => import('@/pages/UsersPage/UsersPage'))
 const AvatarLabPage = lazy(() => import('@/pages/AvatarLabPage/AvatarLabPage'))
 const SkinWorkshopPage = lazy(() => import('@/pages/SkinWorkshopPage/SkinWorkshopPage'))
-
-/** En partie, la coquille s'efface : l'écran de jeu occupe tout (phase 4 : `/salon/:code`). */
-export function useInGame(): boolean {
-  const { pathname } = useLocation()
-  const { gameState } = useGameState()
-  return pathname.startsWith('/salon/') && gameState?.stage === 'game'
-}
 
 /** Anciennes adresses (avant la phase 4), gardées un an : elles mènent au même endroit. */
 function LegacyJoinRedirect() {

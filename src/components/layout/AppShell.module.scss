@@ -52,14 +52,6 @@
   background: linear-gradient(180deg, var(--iozy-bg) 80%, transparent);
 }
 
-/* Le champ de recherche se resserre avant que la barre ne déborde. */
-.search {
-  min-width: 0;
-  width: auto;
-  flex: 1;
-  max-width: 300px;
-}
-
 /* Le thème et les réglages partagent une capsule neutre (UX-15) : une surface
    pleine, sans verre ni ombre colorée, pour ne pas se lire comme l'action
    principale (le verre prenait la teinte de la lueur rose posée derrière). */

@@ -182,20 +182,6 @@
   margin-bottom: var(--spacing-lg);
 }
 
-.sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--spacing-md);
-  gap: var(--spacing-sm);
-}
-
-.sectionHeader h3 {
-  margin: 0;
-  font-size: 1.3rem;
-  color: var(--text-color);
-}
-
 .questionsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -434,141 +420,6 @@
   font-weight: 500;
 }
 
-.modalOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modalContent {
-  background: var(--card-bg);
-  border-radius: 1.5rem;
-  padding: 2.5rem;
-  max-width: 500px;
-  width: 90%;
-  border: 2px solid var(--border-color);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-}
-
-.editorFormModal {
-  max-width: 700px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid var(--border-color);
-}
-
-.modalHeader h2 {
-  margin: 0;
-  font-size: 1.8rem;
-  color: var(--primary-color);
-}
-
-.closeButton {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  font-size: 1.5rem;
-  cursor: pointer;
-  padding: 0.5rem;
-  line-height: 1;
-  transition: color 0.3s ease;
-}
-
-.closeButton:hover {
-  color: var(--text-color);
-}
-
-.modalBody {
-  text-align: left;
-}
-
-.questionForm {
-  background: transparent;
-  padding: 0;
-  border: none;
-}
-
-.formGroup {
-  margin-bottom: 2rem;
-}
-
-.formGroup label,
-.groupTitle {
-  display: block;
-  margin-bottom: 0.75rem;
-  font-weight: 600;
-  color: var(--text-color);
-  font-size: 1rem;
-}
-
-.formGroup input {
-  width: 100%;
-  padding: 1rem;
-  border: 2px solid var(--border-color);
-  border-radius: 0.75rem;
-  font-size: 1rem;
-  background: var(--bg-color);
-  color: var(--text-color);
-}
-
-.formGroup input:focus {
-  outline: none;
-  border-color: var(--primary-color);
-}
-
-// Champs du formulaire écrits en <label>texte <input /></label> (URL, réponse, indice, début) :
-// même rendu que .formGroup, le champ passant sous son libellé
-.questionForm > label {
-  display: block;
-  margin-bottom: 2rem;
-  font-weight: 600;
-  color: var(--text-color);
-  font-size: 1rem;
-
-  input {
-    display: block;
-    width: 100%;
-    margin-top: 0.75rem;
-    padding: 1rem;
-    border: 2px solid var(--border-color);
-    border-radius: 0.75rem;
-    font-size: 1rem;
-    font-weight: 400;
-    background: var(--bg-color);
-    color: var(--text-color);
-
-    &:focus {
-      outline: none;
-      border-color: var(--primary-color);
-    }
-  }
-}
-
-.inputError {
-  border-color: var(--error-color) !important;
-  background: var(--error-alpha) !important;
-}
-
-.errorIcon {
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
 .youtubeErrorMessage {
   display: flex;
   align-items: center;
@@ -580,99 +431,6 @@
   border-radius: 0.5rem;
   color: var(--error-text);
   font-size: 0.9rem;
-}
-
-.youtubePreviewForm {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: var(--bg-tertiary);
-  border-radius: 0.5rem;
-}
-
-.youtubeHint {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.youtubeMetadataPreview {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-  align-items: flex-start;
-}
-
-/* Avec le lecteur de l'extrait : la vidéo en pleine largeur, le titre au-dessus */
-.youtubeMetadataPreview:has(> .extractPicker) {
-  flex-direction: column-reverse;
-  align-items: stretch;
-}
-
-.extractPicker {
-  width: 100%;
-}
-
-.youtubeThumbnailPreview {
-  width: 120px;
-  border-radius: 0.5rem;
-  flex-shrink: 0;
-}
-
-.youtubeTitlePreview {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-color);
-}
-
-.formActions {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-
-.submitButton {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: var(--accent-ink);
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.submitButton:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px var(--accent-alpha-4);
-}
-
-.submitButton:disabled {
-  background: var(--bg-tertiary);
-  border-color: transparent;
-  box-shadow: none;
-  color: var(--color-text-tertiary);
-  cursor: not-allowed;
-  transform: none;
-}
-
-.cancelButton {
-  padding: 0.75rem 1.5rem;
-  background: var(--card-bg);
-  color: var(--text-color);
-  border: 2px solid var(--border-color);
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.cancelButton:hover {
-  background: var(--error-color);
-  border-color: var(--error-color);
-  color: var(--error-ink);
 }
 
 .addButton {
@@ -730,10 +488,6 @@
   color: var(--error-text);
 }
 
-.spinner {
-  animation: spin 1s linear infinite;
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -780,9 +534,4 @@
     min-width: 44px;
     min-height: 44px;
   }
-}
-
-/* Propositions de réponse : collées au champ « Réponse », le rythme des champs après */
-.answerSuggestions {
-  margin: -1rem 0 2rem;
 }

@@ -3,11 +3,11 @@
  * « Effacer mon nom » (Q-09). Les pages passent par ici, jamais par `api/`.
  */
 import { ApiError } from '@/api/client'
-import { difficultyApi, eveningsApi } from '@/api/evenings'
-import type { Evening, EveningGame, EveningSummary, ExtractDifficulty } from '@/api/evenings'
+import { eveningsApi } from '@/api/evenings'
+import type { Evening, EveningGame, EveningSummary } from '@/api/evenings'
 import { getDeviceSecret } from '@/utils/deviceSecret'
 
-export type { Evening, EveningGame, EveningSummary, ExtractDifficulty }
+export type { Evening, EveningGame, EveningSummary }
 
 /** Le nom que garde une soirée après « Effacer mon nom » */
 export const ERASED_NAME = 'Invité'
@@ -111,37 +111,6 @@ export function fastestOf(
 
 export function formatSeconds(ms: number): string {
   return `${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s`
-}
-
-// ---- Difficulté des extraits (D-02), pour l'éditeur ----
-
-export async function loadDifficulty(): Promise<Record<string, ExtractDifficulty>> {
-  try {
-    return await difficultyApi.all()
-  } catch {
-    // Pas encore de chiffres, ou pas le droit : rien à montrer
-    return {}
-  }
-}
-
-const LABELS: Record<NonNullable<ExtractDifficulty['label']>, string> = {
-  facile: 'Facile',
-  moyen: 'Moyen',
-  expert: 'Expert',
-}
-
-/** « Facile · 80 % trouvé », ou null tant qu'il n'y a pas assez de parties */
-export function describeDifficulty(d: ExtractDifficulty | undefined): string | null {
-  if (!d || d.label === null) return null
-  return `${LABELS[d.label]} · ${Math.round(d.rate * 100)} % trouvé`
-}
-
-export function describeFlags(d: ExtractDifficulty | undefined): string[] {
-  return (d?.flags ?? []).map((f) =>
-    f === 'trop-facile'
-      ? 'Trop facile : tout le monde en moins de 3 s'
-      : 'Introuvable : personne en 5 parties'
-  )
 }
 
 /** Niveau de la partie, réglé dans le salon (D-02) */

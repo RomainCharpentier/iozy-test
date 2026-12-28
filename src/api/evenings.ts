@@ -70,16 +70,3 @@ export const eveningsApi = {
   eraseMyName: (deviceSecret: string): Promise<{ erased: number }> =>
     apiRequest('/api/evenings/erase', json({ deviceSecret })),
 }
-
-/** Difficulté calculée d'un extrait (D-02), pour l'éditeur */
-export interface ExtractDifficulty {
-  plays: number
-  rate: number
-  avgMs: number | null
-  label: 'facile' | 'moyen' | 'expert' | null
-  flags: ('trop-facile' | 'introuvable')[]
-}
-
-export const difficultyApi = {
-  all: (): Promise<Record<string, ExtractDifficulty>> => apiRequest('/api/bank/difficulty'),
-}

@@ -139,7 +139,6 @@ export default function Game({
   }
   const questionsRef = useRef<Question[]>([])
   const timeoutRefs = useRef<number[]>([])
-  const revealTimerStartedRef = useRef<boolean>(false) // Éviter double démarrage du timer reveal
   const mediaStartTimeRef = useRef<number | null>(null) // Timestamp quand le média commence vraiment à jouer
   const isTransitioningRef = useRef(false)
   const timerIntervalRef = useRef<number | null>(null)
@@ -272,7 +271,6 @@ export default function Game({
     mediaReadyRef.current = false
     mediaLoadedIndexRef.current = null
     setReadyPlayers(null)
-    revealTimerStartedRef.current = false
     mediaStartTimeRef.current = null
     countdownWarningPlayedRef.current = false
     countdownEndPlayedRef.current = false
@@ -429,7 +427,6 @@ export default function Game({
     }
 
     setIsRevealPhase(false)
-    revealTimerStartedRef.current = false
     countdownWarningPlayedRef.current = false
     countdownEndPlayedRef.current = false
 
@@ -438,7 +435,7 @@ export default function Game({
     setTimeRemaining(initialRemaining)
 
     // Démarrer le timer maintenant que le média joue vraiment
-    startTimerCalculation(startedAt, durationMs, now, undefined, undefined)
+    startTimerCalculation(startedAt, durationMs)
   }
 
   // Nettoyer le timer de calcul du temps restant
@@ -459,13 +456,7 @@ export default function Game({
     }
   }
 
-  const startTimerCalculation = (
-    startedAt: number,
-    durationMs: number,
-    receivedAt?: number,
-    serverTimeRemainingMs?: number,
-    serverTime?: number
-  ) => {
+  const startTimerCalculation = (startedAt: number, durationMs: number) => {
     // Éviter le double démarrage du timer
     if (phaseStartTimeRef.current !== null && gameDurationMsRef.current !== null) {
       return
@@ -477,72 +468,9 @@ export default function Game({
 
     // Réinitialiser les états au démarrage du timer
     setIsRevealPhase(false)
-    revealTimerStartedRef.current = false
 
     phaseStartTimeRef.current = startedAt
     gameDurationMsRef.current = durationMs
-
-    // Utiliser le temps restant calculé par le serveur si disponible
-    if (serverTimeRemainingMs !== undefined && serverTime !== undefined && receivedAt) {
-      const initialRemaining = serverTimeRemainingMs / 1000
-      setTimeRemaining(initialRemaining)
-      setIsRevealPhase(initialRemaining === 0)
-
-      const updateTimer = () => {
-        if (gameEndedRef.current || pausedRef.current) {
-          return
-        }
-
-        if (gameDurationMsRef.current === null) return
-
-        const clientNow = Date.now()
-
-        // Si phaseStartTimeRef est défini, on est en phase reveal
-        // Utiliser phaseStartTimeRef au lieu de isRevealPhase pour éviter les problèmes de closure
-        if (phaseStartTimeRef.current !== null) {
-          // phaseStartTimeRef.current est le timestamp client du début du chrono reveal
-          // gameDurationMsRef.current contient maintenant la durée de reveal (mise à jour dans handleRevealVideoStart ou handleGameReveal)
-          const elapsed = Math.max(0, clientNow - phaseStartTimeRef.current)
-          const revealRemaining = Math.max(0, (gameDurationMsRef.current - elapsed) / 1000)
-
-          setTimeRemaining(revealRemaining)
-          setIsRevealPhase(true)
-
-          // Si le reveal est terminé, le serveur devrait envoyer game:next
-          // Mais on peut aussi vérifier ici pour être sûr
-          if (revealRemaining <= 0.1) {
-            // Le reveal est terminé, mais on attend le serveur pour passer à la question suivante
-            setTimeRemaining(0)
-            setIsRevealPhase(true)
-          }
-          return
-        }
-
-        // Phase guess : utiliser le temps restant du serveur
-        // Vérifier que receivedAt est défini avant de l'utiliser
-        if (receivedAt !== undefined && serverTimeRemainingMs !== undefined) {
-          const elapsedSinceReceive = clientNow - receivedAt
-          const remaining = Math.max(0, (serverTimeRemainingMs - elapsedSinceReceive) / 1000)
-          setTimeRemaining(remaining)
-          setIsRevealPhase(remaining === 0)
-        } else {
-          // Si receivedAt n'est pas défini, on ne peut pas calculer le temps restant
-          // Cela ne devrait pas arriver en mode multijoueur, mais on gère le cas
-          console.warn('[Game] updateTimer: receivedAt or serverTimeRemainingMs is undefined', {
-            receivedAt,
-            serverTimeRemainingMs,
-          })
-        }
-      }
-
-      updateTimer()
-      timerTickRef.current = updateTimer
-      // Ne démarrer le timer que s'il n'est pas déjà en cours
-      if (timerIntervalRef.current === null) {
-        timerIntervalRef.current = window.setInterval(updateTimer, 100)
-      }
-      return
-    }
 
     // Calculer depuis startedAt (chrono lancé par le média, ou repli du « go »)
     const updateTimer = () => {
@@ -652,7 +580,6 @@ export default function Game({
       clearTimerInterval()
       setIsRevealPhase(false)
       setTimeRemaining(0) // Reste à 0 jusqu'à ce que le média démarre
-      revealTimerStartedRef.current = false
       mediaStartTimeRef.current = null
       // Réinitialiser les refs du timer pour éviter les valeurs résiduelles
       revealStartTimeRef.current = null
@@ -943,7 +870,6 @@ export default function Game({
 
       // Réinitialiser les états - le timer sera démarré dans handleMediaStart
       setIsRevealPhase(false)
-      revealTimerStartedRef.current = false
       mediaStartTimeRef.current = null
       setTimeRemaining(0)
 

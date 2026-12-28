@@ -4,7 +4,7 @@ Refaite le 2026-12-22 : la revue d'octobre 2026 était presque entièrement corr
 
 ## Fragile
 
-- **`Game.tsx`** (~1 670 lignes) porte tout le déroulement côté client, et son effet socket lit des états figés (passer par des refs).
+- **`Game.tsx`** (~1670 lignes) porte tout le déroulement côté client, et son effet socket lit des états figés (passer par des refs).
 - **Pas de contrat d'événements** partagé entre client et serveur : `server/events.test.mjs` vérifie que chaque nom émis est écouté en face, mais un champ changé d'un seul côté ne casse aucun check.
 - **Salons en mémoire** : un redémarrage coupe les parties, et une seule instance est possible.
 

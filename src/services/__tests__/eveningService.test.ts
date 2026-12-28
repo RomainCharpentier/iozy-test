@@ -1,9 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   checkEveningTitle,
-  describeDifficulty,
   describeEveningSize,
-  describeFlags,
   describeSource,
   extractHighlights,
   fastestOf,
@@ -56,26 +54,5 @@ describe('les soirées (N-02)', () => {
     expect(nobody.map((e) => e.answer)).toEqual(['Bleach'])
     expect(everybody.map((e) => e.answer)).toEqual(['Naruto'])
     expect(fastestOf(game)).toEqual({ participant: 'b', ms: 1800, answer: 'Titanic' })
-  })
-})
-
-describe('la difficulté des extraits (D-02)', () => {
-  it('ne dit rien sans assez de parties', () => {
-    expect(describeDifficulty(undefined)).toBeNull()
-    expect(
-      describeDifficulty({ plays: 1, rate: 1, avgMs: null, label: null, flags: [] })
-    ).toBeNull()
-  })
-
-  it('dit le niveau et le taux, et les signalements', () => {
-    const d = {
-      plays: 6,
-      rate: 0.333,
-      avgMs: 9000,
-      label: 'expert' as const,
-      flags: ['introuvable' as const],
-    }
-    expect(describeDifficulty(d)).toBe('Expert · 33 % trouvé')
-    expect(describeFlags(d)[0]).toMatch(/Introuvable/)
   })
 })

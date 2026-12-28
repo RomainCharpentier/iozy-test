@@ -242,12 +242,6 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
   return { ok: true, correct, ...targetView(target, max) };
 }
 
-/** Joueurs qui ont trouvé le titre de la question en cours (public : « Léa a trouvé ») */
-export function foundPlayerIds(room) {
-  const guesses = room?.game?.guesses || {};
-  return Object.keys(guesses).filter(id => guesses[id].main.found);
-}
-
 /**
  * Tous les joueurs connectés en ont fini avec la question : titre et champs trouvés,
  * ou plus d'essai. La manche peut alors s'arrêter sans attendre la fin du chrono.

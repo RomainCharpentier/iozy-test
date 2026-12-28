@@ -36,10 +36,3 @@ export function setCachedMetadata(url: string, metadata: YouTubeMetadata): void 
     timestamp: Date.now(),
   })
 }
-
-/**
- * Vide le cache
- */
-export function clearCache(): void {
-  cache.clear()
-}
