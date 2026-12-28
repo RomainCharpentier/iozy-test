@@ -115,6 +115,24 @@ test('déconnecté de son compte, le joueur revient au salon sans lui : plus de 
   assert.strictEqual(player.accountKey, undefined)
 })
 
+test('compte lu en retard pour un ancien onglet : il ne revient pas sur le joueur repris sans compte', async () => {
+  const release = []
+  setAccountLookup(cookie => cookie.includes('compte=1') ? new Promise(resolve => release.push(() => resolve({ id: 'u-lent' }))) : null)
+  try {
+    const before = await server.connect({ extraHeaders: { cookie: 'compte=1' } })
+    before.emit('room:create', { playerId: 'id-Lou', playerName: 'Lou', categories: ['pop'] })
+    const { roomCode, sessionToken } = await before.waitFor('room:created')
+    const after = await server.connect({ extraHeaders: { cookie: 'autre=1' } })
+    after.emit('room:rejoin', { roomCode, playerId: 'id-Lou', sessionToken })
+    await after.waitFor('room:rejoined')
+    release.forEach(finish => finish())
+    await sleep(20)
+    assert.strictEqual(server.roomRepository.get(roomCode).players[0].accountId, undefined)
+  } finally {
+    setAccountLookup(null)
+  }
+})
+
 describe('Personnage d’un invité', () => {
   test('sans compte : aucun personnage diffusé (avatar « Invité »), même s’il en envoie un', async () => {
     const host = await server.connect()

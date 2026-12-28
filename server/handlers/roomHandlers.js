@@ -181,6 +181,8 @@ export function setupRoomHandlers(socket, io) {
         const room = roomRepository.get(identity.bound.roomCode);
         const player = room && findPlayer(room, identity.bound.playerId);
         if (!player) return;
+        // Repris entre-temps par un autre onglet : c'est le compte de celui-là qui compte
+        if (player.socketId && player.socketId !== socket.id) return;
         const before = JSON.stringify([player.avatar, player.look, player.level]);
         // Personnage à débloquer demandé : le sien s'il l'a, sinon celui du compte
         const requested = identity.bound.requestedAvatar;
