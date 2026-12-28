@@ -271,6 +271,19 @@ export default function AnswerInput({
   const nothingToAdd =
     suggestions.length === 1 && normalizeAnswer(suggestions[0]) === normalizeAnswer(value)
   const shouldOpen = open && suggestions.length > 0 && !nothingToAdd && !isReveal && !disabled
+
+  // Téléphone, clavier ouvert : la liste s'ouvre dessous. La page remonte juste assez pour la
+  // montrer, sans porter le champ plus haut que 45 % de la place : le cadran reste au-dessus.
+  useEffect(() => {
+    const list = contentRef.current
+    const view = window.visualViewport
+    if (!shouldOpen || !list?.parentElement || !view) return
+    const hidden = list.getBoundingClientRect().bottom + 8 - (view.offsetTop + view.height)
+    const room =
+      list.parentElement.getBoundingClientRect().top - view.offsetTop - view.height * 0.45
+    const by = Math.min(hidden, room)
+    if (by > 0) window.scrollBy({ top: by, behavior: 'smooth' })
+  }, [shouldOpen, suggestions.length])
   const status = guessStatus({ attempts, saveStatus, missed, listOpen: shouldOpen })
   // « Proposer » (règle rapidité) : visible tant qu'on peut encore essayer
   const showPropose = !!attempts && !isReveal && !found && !out
@@ -471,7 +484,10 @@ export default function AnswerInput({
                     aria-selected={index === selectedIndex}
                     className={`${styles.suggestion} ${index === selectedIndex ? styles.suggestionActive : ''}`}
                     onClick={() => chooseSuggestion(suggestion)}
-                    onMouseEnter={() => setSelectedIndex(index)}
+                    // La liste s'ouvre parfois sous une souris immobile : elle n'a rien choisi
+                    onMouseMove={(e) => {
+                      if (e.movementX || e.movementY) setSelectedIndex(index)
+                    }}
                     onMouseDown={(e) => {
                       // Garder le focus dans le champ
                       e.preventDefault()
