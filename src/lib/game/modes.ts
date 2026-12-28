@@ -1,0 +1,61 @@
+import { VARIANTS, type GameRules } from './rules'
+
+/** Les cinq jeux du salon : des raccourcis vers les règles, rien que le serveur ne connaisse */
+export type GameModeId = 'classic' | 'speed' | 'survival' | 'choices' | 'frenzy'
+
+export interface GameModeInfo {
+  id: GameModeId
+  name: string
+  /** Décor peint de sa carte et de la scène */
+  decor: string
+  /** Le personnage qui le représente : avatar et tenue */
+  chibi: { avatar: string; outfit: string }
+}
+
+export const GAME_MODES: GameModeInfo[] = [
+  {
+    id: 'classic',
+    name: 'Classique',
+    decor: 'violet',
+    chibi: { avatar: 'groove', outfit: 'street' },
+  },
+  { id: 'speed', name: 'Rapidité', decor: 'cyan', chibi: { avatar: 'pulsar', outfit: 'ninja' } },
+  {
+    id: 'survival',
+    name: 'Survie',
+    decor: 'aurore',
+    chibi: { avatar: 'orbit-7', outfit: 'mecha' },
+  },
+  {
+    id: 'choices',
+    name: 'Quatre choix',
+    decor: 'ambre',
+    chibi: { avatar: 'miso', outfit: 'detective' },
+  },
+  { id: 'frenzy', name: 'Folie', decor: 'rose', chibi: { avatar: 'riff', outfit: 'glam' } },
+]
+
+/** Le jeu que ces règles décrivent ; `rules` déjà passées par `rulesWithTeams` */
+export function modeOf(rules: GameRules): GameModeInfo {
+  const id: GameModeId = rules.survival
+    ? 'survival'
+    : rules.choices
+      ? 'choices'
+      : rules.specials === 'often' && rules.variants.length > 0
+        ? 'frenzy'
+        : rules.mode
+  return GAME_MODES.find((mode) => mode.id === id) ?? GAME_MODES[0]
+}
+
+/** Passer à un jeu : ce qui le définit change, le reste (indice, aide, essais, « Le dernier
+ *  choisit ») garde le choix de l'hôte */
+export function withMode(rules: GameRules, id: GameModeId): GameRules {
+  return {
+    ...rules,
+    mode: id === 'speed' ? 'speed' : 'classic',
+    survival: id === 'survival',
+    choices: id === 'choices',
+    specials: id === 'frenzy' ? 'often' : 'never',
+    variants: id === 'frenzy' ? VARIANTS : rules.variants,
+  }
+}

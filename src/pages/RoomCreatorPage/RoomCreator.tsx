@@ -18,11 +18,10 @@ import SaveGameType from '@/pages/RoomCreatorPage/ui/SaveGameType'
 import { usePrefs } from '@/lib/account/usePrefs'
 import type { GameDifficulty } from '@/services/eveningService'
 import { teamsReady } from '@/lib/game/teams'
-import RoomInvitePanel from '@/pages/RoomCreatorPage/ui/RoomInvitePanel'
+import RoomCode from '@/pages/RoomCreatorPage/ui/RoomCode'
 import LobbyChat from '@/components/common/LobbyChat'
-import Stage, { StageCast } from '@/components/common/Stage'
-import { sceneRowStyles as row } from '@/components/common/SceneRow'
-import { Check, Copy } from 'lucide-react'
+import ds from '@/styles/shared/DesignSystem.module.scss'
+import { ArrowLeft } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { settingsService } from '@/services/settingsService'
 
@@ -51,8 +50,8 @@ interface RoomCreatorProps {
 }
 
 /**
- * Le salon de l'hôte (UX-02), en trois colonnes dans l'ordre du temps : inviter
- * (code, QR, lien), les joueurs (son, retrait), la partie (réglages, « Lancer »).
+ * Le salon de l'hôte (grande scène, 2026-12-28) : la scène du jeu choisi (code, joueurs,
+ * réglages, « Lancer »), les thèmes, puis les joueurs (son, équipes, retrait) et le chat.
  */
 export default function RoomCreator({
   categories,
@@ -396,41 +395,73 @@ export default function RoomCreator({
       ? `${notChecked.map((p) => p.name).join(', ')} n’${notChecked.length > 1 ? 'ont' : 'a'} pas testé le son.`
       : null
 
-  const host = players.find((p: Player) => p.isHost)
-  const count = players.length
-
   return (
     <div className={styles.layout}>
-      {/* Le code ne s'écrit qu'une fois, sur la scène (UX-19) */}
-      <Stage
-        bg={host?.look?.bg}
-        figure={<StageCast looks={players} />}
-        labelledBy="room-code"
-        className={styles.stage}
-      >
-        <div className={styles.stageTop}>
-          <p className={styles.kicker}>
-            Ton salon · {count} joueur{count > 1 ? 's' : ''}
-          </p>
-          <h1
-            id="room-code"
-            className={styles.code}
-            aria-label={`Code du salon : ${roomCode.split('').join(' ')}`}
-          >
-            {roomCode}
-          </h1>
-        </div>
-        <div className={styles.stageActions}>
-          <button type="button" className={row.pill} onClick={handleCopyLink}>
-            {copied ? (
-              <Check size={16} aria-hidden="true" />
-            ) : (
-              <Copy size={16} aria-hidden="true" />
-            )}
-            {copied ? 'Lien copié' : 'Copier le lien'}
-          </button>
-        </div>
-      </Stage>
+      <RoomConfigPanel
+        categories={selectedCategories}
+        onCategoriesChange={handleCategoriesChange}
+        timeLimit={timeLimit}
+        questionCount={questionCount >= QUESTION_COUNT.MIN ? questionCount : 0}
+        availableQuestionsCount={Math.max(0, availableQuestionsCount || 0)}
+        onTimeLimitChange={setTimeLimit}
+        onQuestionCountChange={setQuestionCount}
+        onStartGame={handleStartGame}
+        canStart={
+          selectedCategories.length > 0 &&
+          !!currentPlayerName &&
+          players.length > 0 &&
+          (hostPlays || players.some((p) => !p.isHost)) &&
+          teamsReady(players, teams) &&
+          availableQuestionsCount > 0
+        }
+        startError={getStartError()}
+        isStarting={isStartingGame}
+        rules={rules}
+        onRulesChange={setRules}
+        hostPlays={hostPlays}
+        onHostPlaysChange={setHostPlays}
+        difficulty={difficulty}
+        onDifficultyChange={setDifficulty}
+        teams={teams}
+        onTeamsChange={setTeams}
+        isPublic={isPublic}
+        onPublicChange={setIsPublic}
+        maxPlayers={maxPlayers}
+        onMaxPlayersChange={setMaxPlayers}
+        lateJoin={lateJoin}
+        onLateJoinChange={setLateJoin}
+        players={players}
+        stageTop={
+          <RoomCode
+            roomCode={roomCode}
+            shareLink={shareLink}
+            copied={copied}
+            onCopy={handleCopyLink}
+            showLink={showLink}
+            action={
+              <SaveGameType
+                disabled={selectedCategories.length === 0}
+                onSave={(name) => {
+                  saveGameType({
+                    name,
+                    categories: selectedCategories,
+                    questionCount: questionCount >= QUESTION_COUNT.MIN ? questionCount : 10,
+                    timeLimit,
+                    rules,
+                    teams,
+                    hostPlays,
+                    difficulty,
+                    isPublic,
+                    maxPlayers,
+                    lateJoin,
+                  })
+                  toast.success(`Enregistrée : ${name}`)
+                }}
+              />
+            }
+          />
+        }
+      />
 
       <div className={styles.columns}>
         <RoomPlayersPanel
@@ -445,82 +476,26 @@ export default function RoomCreator({
           soundNote={soundNote}
         />
 
-        <RoomConfigPanel
-          categories={selectedCategories}
-          onCategoriesChange={handleCategoriesChange}
-          timeLimit={timeLimit}
-          questionCount={questionCount >= QUESTION_COUNT.MIN ? questionCount : 0}
-          availableQuestionsCount={Math.max(0, availableQuestionsCount || 0)}
-          onTimeLimitChange={setTimeLimit}
-          onQuestionCountChange={setQuestionCount}
-          onStartGame={handleStartGame}
-          onBack={() => {
-            leaveRoom()
-            onBack()
-          }}
-          canStart={
-            selectedCategories.length > 0 &&
-            !!currentPlayerName &&
-            players.length > 0 &&
-            (hostPlays || players.some((p) => !p.isHost)) &&
-            teamsReady(players, teams) &&
-            availableQuestionsCount > 0
-          }
-          startError={getStartError()}
-          isStarting={isStartingGame}
-          rules={rules}
-          onRulesChange={setRules}
-          hostPlays={hostPlays}
-          onHostPlaysChange={setHostPlays}
-          difficulty={difficulty}
-          onDifficultyChange={setDifficulty}
-          teams={teams}
-          onTeamsChange={setTeams}
-          isPublic={isPublic}
-          onPublicChange={setIsPublic}
-          maxPlayers={maxPlayers}
-          onMaxPlayersChange={setMaxPlayers}
-          lateJoin={lateJoin}
-          onLateJoinChange={setLateJoin}
-          players={players}
-          headerAction={
-            <SaveGameType
-              disabled={selectedCategories.length === 0}
-              onSave={(name) => {
-                saveGameType({
-                  name,
-                  categories: selectedCategories,
-                  questionCount: questionCount >= QUESTION_COUNT.MIN ? questionCount : 10,
-                  timeLimit,
-                  rules,
-                  teams,
-                  hostPlays,
-                  difficulty,
-                  isPublic,
-                  maxPlayers,
-                  lateJoin,
-                })
-                toast.success(`Enregistrée : ${name}`)
-              }}
-            />
-          }
-        />
-
-        <RoomInvitePanel
-          roomCode={roomCode}
-          shareLink={shareLink}
-          showLink={showLink}
-          extra={
-            <>
-              {/* Venu de « Sur la télé » : la télé d'abord, le reste ensuite */}
-              {preset?.screen && <ScreenPairPanel roomCode={roomCode} defaultOpen />}
-              {inviteExtra?.(roomCode)}
-              <LobbyChat roomCode={roomCode} players={players} />
-              {!preset?.screen && <ScreenPairPanel roomCode={roomCode} />}
-            </>
-          }
-        />
+        <div className={styles.side}>
+          {/* Venu de « Sur la télé » : la télé d'abord, le reste ensuite */}
+          {preset?.screen && <ScreenPairPanel roomCode={roomCode} defaultOpen />}
+          {inviteExtra?.(roomCode)}
+          <LobbyChat roomCode={roomCode} players={players} />
+          {!preset?.screen && <ScreenPairPanel roomCode={roomCode} />}
+        </div>
       </div>
+
+      <button
+        type="button"
+        className={`${ds.btn} ${ds.btnTertiary} ${styles.leave}`}
+        onClick={() => {
+          leaveRoom()
+          onBack()
+        }}
+      >
+        <ArrowLeft size={15} aria-hidden="true" />
+        Quitter le salon
+      </button>
 
       <ConfirmDialog
         isOpen={removing !== null}

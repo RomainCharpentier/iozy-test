@@ -3,6 +3,12 @@
   flex-direction: column;
   gap: 1.25rem;
   border-radius: var(--radius-xl);
+
+  /* Vingt joueurs tiennent sans faire défiler la page */
+  > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
 }
 
 .field {

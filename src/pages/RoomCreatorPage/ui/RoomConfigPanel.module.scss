@@ -1,14 +1,4 @@
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  border-radius: var(--radius-xl);
-}
-
-/* Au clavier, ce qui prend le focus ne reste pas sous la barre « Lancer la partie » */
-.panel :where(button, input, select) {
-  scroll-margin-bottom: 9rem;
-}
+@use '../../../styles/breakpoints' as bp;
 
 .section {
   display: flex;
@@ -19,25 +9,6 @@
 .label {
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
-}
-
-.summary {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-md);
-  background: var(--bg-tertiary);
-}
-
-.summaryLine {
-  margin: 0;
-  font-size: var(--font-size-sm);
-}
-
-.summaryLine {
-  font-weight: 700;
-  color: var(--text-primary);
 }
 
 .segmented {
@@ -156,75 +127,20 @@
   min-width: 9rem;
 }
 
-/* « Modifier les règles » : le repli des réglages moins fréquents */
-/* « Règles » : une ligne qui dit les réglages en cours, et les déplie */
-.moreToggle {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background: none;
-  text-align: left;
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 3px solid var(--accent-text);
-    outline-offset: 2px;
-    border-radius: var(--radius-md);
-  }
-}
-
-.moreValue {
-  min-width: 0;
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.rule {
-  white-space: nowrap;
-
-  @media (max-width: 18rem) {
-    white-space: normal;
-  }
-
-  @media (max-width: 22.5rem) {
-    font-size: 0.8125rem;
-  }
-}
-
-.moreIcon {
-  flex-shrink: 0;
-}
-
-.moreChevron {
-  flex-shrink: 0;
-  margin-left: auto;
-  transition: transform 0.18s ease;
-
-  .moreToggle[aria-expanded='true'] & {
-    transform: rotate(180deg);
-  }
-}
-
+/* Les réglages, dépliés sous la scène, en colonnes */
 .more {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  columns: 19rem;
+  column-gap: 2rem;
+  scroll-margin-block: 6rem 9rem;
 }
 
 .group {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--iozy-line);
+  min-width: 0;
+  padding-bottom: 1.5rem;
+  break-inside: avoid;
 }
 
 .groupTitle {
@@ -246,17 +162,6 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
-}
-
-.linkButton {
-  padding: 0;
-  border: none;
-  background: none;
-  font: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  color: var(--accent-text);
-  cursor: pointer;
 }
 
 /* Un thème à cocher : neutre, coché = surface 2, bordure forte et coche. */
@@ -312,35 +217,6 @@
   color: var(--iozy-surface);
 }
 
-/* Un thème qui a des sous-thèmes : sa pastille et son chevron se touchent */
-.themeItem {
-  display: inline-flex;
-}
-
-.themeWithSubs {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.subToggle {
-  margin-left: -1px;
-  padding: 0 0.625rem;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.subToggle svg {
-  transition: transform 0.18s ease;
-}
-
-.subChevronOpen {
-  transform: rotate(180deg);
-}
-
-.themeMarkPartial {
-  font-weight: 800;
-}
-
 .subThemes {
   margin-top: 0.5rem;
   padding: 0.5rem;
@@ -362,108 +238,459 @@
 
 @media (prefers-reduced-motion: reduce) {
   .theme,
+  .mode,
   .subToggle svg,
   .moreChevron {
     transition: none;
   }
 }
 
-.sliderRow {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+/* ---- Sur la scène ---- */
+.segmentedStage {
+  background: color-mix(in srgb, var(--iozy-surface) 88%, transparent);
+  border-radius: var(--radius-lg);
+
+  .segment {
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-md);
+  }
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem 1.25rem;
+  align-self: stretch;
 }
 
 .slider {
-  flex: 1;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--iozy-text-dim);
+
+  /* Chiffres à largeur fixe, pour ne pas sauter */
+  output {
+    font-size: 1rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--iozy-text);
+  }
+
+  input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 1.5rem;
+    margin: 0;
+  }
+
+  input:disabled {
+    opacity: var(--opacity-disabled);
+  }
 }
 
-.slider:disabled {
-  opacity: var(--opacity-disabled);
-}
-
-/* La valeur : chiffres à largeur fixe, pour ne pas sauter. */
-.sliderValue {
-  min-width: 3.5rem;
-  text-align: right;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-lg);
+.brief {
+  display: grid;
+  gap: 0.125rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
+  line-height: 1.4;
+
+  p {
+    margin: 0;
+  }
 }
 
-/* « Lancer la partie » toujours à l'écran (P1-3, UX-2) : collée en bas du panneau en
-   bureau ; sous 1024 px, posée au-dessus de la barre au pouce (`.iozy-onglets` du kit :
-   bas à max(12px, zone sûre), 52 px d'onglet + 2 × 4 px de marge, d'où 68 px). */
-.actions {
-  position: sticky;
-  bottom: 0.75rem;
-  z-index: 2;
+.brief .briefRules {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--iozy-text-dim);
+}
+
+.launchRow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  gap: 0.625rem;
+}
+
+.launch button {
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.moreToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--iozy-line);
   border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--iozy-surface) 88%, transparent);
+  color: var(--iozy-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
 
-  @media (max-width: 1023px) {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 68px);
-    z-index: var(--z-sticky);
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--iozy-line-strong);
   }
 }
 
-/* Les têtes des joueurs, qui se chevauchent */
-.heads {
+.moreChevron {
+  transition: transform 0.18s ease;
+
+  .moreToggle[aria-expanded='true'] & {
+    transform: rotate(180deg);
+  }
+}
+
+/* La bande des jeux */
+.film {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+.mode {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex: 1;
-  align-items: center;
-  min-width: 0;
-}
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  height: 6.5rem;
+  padding: 0 0.875rem 0.75rem;
+  overflow: hidden;
+  border: 2px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-card);
+  background: var(--iozy-bg);
+  color: var(--iozy-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
 
-.head,
-.headsMore {
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-  margin-left: -0.5rem;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--bg-secondary);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--iozy-bg) 90%, transparent) 20%,
+      color-mix(in srgb, var(--iozy-bg) 15%, transparent)
+    );
+  }
 
-  &:first-child {
-    margin-left: 0;
+  &:hover {
+    border-color: var(--iozy-text-dim);
+  }
+
+  &[aria-checked='true'] {
+    border-color: var(--iozy-text);
   }
 }
 
-.headsMore {
+.modeDecor {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.modeChibi {
+  position: absolute;
+  z-index: -1;
+  right: -0.5rem;
+  top: 0.25rem;
+  height: 11.25rem;
+
+  /* Miso est petit dans son image */
+  &[data-mode='choices'] {
+    top: -3.875rem;
+    height: 13.5rem;
+  }
+}
+
+.modeName {
+  max-width: 6.5rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ---- Les thèmes en tuiles ---- */
+.themes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.themesTitle {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.themesCount {
+  margin-right: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--iozy-text-dim);
+}
+
+.linkButton {
+  min-height: 2rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--iozy-text-dim);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--iozy-text);
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+/* Toujours de nuit, comme les autres vignettes sur décor */
+.tile {
+  position: relative;
+  height: 5.75rem;
+}
+
+.tileButton {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.125rem;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.625rem 0.5rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  background: var(--iozy-bg);
+  color: var(--iozy-text-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--iozy-line-strong);
+  }
+
+  .tile[data-on='true'] & {
+    border-color: color-mix(in srgb, var(--iozy-text) 60%, transparent);
+    color: var(--iozy-text);
+  }
+}
+
+.tileDecor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: 230%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--iozy-bg) 94%, transparent) 12%,
+      color-mix(in srgb, var(--iozy-bg) 25%, transparent)
+    );
+  }
+
+  .tile[data-on='false'] & {
+    opacity: 0.32;
+  }
+}
+
+.tileIcon,
+.tileMark {
+  position: absolute;
+  top: 0.5rem;
   display: grid;
   place-items: center;
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  font-size: 0.75rem;
-  font-weight: 700;
 }
 
-.leave {
-  align-self: flex-start;
+.tileIcon {
+  left: 0.5rem;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--iozy-bg) 74%, transparent);
 }
 
-/* La barre fixe ne doit pas cacher la fin du panneau */
-@media (max-width: 1023px) {
-  .panel {
-    padding-bottom: 4.5rem;
+.tileMark {
+  right: 0.5rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid color-mix(in srgb, var(--iozy-text) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--iozy-bg) 45%, transparent);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1;
+
+  .tile[data-on='true'] & {
+    border-color: var(--iozy-text);
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+}
+
+.tileName {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tileButton .themeCount {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.subToggle {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 1.75rem;
+  border: none;
+  border-radius: 0.625rem;
+  background: none;
+  color: var(--iozy-text-dim);
+  cursor: pointer;
+
+  svg {
+    transition: transform 0.18s ease;
+  }
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--iozy-surface2);
+    color: var(--iozy-text);
+  }
+
+  &[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+}
+
+.moreToggle,
+.mode,
+.linkButton,
+.tileButton,
+.subToggle {
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
   }
 }
 
 .errorMessage {
   margin: 0;
-  padding: 0.75rem 1rem;
+  padding: 0.5rem 0.875rem;
   border-radius: var(--radius-md);
-  background: var(--error-alpha);
+  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
   font-size: var(--font-size-sm);
+  font-weight: 600;
   color: var(--error-text);
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .segmentedStage {
+    align-self: stretch;
+
+    .segment {
+      flex: 1 1 auto;
+      padding: 0 0.375rem;
+    }
+  }
+
+  /* Au-dessus de la barre au pouce (68 px, zone sûre comprise) */
+  .launch {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 68px);
+    z-index: var(--z-sticky);
+    border-radius: var(--radius-full);
+    background: var(--iozy-bg);
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .film {
+    grid-auto-columns: 8.25rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+
+  .modeChibi {
+    right: -1.375rem;
+    height: 9.375rem;
+
+    &[data-mode='choices'] {
+      top: -3rem;
+      height: 11.25rem;
+    }
+  }
+
+  .modeName {
+    max-width: 5rem;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile {
+    height: 4.75rem;
+  }
+
+  .tileName {
+    font-size: 0.875rem;
+  }
 }

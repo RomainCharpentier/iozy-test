@@ -1,5 +1,9 @@
+/* En haut de la scène, comme « Copier le lien » et le QR */
 .trigger {
-  white-space: nowrap;
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: default;
+  }
 }
 
 .panel {

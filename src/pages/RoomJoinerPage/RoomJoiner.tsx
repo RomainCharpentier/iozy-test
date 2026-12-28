@@ -15,7 +15,8 @@ import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
-import Stage, { StageCast } from '@/components/common/Stage'
+import LobbyStage, { LobbyCast } from '@/components/common/LobbyStage'
+import { modeOf } from '@/lib/game/modes'
 import LobbyChat from '@/components/common/LobbyChat'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
@@ -214,113 +215,94 @@ export default function RoomJoiner({
 
   const connected = players.filter((p) => p.connected !== false).length
   const hostName = players.find((p) => p.isHost)?.name
+  const rules = rulesWithTeams(readRules(settings?.rules), settings?.teams)
   const soundChecked = players.some((p) => p.id === getPlayerId() && p.soundChecked)
 
   // Salon de l'invité (UX-5) : où en est la partie, ce qui l'attend en deux lignes, qui est
   // là ; « Tester le son » en action principale, « Quitter » en lien discret, en bas.
   return (
     <div className={styles.page}>
-      <Stage
-        bg={players.find((p) => p.isHost)?.look?.bg}
-        figure={<StageCast looks={players} />}
+      <LobbyStage
+        mode={modeOf(rules)}
         labelledBy="joiner-code"
+        cast={<LobbyCast players={players} />}
+        top={
+          <>
+            <p className={styles.kicker}>
+              {hostName ? `Le salon de ${hostName} · ` : ''}
+              {connected} joueur{connected > 1 ? 's' : ''}
+              {connected < players.length ? ` sur ${players.length}` : ''}
+            </p>
+            <h1
+              id="joiner-code"
+              className={styles.stageCode}
+              aria-label={`Salon ${roomCode.split('').join(' ')}`}
+            >
+              {roomCode}
+            </h1>
+          </>
+        }
       >
-        <div className={styles.stageTop}>
-          <p className={styles.kicker}>
-            {hostName ? `Le salon de ${hostName} · ` : ''}
-            {connected} joueur{connected > 1 ? 's' : ''}
-            {connected < players.length ? ` sur ${players.length}` : ''}
-          </p>
-          <h1
-            id="joiner-code"
-            className={styles.stageCode}
-            aria-label={`Salon ${roomCode.split('').join(' ')}`}
-          >
-            {roomCode}
-          </h1>
-        </div>
-        <div className={styles.stageBottom}>
-          {gameStarted ? (
-            <p className={`${styles.status} ${styles.statusStarting}`} role="status">
-              <Play size={16} aria-hidden="true" />
-              La partie démarre !
-            </p>
-          ) : isHost ? (
-            <div className={styles.hostStart}>
-              <p className={styles.status} role="status">
-                <Crown size={16} aria-hidden="true" />
-                Tu es maintenant l’hôte.
+        {settings && (settings.questionCount || settings.rules) && (
+          <div className={styles.summary} data-testid="joiner-game-summary">
+            {settings.questionCount ? (
+              <p className={styles.summaryLine}>
+                {describeGame({
+                  questionCount: settings.questionCount,
+                  survival: rules.survival,
+                  themeNames: settings.categories.map((id) => themeNameOf(id, themeNames)),
+                  totalThemes: Object.keys(themeNames).length,
+                  timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
+                })}
               </p>
-              <button
-                type="button"
-                className={`${ds.btn} ${ds.btnPrimary}`}
-                onClick={handleStartAsHost}
-                disabled={!settings || isStarting}
-              >
-                <Play size={16} aria-hidden="true" />
-                {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
-              </button>
-            </div>
-          ) : (
+            ) : null}
+            {settings.rules && <p className={styles.summaryRule}>{describeRules(rules)}</p>}
+          </div>
+        )}
+        {gameStarted ? (
+          <p className={`${styles.status} ${styles.statusStarting}`} role="status">
+            <Play size={16} aria-hidden="true" />
+            La partie démarre !
+          </p>
+        ) : isHost ? (
+          <div className={styles.hostStart}>
             <p className={styles.status} role="status">
-              <Hourglass size={16} aria-hidden="true" />
-              En attente que l’hôte lance la partie…
+              <Crown size={16} aria-hidden="true" />
+              Tu es maintenant l’hôte.
             </p>
-          )}
-        </div>
-      </Stage>
+            <button
+              type="button"
+              className={`${ds.btn} ${ds.btnPrimary}`}
+              onClick={handleStartAsHost}
+              disabled={!settings || isStarting}
+            >
+              <Play size={16} aria-hidden="true" />
+              {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
+            </button>
+          </div>
+        ) : (
+          <p className={styles.status} role="status">
+            <Hourglass size={16} aria-hidden="true" />
+            En attente que l’hôte lance la partie…
+          </p>
+        )}
+      </LobbyStage>
 
       <div className={styles.columns}>
-        <div className={styles.column}>
-          {settings && (settings.questionCount || settings.rules) && (
-            <section
-              className={`${ds.card} ${styles.card}`}
-              aria-label="La partie"
-              data-testid="joiner-game-summary"
-            >
-              {settings.questionCount ? (
-                <p className={styles.summaryLine}>
-                  {describeGame({
-                    questionCount: settings.questionCount,
-                    survival: rulesWithTeams(readRules(settings.rules), settings.teams).survival,
-                    themeNames: settings.categories.map((id) => themeNameOf(id, themeNames)),
-                    totalThemes: Object.keys(themeNames).length,
-                    timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
-                  })}
-                </p>
-              ) : null}
-              {settings.rules && (
-                <p className={styles.summaryRule}>
-                  {describeRules(rulesWithTeams(readRules(settings.rules), settings.teams))}
-                </p>
-              )}
-            </section>
-          )}
-
-          <section className={`${ds.card} ${styles.card}`} aria-labelledby="joiner-players">
-            <SectionHeader title={<span id="joiner-players">Joueurs</span>} />
-            <PlayerList
-              players={players}
-              showSoundCheck
+        <section className={`${ds.card} ${styles.card}`} aria-labelledby="joiner-players">
+          <SectionHeader title={<span id="joiner-players">Joueurs</span>} />
+          <PlayerList players={players} showSoundCheck roomCode={roomCode} selfId={getPlayerId()} />
+          {roomCode && settings?.teams ? (
+            <TeamPicker
               roomCode={roomCode}
+              count={settings.teams}
+              players={players}
               selfId={getPlayerId()}
             />
-            {roomCode && settings?.teams ? (
-              <TeamPicker
-                roomCode={roomCode}
-                count={settings.teams}
-                players={players}
-                selfId={getPlayerId()}
-              />
-            ) : null}
-            <SoundCheckButton roomCode={roomCode} checked={soundChecked} primary />
-          </section>
-        </div>
-        {roomCode && (
-          <section className={`${ds.card} ${styles.card}`}>
-            <LobbyChat roomCode={roomCode} players={players} />
-          </section>
-        )}
+          ) : null}
+          <SoundCheckButton roomCode={roomCode} checked={soundChecked} primary />
+        </section>
+        {roomCode && <LobbyChat roomCode={roomCode} players={players} />}
       </div>
 
       <button type="button" className={styles.leave} onClick={handleBack}>

@@ -1,42 +1,64 @@
-import styles from '@/pages/RoomCreatorPage/ui/RoomInvitePanel.module.scss'
+import styles from '@/pages/RoomCreatorPage/ui/RoomCode.module.scss'
 import type { ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { Maximize2, X } from 'lucide-react'
+import { Check, Copy, QrCode, X } from 'lucide-react'
 import InviteQr from '@/components/common/InviteQr'
-import SectionHeader from '@/components/common/SectionHeader'
 
-interface RoomInvitePanelProps {
+interface RoomCodeProps {
   roomCode: string
   shareLink: string
+  copied: boolean
+  onCopy: () => void
   /** Le lien en clair, à sélectionner : seulement quand la copie a échoué (http sur le réseau local) */
   showLink?: boolean
-  /** Place pour « Ouvrir l'écran de salon » (phase 6) */
-  extra?: ReactNode
+  /** Après le QR (« Enregistrer ») */
+  action?: ReactNode
 }
 
 /**
- * « Inviter » (UX-02), à droite du salon : le QR qui mène à la page d'invitation, en grand à
- * la demande pour qu'on le scanne depuis le canapé. Le code et « Copier le lien » sont sur la
- * scène (le code ne s'écrit qu'une fois, UX-19).
+ * Le code du salon, en haut de la scène : à lire, à copier (le lien) ou à scanner. Le QR
+ * s'ouvre en plein écran, pour être visé depuis le canapé (UX-19).
  */
-export default function RoomInvitePanel({
+export default function RoomCode({
   roomCode,
   shareLink,
+  copied,
+  onCopy,
   showLink = false,
-  extra,
-}: RoomInvitePanelProps) {
+  action,
+}: RoomCodeProps) {
+  const copyLabel = copied ? 'Lien copié' : 'Copier le lien'
   return (
-    <section className={`iozy-verre ${styles.panel}`} aria-labelledby="room-invite-title">
-      <SectionHeader
-        className={styles.header}
-        title={<span id="room-invite-title">Inviter</span>}
-      />
-      <InviteQr value={shareLink} />
+    <div className={styles.bar}>
+      <h1
+        id="room-code"
+        className={styles.code}
+        aria-label={`Code du salon : ${roomCode.split('').join(' ')}`}
+      >
+        {roomCode}
+      </h1>
+      <button
+        type="button"
+        className={styles.button}
+        onClick={onCopy}
+        aria-label={copyLabel}
+        title={copyLabel}
+      >
+        {copied ? (
+          <Check size={18} strokeWidth={3} aria-hidden="true" />
+        ) : (
+          <Copy size={18} aria-hidden="true" />
+        )}
+      </button>
       <Dialog.Root>
         <Dialog.Trigger asChild>
-          <button type="button" className="iozy-btn iozy-btn--ghost">
-            <Maximize2 size={16} aria-hidden="true" />
-            Afficher le QR en grand
+          <button
+            type="button"
+            className={styles.button}
+            aria-label="Afficher le QR en grand"
+            title="Afficher le QR en grand"
+          >
+            <QrCode size={18} aria-hidden="true" />
           </button>
         </Dialog.Trigger>
         <Dialog.Portal>
@@ -54,6 +76,7 @@ export default function RoomInvitePanel({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+      {action}
       {showLink && (
         <input
           id="room-share-link"
@@ -65,7 +88,6 @@ export default function RoomInvitePanel({
           onFocus={(e) => e.currentTarget.select()}
         />
       )}
-      {extra}
-    </section>
+    </div>
   )
 }

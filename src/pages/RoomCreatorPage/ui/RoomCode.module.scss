@@ -1,24 +1,47 @@
-.panel {
+.bar {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
-  padding: 1.25rem;
-  border-radius: var(--iozy-radius-card-lg);
-  text-align: center;
+  gap: 0.5rem;
 }
 
-/* Même titre que « Joueurs » et « La partie » (SectionHeader), aligné à gauche */
-.header {
-  align-self: stretch;
-  text-align: left;
+// Le code se dicte : espacé, chiffres à chasse fixe
+.code {
+  margin: 0 0.25rem 0 0;
+  font-family: var(--iozy-font-display);
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--iozy-text) 14%, transparent);
+  color: var(--iozy-text);
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--iozy-text) 24%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
 }
 
 .link {
-  width: 100%;
+  flex: 1 0 100%;
+  max-width: 26rem;
   box-sizing: border-box;
   font-size: 0.75rem;
-  color: var(--text-secondary);
 }
 
 /* Le QR en grand (UX-19) : plein écran, lisible depuis le canapé ; Échap ferme */

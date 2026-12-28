@@ -3,7 +3,7 @@
  * et « Copier le lien » prévient quand le presse-papiers est indisponible.
  */
 import { vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, fireEvent, act, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, act, waitFor, within } from '@testing-library/react'
 
 const { toastError, fakeSocket, handlers, getQuestionsForCategories, getAllQuestions } = vi.hoisted(
   () => {
@@ -284,12 +284,12 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
   })
 })
 
-describe('RoomCreator : salon en trois colonnes (UX-02)', () => {
-  it('montre le code une seule fois, le QR et le lien d’invitation', async () => {
+describe('RoomCreator : la grande scène du salon', () => {
+  it('montre le code une seule fois, le jeu en titre et tous les joueurs', async () => {
     renderCreator()
     expect(await screen.findByRole('heading', { level: 1, name: /Code du salon/ })).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Inviter' })).toBeTruthy()
-    expect(screen.getByRole('img', { name: /QR code/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'Classique' })).toBeTruthy()
+    expect(screen.getByRole('group', { name: '2 joueurs' }).textContent).toContain('Invité')
     expect(screen.getByLabelText(/Code du salon : A B C 1 2 3/)).toBeTruthy()
     expect(screen.getAllByText('ABC123')).toHaveLength(1)
   })
@@ -299,6 +299,7 @@ describe('RoomCreator : salon en trois colonnes (UX-02)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Afficher le QR en grand' }))
     const dialog = await screen.findByRole('dialog')
     expect(dialog.textContent).toContain('ABC123')
+    expect(within(dialog).getByRole('img', { name: /QR code/ })).toBeTruthy()
     fireEvent.keyDown(dialog, { key: 'Escape' })
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
@@ -348,13 +349,32 @@ describe('RoomCreator : places, arrivées et essais', () => {
     expect(screen.queryByTestId('room-places')).toBeNull()
   })
 
+  const inRules = (name: string) =>
+    within(screen.getByRole('radiogroup', { name: 'Règle' })).getByRole('radio', { name })
+
+  it('la bande des jeux règle la partie, le titre suit ; en équipes, plus de « Survie »', async () => {
+    renderCreator()
+    fireEvent.click(await screen.findByTestId('mode-survival'))
+    expect(screen.getByRole('heading', { level: 2, name: 'Survie' })).toBeTruthy()
+    await waitFor(() => expect(lastSettings()).toMatchObject({ rules: { survival: true } }))
+    fireEvent.click(screen.getByTestId('mode-frenzy'))
+    await waitFor(() =>
+      expect(lastSettings()).toMatchObject({ rules: { survival: false, specials: 'often' } })
+    )
+    fireEvent.click(screen.getByTestId('mode-survival'))
+    await openRules()
+    fireEvent.click(screen.getByTestId('teams-2'))
+    expect(screen.queryByTestId('mode-survival')).toBeNull()
+    expect(screen.getByRole('heading', { level: 2, name: 'Classique' })).toBeTruthy()
+  })
+
   it('envoie les places, les arrivées en pleine partie et le nombre d’essais', async () => {
     renderCreator()
     await openRules()
     fireEvent.change(screen.getByTestId('room-places'), { target: { value: '8' } })
     fireEvent.click(screen.getByTestId('room-late-join'))
     // Les essais ne se règlent qu'en « Rapidité », qui n'est plus la règle par défaut
-    fireEvent.click(screen.getByRole('radio', { name: 'Rapidité' }))
+    fireEvent.click(inRules('Rapidité'))
     fireEvent.click(await screen.findByTestId('attempts-5'))
     await waitFor(() =>
       expect(lastSettings()).toMatchObject({
@@ -377,18 +397,14 @@ describe('RoomCreator : places, arrivées et essais', () => {
   it('les flèches changent le choix dans un groupe radio, un seul arrêt de tabulation', async () => {
     renderCreator()
     await openRules()
-    const speed = screen.getByRole('radio', { name: 'Rapidité' })
-    const classic = screen.getByRole('radio', { name: 'Classique' })
+    const speed = inRules('Rapidité')
+    const classic = inRules('Classique')
     // Classique par défaut
     expect(classic.tabIndex).toBe(0)
     expect(speed.tabIndex).toBe(-1)
     classic.focus()
     fireEvent.keyDown(classic, { key: 'ArrowRight' })
-    await waitFor(() =>
-      expect(screen.getByRole('radio', { name: 'Rapidité' }).getAttribute('aria-checked')).toBe(
-        'true'
-      )
-    )
+    await waitFor(() => expect(inRules('Rapidité').getAttribute('aria-checked')).toBe('true'))
   })
 })
 

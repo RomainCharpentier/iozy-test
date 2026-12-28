@@ -1,0 +1,363 @@
+@use '../../styles/breakpoints' as bp;
+
+// La grande scène du salon (maquette B, 2026-12-28) : décor du jeu, nom en grand, joueurs en
+// photo de groupe, bande des jeux. Toujours sombre (`data-theme="dark"` sur la section).
+
+.stage {
+  position: relative;
+  // Au-dessus de la suite de la page : « Lancer », fixé en bas du téléphone, vit dans la scène
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    'top top'
+    'heading heading'
+    'info cast'
+    'film film';
+  column-gap: 1.5rem;
+  min-height: 25rem;
+  padding: 1.5rem 2rem 1.25rem;
+  color: var(--iozy-text);
+
+  &[data-film] {
+    min-height: 36.875rem;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: var(--iozy-radius-sheet);
+  background: var(--iozy-bg);
+  box-shadow: var(--iozy-shadow-lg);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--iozy-bg) 92%, transparent) 14%,
+        color-mix(in srgb, var(--iozy-bg) 10%, transparent) 62%
+      ),
+      linear-gradient(0deg, color-mix(in srgb, var(--iozy-bg) 92%, transparent) 4%, transparent 42%);
+  }
+}
+
+.decor {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+  animation: decor-in 0.45s ease both;
+}
+
+@keyframes decor-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.top {
+  grid-area: top;
+}
+
+.heading {
+  grid-area: heading;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  pointer-events: none;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: clamp(3.5rem, 7.2vw, 5.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+
+  &[data-long] {
+    font-size: clamp(2.75rem, 5.6vw, 4.5rem);
+    line-height: 1.2;
+  }
+}
+
+.symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--tone-amber);
+
+  &[data-mode='survival'] {
+    color: var(--iozy-danger);
+  }
+}
+
+.info {
+  grid-area: info;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.875rem 0 1.5rem;
+}
+
+// Les joueurs montent derrière le nom du jeu : la figure couvre deux lignes de la grille
+.cast {
+  grid-row: 2 / 4;
+  grid-column: 2;
+  align-self: end;
+  justify-self: end;
+  width: min(100%, 47.5rem);
+  padding-bottom: 1rem;
+  container-type: inline-size;
+}
+
+.film {
+  grid-area: film;
+  min-width: 0;
+}
+
+// ---- Les joueurs : `--h` hauteur d'un personnage, `--k` place qu'il occupe (en `--h`) ----
+.crowd {
+  --h: min(15.625rem, 100cqi / (var(--n) * 0.567 + 0.1));
+  --k: 0.567;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &[data-size='group'] {
+    --k: 0.527;
+    --h: min(12.875rem, 100cqi / (var(--n) * 0.527 + 0.25));
+  }
+
+  &[data-size='crowd'] {
+    --k: 0.403;
+    --h: min(11rem, 100cqi / (var(--n) * 0.403 + 0.3));
+  }
+}
+
+.row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  // Le rang avant couvre les jambes du rang arrière, un demi-pas à côté
+  &[data-back] {
+    left: calc(var(--h) * var(--k) * 0.25);
+    margin-bottom: calc(var(--h) * -0.5);
+
+    .person {
+      flex-direction: column-reverse;
+    }
+
+    .tag {
+      margin: 0 0 -0.35rem;
+    }
+  }
+
+  &[data-back] + .row {
+    left: calc(var(--h) * var(--k) * -0.25);
+  }
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--h) * var(--k));
+  margin: 0;
+
+  &[data-away] {
+    opacity: 0.45;
+  }
+}
+
+.chibi {
+  width: calc(var(--h) * 2 / 3);
+  height: var(--h);
+}
+
+// Les têtes ne servent qu'à une foule sur téléphone
+.head {
+  display: none;
+}
+
+.tag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: calc(100% + 0.5rem);
+  margin-top: -0.25rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+
+  svg {
+    flex: none;
+    color: var(--tone-amber);
+  }
+
+  i {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.more {
+  position: absolute;
+  right: 0;
+  top: -1.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'top' 'heading' 'info' 'cast' 'film';
+    min-height: 0;
+    padding: 1rem;
+
+    &[data-film] {
+      min-height: 0;
+    }
+  }
+
+  .backdrop::after {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--iozy-bg) 90%, transparent) 30%,
+        color-mix(in srgb, var(--iozy-bg) 72%, transparent) 50%,
+        color-mix(in srgb, var(--iozy-bg) 5%, transparent) 72%
+      ),
+      linear-gradient(0deg, color-mix(in srgb, var(--iozy-bg) 95%, transparent) 6%, transparent 40%);
+  }
+
+  .heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+
+    .symbol svg {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  .name {
+    font-size: clamp(2.5rem, 14.5vw, 3.625rem);
+
+    &[data-long] {
+      font-size: clamp(2.125rem, 13vw, 3.625rem);
+      line-height: 1.1;
+    }
+  }
+
+  .info {
+    // « Lancer », fixé en bas, passe devant les noms des joueurs
+    z-index: 3;
+    align-items: stretch;
+    padding: 0.75rem 0 1.5rem;
+  }
+
+  .cast {
+    grid-area: cast;
+    justify-self: center;
+    width: 100%;
+  }
+
+  .tag {
+    padding-inline: 0.3125rem;
+    font-size: 0.6875rem;
+  }
+
+  .crowd {
+    --h: min(9rem, 100cqi / (var(--n) * 0.567 + 0.1));
+
+    &[data-size='group'] {
+      --k: 0.43;
+      --h: 100cqi / (var(--n) * 0.43 + 0.22);
+    }
+  }
+
+  // Plus de douze : des têtes, cinq par rang
+  .crowd[data-size='crowd'] {
+    --k: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem 0.25rem;
+
+    .row {
+      display: contents;
+    }
+
+    .row[data-back] .person {
+      order: 1;
+      flex-direction: column;
+    }
+
+    .row[data-back] .tag {
+      margin: 0;
+    }
+
+    .person {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .chibi {
+      display: none;
+    }
+
+    .head {
+      display: block;
+      width: 2.875rem;
+      height: 2.875rem;
+      background: color-mix(in srgb, var(--iozy-bg) 60%, transparent);
+    }
+
+    .tag {
+      max-width: 100%;
+      margin: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor {
+    animation: none;
+  }
+}

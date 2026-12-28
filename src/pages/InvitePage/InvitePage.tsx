@@ -23,6 +23,7 @@ import {
 } from '@/lib/game/rules'
 import { soundManager } from '@/utils/sounds'
 import { TIMING } from '@/services/gameService'
+import { modeOf } from '@/lib/game/modes'
 import Stage, { StageCast, StageChibi } from '@/components/common/Stage'
 
 /** Nouvelle tentative quand le serveur ne répond pas (UX-01, `lancement-injoignable`) */
@@ -183,9 +184,9 @@ export default function InvitePage() {
 
   return (
     <div className={styles.page}>
-      {/* Le décor de l'hôte et ceux qui sont déjà là, en chibis (DA 4b) */}
+      {/* Le décor du jeu choisi, comme au salon, et ceux qui sont déjà là, en chibis (DA 4b) */}
       <Stage
-        bg={preview.players.find((p) => p.isHost)?.look?.bg}
+        bg={modeOf(rules).decor}
         figure={
           <StageCast looks={preview.players.map((p, i) => ({ id: String(i), look: p.look }))} />
         }

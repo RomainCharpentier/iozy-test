@@ -22,6 +22,11 @@
   border-radius: var(--radius-xl);
 }
 
+.card > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -48,7 +53,7 @@
   margin: 0;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
-  background: var(--bg-tertiary);
+  background: color-mix(in srgb, var(--iozy-bg) 78%, transparent);
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
@@ -59,16 +64,21 @@
   font-weight: 600;
 }
 
-/* Invité devenu hôte : la ligne d'état puis le bouton de lancement, alignés à droite. */
+/* Invité devenu hôte : la ligne d'état puis le bouton de lancement, l'une sous l'autre. */
 .hostStart {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 0.75rem;
 
   .status {
     align-self: stretch;
   }
+}
+
+.summary {
+  display: grid;
+  gap: 0.25rem;
 }
 
 .summaryLine,
@@ -114,15 +124,9 @@
   }
 }
 
-/* ---- La scène du salon (DA 4b) : le décor de l'hôte, les joueurs, le code ---- */
-.stageTop {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
+/* ---- La scène (`LobbyStage`) ---- */
 .kicker {
-  margin: 0;
+  margin: 0 0 0.25rem;
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--iozy-text-dim);
@@ -131,37 +135,19 @@
 .stageCode {
   margin: 0;
   font-family: var(--iozy-font-display);
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  line-height: 1;
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+  line-height: 1.2;
   font-weight: 800;
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
 }
 
-.stageBottom {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.625rem;
-}
-
-.stageBottom .status {
-  background: color-mix(in srgb, var(--iozy-bg) 70%, transparent);
-}
-
-/* Sous la scène : la partie et les joueurs à gauche, le chat à droite ; une colonne sur téléphone */
+/* Sous la scène : les joueurs à gauche, le chat à droite ; une colonne sur téléphone */
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
   gap: 1.5rem;
   align-items: start;
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  min-width: 0;
 }
 
 @media (max-width: 900px) {
