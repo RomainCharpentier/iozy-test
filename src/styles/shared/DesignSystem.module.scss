@@ -125,8 +125,9 @@
 }
 
 /* Choisi = neutre, action = rose (docs/CHARTE.md) : surface 2, bordure forte, graisse.
-   Plus l'aplat rose du kit (`iozy-chip--active`), qui se lisait comme un bouton. */
-.chipActive {
+   Plus l'aplat rose du kit (`iozy-chip--active`), qui se lisait comme un bouton.
+   « html » : le kit se charge après ce module et l'emportait. */
+html .chipActive {
   border-color: var(--iozy-line-strong);
   background: var(--iozy-surface2);
   color: var(--iozy-text);
