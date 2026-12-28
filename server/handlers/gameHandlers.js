@@ -176,7 +176,7 @@ function refuseUnbalancedTeams(socket, room) {
 function resolveQuestionPool(questions, categories, timeLimit) {
   if (Array.isArray(questions) && questions.length > 0) return { pool: questions };
   if (!categories) return { error: ['NO_QUESTIONS', 'Aucune question disponible'] };
-  return Promise.all([loadQuestions(), loadDeadKeys()]).then(
+  return Promise.all([loadQuestions({ recent: true }), loadDeadKeys()]).then(
     ([data, dead]) => {
       const playable = playableQuestions(data, dead);
       const pool = buildPool(playable, categories, timeLimit);

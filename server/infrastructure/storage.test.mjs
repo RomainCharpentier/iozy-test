@@ -72,6 +72,39 @@ test('stockage Redis : une clé absente se lit dans le jeu de données livré', 
   }
 });
 
+test('stockage Redis : une lecture récente resservie, à jour des écritures', async () => {
+  const upstash = fakeUpstash();
+  let time = 0;
+  const store = createRedisStore({ url: 'u', token: 't', fetchImpl: upstash.fetchImpl, dataDir: os.tmpdir(), now: () => time });
+  const file = path.join(os.tmpdir(), 'accounts.json');
+  const recent = async () => (await store.readRecent(file)).toString();
+  const gets = () => upstash.calls.filter(c => c.cmd === 'GET').length;
+
+  await store.write(file, 'un');
+  assert.equal(await recent(), 'un');
+  assert.equal(gets(), 0, 'ce qui vient d’être écrit ne se relit pas');
+  await store.write(file, 'deux');
+  assert.equal(await recent(), 'deux');
+
+  // Écrit par un autre serveur (pendant un déploiement) : vu au bout d'une minute
+  upstash.db.set(keyOf(file, os.tmpdir()), Buffer.from('trois').toString('base64'));
+  assert.equal(await recent(), 'deux');
+  assert.equal((await store.read(file)).toString(), 'trois', 'avant une modification : toujours Redis');
+  upstash.db.set(keyOf(file, os.tmpdir()), Buffer.from('quatre').toString('base64'));
+  time += 60_001;
+  assert.equal(await recent(), 'quatre');
+
+  // Une lecture partie avant une écriture ne remet pas l'ancienne valeur
+  time += 60_001;
+  const slow = store.readRecent(file);
+  await store.write(file, 'cinq');
+  await slow;
+  assert.equal(await recent(), 'cinq');
+
+  await store.remove(file);
+  assert.equal(await store.readRecent(file), null);
+});
+
 test('stockage Redis : une panne lève une erreur, rien en silence', async () => {
   const upstash = fakeUpstash({ failOn: 'SET' });
   const store = createRedisStore({ url: 'u', token: 't', fetchImpl: upstash.fetchImpl, dataDir: os.tmpdir() });

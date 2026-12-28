@@ -13,6 +13,8 @@ import path from 'path';
 import { DATA_DIR } from './dataFile.js';
 
 const KEY_PREFIX = 'iozytest:';
+/** `readRecent` : au-delà, relire Redis (un autre serveur peut écrire pendant un déploiement) */
+const RECENT_MS = 60_000;
 
 /**
  * Lire et remplacer un même fichier, chacun son tour : sous Windows, remplacer un fichier
@@ -52,6 +54,7 @@ async function writeDisk(file, data) {
 
 export const diskStore = {
   read: readDisk,
+  readRecent: readDisk,
   write: writeDisk,
   /** Un fichier ou un dossier entier */
   remove: target => fs.rm(target, { recursive: true, force: true }),
@@ -68,7 +71,7 @@ export function keyOf(file, dataDir = DATA_DIR) {
  * Upstash par son API REST (une commande = un POST), avec le fetch de Node.
  * Les valeurs sont stockées en base64 : texte et images passent de la même façon.
  */
-export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA_DIR }) {
+export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA_DIR, now = Date.now }) {
   async function command(...args) {
     const response = await fetchImpl(url, {
       method: 'POST',
@@ -88,18 +91,48 @@ export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA
     return value === null ? null : Buffer.from(value, 'base64');
   }
 
+  /** Dernière valeur lue ou écrite par `readRecent` et `write` : clé → { data, at } */
+  const recent = new Map();
+
+  async function read(file) {
+    return (await readSaved(file)) ?? readDisk(file);
+  }
+
   return {
     readSaved,
     readShipped: readDisk,
-    async read(file) {
-      return (await readSaved(file)) ?? readDisk(file);
+    read,
+    /**
+     * Pour afficher, jamais avant une modification : une lecture de moins d'une minute est
+     * resservie (les amis se relisent toutes les 10 s, le quota gratuit est compté par mois).
+     */
+    async readRecent(file) {
+      const key = keyOf(file, dataDir);
+      const known = recent.get(key);
+      if (known && now() - known.at < RECENT_MS) return known.data;
+      const at = now();
+      const data = await read(file);
+      // Écrit entre-temps : cette lecture est peut-être l'ancienne valeur
+      if (recent.get(key) === known) recent.set(key, { data, at });
+      return data;
     },
     async write(file, data) {
-      await command('SET', keyOf(file, dataDir), Buffer.from(data).toString('base64'));
+      const key = keyOf(file, dataDir);
+      const bytes = Buffer.from(data);
+      try {
+        await command('SET', key, bytes.toString('base64'));
+        // Pas les images des skins
+        if (file.endsWith('.json')) recent.set(key, { data: bytes, at: now() });
+      } catch (error) {
+        // Écrit ou pas, on ne sait pas : la prochaine lecture le dira
+        recent.delete(key);
+        throw error;
+      }
     },
     /** La clé du chemin et toutes celles qui sont dessous (un « dossier ») */
     async remove(target) {
       const key = keyOf(target, dataDir);
+      recent.clear();
       const keys = [key];
       let cursor = '0';
       do {

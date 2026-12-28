@@ -23,11 +23,12 @@ function isChecks(data) {
   return data !== null && typeof data === 'object' && !Array.isArray(data);
 }
 
-export async function loadLinkChecks() {
+export async function loadLinkChecks({ recent = false } = {}) {
   return readJsonFile(getLinkChecksFile(), {
     empty: () => ({}),
     isValid: isChecks,
-    label: 'Fichier du contrôle des liens illisible'
+    label: 'Fichier du contrôle des liens illisible',
+    recent,
   });
 }
 
@@ -86,7 +87,7 @@ export function deleteLinkCheck(key) {
 /** Les clés mortes ; un fichier illisible ne bloque jamais le jeu (aucune exclusion). */
 export async function loadDeadKeys() {
   try {
-    return deadKeysOf(await loadLinkChecks());
+    return deadKeysOf(await loadLinkChecks({ recent: true }));
   } catch (error) {
     console.error('Contrôle des liens : fichier illisible, aucun extrait exclu', error.message);
     return new Set();

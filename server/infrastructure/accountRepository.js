@@ -29,11 +29,12 @@ function isData(d) {
   return d !== null && typeof d === 'object' && Array.isArray(d.accounts) && Array.isArray(d.sessions);
 }
 
-async function readAll() {
+async function readAll({ recent = false } = {}) {
   return readJsonFile(getAccountsFile(), {
     empty: () => ({ accounts: [], sessions: [] }),
     isValid: isData,
     label: 'Fichier des comptes illisible',
+    recent,
   });
 }
 
@@ -157,7 +158,7 @@ export async function findSessionAccount(token, now = Date.now()) {
 
 /** Le compte d'un jeton (ou null) et tous les comptes, en une seule lecture */
 export async function readSession(token, now = Date.now()) {
-  const data = await readAll();
+  const data = await readAll({ recent: true });
   const tokenHash = sessionTokenHash(token);
   const session = data.sessions.find(s => s.tokenHash === tokenHash && s.expiresAt > now);
   const account = session ? data.accounts.find(a => a.id === session.accountId) : null;

@@ -189,9 +189,11 @@ function withWriteLock(task) {
 /**
  * Charge les questions depuis le fichier.
  * Retourne {} uniquement si le fichier n'existe pas ; lève une erreur s'il est corrompu.
+ * `recent` : lue il y a une minute au plus (storage.js), pour jouer ; jamais avant de modifier.
  */
-export async function loadQuestions() {
-  return parseQuestions(await store.read(getQuestionsFile()));
+export async function loadQuestions({ recent = false } = {}) {
+  const file = getQuestionsFile();
+  return parseQuestions(await (recent ? store.readRecent(file) : store.read(file)));
 }
 
 function parseQuestions(raw) {

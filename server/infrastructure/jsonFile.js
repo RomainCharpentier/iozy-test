@@ -16,10 +16,11 @@ export class CorruptedDataFileError extends Error {
 
 /**
  * Lit un fichier JSON. `empty()` si absent ; CorruptedDataFileError si le JSON est
- * invalide ou si `isValid(data)` est faux.
+ * invalide ou si `isValid(data)` est faux. `recent` : lecture d'il y a une minute au plus
+ * (storage.js), pour afficher ; jamais avant de modifier.
  */
-export async function readJsonFile(file, { empty, isValid, label }) {
-  const raw = await store.read(file);
+export async function readJsonFile(file, { empty, isValid, label, recent = false }) {
+  const raw = await (recent ? store.readRecent(file) : store.read(file));
   if (raw === null) return empty();
   let data;
   try {

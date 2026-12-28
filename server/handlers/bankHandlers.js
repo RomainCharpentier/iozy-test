@@ -24,7 +24,7 @@ function categoriesFromQuery(value) {
  */
 export async function getBankSummary(req, res) {
   try {
-    const [data, dead] = await Promise.all([loadQuestions(), loadDeadKeys()]);
+    const [data, dead] = await Promise.all([loadQuestions({ recent: true }), loadDeadKeys()]);
     res.json(bankSummary(playableQuestions(data, dead)));
   } catch (error) {
     console.error('Erreur lors du résumé de la banque:', error);
@@ -42,7 +42,7 @@ export async function getBankSuggestions(req, res) {
     return res.status(400).json({ error: 'Paramètre categories requis (thèmes séparés par des virgules)' });
   }
   try {
-    res.json({ suggestions: dictionaryFor(playableQuestions(await loadQuestions()), categories) });
+    res.json({ suggestions: dictionaryFor(playableQuestions(await loadQuestions({ recent: true })), categories) });
   } catch (error) {
     console.error('Erreur lors de la lecture des suggestions:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });
