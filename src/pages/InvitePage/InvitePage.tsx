@@ -1,7 +1,7 @@
 import { themeNameOf } from '@/lib/game/subThemes'
 import styles from '@/pages/InvitePage/InvitePage.module.scss'
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight, RefreshCw } from 'lucide-react'
 import { useGameState } from '@/lib/game/GameContext'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
@@ -30,7 +30,7 @@ export default function InvitePage() {
   const navigate = useNavigate()
   const { code: rawCode = '' } = useParams()
   const code = normalizeRoomCode(rawCode)
-  const { setGameState } = useGameState()
+  const { gameState, setGameState } = useGameState()
   const account = useAccount()
   const rename = useAccountRename()
   const [result, setResult] = useState<PreviewResult | null>(null)
@@ -101,6 +101,9 @@ export default function InvitePage() {
     const next = normalizeRoomCode(typedCode)
     if (next) navigate(`/rejoindre/${next}`, { replace: true })
   }
+
+  // Déjà dans ce salon (« Retour » du navigateur, lien rouvert) : y revenir aussitôt
+  if (gameState?.roomCode === code) return <Navigate to={`/salon/${code}`} replace />
 
   if (result === null) {
     return (

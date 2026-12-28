@@ -4,7 +4,7 @@
  */
 import { vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 const { loadRoomPreview } = vi.hoisted(() => ({ loadRoomPreview: vi.fn() }))
 
@@ -28,7 +28,13 @@ let lastState: ReturnType<typeof useGameState>['gameState'] = null
 function Salon() {
   const { gameState } = useGameState()
   lastState = gameState
-  return <p data-testid="where">{useLocation().pathname}</p>
+  const navigate = useNavigate()
+  return (
+    <>
+      <p data-testid="where">{useLocation().pathname}</p>
+      <button onClick={() => navigate(-1)}>Retour</button>
+    </>
+  )
 }
 
 function renderInvite(code = 'K7QF2M') {
@@ -99,6 +105,16 @@ describe('Invitation', () => {
     expect((await screen.findByTestId('where')).textContent).toBe('/salon/K7QF2M')
     expect(lastState?.role).toBe('guest')
     expect(lastState?.playerName).toBe('Zoé')
+  })
+
+  it('« Retour » du navigateur ne sort pas du salon où l’on joue', async () => {
+    loadRoomPreview.mockResolvedValue(preview())
+    renderInvite()
+    const field = await screen.findByRole('textbox')
+    fireEvent.change(field, { target: { value: 'Zoé' } })
+    fireEvent.click(screen.getByRole('button', { name: /Entrer dans le salon/ }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Retour' }))
+    expect((await screen.findByTestId('where')).textContent).toBe('/salon/K7QF2M')
   })
 
   it('partie commencée : on entre, sans les points des extraits passés', async () => {
