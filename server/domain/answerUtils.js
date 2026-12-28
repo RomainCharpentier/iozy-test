@@ -96,6 +96,14 @@ const ROMAN = { ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10
 const withArabicNumbers = normalized =>
     normalized.replace(/\b(?:ii|iii|iv|vi|vii|viii|ix)\b|(?<= )[vx]$/g, numeral => ROMAN[numeral]);
 
+const NUMBER_WORDS = {
+    zero: 0, un: 1, une: 1, one: 1, deux: 2, two: 2, trois: 3, three: 3, quatre: 4, four: 4, cinq: 5, five: 5,
+    six: 6, sept: 7, seven: 7, huit: 8, eight: 8, neuf: 9, nine: 9, dix: 10, ten: 10, cent: 100
+};
+/** « les sept nains » → « les 7 nains », en plus de la forme en lettres */
+const withDigits = form =>
+    form.replace(/[a-z]+/g, word => (Object.hasOwn(NUMBER_WORDS, word) ? NUMBER_WORDS[word] : word));
+
 /** « & », « and » et « et » se valent ; l'article initial ne compte pas */
 function canonical(normalized) {
     return normalized
@@ -135,12 +143,14 @@ function answerForms(answer) {
 /**
  * Compare deux réponses en les normalisant
  * Accepte les réponses si elles sont identiques ou très similaires, aux articles,
- * « & / et / and » et ajouts entre parenthèses près (A-02). Un début de titre seul
+ * « & / et / and », nombres en lettres et ajouts entre parenthèses près (A-02). Un début de titre seul
  * (« Attack » pour « Attack on Titan ») reste refusé.
  */
 export function compareAnswers(answer1, answer2) {
-    const forms1 = answerForms(answer1);
-    const forms2 = answerForms(answer2);
+    const [forms1, forms2] = [answer1, answer2].map(answer => {
+        const forms = answerForms(answer);
+        return [...new Set([...forms, ...forms.map(withDigits)])];
+    });
     // Une réponse vide (ou non-string) n'est jamais correcte
     if (forms1.length === 0 || forms2.length === 0) return false;
     // Tapé tel quel mais collé (« finalfantasyvii ») : le numéro romain ne s'y repère plus

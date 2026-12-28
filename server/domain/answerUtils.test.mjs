@@ -54,3 +54,13 @@ test('deux lettres voisines inversées ne font qu’une faute de frappe', () => 
   // Un numéro inversé est un autre titre
   assert.equal(compareAnswers('FIFA 12', 'FIFA 21'), false);
 });
+
+test('un nombre se tape en chiffres ou en lettres', () => {
+  assert.equal(compareAnswers('Blanche-Neige et les 7 nains', 'Blanche-Neige et les Sept Nains'), true);
+  assert.equal(compareAnswers('7 deadly sins', 'Seven Deadly Sins'), true);
+  assert.equal(compareAnswers('persona cinq', 'Persona 5'), true);
+  assert.equal(compareAnswers('re zero', 'Re:0'), true);
+  assert.equal(compareAnswers('terminator trois', 'Terminator 2'), false);
+  // Les sigles montrés à la révélation ne changent pas
+  assert.deepStrictEqual(otherAcceptedAnswers({ answer: 'Seven Deadly Sins' }), ['SDS']);
+});
