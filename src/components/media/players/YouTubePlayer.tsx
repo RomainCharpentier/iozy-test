@@ -53,9 +53,10 @@ interface YouTubePlayerProps {
 }
 
 /** Message affiché quand l'extrait ne peut pas être lu (le jeu continue) */
-function MediaUnavailable() {
+function MediaUnavailable({ onVideo }: { onVideo: boolean }) {
   return (
-    <div className={styles.mediaUnavailable} role="alert">
+    // Manche « À l'image » : le cadre est noir, même en thème clair
+    <div className={`${onVideo ? 'dark-theme ' : ''}${styles.mediaUnavailable}`} role="alert">
       <TriangleAlert size={28} aria-hidden="true" />
       <p>L’extrait ne peut pas être lu.</p>
     </div>
@@ -95,6 +96,15 @@ export default function YouTubePlayer({
   const [needsGesture, setNeedsGesture] = useState(false)
   const videoId = extractYouTubeId(mediaUrl)
   const startAt = normalizeStartTime(startSeconds)
+
+  // Aucun lecteur ne viendra : « prêt » quand même, sinon tout le salon attend 8 s.
+  // Au tour suivant : QuestionCard remet son attente à zéro dans un effet qui passe après
+  const unplayable = !videoId || !!error
+  useEffect(() => {
+    if (!unplayable) return
+    const timer = window.setTimeout(() => callbacksRef.current.onMediaReady?.(), 0)
+    return () => window.clearTimeout(timer)
+  }, [unplayable, mediaUrl])
 
   // Les événements du YT.Player sont branchés une seule fois, à sa création :
   // ils lisent les props via des refs pour ne jamais travailler sur des valeurs figées
@@ -399,14 +409,13 @@ export default function YouTubePlayer({
   // Pas 0 : Chrome ne transmet pas le toucher à une iframe d'opacité nulle
   const spread = visible || needsGesture
 
-  if (!videoId) {
-    return <MediaUnavailable />
-  }
+  // Ni pendant l'annonce de l'extrait, ni sur la réponse
+  const unavailable = autoPlay && !showVideo && <MediaUnavailable onVideo={visible} />
 
-  if (error) {
-    // Détail technique en console seulement (error.message est en anglais et sans intérêt
-    // pour le joueur)
-    return <MediaUnavailable />
+  // Détail technique en console seulement (error.message est en anglais et sans intérêt
+  // pour le joueur)
+  if (unplayable) {
+    return unavailable || null
   }
 
   if (!isReady) {
@@ -471,7 +480,7 @@ export default function YouTubePlayer({
       >
         <div id={playerIdRef.current} style={{ width: '100%', height: '100%' }} />
       </div>
-      {playbackError && !showVideo && <MediaUnavailable />}
+      {playbackError && unavailable}
       {/* Soundwaves - affichées seulement si showVideo est false */}
       {!visible && !playbackError && (
         <div

@@ -67,11 +67,16 @@ class FakePlayer {
 }
 
 const fakeYT = { Player: FakePlayer }
+let api: { isReady: boolean; YT: unknown; error: Error | null } = {
+  isReady: true,
+  YT: fakeYT,
+  error: null,
+}
 
 vi.mock('@/hooks/useMediaVolume', () => ({ useMediaVolume: () => 60 }))
 
 vi.mock('@/hooks/useYouTubeAPI', () => ({
-  useYouTubeAPI: () => ({ isReady: true, YT: fakeYT, error: null }),
+  useYouTubeAPI: () => api,
 }))
 
 import YouTubePlayer from '@/components/media/players/YouTubePlayer'
@@ -347,5 +352,35 @@ describe('YouTubePlayer - départ aléatoire', () => {
     player.currentTime = 110
     rerender(<YouTubePlayer {...props} autoPlay shouldPause={false} showVideo />)
     expect(player.seekTo).toHaveBeenLastCalledWith(97, true)
+  })
+})
+
+describe('YouTubePlayer - YouTube ne se charge pas', () => {
+  beforeEach(() => {
+    api = { isReady: false, YT: null, error: new Error('bloqué') }
+  })
+  afterEach(() => {
+    api = { isReady: true, YT: fakeYT, error: null }
+  })
+
+  it('dit « prêt » tout de suite, à chaque extrait : le salon n’attend pas', async () => {
+    const onMediaReady = vi.fn()
+    const props = { autoPlay: false, showVideo: false, onMediaReady }
+    const { rerender } = render(<YouTubePlayer {...props} mediaUrl={URL} />)
+    await flush()
+    expect(onMediaReady).toHaveBeenCalledTimes(1)
+    rerender(<YouTubePlayer {...props} mediaUrl="https://www.youtube.com/watch?v=def456" />)
+    await flush()
+    expect(onMediaReady).toHaveBeenCalledTimes(2)
+  })
+
+  it('le message ne couvre ni l’annonce de l’extrait, ni la réponse', () => {
+    const message = () => screen.queryByText(/ne peut pas être lu/)
+    const { rerender } = render(<YouTubePlayer mediaUrl={URL} autoPlay={false} showVideo={false} />)
+    expect(message()).toBeNull()
+    rerender(<YouTubePlayer mediaUrl={URL} autoPlay showVideo={false} />)
+    expect(message()).not.toBeNull()
+    rerender(<YouTubePlayer mediaUrl={URL} autoPlay showVideo />)
+    expect(message()).toBeNull()
   })
 })
