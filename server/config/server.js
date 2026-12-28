@@ -220,6 +220,13 @@ export function createExpressApp({
   // avec le même préfixe (vite.config.ts, `base`).
   if (staticDir) {
     const mount = basePath || '/';
+    // `assets/` : une empreinte dans chaque nom, donc jamais modifié. Un nom disparu (onglet
+    // ouvert avant une mise en ligne) est un 404, pas la page de l'app en guise de script.
+    app.use(
+      `${basePath}/assets`,
+      express.static(path.join(staticDir, 'assets'), { immutable: true, maxAge: '1y' }),
+      (req, res) => res.sendStatus(404)
+    );
     app.use(mount, express.static(staticDir));
     app.use(mount, (req, res) => {
       // Une adresse d'API inconnue répond 404 en JSON, jamais la page de l'app

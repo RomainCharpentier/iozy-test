@@ -17,6 +17,7 @@ import 'iozykit/css/components.css'
 import '@/styles/main.scss'
 import '@/services/settingsService'
 import { registerServiceWorker } from '@/utils/serviceWorker'
+import { reloadOnStaleBuild } from '@/utils/staleBuild'
 
 // Désinscrire le service worker en développement AVANT de monter l'app
 // pour éviter qu'il serve des anciennes versions en cache
@@ -42,6 +43,7 @@ if (isDevelopment && 'serviceWorker' in navigator) {
 
 // Enregistrer le service worker (sera désactivé en développement par la fonction)
 registerServiceWorker()
+reloadOnStaleBuild()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

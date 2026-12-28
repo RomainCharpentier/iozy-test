@@ -107,6 +107,8 @@ describe('Front servi sous /test', () => {
   before(async () => {
     dir = await fs.mkdtemp(path.join(os.tmpdir(), 'iozytest-static-'))
     await fs.writeFile(path.join(dir, 'index.html'), '<!doctype html><title>app</title>')
+    await fs.mkdir(path.join(dir, 'assets'))
+    await fs.writeFile(path.join(dir, 'assets', 'Page-abcd1234.js'), 'export {}')
     httpServer = createServer(createExpressApp({ basePath, staticDir: dir }))
     await new Promise((resolve) => httpServer.listen(0, '127.0.0.1', resolve))
     baseUrl = `http://127.0.0.1:${httpServer.address().port}`
@@ -125,5 +127,14 @@ describe('Front servi sous /test', () => {
     const missing = await fetch(`${baseUrl}${basePath}/api/packs`)
     assert.strictEqual(missing.status, 404)
     assert.deepStrictEqual(await missing.json(), { error: 'Adresse d’API inconnue.' })
+  })
+
+  test('fichiers construits : gardés un an ; disparu, un 404 et pas la page de l’app', async () => {
+    const asset = await fetch(`${baseUrl}${basePath}/assets/Page-abcd1234.js`)
+    assert.match(asset.headers.get('cache-control'), /max-age=31536000, immutable/)
+    const page = await fetch(`${baseUrl}${basePath}/`)
+    assert.doesNotMatch(page.headers.get('cache-control'), /immutable/, 'la page se relit toujours')
+    const gone = await fetch(`${baseUrl}${basePath}/assets/Page-ancienne.js`)
+    assert.strictEqual(gone.status, 404)
   })
 })
