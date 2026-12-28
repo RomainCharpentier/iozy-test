@@ -6,6 +6,7 @@
 
 .editorTabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.375rem;
   margin-bottom: 1rem;
 }

@@ -17,6 +17,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
+
+  @media (max-width: 18rem) {
+    flex-wrap: wrap;
+  }
 }
 
 .panelHeader h1 {
@@ -377,6 +381,7 @@
 
 .pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 1rem;

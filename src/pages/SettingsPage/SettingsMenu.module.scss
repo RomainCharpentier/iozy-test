@@ -132,4 +132,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+
+  @media (max-width: 18rem) {
+    > button {
+      white-space: normal;
+    }
+  }
 }

@@ -49,6 +49,11 @@
   border: 1px solid var(--iozy-line);
   border-radius: var(--radius-full);
   background: var(--iozy-surface);
+
+  @media (max-width: 18rem) {
+    flex-wrap: wrap;
+    border-radius: var(--radius-lg);
+  }
 }
 
 .segment {
@@ -184,6 +189,10 @@
 
 .rule {
   white-space: nowrap;
+
+  @media (max-width: 18rem) {
+    white-space: normal;
+  }
 
   @media (max-width: 22.5rem) {
     font-size: 0.8125rem;

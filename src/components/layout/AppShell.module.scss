@@ -157,6 +157,13 @@
   }
 }
 
+/* Texte du navigateur à 150 % sur un téléphone : la tuile seule, le nom reste dans l'aria-label */
+@media (max-width: 18rem) {
+  .mobileHeader .wordmark > span {
+    display: none;
+  }
+}
+
 /* Bouton-icône de l'en-tête : 40 px au bureau, 44 px au pouce. */
 .iconBtn {
   display: flex;
