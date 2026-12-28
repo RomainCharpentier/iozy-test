@@ -68,7 +68,7 @@ const lettersOnly = text => text.replace(/[^\p{L}\p{N}]/gu, '');
 
 /** « Persona 4 » n'est pas « Persona 5 » mal tapé : deux numéros différents, deux œuvres */
 function numbersDiffer(a, b) {
-    const [x, y] = [a, b].map(text => text.match(/\d+/g)?.join(' '));
+    const [x, y] = [a, b].map(text => withDigits(text).match(/\d+/g)?.join(' '));
     return Boolean(x && y) && x !== y;
 }
 

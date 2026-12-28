@@ -69,3 +69,13 @@ test('l’apostrophe courbe des téléphones vaut l’apostrophe droite', () => 
   assert.equal(compareAnswers("L'Azziza", "L'Aziza"), true);
   assert.equal(compareAnswers('L’Azziza', "L'Aziza"), true);
 });
+
+test('un autre nombre, même en lettres, est une autre réponse', () => {
+  const nains = 'Blanche-Neige et les Sept Nains';
+  for (const n of ['dix', 'six', 'huit', '10', '8']) {
+    assert.equal(compareAnswers(`Blanche-Neige et les ${n} nains`, nains), false, n);
+  }
+  assert.equal(compareAnswers('Il était deux fois dans l’Ouest', "Il était une fois dans l'Ouest"), false);
+  assert.equal(compareAnswers('Blanche neige et les sept nain', nains), true);
+  assert.equal(compareAnswers('Il etait un fois dans l ouest', "Il était une fois dans l'Ouest"), true);
+});

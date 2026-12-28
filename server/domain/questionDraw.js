@@ -72,7 +72,7 @@ function sameOrder(a, b) {
  * - `avoid` (parties plus anciennes de la soirée, la plus ancienne d'abord) : évitées comme
  *   `previous` ; s'il faut resservir, les extraits joués il y a le plus longtemps d'abord.
  * - Une même réponse (deux openings de « Naruto ») ne sort deux fois que faute d'autres
- *   questions non jouées.
+ *   questions non jouées, à rang de `priority` égal.
  * - `priority(question)` (facultatif, D-02) : rang de tirage, le plus petit d'abord
  *   (difficulté demandée, puis extraits pas encore classés, puis les autres). À rang égal,
  *   les questions non jouées passent d'abord. Sans `priority`, tirage inchangé.
