@@ -232,6 +232,7 @@ export default function ScreenPage() {
         <span>
           Extrait {round.questionIndex + 1} sur {round.total}
         </span>
+        <TeamBoard standings={standings} />
         <span className={styles.timer} data-testid="screen-timer">
           {round.waitingForGo ? '…' : left !== null ? `${left} s` : ''}
         </span>
@@ -292,7 +293,6 @@ export default function ScreenPage() {
             {isSpeed || round.isReveal ? 'trouvé' : 'répondu'}
           </p>
         )}
-        <TeamBoard standings={standings} />
         {/* La troupe : les personnages des joueurs, en grand sur la télé */}
         <Troupe
           players={players}
