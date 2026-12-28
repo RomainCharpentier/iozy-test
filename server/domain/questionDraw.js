@@ -52,6 +52,28 @@ export function dedupeQuestions(questions) {
   return unique;
 }
 
+/** Le thème d'un extrait pour l'équilibre : openings, endings et OST d'animes n'en font qu'un */
+function themeOf(question) {
+  const theme = [question.category].flat()[0];
+  return typeof theme === 'string' && theme.startsWith('animes') ? 'animes' : theme;
+}
+
+/**
+ * Range des questions à tour de rôle entre les thèmes : le premier de chacun, puis le deuxième…
+ * Dans un thème, l'ordre reçu est gardé. `drawn` (thème → nombre déjà rangé) enchaîne les listes.
+ */
+export function balanceThemes(questions, random = Math.random, drawn = new Map()) {
+  return questions
+    .map(question => {
+      const theme = themeOf(question);
+      const turn = drawn.get(theme) ?? 0;
+      drawn.set(theme, turn + 1);
+      return { question, turn, tie: random() };
+    })
+    .sort((a, b) => a.turn - b.turn || a.tie - b.tie)
+    .map(({ question }) => question);
+}
+
 function sameOrder(a, b) {
   if (a.length !== b.length) return false;
   return a.every((question, index) => {
@@ -73,6 +95,8 @@ function sameOrder(a, b) {
  *   `previous` ; s'il faut resservir, les extraits joués il y a le plus longtemps d'abord.
  * - Une même réponse (deux openings de « Naruto ») ne sort deux fois que faute d'autres
  *   questions non jouées, à rang de `priority` égal.
+ * - Parts égales entre les thèmes (`balanceThemes`), quelle que soit leur taille dans la banque ;
+ *   un thème épuisé laisse sa place aux autres.
  * - `priority(question)` (facultatif, D-02) : rang de tirage, le plus petit d'abord
  *   (difficulté demandée, puis extraits pas encore classés, puis les autres). À rang égal,
  *   les questions non jouées passent d'abord. Sans `priority`, tirage inchangé.
@@ -93,8 +117,9 @@ export function drawQuestions(pool, count, { previous = [], avoid = [], random =
   const ageOf = question => Math.max(-1, ...questionKeys(question).map(key => playedIn.get(key) ?? -1));
   const fresh = unique.filter(question => ageOf(question) < 0);
   const reused = unique.filter(question => ageOf(question) >= 0);
-  // Les réponses pas encore sorties d'abord, les répétitions ensuite
+  // Les réponses pas encore sorties d'abord, les répétitions ensuite ; chaque liste équilibrée
   const answers = new Set();
+  const drawn = new Map();
   const newAnswersFirst = questions => {
     const repeated = [];
     const first = questions.filter(question => {
@@ -103,7 +128,7 @@ export function drawQuestions(pool, count, { previous = [], avoid = [], random =
       answers.add(answer);
       return true;
     });
-    return [...first, ...repeated];
+    return [first, repeated].flatMap(list => balanceThemes(list, random, drawn));
   };
   // Mélangés, puis les plus anciens d'abord (tri stable : le reste de l'ordre tient à âge égal)
   const oldestFirst = questions =>

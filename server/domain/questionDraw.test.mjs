@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
 import { shuffle, dedupeQuestions, drawQuestions } from './questionDraw.js'
+import { buildPool } from './bank.js'
 
 const q = (id, extra = {}) => ({ id, mediaUrl: `https://youtu.be/${id}`, answer: `Réponse ${id}`, ...extra })
 const ids = (questions) => questions.map(x => x.id)
@@ -168,6 +169,37 @@ describe('drawQuestions', () => {
       const next = drawQuestions(pool, 3, { previous: [pool[3], pool[4]] })
       assert.deepStrictEqual(ids(next).sort(), ['a', 'b', 'c'])
     }
+  })
+
+  describe('parts égales entre les thèmes', () => {
+    const many = (category, n) => Array.from({ length: n }, (_, i) => q(`${category}-${i}`, { category }))
+    const count = (questions, start) => questions.filter(x => x.category.startsWith(start)).length
+
+    test('un petit thème sort autant qu’un gros, les animes comptent pour un', () => {
+      const pool = [...many('animes-openings', 60), ...many('animes-endings', 30), ...many('chansons', 50), ...many('jeux', 6)]
+      for (let i = 0; i < 100; i++) {
+        const result = drawQuestions(pool, 9)
+        assert.deepStrictEqual(['animes', 'chansons', 'jeux'].map(c => count(result, c)), [3, 3, 3])
+        // 10 pour 3 thèmes : un seul en a un de plus
+        assert.deepStrictEqual(['animes', 'chansons', 'jeux'].map(c => count(drawQuestions(pool, 10), c)).filter(n => n < 3 || n > 4), [])
+      }
+    })
+
+    test('un thème épuisé laisse sa place aux autres', () => {
+      const result = drawQuestions([...many('chansons', 30), ...many('jeux', 2)], 10)
+      assert.deepStrictEqual([count(result, 'chansons'), count(result, 'jeux')], [8, 2])
+    })
+
+    test('la difficulté passe avant, l’équilibre se fait à niveau égal', () => {
+      const pool = [...many('chansons', 10), ...many('jeux', 10)]
+      const priority = x => (x.category === 'jeux' && x.id !== 'jeux-0' ? 1 : 0)
+      assert.strictEqual(count(drawQuestions(pool, 11, { priority }), 'chansons'), 10)
+    })
+
+    test('le pool borné à 500 garde les petits thèmes entiers', () => {
+      const pool = buildPool([...many('chansons', 900), ...many('disney', 40)], ['chansons', 'disney'])
+      assert.deepStrictEqual([pool.length, count(pool, 'disney')], [500, 40])
+    })
   })
 
   test('aléa dégénéré : l’ordre change quand même (filet de sécurité)', () => {

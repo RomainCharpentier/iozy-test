@@ -6,7 +6,7 @@
  * aucune réponse (des nombres d'extraits par thème, et la liste triée des
  * réponses possibles pour l'autocomplétion). Aucune fonction ne mute ses entrées.
  */
-import { dedupeQuestions, shuffle } from './questionDraw.js';
+import { balanceThemes, dedupeQuestions, shuffle } from './questionDraw.js';
 
 /** Taille maximale du pool gardé pour une partie (même borne que le client autrefois). */
 export const POOL_MAX = 500;
@@ -115,9 +115,9 @@ export function buildPool(questions, categories, timeLimit) {
   return boundPool(questionsForCategories(questions, categories), timeLimit);
 }
 
-/** Mélangé avant d'être borné : au-delà de POOL_MAX, chaque extrait garde sa chance. */
+/** Mélangé et équilibré avant d'être borné : au-delà de POOL_MAX, un petit thème reste entier. */
 export function boundPool(questions, timeLimit) {
-  return shuffle(questions)
+  return balanceThemes(shuffle(questions))
     .slice(0, POOL_MAX)
     .map(question => (timeLimit ? { ...question, timeLimit } : { ...question }));
 }
