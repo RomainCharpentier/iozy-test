@@ -13022,22 +13022,6 @@
       "loudness": 0.3
     },
     {
-      "id": "15c52aef-b3ab-46af-b62a-5fcb028139c6",
-      "category": "films",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=vzgInDxzyGU",
-      "answer": "La Reine des neiges",
-      "hint": "Disney",
-      "aliases": [
-        "Frozen"
-      ],
-      "duration": 227,
-      "tags": [
-        "Années 2010"
-      ],
-      "loudness": -4.2
-    },
-    {
       "id": "e432b38e-191b-4498-a067-cc2ac1ebb526",
       "category": "films",
       "type": "video",
@@ -13215,19 +13199,6 @@
       "loudness": -3.2
     },
     {
-      "id": "5412ebec-9011-4294-9cf0-ef33ae382be3",
-      "category": "films",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=L_jWHffIx5E",
-      "answer": "Shrek",
-      "hint": "Ogre vert",
-      "duration": 237,
-      "tags": [
-        "Années 2000"
-      ],
-      "loudness": 3.8
-    },
-    {
       "id": "8e509f06-6432-45e5-bd56-18c61c99c380",
       "category": "films",
       "type": "video",
@@ -13370,23 +13341,6 @@
         "Années 2010"
       ],
       "loudness": -3.3
-    },
-    {
-      "id": "c2d2505a-54f8-4cc6-a81f-40dd8ed25c89",
-      "category": "films",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=3E78T8h5EhA",
-      "answer": "Spider-Man: New Generation",
-      "hint": "Miles Morales",
-      "aliases": [
-        "Spider-Man",
-        "Into the Spider-Verse"
-      ],
-      "duration": 123,
-      "tags": [
-        "Années 2010"
-      ],
-      "loudness": 5.6
     },
     {
       "id": "2cea1bd0-ce7b-4fe8-ab0d-d106120a736b",
@@ -13584,19 +13538,6 @@
       "loudness": -8.9
     },
     {
-      "id": "d67a96ca-3eb6-4e05-aa4c-2d16d0ae415e",
-      "category": "films",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=BTPTKOoMX24",
-      "answer": "Toy Story",
-      "hint": "Cow-boy et cosmonaute en plastique",
-      "duration": 128,
-      "tags": [
-        "Années 90"
-      ],
-      "loudness": -1
-    },
-    {
       "id": "ac25286c-3dc9-4453-a414-b6e34a599c56",
       "category": "films",
       "type": "video",
@@ -13659,23 +13600,6 @@
       ],
       "loudness": -3.1,
       "still": true
-    },
-    {
-      "id": "1f30d6d9-90f8-47b9-971c-30c73e6032ff",
-      "category": "films",
-      "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=gSigplXJPh8",
-      "answer": "Le Livre de la jungle",
-      "hint": "Disney",
-      "aliases": [
-        "The Jungle Book"
-      ],
-      "duration": 282,
-      "still": true,
-      "tags": [
-        "Avant 1980"
-      ],
-      "loudness": -3.2
     },
     {
       "id": "88bbb524-1d0e-4760-b5b7-218bec47e3ad",
@@ -16474,6 +16398,61 @@
         "Avant 1980"
       ],
       "loudness": -3.8
+    },
+    {
+      "id": "15c52aef-b3ab-46af-b62a-5fcb028139c6",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vzgInDxzyGU",
+      "answer": "La Reine des neiges",
+      "hint": "Disney",
+      "aliases": [
+        "Frozen"
+      ],
+      "duration": 227,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.2,
+      "fields": {
+        "song": "Libérée, délivrée"
+      }
+    },
+    {
+      "id": "d67a96ca-3eb6-4e05-aa4c-2d16d0ae415e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BTPTKOoMX24",
+      "answer": "Toy Story",
+      "hint": "Cow-boy et cosmonaute en plastique",
+      "duration": 128,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -1,
+      "fields": {
+        "song": "Je suis ton ami"
+      }
+    },
+    {
+      "id": "1f30d6d9-90f8-47b9-971c-30c73e6032ff",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gSigplXJPh8",
+      "answer": "Le Livre de la jungle",
+      "hint": "Disney",
+      "aliases": [
+        "The Jungle Book"
+      ],
+      "duration": 282,
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -3.2,
+      "fields": {
+        "song": "Il en faut peu pour être heureux"
+      }
     }
   ],
   "dessins-animes": [
@@ -19827,6 +19806,1074 @@
       "tags": [
         "Années 2010"
       ]
+    }
+  ],
+  "films-animes": [
+    {
+      "id": "5412ebec-9011-4294-9cf0-ef33ae382be3",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=L_jWHffIx5E",
+      "answer": "Shrek",
+      "hint": "Ogre vert",
+      "duration": 237,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 3.8,
+      "fields": {
+        "song": "All Star"
+      }
+    },
+    {
+      "id": "c2d2505a-54f8-4cc6-a81f-40dd8ed25c89",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3E78T8h5EhA",
+      "answer": "Spider-Man: New Generation",
+      "hint": "Miles Morales",
+      "aliases": [
+        "Spider-Man",
+        "Into the Spider-Verse"
+      ],
+      "duration": 123,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.6,
+      "fields": {
+        "song": "Sunflower"
+      }
+    },
+    {
+      "id": "fd0c33fd-6212-478d-a7e5-a22e4a222ff1",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=s8EAdlxwsq8",
+      "answer": "Le Chat potté 2 : La Dernière Quête",
+      "aliases": [
+        "Le Chat potté 2",
+        "Le Chat potté",
+        "Puss in Boots"
+      ],
+      "hint": "Neuvième et dernière vie",
+      "duration": 176,
+      "fields": {
+        "song": "Fearless Hero"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 4
+    },
+    {
+      "id": "2a4bfd72-3bce-4952-8d7b-5ae1435a4c21",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NfVFXx56zP4",
+      "answer": "Les Trolls",
+      "aliases": [
+        "Trolls"
+      ],
+      "hint": "Cheveux colorés et câlins à heure fixe",
+      "duration": 186,
+      "fields": {
+        "song": "Can't Stop the Feeling!"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "815c32e8-6fed-41af-ac5a-fdf8be85f71a",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DoJtK7upCdg",
+      "answer": "Les Trolls 2",
+      "aliases": [
+        "Les Trolls 2 : Tournée mondiale",
+        "Trolls World Tour",
+        "Les Trolls",
+        "Trolls 2"
+      ],
+      "hint": "Six cordes et six royaumes de musique",
+      "duration": 248,
+      "fields": {
+        "song": "Just Sing"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 3.9
+    },
+    {
+      "id": "68b1c1e6-467c-4b9f-8b9e-80a56a0420c8",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YIptWV8jKws",
+      "answer": "Les Trolls 3",
+      "aliases": [
+        "Trolls 3",
+        "Les Trolls",
+        "Trolls Band Together"
+      ],
+      "hint": "Un boys band de frères se reforme",
+      "duration": 217,
+      "fields": {
+        "song": "Better Place"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 6.1
+    },
+    {
+      "id": "003bc3b3-f7db-4728-9be5-b35c5fd18925",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IpPIK4T068s",
+      "answer": "Dragons",
+      "aliases": [
+        "How to Train Your Dragon",
+        "Dragons 1"
+      ],
+      "hint": "Un Viking et sa Furie nocturne",
+      "duration": 156,
+      "fields": {
+        "song": "Test Drive"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.7
+    },
+    {
+      "id": "9601da15-1246-4ba0-9124-ac202f7e3fc6",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ISrXh4dWZ-U",
+      "answer": "Dragons 2",
+      "aliases": [
+        "How to Train Your Dragon 2",
+        "Dragons"
+      ],
+      "hint": "Harold, cinq ans plus tard",
+      "duration": 167,
+      "fields": {
+        "song": "Where No One Goes"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 3.5
+    },
+    {
+      "id": "b2778311-86a2-404a-9130-96ddbe64b45f",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=d7W5jppeFWg",
+      "answer": "Moi, moche et méchant",
+      "aliases": [
+        "Despicable Me",
+        "Moi moche et méchant"
+      ],
+      "hint": "Voler la Lune",
+      "duration": 255,
+      "fields": {
+        "song": "Despicable Me"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.5
+    },
+    {
+      "id": "f75a06f8-e7e4-4bfc-ae98-95c20576ae94",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Oy39gZzS2m8",
+      "answer": "Moi, moche et méchant 2",
+      "aliases": [
+        "Despicable Me 2",
+        "Moi, moche et méchant"
+      ],
+      "hint": "Un cupcake pour couverture",
+      "duration": 98,
+      "fields": {
+        "song": "I Swear"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 1.1
+    },
+    {
+      "id": "8619554f-4ba3-4aab-9669-319c83a785be",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ng_Lmb0-aTk",
+      "answer": "Moi, moche et méchant 3",
+      "aliases": [
+        "Despicable Me 3",
+        "Moi, moche et méchant"
+      ],
+      "hint": "Deux jumeaux et un méchant des années 80",
+      "duration": 218,
+      "fields": {
+        "song": "Yellow Light"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 3.9
+    },
+    {
+      "id": "1ed9f3ac-d7f3-483e-9091-e091258d5cf3",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=v323ol9siTU",
+      "answer": "Les Minions 2",
+      "aliases": [
+        "Les Minions 2 : Il était une fois Gru",
+        "Minions 2",
+        "Les Minions",
+        "Minions"
+      ],
+      "hint": "Un méchant de onze ans et trois quarts",
+      "duration": 203,
+      "fields": {
+        "song": "Turn Up the Sunshine"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "6de8fee1-85c0-403c-b44e-16089fb5d395",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bkkC5AjTvok",
+      "answer": "Madagascar 3",
+      "aliases": [
+        "Madagascar 3 : Bons baisers d'Europe",
+        "Madagascar"
+      ],
+      "hint": "Un cirque à travers l'Europe",
+      "duration": 53,
+      "fields": {
+        "song": "Afro Circus"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.1
+    },
+    {
+      "id": "0c070430-c719-42d7-a547-043c589d70c8",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2KlvanynRwA",
+      "answer": "Madagascar 2",
+      "aliases": [
+        "Madagascar 2 : La Grande Évasion",
+        "Madagascar"
+      ],
+      "hint": "Quatre animaux de zoo en Afrique",
+      "duration": 205,
+      "fields": {
+        "song": "The Traveling Song"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.8
+    },
+    {
+      "id": "6aefafc0-b37f-48a0-835c-9fa4cc58f2eb",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XJgF5LLue8c",
+      "answer": "Kung Fu Panda",
+      "hint": "Le Guerrier dragon adore les nouilles",
+      "duration": 149,
+      "fields": {
+        "song": "Kung Fu Fighting"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 0.6
+    },
+    {
+      "id": "9df4ea34-c0cd-4eea-8edc-20790ed17913",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_oYSiPBUuC8",
+      "answer": "Kung Fu Panda 4",
+      "aliases": [
+        "Kung Fu Panda"
+      ],
+      "hint": "Une renarde et la Caméléone",
+      "duration": 106,
+      "fields": {
+        "song": "...Baby One More Time"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 5.1
+    },
+    {
+      "id": "a65fd621-e295-42b6-935c-75b8b26abddc",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IGMabBGydC0",
+      "answer": "L'Âge de glace",
+      "aliases": [
+        "Ice Age",
+        "L'Age de glace"
+      ],
+      "hint": "Un mammouth, un paresseux et un tigre",
+      "duration": 238,
+      "fields": {
+        "song": "Send Me on My Way"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.1
+    },
+    {
+      "id": "df2cca40-11f6-48ba-a38b-2ffadf9a126a",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=z0K03sY6oc0",
+      "answer": "Rio",
+      "hint": "Un ara bleu du Minnesota",
+      "duration": 228,
+      "fields": {
+        "song": "Real in Rio"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 4.3
+    },
+    {
+      "id": "57e2eac3-60b7-45b4-98d1-4cc7cba89061",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_cl5c-Q1BC4",
+      "answer": "Rio 2",
+      "aliases": [
+        "Rio"
+      ],
+      "hint": "Une famille d'aras en Amazonie",
+      "duration": 212,
+      "fields": {
+        "song": "What Is Love"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "5508cb26-3857-460b-9c8e-8a512a81809b",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IPmZMxGLBnI",
+      "answer": "Happy Feet",
+      "hint": "Un manchot qui fait des claquettes",
+      "duration": 276,
+      "fields": {
+        "song": "The Song of the Heart"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 3.8
+    },
+    {
+      "id": "976d7b88-a2f3-435d-a213-767ec8a0804e",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hNMMN46uFCc",
+      "answer": "Tous en scène",
+      "aliases": [
+        "Sing"
+      ],
+      "hint": "Un koala et un concours de chant",
+      "duration": 164,
+      "fields": {
+        "song": "Faith"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.3
+    },
+    {
+      "id": "aba565d9-7a27-4e88-b958-f10d54c1b8d5",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hX1JolftnxE",
+      "answer": "Tous en scène 2",
+      "aliases": [
+        "Sing 2",
+        "Tous en scène"
+      ],
+      "hint": "Un koala et un lion rockeur",
+      "duration": 210,
+      "fields": {
+        "song": "Your Song Saved My Life"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 5.2
+    },
+    {
+      "id": "0b5c65ce-8449-4c61-a95a-aa2610ab9f5d",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=StTqXEQ2l-Y",
+      "answer": "La Grande Aventure Lego",
+      "aliases": [
+        "The Lego Movie",
+        "Lego, le film"
+      ],
+      "hint": "Tout en briques",
+      "duration": 164,
+      "fields": {
+        "song": "Everything Is Awesome"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.3
+    },
+    {
+      "id": "5206f032-5800-4225-ba9e-5972bebdd8bb",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LKaXY4IdZ40",
+      "answer": "Le Prince d'Égypte",
+      "aliases": [
+        "The Prince of Egypt"
+      ],
+      "hint": "Moïse et Ramsès",
+      "duration": 298,
+      "fields": {
+        "song": "When You Believe"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -0.7
+    },
+    {
+      "id": "57e652de-a235-47cd-8e72-e7442cf55f96",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=93TS94f9NP4",
+      "answer": "La Route d'Eldorado",
+      "aliases": [
+        "The Road to El Dorado",
+        "Eldorado"
+      ],
+      "hint": "Tulio et Miguel, chercheurs d'or",
+      "duration": 288,
+      "fields": {
+        "song": "Someday Out of the Blue"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.4
+    },
+    {
+      "id": "71050be6-a3d6-49d4-8d8c-46a4c502822f",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fIgfO9gD5GY",
+      "answer": "Spirit, l'étalon des plaines",
+      "aliases": [
+        "Spirit",
+        "Spirit: Stallion of the Cimarron"
+      ],
+      "hint": "Un cheval sauvage du Far West",
+      "duration": 278,
+      "fields": {
+        "song": "Here I Am"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 5.2
+    },
+    {
+      "id": "ac4007c2-b79e-43fc-a2f8-13f70abb9bbc",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_twEtcKizvU",
+      "answer": "Comme des bêtes",
+      "aliases": [
+        "The Secret Life of Pets"
+      ],
+      "hint": "Ce que font nos animaux quand on part",
+      "duration": 158,
+      "fields": {
+        "song": "Meet the Pets"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.5
+    },
+    {
+      "id": "2f949114-5186-49df-a573-076af620dc3d",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=euwqT8Kjr0g",
+      "answer": "Le Robot sauvage",
+      "aliases": [
+        "The Wild Robot"
+      ],
+      "hint": "Roz élève une oie",
+      "duration": 222,
+      "fields": {
+        "song": "Kiss the Sky"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -7.1
+    },
+    {
+      "id": "4d8e9a3a-cd1d-4a02-bfa3-63eda33d1961",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GAs67cRfmQI",
+      "answer": "Le Grinch",
+      "aliases": [
+        "The Grinch",
+        "Grinch"
+      ],
+      "hint": "Il déteste Noël",
+      "duration": 109,
+      "fields": {
+        "song": "You're a Mean One"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 4.8
+    },
+    {
+      "id": "0b56f6cf-4c29-4d13-97c3-27c0f940e9b1",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aW7bzd8uwyQ",
+      "answer": "Super Mario Bros. le film",
+      "aliases": [
+        "Super Mario Bros",
+        "Mario",
+        "Super Mario",
+        "The Super Mario Bros. Movie"
+      ],
+      "hint": "Bowser amoureux au piano",
+      "duration": 171,
+      "fields": {
+        "song": "Peaches"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -0.6
+    },
+    {
+      "id": "2e8266ce-3867-447b-a83f-3b3ed3c79c9a",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9cZ7Nl3Ynxo",
+      "answer": "KPop Demon Hunters",
+      "aliases": [
+        "K-Pop Demon Hunters",
+        "KPDH"
+      ],
+      "hint": "Des stars de la chanson contre les démons",
+      "duration": 151,
+      "fields": {
+        "song": "Soda Pop"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 6.8
+    },
+    {
+      "id": "7fbbcdda-71a8-4fc3-aff2-6b180c54296b",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=e7RvFZ6XtkI",
+      "answer": "Spider-Man: Across the Spider-Verse",
+      "aliases": [
+        "Across the Spider-Verse",
+        "Spider-Verse",
+        "Spider-Man"
+      ],
+      "hint": "Miles Morales entre les mondes",
+      "duration": 148,
+      "fields": {
+        "song": "Annihilate"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 5.2
+    },
+    {
+      "id": "e4a582c7-88b3-4bb7-a9c9-f9e4ea0945dd",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2xttF0lM_Wk",
+      "answer": "Le Pôle Express",
+      "aliases": [
+        "The Polar Express",
+        "Pôle Express"
+      ],
+      "hint": "Un train la nuit de Noël",
+      "duration": 244,
+      "fields": {
+        "song": "Believe"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 1.2
+    },
+    {
+      "id": "0e8aa608-96ab-4d20-84f4-7d9717b75fcc",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0ux2MzgGQn8",
+      "answer": "Les Noces funèbres",
+      "aliases": [
+        "Corpse Bride"
+      ],
+      "hint": "Un marié chez les morts",
+      "duration": 207,
+      "fields": {
+        "song": "Remains of the Day"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.3
+    },
+    {
+      "id": "16b6c022-8260-438a-8202-dee16e26a9ba",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LsqRyC4663U",
+      "answer": "Ernest et Célestine",
+      "aliases": [
+        "Ernest & Célestine"
+      ],
+      "hint": "Un ours et une souris",
+      "duration": 279,
+      "fields": {
+        "song": "La Chanson d'Ernest et Célestine"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 4.9
+    },
+    {
+      "id": "86422632-6129-4716-aa67-0bd5ea5d5cf6",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9Z-NbQvhzKM",
+      "answer": "Un monstre à Paris",
+      "aliases": [
+        "Un monstre a Paris",
+        "A Monster in Paris"
+      ],
+      "hint": "Francœur dans la capitale inondée de 1910",
+      "duration": 182,
+      "fields": {
+        "song": "La Seine"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0.2
+    },
+    {
+      "id": "28f35c36-e22b-4080-a2e9-a134632df542",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Qlsu7RhOnsQ",
+      "answer": "Ballerina",
+      "aliases": [
+        "Leap!"
+      ],
+      "hint": "Une orpheline bretonne à l'Opéra",
+      "duration": 206,
+      "fields": {
+        "song": "Cut to the Feeling"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.8
+    },
+    {
+      "id": "89470385-9626-44e0-b817-876253abc185",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=I629y0oqBMg",
+      "answer": "Miraculous, le film",
+      "aliases": [
+        "Miraculous",
+        "Miraculous Ladybug",
+        "Ladybug et Chat Noir"
+      ],
+      "hint": "Coccinelle et chat noir à Paris",
+      "duration": 270,
+      "fields": {
+        "song": "Plus forts ensemble"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 3.8
+    },
+    {
+      "id": "d090ba23-de8d-4b7a-b5ca-b5d4223f2111",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gjJdF6qbIKg",
+      "answer": "Arthur et les Minimoys",
+      "aliases": [
+        "Arthur",
+        "Arthur and the Invisibles"
+      ],
+      "hint": "Un garçon de deux millimètres au fond du jardin",
+      "duration": 128,
+      "fields": {
+        "song": "Arthur the Hero"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.9
+    },
+    {
+      "id": "1921d632-5640-4564-a7b4-cf9778ecead4",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qfZeaqqksms",
+      "answer": "Les Douze Travaux d'Astérix",
+      "aliases": [
+        "Les 12 Travaux d'Astérix",
+        "Astérix",
+        "The Twelve Tasks of Asterix"
+      ],
+      "hint": "La maison qui rend fou",
+      "duration": 134,
+      "fields": {
+        "song": "Thème principal"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 1
+    },
+    {
+      "id": "520684f7-13d5-4ddb-b482-a540210fb4fd",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-6SxBYf6nqo",
+      "answer": "Astérix et les Vikings",
+      "aliases": [
+        "Astérix"
+      ],
+      "hint": "Goudurix et les Normands",
+      "duration": 165,
+      "fields": {
+        "song": "Tous les secrets de ton cœur"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 5.5
+    },
+    {
+      "id": "e2a166b9-4539-4676-a107-3de2f29b7a6a",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HK6U_hqnTHo",
+      "answer": "Le Petit Dinosaure et la Vallée des merveilles",
+      "aliases": [
+        "Le Petit Dinosaure",
+        "The Land Before Time"
+      ],
+      "hint": "Petit-Pied cherche ses grands-parents",
+      "duration": 249,
+      "fields": {
+        "song": "If We Hold On Together"
+      },
+      "still": true,
+      "tags": [
+        "Années 80"
+      ],
+      "loudness": -2.2
+    },
+    {
+      "id": "5c96d6f5-282b-408b-9723-f99d4e50a742",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QqLs0CBNoSA",
+      "answer": "Les Pingouins de Madagascar",
+      "aliases": [
+        "Penguins of Madagascar",
+        "Les Pingouins"
+      ],
+      "hint": "Commandant, Kowalski, Rico et Soldat",
+      "duration": 191,
+      "fields": {
+        "song": "Celebrate"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "69cce728-7f81-494b-993e-cba779746b32",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Auat0fPmP2g",
+      "answer": "Alvin et les Chipmunks",
+      "aliases": [
+        "Alvin and the Chipmunks",
+        "Alvin",
+        "Les Chipmunks"
+      ],
+      "hint": "Trois tamias aux voix aiguës",
+      "duration": 182,
+      "fields": {
+        "song": "Witch Doctor"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.4
+    },
+    {
+      "id": "c162985b-3623-4837-8eb5-14a9b5274996",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=acUqPKHG4JQ",
+      "answer": "Bob l'éponge, le film : Un héros sort de l'eau",
+      "aliases": [
+        "Bob l'éponge",
+        "Bob l'éponge, le film",
+        "Bob l'éponge 2",
+        "SpongeBob"
+      ],
+      "hint": "Une recette volée remonte à la surface",
+      "duration": 155,
+      "fields": {
+        "song": "Squeeze Me"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 4.7
+    },
+    {
+      "id": "7b047c9d-0c66-4514-bd0d-25c2f468fea8",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NVcSNnqRD0c",
+      "answer": "Les Schtroumpfs 2",
+      "aliases": [
+        "Les Schtroumpfs",
+        "The Smurfs 2",
+        "The Smurfs"
+      ],
+      "hint": "Petits bonshommes bleus à Paris",
+      "duration": 261,
+      "fields": {
+        "song": "Ooh La La"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.5
+    },
+    {
+      "id": "695b3ec7-dff3-403e-906e-f80023e0fd1a",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=koWKsgOSs1w",
+      "answer": "Anastasia",
+      "hint": "Une boîte à musique et un passé oublié",
+      "duration": 169,
+      "fields": {
+        "song": "Once Upon a December"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 0
+    },
+    {
+      "id": "67c9d46b-1cf6-4315-933d-9957e0420da2",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gZQJsceaqDA",
+      "answer": "Anastasia",
+      "hint": "Une orpheline en route vers Paris",
+      "duration": 176,
+      "fields": {
+        "song": "Journey to the Past"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 0.4
+    },
+    {
+      "id": "163e58e5-69d2-4e8e-9996-5b10ec8d8fe4",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=p_Hl9Vune6A",
+      "answer": "Chicken Run",
+      "aliases": [
+        "Chicken Run : la grande évasion"
+      ],
+      "hint": "Des poules préparent leur évasion",
+      "duration": 204,
+      "fields": {
+        "song": "Main Titles"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 1.3
+    },
+    {
+      "id": "2528362e-bc73-4b10-acf6-323c8525fd21",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hohuFW0zQUw",
+      "answer": "KPop Demon Hunters",
+      "aliases": [
+        "K-Pop Demon Hunters",
+        "KPDH"
+      ],
+      "hint": "Rumi, Mira et Zoey",
+      "duration": 136,
+      "fields": {
+        "song": "Golden"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -5.9
+    },
+    {
+      "id": "9d967b88-479f-41da-a834-9a2254c6e1d0",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XnIUVHtLC08",
+      "answer": "Coraline",
+      "hint": "Une petite porte et des yeux en boutons",
+      "duration": 118,
+      "fields": {
+        "song": "End Credits"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.4
+    },
+    {
+      "id": "aeb4dcc7-f820-4987-8fa4-0c77e706fc8d",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Uifz71oucGw",
+      "answer": "Astérix et Cléopâtre",
+      "aliases": [
+        "Astérix",
+        "Asterix and Cleopatra"
+      ],
+      "hint": "Un palais à construire en trois mois",
+      "duration": 128,
+      "fields": {
+        "song": "Le Pudding à l'arsenic"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 1.3
+    },
+    {
+      "id": "206e8494-f0e5-4356-9deb-ff3cdd8f6ef6",
+      "category": "films-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tUcRIw4QV_U",
+      "answer": "Shrek 2",
+      "aliases": [
+        "Shrek"
+      ],
+      "hint": "Un ogre chez ses beaux-parents",
+      "duration": 201,
+      "fields": {
+        "song": "Holding Out for a Hero"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.3
     }
   ]
 }
