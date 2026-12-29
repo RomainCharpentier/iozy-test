@@ -491,7 +491,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fcecd3",
+          "source": "#fbe7d5",
           "keepValue": 0.15,
           "seeds": [
             "#fce7d4",
@@ -503,7 +503,7 @@
         },
         "outfitMain": {
           "map": "0.b",
-          "source": "#3c4470",
+          "source": "#3e446c",
           "keepValue": 0.4,
           "seeds": [
             "#343250",
@@ -512,7 +512,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#b58df6",
+          "source": "#b48cf6",
           "keepValue": 0.4,
           "seeds": [
             "#9a7fcd"
@@ -579,7 +579,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fbe6ce",
+          "source": "#fae8d5",
           "keepValue": 0.15,
           "seeds": [
             "#fce7d4",
@@ -600,7 +600,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#ab8ae7",
+          "source": "#ab89e7",
           "keepValue": 0.4,
           "seeds": [
             "#9a7fcd"

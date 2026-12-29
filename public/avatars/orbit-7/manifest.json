@@ -451,7 +451,7 @@
         },
         "accent": {
           "map": "0.g",
-          "source": "#a6f5aa",
+          "source": "#a7f6aa",
           "keepValue": 0.4,
           "seeds": [
             "#a8f5a8",
@@ -627,7 +627,7 @@
         },
         "accent": {
           "map": "0.g",
-          "source": "#91eaa3",
+          "source": "#92eaa3",
           "keepValue": 0.4,
           "seeds": [
             "#a8f5a8",
@@ -636,7 +636,7 @@
         },
         "outfitMain": {
           "map": "0.b",
-          "source": "#3a385c",
+          "source": "#3a385d",
           "keepValue": 0.4,
           "seeds": [
             "#2e3045",

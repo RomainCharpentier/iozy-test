@@ -10,6 +10,7 @@
     ],
     "skin": [
       "#bc7c60",
+      "#d98650",
       "#895751",
       "#ee787d",
       "#c3656b",
@@ -213,7 +214,31 @@
     {
       "outfit": "magique",
       "name": "Magique",
-      "scale": "sheet"
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              550,
+              594,
+              650,
+              680
+            ]
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "patches": {
+    "happy": {
+      "skin": [
+        [
+          506,
+          531,
+          634,
+          635
+        ]
+      ]
+    }
+  }
 }
