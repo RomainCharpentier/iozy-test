@@ -29,6 +29,8 @@ export function isGuessing(room) {
  */
 export function tryChat(room, player, now = Date.now()) {
   if (!room || !player || (room.gameState === 'playing' && isGuessing(room))) return false;
+  // Chat coupé par un admin pour ce compte (roomHandlers.js, `applyAccount`)
+  if (player.chatOff) return false;
   if (typeof player.lastChatAt === 'number' && now - player.lastChatAt < CHAT_COOLDOWN_MS) {
     return false;
   }

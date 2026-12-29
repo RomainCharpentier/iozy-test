@@ -14,7 +14,7 @@
 
 import { checkChibi, chibiCatalogue, normalizeChibi, seededChibi } from './chibi.js';
 import {
-  ODDS, PRICES, SHARDS, buyPiece, describePiece, normalizeOwned, openPack, owns, packsOf, pieceKey,
+  HIDDEN, ODDS, PRICES, SHARDS, buyPiece, describePiece, normalizeOwned, openPack, owns, packsOf, pieceKey,
   rarityOf,
 } from './packs.js';
 
@@ -52,7 +52,7 @@ export function levelProgress(xp) {
 export function emptyProgress() {
   return {
     xp: 0, games: 0, wins: 0, podiums: 0, found: 0, fastFinds: 0, perfectGames: 0,
-    teamWins: 0, bestMs: null, foundByCategory: {}, achievements: {}, owned: [], shards: 0, packsOpened: 0,
+    teamWins: 0, bestMs: null, foundByCategory: {}, achievements: {}, owned: [], shards: 0, packsOpened: 0, gifts: 0,
   };
 }
 
@@ -71,7 +71,7 @@ export function normalizeProgress(progress) {
   if (progress.achievements && typeof progress.achievements === 'object') {
     for (const [k, v] of Object.entries(progress.achievements)) if (typeof v === 'string') out.achievements[k] = v;
   }
-  for (const key of ['shards', 'packsOpened']) {
+  for (const key of ['shards', 'packsOpened', 'gifts']) {
     if (Number.isFinite(progress[key]) && progress[key] >= 0) out[key] = Math.floor(progress[key]);
   }
   out.owned = normalizeOwned(progress.owned, { level: levelOf(out.xp), achievements: out.achievements });
@@ -375,7 +375,11 @@ export function toPublicProgress(progressIn, look, { allUnlocked = false } = {})
     },
     chibi: chibiCatalogue().map(avatar => ({
       ...avatar,
-      palettes: avatar.palettes.map(palette => ({ ...palette, ...pieceView(p, pieceKey('palette', `${avatar.id}:${palette.id}`)) })),
+      // Une pièce masquée n'est montrée qu'à qui l'a
+      palettes: avatar.palettes
+        .map(palette => ({ ...palette, key: pieceKey('palette', `${avatar.id}:${palette.id}`) }))
+        .filter(({ key }) => !HIDDEN.has(key) || owns(p, key))
+        .map(({ key, ...palette }) => ({ ...palette, ...pieceView(p, key) })),
     })),
   };
 }

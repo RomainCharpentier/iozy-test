@@ -153,6 +153,8 @@ export interface Friend extends FriendCard {
     players: number
     full: boolean
   } | null
+  /** Il t'invite dans ce salon */
+  invited: boolean
 }
 
 export interface FriendsView {
@@ -202,6 +204,8 @@ export const accountApi = {
   friends: (): Promise<FriendsView> => apiRequest('/api/account/friends'),
   addFriend: (pseudo: string): Promise<FriendsView> =>
     apiRequest('/api/account/friends', post({ pseudo })),
+  inviteFriend: (pseudo: string): Promise<void> =>
+    apiRequest(`/api/account/friends/${encodeURIComponent(pseudo)}/invite`, { method: 'POST' }),
   removeFriend: (pseudo: string): Promise<FriendsView> =>
     apiRequest(`/api/account/friends/${encodeURIComponent(pseudo)}`, { method: 'DELETE' }),
   prefs: (): Promise<GamePrefs> => apiRequest('/api/account/prefs'),

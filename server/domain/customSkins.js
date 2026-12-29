@@ -4,19 +4,22 @@
  * de couleur, `src/lib/avatar/sheet.ts`) et envoie les images au serveur, qui les garde dans
  * `data/skins/` (infrastructure/skinRepository.js) et les sert sous `/api/skins/files`.
  *
- * Deux sortes :
- * - `new` : une tenue de plus, avec sa palette (id, nom, rareté légendaire ou mythique), ajoutée
+ * Trois sortes :
+ * - `new` : une tenue de plus, avec sa palette (id, nom, rareté), ajoutée
  *   au personnage (`CHIBI_AVATARS`, avant Platine) et aux paquets (`RARITY`) au chargement ;
  * - `redo` : une planche refaite pour un skin qui existe déjà (même id, même nom, même rareté),
- *   qui remplace ses images (le manifeste public reste, le client prend celles de l'atelier).
+ *   qui remplace ses images (le manifeste public reste, le client prend celles de l'atelier) ;
+ * - `chroma` (2026-12-29) : une palette de plus, sans image : les couleurs d'une tenue changées.
+ *
+ * Par-dessus, un réglage par palette (`overrides`) change le nom et la rareté ou la masque, même
+ * pour un skin du jeu.
  *
  * Retirer un skin `new` retire sa palette : un joueur qui l'avait la perd (`normalizeOwned`
  * ignore une clé inconnue) et un look qui la portait revient à la palette dessinée.
  */
 import { CHIBI_AVATARS } from './chibi.js';
-import { RARITY } from './packs.js';
+import { HIDDEN, RARITIES, RARITY } from './packs.js';
 
-export const SKIN_RARITIES = ['legendaire', 'mythique'];
 export const SKIN_ID_RE = /^[a-z][a-z0-9-]{1,23}$/;
 export const SKIN_NAME_MAX = 24;
 export const SKIN_POSES = ['neutral', 'happy', 'sad'];
@@ -25,6 +28,14 @@ export const SKIN_FILE_MAX = 3 * 1024 * 1024;
 const ZONE_ID_RE = /^[a-z][a-zA-Z0-9]{0,23}$/;
 const MAP_RE = /^[01]\.[rgb]$/;
 const HEX_RE = /^#[0-9a-f]{6}$/i;
+
+const NAME_ERROR = `Nom : 1 à ${SKIN_NAME_MAX} caractères.`;
+const RARITY_ERROR = 'Rareté : commune, rare, légendaire ou mythique.';
+
+const checkName = name => {
+  const clean = typeof name === 'string' ? name.trim() : '';
+  return clean.length <= SKIN_NAME_MAX ? clean : '';
+};
 
 const findAvatar = id => CHIBI_AVATARS.find(a => a.id === id);
 
@@ -89,9 +100,9 @@ export function checkSkinRequest(body) {
     rarity = RARITY[`palette:${avatar.id}:${body.outfit}`] ?? null;
   } else {
     kind = 'new';
-    name = typeof body.name === 'string' ? body.name.trim() : '';
-    if (!name || name.length > SKIN_NAME_MAX) return { error: `Nom du skin : 1 à ${SKIN_NAME_MAX} caractères.` };
-    if (!SKIN_RARITIES.includes(body.rarity)) return { error: 'Rareté : légendaire ou mythique.' };
+    name = checkName(body.name);
+    if (!name) return { error: NAME_ERROR };
+    if (!RARITIES.includes(body.rarity)) return { error: RARITY_ERROR };
     rarity = body.rarity;
   }
   const zones = checkZones(body.zones);
@@ -126,30 +137,96 @@ export function toPublicSkin(entry) {
     head: entry.head,
     files: entry.files,
     createdAt: entry.createdAt,
+    ...(entry.kind === 'chroma' ? { base: entry.base, values: entry.values } : {}),
   };
 }
 
-// Les palettes ajoutées par `applyCustomSkins` : retirées à l'application suivante
-const applied = [];
+/**
+ * Un chroma demandé `{ avatar, id, base, name, rarity, values }` : les couleurs d'une tenue
+ * (`base` : la palette qui la porte, null = la tenue dessinée) changées zone par zone, sans image.
+ * Renvoie `{ chroma }` (une entrée du registre, `kind: 'chroma'`) ou `{ error }`. Jamais la peau.
+ */
+export function checkChromaRequest(body) {
+  if (!body || typeof body !== 'object') return { error: 'Demande invalide.' };
+  const avatar = findAvatar(body.avatar);
+  if (!avatar) return { error: 'Personnage inconnu.' };
+  if (typeof body.id !== 'string' || !SKIN_ID_RE.test(body.id)) return { error: 'Nom invalide : il doit commencer par une lettre.' };
+  if (avatar.palettes.some(([id]) => id === body.id)) return { error: 'Ce nom est déjà pris pour ce personnage.' };
+  const base = body.base ?? null;
+  if (base !== null && !avatar.palettes.some(([id]) => id === base)) return { error: 'Tenue inconnue.' };
+  const name = checkName(body.name);
+  if (!name) return { error: NAME_ERROR };
+  if (!RARITIES.includes(body.rarity)) return { error: RARITY_ERROR };
+  const values = body.values && typeof body.values === 'object' ? Object.entries(body.values) : [];
+  if (!values.length || values.length > 6 || !values.every(([id, hex]) => ZONE_ID_RE.test(id) && id !== 'skin' && HEX_RE.test(hex))) {
+    return { error: 'Change au moins une couleur.' };
+  }
+  return {
+    chroma: {
+      avatar: avatar.id, outfit: body.id, kind: 'chroma', base, name, rarity: body.rarity,
+      values: Object.fromEntries(values.map(([id, hex]) => [id, hex.toLowerCase()])), zones: {}, head: null,
+    },
+  };
+}
 
 /**
- * Pose les skins `new` dans la table des personnages et dans les paquets (idempotent :
- * l'appel précédent est d'abord défait). Une palette nouvelle se range avant Platine.
+ * Un réglage par-dessus une palette, du jeu ou de l'atelier : `{ name?, rarity?, hidden? }`. Son
+ * id ne change jamais : qui l'a la garde, masquée comprise. Renvoie `{ change }` ou `{ error }`.
  */
-export function applyCustomSkins(entries) {
-  for (const { avatar, outfit } of applied.splice(0)) {
-    const a = findAvatar(avatar);
-    const i = a ? a.palettes.findIndex(([id]) => id === outfit) : -1;
-    if (i >= 0) a.palettes.splice(i, 1);
-    delete RARITY[`palette:${avatar}:${outfit}`];
+export function checkPaletteChange(avatarId, paletteId, body) {
+  if (!RARITY[`palette:${avatarId}:${paletteId}`]) return { error: 'Ce skin ne se modifie pas.' };
+  const change = {};
+  if (body?.name !== undefined) {
+    change.name = checkName(body.name);
+    if (!change.name) return { error: NAME_ERROR };
   }
+  if (body?.rarity !== undefined) {
+    if (!RARITIES.includes(body.rarity)) return { error: RARITY_ERROR };
+    change.rarity = body.rarity;
+  }
+  if (body?.hidden !== undefined) {
+    if (typeof body.hidden !== 'boolean') return { error: 'Demande invalide.' };
+    change.hidden = body.hidden;
+  }
+  return Object.keys(change).length ? { change } : { error: 'Rien à changer.' };
+}
+
+// Ce que le dernier `applyCustomSkins` a changé, à défaire avant le suivant
+const undo = [];
+
+/**
+ * Pose les skins `new` et les chromas dans la table des personnages et dans les paquets, puis les
+ * réglages (`overrides` : `avatar:palette` → `{ name?, rarity?, hidden? }`) par-dessus. Idempotent : l'appel
+ * précédent est d'abord défait. Une palette nouvelle se range avant Platine.
+ */
+export function applyCustomSkins(entries, overrides = {}) {
+  while (undo.length) undo.pop()();
   for (const entry of entries) {
-    if (entry.kind !== 'new') continue;
+    if (entry.kind === 'redo') continue;
     const a = findAvatar(entry.avatar);
-    if (!a || a.palettes.some(([id]) => id === entry.outfit) || !SKIN_RARITIES.includes(entry.rarity)) continue;
+    if (!a || a.palettes.some(([id]) => id === entry.outfit) || !RARITIES.includes(entry.rarity)) continue;
     const platine = a.palettes.findIndex(([id]) => id === 'platine');
-    a.palettes.splice(platine >= 0 ? platine : a.palettes.length, 0, [entry.outfit, entry.name]);
-    RARITY[`palette:${entry.avatar}:${entry.outfit}`] = entry.rarity;
-    applied.push({ avatar: entry.avatar, outfit: entry.outfit });
+    const item = [entry.outfit, entry.name];
+    const key = `palette:${entry.avatar}:${entry.outfit}`;
+    a.palettes.splice(platine >= 0 ? platine : a.palettes.length, 0, item);
+    RARITY[key] = entry.rarity;
+    undo.push(() => {
+      a.palettes.splice(a.palettes.indexOf(item), 1);
+      delete RARITY[key];
+    });
+  }
+  for (const [id, { name, rarity, hidden }] of Object.entries(overrides)) {
+    const [avatarId, paletteId] = id.split(':');
+    const item = findAvatar(avatarId)?.palettes.find(([p]) => p === paletteId);
+    const key = `palette:${id}`;
+    if (!item || !RARITY[key]) continue;
+    const before = [item[1], RARITY[key]];
+    undo.push(() => {
+      [item[1], RARITY[key]] = before;
+      HIDDEN.delete(key);
+    });
+    if (name) item[1] = name;
+    if (RARITIES.includes(rarity)) RARITY[key] = rarity;
+    if (hidden) HIDDEN.add(key);
   }
 }

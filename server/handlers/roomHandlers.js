@@ -132,6 +132,60 @@ function releasePreviousSocket(io, room, player, newSocketId) {
   io.in?.(previous)?.socketsLeave?.(room.code);
 }
 
+/** Quelqu'un vient de sortir : l'hôte passe à un autre, un salon vide se ferme, le jeu reprend */
+function settleDeparture(io, room, wasHost) {
+  if (wasHost && room.players.length > 0) transferHost(room);
+  if (canDeleteRoom(room)) {
+    releaseScreenOfClosedRoom(io, room);
+    roomRepository.delete(room.code);
+    return;
+  }
+  roomRepository.update(room.code, room);
+  broadcastRoomState(io, room.code, room);
+  // Les joueurs restants attendaient peut-être seulement celui-ci pour démarrer,
+  // ou pour révéler (tous les autres ont fini ou voté « Passer »)
+  maybeStartQuestion(io, room.code, room);
+  maybeEndGuessPhase(io, room.code, room);
+}
+
+/** Met un joueur dehors : il ne revient pas dans ce salon. `message` : pourquoi, sinon l'hôte */
+function putOut(io, room, player, message) {
+  kickPlayer(room, player.id);
+  roomRepository.cancelGracePeriod(room.code, player.id);
+  if (!player.socketId) return;
+  io.to(player.socketId).emit('room:kicked', { roomCode: room.code, ...(message ? { message } : {}) });
+  io.sockets.sockets.get(player.socketId)?.leave(room.code);
+}
+
+const BANNED_MESSAGE = 'Ce compte est banni.';
+
+// Les identités des connexions ouvertes : un compte banni n'attend pas la suivante
+const openIdentities = new Map(); // identity → io
+
+/** Un compte vient d'être banni : il sort de ses salons et sa connexion n'entre plus dans un autre */
+export function ejectAccount(accountId) {
+  const servers = new Set(openIdentities.values());
+  for (const identity of openIdentities.keys()) {
+    if (identity.account?.id === accountId) Object.assign(identity, { account: null, accountKey: null, banned: true });
+  }
+  for (const io of servers) {
+    for (const room of [...roomRepository.getAll()]) {
+      for (const player of room.players.filter(p => p.accountId === accountId)) {
+        const wasHost = player.isHost || room.hostPlayerId === player.id;
+        putOut(io, room, player, BANNED_MESSAGE);
+        settleDeparture(io, room, wasHost);
+      }
+    }
+  }
+}
+
+/** Le chat d'un compte, coupé ou rendu, là où il joue déjà */
+export function setAccountChat(accountId, on) {
+  for (const room of roomRepository.getAll()) {
+    for (const player of room.players) if (player.accountId === accountId) player.chatOff = !on;
+  }
+}
+
 // Résolution du compte du jeu d'un cookie de session ; remplaçable en test
 let accountLookup = lookupAccount;
 export function setAccountLookup(fn) {
@@ -142,7 +196,8 @@ export function setupRoomHandlers(socket, io) {
   // Identité (phase 7) : le compte du jeu est résolu en arrière-plan à la connexion, jamais
   // attendu ; il est posé sur le joueur de ce socket dès qu'il est connu.
   // Le compte est relu à chaque entrée dans un salon : un avatar changé dans le Profil suit.
-  const identity = { accountKey: null, account: null, bound: null };
+  const identity = { accountKey: null, account: null, bound: null, banned: false };
+  openIdentities.set(identity, io);
   const cookie = socket.handshake?.headers?.cookie;
 
   /** Le compte sur le joueur : clés (jamais publiques), look et personnage débloqués */
@@ -152,6 +207,7 @@ export function setupRoomHandlers(socket, io) {
       player.accountKey = identity.accountKey;
       player.accountId = account.id;
       player.look = account.look ?? null;
+      player.chatOff = account.chatOff === true;
       // Le niveau du compte, pour la mini-carte du classement
       player.level = levelOf(account.progress?.xp ?? 0);
     } else {
@@ -162,6 +218,7 @@ export function setupRoomHandlers(socket, io) {
       if (!cookie?.includes(`${SESSION_COOKIE}=`)) {
         delete player.accountKey;
         delete player.accountId;
+        delete player.chatOff;
       }
     }
     // Un personnage à débloquer n'est porté que par un compte qui l'a
@@ -175,6 +232,7 @@ export function setupRoomHandlers(socket, io) {
     Promise.resolve()
       .then(() => accountLookup(cookie))
       .then(account => {
+        if (identity.banned) return;
         identity.account = account;
         identity.accountKey = account ? accountKeyOf(account.id) : null;
         if (!account || !identity.bound) return;
@@ -197,6 +255,11 @@ export function setupRoomHandlers(socket, io) {
   }
   refreshAccount();
 
+  function refusedAsBanned() {
+    if (identity.banned) sendError(socket, 'ACCOUNT_BANNED', BANNED_MESSAGE);
+    return identity.banned;
+  }
+
   /** Pose les empreintes d'appareil et de compte sur le joueur (jamais publiques) */
   function bindIdentity(room, player, deviceSecret, requestedAvatar) {
     if (!player) return;
@@ -208,6 +271,7 @@ export function setupRoomHandlers(socket, io) {
   }
 
   socket.on('room:create', withPayload(socket, 'room:create', async ({ playerId, playerName, playerAvatar, categories, defaultTimeLimit, deviceSecret }) => {
+    if (refusedAsBanned()) return;
     if (!playerId) {
       sendError(socket, 'INVALID_PLAYER_ID', 'playerId requis');
       return;
@@ -242,6 +306,7 @@ export function setupRoomHandlers(socket, io) {
   }));
 
   socket.on('room:join', withPayload(socket, 'room:join', async ({ roomCode: typedCode, playerId, playerName, playerAvatar, sessionToken, deviceSecret }) => {
+    if (refusedAsBanned()) return;
     // Le code se tape sans souci de casse (UX-01)
     const roomCode = normalizeRoomCodeInput(typedCode);
     if (!playerId) {
@@ -347,6 +412,7 @@ export function setupRoomHandlers(socket, io) {
   }));
 
   socket.on('room:rejoin', withPayload(socket, 'room:rejoin', async ({ roomCode, playerId, sessionToken, deviceSecret }) => {
+    if (refusedAsBanned()) return;
     if (!playerId) {
       sendError(socket, 'INVALID_PLAYER_ID', 'playerId requis');
       return;
@@ -508,18 +574,8 @@ export function setupRoomHandlers(socket, io) {
     }
     const target = findPlayer(room, playerId);
     if (!target || target.isHost) return;
-    const targetSocketId = target.socketId;
-    kickPlayer(room, playerId);
-    roomRepository.cancelGracePeriod(roomCode, playerId);
-    roomRepository.update(roomCode, room);
-    if (targetSocketId) {
-      io.to(targetSocketId).emit('room:kicked', { roomCode });
-      io.sockets.sockets.get(targetSocketId)?.leave(roomCode);
-    }
-    broadcastRoomState(io, roomCode, room);
-    // Les autres attendaient peut-être seulement celui-ci pour démarrer ou pour révéler
-    maybeStartQuestion(io, roomCode, room);
-    maybeEndGuessPhase(io, roomCode, room);
+    putOut(io, room, target);
+    settleDeparture(io, room, false);
   }));
 
   // « Tu entends ? » (A-14) : le joueur a joué le son de test dans le salon
@@ -573,25 +629,12 @@ export function setupRoomHandlers(socket, io) {
     roomRepository.cancelGracePeriod(roomCode, playerId);
     socket.leave(roomCode);
 
-    if (wasHost && room.players.length > 0) {
-      transferHost(room);
-    }
-
-    if (canDeleteRoom(room)) {
-      releaseScreenOfClosedRoom(io, room);
-      roomRepository.delete(roomCode);
-    } else {
-      roomRepository.update(roomCode, room);
-      broadcastRoomState(io, roomCode, room);
-      // Les joueurs restants attendaient peut-être seulement celui-ci pour démarrer,
-      // ou pour révéler (tous les autres ont fini ou voté « Passer »)
-      maybeStartQuestion(io, roomCode, room);
-      maybeEndGuessPhase(io, roomCode, room);
-    }
+    settleDeparture(io, room, wasHost);
   }));
 
   // Gestion améliorée des déconnexions
   socket.on('disconnect', (reason) => {
+    openIdentities.delete(identity);
     // Trouver toutes les rooms où ce socket est présent
     const allRooms = roomRepository.getAll();
     

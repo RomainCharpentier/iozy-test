@@ -124,6 +124,7 @@ export function createExpressApp({
   api.get('/account/friends', accountHandlers.friends);
   api.post('/account/friends', accountHandlers.addFriend);
   api.delete('/account/friends/:pseudo', accountHandlers.removeFriend);
+  api.post('/account/friends/:pseudo/invite', accountHandlers.inviteFriend);
   api.get('/account/prefs', accountHandlers.prefs);
   api.put('/account/prefs', accountHandlers.savePrefs);
 
@@ -132,6 +133,9 @@ export function createExpressApp({
   api.patch('/admin/accounts/:id', adminHandlers.update);
   api.post('/admin/accounts/:id/password', adminHandlers.setPassword);
   api.post('/admin/accounts/:id/logout', adminHandlers.logoutEverywhere);
+  api.post('/admin/accounts/:id/packs', adminHandlers.givePack);
+  api.post('/admin/accounts/:id/ban', adminHandlers.ban);
+  api.delete('/admin/accounts/:id/ban', adminHandlers.unban);
   api.delete('/admin/accounts/:id', adminHandlers.remove);
 
   // Soirées enregistrées (N-02) : données des joueurs, protégées par leur secret
@@ -211,6 +215,8 @@ export function createExpressApp({
   // (l'envoi est plus haut, avant l'analyseur JSON)
   api.get('/skins', skinHandlers.list);
   api.delete('/skins/:avatar/:outfit', skinHandlers.requireAdmin, skinHandlers.remove);
+  api.patch('/skins/:avatar/:outfit', skinHandlers.requireAdmin, skinHandlers.update);
+  api.post('/skins/chroma', skinHandlers.requireAdmin, skinHandlers.saveChroma);
   api.post('/skins/outfit', skinHandlers.requireAdmin, skinHandlers.writeOutfit);
 
   app.use(`${basePath}/api`, api);

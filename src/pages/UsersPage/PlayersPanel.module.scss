@@ -1,4 +1,7 @@
-// Les joueurs (admin) : une ligne par compte, actions à droite, édition dépliée dessous
+@use '../../styles/breakpoints' as bp;
+
+// Les utilisateurs (admin) : la liste à gauche, la fiche du compte choisi à droite ; tout tient
+// dans la fenêtre, chaque panneau défile pour lui.
 
 .loading {
   color: var(--text-secondary);
@@ -8,122 +11,477 @@
   color: var(--error-text);
 }
 
-.list {
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1rem;
+  height: calc(100dvh - var(--header-h) - 1.75rem);
+  min-height: 36rem;
+}
+
+.panel {
   display: flex;
   flex-direction: column;
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 0.9rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.25rem 1.4rem;
   border: 1px solid var(--iozy-line);
-  border-radius: var(--iozy-radius-card);
+  border-radius: var(--iozy-radius-sheet);
   background: var(--iozy-surface);
 }
 
-.row {
+.head {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
 
-  & + & {
+.title {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.search {
+  position: relative;
+  width: min(100%, 17rem);
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    color: var(--iozy-text-dim);
+    pointer-events: none;
+  }
+
+  input {
+    padding-left: 2.75rem;
+    border-radius: 1rem;
+    background: var(--iozy-bg);
+  }
+}
+
+.filters {
+  flex: none;
+  display: flex;
+  gap: 0.5rem;
+  // les anneaux de focus ne se coupent pas
+  margin: -0.25rem;
+  padding: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  button {
+    flex: none;
+    min-height: 2.6rem;
+    padding: 0 0.95rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  small {
+    color: var(--iozy-text-dim);
+    font-weight: 500;
+  }
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -0.25rem;
+  padding: 0 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+
+  li {
     border-top: 1px solid var(--iozy-line);
   }
 }
 
-.main {
-  display: flex;
+.row {
+  display: grid;
+  grid-template-columns: 2.6rem 1.9fr 0.8fr 0.8fr 1fr;
+  gap: 1rem;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 3rem;
-  flex-wrap: wrap;
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: none;
+  color: var(--iozy-text-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: -2px;
+  }
+
+  &[aria-current] {
+    background: var(--iozy-surface2);
+  }
 }
 
-.text {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 14rem;
+.face {
+  width: 2.6rem;
+  height: 2.6rem;
+  background-color: var(--iozy-bg);
 }
 
-.pseudo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: var(--font-weight-semibold);
-  overflow-wrap: anywhere;
+.name {
+  display: grid;
+  min-width: 0;
+
+  b {
+    overflow: hidden;
+    color: var(--iozy-text);
+    font-size: 1.05rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    color: var(--iozy-text-dim);
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
 }
 
-.badge {
-  padding: 1px var(--space-2);
-  border-radius: var(--radius-full);
-  background: var(--accent-alpha-2);
-  color: var(--accent-text);
-  font-size: var(--font-size-xs);
+.role:not([data-role='joueur']) {
+  color: var(--tone-violet);
   font-weight: 700;
 }
 
-.badge[data-role='editeur'] {
-  background: var(--iozy-surface2);
-  color: var(--text-secondary);
+.seen[data-alert] {
+  color: var(--iozy-danger-text);
+  font-weight: 700;
 }
 
-.role {
-  width: auto;
-  min-width: 7.5rem;
+// La fiche
+
+.sheet {
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
-.me {
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  color: var(--iozy-text-faint);
+.back {
+  display: none;
 }
 
-.meta {
-  font-size: var(--font-size-xs);
-  color: var(--iozy-text-faint);
+.scene {
+  --figure: 74cqh;
+  --floor: 4cqmax;
+
+  flex: none;
+  height: 11rem;
+  margin: -0.45rem -0.6rem 0;
+
+  // Le personnage à droite, son nom à gauche
+  [data-figure] {
+    margin-left: 48%;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--iozy-bg) 80%, transparent),
+      transparent 65%
+    );
+  }
 }
 
-.actions {
+.who {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 1.2rem;
+  display: grid;
+  max-width: 55%;
+
+  h2 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+}
+
+.stats {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  text-align: center;
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  div + div {
+    border-left: 1px solid var(--iozy-line);
+  }
+
+  dt {
+    color: var(--iozy-text-dim);
+    font-size: 0.86rem;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+}
+
+.segments {
+  flex: none;
   display: flex;
-  align-items: center;
-  gap: var(--space-1);
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: 1rem;
+  background: var(--iozy-bg);
+
+  button {
+    flex: 1;
+    min-height: 2.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background: none;
+    color: var(--iozy-text-dim);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &[aria-checked='true'] {
+      border-color: var(--iozy-line-strong);
+      background: var(--iozy-surface2);
+      color: var(--iozy-text);
+    }
+  }
 }
 
-.icon {
-  padding-inline: var(--space-2);
-}
+.options {
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--iozy-line);
+  border-radius: 1.1rem;
+  background: var(--iozy-bg);
 
-// Supprimer, à part du menu de rôle (P2-20) : un écart avant la corbeille
-.danger {
-  margin-left: var(--space-3);
-}
+  > * + * {
+    border-top: 1px solid var(--iozy-line);
+  }
 
-.danger:not(:disabled):hover {
-  color: var(--error-text);
+  > button {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0 1rem;
+    border-width: 0;
+    background: none;
+    color: var(--iozy-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    & + button {
+      border-top-width: 1px;
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--iozy-hover-surface);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--iozy-accent);
+      outline-offset: -2px;
+    }
+
+    &[data-danger] {
+      color: var(--iozy-danger-text);
+    }
+
+    &:disabled {
+      color: var(--iozy-text-faint);
+      cursor: not-allowed;
+    }
+
+    &[aria-expanded='true'] svg:last-child {
+      transform: rotate(90deg);
+    }
+  }
+
+  svg {
+    flex: none;
+    color: var(--iozy-text-dim);
+  }
+
+  [data-danger]:not(:disabled) svg:first-child {
+    color: inherit;
+  }
+
+  b {
+    flex: 1;
+    font-weight: 600;
+  }
+
+  small {
+    color: var(--iozy-text-dim);
+    font-size: 0.86rem;
+  }
 }
 
 .edit {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: var(--space-2) 0 var(--space-1);
+  gap: 0.5rem;
+  padding: 0.6rem;
+
+  > * {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0.75rem;
+  }
+
+  > [type='submit'] {
+    flex: none;
+  }
 }
 
-.edit input {
-  flex: 1;
-  min-width: 12rem;
-  max-width: 20rem;
+.toggle {
+  position: relative;
+  flex: none;
+  width: 3.1rem;
+  height: 1.75rem;
+  border: 1px solid var(--iozy-field-border);
+  border-radius: 99px;
+  background: var(--iozy-surface2);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--iozy-text-dim);
+    transform: translateY(-50%);
+  }
+
+  [aria-checked='true'] > & {
+    background: var(--iozy-text);
+
+    &::after {
+      right: 0.2rem;
+      left: auto;
+      background: var(--iozy-bg);
+    }
+  }
 }
 
-.editLabel {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+@media (min-width: 1600px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+  }
+
+  .scene {
+    height: 16rem;
+  }
+
+  .options > button {
+    min-height: 3.2rem;
+  }
 }
 
-.editHint {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: var(--font-size-xs);
-  color: var(--iozy-text-faint);
+@media (max-width: #{bp.$bp-lg - 1px}) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+  }
+
+  .page:not([data-open]) .sheet,
+  .page[data-open] .listPanel {
+    display: none;
+  }
+
+  .panel {
+    padding: 1.1rem;
+  }
+
+  .list,
+  .sheet {
+    overflow: visible;
+  }
+
+  .back {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: -0.4rem 0 0 -0.6rem;
+  }
+
+  .options > button {
+    min-height: 3rem;
+  }
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .head {
+    flex-wrap: wrap;
+  }
+
+  .title {
+    font-size: 1.45rem;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .filters {
+    margin-right: -1.1rem;
+  }
+
+  .row {
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  }
+
+  .level,
+  .seen:not([data-alert]) {
+    display: none;
+  }
+
+  // Banni ou sans chat : à la place du rôle
+  .row:has([data-alert]) .role {
+    display: none;
+  }
 }

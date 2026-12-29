@@ -149,6 +149,76 @@ describe('Comptes admin', () => {
     assert.deepStrictEqual((await chef.call('GET', '/api/admin/accounts')).body.accounts.map(a => a.pseudo), ['Chef'])
   })
 
+  test('bannir : sessions fermées, connexion refusée, puis levé ; jamais soi-même ni l’admin d’office', async () => {
+    const [chef, lea, max] = [client(app.url), client(app.url), client(app.url)]
+    for (const [c, pseudo] of [[chef, 'Chef'], [lea, 'Léa'], [max, 'Max']]) await c.call('POST', '/api/account/signup', { pseudo, password: PASSWORD })
+    const { accounts } = (await chef.call('GET', '/api/admin/accounts')).body
+    const id = Object.fromEntries(accounts.map(a => [a.pseudo, a.id]))
+    assert.ok(accounts.every(a => a.ban === null && a.chat === true && a.lastLoginAt && a.look.chibi.avatar))
+    const ban = `/api/admin/accounts/${id['Léa']}/ban`
+    const login = () => lea.call('POST', '/api/account/login', { pseudo: 'Léa', password: PASSWORD })
+
+    for (const days of [2, '1', undefined]) assert.strictEqual((await chef.call('POST', ban, { days })).status, 400)
+    const banned = (await chef.call('POST', ban, { days: 7 })).body.account
+    assert.ok(Math.abs(Date.parse(banned.ban.until) - Date.now() - 7 * 86_400_000) < 60_000)
+    assert.strictEqual(banned.sessions, 0)
+    assert.strictEqual((await lea.call('GET', '/api/account/me')).body.account, null)
+    const refused = await login()
+    assert.strictEqual(refused.status, 403)
+    assert.match(refused.body.error, /^Ce compte est banni jusqu’au /)
+    // Un mauvais mot de passe n'apprend pas que le compte est banni
+    assert.strictEqual((await lea.call('POST', '/api/account/login', { pseudo: 'Léa', password: 'mauvais12' })).status, 401)
+    assert.strictEqual((await chef.call('POST', ban, { days: null })).body.account.ban.until, null)
+    assert.strictEqual((await login()).body.error, 'Ce compte est banni.')
+    assert.strictEqual((await chef.call('DELETE', ban)).body.account.ban, null)
+    const back = await login()
+    assert.strictEqual(back.status, 200)
+    assert.ok(!('ban' in back.body.account) && !('chat' in back.body.account), 'réservé à l’admin')
+
+    assert.strictEqual((await chef.call('POST', `/api/admin/accounts/${id.Chef}/ban`, { days: 1 })).status, 400)
+    await chef.call('PATCH', `/api/admin/accounts/${id.Max}`, { role: 'admin' })
+    assert.strictEqual((await max.call('POST', `/api/admin/accounts/${id.Chef}/ban`, { days: 1 })).status, 400, 'admin d’office')
+    assert.strictEqual((await max.call('POST', `/api/admin/accounts/${id.Max}/ban`, { days: 1 })).status, 400, 'soi-même')
+    assert.strictEqual((await chef.call('POST', '/api/admin/accounts/inconnu/ban', { days: 1 })).status, 404)
+  })
+
+  test('deux admins qui se retirent l’un l’autre au même instant : il en reste un', async () => {
+    const [chef, a, b] = [client(app.url), client(app.url), client(app.url)]
+    for (const [c, pseudo] of [[chef, 'Chef'], [a, 'Ana'], [b, 'Bob']]) await c.call('POST', '/api/account/signup', { pseudo, password: PASSWORD })
+    const id = Object.fromEntries((await chef.call('GET', '/api/admin/accounts')).body.accounts.map(x => [x.pseudo, x.id]))
+    for (const who of ['Ana', 'Bob']) await chef.call('PATCH', `/api/admin/accounts/${id[who]}`, { role: 'admin' })
+    const done = await Promise.all([
+      a.call('POST', `/api/admin/accounts/${id.Bob}/ban`, { days: null }),
+      b.call('PATCH', `/api/admin/accounts/${id.Ana}`, { role: 'joueur' }),
+    ])
+    assert.strictEqual(done.filter(r => r.status === 200).length, 1)
+  })
+
+  test('paquet offert et chat coupé ; un joueur et un éditeur n’y ont pas droit', async () => {
+    const [chef, lea] = [client(app.url), client(app.url)]
+    await chef.call('POST', '/api/account/signup', { pseudo: 'Chef', password: PASSWORD })
+    await lea.call('POST', '/api/account/signup', { pseudo: 'Léa', password: PASSWORD })
+    const id = (await chef.call('GET', '/api/admin/accounts')).body.accounts[1].id
+    const base = `/api/admin/accounts/${id}`
+
+    assert.strictEqual((await lea.call('POST', '/api/account/packs/open', {})).status, 409)
+    assert.strictEqual((await chef.call('POST', `${base}/packs`, {})).body.account.packs, 1)
+    assert.strictEqual((await lea.call('POST', '/api/account/packs/open', {})).body.progress.packs.available, 0)
+    assert.strictEqual((await lea.call('POST', '/api/account/packs/open', {})).status, 409)
+    assert.strictEqual((await chef.call('POST', '/api/admin/accounts/inconnu/packs', {})).status, 404)
+
+    assert.strictEqual((await chef.call('PATCH', base, { chat: 'non' })).status, 400)
+    assert.strictEqual((await chef.call('PATCH', base, { chat: false })).body.account.chat, false)
+    assert.strictEqual((await chef.call('PATCH', base, { chat: true })).body.account.chat, true)
+
+    const actions = [['POST', `${base}/ban`, { days: 1 }], ['DELETE', `${base}/ban`], ['POST', `${base}/packs`, {}], ['PATCH', base, { chat: false }]]
+    for (const role of ['joueur', 'editeur']) {
+      await chef.call('PATCH', base, { role })
+      for (const [method, route, body] of actions) assert.strictEqual((await lea.call(method, route, body)).status, 403, `${role} ${method} ${route}`)
+    }
+    for (const [method, route, body] of actions) assert.strictEqual((await client(app.url).call(method, route, body)).status, 401)
+  })
+
   test('un admin d’office qui change de pseudo reste admin', async () => {
     const chef = client(app.url)
     await chef.call('POST', '/api/account/signup', { pseudo: 'Chef', password: PASSWORD })

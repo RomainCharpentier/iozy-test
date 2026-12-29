@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { startServer, sleep, SPEED, QUESTIONS } from './socketTestKit.mjs'
 import { flushMemoryWrites } from './eveningRecorder.js'
-import { setAccountLookup } from './roomHandlers.js'
+import { ejectAccount, setAccountChat, setAccountLookup } from './roomHandlers.js'
 import { createAccount, createSession, findAccountById, updateAccount } from '../infrastructure/accountRepository.js'
 import { SESSION_COOKIE } from '../domain/account.js'
 
@@ -96,6 +96,34 @@ describe('Progression en fin de partie', () => {
     assert.strictEqual(stored.progress.xp, gained.xp)
     assert.strictEqual(host.received('account:progress').length, 0, 'l’invité ne reçoit rien')
   })
+})
+
+test('compte banni en plein salon : dehors, et il n’entre plus ; chat coupé sur place', async () => {
+  const account = await createAccount({ pseudo: 'Tom', passwordHash: 'scrypt$x$y', avatar: '🦊' })
+  const { token } = await createSession(account.id)
+  const tom = await server.connect({ extraHeaders: { cookie: `${SESSION_COOKIE}=${token}` } })
+  const ami = await server.connect()
+  tom.emit('room:create', { playerId: 'id-Tom', playerName: 'Tom', categories: ['pop'] })
+  const { roomCode } = await tom.waitFor('room:created')
+  await tom.waitFor('room:state', s => s.players[0].level !== null)
+  ami.emit('room:join', { roomCode, playerId: 'id-Ami', playerName: 'Ami' })
+  await ami.waitFor('room:joined')
+
+  setAccountChat(account.id, false)
+  tom.emit('game:chat', { roomCode, text: 'coupé' })
+  ami.emit('game:chat', { roomCode, text: 'bonjour' })
+  await ami.waitFor('game:chat', m => m.text === 'bonjour')
+  setAccountChat(account.id, true)
+  tom.emit('game:chat', { roomCode, text: 'rendu' })
+  await ami.waitFor('game:chat', m => m.text === 'rendu')
+  assert.ok(!ami.received('game:chat').some(m => m.text === 'coupé'))
+
+  ejectAccount(account.id)
+  assert.strictEqual((await tom.waitFor('room:kicked')).message, 'Ce compte est banni.')
+  const left = await ami.waitFor('room:state', s => s.players.length === 1)
+  assert.ok(left.players[0].isHost, 'l’hôte passe à celui qui reste')
+  tom.emit('room:create', { playerId: 'id-Tom2', playerName: 'Tom', categories: ['pop'] })
+  assert.strictEqual((await tom.waitFor('error')).code, 'ACCOUNT_BANNED')
 })
 
 test('déconnecté de son compte, le joueur revient au salon sans lui : plus de gain', async () => {

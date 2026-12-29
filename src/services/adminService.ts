@@ -1,10 +1,10 @@
 /**
- * La gestion des joueurs (comptes admin) : liste, pseudo, rôle, mot de passe, sessions,
- * suppression. Les pages passent par ici, jamais par `api/`.
+ * La gestion des joueurs (comptes admin) : liste, pseudo, rôle, mot de passe, sessions, paquet
+ * offert, chat, bannissement, suppression. Les pages passent par ici, jamais par `api/`.
  */
-import { adminApi, type AccountRole, type AdminAccount } from '@/api/admin'
+import { adminApi, type AccountRole, type AdminAccount, type BanDays } from '@/api/admin'
 
-export type { AccountRole, AdminAccount }
+export type { AccountRole, AdminAccount, BanDays }
 
 /** Les rôles affichés : l'éditeur gère la banque de sons, l'admin aussi, plus les joueurs */
 export const ROLE_LABELS: Record<AccountRole, string> = {
@@ -31,6 +31,22 @@ export async function resetAccountPassword(id: string, password: string) {
 
 export async function logoutAccountEverywhere(id: string) {
   return (await adminApi.logoutEverywhere(id)).account
+}
+
+export async function givePack(id: string) {
+  return (await adminApi.givePack(id)).account
+}
+
+export async function setAccountChat(id: string, chat: boolean) {
+  return (await adminApi.update(id, { chat })).account
+}
+
+export async function banAccount(id: string, days: BanDays) {
+  return (await adminApi.ban(id, days)).account
+}
+
+export async function unbanAccount(id: string) {
+  return (await adminApi.unban(id)).account
 }
 
 export function deleteAccount(id: string): Promise<void> {

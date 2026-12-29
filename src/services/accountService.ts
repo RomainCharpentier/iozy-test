@@ -123,4 +123,5 @@ export async function loadFriends(): Promise<FriendsView | null> {
 }
 
 export const addFriend = (pseudo: string) => accountApi.addFriend(pseudo)
+export const inviteFriend = (pseudo: string) => accountApi.inviteFriend(pseudo)
 export const removeFriend = (pseudo: string) => accountApi.removeFriend(pseudo)

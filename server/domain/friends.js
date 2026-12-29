@@ -23,11 +23,15 @@ function roomOf(accountId, rooms) {
     : null;
 }
 
+/** Une invitation tient un quart d'heure : au-delà, l'ami a joué sans toi */
+export const INVITE_TTL_MS = 15 * 60_000;
+
 /**
  * Ce que voit `me` : ses amis (`mutual` faux = demande envoyée, sans salon) et les
- * demandes reçues. Ceux qui sont dans un salon d'abord, puis les amis, puis par pseudo.
+ * demandes reçues. `invitedBy` : les id de ceux qui l'invitent (« invited » seulement s'ils sont dans
+ * un salon). Ceux qui sont dans un salon d'abord, puis les amis, puis par pseudo.
  */
-export function friendsView(me, accounts, rooms) {
+export function friendsView(me, accounts, rooms, invitedBy = new Set()) {
   const mine = new Set(me.friends ?? []);
   const byId = new Map(accounts.map(a => [a.id, a]));
   const friends = [...mine]
@@ -35,7 +39,8 @@ export function friendsView(me, accounts, rooms) {
     .filter(Boolean)
     .map(other => {
       const mutual = (other.friends ?? []).includes(me.id);
-      return { ...card(other), mutual, room: mutual ? roomOf(other.id, rooms) : null };
+      const room = mutual ? roomOf(other.id, rooms) : null;
+      return { ...card(other), mutual, room, invited: !!room && invitedBy.has(other.id) };
     })
     .sort((a, b) => Number(!!b.room) - Number(!!a.room) || Number(b.mutual) - Number(a.mutual)
       || a.pseudo.localeCompare(b.pseudo, 'fr'));

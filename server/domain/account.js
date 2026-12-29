@@ -5,7 +5,9 @@
  * de passe (seule son empreinte scrypt est gardée) et un avatar. La session est un jeton
  * aléatoire posé dans un cookie HttpOnly ; le serveur n'en garde que l'empreinte.
  *
- * Account = { id, pseudo, pseudoKey, passwordHash, avatar, createdAt, updatedAt, role? }
+ * Account = { id, pseudo, pseudoKey, passwordHash, avatar, createdAt, updatedAt, role?, ban?, chatOff? }
+ * Posés par un admin, vus de lui seul : `ban: { until }` (ISO, ou null = toujours) ferme le compte
+ * et ses sessions, `chatOff: true` lui coupe le chat.
  * Rôles emboîtés (`role`, absent = joueur) :
  *  - 'editeur' : gère la banque de sons (les extraits) ;
  *  - 'admin' (ou un pseudo de `IOZYTEST_ADMINS`) : éditeur, plus la gestion des joueurs
@@ -120,6 +122,12 @@ export function isEditor(account, env = process.env) {
 export function roleOf(account, env = process.env) {
   if (isAdmin(account, env)) return 'admin';
   return isEditor(account, env) ? 'editeur' : 'joueur';
+}
+
+/** Banni en ce moment (un bannissement passé ne compte plus) */
+export function isBanned(account, now = Date.now()) {
+  if (!account?.ban) return false;
+  return account.ban.until === null || Date.parse(account.ban.until) > now;
 }
 
 /** Ce que le client voit d'un compte : jamais l'id, l'empreinte ni la clé */

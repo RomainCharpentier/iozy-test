@@ -1,6 +1,7 @@
 /**
  * Les skins de l'atelier (domain/customSkins.js) : `IOZYTEST_SKINS_DIR` ou `data/skins/`.
- *   skins.json                              { skins: [{ avatar, outfit, kind, name, rarity, rev, zones, head, files, createdAt }] }
+ *   skins.json                              { skins: [{ avatar, outfit, kind, name, rarity, rev, zones, head, files, createdAt }],
+ *                                             overrides?: { 'avatar:palette': { name?, rarity?, hidden? } } }
  *   <avatar>/<outfit>/<rev>/<pose>.webp     les images, une révision par envoi (jamais réécrite :
  *                                           servies avec un cache long)
  * Tout passe par storage.js (disque, ou Redis en production). Mêmes garanties que les autres
@@ -36,25 +37,43 @@ export function createSkinRepository({ dir = dataFilePath('IOZYTEST_SKINS_DIR', 
       for (const f of files) await store.write(path.join(revDir(avatar, outfit, rev), f.name), f.buffer);
       const entry = { ...prepare(previous), rev, files: Object.fromEntries(files.map(f => [f.name.replace(/\.\w+$/, ''), f.name])), createdAt: new Date().toISOString() };
       const skins = [...data.skins.filter(s => s !== previous), entry];
-      await writeJsonFile(file, { skins });
+      await writeJsonFile(file, { ...data, skins });
       if (previous?.rev && previous.rev !== rev) await store.remove(revDir(avatar, outfit, previous.rev));
-      return { entry, skins };
+      return { entry, skins, overrides: data.overrides };
     });
   }
 
   function remove(avatar, outfit) {
     return withLock(async () => {
       const data = await read();
-      const skins = data.skins.filter(s => !(s.avatar === avatar && s.outfit === outfit));
-      if (skins.length === data.skins.length) return null;
-      await writeJsonFile(file, { skins });
+      const found = data.skins.find(s => s.avatar === avatar && s.outfit === outfit);
+      if (!found) return null;
+      const overrides = { ...data.overrides };
+      let skins = data.skins.filter(s => s !== found);
+      // une palette qui disparaît emporte son réglage et les chromas de sa tenue ; un skin du jeu garde les siens
+      if (found.kind !== 'redo') {
+        const gone = [found, ...skins.filter(s => s.avatar === avatar && s.base === outfit)];
+        skins = skins.filter(s => !gone.includes(s));
+        for (const s of gone) delete overrides[`${s.avatar}:${s.outfit}`];
+      }
+      await writeJsonFile(file, { ...data, skins, overrides });
       await store.remove(path.join(dir, avatar, outfit));
-      return { skins };
+      return { skins, overrides };
+    });
+  }
+
+  /** Ajoute `change` au réglage d'une palette (`avatar:palette`) */
+  function override(key, change) {
+    return withLock(async () => {
+      const data = await read();
+      const overrides = { ...data.overrides, [key]: { ...data.overrides?.[key], ...change } };
+      await writeJsonFile(file, { ...data, overrides });
+      return { skins: data.skins, overrides };
     });
   }
 
   /** Une image d'une révision, ou null (les segments sont vérifiés par l'appelant) */
   const readImage = (avatar, outfit, rev, name) => store.read(path.join(revDir(avatar, outfit, rev), name));
 
-  return { read, save, remove, readImage };
+  return { read, save, remove, override, readImage };
 }

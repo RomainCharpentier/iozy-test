@@ -19,7 +19,7 @@
 import {
   SESSION_COOKIE, SESSION_DAYS, hashPassword, isValidPassword, normalizePseudo,
   sessionTokenFromCookie, toPublicAccount, verifyPassword, PASSWORD_MIN, PSEUDO_MIN, PSEUDO_MAX,
-  isAdmin, isAdminByEnv, isEditor,
+  isAdmin, isAdminByEnv, isBanned, isEditor,
 } from '../domain/account.js';
 import {
   PseudoTakenError, changeProgressOf, createAccount, createSession, deleteSession, findAccountByPseudo,
@@ -31,7 +31,7 @@ import {
   unlockProgressOf,
 } from '../domain/progress.js';
 import { DEFAULT_AVATAR } from '../domain/room.js';
-import { friendsView, withFriend } from '../domain/friends.js';
+import { friendsView, INVITE_TTL_MS, withFriend } from '../domain/friends.js';
 import { normalizePrefs } from '../domain/prefs.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 
@@ -47,8 +47,11 @@ const MESSAGES = {
   json: 'Le corps de la requête doit être du JSON.',
 };
 
+const BAN_DATE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Paris' });
+const banMessage = ({ until }) => (until ? `Ce compte est banni jusqu’au ${BAN_DATE.format(new Date(until))}.` : 'Ce compte est banni.');
+
 /**
- * Le compte d'un en-tête Cookie : `{ id, avatar, look, progress }` (look public, prêt à
+ * Le compte d'un en-tête Cookie : `{ id, avatar, look, progress, chatOff? }` (look public, prêt à
  * diffuser), sinon null (jamais d'erreur)
  */
 export async function lookupAccount(cookie) {
@@ -57,7 +60,7 @@ export async function lookupAccount(cookie) {
   try {
     const account = await findSessionAccount(token);
     return account
-      ? { id: account.id, avatar: account.avatar, look: toPublicLook(account.look, { seed: account.id }), progress: normalizeProgress(account.progress) }
+      ? { id: account.id, avatar: account.avatar, look: toPublicLook(account.look, { seed: account.id }), progress: normalizeProgress(account.progress), ...(account.chatOff ? { chatOff: true } : {}) }
       : null;
   } catch {
     return null;
@@ -171,6 +174,8 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
       return res.status(401).json({ error: MESSAGES.wrong });
     }
     failures.delete(ip);
+    // Dit seulement à qui connaît le mot de passe
+    if (isBanned(account, now())) return res.status(403).json({ error: banMessage(account.ban) });
     const { token } = await createSession(account.id, now());
     setSessionCookie(req, res, token);
     res.json({ account: toPublicAccount(account) });
@@ -260,13 +265,22 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
   }
 
   /** Les amis du compte (et le salon où chacun joue, s'il l'a ajouté aussi) et les demandes reçues */
+  /** Invitations à jouer, en mémoire comme les salons : `invité` → Map(`invitant` → heure) */
+  const invites = new Map();
+  function invitersOf(accountId) {
+    const received = invites.get(accountId);
+    for (const [from, at] of received ?? []) if (now() - at > INVITE_TTL_MS) received.delete(from);
+    if (received?.size === 0) invites.delete(accountId);
+    return new Set(received?.keys());
+  }
+
   async function friends(req, res) {
     // Relu toutes les 10 s par l'accueil : une seule lecture des comptes (une commande Redis)
     const token = sessionTokenFromCookie(req.get('cookie'));
     const { account, accounts } = token ? await readSession(token, now()) : {};
     if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
     res.set('Cache-Control', 'no-store');
-    res.json(friendsView(account, accounts, roomRepository.getAll()));
+    res.json(friendsView(account, accounts, roomRepository.getAll(), invitersOf(account.id)));
   }
 
   /** Ajoute un ami par son pseudo (une demande tant qu'il ne l'a pas ajouté en retour) */
@@ -293,6 +307,18 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
       : account;
     const accounts = (await listAccounts(now())).map(entry => entry.account);
     res.json(friendsView(next, accounts, roomRepository.getAll()));
+  }
+
+  /** Invite un ami à jouer : son accueil le lui dit dès que l'invitant est dans un salon */
+  async function inviteFriend(req, res) {
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    const target = await findAccountByPseudo(String(req.params.pseudo ?? ''));
+    const mutual = target && (account.friends ?? []).includes(target.id) && (target.friends ?? []).includes(account.id);
+    if (!mutual) return res.status(404).json({ error: 'Ce joueur n’est pas dans tes amis.' });
+    if (!invites.has(target.id)) invites.set(target.id, new Map());
+    invites.get(target.id).set(account.id, now());
+    res.status(204).end();
   }
 
   /** Thèmes préférés et types de partie enregistrés du compte */
@@ -323,7 +349,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
   return {
     signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update),
     progress: safe(progress), openPack: safe(openPack), buyPiece: safe(buyPiece),
-    friends: safe(friends), addFriend: safe(addFriend), removeFriend: safe(removeFriend),
+    friends: safe(friends), addFriend: safe(addFriend), removeFriend: safe(removeFriend), inviteFriend: safe(inviteFriend),
     prefs: safe(prefs), savePrefs: safe(savePrefs),
   };
 }

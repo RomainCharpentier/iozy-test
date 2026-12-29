@@ -136,10 +136,9 @@ describe('skins de l’atelier dans le manifeste', () => {
   })
 
   it('ajoute une tenue et sa palette avant Platine, remplace une tenue refaite', () => {
-    const m = mergeCustomSkins(manifest, [
-      skin({}),
-      skin({ outfit: 'combat', kind: 'redo', rev: 'r2' }),
-    ])
+    const m = mergeCustomSkins(manifest, {
+      skins: [skin({}), skin({ outfit: 'combat', kind: 'redo', rev: 'r2' })],
+    })
     expect(m.outfits[0].palettes.map((p) => p.id)).toEqual([
       'origine',
       'combat',
@@ -153,12 +152,26 @@ describe('skins de l’atelier dans le manifeste', () => {
     expect(pompier.frames.neutral?.zones).toHaveLength(1)
     expect(pompier.framing?.head).toEqual([1, 2, 3, 3])
     expect(m.outfits[1].frames.neutral?.base).toMatch(/combat\/r2\/neutral\.webp$/)
-    expect(m.version).toBe('0.1.0+r1.r2')
+    expect(m.version).toBe('0.1.0+r1+r2')
     expect(manifest.outfits[0].palettes).toHaveLength(3)
   })
 
   it('laisse le manifeste tel quel sans skin du personnage', () => {
-    expect(mergeCustomSkins(manifest, [skin({ avatar: 'miso' })])).toBe(manifest)
+    const skins = [skin({ avatar: 'miso' })]
+    expect(mergeCustomSkins(manifest, { skins, overrides: { 'miso:mage': {} } })).toBe(manifest)
+  })
+
+  it('un chroma habille sa tenue d’autres couleurs, un réglage renomme un skin du jeu', () => {
+    const values = { dominant: '#ff0000' }
+    const chroma = skin({ outfit: 'caserne', kind: 'chroma', name: 'Caserne', values, files: {} })
+    const m = mergeCustomSkins(manifest, {
+      skins: [{ ...chroma, base: 'pompier' }, skin({})],
+      overrides: { 'kazoo:combat': { name: 'Boxe', hidden: true } },
+    })
+    const { palettes } = m.outfits[0]
+    expect(palettes.find((p) => p.id === 'caserne')).toMatchObject({ outfit: 'pompier', values })
+    expect(palettes.find((p) => p.id === 'combat')?.name.fr).toBe('Boxe')
+    expect(m.outfits.some((o) => o.id === 'caserne')).toBe(false)
   })
 })
 

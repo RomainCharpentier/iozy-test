@@ -512,6 +512,8 @@ export function listPublicRooms(rooms) {
       code: room.code,
       phase: room.gameState,
       host: host ? { name: host.name, avatar: host.avatar || DEFAULT_AVATAR, look: host.look ?? null } : null,
+      // Les visages de la carte : ce qu'ils portent, rien d'autre
+      looks: room.players.filter(p => p.connected !== false).slice(0, 3).map(p => p.look ?? null),
       players: room.players.length,
       maxPlayers: maxPlayersOf(room),
       full: isRoomFull(room),

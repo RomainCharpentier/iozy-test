@@ -85,6 +85,39 @@ test('atelier : enregistrer, lister, servir, refaire, retirer un skin', async ()
   }
 });
 
+test('atelier : régler un skin du jeu, ajouter un chroma ; le registre garde tout, retirer la tenue retire ses chromas', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iozytest-skins-'));
+  const { url, close } = await listen(appIn(dir));
+  const send = (method, route, b) => fetch(url + route, { method, headers: { 'content-type': 'application/json' }, body: b });
+  const kazoo = CHIBI_AVATARS.find(a => a.id === 'kazoo');
+  const nameOf = id => kazoo.palettes.find(([p]) => p === id)?.[1];
+  try {
+    assert.equal((await send('PATCH', '/api/skins/kazoo/jazz', '{"name":"Swing"}')).status, 204);
+    assert.equal((await send('PATCH', '/api/skins/kazoo/jazz', '{"rarity":"rare","hidden":true}')).status, 204);
+    assert.equal((await send('PATCH', '/api/skins/kazoo/inconnu', '{"name":"X"}')).status, 400);
+    assert.equal((await send('POST', '/api/skins', body())).status, 201);
+    const chroma = JSON.stringify({ avatar: 'kazoo', id: 'caserne', base: 'pompier', name: 'Caserne', rarity: 'rare', values: { dominant: '#ff0000' } });
+    const saved = await send('POST', '/api/skins/chroma', chroma);
+    assert.equal(saved.status, 201);
+    assert.equal((await saved.json()).skin.base, 'pompier');
+    assert.equal((await send('POST', '/api/skins/chroma', chroma)).status, 400, 'nom déjà pris');
+    const list = await (await fetch(url + '/api/skins')).json();
+    assert.deepEqual(list.overrides, { 'kazoo:jazz': { name: 'Swing', rarity: 'rare', hidden: true } });
+    assert.deepEqual([nameOf('jazz'), nameOf('caserne')], ['Swing', 'Caserne']);
+    // au redémarrage
+    applyCustomSkins([]);
+    assert.equal(nameOf('jazz'), 'Jazz');
+    await createSkinHandlers({ repository: createSkinRepository({ dir }) }).ready;
+    assert.deepEqual([nameOf('jazz'), nameOf('caserne')], ['Swing', 'Caserne']);
+    assert.equal((await send('DELETE', '/api/skins/kazoo/pompier')).status, 204);
+    assert.deepEqual([nameOf('pompier'), nameOf('caserne'), nameOf('jazz')], [undefined, undefined, 'Swing']);
+  } finally {
+    applyCustomSkins([]);
+    await close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('atelier : réservé aux admins, la garde passe avant la lecture du corps', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iozytest-skins-'));
   const { url, close } = await listen(appIn(dir, { admin: false }));
@@ -93,6 +126,10 @@ test('atelier : réservé aux admins, la garde passe avant la lecture du corps',
     assert.equal(res.status, 403);
     assert.deepEqual(await res.json(), { error: 'Réservé aux administrateurs.' });
     assert.equal((await fetch(url + '/api/skins/kazoo/pompier', { method: 'DELETE' })).status, 403);
+    for (const [method, route] of [['PATCH', '/api/skins/kazoo/jazz'], ['POST', '/api/skins/chroma']]) {
+      const refused = await fetch(url + route, { method, headers: { 'content-type': 'application/json' }, body: '{"name":"X"}' });
+      assert.equal(refused.status, 403, route);
+    }
     const outfit = await fetch(url + '/api/skins/outfit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
     assert.equal(outfit.status, 403);
     assert.equal((await fetch(url + '/api/skins')).status, 200, 'la liste est publique');

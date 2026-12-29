@@ -2,14 +2,15 @@
  * Domaine métier pur - Les paquets (décision du 2026-12-07) : fonds, cadres, effets et palettes
  * des chibis ne se débloquent plus par paliers, ils sortent au hasard de paquets de trois pièces.
  *
- * - Un paquet par niveau gagné et un par succès : `earned = (niveau - 1) + succès`.
+ * - Un paquet par niveau gagné, un par succès, et ceux qu'un admin offre (`gifts`) :
+ *   `earned = (niveau - 1) + succès + gifts`.
  * - Chaque pièce d'un paquet : une rareté tirée (`ODDS`), puis une pièce de cette rareté.
  * - Une pièce déjà à soi devient des éclats (`SHARDS`) ; des éclats achètent la pièce de son
  *   choix (`PRICES`) : le hasard ne bloque jamais.
  * - Les titres restent liés à leur succès, les avatars sont libres. Jamais d'argent réel.
  *
  * Dans la progression : `owned` (clés `bg:cyan`, `frame:or`, `effect:halo`, `palette:pulsar:aurore`),
- * `shards`, `packsOpened`. Les pièces de départ (`STARTERS`) ne sont pas enregistrées.
+ * `shards`, `packsOpened`, `gifts`. Les pièces de départ (`STARTERS`) ne sont pas enregistrées.
  * Une progression d'avant les paquets (sans `owned`) garde ce que ses paliers lui donnaient.
  */
 import { CHIBI_AVATARS } from './chibi.js';
@@ -144,6 +145,9 @@ const LEGACY = {
   'frame:arc-en-ciel': { achievement: 'sans-faute' },
 };
 
+/** Les pièces masquées par un admin (`customSkins.js`) : ni tirées ni vendues ; qui en a une la garde */
+export const HIDDEN = new Set();
+
 export const pieceKey = (slot, id) => `${slot}:${id}`;
 export const rarityOf = key => RARITY[key] ?? null;
 
@@ -167,7 +171,7 @@ export function owns(progress, key) {
 
 /** Paquets gagnés, ouverts, à ouvrir */
 export function packsOf(progress, level) {
-  const earned = Math.max(0, level - 1) + Object.keys(progress?.achievements ?? {}).length;
+  const earned = Math.max(0, level - 1) + Object.keys(progress?.achievements ?? {}).length + (progress?.gifts ?? 0);
   const opened = progress?.packsOpened ?? 0;
   return { earned, opened, available: Math.max(0, earned - opened) };
 }
@@ -195,7 +199,7 @@ export function openPack(progress, level, rng = Math.random) {
   const drawn = [];
   for (let i = 0; i < PACK_SIZE; i += 1) {
     const rarity = rollRarity(rng);
-    const left = key => !drawn.includes(key);
+    const left = key => !drawn.includes(key) && !HIDDEN.has(key);
     // une rareté épuisée dans ce paquet (deux mythiques) : n'importe quelle autre pièce
     const pool = Object.keys(RARITY).filter(key => RARITY[key] === rarity && left(key));
     const fallback = Object.keys(RARITY).filter(left);
@@ -230,6 +234,7 @@ export function buyPiece(progress, key) {
   const rarity = RARITY[key];
   if (!rarity) return { error: 'Pièce inconnue.' };
   if (owns(progress, key)) return { error: 'Cette pièce est déjà à toi.' };
+  if (HIDDEN.has(key)) return { error: 'Cette pièce n’est plus proposée.' };
   const shards = progress.shards ?? 0;
   if (shards < PRICES[rarity]) return { error: `Il te manque ${PRICES[rarity] - shards} éclats.` };
   return { progress: { ...progress, owned: [...(progress.owned ?? []), key], shards: shards - PRICES[rarity] } };

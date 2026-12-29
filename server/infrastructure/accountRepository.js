@@ -7,7 +7,7 @@
 import { randomUUID } from 'node:crypto';
 import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
 import { dataFilePath } from './dataFile.js';
-import { SESSION_DAYS, newSessionToken, pseudoKeyOf, sessionTokenHash } from '../domain/account.js';
+import { SESSION_DAYS, isBanned, newSessionToken, pseudoKeyOf, sessionTokenHash } from '../domain/account.js';
 import { applyGame } from '../domain/progress.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -67,17 +67,18 @@ export function createAccount({ pseudo, passwordHash, avatar }, now = Date.now()
   });
 }
 
-/** Tous les comptes, avec leur nombre de sessions ouvertes (gestion des joueurs) */
+/** Tous les comptes, avec leur nombre de sessions ouvertes et leur dernière connexion connue (gestion des joueurs) */
 export async function listAccounts(now = Date.now()) {
   const data = await readAll();
-  return data.accounts.map(account => ({
-    account,
-    sessions: data.sessions.filter(s => s.accountId === account.id && s.expiresAt > now).length,
-  }));
+  return data.accounts.map(account => {
+    const open = data.sessions.filter(s => s.accountId === account.id && s.expiresAt > now);
+    const last = Math.max(...open.map(s => s.expiresAt)) - SESSION_DAYS * DAY_MS;
+    return { account, sessions: open.length, lastLoginAt: open.length ? new Date(last).toISOString() : null };
+  });
 }
 
-/** Change le pseudo, l'avatar, le look, le rôle, le mot de passe et/ou les amis ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
-export function updateAccount(id, { pseudo, avatar, look, role, passwordHash, friends, prefs }, now = Date.now()) {
+/** Change le pseudo, l'avatar, le look, le rôle, le mot de passe, les amis, le bannissement et/ou le chat ; PseudoTakenError si le pseudo est à quelqu'un d'autre */
+export function updateAccount(id, { pseudo, avatar, look, role, passwordHash, friends, prefs, ban, chatOff }, now = Date.now()) {
   return withWriteLock(async () => {
     const data = await readAll();
     const index = data.accounts.findIndex(a => a.id === id);
@@ -98,6 +99,10 @@ export function updateAccount(id, { pseudo, avatar, look, role, passwordHash, fr
     if (passwordHash !== undefined) next.passwordHash = passwordHash;
     if (friends !== undefined) next.friends = friends;
     if (prefs !== undefined) next.prefs = prefs;
+    if (ban) next.ban = ban;
+    else if (ban === null) delete next.ban;
+    if (chatOff) next.chatOff = true;
+    else if (chatOff === false) delete next.chatOff;
     const accounts = [...data.accounts];
     accounts[index] = next;
     await writeAll({ ...data, accounts }, now);
@@ -162,7 +167,8 @@ export async function readSession(token, now = Date.now()) {
   const tokenHash = sessionTokenHash(token);
   const session = data.sessions.find(s => s.tokenHash === tokenHash && s.expiresAt > now);
   const account = session ? data.accounts.find(a => a.id === session.accountId) : null;
-  return { account: account ?? null, accounts: data.accounts };
+  // Une session ouverte pendant qu'on bannit le compte ne l'ouvre pas
+  return { account: account && !isBanned(account, now) ? account : null, accounts: data.accounts };
 }
 
 /** Ferme toutes les sessions d'un compte (déconnecté partout) */

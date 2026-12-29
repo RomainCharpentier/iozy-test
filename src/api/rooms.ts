@@ -32,6 +32,8 @@ export interface PublicRoom {
   code: string
   phase: 'waiting' | 'playing' | 'finished'
   host: { name: string; avatar: string; look: PlayerLook | null } | null
+  /** Les trois premiers joueurs présents */
+  looks: (PlayerLook | null)[]
   players: number
   maxPlayers: number
   full: boolean

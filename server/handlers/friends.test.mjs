@@ -90,4 +90,25 @@ describe('Amis', () => {
     assert.deepStrictEqual(view.requests.map(r => r.pseudo), ['Tom'])
     assert.strictEqual((await client(app.url + '/api')('GET', '/account/friends')).status, 401)
   })
+
+  test('inviter : l’ami le voit quand l’invitant est dans un salon ; réservé aux amis réciproques', async () => {
+    const lea = client(app.url + '/api')
+    const tom = client(app.url + '/api')
+    await lea('POST', '/account/signup', { pseudo: 'Léa', password: 'motdepasse1' })
+    await tom('POST', '/account/signup', { pseudo: 'Tom', password: 'motdepasse1' })
+    await lea('POST', '/account/friends', { pseudo: 'Tom' })
+    assert.strictEqual((await lea('POST', '/account/friends/Tom/invite')).status, 404, 'pas encore réciproque')
+    await tom('POST', '/account/friends', { pseudo: 'Léa' })
+    assert.strictEqual((await client(app.url + '/api')('POST', '/account/friends/Tom/invite')).status, 401)
+
+    const room = createRoom('ABCDEF', 'p1', 's1', 'Léa', ['chansons'])
+    room.players[0].accountId = (await findAccountByPseudo('Léa')).id
+    roomRepository.rooms.set(room.code, room)
+    const invited = async () => (await tom('GET', '/account/friends')).body.friends[0].invited
+    assert.strictEqual(await invited(), false)
+    assert.strictEqual((await lea('POST', '/account/friends/Tom/invite')).status, 204)
+    assert.strictEqual(await invited(), true)
+    roomRepository.rooms.clear()
+    assert.strictEqual(await invited(), false, 'l’invitant est parti')
+  })
 })

@@ -1,14 +1,16 @@
 /**
  * Routes des skins de l'atelier (domain/customSkins.js) :
- *   GET    /api/skins                      la liste publique (le client complète ses manifestes)
+ *   GET    /api/skins                      la liste publique et les réglages (le client complète ses manifestes)
  *   POST   /api/skins                      enregistre un skin (compte admin)
- *   DELETE /api/skins/:avatar/:outfit      retire un skin (compte admin)
+ *   POST   /api/skins/chroma               enregistre un chroma, sans image (compte admin)
+ *   PATCH  /api/skins/:avatar/:outfit      { name?, rarity?, hidden? } d'un skin, du jeu ou de l'atelier (compte admin)
+ *   DELETE /api/skins/:avatar/:outfit      retire un skin de l'atelier (compte admin)
  *   POST   /api/skins/outfit               la tenue décrite en français → la partie « tenue » du
  *                                          prompt, en anglais (compte admin ; 503 sans IA)
  *   GET    /api/skins/files/:avatar/:outfit/:rev/:file  une image (cache d'un an)
  */
 import path from 'path';
-import { applyCustomSkins, checkSkinRequest, toPublicSkin } from '../domain/customSkins.js';
+import { applyCustomSkins, checkChromaRequest, checkPaletteChange, checkSkinRequest, toPublicSkin } from '../domain/customSkins.js';
 import { createSkinRepository } from '../infrastructure/skinRepository.js';
 import { createSkinOutfitWriter } from '../infrastructure/aiSkinOutfit.js';
 import { isAiNamingAvailable } from '../infrastructure/aiNamer.js';
@@ -35,7 +37,7 @@ export function createSkinHandlers({
 } = {}) {
   // Les palettes des skins doivent exister avant qu'un compte soit lu (sinon `normalizeOwned`
   // les oublierait) : index.js attend `ready` avant d'écouter. Illisible = le serveur ne démarre pas.
-  const ready = repository.read().then(({ skins }) => applyCustomSkins(skins));
+  const ready = repository.read().then(({ skins, overrides }) => applyCustomSkins(skins, overrides));
 
   /** L'atelier est réservé aux admins (la page comme les écritures) */
   async function requireAdmin(req, res, next) {
@@ -79,9 +81,9 @@ export function createSkinHandlers({
 
   async function list(req, res) {
     try {
-      const { skins } = await repository.read();
+      const { skins, overrides = {} } = await repository.read();
       res.set('Cache-Control', 'no-store');
-      res.json({ skins: skins.map(toPublicSkin) });
+      res.json({ skins: skins.map(toPublicSkin), overrides });
     } catch (error) {
       console.error('[skins] lecture impossible', error);
       res.status(500).json({ error: 'Skins illisibles.' });
@@ -93,11 +95,11 @@ export function createSkinHandlers({
     if (checked.error) return res.status(400).json({ error: checked.error });
     const { skin, files } = checked;
     try {
-      const { entry, skins } = await repository.save(skin.avatar, skin.outfit, files, previous =>
+      const { entry, skins, overrides } = await repository.save(skin.avatar, skin.outfit, files, previous =>
         // refaire la planche d'un skin de l'atelier : il garde sa sorte, son nom et sa rareté
         previous?.kind === 'new' ? { ...skin, kind: 'new', name: previous.name, rarity: previous.rarity } : skin
       );
-      applyCustomSkins(skins);
+      applyCustomSkins(skins, overrides);
       res.status(201).json({ skin: toPublicSkin(entry) });
     } catch (error) {
       console.error('[skins] écriture impossible', error);
@@ -105,11 +107,38 @@ export function createSkinHandlers({
     }
   }
 
+  async function saveChroma(req, res) {
+    const { chroma, error } = checkChromaRequest(req.body);
+    if (error) return res.status(400).json({ error });
+    try {
+      const { entry, skins, overrides } = await repository.save(chroma.avatar, chroma.outfit, [], () => chroma);
+      applyCustomSkins(skins, overrides);
+      res.status(201).json({ skin: toPublicSkin(entry) });
+    } catch (e) {
+      console.error('[skins] écriture impossible', e);
+      res.status(500).json({ error: 'Le chroma n’a pas pu être enregistré.' });
+    }
+  }
+
+  async function update(req, res) {
+    const { avatar, outfit } = req.params;
+    const { change, error } = checkPaletteChange(avatar, outfit, req.body);
+    if (error) return res.status(400).json({ error });
+    try {
+      const { skins, overrides } = await repository.override(`${avatar}:${outfit}`, change);
+      applyCustomSkins(skins, overrides);
+      res.status(204).end();
+    } catch (e) {
+      console.error('[skins] écriture impossible', e);
+      res.status(500).json({ error: 'Le skin n’a pas pu être modifié.' });
+    }
+  }
+
   async function remove(req, res) {
     try {
       const done = await repository.remove(req.params.avatar, req.params.outfit);
       if (!done) return res.status(404).json({ error: 'Ce skin n’est pas dans l’atelier.' });
-      applyCustomSkins(done.skins);
+      applyCustomSkins(done.skins, done.overrides);
       res.status(204).end();
     } catch (error) {
       console.error('[skins] retrait impossible', error);
@@ -131,5 +160,5 @@ export function createSkinHandlers({
     }
   }
 
-  return { ready, requireAdmin, writeOutfit, list, save, remove, image };
+  return { ready, requireAdmin, writeOutfit, list, save, saveChroma, update, remove, image };
 }

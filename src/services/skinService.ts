@@ -1,8 +1,8 @@
-// L'atelier des skins : enregistrer ou retirer un skin, puis relire skins et manifestes pour que
+// L'atelier des skins : enregistrer, régler ou retirer un skin ou un chroma, puis relire skins et manifestes pour que
 // la page (et toute vue déjà ouverte) montre la nouvelle version.
-import { skinsApi, type SkinUpload } from '@/api/skins'
+import { skinsApi, type ChromaUpload, type SkinUpload } from '@/api/skins'
 import { reloadCustomSkins } from '@/lib/avatar/bake'
-import { loadCustomSkins } from '@/lib/avatar/customSkins'
+import { loadCustomSkins, type PaletteOverride } from '@/lib/avatar/customSkins'
 import { CHARACTER_BRIEFS } from '@/lib/avatar/skinPrompt'
 
 export const loadWorkshopSkins = () => loadCustomSkins()
@@ -11,6 +11,16 @@ export async function saveSkin(skin: SkinUpload) {
   const { skin: saved } = await skinsApi.save(skin)
   reloadCustomSkins()
   return saved
+}
+
+export async function saveChroma(chroma: ChromaUpload) {
+  await skinsApi.saveChroma(chroma)
+  reloadCustomSkins()
+}
+
+export async function updateSkin(avatar: string, palette: string, change: PaletteOverride) {
+  await skinsApi.update(avatar, palette, change)
+  reloadCustomSkins()
 }
 
 export async function removeSkin(avatar: string, outfit: string) {
