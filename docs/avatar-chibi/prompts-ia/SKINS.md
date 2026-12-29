@@ -79,12 +79,12 @@ images d'un skin existant). Les scripts Python restent pour les skins livrés av
 
 Chromas, les mêmes pour tous : Corail et Cerise communes, Menthe et Minuit rares (lueur), Or et Platine légendaires.
 
-| Rareté | Ce que c'est | Pulsar | Groove | Orbit-7 | Bobine | Kazoo | Miso | Riff | Maestra |
-|---|---|---|---|---|---|---|---|---|---|
-| commune | un détail change | Lecture | Capuche | | | | | | |
-| rare | une tenue de tous les jours, ou une seule pièce forte | Électro, Hiver, Rock | Plage | Hiver, Comète | Réalisatrice, Pluie | Jazz, Kiosque | Pyjama, Tournoi | Cuir, Garage | Répétition, Plein air |
-| légendaire | un costume complet | Samouraï | Smoking | Pilote | Tapis rouge | Tambour-major | Détective | Gakuran | Sensei |
-| mythique | un seul par personnage : toute la silhouette change | Ninja | Pirate | Mécha | Magique | Combat | Mage | Glam | Opéra |
+| Rareté | Ce que c'est | Pulsar | Groove | Orbit-7 | Bobine | Kazoo | Miso | Riff | Maestra | Diva | Aura |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| commune | un détail change | Lecture | Capuche | Nœud papillon | Lunettes | Bonnet | Écharpe | Bandana | Ruban | | |
+| rare | une tenue de tous les jours, ou une seule pièce forte | Électro, Hiver, Rock | Plage | Hiver, Comète | Réalisatrice, Pluie | Jazz, Kiosque | Pyjama, Tournoi | Cuir, Garage | Répétition, Plein air | Loge, Voyage | Pyjama, Ville |
+| légendaire | un costume complet | Samouraï, Astronaute | Smoking, Chevalier | Pilote, Roi | Tapis rouge, Vampire | Tambour-major, Mousquetaire | Détective, Pharaon | Gakuran, Squelette | Sensei, Alchimiste | Super-héroïne | Gothique |
+| mythique | un seul par personnage : toute la silhouette change | Ninja | Pirate | Mécha | Magique | Combat | Mage | Glam | Opéra | Phénix | Abysses |
 
 Dans `avatar.json` (et `CHIBI_AVATARS` côté serveur), les palettes gardent leur ordre d'arrivée ;
 le Profil et l'atelier rangent les skins par rareté.
@@ -568,3 +568,188 @@ exactly, CHANGE ONLY the head ») et une planche juste du personnage en image 2,
 des défauts dans la même conversation. Tenue, accessoires et poses ne bougent pas. Ne jamais coller une
 tête découpée ni redessiner un chapeau déjà bien porté. Découper à l'échelle du skin déjà en ligne, puis
 regarder les sept couleurs (`patches` à revoir : bouche de Bobine Ciné).
+
+## Agrandir la collection (2026-12-29)
+
+Deux personnages, Diva et Aura (`avatars/<id>/source/PROMPTS.txt`), et 21 planches de skins, une
+conversation ChatGPT par planche : la planche d'origine jointe, le prompt fait par `buildSkinPrompt`
+(`src/lib/avatar/skinPrompt.ts`) avec la tenue ci-dessous. Toutes en `"scale": "sheet"`, sauf Aura
+Abysses. Bobine Lunettes n'a pas de planche : des lunettes carrées posées par le moteur (`accessory`,
+`eyes`). La langue est presque toujours de la teinte de l'accent : une boîte `skin` dans `patches`
+pour la pose contente. Pour Aura, des tenues amples et couvrantes.
+
+### Diva · Loge (`loge`, rare)
+
+> a cosy long dressing gown in mid amber satin, tied at the waist with a pink sash, with a wide
+> off-white quilted shawl collar and cuffs, over an off-white nightdress down to the ankles; soft
+> pink slippers with an off-white pompom. No gloves: bare hands in the same dark brown skin.
+
+### Diva · Voyage (`voyage`, rare)
+
+> an elegant winter travel outfit: a long navy coat fitted at the waist and flaring at the bottom,
+> with a wide fluffy amber faux-fur collar, amber fur cuffs, two rows of amber buttons and a pink
+> belt; an amber dress hem visible under the coat; off-white gloves; navy ankle boots. A small
+> round amber handbag hangs from the strap on her hip on the left side of the image.
+
+### Diva · Super-héroïne (`super-heroine`, légendaire)
+
+> a superheroine costume: a mid amber long-sleeved bodysuit with one plain navy diagonal band and
+> no emblem, a wide pink belt with a round amber buckle, a short flared navy skirt, navy gloves,
+> navy knee boots with amber cuffs, and a long pink cape fastened at the shoulders and flowing
+> behind her on the LEFT side of the image. No mask.
+
+### Diva · Phénix (`phenix`, mythique)
+
+> a PHOENIX costume that changes the whole silhouette: two large feathered wings growing from her
+> back, open on both sides, mid amber with pink tips, made of a few big simple feathers; a bodice
+> of overlapping amber feathers; a long skirt made of three layers of big feathers going from
+> amber at the waist to pink at the hem, with three long tail feathers on the LEFT side of the
+> image; navy long gloves with amber feather cuffs; navy shoes. The fan is made of the same amber
+> and pink feathers. Each figure stays under 450 px wide, wings included, with plain grey between
+> the figures.
+
+### Aura · Pyjama (`pyjama`, rare)
+
+> a loose two-piece navy pyjama with pink piping, off-white buttons and a small round collar,
+> sleeves a little too long, an oversized chunky violet knitted cardigan worn open over it, and
+> big fluffy pink slippers.
+
+### Aura · Ville (`ville`, rare)
+
+> a city outfit: a mid violet duffle coat down to the knees with pink toggles and an off-white
+> lining, a navy turtleneck, navy tights, chunky pink ankle boots with off-white soles, and a
+> small off-white shoulder bag on a navy strap.
+
+### Aura · Gothique (`gothique`, légendaire)
+
+> a Victorian gothic outfit: a navy corset dress with a full knee-length skirt of three ruffled
+> layers edged with violet lace, an off-white jabot with a plain round pink brooch, long navy bell
+> sleeves lined with violet lace, navy tights, high navy platform boots with violet laces.
+
+### Aura · Abysses (`abysses`, mythique)
+
+> a LITTLE KEEPER OF THE DEEP SEA costume that changes the whole silhouette: a big loose
+> bell-shaped dark navy robe falling straight from the shoulders to the ankles, closed up to the
+> neck, long wide sleeves, no waistline, the body shape fully hidden like under a rain cape; its
+> bottom edge is a wide ring of rounded violet fins; two rows of simple round pink dots down the
+> front of the robe, painted flat with no glow; a high violet fin-shaped collar standing behind
+> her neck; navy round-toed boots just visible; and, growing from the top front of her bell, one
+> thin curved navy anglerfish stalk ending in a round off-white light, painted flat with no glow.
+> Same slim childlike chibi body and proportions as the attached sheet. She holds a short navy
+> lantern staff topped with a round pink pearl instead of the microphone. Leave at least 40 pixels
+> of grey between the three figures.
+
+Deuxième essai : le premier, une robe bustier, ne convenait pas à un personnage aussi jeune.
+Dessinée plus petite que l’originale : `"scale": 1.09`.
+
+### Orbit-7 · Nœud papillon (`noeud`, commune)
+
+> EXACTLY the outfit of the attached image, every garment, shoe and accessory unchanged, with ONE
+> single difference: the violet scarf is replaced by a big simple violet bow tie with a small mint
+> round knot, worn at the neck just under the helmet. Nothing else changes.
+
+### Kazoo · Bonnet (`bonnet`, commune)
+
+> EXACTLY the outfit of the attached image, every garment, shoe and accessory unchanged, with ONE
+> single difference: instead of the tall shako hat, a chunky knitted amber beanie with a wide
+> folded cyan rib and a big round off-white pompom, really worn: the folded rib passes in front of
+> the forehead, the auburn hair comes out only below it, nothing goes through it. Head, hair below
+> the hat and body keep exactly the same size, so the figure is a little shorter. Nothing else
+> changes, he keeps his trumpet.
+
+### Miso · Écharpe (`echarpe`, commune)
+
+> EXACTLY the outfit of the attached image, every garment, shoe and accessory unchanged, with ONE
+> single difference: a thick knitted violet scarf wrapped once around the neck over the hoodie,
+> one short end hanging on the chest with a small off-white fringe. Nothing else changes.
+
+### Riff · Bandana (`bandana`, commune)
+
+> EXACTLY the outfit of the attached image, every garment, shoe and accessory unchanged, with ONE
+> single difference: a plain pink bandana with a few small off-white dots, tied around the neck,
+> the folded triangle on the upper chest. Nothing else changes.
+
+### Maestra · Ruban (`ruban`, commune)
+
+> EXACTLY the outfit of the attached image, every garment, shoe and accessory unchanged, with ONE
+> single difference: a wide plain amber ribbon tied around the cloud of white hair like a
+> headband, passing in front of the hair above the forehead, with a big simple bow on the side of
+> the head turned towards the viewer. The hair keeps its exact shape and size. Nothing else
+> changes.
+
+### Pulsar · Astronaute (`astronaute`, légendaire)
+
+> an ASTRONAUT costume: a puffy off-white space suit with navy joints at the elbows, waist and
+> knees, a wide cyan metal neck ring, pink piping, a simple navy chest box with three plain round
+> cyan and pink buttons (no letters, no symbols), big off-white gloves, chunky navy moon boots.
+> Her head is bare: same high messy bun, and she keeps her headphones with cyan cups and pink rims
+> on her ears exactly as in the attached image. A round space helmet with a navy visor and a pink
+> rim is held under one arm in the neutral and sad poses, and rests against her hip in the happy
+> pose.
+
+### Groove · Chevalier (`chevalier`, légendaire)
+
+> a KNIGHT costume: off-white plate armour with navy edges (breastplate, rounded shoulder plates,
+> arm guards, leg plates, pointed-toe armoured boots), a short amber tabard over the breastplate
+> with one plain wide violet vertical stripe (no emblem), a short violet cape, a navy belt with a
+> sheathed sword with an amber hilt at his hip. NO hat, NO cap, NO helmet and NO sunglasses: his
+> head is bare with all his dark brown curls visible, his hoop earrings stay.
+
+Retouche : les deux mains gantées de marine, pouce compris.
+
+### Orbit-7 · Roi (`roi`, légendaire)
+
+> a KING costume: a simple off-white crown with five rounded points, mint round stones and a
+> violet band, sitting on top of the violet helmet BETWEEN the two antennas, which stay visible
+> with their mint tips; a long violet royal cape with a wide off-white fur collar with small navy
+> spots, closed by a round mint clasp, open at the front on the same off-white and violet robot
+> body; navy gloves and boots; it holds a short off-white and violet sceptre topped with a round
+> mint ball. No scarf. The screen face, the helmet and the ear pieces stay exactly the same.
+
+### Bobine · Vampire (`vampire`, légendaire)
+
+> a classic VAMPIRE costume: a long navy cape with a pink lining and a very high pointed collar
+> standing behind her head, closed by a round amber brooch; an off-white shirt with a ruffled
+> jabot, a fitted navy waistcoat with amber buttons, wide navy trousers, polished navy boots with
+> a small heel. NO beret and NO camera: her straight black bob and blunt bangs are fully visible.
+> Normal closed mouth, NO fangs, NO blood, nothing scary.
+
+### Kazoo · Mousquetaire (`mousquetaire`, légendaire)
+
+> a MUSKETEER costume: a wide-brimmed amber hat with one big cyan feather, really worn: the brim
+> passes in front of the forehead and the auburn hair comes out only below it, nothing goes
+> through it; a short cyan cape over one shoulder, an amber tabard with a plain off-white border
+> (NO cross, NO emblem) over a navy doublet, a wide off-white lace collar, off-white cuffs, puffy
+> navy breeches, tall navy boots with folded tops, a wide navy belt with an amber buckle and a
+> sheathed rapier. No trumpet. Keep his short stocky round build.
+
+### Miso · Pharaon (`pharaon`, légendaire)
+
+> a PHARAOH costume: a cyan and off-white striped royal headdress falling on both sides of the
+> face to the shoulders, with a plain violet band across the forehead (no snake, no emblem), BOTH
+> big cat ears coming out above the headdress and fully visible; a wide round collar with cyan,
+> violet and off-white rings covering the shoulders, a sleeveless off-white tunic to the knees
+> with a cyan belt and a violet front panel, violet arm bands, simple navy sandals; it holds a
+> short cyan and navy striped crook. No game console. SAME SMALL SIZE as the attached sheet, same
+> tail.
+
+Retouche : tunique marine à fin ourlet blanc cassé (elle se confondait avec le pelage), oreilles
+basses dans la pose triste.
+
+### Riff · Squelette (`squelette`, légendaire)
+
+> a friendly SKELETON costume: a navy jumpsuit covering arms and legs, with thick padded off-white
+> cartoon bones sewn on it in relief (simple ribs on the chest, arm bones, a pelvis shape, leg
+> bones), navy gloves with simple off-white finger bones, a pink hood lying down on his back, a
+> wide pink belt, chunky navy boots with mint laces. His face is NOT painted: same bare face, same
+> mint stud earring, same pink mohawk. He keeps his pink electric guitar with the mint pickguard
+> on its navy strap.
+
+### Maestra · Alchimiste (`alchimiste`, légendaire)
+
+> an ALCHEMIST costume: a long open violet coat reaching the ankles with wide navy cuffs and big
+> patch pockets, over an off-white shirt, a navy leather apron and navy trousers, a thick navy
+> belt carrying three small round glass flasks with amber liquid and corks, navy ankle boots. She
+> keeps her big round amber glasses on her nose, and a pair of round brass-amber workshop goggles
+> is pushed up in the front of her white hair, which keeps its exact shape and size. Instead of
+> the baton she holds a small round-bottom flask with amber liquid, no smoke, no bubbles, no glow.

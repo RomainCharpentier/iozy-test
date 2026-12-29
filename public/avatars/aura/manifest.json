@@ -1,0 +1,632 @@
+{
+  "schema": "iozytest.avatar/4",
+  "id": "aura",
+  "version": "0.1.0",
+  "status": "test-assets",
+  "meta": {
+    "name": {
+      "fr": "Aura"
+    },
+    "universe": "Fonds marins",
+    "createdAt": "2026-12-29"
+  },
+  "unlock": {
+    "type": "starter"
+  },
+  "rendering": {
+    "canvas": {
+      "width": 512,
+      "height": 768
+    },
+    "sources": [
+      512
+    ],
+    "framing": {
+      "full": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "head": [
+        98,
+        68,
+        296,
+        296
+      ]
+    },
+    "anchor": {
+      "feet": [
+        256,
+        745
+      ],
+      "eyes": {}
+    }
+  },
+  "zones": {
+    "dominant": {
+      "map": "0.r",
+      "source": "#f36f9b",
+      "keepValue": 0.35,
+      "seeds": [
+        "#f87299",
+        "#d8447e",
+        "#ae3672"
+      ]
+    },
+    "skin": {
+      "map": "0.g",
+      "source": "#f0d7ec",
+      "keepValue": 0.15,
+      "seeds": [
+        "#f4dcea",
+        "#ead2ea",
+        "#c9a2d2"
+      ]
+    },
+    "outfitMain": {
+      "map": "0.b",
+      "source": "#38375b",
+      "keepValue": 0.4,
+      "seeds": [
+        "#38385e"
+      ]
+    },
+    "accent": {
+      "map": "1.r",
+      "source": "#b687e5",
+      "keepValue": 0.4,
+      "seeds": [
+        "#b48ae8",
+        "#8f66c8"
+      ]
+    }
+  },
+  "identity": {},
+  "outfits": [
+    {
+      "id": "maree",
+      "name": {
+        "fr": "Marée"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "starter"
+      },
+      "frames": {
+        "neutral": {
+          "base": "maree/neutral.webp",
+          "zones": [
+            "maree/neutral-zones-a.webp",
+            "maree/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "maree/happy.webp",
+          "zones": [
+            "maree/happy-zones-a.webp",
+            "maree/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "maree/sad.webp",
+          "zones": [
+            "maree/sad-zones-a.webp",
+            "maree/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [
+        {
+          "id": "origin",
+          "name": {
+            "fr": "Origine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {}
+        },
+        {
+          "id": "corail",
+          "name": {
+            "fr": "Corail"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff8f70",
+            "accent": "#4fd8e8"
+          }
+        },
+        {
+          "id": "cerise",
+          "name": {
+            "fr": "Cerise"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#e5384f",
+            "accent": "#ffcf5c"
+          }
+        },
+        {
+          "id": "menthe",
+          "name": {
+            "fr": "Menthe"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#8fe388",
+            "accent": "#a993ff"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "minuit",
+          "name": {
+            "fr": "Minuit"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c",
+            "outfitMain": "#23264a"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "pyjama",
+          "name": {
+            "fr": "Pyjama"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "pyjama"
+        },
+        {
+          "id": "ville",
+          "name": {
+            "fr": "Ville"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "ville"
+        },
+        {
+          "id": "or",
+          "name": {
+            "fr": "Or"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#f5bf35",
+            "accent": "#b06d12",
+            "outfitMain": "#3d2c12"
+          },
+          "finish": "gold"
+        },
+        {
+          "id": "gothique",
+          "name": {
+            "fr": "Gothique"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "gothique"
+        },
+        {
+          "id": "abysses",
+          "name": {
+            "fr": "Abysses"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "abysses"
+        },
+        {
+          "id": "platine",
+          "name": {
+            "fr": "Platine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#e8edf6",
+            "accent": "#b8a8ff",
+            "outfitMain": "#323a50"
+          },
+          "finish": "platinum"
+        }
+      ]
+    },
+    {
+      "id": "pyjama",
+      "name": {
+        "fr": "Pyjama"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "pyjama/neutral.webp",
+          "zones": [
+            "pyjama/neutral-zones-a.webp",
+            "pyjama/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "pyjama/happy.webp",
+          "zones": [
+            "pyjama/happy-zones-a.webp",
+            "pyjama/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "pyjama/sad.webp",
+          "zones": [
+            "pyjama/sad-zones-a.webp",
+            "pyjama/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fb6e9e",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f87299",
+            "#d8447e",
+            "#ae3672"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#f1d7eb",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f4dcea",
+            "#ead2ea",
+            "#c9a2d2"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#36325a",
+          "keepValue": 0.4,
+          "seeds": [
+            "#38385e"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#b079e0",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b48ae8",
+            "#8f66c8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          102,
+          61,
+          299,
+          299
+        ]
+      }
+    },
+    {
+      "id": "ville",
+      "name": {
+        "fr": "Ville"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "ville/neutral.webp",
+          "zones": [
+            "ville/neutral-zones-a.webp",
+            "ville/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "ville/happy.webp",
+          "zones": [
+            "ville/happy-zones-a.webp",
+            "ville/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "ville/sad.webp",
+          "zones": [
+            "ville/sad-zones-a.webp",
+            "ville/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fc6e9e",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f87299",
+            "#d8447e",
+            "#ae3672"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#efdbe8",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f4dcea",
+            "#ead2ea",
+            "#c9a2d2"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#37335e",
+          "keepValue": 0.4,
+          "seeds": [
+            "#38385e"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#946bdb",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b48ae8",
+            "#8f66c8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          97,
+          65,
+          297,
+          297
+        ]
+      }
+    },
+    {
+      "id": "gothique",
+      "name": {
+        "fr": "Gothique"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "gothique/neutral.webp",
+          "zones": [
+            "gothique/neutral-zones-a.webp",
+            "gothique/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "gothique/happy.webp",
+          "zones": [
+            "gothique/happy-zones-a.webp",
+            "gothique/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "gothique/sad.webp",
+          "zones": [
+            "gothique/sad-zones-a.webp",
+            "gothique/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fd6b9d",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f87299",
+            "#d8447e",
+            "#ae3672"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#f2dbef",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f4dcea",
+            "#ead2ea",
+            "#c9a2d2"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#332e5c",
+          "keepValue": 0.4,
+          "seeds": [
+            "#38385e"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#b585eb",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b48ae8",
+            "#8f66c8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          102,
+          63,
+          298,
+          298
+        ]
+      }
+    },
+    {
+      "id": "abysses",
+      "name": {
+        "fr": "Abysses"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "abysses/neutral.webp",
+          "zones": [
+            "abysses/neutral-zones-a.webp",
+            "abysses/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "abysses/happy.webp",
+          "zones": [
+            "abysses/happy-zones-a.webp",
+            "abysses/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "abysses/sad.webp",
+          "zones": [
+            "abysses/sad-zones-a.webp",
+            "abysses/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fc6c9f",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f87299",
+            "#d8447e",
+            "#ae3672"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#efd6ef",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f4dcea",
+            "#ead2ea",
+            "#c9a2d2"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#342c5a",
+          "keepValue": 0.4,
+          "seeds": [
+            "#38385e"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#af86f8",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b48ae8",
+            "#8f66c8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          87,
+          -9,
+          330,
+          330
+        ]
+      }
+    }
+  ],
+  "poses": {
+    "required": [
+      "neutral",
+      "happy",
+      "sad"
+    ],
+    "fallback": {
+      "happy": "neutral",
+      "sad": "neutral"
+    }
+  }
+}

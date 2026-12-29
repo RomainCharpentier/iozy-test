@@ -41,7 +41,7 @@ describe('Paquets', () => {
     const { pieces } = openPack(p, 1, fixed(0.99, 0, 0.99, 0, 0.005, 0))
     const top = pieces[PACK_SIZE - 1]
     assert.strictEqual(top.rarity, 'mythique')
-    assert.match(top.key, /^(palette:(pulsar:ninja|groove:pirate|orbit-7:mecha|bobine:magique|kazoo:combat|miso:mage|riff:glam|maestra:opera|diva:phenix)|effect:prisme)$/)
+    assert.match(top.key, /^(palette:(pulsar:ninja|groove:pirate|orbit-7:mecha|bobine:magique|kazoo:combat|miso:mage|riff:glam|maestra:opera|diva:phenix|aura:abysses)|effect:prisme)$/)
   })
 
   test('les effets sortent des paquets, « aucun » est à tous', () => {

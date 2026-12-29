@@ -97,6 +97,15 @@ export const CHARACTER_BRIEFS: Record<string, CharacterBrief> = {
     accessories: 'a large open pink feather fan with a navy handle',
     colours: 'dominant amber #FFCF5C, accent pink #FF5C9A',
   },
+  aura: {
+    name: 'Aura',
+    pronoun: 'her',
+    face: 'jellyfish girl, pale lavender skin, calm face, violet eyes',
+    hair: 'instead of hair, a wide smooth pink jellyfish bell with a scalloped edge in front of the forehead, darker pink petal shapes on top, and long wavy pink and violet tentacles hanging from under it',
+    body: 'slim, average height',
+    accessories: 'a small navy hand microphone with a violet band',
+    colours: 'dominant pink #FF5C9A, accent violet #A993FF',
+  },
 }
 
 export interface SkinPromptInput {

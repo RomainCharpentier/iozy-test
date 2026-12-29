@@ -1,0 +1,24 @@
+model-sheet.png — 2026-12-29, ChatGPT (image generation), 1536x1024 PNG.
+Conversation "Aura Character Sheet", planches de Bobine et Pulsar jointes pour le style. Premier essai gardé.
+Tenues suivantes : amples et couvrantes, Aura a l'air très jeune (voir prompts-ia/SKINS.md).
+
+ART CHARTER (strict): clean original chibi character for a music quiz app with a calm
+neon identity. 2.5 heads tall, head 40% of height, simple body, readable hands.
+Thick even outer contour and thin inner lines in dark plum #2A1F3D, never pure black.
+Flat cel shading with ONE shadow level, crisp flat fills, one highlight in hair and eyes,
+no gradients, no texture. Neutral key light from the top right and a thin rim light on
+the left in the character's accent colour, no glow, no bloom.
+Colours: one dominant and one accent from this palette only: pink #FF5C9A, cyan #4FD8E8,
+violet #A993FF, amber #FFCF5C, mint #8FE388; clothes in dark navy neutrals #20233F,
+#2E3157, #3B3F6B and off-white #EEF0FF. Hair, clothes and accessories in mid values.
+Full body, three-quarter view facing right, feet fully visible, plain flat grey
+background #808080, no floor, no shadow, no scenery.
+Expressions are clear but restrained: the face shows the emotion and the body makes one
+simple gesture. NO manga symbols, no sparkles, no sweat drops, no tears, no confetti,
+no motion lines, no text, no logo, no watermark.
+
+Generate an image. Character model sheet, landscape 3:2 (1536 x 1024), ONE NEW original chibi character shown three times side by side (même introduction et même mise en page que Diva).
+Colours: dominant pink #FF5C9A and accent violet #A993FF only, plus navy and off-white.
+CHARACTER: Aura, a JELLYFISH GIRL who sings dream pop, graceful and mysterious. Pale lavender-white skin, calm face with the same eye style as the style references, violet eyes. Instead of hair and a hat she has one big smooth JELLYFISH BELL as part of her head: a wide mid pink dome like an umbrella, wider than her shoulders, with a scalloped lower edge passing in front of the forehead, four simple darker pink petal shapes on top and one highlight, painted flat and opaque. From under the edge of the bell, at the back and the sides only, hang six long wavy ribbon tentacles, alternately pink and violet, reaching down to her knees and floating slightly outwards on the LEFT side of the image. SILHOUETTE (must read in solid black at a tiny size): the wide mushroom-like dome and the long wavy tentacles with grey background visible between them. OUTFIT: a short navy raincoat-like cape with a violet collar over an off-white ruffled dress that repeats the scalloped edge of the bell, bare lavender legs, navy ankle boots. ACCESSORY: a small round navy hand microphone with a violet band.
+POSES left to right: 1 neutral: slight calm closed-mouth smile, eyes open, the microphone held at chest height, the other hand relaxed. 2 happy: big open smile with closed eyes, the microphone near her mouth on the right side of the image without covering it, the other fist raised at shoulder height. 3 sad: small pout, eyebrows raised in the middle, looking down, the microphone held low, the other hand at the back of her neck, tentacles hanging straight.
+Reply only with the image.

@@ -1,0 +1,194 @@
+{
+  "name": "Aura",
+  "universe": "Fonds marins",
+  "outfit": "maree",
+  "outfitName": "Marée",
+  "height": 1330,
+  "zones": {
+    "dominant": [
+      "#f87299",
+      "#d8447e",
+      "#ae3672"
+    ],
+    "skin": [
+      "#f4dcea",
+      "#ead2ea",
+      "#c9a2d2"
+    ],
+    "outfitMain": [
+      "#38385e"
+    ],
+    "accent": [
+      "#b48ae8",
+      "#8f66c8"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "values": {
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
+      "id": "cerise",
+      "name": "Cerise",
+      "values": {
+        "dominant": "#e5384f",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
+      "id": "menthe",
+      "name": "Menthe",
+      "values": {
+        "dominant": "#8fe388",
+        "accent": "#a993ff"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "minuit",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
+        "outfitMain": "#23264a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "pyjama",
+      "name": "Pyjama",
+      "outfit": "pyjama",
+      "values": {}
+    },
+    {
+      "id": "ville",
+      "name": "Ville",
+      "outfit": "ville",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "gothique",
+      "name": "Gothique",
+      "outfit": "gothique",
+      "values": {}
+    },
+    {
+      "id": "abysses",
+      "name": "Abysses",
+      "outfit": "abysses",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "pyjama",
+      "name": "Pyjama",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              548,
+              535,
+              631,
+              604
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "ville",
+      "name": "Ville",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              537,
+              543,
+              621,
+              613
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "gothique",
+      "name": "Gothique",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              551,
+              539,
+              634,
+              608
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "abysses",
+      "name": "Abysses",
+      "scale": 1.09,
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              543,
+              485,
+              628,
+              552
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "patches": {
+    "happy": {
+      "skin": [
+        [
+          536,
+          549,
+          620,
+          618
+        ]
+      ]
+    }
+  }
+}

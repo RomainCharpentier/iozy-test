@@ -11,7 +11,8 @@
       "miso",
       "riff",
       "maestra",
-      "diva"
+      "diva",
+      "aura"
     ]
   },
   "avatars": [
@@ -67,6 +68,12 @@
       "id": "diva",
       "version": "0.1.0",
       "path": "diva/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "aura",
+      "version": "0.1.0",
+      "path": "aura/manifest.json",
       "status": "test-assets"
     }
   ]
