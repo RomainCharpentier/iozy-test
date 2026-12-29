@@ -4322,6 +4322,552 @@
       "tags": [
         "Années 2010"
       ]
+    },
+    {
+      "id": "4eed5fd0-5841-43e1-a5d6-ecba5db115a2",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=P8u8md-NiHM",
+      "answer": "WandaVision",
+      "aliases": [
+        "Wanda Vision"
+      ],
+      "hint": "Une sorcière dans une sitcom",
+      "duration": 66,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -2.7
+    },
+    {
+      "id": "ad95636d-8d44-4013-b6e8-0c2966fd5acf",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=k-_SX5MheDI",
+      "answer": "Severance",
+      "hint": "Employés à la mémoire coupée en deux",
+      "duration": 81,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 2.2
+    },
+    {
+      "id": "f11bde27-f0a7-4d27-8d12-9ece7e1588a0",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=183tEhupiSQ",
+      "answer": "Loki",
+      "hint": "Dieu de la malice face au temps",
+      "duration": 145,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -6.2
+    },
+    {
+      "id": "b69a765f-71f5-4d89-bbfb-edc8f9d27014",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OhD7WVv5hbE",
+      "answer": "Validé",
+      "hint": "Le rap français raconté par Canal+",
+      "duration": 184,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 4.2
+    },
+    {
+      "id": "68b02c83-6246-4000-ad44-938a2af0f7d5",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4V3eF4ibpX0",
+      "answer": "Cobra Kai",
+      "hint": "La suite de Karaté Kid",
+      "duration": 67,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0.2
+    },
+    {
+      "id": "5d6f2641-48b2-437a-83cb-e95e564ecd93",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VNP8y9nvNMY",
+      "answer": "Un si grand soleil",
+      "hint": "Feuilleton à Montpellier",
+      "duration": 29,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.7
+    },
+    {
+      "id": "36b342ee-29ce-4342-8ffb-4530f7c4081e",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iFZOXJcuQSU",
+      "answer": "Demain nous appartient",
+      "aliases": [
+        "DNA"
+      ],
+      "hint": "Feuilleton à Sète",
+      "duration": 217,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.7
+    },
+    {
+      "id": "8a10b45e-48a5-4175-89dd-981786e50414",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T-TYoB-IOJM",
+      "answer": "Soy Luna",
+      "hint": "Patins à roulettes à Buenos Aires",
+      "duration": 206,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0
+    },
+    {
+      "id": "e580ffe2-01cc-440a-a067-a6459bb9c6a4",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LdKxsNeD-so",
+      "answer": "Henry Danger",
+      "hint": "Baby-sitter le jour, superhéros",
+      "duration": 61,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8.9
+    },
+    {
+      "id": "28fbb117-af46-49cb-bb4f-4aed4d6a1650",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BcfMTSHHfu4",
+      "answer": "House of Cards",
+      "hint": "Tout pour la Maison-Blanche",
+      "duration": 110,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 1.5
+    },
+    {
+      "id": "7081e826-664e-47b0-a0b4-e609f682af05",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YJBe8ftC4oI",
+      "answer": "Violetta",
+      "hint": "Une ado chanteuse à Buenos Aires",
+      "duration": 200,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0.2
+    },
+    {
+      "id": "91215be6-559a-4b21-ab12-a883d5266572",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JgDfN9zFKo0",
+      "answer": "Suits",
+      "aliases": [
+        "Suits : Avocats sur mesure",
+        "Avocats sur mesure"
+      ],
+      "hint": "Un avocat sans diplôme",
+      "duration": 183,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 3.7
+    },
+    {
+      "id": "21153ef2-018f-4151-9e51-d02a3f9357ea",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZSTMa016Sc0",
+      "answer": "Teen Wolf",
+      "hint": "Lycéen loup-garou",
+      "duration": 78,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.3
+    },
+    {
+      "id": "840c6ca8-ae3f-49ff-921e-f28238eb7fb3",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iWOLrZiuN7Y",
+      "answer": "New Girl",
+      "hint": "Une fille en colocation avec trois garçons",
+      "duration": 156,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.1
+    },
+    {
+      "id": "6a856a7d-e82c-4e2d-849b-65ece3fc1fb6",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=q8Q5Tvv5MVU",
+      "answer": "Victorious",
+      "hint": "Lycée d'artistes à Hollywood",
+      "duration": 189,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.5
+    },
+    {
+      "id": "2cffb443-8fab-4b07-8be6-38d217b1f63e",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HPM05dQgdig",
+      "answer": "iCarly",
+      "hint": "Une émission sur le web faite par des ados",
+      "duration": 166,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.3
+    },
+    {
+      "id": "0f6ad338-c2f7-4121-a90a-1726f448b4a2",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2X_2IdybTV0",
+      "answer": "Supernatural",
+      "hint": "Deux frères chasseurs de démons",
+      "duration": 323,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -2.1
+    },
+    {
+      "id": "3714f44a-411f-467c-a615-f473bab874dc",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HS8PaCJ4FAA",
+      "answer": "Mon oncle Charlie",
+      "aliases": [
+        "Two and a Half Men"
+      ],
+      "hint": "Deux frères et un enfant à Malibu",
+      "duration": 26,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.5
+    },
+    {
+      "id": "c9ad02e5-2182-41c5-afca-6785d4a3a887",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xBdF3E2NVI8",
+      "answer": "Monk",
+      "hint": "Détective plein de phobies",
+      "duration": 199,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.8
+    },
+    {
+      "id": "bc26a8dd-2cc0-4a22-bb58-74ccdedb3b73",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8Ho63lUZyEE",
+      "answer": "Phénomène Raven",
+      "aliases": [
+        "That's So Raven",
+        "Raven"
+      ],
+      "hint": "Une ado qui voit l'avenir",
+      "duration": 51,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.9
+    },
+    {
+      "id": "a9af8a85-468a-470a-8b21-8e3b175a866c",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=n_TO9E3ugLM",
+      "answer": "Lizzie McGuire",
+      "aliases": [
+        "Lizzie Mc Guire",
+        "Lizzie"
+      ],
+      "hint": "Une collégienne et son double animé",
+      "duration": 40,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.2
+    },
+    {
+      "id": "faaca39f-253f-4701-ab01-ac63ae1f9946",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=b7uJyw6eXzg",
+      "answer": "South Park",
+      "hint": "Quatre enfants du Colorado",
+      "duration": 40,
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.5
+    },
+    {
+      "id": "51550774-99b7-4764-99be-617a252bc577",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_ZeJvwuS4D0",
+      "answer": "Power Rangers",
+      "aliases": [
+        "Mighty Morphin Power Rangers"
+      ],
+      "hint": "Ados en costumes de couleur",
+      "duration": 45,
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -3.7
+    },
+    {
+      "id": "055d38a1-6723-47c4-bf41-79648c260c53",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GwhlwhiHzHI",
+      "answer": "Beverly Hills",
+      "aliases": [
+        "Beverly Hills 90210",
+        "90210",
+        "Beverly Hills, 90210"
+      ],
+      "hint": "Lycée de Californie",
+      "duration": 188,
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.8
+    },
+    {
+      "id": "df18e5c3-47b2-48b0-9611-ecd2f78c2fa2",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6nPTZqnIfFM",
+      "answer": "Deux flics à Miami",
+      "aliases": [
+        "Miami Vice"
+      ],
+      "hint": "Sonny et Rico en Floride",
+      "duration": 162,
+      "tags": [
+        "Années 80"
+      ],
+      "loudness": -0.6
+    },
+    {
+      "id": "aba3bbf1-a727-42b7-8373-b401dbc72dfd",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dP-_RwiiSRQ",
+      "answer": "Dallas",
+      "hint": "Univers impitoyable",
+      "duration": 203,
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 1.3
+    },
+    {
+      "id": "058011f0-b295-4ef2-9d8e-833b1f01463b",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Kvo-6jpZDuo",
+      "answer": "Starsky et Hutch",
+      "aliases": [
+        "Starsky & Hutch",
+        "Starsky and Hutch"
+      ],
+      "hint": "Une Ford Torino rouge à bande blanche",
+      "duration": 149,
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 3.7
+    },
+    {
+      "id": "dc6fa29e-f912-4b62-a48d-30dc5e9dfa92",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2yovYIJd_NE",
+      "answer": "L'Île aux enfants",
+      "aliases": [
+        "Casimir",
+        "L'Ile aux enfants"
+      ],
+      "hint": "Un monstre gentil et du gloubi-boulga",
+      "duration": 142,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 4.5
+    },
+    {
+      "id": "1f848732-b1cd-4e7c-b523-58b97f93df57",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2vt9F8C9jSQ",
+      "answer": "Star Trek",
+      "hint": "Le capitaine Kirk",
+      "duration": 54,
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -3.9
+    },
+    {
+      "id": "f4609935-321f-4b80-a13b-fc5ee3c77aab",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SeVIyZaY_C0",
+      "answer": "Young Sheldon",
+      "hint": "Un petit génie au Texas",
+      "duration": 254,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "4e22de61-d015-4e62-ae49-c0fde51879a2",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9y_Va7k37h4",
+      "answer": "Outlander",
+      "hint": "Une infirmière projetée au XVIIIe siècle",
+      "duration": 97,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0.7
+    },
+    {
+      "id": "c47b188c-e309-4a74-ac46-205420041568",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8mpu_7tlGrI",
+      "answer": "Glee",
+      "hint": "Une chorale de lycée",
+      "duration": 232,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.1
+    },
+    {
+      "id": "91843202-f8ad-4e92-a847-6856660dd518",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=J3Og4vG_xuo",
+      "answer": "Les Sorciers de Waverly Place",
+      "aliases": [
+        "Wizards of Waverly Place",
+        "Waverly Place"
+      ],
+      "hint": "Trois enfants magiciens et un restaurant new-yorkais",
+      "duration": 51,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.1
+    },
+    {
+      "id": "4b0a5f82-bc0c-48b4-b92d-4085adbba3fd",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=407gW_ENCkM",
+      "answer": "Premiers baisers",
+      "aliases": [
+        "Premier baiser"
+      ],
+      "hint": "Justine et sa bande de lycéens",
+      "duration": 241,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -0.1
+    },
+    {
+      "id": "e4e06015-ba8c-4026-bd18-2536a2442860",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BZXTL3Z7hQw",
+      "answer": "Alerte à Malibu",
+      "aliases": [
+        "Baywatch"
+      ],
+      "hint": "Des sauveteurs en maillot rouge",
+      "duration": 243,
+      "still": true,
+      "tags": [
+        "Années 80"
+      ],
+      "loudness": 3.7
+    },
+    {
+      "id": "56a31bd5-b513-4284-81e5-58d3d22269a1",
+      "category": "series",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7WVefJ4aL80",
+      "answer": "HPI",
+      "aliases": [
+        "Haut potentiel intellectuel",
+        "H.P.I."
+      ],
+      "hint": "Une femme de ménage à 160 de QI",
+      "duration": 110,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 1.7
     }
   ],
   "animes-openings": [
