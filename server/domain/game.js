@@ -304,8 +304,8 @@ export function validateAnswers(room) {
         validatedAnswers,
         validatedFields,
         correctPlayers,
-        // Manche spéciale : les points de chacun, pour le « +3 » du champ
-        ...(currentQuestion.variant && !isSurvival(room) ? { roundPoints } : {}),
+        // Les points de chacun, pour le « +1 » de sa place ; « Survie » n'en a pas
+        ...(isSurvival(room) ? {} : { roundPoints }),
         ...streak,
         ...(teams || {}),
         players: room.players

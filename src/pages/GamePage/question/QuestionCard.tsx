@@ -499,12 +499,12 @@ export default function QuestionCard({
   const shownKeys = Object.keys(correctFields ?? {}).filter(
     (key) => !PUBLIC_FIELD_KEYS.includes(key) && !guessKeys.includes(key)
   )
-  // Points de la manche d'après le serveur (rapidité, manches spéciales), bonus de série compris
+  // Points de la manche d'après le serveur, bonus de série compris (aucun en « Survie »)
   const roundTotal =
-    (speedOn || variant) && speed?.roundPoints && selfId
+    speed?.roundPoints && selfId
       ? { points: speed.roundPoints.points[selfId] ?? 0, atMs: speed.roundPoints.foundAt[selfId] }
       : undefined
-  // Manche spéciale en classique : le titre vaut ce que les champs (1 point chacun) n'expliquent pas
+  // En classique : le titre vaut ce que les champs (1 point chacun) n'expliquent pas
   const titlePoints =
     roundTotal &&
     roundTotal.points - extraFields.filter(({ key }) => fieldsReveal?.validated?.[key]).length

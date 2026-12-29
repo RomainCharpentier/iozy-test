@@ -254,7 +254,7 @@ describe('Bouton Passer', () => {
     const { rerender } = renderInput({ skipVotes: new Set(['me']) })
     let button = screen.getByTestId('skip-button') as HTMLButtonElement
     expect(button.disabled).toBe(true)
-    expect(button.textContent).toContain('Vote envoyé · 1/2')
+    expect(button.textContent).toContain('Passer1 sur 2')
 
     // Mise à jour via skipVotes ; un joueur déconnecté ne compte pas dans Y
     const withOffline = [...players, { id: 'off', name: 'Parti', score: 0, connected: false }]
@@ -272,7 +272,7 @@ describe('Bouton Passer', () => {
       />
     )
     button = screen.getByTestId('skip-button') as HTMLButtonElement
-    expect(button.textContent).toContain('Vote envoyé · 2/2')
+    expect(button.textContent).toContain('Passer2 sur 2')
   })
 
   it('pendant le reveal : « Suivant » (vote pour passer à la suite)', () => {
@@ -344,7 +344,7 @@ describe('Bouton Passer', () => {
       votes: 3,
       total: 2,
     })
-    expect(state.label).toBe('Vote envoyé · 3/3')
+    expect(state.count).toBe('3 sur 3')
     expect(state.disabled).toBe(true)
   })
 
@@ -382,7 +382,7 @@ describe('Bouton Passer', () => {
       skipVotes: new Set(['me', 'other']),
       players: [players[0], { ...players[1], connected: false }],
     })
-    expect(screen.getByTestId('skip-button').textContent).toContain('Vote envoyé · 1/1')
+    expect(screen.getByTestId('skip-button').textContent).toBe('Passer')
   })
 
   it('champ : combobox accessible, suggestions en listbox reliées au champ', () => {

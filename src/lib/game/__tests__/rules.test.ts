@@ -100,13 +100,13 @@ describe('bouton « Suivant » à la majorité (A-05)', () => {
 
   it('après le vote, le compteur se rapporte aux voix suffisantes', () => {
     const state = getSkipButtonState({ ...base, hasVoted: true, needed: 2 })
-    expect(state.shortLabel).toBe('1/2')
+    expect(state.count).toBe('1 sur 2')
     expect(state.title).toContain('2 voix suffisent')
   })
 
   it('sans seuil : tout le monde doit voter, comme avant', () => {
     const state = getSkipButtonState({ ...base, hasVoted: true })
-    expect(state.shortLabel).toBe('1/3')
+    expect(state.count).toBe('1 sur 3')
     expect(state.title).toContain('en attente des autres joueurs')
   })
 })

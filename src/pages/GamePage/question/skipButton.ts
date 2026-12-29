@@ -3,7 +3,7 @@
  *
  * C'est un vote ; la question (ou le reveal) n'est passée que lorsque tous les joueurs
  * connectés ont voté (ou la majorité, voir `needed`). Après le vote, le bouton reste
- * visible, désactivé, avec le compteur « Vote envoyé · X/Y ».
+ * visible, désactivé. Dès la première voix, le compte se lit à côté : « 1 sur 5 ».
  */
 export interface SkipButtonInput {
   isReveal: boolean
@@ -18,7 +18,8 @@ export interface SkipButtonInput {
 export interface SkipButtonState {
   icon: string
   label: string
-  shortLabel: string // version compacte pour les petits écrans
+  /** « 1 sur 5 », dès qu'une voix est donnée ; rien quand on joue seul */
+  count: string | null
   title: string
   disabled: boolean
 }
@@ -32,18 +33,18 @@ export function getSkipButtonState({
   needed,
 }: SkipButtonInput): SkipButtonState {
   const label = isReveal ? 'Suivant' : 'Passer'
+  // Le compteur ne peut pas dépasser le nombre de joueurs connectés (déconnexion en cours)
+  const safeTotal = needed ?? Math.max(total, votes, 1)
+  const count = votes > 0 && total > 1 ? `${votes} sur ${safeTotal}` : null
 
   if (hasVoted) {
-    // Le compteur ne peut pas dépasser le nombre de joueurs connectés (déconnexion en cours)
-    const safeTotal = needed ?? Math.max(total, votes, 1)
-    const count = `${votes}/${safeTotal}`
     return {
       icon: '✓',
-      label: `Vote envoyé · ${count}`,
-      shortLabel: count,
+      label,
+      count,
       title: needed
-        ? `Vote envoyé : ${needed} voix suffisent (${count})`
-        : `Vote envoyé : en attente des autres joueurs (${count})`,
+        ? `Vote envoyé : ${needed} voix suffisent`
+        : 'Vote envoyé : en attente des autres joueurs',
       disabled: true,
     }
   }
@@ -52,7 +53,7 @@ export function getSkipButtonState({
     return {
       icon: '⏭',
       label,
-      shortLabel: label,
+      count,
       title: 'Attendez que le média démarre',
       disabled: true,
     }
@@ -61,7 +62,7 @@ export function getSkipButtonState({
   return {
     icon: '⏭',
     label,
-    shortLabel: label,
+    count,
     title: isReveal
       ? needed
         ? `Vote pour passer à la suite : ${needed} voix suffisent`

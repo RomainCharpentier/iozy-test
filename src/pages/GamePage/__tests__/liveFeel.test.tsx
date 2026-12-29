@@ -65,7 +65,7 @@ describe('Chat', () => {
     expect(screen.getByText('trop facile')).toBeTruthy()
     rerender(<Seats players={players} questionIndex={0} {...round} bubbles={{}} />)
     expect(screen.queryByText('trop facile')).toBeNull()
-    expect(screen.getByText('Le Roi Lion')).toBeTruthy()
+    expect(screen.getByText('Trouvé')).toBeTruthy()
   })
 
   it('au salon, le chat ne prend pas le curseur ; en partie, le tiroir s’ouvre dedans', () => {

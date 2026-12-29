@@ -108,7 +108,7 @@ export function guessStatus({
     return { tone: 'info', text: `Entrée pour proposer · ${essais(left)}` }
   }
   if (saveStatus === 'saved') {
-    return { tone: 'saved', text: 'Réponse enregistrée' }
+    return { tone: 'saved', text: 'Réponse envoyée' }
   }
   if (saveStatus === 'pending') return { tone: 'pending', text: 'Enregistrement…' }
   return { tone: 'info', text: '' }
@@ -372,7 +372,7 @@ export default function AnswerInput({
                   aria-hidden="true"
                   data-testid="answer-status-saved"
                 >
-                  ✓
+                  ✓{worth === undefined && <span className={styles.checkText}>Envoyée</span>}
                 </span>
               )}
               {!isReveal && !attempts && saveStatus === 'pending' && (

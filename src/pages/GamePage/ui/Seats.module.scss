@@ -249,6 +249,16 @@ button.seat {
   @include read-only;
 }
 
+// « +1 » se passe de coche, et ne se répète pas à côté du score
+.seats[data-busts] .tag[data-points] svg,
+.seats[data-busts] .points {
+  display: none;
+}
+
+.tag[data-tone='wait'] {
+  opacity: 0.7;
+}
+
 // Le nom passe sous l'étiquette, à la même place avec ou sans elle
 .seats[data-busts] .text {
   padding-top: 1.5em;
@@ -310,6 +320,15 @@ button.seat {
 
   .tagText {
     @include read-only;
+  }
+
+  .tag[data-points] svg,
+  .points {
+    display: block;
+  }
+
+  .tag[data-tone='wait'] {
+    display: none;
   }
 
   .say {

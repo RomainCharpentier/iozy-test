@@ -116,6 +116,25 @@
   z-index: 5;
 }
 
+/* « Envoyée ✓ », écrit dans le champ quand il a la place ; sinon la ligne dessous le dit */
+.checkText {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.5rem;
+  color: var(--text-secondary);
+
+  @media (max-width: #{bp.$bp-md - 1px}) {
+    display: none;
+  }
+}
+
+/* Toujours lue, sans le répéter à l'écran */
+.answerInputWrapper:has(.checkText) .status {
+  @media (min-width: #{bp.$bp-md}) {
+    opacity: 0;
+  }
+}
+
 /* Saisie pas encore enregistrée : indicateur neutre, distinct du ✓ */
 /* Manche spéciale : ce que vaut la réponse, à gauche de la coche ; rose une fois gardée */
 .worth {
@@ -166,8 +185,8 @@
   justify-content: center;
   gap: var(--space-2);
   flex-shrink: 0;
-  /* « Passer » et « Suivant » : la même largeur */
-  min-width: 6.75rem;
+  /* « Passer », « Suivant », « Passer 1 sur 5 » : la même largeur */
+  min-width: 10.25rem;
   padding: 0 var(--space-4);
   border: none;
   border-left: var(--border-width-thin) solid var(--iozy-line);
@@ -248,19 +267,35 @@
   line-height: 1;
 }
 
-.skipShortLabel {
-  display: none;
+.skipText {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  line-height: 1.2;
+
+  small {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+  }
 }
 
-/* Petit mobile : « Vote envoyé · 1/2 » devient « 1/2 » pour laisser la place au champ */
+.skipBtn:hover:not(:disabled) small {
+  color: inherit;
+}
+
+/* Petit mobile : le compte passe sous « Passer » pour laisser la place au champ */
 @media (max-width: #{bp.$bp-xs - 1px}) {
   .skipBtn {
     min-width: 6.25rem;
     padding: 0 var(--space-3);
   }
 
-  .skipLabel {
-    display: none;
+  .skipText {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
   }
 
   .proposeBtn {
@@ -269,10 +304,6 @@
 
   .proposeLabel {
     display: none;
-  }
-
-  .skipShortLabel {
-    display: inline;
   }
 }
 

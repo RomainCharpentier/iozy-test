@@ -67,8 +67,9 @@ export function seatStateOf(playerId: string, round: SeatRound): SeatState {
   const points = round.roundPoints?.[playerId] ?? null
   const at = round.foundAt?.[playerId]
   if (verdict === true) {
+    // La bonne réponse est déjà écrite en grand : sa place dit ce qu'elle rapporte
     const found = typeof at === 'number' ? formatFoundAt(at) : 'Trouvé'
-    return { pose: 'happy', label: answer || found, tone: 'ok', points }
+    return { pose: 'happy', label: points ? `+${points}` : found, tone: 'ok', points }
   }
   return {
     pose: 'sad',
@@ -188,7 +189,9 @@ export default function Seats({
                       text: base.label,
                       quiet: base.tone === 'done' || base.label === 'Raté',
                     }
-                  : null
+                  : busts && !round.isRevealPhase
+                    ? { tone: 'wait', Icon: Ellipsis, text: 'Cherche', quiet: true }
+                    : null
         // Rang de compétition : égalités au même rang, aucun tant que personne n'a marqué
         const rank = 1 + seated.filter((p) => p.score > player.score).length
         const onFire = isOnFire(player.streak)
@@ -239,13 +242,17 @@ export default function Seats({
                 ) : (
                   <>
                     <span>{player.score}</span>
-                    {/* Place serrée : les points gagnés, sinon la flamme, avant l'unité */}
-                    {!(tight && (gained || onFire)) && (
+                    {/* Place serrée : la flamme avant l'unité */}
+                    {!(tight && onFire) && (
                       <span className={styles.unit}>{player.score > 1 ? 'pts' : 'pt'}</span>
                     )}
                   </>
                 )}
-                {gained && <span className={styles.points}>+{base.points}</span>}
+                {gained && (
+                  <span className={styles.points} aria-hidden="true">
+                    +{base.points}
+                  </span>
+                )}
                 {onFire && !(tight && gained) && (
                   <span className={styles.fire} data-testid="seat-fire">
                     <Flame size="0.95em" strokeWidth={2.5} aria-hidden="true" />
@@ -261,7 +268,12 @@ export default function Seats({
               )}
             </span>
             {tag && (
-              <span className={styles.tag} data-tone={tag.tone} data-quiet={tag.quiet || undefined}>
+              <span
+                className={styles.tag}
+                data-tone={tag.tone}
+                data-quiet={tag.quiet || undefined}
+                data-points={(tag.tone === 'ok' && gained) || undefined}
+              >
                 {tag.Icon && <tag.Icon size="1em" strokeWidth={3.5} aria-hidden="true" />}
                 <span className={styles.tagText}>{tag.text}</span>
               </span>

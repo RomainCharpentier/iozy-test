@@ -76,6 +76,8 @@ export default function RevealResult({
   const won = rows ? rows.some((row) => row.ok) : isCorrect === true
   const result: Result = !answered ? 'none' : won ? 'correct' : 'incorrect'
   const summary = rows && summaryOf(rows)
+  // Un seul champ compte : la pastille et le total à droite le disent déjà
+  const detailed = (rows ?? []).filter((row) => row.ok !== null).length > 1
   const gained = survival ? 0 : (points?.points ?? summary?.total ?? 0)
   return (
     <motion.div
@@ -97,7 +99,7 @@ export default function RevealResult({
                 <span className={styles.label}>
                   {/* Le grand titre se passe de « Titre » */}
                   <span className={index === 0 ? styles.titleHidden : undefined}>{row.label}</span>
-                  {row.ok !== null && (
+                  {detailed && row.ok !== null && (
                     <span className={`${styles.points} ${row.ok ? styles.ok : styles.ko}`}>
                       {row.ok ? (
                         <>

@@ -102,7 +102,7 @@ describe('saisie : la ligne d’état', () => {
 
   it('classique : la réponse s’enregistre toute seule', () => {
     renderInput({ saveStatus: 'saved', value: 'Naruto' })
-    expect(status().textContent).toMatch(/Réponse enregistrée/)
+    expect(status().textContent).toMatch(/Réponse envoyée/)
   })
 
   it('pas de ligne d’état au reveal', () => {

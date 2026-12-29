@@ -52,7 +52,7 @@ describe('Places des joueurs', () => {
     })
     expect(seatStateOf('lea', r)).toMatchObject({
       pose: 'happy',
-      label: 'roi lion',
+      label: '+92',
       tone: 'ok',
       points: 92,
     })
@@ -63,7 +63,8 @@ describe('Places des joueurs', () => {
     })
     expect(seatStateOf('zoe', r)).toMatchObject({ pose: 'sad', label: null })
     render(<Seats players={players} questionIndex={0} {...r} />)
-    expect(screen.getByText('+92')).toBeTruthy()
+    // Sur l'étiquette, et à côté du score quand la place est trop serrée pour elle
+    expect(screen.getAllByText('+92').length).toBeGreaterThan(0)
   })
 
   it('essai raté : son chibi fait la moue une seconde, puis revient', () => {

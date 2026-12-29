@@ -74,15 +74,15 @@ export default function SkipVoteButton({
       onClick={onVote}
       disabled={skip.disabled}
       title={skip.title}
-      aria-label={`${skip.label} (${skip.title})`}
+      aria-label={`${skip.label}${skip.count ? ` ${skip.count}` : ''} (${skip.title})`}
       data-testid="skip-button"
     >
       <span className={styles.skipIcon} aria-hidden="true">
         {skip.icon === '✓' ? <Check size={16} /> : <SkipForward size={16} />}
       </span>
-      <span className={styles.skipLabel}>{skip.label}</span>
-      <span className={styles.skipShortLabel} aria-hidden="true">
-        {skip.shortLabel}
+      <span className={styles.skipText}>
+        {skip.label}
+        {skip.count && <small>{skip.count}</small>}
       </span>
     </button>
   )

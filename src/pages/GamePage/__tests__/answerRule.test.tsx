@@ -801,7 +801,7 @@ describe('Réponse en ligne', () => {
     advance(150)
     expect(screen.getByTestId('round-theme').textContent).toContain('Animé')
     // Avant mi-chrono : l'heure d'ouverture, jamais le texte de l'indice
-    expect(screen.getByTestId('round-hint-wait').textContent).toContain('0:10')
+    expect(screen.getByTestId('round-hint-wait').textContent).toBe('Indice dans 10 s')
     expect(screen.queryByText(/Village caché/)).toBeNull()
     advance(10500)
     expect(screen.getByTestId('round-hint').textContent).toContain('Village caché')

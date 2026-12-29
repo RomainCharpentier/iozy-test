@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Gauge, Lightbulb } from 'lucide-react'
 import styles from '@/pages/GamePage/question/StageLabels.module.scss'
-import { formatTimecode } from '@/utils/timecode'
 import { tempoLabel } from '@/lib/game/rules'
 
 /** Identifiant partagé avec l'annonce (`MediaSyncOverlay`) : le thème y glisse d'un écran à l'autre */
@@ -103,8 +102,10 @@ export default function StageLabels({
                     exit={{ ...BLUR_OUT, y: -4, transition: { duration: 0.3 } }}
                   >
                     <Lightbulb size={18} aria-hidden="true" />
-                    <span className="iozy-sr-only">Indice dans </span>
-                    <span className={styles.time}>{formatTimecode(hint.secondsLeft)}</span>
+                    <span>
+                      Indice dans <span className={styles.time}>{Math.ceil(hint.secondsLeft)}</span>{' '}
+                      s
+                    </span>
                   </motion.span>
                 )}
               </AnimatePresence>

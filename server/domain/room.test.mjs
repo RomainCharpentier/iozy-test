@@ -166,10 +166,8 @@ describe('Room Domain - sécurité', () => {
     assert.strictEqual(getRoomState(room).game.correctAnswer, 'Secret')
     // Les réponses, déjà diffusées par game:answers-validated, reviennent à qui recharge
     assert.deepStrictEqual(getRoomState(room).game.playerAnswers, { player1: 'Secrett' })
-    // Points de la manche pour qui recharge pendant la révélation : seulement s'ils varient
+    // Points de la manche pour qui recharge pendant la révélation
     room.roundHistory = [{ questionIndex: 0, roundPoints: { player1: 2 }, foundAt: {} }]
-    assert.strictEqual(getRoomState(room).game.roundPoints, undefined)
-    room.questions[0].variant = 'flash'
     assert.deepStrictEqual(getRoomState(room).game.roundPoints, { player1: 2 })
   })
 
