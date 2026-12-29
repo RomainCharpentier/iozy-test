@@ -8,7 +8,7 @@
       "fr": "Maestra"
     },
     "universe": "Classique",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -264,6 +264,30 @@
           },
           "values": {},
           "outfit": "sensei"
+        },
+        {
+          "id": "ruban",
+          "name": {
+            "fr": "Ruban"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "ruban"
+        },
+        {
+          "id": "alchimiste",
+          "name": {
+            "fr": "Alchimiste"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "alchimiste"
         },
         {
           "id": "platine",
@@ -678,6 +702,206 @@
         ],
         "head": [
           87,
+          103,
+          281,
+          281
+        ]
+      }
+    },
+    {
+      "id": "ruban",
+      "name": {
+        "fr": "Ruban"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "ruban/neutral.webp",
+          "zones": [
+            "ruban/neutral-zones-a.webp",
+            "ruban/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "ruban/happy.webp",
+          "zones": [
+            "ruban/happy-zones-a.webp",
+            "ruban/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "ruban/sad.webp",
+          "zones": [
+            "ruban/sad-zones-a.webp",
+            "ruban/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#a972eb",
+          "keepValue": 0.35,
+          "seeds": [
+            "#a978e6",
+            "#7d54b5",
+            "#c097e4"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fdb07d",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f8b17d",
+            "#c8754d",
+            "#f9746d",
+            "#722632"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3b395e",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3e3a5d",
+            "#4d2577"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#fcb240",
+          "keepValue": 0.4,
+          "seeds": [
+            "#fab33e",
+            "#ed9e31"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#f5e2e4",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e2e2",
+            "#caabbc",
+            "#fbf5f2",
+            "#b293a5"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          84,
+          102,
+          281,
+          281
+        ]
+      }
+    },
+    {
+      "id": "alchimiste",
+      "name": {
+        "fr": "Alchimiste"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "alchimiste/neutral.webp",
+          "zones": [
+            "alchimiste/neutral-zones-a.webp",
+            "alchimiste/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "alchimiste/happy.webp",
+          "zones": [
+            "alchimiste/happy-zones-a.webp",
+            "alchimiste/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "alchimiste/sad.webp",
+          "zones": [
+            "alchimiste/sad-zones-a.webp",
+            "alchimiste/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#b474e9",
+          "keepValue": 0.35,
+          "seeds": [
+            "#a978e6",
+            "#7d54b5",
+            "#c097e4"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fdb180",
+          "keepValue": 0.15,
+          "seeds": [
+            "#f8b17d",
+            "#c8754d",
+            "#f9746d",
+            "#722632"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3d3456",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3e3a5d",
+            "#4d2577"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#f39f32",
+          "keepValue": 0.4,
+          "seeds": [
+            "#fab33e",
+            "#ed9e31"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#f4e0e1",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e2e2",
+            "#caabbc",
+            "#fbf5f2",
+            "#b293a5"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          86,
           103,
           281,
           281

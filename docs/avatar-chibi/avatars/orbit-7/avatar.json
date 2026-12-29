@@ -100,6 +100,18 @@
       "values": {}
     },
     {
+      "id": "noeud",
+      "name": "Nœud papillon",
+      "outfit": "noeud",
+      "values": {}
+    },
+    {
+      "id": "roi",
+      "name": "Roi",
+      "outfit": "roi",
+      "values": {}
+    },
+    {
       "id": "platine",
       "name": "Platine",
       "values": {
@@ -169,6 +181,16 @@
     {
       "outfit": "mecha",
       "name": "Mécha",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "noeud",
+      "name": "Nœud papillon",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "roi",
+      "name": "Roi",
       "scale": "sheet"
     }
   ]

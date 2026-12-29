@@ -159,7 +159,7 @@ describe('Avatar', () => {
     assert.strictEqual(view.shards, 30)
     const pulsar = view.chibi.find(a => a.id === 'pulsar')
     assert.deepStrictEqual(pulsar.palettes.map(pal => pal.unlocked), [true, ...pulsar.palettes.slice(1).map(() => false)], 'seule la palette dessinée est offerte')
-    assert.deepStrictEqual(pulsar.palettes.slice(-4).map(pal => [pal.id, pal.rarity]), [['or', 'legendaire'], ['samourai', 'legendaire'], ['ninja', 'mythique'], ['platine', 'legendaire']])
+    assert.deepStrictEqual(pulsar.palettes.slice(-4).map(pal => [pal.id, pal.rarity]), [['samourai', 'legendaire'], ['ninja', 'mythique'], ['astronaute', 'legendaire'], ['platine', 'legendaire']])
     assert.deepStrictEqual(view.catalog.effect.find(i => i.id === 'prisme'), { id: 'prisme', label: 'Prisme', unlocked: false, rarity: 'mythique', price: 1000 })
     assert.strictEqual(view.catalog.title.find(i => i.id === 'champion').hint, 'Succès « Champion »')
     assert.strictEqual(view.look.bg, 'violet')

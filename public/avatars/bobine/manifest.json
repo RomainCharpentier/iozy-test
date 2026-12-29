@@ -8,7 +8,7 @@
       "fr": "Bobine"
     },
     "universe": "Cinéma",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -40,7 +40,38 @@
         256,
         745
       ],
-      "eyes": {}
+      "eyes": {
+        "neutral": {
+          "near": [
+            254,
+            272
+          ],
+          "far": [
+            313,
+            271
+          ]
+        },
+        "happy": {
+          "near": [
+            248,
+            268
+          ],
+          "far": [
+            318,
+            266
+          ]
+        },
+        "sad": {
+          "near": [
+            268,
+            292
+          ],
+          "far": [
+            323,
+            294
+          ]
+        }
+      }
     }
   },
   "zones": {
@@ -261,6 +292,30 @@
           },
           "values": {},
           "outfit": "magique"
+        },
+        {
+          "id": "lunettes",
+          "name": {
+            "fr": "Lunettes"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "accessory": "carrees"
+        },
+        {
+          "id": "vampire",
+          "name": {
+            "fr": "Vampire"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "vampire"
         },
         {
           "id": "platine",
@@ -672,6 +727,103 @@
           128,
           270,
           270
+        ]
+      }
+    },
+    {
+      "id": "vampire",
+      "name": {
+        "fr": "Vampire"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "vampire/neutral.webp",
+          "zones": [
+            "vampire/neutral-zones-a.webp",
+            "vampire/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "vampire/happy.webp",
+          "zones": [
+            "vampire/happy-zones-a.webp",
+            "vampire/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "vampire/sad.webp",
+          "zones": [
+            "vampire/sad-zones-a.webp",
+            "vampire/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#f6497a",
+          "keepValue": 0.35,
+          "seeds": [
+            "#ec5380",
+            "#95365f"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#e18d54",
+          "keepValue": 0.15,
+          "seeds": [
+            "#bc7c60",
+            "#d98650",
+            "#895751",
+            "#ee787d",
+            "#c3656b",
+            "#734353"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#322a44",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3f3e55",
+            "#3b3749"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#e4b136",
+          "keepValue": 0.4,
+          "seeds": [
+            "#f8c06a"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#fce0c3",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f5eee8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          112,
+          136,
+          266,
+          266
         ]
       }
     }

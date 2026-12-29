@@ -8,7 +8,7 @@
       "fr": "Riff"
     },
     "universe": "Rock",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -264,6 +264,30 @@
           },
           "values": {},
           "outfit": "gakuran"
+        },
+        {
+          "id": "bandana",
+          "name": {
+            "fr": "Bandana"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "bandana"
+        },
+        {
+          "id": "squelette",
+          "name": {
+            "fr": "Squelette"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "squelette"
         },
         {
           "id": "platine",
@@ -678,6 +702,206 @@
         ],
         "head": [
           101,
+          91,
+          286,
+          286
+        ]
+      }
+    },
+    {
+      "id": "bandana",
+      "name": {
+        "fr": "Bandana"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "bandana/neutral.webp",
+          "zones": [
+            "bandana/neutral-zones-a.webp",
+            "bandana/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "bandana/happy.webp",
+          "zones": [
+            "bandana/happy-zones-a.webp",
+            "bandana/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "bandana/sad.webp",
+          "zones": [
+            "bandana/sad-zones-a.webp",
+            "bandana/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fc4e88",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f4578a",
+            "#ac3662",
+            "#f88ab4",
+            "#681e46"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fdc8a0",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fcc8a1",
+            "#e8a487",
+            "#fb737d",
+            "#db5c66",
+            "#862c42"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#353453",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3a3958",
+            "#52435a"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#9eec9c",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a7eb9f",
+            "#6fb27a"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#eee0e7",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e9ee",
+            "#c9bfcf"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          110,
+          91,
+          286,
+          286
+        ]
+      }
+    },
+    {
+      "id": "squelette",
+      "name": {
+        "fr": "Squelette"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "squelette/neutral.webp",
+          "zones": [
+            "squelette/neutral-zones-a.webp",
+            "squelette/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "squelette/happy.webp",
+          "zones": [
+            "squelette/happy-zones-a.webp",
+            "squelette/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "squelette/sad.webp",
+          "zones": [
+            "squelette/sad-zones-a.webp",
+            "squelette/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fc5288",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f4578a",
+            "#ac3662",
+            "#f88ab4",
+            "#681e46"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fdc9a2",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fcc8a1",
+            "#e8a487",
+            "#fb737d",
+            "#db5c66",
+            "#862c42"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#32304f",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3a3958",
+            "#52435a"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#a4eb9b",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a7eb9f",
+            "#6fb27a"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#fae6d3",
+          "keepValue": 0.5,
+          "seeds": [
+            "#f4e9ee",
+            "#c9bfcf"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          111,
           91,
           286,
           286

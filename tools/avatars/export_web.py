@@ -12,6 +12,7 @@ Reads <avatar>/avatar.json, <avatar>/<outfit>/zones.derived.json and the <pose>-
 import json
 import sys
 from datetime import date
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -29,11 +30,13 @@ def scaled(box):
     return [round(v * SCALE) for v in box]
 
 
-def head_box(cut):
+def head_box(cut, lower=0):
     """Square around the head, in 1024 pixels: the top 42 % of the figure (the charter's head is 40 %),
-    centred between the 10th and 90th percentiles of its columns so a raised hand barely moves it."""
+    centred between the 10th and 90th percentiles of its columns so a raised hand barely moves it.
+    `lower` (`headLower` in avatar.json) starts below a tall hairdo, or the face would leave the box."""
+    # shortcut: the app's skin workshop (sheet.ts headBox) ignores `lower`; add it there if a Diva skin is made in the app
     solid = np.asarray(cut)[..., 3] > 128
-    top = np.where(solid.sum(1) > 3)[0][0]
+    top = np.where(solid.sum(1) > 3)[0][0] + lower
     side = 0.42 * (1490 - top)
     cols = solid[top:int(top + side)].sum(0).cumsum()
     lo, hi = np.searchsorted(cols, cols[-1] * 0.1), np.searchsorted(cols, cols[-1] * 0.9)
@@ -121,49 +124,54 @@ def manifest(avatar_id, spec, derived, heads, skins=()):
     return m
 
 
-def main(folders):
-    entries = []
-    for folder in map(Path, folders):
-        avatar_id = folder.name
-        spec = json.loads((folder / 'avatar.json').read_text(encoding='utf-8'))
-        src = folder / spec['outfit']
-        derived = json.loads((src / 'zones.derived.json').read_text(encoding='utf-8'))
-        dst = OUT / avatar_id / spec['outfit']
-        dst.mkdir(parents=True, exist_ok=True)
-        heads = {}
+def export_avatar(folder):
+    folder = Path(folder)
+    avatar_id = folder.name
+    spec = json.loads((folder / 'avatar.json').read_text(encoding='utf-8'))
+    src = folder / spec['outfit']
+    derived = json.loads((src / 'zones.derived.json').read_text(encoding='utf-8'))
+    dst = OUT / avatar_id / spec['outfit']
+    dst.mkdir(parents=True, exist_ok=True)
+    heads = {}
+    for pose in POSES:
+        cut = Image.open(src / f'{pose}-cut.png')
+        heads[pose] = head_box(cut, spec.get('headLower', 0))
+        cut.resize(SIZE, Image.LANCZOS).save(dst / f'{pose}.webp', quality=88, method=6, exact=True)
+        for part in 'ab':
+            mask = src / f'{pose}-zones-{part}.png'
+            if mask.exists():
+                Image.open(mask).convert('RGB').resize(SIZE, Image.LANCZOS).save(dst / f'{pose}-zones-{part}.webp', lossless=True, method=6)
+    skins = []
+    for skin in spec.get('skins', []):
+        sdir = folder / skin['outfit']
+        if not (sdir / 'zones.derived.json').exists():
+            print(f'{avatar_id}/{skin["outfit"]}: pas encore de masques, tenue ignorée')
+            continue
+        names = {**spec['zones'], **skin.get('zones', {})}
+        sderived = json.loads((sdir / 'zones.derived.json').read_text(encoding='utf-8'))
+        out = OUT / avatar_id / skin['outfit']
+        out.mkdir(parents=True, exist_ok=True)
         for pose in POSES:
-            cut = Image.open(src / f'{pose}-cut.png')
-            heads[pose] = head_box(cut)
-            cut.resize(SIZE, Image.LANCZOS).save(dst / f'{pose}.webp', quality=88, method=6, exact=True)
+            cut = Image.open(sdir / f'{pose}-cut.png')
+            if pose == 'neutral':
+                head = head_box(cut, spec.get('headLower', 0))
+            cut.resize(SIZE, Image.LANCZOS).save(out / f'{pose}.webp', quality=88, method=6, exact=True)
             for part in 'ab':
-                mask = src / f'{pose}-zones-{part}.png'
+                mask = sdir / f'{pose}-zones-{part}.png'
                 if mask.exists():
-                    Image.open(mask).convert('RGB').resize(SIZE, Image.LANCZOS).save(dst / f'{pose}-zones-{part}.webp', lossless=True, method=6)
-        skins = []
-        for skin in spec.get('skins', []):
-            sdir = folder / skin['outfit']
-            if not (sdir / 'zones.derived.json').exists():
-                print(f'{avatar_id}/{skin["outfit"]}: pas encore de masques, tenue ignorée')
-                continue
-            names = {**spec['zones'], **skin.get('zones', {})}
-            sderived = json.loads((sdir / 'zones.derived.json').read_text(encoding='utf-8'))
-            out = OUT / avatar_id / skin['outfit']
-            out.mkdir(parents=True, exist_ok=True)
-            for pose in POSES:
-                cut = Image.open(sdir / f'{pose}-cut.png')
-                if pose == 'neutral':
-                    head = head_box(cut)
-                cut.resize(SIZE, Image.LANCZOS).save(out / f'{pose}.webp', quality=88, method=6, exact=True)
-                for part in 'ab':
-                    mask = sdir / f'{pose}-zones-{part}.png'
-                    if mask.exists():
-                        Image.open(mask).convert('RGB').resize(SIZE, Image.LANCZOS).save(out / f'{pose}-zones-{part}.webp', lossless=True, method=6)
-            skins.append(skin_outfit(skin, names, sderived, head))
-        m = manifest(avatar_id, spec, derived, heads, skins)
-        (OUT / avatar_id / 'manifest.json').write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        entries.append({'id': avatar_id, 'version': m['version'], 'path': f'{avatar_id}/manifest.json', 'status': m['status']})
-        size = sum(f.stat().st_size for f in (OUT / avatar_id).rglob('*') if f.is_file())
-        print(f'{avatar_id}: {len(POSES)} poses, {len(m["zones"])} zones, {size // 1024} KB')
+                    Image.open(mask).convert('RGB').resize(SIZE, Image.LANCZOS).save(out / f'{pose}-zones-{part}.webp', lossless=True, method=6)
+        skins.append(skin_outfit(skin, names, sderived, head))
+    m = manifest(avatar_id, spec, derived, heads, skins)
+    (OUT / avatar_id / 'manifest.json').write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    entry = {'id': avatar_id, 'version': m['version'], 'path': f'{avatar_id}/manifest.json', 'status': m['status']}
+    size = sum(f.stat().st_size for f in (OUT / avatar_id).rglob('*') if f.is_file())
+    print(f'{avatar_id}: {len(POSES)} poses, {len(m["zones"])} zones, {size // 1024} KB')
+    return entry
+
+
+def main(folders):
+    with Pool(5) as pool:  # one process per avatar; the catalogue is written once, in the given order
+        entries = pool.map(export_avatar, folders, chunksize=1)
     catalogue = {'schema': 'iozytest.avatar-catalogue/1', 'version': date.today().isoformat(),
                  'starter': {'avatars': [e['id'] for e in entries]}, 'avatars': entries}
     (OUT / 'catalogue.json').write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

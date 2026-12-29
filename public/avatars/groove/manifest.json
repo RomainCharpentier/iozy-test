@@ -8,7 +8,7 @@
       "fr": "Groove"
     },
     "universe": "Hip-hop",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -298,6 +298,18 @@
           },
           "values": {},
           "outfit": "pirate"
+        },
+        {
+          "id": "chevalier",
+          "name": {
+            "fr": "Chevalier"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "chevalier"
         },
         {
           "id": "platine",
@@ -723,6 +735,108 @@
           101,
           282,
           282
+        ]
+      }
+    },
+    {
+      "id": "chevalier",
+      "name": {
+        "fr": "Chevalier"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "chevalier/neutral.webp",
+          "zones": [
+            "chevalier/neutral-zones-a.webp",
+            "chevalier/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "chevalier/happy.webp",
+          "zones": [
+            "chevalier/happy-zones-a.webp",
+            "chevalier/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "chevalier/sad.webp",
+          "zones": [
+            "chevalier/sad-zones-a.webp",
+            "chevalier/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#feba5e",
+          "keepValue": 0.35,
+          "seeds": [
+            "#fbb859"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#d58862",
+          "keepValue": 0.15,
+          "seeds": [
+            "#c8835e"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#373459",
+          "keepValue": 0.4,
+          "seeds": [
+            "#41385b",
+            "#463d61"
+          ]
+        },
+        "hair": {
+          "map": "1.r",
+          "source": "#55343c",
+          "keepValue": 0.35,
+          "seeds": [
+            "#523842",
+            "#72575e"
+          ]
+        },
+        "accent": {
+          "map": "1.g",
+          "source": "#a568df",
+          "keepValue": 0.4,
+          "seeds": [
+            "#b087cf",
+            "#715d97"
+          ]
+        },
+        "light": {
+          "map": "1.b",
+          "source": "#e8dce7",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e9ddef",
+            "#c9add6"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          114,
+          110,
+          278,
+          278
         ]
       }
     }

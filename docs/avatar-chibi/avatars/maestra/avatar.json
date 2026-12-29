@@ -107,6 +107,18 @@
       "values": {}
     },
     {
+      "id": "ruban",
+      "name": "Ruban",
+      "outfit": "ruban",
+      "values": {}
+    },
+    {
+      "id": "alchimiste",
+      "name": "Alchimiste",
+      "outfit": "alchimiste",
+      "values": {}
+    },
+    {
       "id": "platine",
       "name": "Platine",
       "values": {
@@ -156,6 +168,28 @@
     {
       "outfit": "sensei",
       "name": "Sensei",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "ruban",
+      "name": "Ruban",
+      "scale": "sheet",
+      "patches": {
+        "sad": {
+          "accent": [
+            [
+              496,
+              784,
+              608,
+              848
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "alchimiste",
+      "name": "Alchimiste",
       "scale": "sheet"
     }
   ],

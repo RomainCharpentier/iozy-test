@@ -8,7 +8,7 @@
       "fr": "Kazoo"
     },
     "universe": "Fanfare",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -266,6 +266,30 @@
           },
           "values": {},
           "outfit": "combat"
+        },
+        {
+          "id": "bonnet",
+          "name": {
+            "fr": "Bonnet"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "bonnet"
+        },
+        {
+          "id": "mousquetaire",
+          "name": {
+            "fr": "Mousquetaire"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "mousquetaire"
         },
         {
           "id": "platine",
@@ -691,6 +715,211 @@
           159,
           256,
           256
+        ]
+      }
+    },
+    {
+      "id": "bonnet",
+      "name": {
+        "fr": "Bonnet"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "bonnet/neutral.webp",
+          "zones": [
+            "bonnet/neutral-zones-a.webp",
+            "bonnet/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "bonnet/happy.webp",
+          "zones": [
+            "bonnet/happy-zones-a.webp",
+            "bonnet/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "bonnet/sad.webp",
+          "zones": [
+            "bonnet/sad-zones-a.webp",
+            "bonnet/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#fbba40",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f7b34b",
+            "#fad16c"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fec29e",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fabf9c"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#353057",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3b365b",
+            "#312b4d"
+          ]
+        },
+        "hair": {
+          "map": "1.r",
+          "source": "#b65a3b",
+          "keepValue": 0.35,
+          "seeds": [
+            "#cb774d",
+            "#7d4b46"
+          ]
+        },
+        "accent": {
+          "map": "1.g",
+          "source": "#44d4e8",
+          "keepValue": 0.4,
+          "seeds": [
+            "#51d5e7"
+          ]
+        },
+        "light": {
+          "map": "1.b",
+          "source": "#f5ebec",
+          "keepValue": 0.5,
+          "seeds": [
+            "#efe6ec",
+            "#c7bfd3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          94,
+          122,
+          272,
+          272
+        ]
+      }
+    },
+    {
+      "id": "mousquetaire",
+      "name": {
+        "fr": "Mousquetaire"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "mousquetaire/neutral.webp",
+          "zones": [
+            "mousquetaire/neutral-zones-a.webp",
+            "mousquetaire/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "mousquetaire/happy.webp",
+          "zones": [
+            "mousquetaire/happy-zones-a.webp",
+            "mousquetaire/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "mousquetaire/sad.webp",
+          "zones": [
+            "mousquetaire/sad-zones-a.webp",
+            "mousquetaire/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#f3b146",
+          "keepValue": 0.35,
+          "seeds": [
+            "#f7b34b",
+            "#fad16c"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fdc09a",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fabf9c"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3c3659",
+          "keepValue": 0.4,
+          "seeds": [
+            "#3b365b",
+            "#312b4d"
+          ]
+        },
+        "hair": {
+          "map": "1.r",
+          "source": "#bc573f",
+          "keepValue": 0.35,
+          "seeds": [
+            "#cb774d",
+            "#7d4b46"
+          ]
+        },
+        "accent": {
+          "map": "1.g",
+          "source": "#45deef",
+          "keepValue": 0.4,
+          "seeds": [
+            "#51d5e7",
+            "#22a5bd"
+          ]
+        },
+        "light": {
+          "map": "1.b",
+          "source": "#f7e5dc",
+          "keepValue": 0.5,
+          "seeds": [
+            "#efe6ec",
+            "#c7bfd3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          80,
+          90,
+          286,
+          286
         ]
       }
     }

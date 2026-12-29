@@ -107,6 +107,18 @@
       "values": {}
     },
     {
+      "id": "bandana",
+      "name": "Bandana",
+      "outfit": "bandana",
+      "values": {}
+    },
+    {
+      "id": "squelette",
+      "name": "Squelette",
+      "outfit": "squelette",
+      "values": {}
+    },
+    {
       "id": "platine",
       "name": "Platine",
       "values": {
@@ -134,6 +146,16 @@
     {
       "outfit": "gakuran",
       "name": "Gakuran"
+    },
+    {
+      "outfit": "bandana",
+      "name": "Bandana",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "squelette",
+      "name": "Squelette",
+      "scale": "sheet"
     }
   ]
 }

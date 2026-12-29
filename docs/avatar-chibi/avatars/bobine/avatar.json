@@ -27,6 +27,38 @@
       "#f5eee8"
     ]
   },
+  "eyes": {
+    "neutral": {
+      "near": [
+        507,
+        545
+      ],
+      "far": [
+        626,
+        542
+      ]
+    },
+    "happy": {
+      "near": [
+        497,
+        536
+      ],
+      "far": [
+        636,
+        532
+      ]
+    },
+    "sad": {
+      "near": [
+        536,
+        585
+      ],
+      "far": [
+        646,
+        588
+      ]
+    }
+  },
   "palettes": [
     {
       "id": "origin",
@@ -101,6 +133,18 @@
       "id": "magique",
       "name": "Magique",
       "outfit": "magique",
+      "values": {}
+    },
+    {
+      "id": "lunettes",
+      "name": "Lunettes",
+      "accessory": "carrees",
+      "values": {}
+    },
+    {
+      "id": "vampire",
+      "name": "Vampire",
+      "outfit": "vampire",
       "values": {}
     },
     {
@@ -223,6 +267,23 @@
               594,
               650,
               680
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "vampire",
+      "name": "Vampire",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              516,
+              578,
+              618,
+              662
             ]
           ]
         }

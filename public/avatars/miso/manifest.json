@@ -8,7 +8,7 @@
       "fr": "Miso"
     },
     "universe": "Jeu vidéo",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -251,6 +251,30 @@
           },
           "values": {},
           "outfit": "detective"
+        },
+        {
+          "id": "echarpe",
+          "name": {
+            "fr": "Écharpe"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "echarpe"
+        },
+        {
+          "id": "pharaon",
+          "name": {
+            "fr": "Pharaon"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "pharaon"
         },
         {
           "id": "platine",
@@ -619,6 +643,182 @@
           318,
           187,
           187
+        ]
+      }
+    },
+    {
+      "id": "echarpe",
+      "name": {
+        "fr": "Écharpe"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "echarpe/neutral.webp",
+          "zones": [
+            "echarpe/neutral-zones-a.webp",
+            "echarpe/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "echarpe/happy.webp",
+          "zones": [
+            "echarpe/happy-zones-a.webp",
+            "echarpe/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "echarpe/sad.webp",
+          "zones": [
+            "echarpe/sad-zones-a.webp",
+            "echarpe/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#32d8db",
+          "keepValue": 0.35,
+          "seeds": [
+            "#39d9d8",
+            "#39a1b2"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fde8d4",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fce7d4",
+            "#d8ac9f",
+            "#de897f",
+            "#f0897a",
+            "#682838"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3b3d5d",
+          "keepValue": 0.4,
+          "seeds": [
+            "#343250",
+            "#484a67"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#a18ae4",
+          "keepValue": 0.4,
+          "seeds": [
+            "#9a7fcd"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          139,
+          310,
+          190,
+          190
+        ]
+      }
+    },
+    {
+      "id": "pharaon",
+      "name": {
+        "fr": "Pharaon"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "pharaon/neutral.webp",
+          "zones": [
+            "pharaon/neutral-zones-a.webp",
+            "pharaon/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "pharaon/happy.webp",
+          "zones": [
+            "pharaon/happy-zones-a.webp",
+            "pharaon/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "pharaon/sad.webp",
+          "zones": [
+            "pharaon/sad-zones-a.webp",
+            "pharaon/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#28bfd2",
+          "keepValue": 0.35,
+          "seeds": [
+            "#39d9d8",
+            "#39a1b2"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fde7d0",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fce7d4",
+            "#d8ac9f",
+            "#de897f",
+            "#f0897a",
+            "#682838"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#323259",
+          "keepValue": 0.4,
+          "seeds": [
+            "#343250",
+            "#484a67"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#ac85ee",
+          "keepValue": 0.4,
+          "seeds": [
+            "#9a7fcd"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          141,
+          313,
+          189,
+          189
         ]
       }
     }

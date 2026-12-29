@@ -99,6 +99,18 @@
       "values": {}
     },
     {
+      "id": "echarpe",
+      "name": "Écharpe",
+      "outfit": "echarpe",
+      "values": {}
+    },
+    {
+      "id": "pharaon",
+      "name": "Pharaon",
+      "outfit": "pharaon",
+      "values": {}
+    },
+    {
       "id": "platine",
       "name": "Platine",
       "values": {
@@ -128,6 +140,16 @@
     {
       "outfit": "detective",
       "name": "Détective"
+    },
+    {
+      "outfit": "echarpe",
+      "name": "Écharpe",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "pharaon",
+      "name": "Pharaon",
+      "scale": "sheet"
     }
   ]
 }

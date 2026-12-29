@@ -98,6 +98,14 @@ def skin_scale(folder, outfit, figs):
     return factor * (rows[-1] - rows[0] + 1) / (y1 - y0)
 
 
+def base_scale(folder, figs):
+    """The base outfit's own height, when avatar.json sets one (`"height"`, neutral figure, in frame pixels)."""
+    spec_file = folder / 'avatar.json'
+    height = json.loads(spec_file.read_text(encoding='utf-8')).get('height') if spec_file.exists() else None
+    (_, y0, _, y1), _ = figs[0]
+    return height and height / (y1 - y0)
+
+
 def main(args):
     jobs = []
     for arg in args:
@@ -110,7 +118,7 @@ def main(args):
     scale = TARGET_H / tallest
     for folder, outfit, sheet, bg, figs in jobs:
         (folder / outfit).mkdir(parents=True, exist_ok=True)
-        s = skin_scale(folder, outfit, figs) or scale
+        s = skin_scale(folder, outfit, figs) or base_scale(folder, figs) or scale
         for pose, (bbox, feet_x) in zip(POSES, figs):
             frame(sheet, bg, bbox, feet_x, s).save(folder / outfit / f'{pose}.png')
             print(f'{folder.name}/{outfit}/{pose}.png  bbox={bbox}  feet_x={feet_x:.0f}')

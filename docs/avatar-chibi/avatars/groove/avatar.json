@@ -104,6 +104,12 @@
       "values": {}
     },
     {
+      "id": "chevalier",
+      "name": "Chevalier",
+      "outfit": "chevalier",
+      "values": {}
+    },
+    {
       "id": "platine",
       "name": "Platine",
       "values": {
@@ -256,6 +262,11 @@
           ]
         }
       }
+    },
+    {
+      "outfit": "chevalier",
+      "name": "Chevalier",
+      "scale": "sheet"
     }
   ],
   "patches": {

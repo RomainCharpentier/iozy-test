@@ -58,7 +58,7 @@ test('applyCustomSkins : la palette nouvelle entre avant Platine et dans les paq
   applyCustomSkins([pompier, checkSkinRequest(request({ outfit: 'ninja' })).skin]);
   applyCustomSkins([pompier]); // idempotent
   const ids = pulsar.palettes.map(([id]) => id);
-  assert.deepEqual(ids.slice(-3), ['ninja', 'pompier', 'platine']);
+  assert.deepEqual(ids.slice(-3), ['astronaute', 'pompier', 'platine']);
   assert.equal(ids.length, before.length + 1);
   assert.equal(RARITY['palette:pulsar:pompier'], 'legendaire');
   assert.deepEqual(checkChibi({ avatar: 'pulsar', palette: 'pompier' }), { chibi: { avatar: 'pulsar', palette: 'pompier' } });

@@ -104,6 +104,18 @@
       "values": {}
     },
     {
+      "id": "bonnet",
+      "name": "Bonnet",
+      "outfit": "bonnet",
+      "values": {}
+    },
+    {
+      "id": "mousquetaire",
+      "name": "Mousquetaire",
+      "outfit": "mousquetaire",
+      "values": {}
+    },
+    {
       "id": "platine",
       "name": "Platine",
       "values": {
@@ -135,6 +147,52 @@
       "outfit": "combat",
       "name": "Combat",
       "scale": "sheet"
+    },
+    {
+      "outfit": "bonnet",
+      "name": "Bonnet",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "mousquetaire",
+      "name": "Mousquetaire",
+      "scale": "sheet",
+      "zones": {
+        "accent": [
+          "#51d5e7",
+          "#22a5bd"
+        ]
+      },
+      "patches": {
+        "sad": {
+          "hair": [
+            [
+              640,
+              503,
+              662,
+              550
+            ],
+            [
+              640,
+              535,
+              680,
+              575
+            ],
+            [
+              680,
+              564,
+              718,
+              575
+            ],
+            [
+              640,
+              575,
+              718,
+              670
+            ]
+          ]
+        }
+      }
     }
   ],
   "patches": {

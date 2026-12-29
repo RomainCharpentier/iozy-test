@@ -120,6 +120,12 @@
       "values": {}
     },
     {
+      "id": "astronaute",
+      "name": "Astronaute",
+      "outfit": "astronaute",
+      "values": {}
+    },
+    {
       "id": "platine",
       "name": "Platine",
       "values": {
@@ -222,6 +228,23 @@
               524,
               616,
               624,
+              686
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "astronaute",
+      "name": "Astronaute",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              547,
+              620,
+              626,
               686
             ]
           ]

@@ -8,7 +8,7 @@
       "fr": "Orbit-7"
     },
     "universe": "Robot DJ",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -283,6 +283,30 @@
           },
           "values": {},
           "outfit": "mecha"
+        },
+        {
+          "id": "noeud",
+          "name": {
+            "fr": "Nœud papillon"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "noeud"
+        },
+        {
+          "id": "roi",
+          "name": {
+            "fr": "Roi"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "roi"
         },
         {
           "id": "platine",
@@ -667,6 +691,182 @@
           97,
           284,
           284
+        ]
+      }
+    },
+    {
+      "id": "noeud",
+      "name": {
+        "fr": "Nœud papillon"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "noeud/neutral.webp",
+          "zones": [
+            "noeud/neutral-zones-a.webp",
+            "noeud/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "noeud/happy.webp",
+          "zones": [
+            "noeud/happy-zones-a.webp",
+            "noeud/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "noeud/sad.webp",
+          "zones": [
+            "noeud/sad-zones-a.webp",
+            "noeud/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#ad8df3",
+          "keepValue": 0.35,
+          "seeds": [
+            "#aa8fe5",
+            "#8866bc"
+          ]
+        },
+        "accent": {
+          "map": "0.g",
+          "source": "#aaf6a9",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a8f5a8",
+            "#c2f5c8"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3e4265",
+          "keepValue": 0.4,
+          "seeds": [
+            "#2e3045",
+            "#424160",
+            "#5d5579"
+          ]
+        },
+        "light": {
+          "map": "1.r",
+          "source": "#eae9ee",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e5e2eb",
+            "#f0f0f4",
+            "#a5abb3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          115,
+          124,
+          272,
+          272
+        ]
+      }
+    },
+    {
+      "id": "roi",
+      "name": {
+        "fr": "Roi"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "roi/neutral.webp",
+          "zones": [
+            "roi/neutral-zones-a.webp",
+            "roi/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "roi/happy.webp",
+          "zones": [
+            "roi/happy-zones-a.webp",
+            "roi/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "roi/sad.webp",
+          "zones": [
+            "roi/sad-zones-a.webp",
+            "roi/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#a37ce2",
+          "keepValue": 0.35,
+          "seeds": [
+            "#aa8fe5",
+            "#8866bc"
+          ]
+        },
+        "accent": {
+          "map": "0.g",
+          "source": "#a7f9a5",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a8f5a8",
+            "#c2f5c8"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#3f3c66",
+          "keepValue": 0.4,
+          "seeds": [
+            "#2e3045",
+            "#424160",
+            "#5d5579"
+          ]
+        },
+        "light": {
+          "map": "1.r",
+          "source": "#f1e9e8",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e5e2eb",
+            "#f0f0f4",
+            "#a5abb3"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          113,
+          115,
+          275,
+          275
         ]
       }
     }

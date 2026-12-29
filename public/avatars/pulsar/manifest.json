@@ -8,7 +8,7 @@
       "fr": "Pulsar"
     },
     "universe": "Pop-électro",
-    "createdAt": "2026-12-08"
+    "createdAt": "2026-12-29"
   },
   "unlock": {
     "type": "starter"
@@ -320,6 +320,18 @@
           },
           "values": {},
           "outfit": "ninja"
+        },
+        {
+          "id": "astronaute",
+          "name": {
+            "fr": "Astronaute"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "astronaute"
         },
         {
           "id": "platine",
@@ -721,6 +733,102 @@
           80,
           291,
           291
+        ]
+      }
+    },
+    {
+      "id": "astronaute",
+      "name": {
+        "fr": "Astronaute"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "astronaute/neutral.webp",
+          "zones": [
+            "astronaute/neutral-zones-a.webp",
+            "astronaute/neutral-zones-b.webp"
+          ]
+        },
+        "happy": {
+          "base": "astronaute/happy.webp",
+          "zones": [
+            "astronaute/happy-zones-a.webp",
+            "astronaute/happy-zones-b.webp"
+          ]
+        },
+        "sad": {
+          "base": "astronaute/sad.webp",
+          "zones": [
+            "astronaute/sad-zones-a.webp",
+            "astronaute/sad-zones-b.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#5bcdd6",
+          "keepValue": 0.35,
+          "seeds": [
+            "#63c5cc",
+            "#65cfd6",
+            "#4b879a"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#fcd7c6",
+          "keepValue": 0.15,
+          "seeds": [
+            "#fbd6c7",
+            "#ce9da6"
+          ]
+        },
+        "outfitMain": {
+          "map": "0.b",
+          "source": "#353e62",
+          "keepValue": 0.4,
+          "seeds": [
+            "#404569",
+            "#3d3453"
+          ]
+        },
+        "accent": {
+          "map": "1.r",
+          "source": "#ee5c95",
+          "keepValue": 0.4,
+          "seeds": [
+            "#ed6b9e",
+            "#b16284",
+            "#764a66"
+          ]
+        },
+        "light": {
+          "map": "1.g",
+          "source": "#ebe3e1",
+          "keepValue": 0.5,
+          "seeds": [
+            "#e1e2e8"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          99,
+          78,
+          292,
+          292
         ]
       }
     }
