@@ -16968,6 +16968,1011 @@
       "fields": {
         "song": "Il en faut peu pour être heureux"
       }
+    },
+    {
+      "id": "f7670d8a-3ca7-4110-b19f-f62848227f51",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zk_QxnVWHug",
+      "answer": "Blanche-Neige et les Sept Nains",
+      "aliases": [
+        "Blanche-Neige",
+        "Snow White"
+      ],
+      "hint": "Un jour mon prince viendra",
+      "duration": 116,
+      "fields": {
+        "song": "Un jour mon prince viendra"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -3.6
+    },
+    {
+      "id": "586969da-83a4-479f-8323-07494e513deb",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j2oDDwq1deg",
+      "answer": "Pinocchio",
+      "hint": "J'entre dans la danse (film de 2022)",
+      "duration": 116,
+      "fields": {
+        "song": "J'entre dans la danse"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -0.7
+    },
+    {
+      "id": "cfd55ca3-5632-4ea6-8ade-37dde8daba54",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bWjnaxhfLLU",
+      "answer": "Dumbo",
+      "hint": "Mon tout-petit",
+      "duration": 130,
+      "fields": {
+        "song": "Mon tout-petit"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -1.4
+    },
+    {
+      "id": "cdd60042-b72c-4287-8626-652b9129bade",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=v6Ag26D2Coo",
+      "answer": "Alice au pays des merveilles",
+      "aliases": [
+        "Alice in Wonderland",
+        "Alice"
+      ],
+      "hint": "Joyeux non-anniversaire",
+      "duration": 112,
+      "fields": {
+        "song": "Joyeux non-anniversaire"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 1.2
+    },
+    {
+      "id": "cf590bdd-a100-4eda-be2e-2d2f3aa9f202",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=t9v_faVA_JM",
+      "answer": "La Belle et le Clochard",
+      "aliases": [
+        "Lady and the Tramp"
+      ],
+      "hint": "Belle nuit",
+      "duration": 152,
+      "fields": {
+        "song": "Belle nuit"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 0.7
+    },
+    {
+      "id": "d3e421e4-03fa-4bdc-b321-3fd6419064e0",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=66X1ZKnOlYk",
+      "answer": "La Belle au bois dormant",
+      "aliases": [
+        "Sleeping Beauty"
+      ],
+      "hint": "J'en ai rêvé",
+      "duration": 151,
+      "fields": {
+        "song": "J'en ai rêvé"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -0.5
+    },
+    {
+      "id": "83cb3b1e-add0-4e63-9e53-8c6d4aeef75a",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tZkQ19v4WjY",
+      "answer": "Les 101 Dalmatiens",
+      "aliases": [
+        "101 Dalmatiens",
+        "101 Dalmatians"
+      ],
+      "hint": "Cruella d'Enfer",
+      "duration": 81,
+      "fields": {
+        "song": "Cruella d'Enfer"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 1.1
+    },
+    {
+      "id": "697b499f-dd4c-4046-848d-b5a74bcbd8e8",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xRbnBHizY-o",
+      "answer": "Le Livre de la jungle",
+      "aliases": [
+        "The Jungle Book"
+      ],
+      "hint": "Être un homme comme vous",
+      "duration": 231,
+      "fields": {
+        "song": "Être un homme comme vous"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -3.4
+    },
+    {
+      "id": "85f577b5-d448-41ce-a65f-6026d2a7d220",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ujbuwIA-A3k",
+      "answer": "Les Aristochats",
+      "aliases": [
+        "The Aristocats"
+      ],
+      "hint": "Tout le monde veut devenir un cat",
+      "duration": 356,
+      "fields": {
+        "song": "Tout le monde veut devenir un cat"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -1.5
+    },
+    {
+      "id": "a1fafd17-8d89-4742-9f10-d0a17b7a4a31",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Vm0bR_alU8E",
+      "answer": "Les Aristochats",
+      "aliases": [
+        "The Aristocats"
+      ],
+      "hint": "Des gammes et des arpèges",
+      "duration": 104,
+      "fields": {
+        "song": "Des gammes et des arpèges"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": -2.4
+    },
+    {
+      "id": "fcda8452-b650-4795-8de4-a7291f1301b1",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=w5YU1uAuMqc",
+      "answer": "Robin des Bois",
+      "aliases": [
+        "Robin Hood"
+      ],
+      "hint": "Le Roi de mauvais aloi",
+      "duration": 168,
+      "fields": {
+        "song": "Le Roi de mauvais aloi"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 0.5
+    },
+    {
+      "id": "ba4f6d55-7b98-4cc0-ac3f-57d3a271bc84",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LenWEHcdsPU",
+      "answer": "Aladdin",
+      "aliases": [
+        "Aladin"
+      ],
+      "hint": "Prince Ali",
+      "duration": 171,
+      "fields": {
+        "song": "Prince Ali"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 0.9
+    },
+    {
+      "id": "d707d225-6e8a-403d-a051-bfcc05efd95e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KvgTjh8xVsA",
+      "answer": "L'Étrange Noël de monsieur Jack",
+      "aliases": [
+        "L'Étrange Noël de Mr Jack",
+        "The Nightmare Before Christmas"
+      ],
+      "hint": "Que vois-je ?",
+      "duration": 184,
+      "fields": {
+        "song": "Que vois-je ?"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "00b71cf5-0d4a-4a9a-b101-1e898eb6d492",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NRUOurVAaGw",
+      "answer": "L'Étrange Noël de monsieur Jack",
+      "aliases": [
+        "L'Étrange Noël de Mr Jack",
+        "The Nightmare Before Christmas"
+      ],
+      "hint": "Le Boogie Blues",
+      "duration": 187,
+      "fields": {
+        "song": "Le Boogie Blues"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -7.9
+    },
+    {
+      "id": "30bd8aa4-694c-4cad-9548-e4cb08bc64ca",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_BqXIky_lfU",
+      "answer": "L'Étrange Noël de monsieur Jack",
+      "aliases": [
+        "L'Étrange Noël de Mr Jack",
+        "The Nightmare Before Christmas"
+      ],
+      "hint": "Bienvenue à Halloween",
+      "duration": 194,
+      "fields": {
+        "song": "Bienvenue à Halloween"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "1694ac8f-3e1c-4132-a845-5a7fcda5e827",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XHf5n6ewWbU",
+      "answer": "Pocahontas",
+      "hint": "Au détour de la rivière",
+      "duration": 148,
+      "fields": {
+        "song": "Au détour de la rivière"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -0.4
+    },
+    {
+      "id": "67e9b316-9b64-4357-aaaa-8ed2e7c96c40",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fZp791ygO5g",
+      "answer": "Hercule",
+      "aliases": [
+        "Hercules"
+      ],
+      "hint": "De zéro en héros",
+      "duration": 140,
+      "fields": {
+        "song": "De zéro en héros"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.9
+    },
+    {
+      "id": "78644928-1317-4903-982f-1ccc30c63a79",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=q5Mb-cTOfiE",
+      "answer": "Hercule",
+      "aliases": [
+        "Hercules"
+      ],
+      "hint": "Jamais je n'avouerai",
+      "duration": 140,
+      "fields": {
+        "song": "Jamais je n'avouerai"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -1.3
+    },
+    {
+      "id": "2513be2a-42e5-41a2-8b43-9ccfe13e8367",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NizG2AXpSMU",
+      "answer": "Hercule",
+      "aliases": [
+        "Hercules"
+      ],
+      "hint": "Le monde qui est le mien",
+      "duration": 194,
+      "fields": {
+        "song": "Le monde qui est le mien"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -4.7
+    },
+    {
+      "id": "b62140de-2d5d-4cef-a2b5-a22e3ab65660",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C0h9-zNWafk",
+      "answer": "Hercule",
+      "aliases": [
+        "Hercules"
+      ],
+      "hint": "Une étoile est née",
+      "duration": 124,
+      "fields": {
+        "song": "Une étoile est née"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 3.1
+    },
+    {
+      "id": "c9ffe4d8-6f9d-47d0-be01-8a4501d359fe",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NLtsQ83RViw",
+      "answer": "Mulan",
+      "hint": "Une belle fille à aimer",
+      "duration": 145,
+      "fields": {
+        "song": "Une belle fille à aimer"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 0.7
+    },
+    {
+      "id": "45408cb9-204e-4b59-afc8-a37948c6481c",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j6_wernhkl8",
+      "answer": "Mulan",
+      "hint": "Honneur à tous",
+      "duration": 182,
+      "fields": {
+        "song": "Honneur à tous"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.5
+    },
+    {
+      "id": "996df75c-d76d-46ec-9580-9d7c93f3d441",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=m4M1rvUakX4",
+      "answer": "Le Roi Lion 2",
+      "aliases": [
+        "Le Roi Lion 2 : L'Honneur de la tribu",
+        "Le Roi Lion",
+        "The Lion King 2"
+      ],
+      "hint": "L'amour nous guidera",
+      "duration": 178,
+      "fields": {
+        "song": "L'amour nous guidera"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.4
+    },
+    {
+      "id": "afa86ab3-f222-4d81-91d5-141e9692dea0",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WTYkE_2imN8",
+      "answer": "Toy Story 2",
+      "aliases": [
+        "Toy Story"
+      ],
+      "hint": "Quand elle m'aimait",
+      "duration": 184,
+      "fields": {
+        "song": "Quand elle m'aimait"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.8
+    },
+    {
+      "id": "e258bb27-4160-43af-8fdf-f531d4ef6de7",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=V12eVSTlhPc",
+      "answer": "Tarzan",
+      "hint": "Toujours dans mon cœur",
+      "duration": 98,
+      "fields": {
+        "song": "Toujours dans mon cœur"
+      },
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -1.8
+    },
+    {
+      "id": "231b5c7a-7dec-49b7-bdbd-6252fc885869",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SzZFYPau8HQ",
+      "answer": "Monstres et Cie",
+      "aliases": [
+        "Monstres & Cie",
+        "Monstres et Compagnie",
+        "Monsters Inc"
+      ],
+      "hint": "Si je ne t'avais pas",
+      "duration": 219,
+      "fields": {
+        "song": "Si je ne t'avais pas"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 0.4
+    },
+    {
+      "id": "e4d6a7e9-53f4-41c0-a11f-8870b1425c65",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=60tcJiNHHLI",
+      "answer": "La Planète au trésor",
+      "aliases": [
+        "La Planète au trésor : Un nouvel univers",
+        "Treasure Planet"
+      ],
+      "hint": "Un homme libre",
+      "duration": 200,
+      "fields": {
+        "song": "Un homme libre"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6
+    },
+    {
+      "id": "febaf68d-ef06-435f-8b71-6a252b740976",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ww2pdPDWx2w",
+      "answer": "Le Livre de la jungle 2",
+      "aliases": [
+        "Le Livre de la jungle",
+        "The Jungle Book 2"
+      ],
+      "hint": "Au rythme de la jungle",
+      "duration": 185,
+      "fields": {
+        "song": "Au rythme de la jungle"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -0.3
+    },
+    {
+      "id": "2726ff68-1a95-42ce-81f9-37988bba08ae",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5SWRdamYr1c",
+      "answer": "Frère des ours",
+      "aliases": [
+        "Brother Bear"
+      ],
+      "hint": "Bienvenue",
+      "duration": 194,
+      "fields": {
+        "song": "Bienvenue"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.3
+    },
+    {
+      "id": "3d103db9-35da-451d-8425-657a88790fdd",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HWX84Lc127k",
+      "answer": "La Princesse et la Grenouille",
+      "aliases": [
+        "The Princess and the Frog"
+      ],
+      "hint": "Mes amis de l'au-delà",
+      "duration": 217,
+      "fields": {
+        "song": "Mes amis de l'au-delà"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 5.4
+    },
+    {
+      "id": "5133c302-9724-491e-b047-9b914b91ef0e",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=i4DN94JkWMo",
+      "answer": "La Princesse et la Grenouille",
+      "aliases": [
+        "The Princess and the Frog"
+      ],
+      "hint": "À travers le bayou",
+      "duration": 81,
+      "fields": {
+        "song": "À travers le bayou"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.9
+    },
+    {
+      "id": "1dbca3f9-57d8-4ff8-a3ef-fe5af584348c",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l9_Y-xH43o4",
+      "answer": "Raiponce",
+      "aliases": [
+        "Tangled"
+      ],
+      "hint": "N'écoute que moi",
+      "duration": 158,
+      "fields": {
+        "song": "N'écoute que moi"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -9.9
+    },
+    {
+      "id": "d8bedd16-8560-426d-ad90-ee3ca0b6434a",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5_6w9jdUAU0",
+      "answer": "La Reine des Neiges",
+      "aliases": [
+        "Frozen"
+      ],
+      "hint": "Le Renouveau",
+      "duration": 221,
+      "fields": {
+        "song": "Le Renouveau"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.2
+    },
+    {
+      "id": "92186433-0f92-4809-bb2f-9a5273ffc68d",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AlRzlDhN8ws",
+      "answer": "Rebelle",
+      "aliases": [
+        "Brave"
+      ],
+      "hint": "Vers le ciel",
+      "duration": 149,
+      "fields": {
+        "song": "Vers le ciel"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 3.6
+    },
+    {
+      "id": "de13dbf0-9179-4851-bd31-1b6fd637ddde",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AdR1G9oN2CY",
+      "answer": "Le Retour de Mary Poppins",
+      "aliases": [
+        "Mary Poppins",
+        "Mary Poppins Returns"
+      ],
+      "hint": "Méfiez-vous des apparences",
+      "duration": 310,
+      "fields": {
+        "song": "Méfiez-vous des apparences"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -12
+    },
+    {
+      "id": "69812b9e-11a0-432d-8cd5-78dc1deaaaf6",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=frKhhi4Ge5Y",
+      "answer": "Coco",
+      "hint": "Le monde es mi familia",
+      "duration": 49,
+      "fields": {
+        "song": "Le monde es mi familia"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "8a0c01d5-13a2-45e1-9963-8467325aa012",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yfLQtedCh80",
+      "answer": "La Reine des Neiges II",
+      "aliases": [
+        "Frozen II",
+        "Frozen 2",
+        "La Reine des Neiges 2"
+      ],
+      "hint": "Je te cherche",
+      "duration": 279,
+      "fields": {
+        "song": "Je te cherche"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -1
+    },
+    {
+      "id": "36ded829-612b-4817-b734-2a9c8ed16a40",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XLr9Mm0ZPQw",
+      "answer": "La Reine des Neiges II",
+      "aliases": [
+        "Frozen II",
+        "Frozen 2",
+        "La Reine des Neiges 2"
+      ],
+      "hint": "J'ai perdu le nord",
+      "duration": 216,
+      "fields": {
+        "song": "J'ai perdu le nord"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.5
+    },
+    {
+      "id": "51ca57a3-570e-45b4-a889-7c711bdd4f36",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=q0p9oacPd7c",
+      "answer": "La Reine des Neiges II",
+      "aliases": [
+        "Frozen II",
+        "Frozen 2",
+        "La Reine des Neiges 2"
+      ],
+      "hint": "Quand je serai plus grand",
+      "duration": 125,
+      "fields": {
+        "song": "Quand je serai plus grand"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.5
+    },
+    {
+      "id": "093271f4-c359-484d-adc8-fb794f950077",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uPDBgGMDItg",
+      "answer": "La Reine des Neiges II",
+      "aliases": [
+        "Frozen II",
+        "Frozen 2",
+        "La Reine des Neiges 2"
+      ],
+      "hint": "Point d'avenir sans nous",
+      "duration": 241,
+      "fields": {
+        "song": "Point d'avenir sans nous"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -3.1
+    },
+    {
+      "id": "ffdbb933-82ec-4097-afc0-a2ae57e0e4da",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EtZGiM99YHw",
+      "answer": "Encanto",
+      "aliases": [
+        "Encanto, la fantastique famille Madrigal"
+      ],
+      "hint": "Sous les apparences",
+      "duration": 206,
+      "fields": {
+        "song": "Sous les apparences"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -5.8
+    },
+    {
+      "id": "de64840e-8290-41ad-bcb5-6bda2dea676d",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lrVGRW-tJoE",
+      "answer": "Encanto",
+      "aliases": [
+        "Encanto, la fantastique famille Madrigal"
+      ],
+      "hint": "Que sais-je faire d'autre ?",
+      "duration": 181,
+      "fields": {
+        "song": "Que sais-je faire d'autre ?"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -4.8
+    },
+    {
+      "id": "f61ddc9c-f448-43d9-be10-cbeccc76ba3f",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LVJLswEF4YM",
+      "answer": "Encanto",
+      "aliases": [
+        "Encanto, la fantastique famille Madrigal"
+      ],
+      "hint": "J'attends le miracle",
+      "duration": 165,
+      "fields": {
+        "song": "J'attends le miracle"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -5.7
+    },
+    {
+      "id": "7acfd45b-1863-441b-a04b-ba17016afc83",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gZeJC0L1mJs",
+      "answer": "Wish",
+      "aliases": [
+        "Wish : Asha et la bonne étoile",
+        "Asha et la bonne étoile"
+      ],
+      "hint": "Je fais le vœu",
+      "duration": 206,
+      "fields": {
+        "song": "Je fais le vœu"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -6.7
+    },
+    {
+      "id": "79e40f2a-f422-4f34-a8ea-168e9880fed9",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aSTwyo9wNqI",
+      "answer": "Wish",
+      "aliases": [
+        "Wish : Asha et la bonne étoile",
+        "Asha et la bonne étoile"
+      ],
+      "hint": "Ma récompense",
+      "duration": 201,
+      "fields": {
+        "song": "Ma récompense"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -6.8
+    },
+    {
+      "id": "9fd414f3-0417-4698-a07b-f20efe152333",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-cCKoP1qjkg",
+      "answer": "Vaiana 2",
+      "aliases": [
+        "Vaiana",
+        "Moana 2"
+      ],
+      "hint": "Aller plus loin",
+      "duration": 270,
+      "fields": {
+        "song": "Aller plus loin"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -9.2
+    },
+    {
+      "id": "0c81c016-df2c-45d8-91e4-e58eb9e0f5bd",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YH50YRu94_A",
+      "answer": "Vaiana 2",
+      "aliases": [
+        "Vaiana",
+        "Moana 2"
+      ],
+      "hint": "Je vais avoir un chee-hoo ?",
+      "duration": 194,
+      "fields": {
+        "song": "Je vais avoir un chee-hoo ?"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -6.3
+    },
+    {
+      "id": "b5aa0137-03c5-4f17-ae80-0300c24c62cd",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_FGk0DQcE3I",
+      "answer": "Vaiana 2",
+      "aliases": [
+        "Vaiana",
+        "Moana 2"
+      ],
+      "hint": "Invente ta route",
+      "duration": 204,
+      "fields": {
+        "song": "Invente ta route"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -7.5
+    },
+    {
+      "id": "47228678-ff2c-49ae-8ca6-832c4e1f5c18",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Y7cSzRhzX7Q",
+      "answer": "Mufasa",
+      "aliases": [
+        "Mufasa : Le Roi Lion",
+        "Mufasa: The Lion King"
+      ],
+      "hint": "Moi qui rêvais d'avoir un frère",
+      "duration": 212,
+      "fields": {
+        "song": "Moi qui rêvais d'avoir un frère"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -8.3
+    },
+    {
+      "id": "ea10c0e1-f5ac-46b1-bdcb-60f6218d5161",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=p4BztsM_F6U",
+      "answer": "Mufasa",
+      "aliases": [
+        "Mufasa : Le Roi Lion",
+        "Mufasa: The Lion King"
+      ],
+      "hint": "Bye Bye",
+      "duration": 135,
+      "fields": {
+        "song": "Bye Bye"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -8.4
+    },
+    {
+      "id": "d63525bd-0296-4598-97aa-3fef4a32d2a3",
+      "category": "disney",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xMrUByJz_CY",
+      "answer": "Winnie l'ourson",
+      "aliases": [
+        "Winnie the Pooh",
+        "Les Aventures de Winnie l'ourson"
+      ],
+      "hint": "L'Univers de Jean-Christophe",
+      "duration": 102,
+      "fields": {
+        "song": "L'Univers de Jean-Christophe"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980"
+      ],
+      "loudness": 1.9
     }
   ],
   "dessins-animes": [
