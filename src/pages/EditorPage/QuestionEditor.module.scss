@@ -16,11 +16,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--spacing-md);
-
-  @media (max-width: 18rem) {
-    flex-wrap: wrap;
-  }
 }
 
 .panelHeader h1 {
@@ -451,6 +448,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  white-space: nowrap;
 }
 
 .addButton:hover {

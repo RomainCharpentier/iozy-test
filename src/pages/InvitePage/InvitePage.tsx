@@ -159,7 +159,7 @@ export default function InvitePage() {
             )}
             <button
               type="button"
-              className="iozy-btn iozy-btn--ghost"
+              className={`iozy-btn iozy-btn--ghost ${styles.home}`}
               onClick={() => navigate('/')}
             >
               Aller à l’accueil

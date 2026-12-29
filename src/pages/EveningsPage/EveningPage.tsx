@@ -256,11 +256,14 @@ export default function EveningPage() {
               </span>
             </div>
             <ol className={styles.podiumLine}>
-              {game.ranking.slice(0, 3).map((r) => (
-                <li key={r.participant}>
-                  <strong>{r.rank}</strong> {nameOf(r.participant)} · {r.score}
-                </li>
-              ))}
+              {/* Le rang, pas les trois premières lignes : deux 3e restent tous les deux */}
+              {game.ranking
+                .filter((r) => r.rank <= 3)
+                .map((r) => (
+                  <li key={r.participant}>
+                    <strong>{r.rank}</strong> {nameOf(r.participant)} · {r.score}
+                  </li>
+                ))}
             </ol>
             {game.teams && game.teams.length > 0 && (
               <ol className={styles.teamLine} aria-label="Les équipes" data-testid="evening-teams">

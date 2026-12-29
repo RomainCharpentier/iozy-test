@@ -87,6 +87,12 @@
   background: var(--iozy-surface);
   align-self: flex-start;
   max-width: 100%;
+
+  /* Les deux onglets du compte sur une ligne au téléphone */
+  @media (max-width: 480px) {
+    flex-wrap: nowrap;
+    align-self: stretch;
+  }
 }
 
 .tab {
@@ -94,6 +100,13 @@
   padding: 0 var(--space-4);
   border: 1px solid transparent;
   border-radius: calc(var(--iozy-radius-control) - 4px);
+
+  @media (max-width: 480px) {
+    flex: 1 1 auto;
+    padding: 0 var(--space-1);
+    white-space: nowrap;
+  }
+
   background: transparent;
   color: var(--text-secondary);
   font: inherit;

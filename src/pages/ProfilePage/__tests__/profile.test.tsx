@@ -315,7 +315,7 @@ describe('Profil : la cabine', () => {
       'Niveau 2, 50 sur 200 XP vers le niveau 3'
     )
     // La vue d'ensemble : chiffres, succès (le gagné en pastille, le reste derrière « +1 »)
-    expect(screen.getByText('victoires').closest('div')?.textContent).toMatch(/1/)
+    expect(screen.getByText('victoire').closest('div')?.textContent).toMatch(/1/)
     const medals = screen.getByTestId('profile-achievements')
     expect(within(medals).getByText('Première partie')).toBeTruthy()
     expect(within(medals).queryByText(/Champion/)).toBeNull()

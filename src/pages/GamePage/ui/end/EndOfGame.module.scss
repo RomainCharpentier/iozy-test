@@ -15,6 +15,13 @@
   scroll-behavior: smooth;
 }
 
+/* Les bords de l'en-tête, comme la scène (`--stage-edge`, Game.module.scss) */
+@media (min-width: 768px) {
+  .layout {
+    padding-inline: var(--stage-edge);
+  }
+}
+
 .aside {
   display: flex;
   flex-direction: column;

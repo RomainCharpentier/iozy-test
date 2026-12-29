@@ -82,13 +82,12 @@ export default function EndOfGame({
                 <EveningPanel evening={evening} selfId={podium.selfId} players={people} />
               )}
               {moments.length > 0 && <MomentsPanel moments={moments} />}
-              {eveningLink}
             </div>
           )
         }
       />
 
-      {!showAside && eveningLink}
+      {eveningLink}
 
       {recap && recap.rounds.length > 0 && (
         <RecapList

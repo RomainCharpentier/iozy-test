@@ -527,4 +527,14 @@
   .waitingContent {
     max-width: none;
   }
+
+  /* « 1 4 9 7 » sur une ligne, même sur un téléphone */
+  .code {
+    font-size: min(10rem, 17vw);
+    white-space: nowrap;
+  }
+
+  .waitingLead {
+    font-size: min(3rem, 7vw);
+  }
 }

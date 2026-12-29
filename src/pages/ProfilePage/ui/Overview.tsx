@@ -1,3 +1,4 @@
+import { themeLookOf } from '@/lib/game/themeLook'
 import ThemeIcon from '@/components/common/ThemeIcon'
 import styles from '@/pages/ProfilePage/ui/Overview.module.scss'
 import { ArrowRight, Lock, Trophy } from 'lucide-react'
@@ -9,7 +10,6 @@ import type { AccountProgress } from '@/services/accountService'
 import type { CategoryInfo } from '@/types'
 
 /** Les tons des barres de thèmes, dans l'ordre de la charte */
-const TONES = ['pink', 'violet', 'cyan', 'amber', 'green']
 /** Succès montrés avant « +N » */
 const MEDALS_SHOWN = 8
 
@@ -24,15 +24,15 @@ export default function Overview({ progress }: { progress: AccountProgress }) {
       <section className={styles.card} aria-label="Chiffres">
         <dl className={styles.nums}>
           <div>
-            <dt>parties</dt>
+            <dt>partie{stats.games > 1 && 's'}</dt>
             <dd>{stats.games}</dd>
           </div>
           <div>
-            <dt>victoires</dt>
+            <dt>victoire{stats.wins > 1 && 's'}</dt>
             <dd>{stats.wins}</dd>
           </div>
           <div>
-            <dt>trouvés</dt>
+            <dt>trouvé{stats.found > 1 && 's'}</dt>
             <dd>{stats.found}</dd>
           </div>
           <div>
@@ -65,10 +65,13 @@ function Themes({ byTheme, found }: { byTheme: Record<string, number>; found: nu
   return (
     <section className={styles.card} aria-labelledby="profile-themes">
       <h2 id="profile-themes" className={styles.head}>
-        Thèmes <span className={styles.headRight}>{found} trouvés</span>
+        Thèmes{' '}
+        <span className={styles.headRight}>
+          {found} trouvé{found > 1 && 's'}
+        </span>
       </h2>
       <ul className={styles.bars}>
-        {rows.map(([id, n], i) => {
+        {rows.map(([id, n]) => {
           const theme = themes.find((t) => t.id === id)
           return (
             <li key={id} className={styles.bar}>
@@ -80,7 +83,7 @@ function Themes({ byTheme, found }: { byTheme: Record<string, number>; found: nu
                 <i
                   style={{
                     width: `${(n / max) * 100}%`,
-                    background: `var(--tone-${TONES[i % TONES.length]})`,
+                    background: themeLookOf(id).tone,
                   }}
                 />
               </span>
