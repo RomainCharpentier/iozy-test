@@ -5,7 +5,7 @@
  *
  * ≥ md : exactement la hauteur de la fenêtre sous l'en-tête, sans défilement.
  *   .gameScreen
- *     └─ .questionCard (colonne) : l'extrait en 16:9 collé en haut, la réponse, les places
+ *     └─ .questionCard (colonne) : la scène encadrée, la réponse, les places
  *   L'extrait prend la hauteur que la réponse et les places laissent.
  *
  * < md : l'extrait bord à bord, la réponse, les places ; la page peut défiler.
@@ -54,21 +54,46 @@
   padding-top: 0.75rem;
 }
 
-/* L'extrait monte jusqu'en haut de la fenêtre, sous l'en-tête de verre */
+/* La scène, encadrée sous l'en-tête et à sa largeur exacte. Le décor la remplit ; la vidéo y tient
+   en 16:9, au centre. Chat, pause et sortie dans son coin. */
 @media (min-width: #{bp.$bp-md}) {
-  .questionCard {
-    margin-top: calc(var(--header-h, 0px) * -1);
+  .gameScreen {
+    /* Les bords de l'en-tête (Header.module.scss), moins la marge de `.main[data-width='game']` */
+    --stage-edge: max(1rem, calc((100% - 1600px) / 2));
+    padding-top: 0.5rem;
   }
 
-  .questionCard .gameInterfaceMedia {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+  .gameScreen .mediaRow {
+    width: min(100% - 2rem, 1600px);
+    max-height: min(100cqw * 9 / 16, 900px);
+    margin-inline: auto;
   }
 
-  /* La capsule de la partie se range sous celle de l'en-tête, au même bord */
+  .gameScreen .gameInterfaceMedia {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border: 1px solid var(--iozy-line-strong);
+  }
+
+  /* Scène plus large que la vidéo : coins droits, et une ombre qui la pose sur le décor */
+  .gameScreen .gameInterfaceMedia[data-reveal] .mediaStage {
+    border-radius: 0;
+    box-shadow: 0 0 3rem 0.5rem var(--iozy-bg);
+  }
+
+  /* Très grand écran : l'extrait à sa taille maximale, les places restent près de la réponse */
+  .gameScreen .questionCard {
+    max-height: calc(900px + 6rem);
+  }
+
+  .gameScreen .gameInterfaceAnswer {
+    width: min(100% - 2rem, 56rem);
+  }
+
   .gameScreen > :global([data-testid='room-bar']) {
-    top: 0.25rem;
-    right: max(1rem, calc((100% - 1600px) / 2 + 0.5rem));
+    top: 1.25rem;
+    right: calc(var(--stage-edge) + 0.75rem);
   }
 
   :global([data-testid='room-bar']) ~ .gameMain:not(:has(.questionCard)) {
@@ -124,8 +149,8 @@
      la place du thème au-dessus et de l'indice dessous (StageLabels) */
   --stage-label-gap: 0.9rem;
   --soundwave-height: calc(100cqh - 5.5rem);
-  /* Même calcul que la largeur de `.dial` : thème et indice se posent sur son bord */
-  --dial-size: min(clamp(8rem, 56cqmin, 26rem), var(--soundwave-height));
+  /* La largeur du cadran (`.dial`) : thème et indice se posent sur son bord */
+  --dial-size: min(clamp(8rem, 46cqh, 22rem), 100cqh - 5.5rem);
 }
 
 /* Scène du lecteur : toute la zone pendant la devinette */
@@ -204,10 +229,10 @@
 .chatDrawer {
   position: absolute;
   z-index: 6;
-  top: 3.75rem;
-  right: 1rem;
+  top: 4.75rem;
+  right: calc(var(--stage-edge, 1rem) + 0.75rem);
   width: min(20rem, calc(100% - 2rem));
-  height: min(24rem, calc(100% - 4.5rem));
+  height: min(24rem, calc(100% - 5.5rem));
 }
 
 .noQuestions {
@@ -298,7 +323,7 @@
 
   .mediaRow {
     flex: none;
-    height: max(9rem, calc(100dvh - var(--header-h) - var(--room-bar-h) - 7rem));
+    height: max(9rem, calc(100dvh - var(--header-h) - 6rem));
   }
 }
 

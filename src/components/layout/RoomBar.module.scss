@@ -78,6 +78,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* La place va à la scène : le symbole seul, le nom reste lu et en infobulle */
+@media (max-width: 1023px) {
+  .text {
+    display: none;
+  }
+}
+
 @media (max-width: #{bp.$bp-md - 1px}) {
   .bar {
     position: relative;
@@ -110,9 +117,5 @@
   .button {
     height: 2.25rem;
     padding-inline: 0.5rem;
-  }
-
-  .text {
-    display: none;
   }
 }

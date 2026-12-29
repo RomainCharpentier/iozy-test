@@ -5,7 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(clamp(8rem, 70cqmin, 15rem), var(--soundwave-height, 15rem));
+  /* En partie, `--dial-size` (Game.module.scss) */
+  width: var(--dial-size, min(clamp(8rem, 70cqmin, 15rem), var(--soundwave-height, 15rem)));
   aspect-ratio: 1;
   flex-shrink: 0;
   animation: pop var(--duration-pop, 0.45s) var(--ease-out-soft, ease-out) both;
@@ -66,7 +67,7 @@
 .seconds {
   font-family: var(--font-family-display);
   font-weight: 800;
-  font-size: clamp(2.25rem, 22cqmin, 3.75rem);
+  font-size: max(clamp(2.25rem, 22cqmin, 3.75rem), var(--dial-size, 0rem) * 0.26);
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -74,7 +75,7 @@
 }
 
 .eq {
-  font-size: clamp(0.875rem, 7cqmin, 1.25rem);
+  font-size: max(clamp(0.875rem, 7cqmin, 1.25rem), var(--dial-size, 0rem) * 0.08);
   color: var(--accent-text);
 }
 
