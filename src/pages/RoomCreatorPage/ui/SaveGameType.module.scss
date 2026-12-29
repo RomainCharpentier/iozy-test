@@ -1,5 +1,6 @@
-/* En haut de la scène, comme « Copier le lien » et le QR */
 .trigger {
+  break-inside: avoid;
+
   &:disabled {
     opacity: var(--opacity-disabled);
     cursor: default;
@@ -7,7 +8,7 @@
 }
 
 .panel {
-  z-index: 50;
+  z-index: var(--z-popover);
   width: min(22rem, calc(100vw - 1rem));
   padding: 0.75rem;
   border: 1px solid var(--iozy-line);

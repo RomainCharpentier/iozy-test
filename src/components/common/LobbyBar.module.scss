@@ -1,0 +1,65 @@
+@use '../../styles/breakpoints' as bp;
+
+.bar {
+  position: sticky;
+  bottom: max(0.875rem, env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem;
+  border-radius: var(--iozy-radius-card-lg);
+  background: var(--iozy-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--iozy-line-strong),
+    var(--iozy-shadow-lg);
+}
+
+.note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.25rem 0.625rem 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--iozy-danger-text);
+}
+
+.left {
+  display: flex;
+  min-width: 0;
+}
+
+.action button {
+  min-height: 3.375rem;
+  padding-inline: 1.875rem;
+  border-radius: var(--radius-full);
+  font-size: 1.125rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: #{bp.$bp-sm - 1px}) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  /* Un bouton à gauche (l'hôte) : « Lancer » prend le reste */
+  .bar:has(.left > button) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .note {
+    text-align: center;
+  }
+
+  .action button {
+    width: 100%;
+    min-height: 3.125rem;
+    padding-inline: 1rem;
+    font-size: 1.0625rem;
+  }
+}

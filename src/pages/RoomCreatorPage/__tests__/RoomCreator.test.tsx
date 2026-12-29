@@ -86,6 +86,14 @@ vi.mock('@/hooks/useRoomSocket', () => ({
 
 import RoomCreator from '@/pages/RoomCreatorPage/RoomCreator'
 
+/** Le jeu coché parmi les cinq cartes */
+const checkedMode = () =>
+  within(screen.getByRole('radiogroup', { name: 'Jeu' }))
+    .getByRole('radio', { checked: true })
+    .getAttribute('data-testid')
+
+const openPlayers = async () => fireEvent.click(await screen.findByTestId('players-toggle'))
+
 const QUESTIONS = [{ id: 'q1', answer: 'A' }]
 
 function renderCreator() {
@@ -241,10 +249,7 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     )
     const films = await screen.findByRole('button', { name: /Films/ })
     expect(films.getAttribute('aria-pressed')).toBe('true')
-    // Tous les thèmes cochés : le résumé ne les énumère pas (P3-7)
-    await waitFor(() =>
-      expect(screen.getByTestId('game-summary').textContent ?? '').toContain('tous les thèmes')
-    )
+    expect(screen.getByText('2 sur 2')).toBeTruthy()
     // Les thèmes sans question ne sont pas proposés
     expect(screen.queryByRole('button', { name: /Chansons/ })).toBeNull()
 
@@ -253,8 +258,9 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     expect(films.getAttribute('aria-pressed')).toBe('false')
 
     const start = screen.getByRole('button', { name: /Lancer la partie/ })
+    // Deux extraits seulement dans ce thème : les durées s’y tiennent
     await waitFor(() =>
-      expect(screen.getByTestId('game-summary').textContent ?? '').toMatch(/^2 extraits/)
+      expect(screen.getByRole('radio', { name: /^Marathon 2 extraits/ })).toBeTruthy()
     )
     await act(async () => {
       fireEvent.click(start)
@@ -288,7 +294,7 @@ describe('RoomCreator : la grande scène du salon', () => {
   it('montre le code, le jeu en titre et tous les joueurs', async () => {
     renderCreator()
     expect(await screen.findByRole('heading', { level: 1, name: /Code du salon/ })).toBeTruthy()
-    expect(screen.getByRole('heading', { level: 2, name: 'Classique' })).toBeTruthy()
+    expect(checkedMode()).toBe('mode-classic')
     expect(screen.getByRole('group', { name: '2 joueurs' }).textContent).toContain('Invité')
     expect(screen.getByLabelText(/Code du salon : A B C 1 2 3/)).toBeTruthy()
     // Sur la scène et dans la pastille de l'en-tête, nulle part ailleurs
@@ -314,6 +320,7 @@ describe('RoomCreator : la grande scène du salon', () => {
 
   it('retirer un joueur : confirmation puis room:kick', async () => {
     renderCreator()
+    await openPlayers()
     fireEvent.click(await screen.findByRole('button', { name: 'Retirer Invité du salon' }))
     // Pas de « Retirer » sur l'hôte lui-même
     expect(screen.queryByRole('button', { name: 'Retirer Hôte du salon' })).toBeNull()
@@ -326,6 +333,7 @@ describe('RoomCreator : la grande scène du salon', () => {
 
   it('le son pas testé ne bloque pas « Lancer » : une ligne le dit', async () => {
     renderCreator()
+    await openPlayers()
     expect(await screen.findByText('Hôte, Invité n’ont pas testé le son.')).toBeTruthy()
   })
 })
@@ -337,7 +345,7 @@ describe('RoomCreator : places, arrivées et essais', () => {
       | undefined
 
   const openRules = async () =>
-    fireEvent.click(await screen.findByRole('button', { name: /^Règles/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Plus de réglages/ }))
 
   it('les réglages moins fréquents sont repliés, en quatre groupes titrés', async () => {
     renderCreator()
@@ -346,17 +354,17 @@ describe('RoomCreator : places, arrivées et essais', () => {
     for (const title of ['Partie', 'Règles', 'Salon', 'Toi']) {
       expect(screen.getByRole('group', { name: title })).toBeTruthy()
     }
-    fireEvent.click(screen.getByRole('button', { name: /^Règles/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Plus de réglages/ }))
     expect(screen.queryByTestId('room-places')).toBeNull()
   })
 
   const inRules = (name: string) =>
     within(screen.getByRole('radiogroup', { name: 'Règle' })).getByRole('radio', { name })
 
-  it('la bande des jeux règle la partie, le titre suit ; en équipes, plus de « Survie »', async () => {
+  it('une carte de jeu règle la partie ; en équipes, plus de « Survie »', async () => {
     renderCreator()
     fireEvent.click(await screen.findByTestId('mode-survival'))
-    expect(screen.getByRole('heading', { level: 2, name: 'Survie' })).toBeTruthy()
+    expect(checkedMode()).toBe('mode-survival')
     await waitFor(() => expect(lastSettings()).toMatchObject({ rules: { survival: true } }))
     fireEvent.click(screen.getByTestId('mode-frenzy'))
     await waitFor(() =>
@@ -366,7 +374,7 @@ describe('RoomCreator : places, arrivées et essais', () => {
     await openRules()
     fireEvent.click(screen.getByTestId('teams-2'))
     expect(screen.queryByTestId('mode-survival')).toBeNull()
-    expect(screen.getByRole('heading', { level: 2, name: 'Classique' })).toBeTruthy()
+    expect(checkedMode()).toBe('mode-classic')
   })
 
   it('envoie les places, les arrivées en pleine partie et le nombre d’essais', async () => {
@@ -424,16 +432,19 @@ describe('RoomCreator : formats', () => {
         onBack={vi.fn()}
       />
     )
-    const soiree = await screen.findByRole('radio', { name: 'Soirée' })
+    const soiree = await screen.findByRole('radio', { name: /^Soirée/ })
     await waitFor(() => expect(soiree.getAttribute('aria-checked')).toBe('true'))
     expect(screen.queryByLabelText('Nombre d’extraits')).toBeNull()
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Express' }))
+    fireEvent.click(screen.getByRole('radio', { name: /^Express/ }))
     await waitFor(() =>
-      expect(screen.getByTestId('game-summary').textContent ?? '').toContain('5 extraits')
+      expect(screen.getByRole('radio', { name: /^Express 5 extraits/ })).toHaveProperty(
+        'ariaChecked',
+        'true'
+      )
     )
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Perso' }))
+    fireEvent.click(screen.getByRole('radio', { name: /^Perso/ }))
     expect(screen.getByLabelText('Nombre d’extraits')).toBeTruthy()
     expect(screen.getByLabelText('Chrono par extrait')).toBeTruthy()
   })

@@ -6,7 +6,6 @@ import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
 import { toast } from 'sonner'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
-import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { getPlayerId } from '@/utils/playerId'
 import { VolumeX } from 'lucide-react'
 import { useState } from 'react'
@@ -55,7 +54,11 @@ export default function RoomPlayersPanel({
   const connected = players.filter((p) => p.connected !== false).length
 
   return (
-    <section className={`${ds.card} ${styles.panel}`} aria-labelledby="room-players">
+    <section
+      id="lobby-players"
+      className={`${ds.card} ${styles.panel}`}
+      aria-labelledby="room-players"
+    >
       <SectionHeader
         title={<span id="room-players">Joueurs</span>}
         subtitle={
@@ -82,11 +85,6 @@ export default function RoomPlayersPanel({
       {roomCode && teams > 0 && (
         <TeamPicker roomCode={roomCode} count={teams} players={players} selfId={getPlayerId()} />
       )}
-      <SoundCheckButton
-        roomCode={roomCode}
-        checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
-      />
-
       {/* Avec un compte, le nom est son pseudo : le changer ici change le compte. */}
       {(editing || !currentPlayerName) && (
         <div className={styles.field}>

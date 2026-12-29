@@ -1,5 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Crown, EyeOff, Gauge, Heart, LayoutGrid, Pencil, Timer, Zap } from 'lucide-react'
+import {
+  ChevronDown,
+  Crown,
+  EyeOff,
+  Gauge,
+  Heart,
+  LayoutGrid,
+  Pencil,
+  Timer,
+  Users,
+  Zap,
+} from 'lucide-react'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf, stageOf } from '@/lib/avatar/player'
 import { teamById } from '@/lib/game/teams'
@@ -21,46 +32,57 @@ export function ModeSymbol({ id, size }: { id: GameModeId; size: number }) {
 }
 
 /**
- * La grande scène du salon (maquette B, 2026-12-28), la même pour l'hôte et l'invité : le décor
- * et le nom du jeu choisi, les joueurs en photo de groupe à droite. `film` : la bande des cinq
- * jeux (l'hôte). Toujours sombre, comme `Stage`.
+ * La scène du salon, la même pour l'hôte et l'invité : le décor du jeu choisi, les joueurs en
+ * pied à gauche, de quoi inviter à droite. Toujours sombre, comme `Stage`.
  */
 export default function LobbyStage({
   mode,
-  top,
-  cast,
-  film,
-  children,
-  labelledBy,
+  players,
+  tools,
+  invite,
 }: {
   mode: GameModeInfo
-  top: ReactNode
-  cast: ReactNode
-  film?: ReactNode
-  children: ReactNode
-  labelledBy: string
+  players: Player[]
+  /** En haut à gauche : la liste des joueurs, le test du son */
+  tools: ReactNode
+  invite: ReactNode
 }) {
   return (
-    <section
-      className={styles.stage}
-      data-theme="dark"
-      data-film={film ? 'true' : undefined}
-      aria-labelledby={labelledBy}
-    >
+    <section className={styles.stage} data-theme="dark" aria-labelledby="room-code">
       <span className={styles.backdrop} aria-hidden="true">
         <img key={mode.decor} className={styles.decor} src={stageOf(mode.decor)} alt="" />
       </span>
-      <div className={styles.top}>{top}</div>
-      <div className={styles.heading}>
-        <h2 className={styles.name} data-long={mode.name.length > 10 || undefined}>
-          {mode.name}
-        </h2>
-        <ModeSymbol id={mode.id} size={36} />
+      <div className={styles.invite}>{invite}</div>
+      <div className={styles.tools}>{tools}</div>
+      <div className={styles.cast}>
+        <LobbyCast players={players} />
       </div>
-      <div className={styles.info}>{children}</div>
-      <div className={styles.cast}>{cast}</div>
-      {film && <div className={styles.film}>{film}</div>}
     </section>
+  )
+}
+
+/** « 5 joueurs » : ouvre la liste (son, noms, retrait) sous la scène */
+export function PlayersToggle({
+  count,
+  open,
+  onToggle,
+}: {
+  count: number
+  open: boolean
+  onToggle: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      aria-controls="lobby-players"
+      onClick={onToggle}
+      data-testid="players-toggle"
+    >
+      <Users size={16} aria-hidden="true" />
+      {count} joueur{count > 1 ? 's' : ''}
+      <ChevronDown size={16} className={styles.chevron} aria-hidden="true" />
+    </button>
   )
 }
 
@@ -71,7 +93,7 @@ const CAST_MAX = 20
  * Les joueurs du salon sur la scène : un rang jusqu'à 6, puis une photo de groupe sur deux rangs
  * (les premiers arrivés devant ; sur téléphone, des têtes par rangs de 5). Tout est proportionnel à la largeur disponible.
  */
-export function LobbyCast({
+function LobbyCast({
   players,
 }: {
   players: Pick<Player, 'id' | 'name' | 'look' | 'isHost' | 'team' | 'connected'>[]

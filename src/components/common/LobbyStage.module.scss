@@ -1,28 +1,19 @@
 @use '../../styles/breakpoints' as bp;
 
-// La grande scène du salon (maquette B, 2026-12-28) : décor du jeu, nom en grand, joueurs en
-// photo de groupe, bande des jeux. Toujours sombre (`data-theme="dark"` sur la section).
+// La scène du salon : décor du jeu, joueurs en pied à gauche, invitation à droite. Toujours
+// sombre (`data-theme="dark"` sur la section).
 
 .stage {
   position: relative;
-  // Au-dessus de la suite de la page : « Lancer », fixé en bas du téléphone, vit dans la scène
-  z-index: 2;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
-  grid-template-areas:
-    'top top'
-    'heading heading'
-    'info cast'
-    'film film';
-  column-gap: 1.5rem;
-  min-height: 25rem;
-  padding: 1.5rem 2rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  gap: 0.5rem 1.5rem;
+  height: 17.5rem;
+  box-sizing: border-box;
+  padding: 1rem 1.75rem 0.75rem 1rem;
   color: var(--iozy-text);
-
-  &[data-film] {
-    min-height: 36.875rem;
-  }
 }
 
 .backdrop {
@@ -32,19 +23,16 @@
   overflow: hidden;
   border-radius: var(--iozy-radius-sheet);
   background: var(--iozy-bg);
-  box-shadow: var(--iozy-shadow-lg);
 
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--iozy-bg) 92%, transparent) 14%,
-        color-mix(in srgb, var(--iozy-bg) 10%, transparent) 62%
-      ),
-      linear-gradient(0deg, color-mix(in srgb, var(--iozy-bg) 92%, transparent) 4%, transparent 42%);
+    background: linear-gradient(
+      270deg,
+      color-mix(in srgb, var(--iozy-bg) 88%, transparent) 24%,
+      color-mix(in srgb, var(--iozy-bg) 12%, transparent) 60%
+    );
   }
 }
 
@@ -62,35 +50,6 @@
   }
 }
 
-.top {
-  grid-area: top;
-}
-
-.heading {
-  grid-area: heading;
-  position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  pointer-events: none;
-}
-
-.name {
-  margin: 0;
-  font-family: var(--iozy-font-display);
-  font-size: clamp(3.5rem, 7.2vw, 5.75rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.045em;
-
-  &[data-long] {
-    font-size: clamp(2.75rem, 5.6vw, 4.5rem);
-    line-height: 1.2;
-  }
-}
-
 .symbol {
   display: inline-flex;
   align-items: center;
@@ -102,37 +61,63 @@
   }
 }
 
-.info {
-  grid-area: info;
+.invite {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.tools {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  min-width: 0;
-  padding: 0.875rem 0 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--iozy-line-strong);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--iozy-bg) 82%, transparent);
+    box-shadow: none;
+    color: var(--iozy-text);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--iozy-text-dim);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+  }
 }
 
-// Les joueurs montent derrière le nom du jeu : la figure couvre deux lignes de la grille
+.chevron {
+  transition: transform 0.18s ease;
+
+  [aria-expanded='true'] > & {
+    transform: rotate(180deg);
+  }
+}
+
 .cast {
-  grid-row: 2 / 4;
-  grid-column: 2;
   align-self: end;
-  justify-self: end;
-  width: min(100%, 47.5rem);
-  padding-bottom: 1rem;
-  container-type: inline-size;
-}
-
-.film {
-  grid-area: film;
   min-width: 0;
+  container-type: inline-size;
 }
 
 // ---- Les joueurs : `--h` hauteur d'un personnage, `--k` place qu'il occupe (en `--h`) ----
 .crowd {
-  --h: min(15.625rem, 100cqi / (var(--n) * 0.567 + 0.1));
+  --h: min(11.25rem, 100cqi / (var(--n) * 0.567 + 0.1));
   --k: 0.567;
   position: relative;
   display: flex;
@@ -141,12 +126,12 @@
 
   &[data-size='group'] {
     --k: 0.527;
-    --h: min(12.875rem, 100cqi / (var(--n) * 0.527 + 0.25));
+    --h: min(7.5rem, 100cqi / (var(--n) * 0.527 + 0.25));
   }
 
   &[data-size='crowd'] {
     --k: 0.403;
-    --h: min(11rem, 100cqi / (var(--n) * 0.403 + 0.3));
+    --h: min(7.125rem, 100cqi / (var(--n) * 0.403 + 0.3));
   }
 }
 
@@ -246,57 +231,23 @@
   .stage {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: 'top' 'heading' 'info' 'cast' 'film';
-    min-height: 0;
-    padding: 1rem;
+    height: auto;
+    gap: 0.75rem;
+    padding: 0.875rem 0.875rem 0.75rem;
+  }
 
-    &[data-film] {
-      min-height: 0;
-    }
+  .invite {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: auto;
   }
 
   .backdrop::after {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--iozy-bg) 90%, transparent) 30%,
-        color-mix(in srgb, var(--iozy-bg) 72%, transparent) 50%,
-        color-mix(in srgb, var(--iozy-bg) 5%, transparent) 72%
-      ),
-      linear-gradient(0deg, color-mix(in srgb, var(--iozy-bg) 95%, transparent) 6%, transparent 40%);
-  }
-
-  .heading {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    margin-top: 1rem;
-
-    .symbol svg {
-      width: 1.75rem;
-      height: 1.75rem;
-    }
-  }
-
-  .name {
-    font-size: clamp(2.5rem, 14.5vw, 3.625rem);
-
-    &[data-long] {
-      font-size: clamp(2.125rem, 13vw, 3.625rem);
-      line-height: 1.1;
-    }
-  }
-
-  .info {
-    // « Lancer », fixé en bas, passe devant les noms des joueurs
-    z-index: 3;
-    align-items: stretch;
-    padding: 0.75rem 0 1.5rem;
-  }
-
-  .cast {
-    grid-area: cast;
-    justify-self: center;
-    width: 100%;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--iozy-bg) 92%, transparent) 25%,
+      color-mix(in srgb, var(--iozy-bg) 8%, transparent) 75%
+    );
   }
 
   .tag {
@@ -359,5 +310,9 @@
 @media (prefers-reduced-motion: reduce) {
   .decor {
     animation: none;
+  }
+
+  .chevron {
+    transition: none;
   }
 }

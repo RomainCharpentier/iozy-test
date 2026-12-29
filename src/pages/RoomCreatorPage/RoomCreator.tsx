@@ -1,10 +1,10 @@
 import type { RoomPreset } from '@/lib/game/GameContext'
 import styles from '@/pages/RoomCreatorPage/RoomCreator.module.scss'
-import { useState, useEffect, useRef, type ReactNode } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import type { Category } from '@/types'
 import type { Player } from '@/lib/game/types'
-import { DEFAULT_RULES, readRules, type GameRules } from '@/lib/game/rules'
+import { DEFAULT_RULES, readRules, rulesWithTeams, type GameRules } from '@/lib/game/rules'
 import { getSocket } from '@/utils/socket'
 import { soundManager } from '@/utils/sounds'
 import { useRoomSocketCreate } from '@/hooks/useRoomSocket'
@@ -19,7 +19,11 @@ import { rememberGame } from '@/lib/game/recentGames'
 import { usePrefs } from '@/lib/account/usePrefs'
 import type { GameDifficulty } from '@/services/eveningService'
 import { teamsReady } from '@/lib/game/teams'
-import RoomCode from '@/pages/RoomCreatorPage/ui/RoomCode'
+import LobbyStage, { PlayersToggle } from '@/components/common/LobbyStage'
+import RoomInvite from '@/components/common/RoomInvite'
+import SoundCheckButton from '@/components/common/SoundCheckButton'
+import { modeOf } from '@/lib/game/modes'
+import { getPlayerId } from '@/utils/playerId'
 import LobbyChat from '@/components/common/LobbyChat'
 import { HeaderSlot } from '@/components/layout/HeaderSlots'
 import RoomChip from '@/components/layout/RoomChip'
@@ -46,13 +50,11 @@ interface RoomCreatorProps {
   /** Thèmes cochés dans le salon : l'hôte peut encore les changer avant de lancer. */
   onCategoriesChange?: (categories: Category[]) => void
   onBack: () => void
-  /** Place pour « Ouvrir l'écran de salon » (phase 6), dans la colonne « Inviter » */
-  inviteExtra?: (roomCode: string) => ReactNode
 }
 
 /**
- * Le salon de l'hôte (grande scène, 2026-12-28) : la scène du jeu choisi (code, joueurs,
- * réglages, « Lancer »), les thèmes, puis les joueurs (son, équipes, retrait) et le chat.
+ * Le salon de l'hôte (2026-12-29) : qui est là et comment inviter, le jeu, la durée, les thèmes ;
+ * « Lancer la partie » reste à l'écran, le reste est dans « Plus de réglages ».
  */
 export default function RoomCreator({
   categories,
@@ -66,7 +68,6 @@ export default function RoomCreator({
   onHostLost,
   onCategoriesChange,
   onBack,
-  inviteExtra,
 }: RoomCreatorProps) {
   // Les thèmes de la partie : ceux de départ (partie rapide = toute la banque), puis ceux
   // que l'hôte coche dans le salon. Ils partent au serveur avec game:start.
@@ -77,8 +78,8 @@ export default function RoomCreator({
     setSelectedCategories(next)
     onCategoriesChange?.(next)
   }
-  const [copied, setCopied] = useState(false)
-  const [showLink, setShowLink] = useState(false)
+  // La liste des joueurs, sous la scène : ouverte d'office en équipes, pour les composer
+  const [showPlayers, setShowPlayers] = useState<boolean | null>(null)
   const [playerName, setPlayerName] = useState<string>(
     () => initialPlayerName || settingsService.getSetting('username') || ''
   )
@@ -239,29 +240,6 @@ export default function RoomCreator({
     soundManager.playClick()
   }
 
-  const handleCopyLink = async () => {
-    try {
-      // Hors contexte sécurisé (http sur le réseau local), navigator.clipboard n'existe pas
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Presse-papiers indisponible')
-      }
-      await navigator.clipboard.writeText(shareLink)
-      setCopied(true)
-      soundManager.playClick()
-      setTimeout(() => setCopied(false), 2000)
-    } catch (err) {
-      console.error('Erreur lors de la copie:', err)
-      // Le lien reste accessible : affiché dans le toast et sélectionné dans le champ d'invitation
-      toast.error("Copie impossible : sélectionne le lien d'invitation", {
-        description: shareLink,
-        duration: 15000,
-      })
-      // Le champ apparaît et prend le focus (autoFocus) ; s'il est déjà là, on l'y remet
-      setShowLink(true)
-      document.getElementById('room-share-link')?.focus()
-    }
-  }
-
   const confirmRemove = () => {
     const target = removing
     setRemoving(null)
@@ -403,13 +381,14 @@ export default function RoomCreator({
     return null
   }
 
+  const playersOpen = showPlayers ?? teams > 0
   const connected = players.filter((p) => p.connected !== false).length
   // « Lancer » ne bloque jamais sur le son (UX-02) : une ligne, près des joueurs, dit qui ne
   // l'a pas testé
   const notChecked = players.filter((p) => p.connected !== false && !p.soundChecked)
   const soundNote =
     players.length > 1 && notChecked.length > 0
-      ? `${notChecked.map((p) => p.name).join(', ')} n’${notChecked.length > 1 ? 'ont' : 'a'} pas testé le son.`
+      ? `${notChecked.length > 5 ? `${notChecked.length} joueurs` : notChecked.map((p) => p.name).join(', ')} n’${notChecked.length > 1 ? 'ont' : 'a'} pas testé le son.`
       : null
 
   return (
@@ -426,6 +405,38 @@ export default function RoomCreator({
           }}
         />
       </HeaderSlot>
+      <LobbyStage
+        mode={modeOf(rulesWithTeams(rules, teams))}
+        players={players}
+        tools={
+          <>
+            <PlayersToggle
+              count={connected}
+              open={playersOpen}
+              onToggle={() => setShowPlayers(!playersOpen)}
+            />
+            <SoundCheckButton
+              roomCode={roomCode}
+              checked={players.some((p) => p.id === getPlayerId() && p.soundChecked)}
+            />
+          </>
+        }
+        invite={<RoomInvite roomCode={roomCode} shareLink={shareLink} />}
+      />
+      {playersOpen && (
+        <RoomPlayersPanel
+          players={players}
+          playerName={playerName}
+          currentPlayerName={currentPlayerName}
+          onPlayerNameChange={setPlayerName}
+          onSetName={handleSetName}
+          roomCode={roomCode}
+          onRemovePlayer={setRemoving}
+          teams={teams}
+          soundNote={soundNote}
+        />
+      )}
+      <LobbyChat roomCode={roomCode} players={players} />
       <RoomConfigPanel
         categories={selectedCategories}
         onCategoriesChange={handleCategoriesChange}
@@ -459,48 +470,19 @@ export default function RoomCreator({
         onMaxPlayersChange={setMaxPlayers}
         lateJoin={lateJoin}
         onLateJoinChange={setLateJoin}
-        players={players}
-        stageTop={
-          <RoomCode
-            roomCode={roomCode}
-            shareLink={shareLink}
-            copied={copied}
-            onCopy={handleCopyLink}
-            showLink={showLink}
-            action={
-              <SaveGameType
-                disabled={selectedCategories.length === 0}
-                onSave={(name) => {
-                  saveGameType({ name, ...currentGame() })
-                  toast.success(`Enregistrée : ${name}`)
-                }}
-              />
-            }
+        playerCount={players.length}
+        save={
+          <SaveGameType
+            disabled={selectedCategories.length === 0}
+            onSave={(name) => {
+              saveGameType({ name, ...currentGame() })
+              toast.success(`Enregistrée : ${name}`)
+            }}
           />
         }
       />
 
-      <div className={styles.columns}>
-        <RoomPlayersPanel
-          players={players}
-          playerName={playerName}
-          currentPlayerName={currentPlayerName}
-          onPlayerNameChange={setPlayerName}
-          onSetName={handleSetName}
-          roomCode={roomCode}
-          onRemovePlayer={setRemoving}
-          teams={teams}
-          soundNote={soundNote}
-        />
-
-        <div className={styles.side}>
-          {/* Venu de « Sur la télé » : la télé d'abord, le reste ensuite */}
-          {preset?.screen && <ScreenPairPanel roomCode={roomCode} defaultOpen />}
-          {inviteExtra?.(roomCode)}
-          <LobbyChat roomCode={roomCode} players={players} />
-          {!preset?.screen && <ScreenPairPanel roomCode={roomCode} />}
-        </div>
-      </div>
+      <ScreenPairPanel roomCode={roomCode} defaultOpen={preset?.screen} />
 
       <ConfirmDialog
         isOpen={removing !== null}

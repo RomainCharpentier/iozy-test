@@ -4,30 +4,8 @@
   gap: 1.25rem;
   width: 100%;
 
-  /* Au clavier, ce qui prend le focus ne reste pas sous « Lancer », fixé sur téléphone */
+  /* Au clavier, ce qui prend le focus ne reste pas sous la barre du bas */
   :where(button, input, select) {
-    scroll-margin-bottom: 9rem;
+    scroll-margin-bottom: 7rem;
   }
-
-  @media (max-width: 767px) {
-    padding-bottom: 4.5rem;
-  }
-}
-
-/* Sous la scène et les thèmes : les joueurs, puis le chat et la télé */
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-
-  @media (max-width: 860px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.side {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }

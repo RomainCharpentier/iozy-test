@@ -2,7 +2,6 @@ import * as Popover from '@radix-ui/react-popover'
 import { useState, type FormEvent } from 'react'
 import { Bookmark } from 'lucide-react'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import codeStyles from '@/pages/RoomCreatorPage/ui/RoomCode.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/SaveGameType.module.scss'
 
 /** Même borne que le serveur (`GAME_TYPE_NAME_MAX`) */
@@ -33,20 +32,19 @@ export default function SaveGameType({ disabled, onSave }: SaveGameTypeProps) {
       <Popover.Trigger asChild>
         <button
           type="button"
-          className={`${codeStyles.button} ${styles.trigger}`}
-          aria-label="Enregistrer"
-          title="Enregistrer"
+          className={`${ds.btn} ${ds.btnSecondary} ${styles.trigger}`}
           disabled={disabled}
           data-testid="save-game-type"
         >
           <Bookmark size={18} aria-hidden="true" />
+          Enregistrer cette partie
         </button>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
           className={styles.panel}
-          side="bottom"
-          align="end"
+          side="top"
+          align="start"
           sideOffset={6}
           collisionPadding={8}
           aria-label="Enregistrer ce type de partie"

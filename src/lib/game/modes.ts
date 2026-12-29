@@ -6,6 +6,8 @@ export type GameModeId = 'classic' | 'speed' | 'survival' | 'choices' | 'frenzy'
 export interface GameModeInfo {
   id: GameModeId
   name: string
+  /** Sa règle en quelques mots, sous son nom */
+  rule: string
   /** Décor peint de sa carte et de la scène */
   decor: string
   /** Le personnage qui le représente : avatar et tenue */
@@ -16,23 +18,38 @@ export const GAME_MODES: GameModeInfo[] = [
   {
     id: 'classic',
     name: 'Classique',
+    rule: 'Titre à écrire, 1 point',
     decor: 'violet',
     chibi: { avatar: 'groove', outfit: 'street' },
   },
-  { id: 'speed', name: 'Rapidité', decor: 'cyan', chibi: { avatar: 'pulsar', outfit: 'ninja' } },
+  {
+    id: 'speed',
+    name: 'Rapidité',
+    rule: 'Plus vite, plus de points',
+    decor: 'cyan',
+    chibi: { avatar: 'pulsar', outfit: 'ninja' },
+  },
   {
     id: 'survival',
     name: 'Survie',
+    rule: '3 vies, dernier debout',
     decor: 'aurore',
     chibi: { avatar: 'orbit-7', outfit: 'mecha' },
   },
   {
     id: 'choices',
     name: 'Quatre choix',
+    rule: '4 titres, 1 essai',
     decor: 'ambre',
     chibi: { avatar: 'miso', outfit: 'detective' },
   },
-  { id: 'frenzy', name: 'Folie', decor: 'rose', chibi: { avatar: 'riff', outfit: 'glam' } },
+  {
+    id: 'frenzy',
+    name: 'Folie',
+    rule: 'Vitesse, image, éclair',
+    decor: 'rose',
+    chibi: { avatar: 'riff', outfit: 'glam' },
+  },
 ]
 
 /** Le jeu que ces règles décrivent ; `rules` déjà passées par `rulesWithTeams` */
