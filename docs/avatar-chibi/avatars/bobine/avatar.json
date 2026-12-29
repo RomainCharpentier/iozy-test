@@ -118,17 +118,97 @@
     {
       "outfit": "realisatrice",
       "name": "Réalisatrice",
-      "scale": "sheet"
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              516,
+              524,
+              644,
+              628
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "pluie",
       "name": "Pluie",
-      "scale": "sheet"
+      "scale": "sheet",
+      "zones": {
+        "dominant": [
+          "#ec5380",
+          "#95365f",
+          "#f0627a",
+          "#dc5768",
+          "#b83e5c"
+        ]
+      },
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              516,
+              524,
+              644,
+              628
+            ]
+          ]
+        },
+        "neutral": {
+          "dominant": [
+            [
+              608,
+              880,
+              656,
+              1120
+            ],
+            [
+              652,
+              952,
+              676,
+              1120
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "tapis-rouge",
       "name": "Tapis rouge",
-      "scale": "sheet"
+      "scale": "sheet",
+      "zones": {
+        "dominant": [
+          "#ec5380",
+          "#95365f",
+          "#f0627a",
+          "#dc5768",
+          "#b83e5c"
+        ]
+      },
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              516,
+              524,
+              644,
+              628
+            ]
+          ]
+        },
+        "neutral": {
+          "dominant": [
+            [
+              632,
+              748,
+              656,
+              768
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "magique",

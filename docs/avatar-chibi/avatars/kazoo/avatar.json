@@ -136,5 +136,17 @@
       "name": "Combat",
       "scale": "sheet"
     }
-  ]
+  ],
+  "patches": {
+    "neutral": {
+      "dominant": [
+        [
+          408,
+          904,
+          448,
+          948
+        ]
+      ]
+    }
+  }
 }

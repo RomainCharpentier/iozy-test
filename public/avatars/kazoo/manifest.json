@@ -46,7 +46,7 @@
   "zones": {
     "dominant": {
       "map": "0.r",
-      "source": "#fcb74e",
+      "source": "#f9b54c",
       "keepValue": 0.35,
       "seeds": [
         "#f7b34b",
@@ -72,7 +72,7 @@
     },
     "hair": {
       "map": "1.r",
-      "source": "#b65e42",
+      "source": "#b05a44",
       "keepValue": 0.35,
       "seeds": [
         "#cb774d",
@@ -322,7 +322,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#fcb248",
+          "source": "#fcb147",
           "keepValue": 0.35,
           "seeds": [
             "#f7b34b",
@@ -348,7 +348,7 @@
         },
         "hair": {
           "map": "1.r",
-          "source": "#b4553e",
+          "source": "#b45440",
           "keepValue": 0.35,
           "seeds": [
             "#cb774d",
@@ -424,7 +424,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#fcb750",
+          "source": "#f7b34b",
           "keepValue": 0.35,
           "seeds": [
             "#f7b34b",
@@ -450,7 +450,7 @@
         },
         "hair": {
           "map": "1.r",
-          "source": "#c8583a",
+          "source": "#c35539",
           "keepValue": 0.35,
           "seeds": [
             "#cb774d",
@@ -526,7 +526,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#fcb231",
+          "source": "#f9b030",
           "keepValue": 0.35,
           "seeds": [
             "#f7b34b",
@@ -552,7 +552,7 @@
         },
         "hair": {
           "map": "1.r",
-          "source": "#b55034",
+          "source": "#b44e36",
           "keepValue": 0.35,
           "seeds": [
             "#cb774d",
@@ -628,7 +628,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#fdbc43",
+          "source": "#fdbb42",
           "keepValue": 0.35,
           "seeds": [
             "#f7b34b",
@@ -654,7 +654,7 @@
         },
         "hair": {
           "map": "1.r",
-          "source": "#c65e3c",
+          "source": "#c65d3e",
           "keepValue": 0.35,
           "seeds": [
             "#cb774d",

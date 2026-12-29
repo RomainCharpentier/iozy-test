@@ -129,12 +129,46 @@
     },
     {
       "outfit": "opera",
-      "name": "Opéra"
+      "name": "Opéra",
+      "patches": {
+        "neutral": {
+          "accent": [
+            [
+              392,
+              672,
+              504,
+              744
+            ]
+          ]
+        },
+        "sad": {
+          "accent": [
+            [
+              392,
+              700,
+              480,
+              760
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "sensei",
       "name": "Sensei",
       "scale": "sheet"
     }
-  ]
+  ],
+  "patches": {
+    "sad": {
+      "accent": [
+        [
+          496,
+          784,
+          608,
+          848
+        ]
+      ]
+    }
+  }
 }

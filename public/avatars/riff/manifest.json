@@ -320,7 +320,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#fb5389",
+          "source": "#fb5289",
           "keepValue": 0.35,
           "seeds": [
             "#f4578a",
@@ -420,7 +420,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#f9528c",
+          "source": "#f8528c",
           "keepValue": 0.35,
           "seeds": [
             "#f4578a",
@@ -520,7 +520,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#fc578e",
+          "source": "#fb578e",
           "keepValue": 0.35,
           "seeds": [
             "#f4578a",
@@ -631,7 +631,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fdc8a2",
+          "source": "#fdc8a3",
           "keepValue": 0.15,
           "seeds": [
             "#fcc8a1",

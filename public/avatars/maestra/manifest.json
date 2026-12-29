@@ -56,7 +56,7 @@
     },
     "skin": {
       "map": "0.g",
-      "source": "#f8b082",
+      "source": "#f9b183",
       "keepValue": 0.15,
       "seeds": [
         "#f8b17d",
@@ -76,7 +76,7 @@
     },
     "accent": {
       "map": "1.r",
-      "source": "#faad40",
+      "source": "#f5a93e",
       "keepValue": 0.4,
       "seeds": [
         "#fab33e",
@@ -330,7 +330,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fbb282",
+          "source": "#fbb283",
           "keepValue": 0.15,
           "seeds": [
             "#f8b17d",
@@ -350,7 +350,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#fdba56",
+          "source": "#fcb955",
           "keepValue": 0.4,
           "seeds": [
             "#fab33e",
@@ -430,7 +430,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fbb382",
+          "source": "#fcb483",
           "keepValue": 0.15,
           "seeds": [
             "#f8b17d",
@@ -450,7 +450,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#fbbe52",
+          "source": "#f5b84f",
           "keepValue": 0.4,
           "seeds": [
             "#fab33e",
@@ -530,7 +530,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#f2ad75",
+          "source": "#fcb280",
           "keepValue": 0.15,
           "seeds": [
             "#f8b17d",
@@ -550,7 +550,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#fab656",
+          "source": "#f0ab51",
           "keepValue": 0.4,
           "seeds": [
             "#fab33e",
@@ -630,7 +630,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fcae7b",
+          "source": "#fdaf7c",
           "keepValue": 0.15,
           "seeds": [
             "#f8b17d",
@@ -650,7 +650,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#fdac41",
+          "source": "#fcaa40",
           "keepValue": 0.4,
           "seeds": [
             "#fab33e",

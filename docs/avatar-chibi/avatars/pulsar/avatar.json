@@ -166,19 +166,79 @@
   "skins": [
     {
       "outfit": "hiver",
-      "name": "Hiver"
+      "name": "Hiver",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              524,
+              616,
+              624,
+              686
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "rock",
-      "name": "Rock"
+      "name": "Rock",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              524,
+              616,
+              624,
+              686
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "samourai",
-      "name": "Samouraï"
+      "name": "Samouraï",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              524,
+              616,
+              624,
+              686
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "ninja",
-      "name": "Ninja"
+      "name": "Ninja",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              524,
+              616,
+              624,
+              686
+            ]
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "patches": {
+    "happy": {
+      "skin": [
+        [
+          524,
+          616,
+          624,
+          686
+        ]
+      ]
+    }
+  }
 }

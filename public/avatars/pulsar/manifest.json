@@ -105,7 +105,7 @@
     },
     "accent": {
       "map": "1.r",
-      "source": "#d86495",
+      "source": "#da6596",
       "keepValue": 0.4,
       "seeds": [
         "#ed6b9e",
@@ -482,7 +482,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#fcd7c6",
+          "source": "#fcd7c7",
           "keepValue": 0.15,
           "seeds": [
             "#fbd6c7",
@@ -500,7 +500,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#ec5a83",
+          "source": "#ec5b85",
           "keepValue": 0.4,
           "seeds": [
             "#ed6b9e",
@@ -596,7 +596,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#e3658e",
+          "source": "#e2658e",
           "keepValue": 0.4,
           "seeds": [
             "#ed6b9e",

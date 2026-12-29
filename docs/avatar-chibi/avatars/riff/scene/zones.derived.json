@@ -23,28 +23,28 @@
   },
   "coverage": {
     "neutral": {
-      "dominant": 0.208,
-      "skin": 0.172,
+      "dominant": 0.213,
+      "skin": 0.166,
       "outfitMain": 0.29,
       "accent": 0.033,
       "light": 0.061,
-      "lineArt": 0.236
+      "lineArt": 0.237
     },
     "happy": {
-      "dominant": 0.202,
-      "skin": 0.189,
+      "dominant": 0.207,
+      "skin": 0.183,
       "outfitMain": 0.277,
       "accent": 0.04,
       "light": 0.061,
-      "lineArt": 0.231
+      "lineArt": 0.232
     },
     "sad": {
-      "dominant": 0.217,
-      "skin": 0.169,
+      "dominant": 0.222,
+      "skin": 0.163,
       "outfitMain": 0.287,
       "accent": 0.036,
       "light": 0.065,
-      "lineArt": 0.226
+      "lineArt": 0.227
     }
   }
 }

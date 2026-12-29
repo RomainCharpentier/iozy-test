@@ -2,7 +2,7 @@
   "zones": {
     "dominant": {
       "map": "0.r",
-      "source": "#fb5389"
+      "source": "#fb5289"
     },
     "skin": {
       "map": "0.g",
@@ -23,24 +23,24 @@
   },
   "coverage": {
     "neutral": {
-      "dominant": 0.243,
-      "skin": 0.131,
+      "dominant": 0.248,
+      "skin": 0.126,
       "outfitMain": 0.212,
       "accent": 0.052,
       "light": 0.121,
       "lineArt": 0.241
     },
     "happy": {
-      "dominant": 0.235,
-      "skin": 0.157,
+      "dominant": 0.241,
+      "skin": 0.151,
       "outfitMain": 0.213,
       "accent": 0.055,
       "light": 0.109,
       "lineArt": 0.231
     },
     "sad": {
-      "dominant": 0.244,
-      "skin": 0.13,
+      "dominant": 0.249,
+      "skin": 0.125,
       "outfitMain": 0.225,
       "accent": 0.049,
       "light": 0.121,

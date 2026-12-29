@@ -24,25 +24,25 @@
   "coverage": {
     "neutral": {
       "dominant": 0.424,
-      "skin": 0.083,
+      "skin": 0.082,
       "outfitMain": 0.123,
-      "accent": 0.095,
+      "accent": 0.097,
       "light": 0.074,
-      "lineArt": 0.201
+      "lineArt": 0.2
     },
     "happy": {
       "dominant": 0.41,
-      "skin": 0.096,
+      "skin": 0.1,
       "outfitMain": 0.127,
-      "accent": 0.102,
+      "accent": 0.098,
       "light": 0.067,
       "lineArt": 0.198
     },
     "sad": {
       "dominant": 0.429,
-      "skin": 0.08,
+      "skin": 0.078,
       "outfitMain": 0.119,
-      "accent": 0.099,
+      "accent": 0.101,
       "light": 0.073,
       "lineArt": 0.2
     }

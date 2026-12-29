@@ -14,7 +14,7 @@
     },
     "accent": {
       "map": "1.r",
-      "source": "#9985d1"
+      "source": "#9a86d2"
     }
   },
   "coverage": {
@@ -27,9 +27,9 @@
     },
     "happy": {
       "dominant": 0.157,
-      "skin": 0.454,
+      "skin": 0.453,
       "outfitMain": 0.181,
-      "accent": 0.031,
+      "accent": 0.032,
       "lineArt": 0.177
     },
     "sad": {

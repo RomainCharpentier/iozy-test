@@ -46,7 +46,7 @@
   "zones": {
     "dominant": {
       "map": "0.r",
-      "source": "#e24d7b",
+      "source": "#e14c7a",
       "keepValue": 0.35,
       "seeds": [
         "#ec5380",
@@ -55,7 +55,7 @@
     },
     "skin": {
       "map": "0.g",
-      "source": "#bb785b",
+      "source": "#bb795b",
       "keepValue": 0.15,
       "seeds": [
         "#bc7c60",
@@ -76,7 +76,7 @@
     },
     "accent": {
       "map": "1.r",
-      "source": "#f8c070",
+      "source": "#f3bb6a",
       "keepValue": 0.4,
       "seeds": [
         "#f8c06a"
@@ -316,7 +316,7 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#f05884",
+          "source": "#f05985",
           "keepValue": 0.35,
           "seeds": [
             "#ec5380",
@@ -325,7 +325,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#d38050",
+          "source": "#d3804f",
           "keepValue": 0.15,
           "seeds": [
             "#bc7c60",
@@ -346,7 +346,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#f7bd5b",
+          "source": "#f1b554",
           "keepValue": 0.4,
           "seeds": [
             "#f8c06a"
@@ -412,16 +412,19 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#f35e7b",
+          "source": "#f25e7b",
           "keepValue": 0.35,
           "seeds": [
             "#ec5380",
-            "#95365f"
+            "#95365f",
+            "#f0627a",
+            "#dc5768",
+            "#b83e5c"
           ]
         },
         "skin": {
           "map": "0.g",
-          "source": "#d78052",
+          "source": "#d68450",
           "keepValue": 0.15,
           "seeds": [
             "#bc7c60",
@@ -442,7 +445,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#fdbb46",
+          "source": "#fdba46",
           "keepValue": 0.4,
           "seeds": [
             "#f8c06a"
@@ -508,16 +511,19 @@
       "zones": {
         "dominant": {
           "map": "0.r",
-          "source": "#f0617a",
+          "source": "#ef627a",
           "keepValue": 0.35,
           "seeds": [
             "#ec5380",
-            "#95365f"
+            "#95365f",
+            "#f0627a",
+            "#dc5768",
+            "#b83e5c"
           ]
         },
         "skin": {
           "map": "0.g",
-          "source": "#d7834f",
+          "source": "#d6844e",
           "keepValue": 0.15,
           "seeds": [
             "#bc7c60",
@@ -538,7 +544,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#fac364",
+          "source": "#f6bf5c",
           "keepValue": 0.4,
           "seeds": [
             "#f8c06a"
@@ -613,7 +619,7 @@
         },
         "skin": {
           "map": "0.g",
-          "source": "#cb7961",
+          "source": "#cc7962",
           "keepValue": 0.15,
           "seeds": [
             "#bc7c60",
@@ -634,7 +640,7 @@
         },
         "accent": {
           "map": "1.r",
-          "source": "#fcbd57",
+          "source": "#fbbb56",
           "keepValue": 0.4,
           "seeds": [
             "#f8c06a"

@@ -2,11 +2,11 @@
   "zones": {
     "dominant": {
       "map": "0.r",
-      "source": "#f0617a"
+      "source": "#ef627a"
     },
     "skin": {
       "map": "0.g",
-      "source": "#d7834f"
+      "source": "#d6844e"
     },
     "outfitMain": {
       "map": "0.b",
@@ -14,7 +14,7 @@
     },
     "accent": {
       "map": "1.r",
-      "source": "#fac364"
+      "source": "#f6bf5c"
     },
     "light": {
       "map": "1.g",
@@ -23,26 +23,26 @@
   },
   "coverage": {
     "neutral": {
-      "dominant": 0.242,
-      "skin": 0.237,
+      "dominant": 0.288,
+      "skin": 0.176,
       "outfitMain": 0.224,
-      "accent": 0.05,
+      "accent": 0.064,
       "light": 0.064,
-      "lineArt": 0.183
+      "lineArt": 0.184
     },
     "happy": {
-      "dominant": 0.237,
-      "skin": 0.242,
+      "dominant": 0.287,
+      "skin": 0.179,
       "outfitMain": 0.235,
-      "accent": 0.047,
+      "accent": 0.061,
       "light": 0.059,
-      "lineArt": 0.18
+      "lineArt": 0.179
     },
     "sad": {
-      "dominant": 0.227,
-      "skin": 0.228,
+      "dominant": 0.279,
+      "skin": 0.16,
       "outfitMain": 0.267,
-      "accent": 0.048,
+      "accent": 0.064,
       "light": 0.057,
       "lineArt": 0.173
     }

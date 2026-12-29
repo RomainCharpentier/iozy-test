@@ -155,15 +155,125 @@
     },
     {
       "outfit": "plage",
-      "name": "Plage"
+      "name": "Plage",
+      "patches": {
+        "neutral": {
+          "dominant": [
+            [
+              680,
+              382
+            ],
+            [
+              256,
+              520
+            ]
+          ]
+        },
+        "happy": {
+          "dominant": [
+            [
+              688,
+              382
+            ],
+            [
+              266,
+              516
+            ]
+          ]
+        },
+        "sad": {
+          "dominant": [
+            [
+              296,
+              496
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "smoking",
-      "name": "Smoking"
+      "name": "Smoking",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              360,
+              644,
+              434,
+              804
+            ],
+            [
+              428,
+              690,
+              450,
+              760
+            ],
+            [
+              630,
+              644,
+              724,
+              804
+            ]
+          ]
+        }
+      }
     },
     {
       "outfit": "pirate",
-      "name": "Pirate"
+      "name": "Pirate",
+      "patches": {
+        "neutral": {
+          "dominant": [
+            [
+              670,
+              366
+            ],
+            [
+              238,
+              540
+            ]
+          ]
+        },
+        "happy": {
+          "dominant": [
+            [
+              650,
+              338
+            ],
+            [
+              262,
+              524
+            ]
+          ]
+        },
+        "sad": {
+          "dominant": [
+            [
+              298,
+              422
+            ]
+          ]
+        }
+      }
     }
-  ]
+  ],
+  "patches": {
+    "neutral": {
+      "dominant": [
+        [
+          240,
+          534
+        ]
+      ]
+    },
+    "happy": {
+      "dominant": [
+        [
+          244,
+          534
+        ]
+      ]
+    }
+  }
 }

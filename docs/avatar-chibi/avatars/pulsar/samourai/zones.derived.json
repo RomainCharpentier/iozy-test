@@ -14,7 +14,7 @@
     },
     "accent": {
       "map": "1.r",
-      "source": "#e3658e"
+      "source": "#e2658e"
     },
     "light": {
       "map": "1.g",
@@ -24,25 +24,25 @@
   "coverage": {
     "neutral": {
       "dominant": 0.238,
-      "skin": 0.097,
+      "skin": 0.096,
       "outfitMain": 0.348,
-      "accent": 0.082,
+      "accent": 0.084,
       "light": 0.042,
-      "lineArt": 0.193
+      "lineArt": 0.192
     },
     "happy": {
       "dominant": 0.231,
-      "skin": 0.107,
+      "skin": 0.111,
       "outfitMain": 0.35,
-      "accent": 0.084,
+      "accent": 0.08,
       "light": 0.04,
       "lineArt": 0.188
     },
     "sad": {
       "dominant": 0.253,
-      "skin": 0.096,
+      "skin": 0.095,
       "outfitMain": 0.34,
-      "accent": 0.079,
+      "accent": 0.08,
       "light": 0.042,
       "lineArt": 0.19
     }
