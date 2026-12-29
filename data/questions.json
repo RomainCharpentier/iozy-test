@@ -15014,6 +15014,521 @@
         "Années 2010"
       ],
       "loudness": 0.3
+    },
+    {
+      "id": "5574b79c-3d13-4be5-aa51-f7cf73a84b6b",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XvziPPpryv0",
+      "answer": "Tony Hawk's Pro Skater",
+      "aliases": [
+        "Tony Hawk",
+        "Tony Hawk Pro Skater",
+        "THPS"
+      ],
+      "hint": "Skateboard",
+      "duration": 187,
+      "still": true,
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 4.8
+    },
+    {
+      "id": "b65c9c46-57e7-4dc5-86da-b133f392feea",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=sihC5l_gIak",
+      "answer": "Kingdom Hearts",
+      "aliases": [
+        "Kingdom Hearts II"
+      ],
+      "hint": "Une clé géante et des héros de contes",
+      "duration": 259,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -2.4
+    },
+    {
+      "id": "1785d0c9-3356-43eb-af4c-771a8928e519",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FMS7d0fAcLA",
+      "answer": "Dofus",
+      "hint": "Œufs de dragon",
+      "duration": 187,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.5
+    },
+    {
+      "id": "71f0d922-6570-4419-aa82-f1e778d588a8",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wPDBmAaiGEE",
+      "answer": "Plants vs. Zombies",
+      "aliases": [
+        "Plantes contre Zombies",
+        "Plants vs Zombies",
+        "PVZ"
+      ],
+      "hint": "Tournesols à défendre",
+      "duration": 107,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.8
+    },
+    {
+      "id": "91894c00-f5ed-4dab-8d96-7766d1247134",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JhKyKEDxo8Q",
+      "answer": "Geometry Dash",
+      "aliases": [
+        "GD"
+      ],
+      "hint": "Un cube qui saute en rythme",
+      "duration": 198,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.4
+    },
+    {
+      "id": "42298c29-b8da-4c33-8996-61a5f22813b6",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jb1SkDjaXk8",
+      "answer": "Life is Strange",
+      "hint": "Max remonte le temps",
+      "duration": 210,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 4
+    },
+    {
+      "id": "544c6f71-29c1-49f1-ab4c-27728790aefd",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oAal02DW3kc",
+      "answer": "Splatoon",
+      "hint": "Calamars et peinture",
+      "duration": 121,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -10.4
+    },
+    {
+      "id": "86b7df95-9dca-448f-9206-7e30af68dc2c",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VKQOjBOhdCM",
+      "answer": "Detroit: Become Human",
+      "aliases": [
+        "Detroit",
+        "Detroit Become Human"
+      ],
+      "hint": "Androïdes en révolte",
+      "duration": 416,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2
+    },
+    {
+      "id": "0d81a92c-c58b-496b-8418-b3933bea6705",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Xq0joZ24D9Y",
+      "answer": "Apex Legends",
+      "aliases": [
+        "Apex"
+      ],
+      "hint": "Battle royale en escouade de trois",
+      "duration": 160,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0.9
+    },
+    {
+      "id": "93af97d7-57c7-4f75-a158-66f4d234f77e",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=h7MYJghRWt0",
+      "answer": "Valorant",
+      "hint": "Agents et tir tactique",
+      "duration": 218,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "88af56c2-fb5a-412a-981b-fb7fb89a7b8a",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_Q7J97WD3Gg",
+      "answer": "Friday Night Funkin'",
+      "aliases": [
+        "FNF",
+        "Friday Night Funkin"
+      ],
+      "hint": "Batailles de rap en rythme",
+      "duration": 89,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 3.2
+    },
+    {
+      "id": "c7057d81-9fd5-480a-93ae-82e26842b824",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uoqWH32i1wg",
+      "answer": "Ghost of Tsushima",
+      "hint": "Samouraï contre Mongols",
+      "duration": 214,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 1.8
+    },
+    {
+      "id": "3e00e628-11b3-4a4b-a37d-79b0e54a824c",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qoP9hzEVEa0",
+      "answer": "Stray",
+      "hint": "Un chat roux chez les robots",
+      "duration": 223,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -2.7
+    },
+    {
+      "id": "f4533542-97b6-47da-9828-be56d8a662ff",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NAesuW6qZU8",
+      "answer": "Hogwarts Legacy",
+      "aliases": [
+        "Hogwarts Legacy : L'Héritage de Poudlard",
+        "L'Héritage de Poudlard"
+      ],
+      "hint": "École de sorciers au XIXe siècle",
+      "duration": 310,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": -4.3
+    },
+    {
+      "id": "03c67ad9-af89-4fa5-b99c-e95cbf39bca2",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gGsxSCLLg_c",
+      "answer": "Helldivers 2",
+      "aliases": [
+        "Helldivers"
+      ],
+      "hint": "Démocratie contre insectes",
+      "duration": 222,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 2.6
+    },
+    {
+      "id": "fa96597a-7d96-4071-9ed6-f606efe8802a",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cgStK-WTICE",
+      "answer": "Astro Bot",
+      "aliases": [
+        "Astrobot",
+        "Astro's Playroom"
+      ],
+      "hint": "Petit robot de PlayStation",
+      "duration": 163,
+      "still": true,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 1
+    },
+    {
+      "id": "dc7efc98-06d1-448f-b65a-3e38c9527d4c",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LpNVf8sczqU",
+      "answer": "Clair Obscur: Expedition 33",
+      "aliases": [
+        "Clair Obscur",
+        "Expedition 33"
+      ],
+      "hint": "Une Peintresse et un nombre maudit",
+      "duration": 222,
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 1.7
+    },
+    {
+      "id": "b7c3bdaf-f400-42fb-8804-d53f9e53884e",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ibaze-ZF3Vk",
+      "answer": "GTA V",
+      "aliases": [
+        "GTA 5",
+        "Grand Theft Auto V",
+        "GTA"
+      ],
+      "hint": "Trois braqueurs en Californie",
+      "duration": 154,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 3.6
+    },
+    {
+      "id": "52d04ef4-4e1b-4cae-b2b0-a9fe552e01cd",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=93TW692tQb8",
+      "answer": "GTA IV",
+      "aliases": [
+        "GTA 4",
+        "Grand Theft Auto IV",
+        "GTA"
+      ],
+      "hint": "Niko Bellic",
+      "duration": 172,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "0141e5e9-6062-4517-b840-1918a2f6fd1d",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=L0AykH20X3Q",
+      "answer": "Red Dead Redemption 2",
+      "aliases": [
+        "RDR2",
+        "Red Dead Redemption",
+        "Red Dead 2"
+      ],
+      "hint": "Arthur Morgan",
+      "duration": 234,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -1.7
+    },
+    {
+      "id": "462a8a2a-a8f6-4667-aeac-7b681683a306",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=t2seVncZMH4",
+      "answer": "Five Nights at Freddy's",
+      "aliases": [
+        "FNAF",
+        "Freddy"
+      ],
+      "hint": "Gardien de nuit et peluches mécaniques",
+      "duration": 68,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -9.8
+    },
+    {
+      "id": "902f0342-3ed5-4113-8519-f89f922ff9ab",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nc2yOLMCOhs",
+      "answer": "Dead by Daylight",
+      "aliases": [
+        "DBD"
+      ],
+      "hint": "Un tueur contre quatre survivants",
+      "duration": 241,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.9
+    },
+    {
+      "id": "c23766f5-768b-4248-a210-5e6ea701d9a8",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KhAOYTCFzDo",
+      "answer": "Far Cry 3",
+      "aliases": [
+        "Far Cry"
+      ],
+      "hint": "Une île de pirates",
+      "duration": 220,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "50586d7a-c8a0-4da7-ae6e-1fb9cad9feed",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vzR-mvlf15g",
+      "answer": "Sea of Thieves",
+      "hint": "Équipage de pirates en ligne",
+      "duration": 126,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0
+    },
+    {
+      "id": "a0f44a1b-a602-4e3c-acfb-34e414f7d453",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NjydLxYSx6w",
+      "answer": "Super Mario Odyssey",
+      "aliases": [
+        "Mario Odyssey",
+        "Super Mario",
+        "Mario"
+      ],
+      "hint": "Une casquette vivante autour du monde",
+      "duration": 30,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -9.1
+    },
+    {
+      "id": "21418884-73db-4b17-8246-40be579e807a",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vumJiWdxQSs",
+      "answer": "Zelda : Breath of the Wild",
+      "aliases": [
+        "Breath of the Wild",
+        "The Legend of Zelda: Breath of the Wild",
+        "Zelda",
+        "The Legend of Zelda",
+        "BOTW"
+      ],
+      "hint": "Un héros se réveille après cent ans",
+      "duration": 230,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.1
+    },
+    {
+      "id": "e51bd2a2-34c9-49ad-9c6c-2099f88e30df",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UNREuwdJCw0",
+      "answer": "Assassin's Creed IV: Black Flag",
+      "aliases": [
+        "Assassin's Creed",
+        "Assassin's Creed 4",
+        "Black Flag",
+        "Assassin's Creed Black Flag"
+      ],
+      "hint": "Edward Kenway, pirate des Caraïbes",
+      "duration": 135,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 1.7
+    },
+    {
+      "id": "1765f375-1efc-428d-a5c6-74613bded2d6",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=McDARzZIw_I",
+      "answer": "Rainbow Six Siege",
+      "aliases": [
+        "Rainbow Six",
+        "R6",
+        "Siege",
+        "Tom Clancy's Rainbow Six Siege"
+      ],
+      "hint": "Cinq contre cinq, on barricade ou on défonce",
+      "duration": 177,
+      "still": true,
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 3.6
+    },
+    {
+      "id": "eca4bd74-2648-4a6e-a09b-992ade84ebd2",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=elZukfP_R8w",
+      "answer": "Call of Duty: Modern Warfare 2",
+      "aliases": [
+        "Call of Duty",
+        "Modern Warfare 2",
+        "MW2",
+        "COD",
+        "Modern Warfare"
+      ],
+      "hint": "Soap, Price et Ghost",
+      "duration": 205,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 1.9
+    },
+    {
+      "id": "b4795b74-be63-4d18-b7f0-cc24db4c6a18",
+      "category": "jeux",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bXQLPZ8nHfI",
+      "answer": "World of Warcraft",
+      "aliases": [
+        "WoW",
+        "Warcraft"
+      ],
+      "hint": "Horde ou Alliance",
+      "duration": 161,
+      "still": true,
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 3.8
     }
   ],
   "animes": [
