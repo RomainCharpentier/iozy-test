@@ -315,6 +315,7 @@ export default function RoomConfigPanel({
                 aria-checked={m.id === mode.id}
                 tabIndex={m.id === mode.id ? 0 : -1}
                 className={styles.mode}
+                data-theme="dark"
                 data-testid={`mode-${m.id}`}
                 onClick={() => {
                   if (m.id === mode.id) return
