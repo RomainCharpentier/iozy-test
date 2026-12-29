@@ -162,6 +162,16 @@ export const RARITY = {
   'palette:aura:gothique': 'legendaire',
   'palette:aura:abysses': 'mythique',
   'palette:aura:platine': 'legendaire',
+  'palette:roc:corail': 'commune',
+  'palette:roc:cerise': 'commune',
+  'palette:roc:menthe': 'rare',
+  'palette:roc:minuit': 'rare',
+  'palette:roc:jardin': 'rare',
+  'palette:roc:hiver': 'rare',
+  'palette:roc:or': 'legendaire',
+  'palette:roc:gladiateur': 'legendaire',
+  'palette:roc:geode': 'mythique',
+  'palette:roc:platine': 'legendaire',
 };
 /** À tout le monde dès le départ : « aucun », le Club et la palette dessinée de chaque avatar */
 export const STARTERS = new Set([

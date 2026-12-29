@@ -106,6 +106,15 @@ export const CHARACTER_BRIEFS: Record<string, CharacterBrief> = {
     accessories: 'a small navy hand microphone with a violet band',
     colours: 'dominant pink #FF5C9A, accent violet #A993FF',
   },
+  roc: {
+    name: 'Roc',
+    pronoun: 'his',
+    face: 'gentle stone golem, smooth slate-blue stone head sunk between the shoulders, no nose, large dark eyes',
+    hair: 'no hair: a two-leaf mint sprout growing on top of the head (drooping in the sad pose), a cluster of pointed cyan crystals on the shoulder at the LEFT side of the image',
+    body: 'very wide and massive, made of big smooth slate-blue stones, huge forearms, short legs, mint moss on the shoulders and forearms, a little shorter than the others',
+    accessories: 'none, both hands stay empty',
+    colours: 'dominant cyan #4FD8E8, accent mint #8FE388, slate-blue stone',
+  },
 }
 
 export interface SkinPromptInput {

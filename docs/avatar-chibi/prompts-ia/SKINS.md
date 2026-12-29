@@ -79,12 +79,12 @@ images d'un skin existant). Les scripts Python restent pour les skins livrés av
 
 Chromas, les mêmes pour tous : Corail et Cerise communes, Menthe et Minuit rares (lueur), Or et Platine légendaires.
 
-| Rareté | Ce que c'est | Pulsar | Groove | Orbit-7 | Bobine | Kazoo | Miso | Riff | Maestra | Diva | Aura |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| commune | un détail change | Lecture | Capuche | Nœud papillon | Lunettes | Bonnet | Écharpe | Bandana | Ruban | | |
-| rare | une tenue de tous les jours, ou une seule pièce forte | Électro, Hiver, Rock | Plage | Hiver, Comète | Réalisatrice, Pluie | Jazz, Kiosque | Pyjama, Tournoi | Cuir, Garage | Répétition, Plein air | Loge, Voyage | Pyjama, Ville |
-| légendaire | un costume complet | Samouraï, Astronaute | Smoking, Chevalier | Pilote, Roi | Tapis rouge, Vampire | Tambour-major, Mousquetaire | Détective, Pharaon | Gakuran, Squelette | Sensei, Alchimiste | Super-héroïne | Gothique |
-| mythique | un seul par personnage : toute la silhouette change | Ninja | Pirate | Mécha | Magique | Combat | Mage | Glam | Opéra | Phénix | Abysses |
+| Rareté | Ce que c'est | Pulsar | Groove | Orbit-7 | Bobine | Kazoo | Miso | Riff | Maestra | Diva | Aura | Roc |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| commune | un détail change | Lecture | Capuche | Nœud papillon | Lunettes | Bonnet | Écharpe | Bandana | Ruban | | | |
+| rare | une tenue de tous les jours, ou une seule pièce forte | Électro, Hiver, Rock | Plage | Hiver, Comète | Réalisatrice, Pluie | Jazz, Kiosque | Pyjama, Tournoi | Cuir, Garage | Répétition, Plein air | Loge, Voyage | Pyjama, Ville | Jardin, Hiver |
+| légendaire | un costume complet | Samouraï, Astronaute | Smoking, Chevalier | Pilote, Roi | Tapis rouge, Vampire | Tambour-major, Mousquetaire | Détective, Pharaon | Gakuran, Squelette | Sensei, Alchimiste | Super-héroïne | Gothique | Gladiateur |
+| mythique | un seul par personnage : toute la silhouette change | Ninja | Pirate | Mécha | Magique | Combat | Mage | Glam | Opéra | Phénix | Abysses | Géode |
 
 Dans `avatar.json` (et `CHIBI_AVATARS` côté serveur), les palettes gardent leur ordre d'arrivée ;
 le Profil et l'atelier rangent les skins par rareté.
@@ -571,12 +571,13 @@ regarder les sept couleurs (`patches` à revoir : bouche de Bobine Ciné).
 
 ## Agrandir la collection (2026-12-29)
 
-Deux personnages, Diva et Aura (`avatars/<id>/source/PROMPTS.txt`), et 21 planches de skins, une
+Trois personnages, Diva, Aura et Roc (`avatars/<id>/source/PROMPTS.txt`), et 25 planches de skins, une
 conversation ChatGPT par planche : la planche d'origine jointe, le prompt fait par `buildSkinPrompt`
 (`src/lib/avatar/skinPrompt.ts`) avec la tenue ci-dessous. Toutes en `"scale": "sheet"`, sauf Aura
 Abysses. Bobine Lunettes n'a pas de planche : des lunettes carrées posées par le moteur (`accessory`,
 `eyes`). La langue est presque toujours de la teinte de l'accent : une boîte `skin` dans `patches`
-pour la pose contente. Pour Aura, des tenues amples et couvrantes.
+pour la pose contente. Pour Aura, des tenues amples et couvrantes. Roc ne
+tient rien : la pierre reste dans la zone `skin`, une couleur ne change que ses cristaux et sa mousse.
 
 ### Diva · Loge (`loge`, rare)
 
@@ -753,3 +754,44 @@ basses dans la pose triste.
 > keeps her big round amber glasses on her nose, and a pair of round brass-amber workshop goggles
 > is pushed up in the front of her white hair, which keeps its exact shape and size. Instead of
 > the baton she holds a small round-bottom flask with amber liquid, no smoke, no bubbles, no glow.
+
+### Roc · Jardin (`jardin`, rare)
+
+> a gardener outfit: a big off-white work apron with two straps, two buttons and one navy pocket,
+> tied behind his back, and a wide off-white straw hat with a cyan ribbon worn on his head; his
+> mint two-leaf sprout grows out through the top of the hat, fully visible. The cyan crystals and
+> the moss stay. Leave plain grey between the three figures: no figure gets wider than in the
+> attached image. Hands empty in all three poses.
+
+### Roc · Hiver (`hiver`, rare)
+
+> a winter outfit: a very big chunky knitted mint scarf wrapped around his neck, one end hanging
+> on his chest, thick off-white snow lying on his shoulders, on top of his head around the sprout
+> and on his feet instead of the moss patches, and the pointed cyan crystals become long clear
+> cyan icicles standing at the same place with the same outline. The belly stone stays visible.
+> Leave plain grey between the three figures: no figure gets wider than in the attached image.
+> Hands empty in all three poses.
+
+### Roc · Gladiateur (`gladiateur`, légendaire)
+
+> a GLADIATOR costume: an open-faced navy helmet with a tall cyan brush crest running from front
+> to back, his face fully visible and his sprout coming out at the front of the crest; one large
+> off-white layered shoulder guard on the shoulder at the RIGHT side of the image, held by a navy
+> strap across the chest; a very wide navy belt with a round plain cyan buckle; a short skirt of
+> thick off-white leather strips with navy studs; navy wrist guards; navy sandals with straps.
+> The crystals stay on the other shoulder. No weapon, no shield. Leave plain grey between the
+> three figures: no figure gets wider than in the attached image. Hands empty in all three poses.
+
+### Roc · Géode (`geode`, mythique)
+
+> a LIVING GEODE that changes the whole silhouette: his round belly stone has opened like a split
+> geode, a big oval hollow with a thick off-white rim, filled with simple large faceted cyan
+> crystals, painted flat with no glow; a crown of seven tall pointed cyan crystals grows around
+> the back of his head, the mint sprout still in front of it on top of the head; huge clusters of
+> big cyan crystals replace the moss on BOTH shoulders; smaller cyan crystals along his forearms;
+> feet edged with small mint crystals. His face and the slate-blue stone of his head, arms and
+> legs stay the same. Leave plain grey between the three figures: no figure gets wider than in
+> the attached image. Hands empty in all three poses.
+
+Deux retouches ensuite, planche jointe : Jardin, les boutons marron passent en marine ; Gladiateur,
+l'épaulière et la sangle de la pose contente du même côté que les autres, le métal gris en blanc cassé.

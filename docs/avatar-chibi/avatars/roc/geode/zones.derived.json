@@ -1,0 +1,36 @@
+{
+  "zones": {
+    "dominant": {
+      "map": "0.r",
+      "source": "#37d4dd"
+    },
+    "skin": {
+      "map": "0.g",
+      "source": "#7475a3"
+    },
+    "accent": {
+      "map": "0.b",
+      "source": "#94e276"
+    }
+  },
+  "coverage": {
+    "neutral": {
+      "dominant": 0.327,
+      "skin": 0.454,
+      "accent": 0.029,
+      "lineArt": 0.19
+    },
+    "happy": {
+      "dominant": 0.279,
+      "skin": 0.499,
+      "accent": 0.03,
+      "lineArt": 0.192
+    },
+    "sad": {
+      "dominant": 0.331,
+      "skin": 0.462,
+      "accent": 0.027,
+      "lineArt": 0.18
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "name": "Roc",
+  "universe": "Montagne",
+  "outfit": "pierre",
+  "outfitName": "Pierre",
+  "height": 1150,
+  "zones": {
+    "dominant": [
+      "#4fe0ee",
+      "#38bcd2",
+      "#7ef0fa"
+    ],
+    "skin": [
+      "#6b6fa3",
+      "#8c8cc4",
+      "#4c5080",
+      "#ffffff",
+      "#f0665e"
+    ],
+    "accent": [
+      "#a2e873",
+      "#7fc65a"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "values": {
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
+      "id": "cerise",
+      "name": "Cerise",
+      "values": {
+        "dominant": "#e5384f",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
+      "id": "menthe",
+      "name": "Menthe",
+      "values": {
+        "dominant": "#8fe388",
+        "accent": "#a993ff"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "minuit",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "jardin",
+      "name": "Jardin",
+      "outfit": "jardin",
+      "values": {}
+    },
+    {
+      "id": "hiver",
+      "name": "Hiver",
+      "outfit": "hiver",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "gladiateur",
+      "name": "Gladiateur",
+      "outfit": "gladiateur",
+      "values": {}
+    },
+    {
+      "id": "geode",
+      "name": "Géode",
+      "outfit": "geode",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "jardin",
+      "name": "Jardin",
+      "scale": "sheet",
+      "zones": {
+        "skin": [
+          "#6b6fa3",
+          "#8c8cc4",
+          "#4c5080",
+          "#ffffff",
+          "#f0665e",
+          "#fde3c2",
+          "#e2c8a5"
+        ],
+        "dominant": [
+          "#4bbcdc",
+          "#38bcd2",
+          "#7ef0fa"
+        ]
+      }
+    },
+    {
+      "outfit": "hiver",
+      "name": "Hiver",
+      "scale": "sheet"
+    },
+    {
+      "outfit": "gladiateur",
+      "name": "Gladiateur",
+      "scale": "sheet",
+      "zones": {
+        "skin": [
+          "#6b6fa3",
+          "#8c8cc4",
+          "#4c5080",
+          "#ffffff",
+          "#f0665e",
+          "#f0e8d6",
+          "#cfc4b4",
+          "#232b5c"
+        ]
+      }
+    },
+    {
+      "outfit": "geode",
+      "name": "Géode",
+      "scale": "sheet",
+      "zones": {
+        "skin": [
+          "#6b6fa3",
+          "#8c8cc4",
+          "#4c5080",
+          "#ffffff",
+          "#f0665e",
+          "#ebe5da"
+        ],
+        "dominant": [
+          "#4fe0ee",
+          "#38bcd2",
+          "#7ef0fa",
+          "#17679a"
+        ]
+      }
+    }
+  ]
+}

@@ -211,8 +211,10 @@ button.seat {
   max-width: calc(100% - 3.4em);
   display: grid;
   justify-items: end;
-  // Lisible sur une manche ou une oreille claire du personnage
+  // Lisible sur une manche claire ou un personnage large (Roc) : trois couches serrées, qui s'ajoutent
   text-shadow:
+    0 0 0.15em var(--iozy-surface),
+    0 0 0.2em var(--iozy-surface),
     0 0 0.2em var(--iozy-surface),
     0 0 0.35em var(--iozy-surface),
     0 0 0.5em var(--iozy-surface);

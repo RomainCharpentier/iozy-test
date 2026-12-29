@@ -12,7 +12,8 @@
       "riff",
       "maestra",
       "diva",
-      "aura"
+      "aura",
+      "roc"
     ]
   },
   "avatars": [
@@ -74,6 +75,12 @@
       "id": "aura",
       "version": "0.1.0",
       "path": "aura/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "roc",
+      "version": "0.1.0",
+      "path": "roc/manifest.json",
       "status": "test-assets"
     }
   ]

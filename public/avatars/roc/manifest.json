@@ -1,0 +1,591 @@
+{
+  "schema": "iozytest.avatar/4",
+  "id": "roc",
+  "version": "0.1.0",
+  "status": "test-assets",
+  "meta": {
+    "name": {
+      "fr": "Roc"
+    },
+    "universe": "Montagne",
+    "createdAt": "2026-12-29"
+  },
+  "unlock": {
+    "type": "starter"
+  },
+  "rendering": {
+    "canvas": {
+      "width": 512,
+      "height": 768
+    },
+    "sources": [
+      512
+    ],
+    "framing": {
+      "full": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "head": [
+        107,
+        160,
+        256,
+        256
+      ]
+    },
+    "anchor": {
+      "feet": [
+        256,
+        745
+      ],
+      "eyes": {}
+    }
+  },
+  "zones": {
+    "dominant": {
+      "map": "0.r",
+      "source": "#4fdeeb",
+      "keepValue": 0.35,
+      "seeds": [
+        "#4fe0ee",
+        "#38bcd2",
+        "#7ef0fa"
+      ]
+    },
+    "skin": {
+      "map": "0.g",
+      "source": "#6f72a4",
+      "keepValue": 0.15,
+      "seeds": [
+        "#6b6fa3",
+        "#8c8cc4",
+        "#4c5080",
+        "#ffffff",
+        "#f0665e"
+      ]
+    },
+    "accent": {
+      "map": "0.b",
+      "source": "#9be270",
+      "keepValue": 0.4,
+      "seeds": [
+        "#a2e873",
+        "#7fc65a"
+      ]
+    }
+  },
+  "identity": {},
+  "outfits": [
+    {
+      "id": "pierre",
+      "name": {
+        "fr": "Pierre"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "starter"
+      },
+      "frames": {
+        "neutral": {
+          "base": "pierre/neutral.webp",
+          "zones": [
+            "pierre/neutral-zones-a.webp"
+          ]
+        },
+        "happy": {
+          "base": "pierre/happy.webp",
+          "zones": [
+            "pierre/happy-zones-a.webp"
+          ]
+        },
+        "sad": {
+          "base": "pierre/sad.webp",
+          "zones": [
+            "pierre/sad-zones-a.webp"
+          ]
+        }
+      },
+      "palettes": [
+        {
+          "id": "origin",
+          "name": {
+            "fr": "Origine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {}
+        },
+        {
+          "id": "corail",
+          "name": {
+            "fr": "Corail"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff8f70",
+            "accent": "#4fd8e8"
+          }
+        },
+        {
+          "id": "cerise",
+          "name": {
+            "fr": "Cerise"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#e5384f",
+            "accent": "#ffcf5c"
+          }
+        },
+        {
+          "id": "menthe",
+          "name": {
+            "fr": "Menthe"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#8fe388",
+            "accent": "#a993ff"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "minuit",
+          "name": {
+            "fr": "Minuit"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "jardin",
+          "name": {
+            "fr": "Jardin"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "jardin"
+        },
+        {
+          "id": "hiver",
+          "name": {
+            "fr": "Hiver"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "hiver"
+        },
+        {
+          "id": "or",
+          "name": {
+            "fr": "Or"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#f5bf35",
+            "accent": "#b06d12"
+          },
+          "finish": "gold"
+        },
+        {
+          "id": "gladiateur",
+          "name": {
+            "fr": "Gladiateur"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "gladiateur"
+        },
+        {
+          "id": "geode",
+          "name": {
+            "fr": "Géode"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {},
+          "outfit": "geode"
+        },
+        {
+          "id": "platine",
+          "name": {
+            "fr": "Platine"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#e8edf6",
+            "accent": "#b8a8ff"
+          },
+          "finish": "platinum"
+        }
+      ]
+    },
+    {
+      "id": "jardin",
+      "name": {
+        "fr": "Jardin"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "jardin/neutral.webp",
+          "zones": [
+            "jardin/neutral-zones-a.webp"
+          ]
+        },
+        "happy": {
+          "base": "jardin/happy.webp",
+          "zones": [
+            "jardin/happy-zones-a.webp"
+          ]
+        },
+        "sad": {
+          "base": "jardin/sad.webp",
+          "zones": [
+            "jardin/sad-zones-a.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#53d9eb",
+          "keepValue": 0.35,
+          "seeds": [
+            "#4bbcdc",
+            "#38bcd2",
+            "#7ef0fa"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#6c72a6",
+          "keepValue": 0.15,
+          "seeds": [
+            "#6b6fa3",
+            "#8c8cc4",
+            "#4c5080",
+            "#ffffff",
+            "#f0665e",
+            "#fde3c2",
+            "#e2c8a5"
+          ]
+        },
+        "accent": {
+          "map": "0.b",
+          "source": "#a1e573",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a2e873",
+            "#7fc65a"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          114,
+          156,
+          258,
+          258
+        ]
+      }
+    },
+    {
+      "id": "hiver",
+      "name": {
+        "fr": "Hiver"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "hiver/neutral.webp",
+          "zones": [
+            "hiver/neutral-zones-a.webp"
+          ]
+        },
+        "happy": {
+          "base": "hiver/happy.webp",
+          "zones": [
+            "hiver/happy-zones-a.webp"
+          ]
+        },
+        "sad": {
+          "base": "hiver/sad.webp",
+          "zones": [
+            "hiver/sad-zones-a.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#70e3ef",
+          "keepValue": 0.35,
+          "seeds": [
+            "#4fe0ee",
+            "#38bcd2",
+            "#7ef0fa"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#6c6f9f",
+          "keepValue": 0.15,
+          "seeds": [
+            "#6b6fa3",
+            "#8c8cc4",
+            "#4c5080",
+            "#ffffff",
+            "#f0665e"
+          ]
+        },
+        "accent": {
+          "map": "0.b",
+          "source": "#98e674",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a2e873",
+            "#7fc65a"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          107,
+          151,
+          260,
+          260
+        ]
+      }
+    },
+    {
+      "id": "gladiateur",
+      "name": {
+        "fr": "Gladiateur"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "gladiateur/neutral.webp",
+          "zones": [
+            "gladiateur/neutral-zones-a.webp"
+          ]
+        },
+        "happy": {
+          "base": "gladiateur/happy.webp",
+          "zones": [
+            "gladiateur/happy-zones-a.webp"
+          ]
+        },
+        "sad": {
+          "base": "gladiateur/sad.webp",
+          "zones": [
+            "gladiateur/sad-zones-a.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#29dbed",
+          "keepValue": 0.35,
+          "seeds": [
+            "#4fe0ee",
+            "#38bcd2",
+            "#7ef0fa"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#6f74a9",
+          "keepValue": 0.15,
+          "seeds": [
+            "#6b6fa3",
+            "#8c8cc4",
+            "#4c5080",
+            "#ffffff",
+            "#f0665e",
+            "#f0e8d6",
+            "#cfc4b4",
+            "#232b5c"
+          ]
+        },
+        "accent": {
+          "map": "0.b",
+          "source": "#9ce461",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a2e873",
+            "#7fc65a"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          78,
+          88,
+          287,
+          287
+        ]
+      }
+    },
+    {
+      "id": "geode",
+      "name": {
+        "fr": "Géode"
+      },
+      "rarity": "standard",
+      "unlock": {
+        "type": "skin"
+      },
+      "frames": {
+        "neutral": {
+          "base": "geode/neutral.webp",
+          "zones": [
+            "geode/neutral-zones-a.webp"
+          ]
+        },
+        "happy": {
+          "base": "geode/happy.webp",
+          "zones": [
+            "geode/happy-zones-a.webp"
+          ]
+        },
+        "sad": {
+          "base": "geode/sad.webp",
+          "zones": [
+            "geode/sad-zones-a.webp"
+          ]
+        }
+      },
+      "palettes": [],
+      "zones": {
+        "dominant": {
+          "map": "0.r",
+          "source": "#37d4dd",
+          "keepValue": 0.35,
+          "seeds": [
+            "#4fe0ee",
+            "#38bcd2",
+            "#7ef0fa",
+            "#17679a"
+          ]
+        },
+        "skin": {
+          "map": "0.g",
+          "source": "#7475a3",
+          "keepValue": 0.15,
+          "seeds": [
+            "#6b6fa3",
+            "#8c8cc4",
+            "#4c5080",
+            "#ffffff",
+            "#f0665e",
+            "#ebe5da"
+          ]
+        },
+        "accent": {
+          "map": "0.b",
+          "source": "#94e276",
+          "keepValue": 0.4,
+          "seeds": [
+            "#a2e873",
+            "#7fc65a"
+          ]
+        }
+      },
+      "framing": {
+        "full": [
+          0,
+          0,
+          512,
+          768
+        ],
+        "head": [
+          99,
+          110,
+          278,
+          278
+        ]
+      }
+    }
+  ],
+  "poses": {
+    "required": [
+      "neutral",
+      "happy",
+      "sad"
+    ],
+    "fallback": {
+      "happy": "neutral",
+      "sad": "neutral"
+    }
+  }
+}

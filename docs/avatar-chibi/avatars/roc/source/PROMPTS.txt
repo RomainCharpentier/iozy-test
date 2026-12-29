@@ -1,0 +1,31 @@
+model-sheet.png — 2026-12-29, ChatGPT (image generation), 1536x1024 PNG.
+Deux étapes, une conversation chacune : (1) la planche d'essai, Miso et Riff joints pour le style, avec un pot de
+fleurs et un tablier ; (2) cette planche jointe et retouchée, sans pot ni tablier (« Roc mais sans accessoire »).
+
+--- 1. Planche d'essai
+
+ART CHARTER (strict): clean original chibi character for a music quiz app with a calm
+neon identity. 2.5 heads tall, head 40% of height, simple body, readable hands.
+Thick even outer contour and thin inner lines in dark plum #2A1F3D, never pure black.
+Flat cel shading with ONE shadow level, crisp flat fills, one highlight in hair and eyes,
+no gradients, no texture. Neutral key light from the top right and a thin rim light on
+the left in the character's accent colour, no glow, no bloom.
+Colours: one dominant and one accent from this palette only: pink #FF5C9A, cyan #4FD8E8,
+violet #A993FF, amber #FFCF5C, mint #8FE388; clothes in dark navy neutrals #20233F,
+#2E3157, #3B3F6B and off-white #EEF0FF. Hair, clothes and accessories in mid values.
+Full body, three-quarter view facing right, feet fully visible, plain flat grey
+background #808080, no floor, no shadow, no scenery.
+Expressions are clear but restrained: the face shows the emotion and the body makes one
+simple gesture. NO manga symbols, no sparkles, no sweat drops, no tears, no confetti,
+no motion lines, no text, no logo, no watermark.
+
+Generate an image. Character model sheet, landscape 3:2 (1536 x 1024), ONE NEW original chibi character shown three times side by side at the same scale, feet on the same ground line, identical body, outfit and accessories in all three, nothing cropped, plain flat grey background #808080, no floor, no shadow, no text, no labels. The two attached images are STYLE REFERENCES ONLY: copy their line weight, flat shading, head-to-body ratio and eye style, and FACE THE SAME WAY as them (three-quarter view, face turned towards the RIGHT of the image). Do NOT copy their characters, hair, clothes or accessories. The new character must not resemble any existing character. It has NOTHING to do with music: no instrument, no headphones, no microphone, no notes.
+LAYOUT: each figure is at most 420 px wide and 780 px tall, everything included; a full-height vertical strip of at least 50 px of plain grey separates each figure from its neighbour and from the borders.
+Colours: dominant cyan #4FD8E8 and accent mint #8FE388 only, plus slate navy and off-white.
+CHARACTER: Roc, a big gentle STONE GOLEM who grows plants, very strong and very careful. Body made of a few large smooth rounded slate-blue stones (mid slate navy #5A6090, shadow #3B3F6B), a wide head sunk between the shoulders (about 35% of the height) with a flat simple face: the same eye style as the style references, a small mouth, no nose. SILHOUETTE (must read in solid black at a tiny size): a very wide massive body, huge forearms and fists reaching the knees, short legs, a crown of five big pointed cyan crystals growing from the shoulders and the top of the head on the LEFT side of the image, and one small two-leaf mint sprout growing straight on top of the head. Soft mint moss patches on the shoulders and forearms. OUTFIT: a big off-white gardener's apron with one navy pocket. ACCESSORY: a tiny navy flower pot with one cyan flower, held with great care.
+POSES left to right: 1 neutral: slight calm closed-mouth smile, eyes open, the tiny pot held in both huge hands at chest height. 2 happy: big open smile with closed eyes, the pot raised at head height in one hand on the right side of the image, the other fist raised at shoulder height. 3 sad: small pout, eyebrows raised in the middle, looking down, the pot held low in one hand, the sprout drooping, the other hand at the back of its neck.
+Reply only with the image.
+
+--- 2. Retouche gardée
+
+EDIT IMAGE 1. Keep the same character in all three figures: same faces and expressions, same head, same slate-blue stone body, same cyan crystals, same mint moss, same two-leaf sprout, same legs, same sizes and places, same line art and flat shading, same flat grey background #808080, same facing direction. REMOVE the flower pot and the flower completely from all three figures: he holds NOTHING, his hands are empty. New hands: FIGURE 1 (neutral): one big fist resting on his hip on the left side of the image, the other arm hanging relaxed along his body with an open relaxed hand. FIGURE 2 (happy): both arms as now, the raised hand on the right side of the image becomes one closed empty fist raised at head height. FIGURE 3 (sad): the arm on the left side of the image hangs straight down along his body with a loose empty hand, the other hand stays behind his neck. ALSO REMOVE the apron: no clothes at all, he is simply a creature made of stones. Under it, his torso is one large smooth rounded slate-blue boulder like his head, with one lighter rounded belly stone (#8A8FC0) and one small patch of mint moss, painted flat, a few thin inner lines between the stones. Each figure is at most 450 px wide, with at least 40 px of plain grey between figures and from the borders. Landscape 1536 x 1024, no text, no effects, no shadow. Reply only with the image.
