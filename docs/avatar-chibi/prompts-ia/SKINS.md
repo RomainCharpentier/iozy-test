@@ -558,3 +558,13 @@ dérivait) et Rock, Groove Plage, Smoking et Pirate, Orbit-7 Hiver et Comète (t
 gros que l'original). Toutes sortent à la hauteur de l'originale (1,00× à l'audit) et gardent
 l'échelle par hauteur. Pour Orbit-7, ajouter au prompt « the speaker ear piece visible on the LEFT
 of the head, the screen offset towards the right ».
+
+## Même tête sur tous les skins (2026-12-29)
+
+Huit planches refaites parce que la tête ne ressemblait plus au personnage : Bobine Ciné et Magique,
+Miso Mage et Détective, Kazoo Kiosque et Combat, Orbit-7 Pilote et Mécha (lavande de la planche d'origine).
+Méthode retenue : donner à ChatGPT **la planche existante du skin** à modifier (« EDIT IMAGE 1, KEEP it
+exactly, CHANGE ONLY the head ») et une planche juste du personnage en image 2, puis une retouche ciblée
+des défauts dans la même conversation. Tenue, accessoires et poses ne bougent pas. Ne jamais coller une
+tête découpée ni redessiner un chapeau déjà bien porté. Découper à l'échelle du skin déjà en ligne, puis
+regarder les sept couleurs (`patches` à revoir : bouche de Bobine Ciné).
