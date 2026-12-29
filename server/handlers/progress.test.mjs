@@ -111,6 +111,9 @@ test('compte banni en plein salon : dehors, et il n’entre plus ; chat coupé s
 
   setAccountChat(account.id, false)
   tom.emit('game:chat', { roomCode, text: 'coupé' })
+  // le message vide est refusé tout haut : le serveur a donc traité « coupé » avant qu'on rende le chat
+  tom.emit('game:chat', { roomCode, text: '' })
+  await tom.waitFor('error')
   ami.emit('game:chat', { roomCode, text: 'bonjour' })
   await ami.waitFor('game:chat', m => m.text === 'bonjour')
   setAccountChat(account.id, true)
