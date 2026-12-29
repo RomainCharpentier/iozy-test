@@ -49,7 +49,12 @@ export default function Scene({
       <span className={styles.decor} aria-hidden="true" />
       <div className={styles.troupe}>
         {figures.map(({ id, look, pose = 'happy', scale = 1, tag }) => (
-          <div key={id} className={styles.figure} style={{ '--scale': scale } as CSSProperties}>
+          <div
+            key={id}
+            className={styles.figure}
+            data-figure
+            style={{ '--scale': scale } as CSSProperties}
+          >
             <ChibiView look={look} pose={pose} label="" className={styles.chibi} />
             {tag && <div className={styles.tag}>{tag}</div>}
           </div>

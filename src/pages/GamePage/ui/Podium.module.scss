@@ -1,46 +1,52 @@
-/* Le podium de fin de partie, sur la scène (DA 4b, 2026-12-21) : le décor de l'hôte, le titre
-   et les actions sur le voile à gauche, les marches debout sur le sol à droite. La suite du
-   classement dessous. Tient dans la hauteur de l'écran de jeu ≥ 768 px ; sinon la page défile. */
+@use '../../../styles/breakpoints' as bp;
+
+/* La fin de partie (maquette fin) : le décor de l'hôte, le titre et les actions sur le voile à
+   gauche, les marches debout à droite ; dessous, les extraits et ce qu'ils ont rapporté. Tient
+   dans l'écran quand il a la hauteur (les listes défilent dedans), sinon la page défile. */
 
 .podium {
-  --vive: var(--teinte-vive, var(--iozy-accent));
-  --vive-encre: var(--teinte-encre, var(--iozy-accent-ink));
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 1rem;
   min-width: 0;
 }
 
 .stage {
-  width: 100%;
-  min-height: clamp(22rem, 52vh, 30rem);
-  /* La colonne défile : elle coupait l’ombre en rectangle sur les côtés */
-  box-shadow: none;
+  --drop: 11cqmax;
+  flex: 1.15 0 23rem;
+
+  // Le voile, sous les personnages
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--iozy-bg) 88%, transparent) 12%,
+      color-mix(in srgb, var(--iozy-bg) 35%, transparent) 45%,
+      transparent 70%
+    );
+  }
+
+  // Personne n'a marqué : la troupe à la place des marches
+  > :has(> [data-figure]) {
+    --figure: min(62cqh, 16cqw);
+    left: 40%;
+  }
 }
 
-/* Les marches : plus larges que la figure d'une scène, posées sur le bord bas */
-.figureZone {
-  right: 2%;
-  bottom: 0;
-  width: 56%;
-  height: calc(100% - 1.5rem);
-  /* Les noms ouvrent la carte d'un joueur : la zone redevient cliquable */
-  pointer-events: auto;
-}
-
-.chat {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  z-index: 1;
-  padding: 0.1875rem;
-  border: 1px solid var(--iozy-line-strong);
-  border-radius: var(--iozy-radius-pill);
-  background: color-mix(in srgb, var(--iozy-surface) 82%, transparent);
-  color: var(--iozy-text);
-  font-size: 0.875rem;
-  font-weight: 700;
+.side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  width: 41%;
+  box-sizing: border-box;
+  padding: 2.25rem 0 2rem 2rem;
 }
 
 .heading {
@@ -49,86 +55,76 @@
   gap: 0.5rem;
 }
 
-/* Titre et actions restent sur le voile, à gauche des marches (≈ 42 % de la scène) */
-.heading,
-.actions,
-.waiting {
-  max-width: var(--heading-max, calc(41vw - 4rem));
-}
-
 .title {
   margin: 0;
-  font-family: var(--font-family-display);
   font-weight: 800;
-  font-size: clamp(2.25rem, min(4.5vw, 8vh), 4rem);
+  font-size: clamp(2.25rem, 5.4cqw, 4.5rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
-  color: var(--text-primary);
 }
 
 .meta {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--iozy-text) 82%, transparent);
 }
 
 /* ---- Les marches : 2e à gauche, 1er au centre, 3e à droite ---- */
 .steps {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  gap: 0.75rem;
-  width: 100%;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  width: 56%;
   height: 100%;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
   list-style: none;
 }
 
 .step {
-  --marche: min(120px, 14vh);
-  --avatar: 4.75rem;
-  /* Bornés par la largeur : quatre chiffres tiennent sur une marche étroite */
-  --chiffre: min(3.5rem, 6vw);
+  --marche: 25cqh;
+  --figure: 38cqh;
+  --chiffre: clamp(1.75rem, 9cqh, 3rem);
+  order: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.625rem;
-  flex: 0 1 13rem;
+  gap: 0.4rem;
+  flex: 1 1 0;
   min-width: 0;
+  max-width: 16rem;
 }
 
 .step[data-rank='1'] {
+  --marche: 34cqh;
+  --figure: 44cqh;
+  --chiffre: clamp(2.25rem, 13cqh, 4.5rem);
   order: 2;
-  --marche: min(170px, 20vh);
-  --avatar: 6rem;
-  --chiffre: min(5rem, 6.5vw);
 }
 
 .step[data-rank='2'] {
+  --marche: 28cqh;
   order: 1;
 }
 
-.step[data-rank='3'] {
-  order: 3;
-  --marche: min(80px, 9vh);
-  --chiffre: 3rem;
-}
-
 /* Une égalité : la marche s'élargit avec le nombre d'ex æquo, toujours sur une rangée ;
-   à court de place, les personnages rétrécissent (une 2e rangée sortait du décor) */
+   à court de place, les personnages rétrécissent */
 .step:has(.stepPlayer + .stepPlayer) {
-  flex: var(--places) 1 calc(var(--places) * 13rem);
-  max-width: calc(var(--places) * 13rem);
+  flex-grow: var(--places);
+  max-width: calc(var(--places) * 16rem);
 }
 
 .stepPlayers {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: min(0.75rem, 1vw);
   width: 100%;
 }
 
@@ -136,7 +132,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.375rem;
   min-width: 0;
   max-width: 100%;
 }
@@ -145,26 +140,11 @@
   flex: 0 1 10rem;
 }
 
-.avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--avatar);
-  height: var(--avatar);
-  border-radius: var(--radius-full);
-  background: var(--vive);
-  color: var(--vive-encre);
-  font-family: var(--font-family-display);
-  font-weight: 700;
-  font-size: calc(var(--avatar) * 0.42);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--vive) 35%, transparent);
-}
-
-/* Plusieurs joueurs sur une marche : des pastilles plus petites. */
-.stepPlayers:has(.stepPlayer + .stepPlayer) .avatar {
-  width: calc(var(--avatar) * 0.66);
-  height: calc(var(--avatar) * 0.66);
-  font-size: calc(var(--avatar) * 0.3);
+/* Le personnage en pied sur sa marche ; plus étroit, il rapetisse, pieds en bas */
+.figure {
+  width: calc(var(--figure) * 2 / 3);
+  max-width: 100%;
+  height: var(--figure);
 }
 
 .stepName,
@@ -173,11 +153,12 @@
   border: none;
   border-radius: var(--radius-md);
   background: none;
+  color: inherit;
   font: inherit;
   cursor: pointer;
 
   &:hover {
-    background: var(--bg-tertiary);
+    background: var(--iozy-hover-surface);
   }
 
   &:focus-visible {
@@ -191,13 +172,25 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-weight: 800;
+  // Sur le décor, sans pastille
+  text-shadow:
+    0 0 0.3em var(--iozy-bg),
+    0 0 0.6em var(--iozy-bg);
 }
 
-/* Encre du nom : le gris se perdait sur le décor */
 .self {
   font-weight: 500;
+}
+
+// Le titre que le compte porte, sous le nom
+.stepTitle {
+  max-width: min(12rem, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-xs);
+  text-shadow: 0 0 0.4em var(--iozy-bg);
 }
 
 .block {
@@ -205,35 +198,33 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.125rem;
   width: 100%;
-  /* Un minimum : sur un écran bas, la marche grandit avec son texte au lieu de le couper */
   min-height: var(--marche);
-  padding: 0.25rem 0 0.5rem;
-  border-radius: 22px 22px 0 0;
+  box-sizing: border-box;
+  border: 1px solid var(--iozy-line-strong);
+  border-bottom: 0;
+  border-radius: 1.2rem 1.2rem 0 0;
+  background: color-mix(in srgb, var(--iozy-surface) 94%, transparent);
 }
 
 .rank {
   /* Pas de capitales : « 1er », « 2e » (« 1ER » se lit mal, UX-30) */
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
+  color: var(--iozy-text-dim);
 }
 
 .score {
-  font-family: var(--font-family-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: var(--chiffre);
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--text-primary);
 }
 
 .unit {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--iozy-text-dim);
 }
 
 /* ---- La suite du classement ---- */
@@ -243,8 +234,11 @@
   width: 100%;
   margin: 0;
   padding: 0.375rem 1rem;
+  box-sizing: border-box;
   list-style: none;
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-sheet);
+  background: var(--iozy-surface);
   text-align: left;
 }
 
@@ -354,178 +348,193 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  height: 3.5rem;
-  padding: 0 1.5rem;
-  border-radius: var(--radius-full);
+  gap: 0.6rem;
+  border-radius: var(--iozy-radius-pill);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-text);
+    outline-offset: 2px;
+  }
 }
 
 .replay {
-  padding: 0 1.875rem;
+  height: 3.5rem;
+  padding: 0 1.75rem;
   border: none;
-  background: var(--vive);
-  color: var(--vive-encre);
-  font-weight: 700;
-}
+  background: var(--iozy-accent);
+  color: var(--iozy-accent-ink);
+  font-size: 1.125rem;
 
-.replay:hover {
-  filter: brightness(var(--hover-brightness));
+  &:hover {
+    filter: brightness(var(--iozy-hover-brightness));
+  }
 }
 
 .secondary {
+  height: 3rem;
+  padding: 0 1.25rem;
   border: 1px solid var(--iozy-line-strong);
-  background: var(--iozy-surface);
-  color: var(--text-primary);
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
 
   &:hover {
-    background: var(--iozy-surface2);
+    border-color: var(--iozy-text-muted);
   }
 }
 
-/* « Quitter le salon » : un lien discret, jamais l'action la plus visible (UX-11) */
-.quit {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.75rem;
-  padding: 0 0.75rem;
-  border: none;
-  border-radius: var(--radius-md);
-  background: transparent;
-  font: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+/* ---- Sous la scène : les extraits à gauche, la suite et la progression à droite ---- */
+.below {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
 }
 
-.quit:hover {
-  color: var(--text-primary);
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
 }
 
-.replay:focus-visible,
-.secondary:focus-visible,
-.quit:focus-visible {
-  outline: 2px solid var(--iozy-accent);
-  outline-offset: 2px;
+@media (min-width: #{bp.$bp-lg}) {
+  .below {
+    flex: 1 1 21rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(19rem, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+
+    > :only-child {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
-/* ---- 390 px ---- */
-@media (max-width: 640px) {
+/* Assez haut : tout tient dans l'écran, chaque côté défile pour lui */
+@media (min-width: #{bp.$bp-lg}) and (min-height: 680px) {
+  .podium {
+    flex: 1 1 0;
+    min-height: 45rem;
+    height: 100%;
+  }
+
+  .stage {
+    flex-shrink: 1;
+    min-height: 20rem;
+  }
+
+  .below {
+    min-height: 0;
+  }
+
+  .aside {
+    overflow-y: auto;
+    border-radius: var(--iozy-radius-sheet);
+
+    > * {
+      flex: none;
+    }
+  }
+
+  // Une longue suite défile pour elle : la progression reste en vue
+  .rest {
+    max-height: max(9.5rem, 26dvh - 5rem);
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: #{bp.$bp-lg}) and (min-height: 680px) and (max-height: 860px) {
+  .podium {
+    min-height: 40rem;
+  }
+}
+
+/* ---- Téléphone : les marches, puis le titre et les actions dessous ---- */
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .stage {
+    --drop: 0px;
+    flex: none;
+    height: 34rem;
+
+    &::after {
+      background: linear-gradient(0deg, var(--iozy-bg) 34%, transparent 62%);
+    }
+
+    > :has(> [data-figure]) {
+      --figure: 9rem;
+      --floor: 14.5rem;
+      left: 0;
+    }
+  }
+
+  .side {
+    position: absolute;
+    inset: auto 0 0;
+    justify-content: flex-end;
+    width: auto;
+    height: auto;
+    padding: 1.1rem;
+  }
+
+  .title {
+    font-size: 2.25rem;
+  }
+
+  .meta {
+    font-size: 1rem;
+  }
+
   .steps {
-    gap: 0.5rem;
+    --figure: 7.5rem;
+    right: 0.4rem;
+    left: 0.4rem;
+    bottom: 13.5rem;
+    width: auto;
+    height: auto;
+  }
+
+  .step {
+    --figure: 7rem;
+    --marche: 4.4rem;
+    --chiffre: 1.6rem;
+  }
+
+  .step[data-rank='1'] {
+    --figure: 8.5rem;
+    --marche: 6rem;
+    --chiffre: 2.1rem;
+  }
+
+  .step[data-rank='2'] {
+    --marche: 5rem;
   }
 
   .stepName {
-    max-width: min(6.5rem, 100%);
     font-size: 0.875rem;
   }
 
-  .actions {
-    flex-direction: column;
-    width: 100%;
+  .rank,
+  .unit {
+    font-size: 0.8125rem;
   }
 
   .replay,
   .secondary {
-    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  // Les extraits après ce que la partie a rapporté : la liste est longue
+  .aside {
+    order: -1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .waitingDot {
     animation: none;
-  }
-}
-
-// Le titre que le compte porte, sous le nom
-.stepTitle {
-  max-width: min(12rem, 100%);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-secondary);
-  font-size: var(--font-size-xs);
-}
-
-/* Le personnage en pied sur sa marche (proportions du dessin : 240 × 300) */
-.figure {
-  width: calc(var(--avatar) * 1.5);
-  max-width: 100%;
-  aspect-ratio: 240 / 300;
-  filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--iozy-bg) 70%, transparent));
-}
-
-.stepPlayers:has(.stepPlayer + .stepPlayer) .figure {
-  width: calc(var(--avatar) * 1.05);
-}
-
-/* Sous la scène : la suite du classement, et à côté (≥ 1024 px) les panneaux */
-.below {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: 100%;
-}
-
-@media (min-width: 1024px) {
-  .belowWithAside {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-    align-items: start;
-  }
-
-  /* Sans suite du classement (trois rangs au plus), les panneaux prennent toute la largeur */
-  .belowWithAside > :only-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  }
-}
-
-@media (max-width: 767px) {
-  .heading,
-  .actions,
-  .waiting {
-    max-width: none;
-  }
-
-  /* Étroit : les marches au-dessus du titre, sur la bande de décor, plus basses */
-  .figureZone {
-    right: auto;
-    width: 100%;
-    /* La tête du premier tient sous le bord, bras levés compris */
-    height: 16.5rem;
-    margin-bottom: 0;
-  }
-
-  .step {
-    --avatar: 3.25rem;
-    --marche: 4.25rem;
-    --chiffre: 2rem;
-  }
-
-  .step[data-rank='1'] {
-    --avatar: 4rem;
-    --marche: 5.5rem;
-    --chiffre: 2.5rem;
-  }
-
-  .step[data-rank='3'] {
-    --marche: 3.5rem;
-    --chiffre: 1.75rem;
-  }
-
-  .block {
-    padding: 0;
-  }
-
-  .unit {
-    display: none;
   }
 }

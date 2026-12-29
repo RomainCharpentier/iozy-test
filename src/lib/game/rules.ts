@@ -121,66 +121,9 @@ export function estimateMinutes(questionCount: number, timeLimitSeconds: number)
   return Math.max(1, Math.round((questionCount * perQuestion) / 60))
 }
 
-/** « 10 extraits · Animes, Jeux vidéo · environ 6 min » (A-06) */
-export function describeGame({
-  questionCount,
-  themeNames,
-  timeLimitSeconds,
-  totalThemes,
-  survival = false,
-}: {
-  questionCount: number
-  themeNames: string[]
-  timeLimitSeconds: number
-  /** Nombre de thèmes de la banque : tous cochés, on écrit « tous les thèmes » */
-  totalThemes?: number
-  /** « Survie » : ni nombre d'extraits ni durée connus d'avance */
-  survival?: boolean
-}): string {
-  const parts = [survival ? 'Survie' : `${questionCount} extrait${questionCount > 1 ? 's' : ''}`]
-  if (totalThemes && totalThemes > 1 && themeNames.length >= totalThemes) {
-    parts.push('tous les thèmes')
-  } else if (themeNames.length > 0) {
-    parts.push(
-      themeNames.length > 3
-        ? `${themeNames.slice(0, 3).join(', ')} et ${themeNames.length - 3} autre${themeNames.length - 3 > 1 ? 's' : ''}`
-        : themeNames.join(', ')
-    )
-  }
-  if (!survival) parts.push(`environ ${estimateMinutes(questionCount, timeLimitSeconds)} min`)
-  return parts.join(' · ')
-}
-
 /** Une équipe n'a pas de vies : « Survie » ne vaut que chacun pour soi (comme au serveur) */
 export function rulesWithTeams(rules: GameRules, teams = 0): GameRules {
   return teams > 0 ? { ...rules, survival: false } : rules
-}
-
-/** La règle en une ligne, pour le salon et l'écran « Rejoindre » (A-06) */
-export function describeRules(rules: GameRules): string {
-  const specials = rules.specials && rules.specials !== 'never' && (rules.variants?.length ?? 0) > 0
-  const oneTry = rules.choices || rules.attempts === 1
-  return [
-    rules.choices && 'Quatre titres au choix',
-    rules.survival
-      ? `Trois vies · ${
-          oneTry
-            ? '1 seul essai'
-            : rules.mode === 'speed'
-              ? `${rules.attempts} essais`
-              : 'une réponse par extrait, modifiable jusqu’à la fin'
-        }`
-      : rules.mode === 'speed'
-        ? `Plus tu trouves vite, plus tu marques · ${oneTry ? '1 seul essai' : `${rules.attempts} essais`}`
-        : rules.choices
-          ? '1 seul essai · 1 point'
-          : 'Une réponse par extrait, modifiable jusqu’à la fin · 1 point',
-    rules.lastPicks && 'le dernier choisit le thème',
-    specials && 'manches spéciales',
-    rules.hints === false && 'sans indice',
-  ]
-    .filter(Boolean)
-    .join(' · ')
 }
 
 /** Les règles en quelques mots, sur la ligne repliée « Règles » du salon :

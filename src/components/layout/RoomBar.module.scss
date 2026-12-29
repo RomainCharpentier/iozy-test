@@ -1,22 +1,17 @@
 @use '../../styles/breakpoints' as bp;
 
-/* Une seule capsule de verre dans le coin de la scène ; sur téléphone, une ligne avec le nom
-   du salon (`--room-bar-h`, AppShell.module.scss). */
+/* Une seule capsule de verre dans le coin de la scène */
 .bar {
   position: absolute;
   z-index: 5;
   top: 1rem;
   right: 1rem;
-  color: var(--iozy-text);
   font-size: 0.875rem;
   font-weight: 700;
 }
 
-.who {
-  display: none;
-}
-
 .actions {
+  color: var(--iozy-text);
   display: flex;
   align-items: center;
   padding: 0.1875rem;
@@ -63,21 +58,6 @@
   }
 }
 
-/* Messages arrivés le chat fermé */
-.unread {
-  min-width: 1.25rem;
-  padding: 0 0.3125rem;
-  box-sizing: border-box;
-  border-radius: var(--iozy-radius-pill);
-  background: var(--iozy-text);
-  color: var(--iozy-bg);
-  font-size: 0.75rem;
-  font-weight: 800;
-  line-height: 1.25rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
 /* La place va à la scène : le symbole seul, le nom reste lu et en infobulle */
 @media (max-width: 1023px) {
   .text {
@@ -87,35 +67,11 @@
 
 @media (max-width: #{bp.$bp-md - 1px}) {
   .bar {
-    position: relative;
-    top: auto;
-    right: auto;
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-width: 0;
-    height: var(--room-bar-h, 2.75rem);
-  }
-
-  .who {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  /* Une seule rangée de verre : celle de l'en-tête, juste au-dessus */
-  .actions {
-    padding: 0;
-    border: 0;
-    background: none;
-    backdrop-filter: none;
+    top: 0.5rem;
+    right: 0.5rem;
   }
 
   .button {
-    height: 2.25rem;
     padding-inline: 0.5rem;
   }
 }

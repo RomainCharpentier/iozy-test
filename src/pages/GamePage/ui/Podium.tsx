@@ -1,6 +1,8 @@
 import styles from '@/pages/GamePage/ui/Podium.module.scss'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { DoorOpen, LogOut, RotateCcw } from 'lucide-react'
+import { RoomBarButton } from '@/components/layout/RoomBar'
+import barStyles from '@/components/layout/RoomBar.module.scss'
 import { soundManager } from '@/utils/sounds'
 import type { Player } from '@/lib/game/types'
 import { buildPodium, podiumTitle, rankLabel, type PodiumStep } from '@/lib/game/podium'
@@ -8,7 +10,7 @@ import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ChibiView from '@/components/avatar/ChibiView'
 import { chibiOf } from '@/lib/avatar/player'
 import PlayerMiniCard from '@/components/common/PlayerMiniCard'
-import Stage, { StageCast } from '@/components/common/Stage'
+import Scene from '@/components/common/Scene'
 
 interface PodiumProps {
   players: Player[]
@@ -27,19 +29,26 @@ interface PodiumProps {
   onChangeThemes?: () => void
   onQuit: () => void
   onSoundPlayed?: () => void
-  /** Sous la scène, à côté de la suite du classement : progression, soirée, moments */
+  /** Sous la scène : les extraits */
+  recap?: ReactNode
+  /** À leur droite, après la suite du classement : progression, soirée, moments */
   aside?: ReactNode
-  /** Le bouton du chat, dans le coin de la scène */
+  /** Le chat replié, au bout des actions */
   chat?: ReactNode
+  /** Téléphone : la ligne du chat, sous la scène */
+  chatStrip?: ReactNode
 }
+
+/** Au-delà, la scène déborde */
+const CAST_MAX = 5
 
 const points = (n: number) => `${n} point${n > 1 ? 's' : ''}`
 
 /**
  * Fin de partie (maquette GA-Podium) : le premier au centre, sur la plus haute
  * marche, le deuxième à gauche, le troisième à droite ; une égalité partage sa
- * marche. Les scores en très grand, le reste en liste, « Rejouer » en un clic
- * pour l'hôte (les invités attendent l'hôte, comme avant).
+ * marche. « Rejouer » en un clic pour l'hôte (les invités attendent). Dessous, les extraits
+ * à gauche ; à droite la suite du classement, la progression et les moments.
  */
 export default function Podium({
   players,
@@ -54,8 +63,10 @@ export default function Podium({
   onChangeThemes,
   onQuit,
   onSoundPlayed,
+  recap,
   aside,
   chat,
+  chatStrip,
 }: PodiumProps) {
   const soundPlayedRef = useRef(false)
   const { steps, rest, leaders } = buildPodium(players)
@@ -115,7 +126,7 @@ export default function Podium({
           </div>
         ))}
       </div>
-      <div className={`iozy-verre--fort ${styles.block}`} aria-hidden="true">
+      <div className={styles.block} aria-hidden="true">
         <span className={styles.rank}>{rankLabel(step.rank)}</span>
         <span className={styles.score}>{step.score}</span>
         <span className={styles.unit}>point{step.score > 1 ? 's' : ''}</span>
@@ -126,120 +137,137 @@ export default function Podium({
   const hostBg = players.find((p) => p.isHost)?.look?.bg
   const actors = players.filter((p) => !p.isAnimator)
 
-  // Les marches debout sur le décor ; personne n'a marqué : toute la troupe sur scène
-  const figure =
-    steps.length > 0 ? (
-      <ol className={styles.steps} aria-label="Podium">
-        {steps.map(renderStep)}
-      </ol>
-    ) : (
-      <StageCast looks={actors.map((p) => ({ id: p.id, look: p.look }))} pose="sad" />
-    )
-
   return (
     <div className={styles.podium} data-testid="end-summary">
-      <Stage
+      <Scene
         bg={hostBg}
-        figure={figure}
-        figureClassName={styles.figureZone}
-        corner={chat && <div className={styles.chat}>{chat}</div>}
+        // Personne n'a marqué : pas de marches, toute la troupe sur la scène
+        figures={
+          steps.length > 0
+            ? []
+            : actors
+                .slice(0, CAST_MAX)
+                .map((p) => ({ id: p.id, look: chibiOf(p.look), pose: 'sad' as const }))
+        }
         className={styles.stage}
         labelledBy="podium-title"
       >
-        <div className={styles.heading}>
-          <h2 id="podium-title" className={styles.title}>
-            {podiumTitle(leaders, selfId)}
-          </h2>
-          <p className={styles.meta}>
-            {gameNumber && gameNumber >= 2
-              ? `Partie ${gameNumber} de la soirée`
-              : 'Partie terminée'}{' '}
-            · {totalQuestions} extrait{totalQuestions > 1 ? 's' : ''}
-          </p>
-        </div>
-
-        {/* Invité : rester est le chemin par défaut, l'attente passe devant la sortie (UX-11) */}
-        {!isHost && (
-          <p className={styles.waiting} role="status">
-            <span className={styles.waitingDot} aria-hidden="true" />
-            En attente de l'hôte pour une nouvelle partie…
-          </p>
+        {steps.length > 0 && (
+          <ol className={styles.steps} aria-label="Podium">
+            {steps.map(renderStep)}
+          </ol>
         )}
+        <div className={styles.side}>
+          <div className={styles.heading}>
+            <h2 id="podium-title" className={styles.title}>
+              {podiumTitle(leaders, selfId)}
+            </h2>
+            <p className={styles.meta}>
+              {gameNumber && gameNumber >= 2
+                ? `Partie ${gameNumber} de la soirée`
+                : 'Partie terminée'}{' '}
+              · {totalQuestions} extrait{totalQuestions > 1 ? 's' : ''}
+            </p>
+          </div>
 
-        <div className={styles.actions}>
-          {isHost && (
-            <button
-              type="button"
-              className={styles.replay}
-              onClick={() => {
-                soundManager.playStart()
-                onRestart()
-              }}
-            >
-              <RotateCcw size={18} aria-hidden="true" />
-              Rejouer
-            </button>
+          {/* Invité : rester est le chemin par défaut, l'attente passe devant la sortie (UX-11) */}
+          {!isHost && (
+            <p className={styles.waiting} role="status">
+              <span className={styles.waitingDot} aria-hidden="true" />
+              En attente de l'hôte pour une nouvelle partie…
+            </p>
           )}
-          {isHost && onChangeThemes && (
-            <button
-              type="button"
-              className={styles.secondary}
-              onClick={() => {
-                soundManager.playClick()
-                onChangeThemes()
-              }}
-            >
-              <DoorOpen size={18} aria-hidden="true" />
-              Retour au salon
-            </button>
-          )}
-          {/* La seule sortie de l'écran de fin, en lien discret après les actions */}
-          <button
-            type="button"
-            className={styles.quit}
+
+          <div className={styles.actions}>
+            {isHost && (
+              <button
+                type="button"
+                className={styles.replay}
+                onClick={() => {
+                  soundManager.playStart()
+                  onRestart()
+                }}
+              >
+                <RotateCcw size={18} aria-hidden="true" />
+                Rejouer
+              </button>
+            )}
+            {isHost && onChangeThemes && (
+              <button
+                type="button"
+                className={styles.secondary}
+                onClick={() => {
+                  soundManager.playClick()
+                  onChangeThemes()
+                }}
+              >
+                <DoorOpen size={18} aria-hidden="true" />
+                Retour au salon
+              </button>
+            )}
+            {chat}
+          </div>
+        </div>
+        <div className={`${barStyles.bar} ${barStyles.actions}`}>
+          <RoomBarButton
+            icon={LogOut}
+            text="Quitter"
+            label="Quitter le salon"
+            tone="danger"
             onClick={() => {
               soundManager.playClick()
               onQuit()
             }}
-          >
-            <LogOut size={16} aria-hidden="true" />
-            Quitter le salon
-          </button>
+          />
         </div>
-      </Stage>
+      </Scene>
 
-      {(rest.length > 0 || aside) && (
-        <div className={`${styles.below} ${aside ? styles.belowWithAside : ''}`}>
-          {rest.length > 0 && (
-            <ol className={`iozy-verre ${styles.rest}`} aria-label="Suite du classement">
-              {rest.map(({ player, rank }) => (
-                <li key={player.id} className={styles.restRow}>
-                  {/* Personne n'a marqué : pas de « 1er » à zéro point (P2-12) */}
-                  <span className={styles.restRank}>
-                    {leaders.length > 0 ? rankLabel(rank) : ''}
-                  </span>
-                  <PlayerMiniCard player={player} roomCode={roomCode} isSelf={player.id === selfId}>
-                    <button type="button" className={styles.restWho}>
-                      <PlayerAvatar className={styles.restAvatar} look={player.look} />
-                      <span className={styles.restName} aria-hidden="true">
-                        {nameOf(player)}
+      {chatStrip}
+
+      {(recap || rest.length > 0 || aside) && (
+        <div className={styles.below}>
+          {recap}
+          {(rest.length > 0 || aside) && (
+            <div className={styles.aside}>
+              {rest.length > 0 && (
+                <ol className={styles.rest} aria-label="Suite du classement">
+                  {rest.map(({ player, rank }) => (
+                    <li key={player.id} className={styles.restRow}>
+                      {/* Personne n'a marqué : pas de « 1er » à zéro point (P2-12) */}
+                      <span className={styles.restRank}>
+                        {leaders.length > 0 ? rankLabel(rank) : ''}
                       </span>
-                      <span className="iozy-sr-only">{spokenName(player)}</span>
-                    </button>
-                  </PlayerMiniCard>
-                  <span className={styles.restScore}>
-                    {player.score}
-                    {showTotal && totalQuestions > 0 ? (
-                      <span className={styles.restTotal}> / {totalQuestions}</span>
-                    ) : (
-                      <span className={styles.restTotal}> point{player.score > 1 ? 's' : ''}</span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ol>
+                      <PlayerMiniCard
+                        player={player}
+                        roomCode={roomCode}
+                        isSelf={player.id === selfId}
+                      >
+                        <button type="button" className={styles.restWho}>
+                          <PlayerAvatar className={styles.restAvatar} look={player.look} />
+                          <span className={styles.restName} aria-hidden="true">
+                            {nameOf(player)}
+                          </span>
+                          <span className="iozy-sr-only">{spokenName(player)}</span>
+                        </button>
+                      </PlayerMiniCard>
+                      <span className={styles.restScore}>
+                        {player.score}
+                        {showTotal && totalQuestions > 0 ? (
+                          <span className={styles.restTotal}> / {totalQuestions}</span>
+                        ) : (
+                          <span className={styles.restTotal}>
+                            {' '}
+                            point{player.score > 1 ? 's' : ''}
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {aside}
+            </div>
           )}
-          {aside}
         </div>
       )}
     </div>

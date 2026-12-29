@@ -99,6 +99,8 @@ interface QuestionCardProps {
   interlude?: ReactNode
   /** Posé sur l'extrait : où en est la partie */
   overlay?: ReactNode
+  /** Au bout de la ligne de réponse */
+  aside?: ReactNode
 }
 
 /** Réponse en cours du joueur local, rendue par le serveur (`game:my-answer`) */
@@ -152,6 +154,7 @@ export default function QuestionCard({
   revealDurationSeconds: serverRevealSeconds,
   interlude,
   overlay,
+  aside,
 }: QuestionCardProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
 
@@ -807,6 +810,7 @@ export default function QuestionCard({
             waitingForGo={waitingForGo}
           />
         )}
+        {aside}
       </div>
     </div>
   )

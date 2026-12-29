@@ -1,0 +1,25 @@
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 1rem;
+    box-sizing: border-box;
+    border: 1px solid var(--iozy-line);
+    border-radius: var(--iozy-radius-pill);
+    background: var(--iozy-surface2);
+    font-weight: 700;
+  }
+
+  svg {
+    flex: none;
+  }
+}

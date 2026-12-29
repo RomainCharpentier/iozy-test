@@ -24,11 +24,12 @@ interface EndScreenProps {
   onChangeThemes?: () => void
   onQuit: () => void // Ouvre la confirmation de sortie
   onSoundPlayed: () => void
-  /** Le bouton du chat, dans le coin de la scène */
+  /** Le chat replié : un bouton au bout des actions, une ligne au téléphone */
   chat?: ReactNode
+  chatStrip?: ReactNode
 }
 
-/** Écran de fin : le podium, sur toute la largeur */
+/** Écran de fin : le podium, puis les extraits et ce qu'ils ont rapporté */
 export default function EndScreen({
   pointsMode = false,
   end,
@@ -44,6 +45,7 @@ export default function EndScreen({
   onSoundPlayed,
   roomCode,
   chat,
+  chatStrip,
 }: EndScreenProps) {
   return (
     <EndOfGame
@@ -62,6 +64,7 @@ export default function EndScreen({
       onQuit={onQuit}
       onSoundPlayed={onSoundPlayed}
       chat={chat}
+      chatStrip={chatStrip}
     />
   )
 }

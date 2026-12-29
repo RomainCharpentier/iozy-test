@@ -1,5 +1,4 @@
 import type { RoomPreset } from '@/lib/game/GameContext'
-import styles from '@/pages/RoomCreatorPage/RoomCreator.module.scss'
 import { useState, useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import type { Category } from '@/types'
@@ -23,7 +22,7 @@ import RoomInvite from '@/components/common/RoomInvite'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
 import { modeOf } from '@/lib/game/modes'
 import { getPlayerId } from '@/utils/playerId'
-import LobbyChat from '@/components/common/LobbyChat'
+import { useLobbyChat } from '@/components/common/useLobbyChat'
 import chatStyles from '@/components/common/LobbyChat.module.scss'
 import RoomBar from '@/components/layout/RoomBar'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
@@ -79,7 +78,6 @@ export default function RoomCreator({
   }
   // La liste des joueurs, sous la scène : ouverte d'office en équipes, pour les composer
   const [showPlayers, setShowPlayers] = useState<boolean | null>(null)
-  const [chatDock, setChatDock] = useState<HTMLElement | null>(null)
   const [playerName, setPlayerName] = useState<string>(
     () => initialPlayerName || settingsService.getSetting('username') || ''
   )
@@ -153,6 +151,7 @@ export default function RoomCreator({
     roomGone,
     leaveRoom,
   } = socketCreate
+  const chat = useLobbyChat(roomCode, players)
 
   // Charger le nombre de questions disponibles lorsque les catégories changent
   useEffect(() => {
@@ -392,7 +391,7 @@ export default function RoomCreator({
       : null
 
   return (
-    <div className={`${styles.layout} ${chatStyles.withDock}`}>
+    <div className={chatStyles.lobby}>
       <LobbyStage
         bar={
           <RoomBar
@@ -401,7 +400,6 @@ export default function RoomCreator({
               leaveRoom()
               onBack()
             }}
-            actions={<LobbyChat roomCode={roomCode} players={players} dock={chatDock} />}
           >
             Ton salon
           </RoomBar>
@@ -423,6 +421,7 @@ export default function RoomCreator({
         }
         invite={<RoomInvite roomCode={roomCode} shareLink={shareLink} />}
       />
+      {chat.strip}
       {playersOpen && (
         <RoomPlayersPanel
           players={players}
@@ -437,6 +436,7 @@ export default function RoomCreator({
         />
       )}
       <RoomConfigPanel
+        chat={chat.button}
         categories={selectedCategories}
         onCategoriesChange={handleCategoriesChange}
         timeLimit={timeLimit}
@@ -495,7 +495,7 @@ export default function RoomCreator({
         onConfirm={confirmRemove}
         onCancel={() => setRemoving(null)}
       />
-      <div ref={setChatDock} className={chatStyles.dock} />
+      {chat.panel}
     </div>
   )
 }

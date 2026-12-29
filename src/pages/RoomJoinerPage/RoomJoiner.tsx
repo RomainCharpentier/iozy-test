@@ -1,9 +1,8 @@
-import { themeNameOf } from '@/lib/game/subThemes'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomJoinerPage/RoomJoiner.module.scss'
 import { useState, useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
-import { ArrowLeft, ArrowRight, Crown, Hourglass, Play } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Crown, Play } from 'lucide-react'
 import { useRoomSocketJoin } from '@/hooks/useRoomSocket'
 import { countAvailable } from '@/services/bankService'
 import { QUESTION_COUNT, TIMING } from '@/services/gameService'
@@ -15,17 +14,19 @@ import PlayerList from '@/components/common/PlayerList'
 import TeamPicker from '@/components/common/TeamPicker'
 import { useAccount, useAccountRename } from '@/lib/account/GameAccount'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
-import LobbyStage, { ModeSymbol, PlayersToggle } from '@/components/common/LobbyStage'
+import LobbyStage, { PlayersToggle } from '@/components/common/LobbyStage'
 import LobbyBar from '@/components/common/LobbyBar'
 import RoomInvite from '@/components/common/RoomInvite'
 import { modeOf } from '@/lib/game/modes'
-import LobbyChat from '@/components/common/LobbyChat'
+import { useLobbyChat } from '@/components/common/useLobbyChat'
+import GameFacts from '@/components/common/GameFacts'
+import PlayerAvatar from '@/components/common/PlayerAvatar'
+import { stageOf } from '@/lib/avatar/player'
 import chatStyles from '@/components/common/LobbyChat.module.scss'
 import RoomBar from '@/components/layout/RoomBar'
 import { inviteLinkOf } from '@/lib/game/invite'
 import { getPlayerId } from '@/utils/playerId'
-import { loadCategories } from '@/services/categoryService'
-import { describeGame, describeRules, readRules, rulesWithTeams } from '@/lib/game/rules'
+import { readRules, rulesWithTeams } from '@/lib/game/rules'
 
 interface RoomJoinerProps {
   roomCode: string
@@ -46,7 +47,6 @@ export default function RoomJoiner({
   )
   // La liste des joueurs, sous la scène : ouverte d'office en équipes, pour choisir la sienne
   const [showPlayers, setShowPlayers] = useState<boolean | null>(null)
-  const [chatDock, setChatDock] = useState<HTMLElement | null>(null)
   const [hasJoined, setHasJoined] = useState(!!initialPlayerName)
   // Avec un compte, le nom est son pseudo : il se lit, il ne se retape pas.
   const account = useAccount()
@@ -58,6 +58,8 @@ export default function RoomJoiner({
   const handleError = useCallback(
     (code: string, message: string) => {
       setIsStarting(false)
+      // Dit par la page du salon, qui ramène à l'accueil
+      if (code === 'ACCOUNT_BANNED') return
       // Salon plein (public) : rien à attendre ici, retour à l'accueil
       if (code === 'ROOM_FULL') {
         toast.error('Ce salon est complet. Choisis-en un autre sur l’accueil.')
@@ -95,17 +97,7 @@ export default function RoomJoiner({
     onError: handleError,
   })
 
-  // Noms des thèmes, pour annoncer la partie (A-06)
-  const [themeNames, setThemeNames] = useState<Record<string, string>>({})
-  useEffect(() => {
-    let cancelled = false
-    loadCategories().then((cats) => {
-      if (!cancelled) setThemeNames(Object.fromEntries(cats.map((c) => [c.id, c.name])))
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const chat = useLobbyChat(hasJoined ? roomCode : null, players)
 
   const handleJoin = async () => {
     if (!playerName.trim()) {
@@ -222,7 +214,8 @@ export default function RoomJoiner({
   }
 
   const connected = players.filter((p) => p.connected !== false).length
-  const hostName = players.find((p) => p.isHost)?.name
+  const host = players.find((p) => p.isHost)
+  const hostName = host?.name
   const rules = rulesWithTeams(readRules(settings?.rules), settings?.teams)
   const mode = modeOf(rules)
   const playersOpen = showPlayers ?? !!settings?.teams
@@ -230,13 +223,10 @@ export default function RoomJoiner({
 
   // Le salon de l'invité : la même scène que l'hôte, ce qui l'attend, puis la barre du bas
   return (
-    <div className={`${styles.page} ${chatStyles.withDock}`}>
+    <div className={chatStyles.lobby}>
       <LobbyStage
         bar={
-          <RoomBar
-            onQuit={handleBack}
-            actions={<LobbyChat roomCode={roomCode} players={players} dock={chatDock} />}
-          >
+          <RoomBar onQuit={handleBack}>
             {isHost || !hostName ? 'Ton salon' : `Salon de ${hostName}`}
           </RoomBar>
         }
@@ -249,12 +239,12 @@ export default function RoomJoiner({
               open={playersOpen}
               onToggle={() => setShowPlayers(!playersOpen)}
             />
-            {/* Devenu hôte, « Démarrer » a pris la place du test dans la barre */}
-            {isHost && <SoundCheckButton roomCode={roomCode} checked={soundChecked} />}
+            <SoundCheckButton roomCode={roomCode} checked={soundChecked} />
           </>
         }
         invite={<RoomInvite roomCode={roomCode} shareLink={inviteLinkOf(roomCode)} />}
       />
+      {chat.strip}
       {playersOpen && (
         <section
           id="lobby-players"
@@ -274,66 +264,61 @@ export default function RoomJoiner({
         </section>
       )}
 
-      {settings && (settings.questionCount || settings.rules) && (
-        <section className={styles.next} data-testid="joiner-game-summary">
-          <span className={styles.nextSymbol}>
-            <ModeSymbol id={mode.id} size={24} />
-          </span>
-          <div className={styles.summary}>
-            <h2 className={styles.nextName}>{mode.name}</h2>
-            {settings.questionCount ? (
-              <p className={styles.summaryLine}>
-                {describeGame({
-                  questionCount: settings.questionCount,
-                  survival: rules.survival,
-                  themeNames: settings.categories.map((id) => themeNameOf(id, themeNames)),
-                  totalThemes: Object.keys(themeNames).length,
-                  timeLimitSeconds: settings.defaultTimeLimit ?? TIMING.DEFAULT_TIME_LIMIT,
-                })}
-              </p>
-            ) : null}
-            {settings.rules && <p className={styles.summaryRule}>{describeRules(rules)}</p>}
-          </div>
-        </section>
-      )}
-
       <LobbyBar
+        chat={chat.button}
         action={
-          isHost && !gameStarted ? (
+          isHost &&
+          !gameStarted && (
             <button
               type="button"
               className={`${ds.btn} ${ds.btnPrimary}`}
               onClick={handleStartAsHost}
               disabled={!settings || isStarting}
             >
-              <Play size={18} fill="currentColor" aria-hidden="true" />
+              <Play size={20} fill="currentColor" aria-hidden="true" />
               {isStarting ? 'Démarrage…' : 'Démarrer la partie'}
             </button>
-          ) : (
-            <SoundCheckButton roomCode={roomCode} checked={soundChecked} primary />
           )
         }
       >
+        {settings && (settings.questionCount || settings.rules) && (
+          <section className={styles.next} data-testid="joiner-game-summary">
+            <span
+              className={styles.thumb}
+              style={{ backgroundImage: `url("${stageOf(mode.decor)}")` }}
+              aria-hidden="true"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}avatars/${mode.chibi.avatar}/${mode.chibi.outfit}/happy.webp`}
+                alt=""
+              />
+            </span>
+            <div className={styles.summary}>
+              <h2 className={styles.nextName}>{mode.name}</h2>
+              <GameFacts settings={settings} rule />
+            </div>
+          </section>
+        )}
         <p className={styles.status} role="status">
           {gameStarted ? (
             <>
-              <Play size={18} aria-hidden="true" />
+              <Play size={20} aria-hidden="true" />
               La partie démarre !
             </>
           ) : isHost ? (
             <>
-              <Crown size={18} aria-hidden="true" />
+              <Crown size={20} aria-hidden="true" />
               Tu es maintenant l’hôte.
             </>
           ) : (
             <>
-              <Hourglass size={18} aria-hidden="true" />
-              {hostName ? `${hostName} va lancer la partie` : 'L’hôte va lancer la partie'}
+              {host && <PlayerAvatar className={styles.host} look={host.look} />}
+              {hostName ?? 'L’hôte'} prépare la partie
             </>
           )}
         </p>
       </LobbyBar>
-      <div ref={setChatDock} className={chatStyles.dock} />
+      {chat.panel}
     </div>
   )
 }

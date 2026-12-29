@@ -2,8 +2,6 @@ import { describe, expect, it } from 'vitest'
 import {
   CLASSIC_RULES,
   DEFAULT_RULES,
-  describeGame,
-  describeRules,
   estimateMinutes,
   rulesBrief,
   formatFoundAt,
@@ -31,34 +29,8 @@ describe('règles de partie (phase 2)', () => {
     expect(estimateMinutes(1, 10)).toBe(1)
   })
 
-  it('résumé de la partie : extraits, thèmes (trois au plus), durée', () => {
-    expect(
-      describeGame({ questionCount: 10, themeNames: ['Animes', 'Films'], timeLimitSeconds: 20 })
-    ).toBe('10 extraits · Animes, Films · environ 5 min')
-    expect(
-      describeGame({
-        questionCount: 1,
-        themeNames: ['A', 'B', 'C', 'D', 'E'],
-        timeLimitSeconds: 20,
-      })
-    ).toBe('1 extrait · A, B, C et 2 autres · environ 1 min')
-    expect(
-      describeGame({
-        questionCount: 1,
-        themeNames: ['A', 'B', 'C', 'D', 'E'],
-        timeLimitSeconds: 20,
-        totalThemes: 5,
-      })
-    ).toBe('1 extrait · tous les thèmes · environ 1 min')
-  })
-
   it('temps de trouvaille : « moins de 0,1 s » sous 100 ms', () => {
     expect(formatFoundAt(40)).toBe('moins de 0,1 s')
-  })
-
-  it('règle annoncée en une ligne', () => {
-    expect(describeRules({ ...DEFAULT_RULES, mode: 'speed' })).toContain('3 essais')
-    expect(describeRules(CLASSIC_RULES)).toContain('1 point')
   })
 
   it('règles en quelques mots, sur la ligne repliée du salon', () => {
@@ -115,9 +87,6 @@ describe('nombre d’essais', () => {
   it('readRules garde 1, 3 ou 5, sinon la valeur de repli', () => {
     expect(readRules({ mode: 'speed', attempts: 5 }).attempts).toBe(5)
     expect(readRules({ mode: 'speed', attempts: 4 }).attempts).toBe(3)
-    expect(describeRules({ ...DEFAULT_RULES, mode: 'speed', attempts: 1 })).toContain(
-      '1 seul essai'
-    )
   })
 })
 
@@ -157,6 +126,5 @@ describe('manches spéciales (X-02)', () => {
     expect(rules.specials).toBe('often')
     expect(rules.variants).toEqual(['image'])
     expect(readRules({ mode: 'classic' }).specials).toBe('never')
-    expect(describeRules({ ...DEFAULT_RULES, specials: 'often' })).toContain('manches spéciales')
   })
 })

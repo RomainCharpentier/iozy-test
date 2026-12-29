@@ -3,6 +3,7 @@
 .answerInputWrapper {
   position: relative;
   width: 100%;
+  flex: 1 1 0;
   min-width: 0;
   overflow: visible;
 }
@@ -12,7 +13,9 @@
   display: flex;
   align-items: stretch;
   gap: 0;
-  border-radius: var(--radius-lg);
+  box-sizing: border-box;
+  min-height: var(--answer-h, 3.5rem);
+  border-radius: 1.2rem;
   overflow: visible;
   border: 2px solid var(--iozy-line-strong);
   background: var(--iozy-surface);
@@ -41,15 +44,16 @@
   flex: 1;
   min-width: 0;
   width: 100%;
-  padding: 0.95rem 1.1rem;
+  padding: 0 1.5rem;
   border: none;
   border-radius: 0;
   background: transparent;
   box-sizing: border-box;
   color: var(--text-color);
   font: inherit;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  align-self: stretch;
+  font-size: 1.25rem;
+  font-weight: 700;
   transition: color 0.3s ease;
 }
 
@@ -74,7 +78,7 @@
 
 /* Place réservée à l'indicateur d'enregistrement (✓ / …) */
 .inputWithStatus {
-  padding-right: 3rem;
+  padding-right: 7.5rem;
 }
 
 .input::placeholder {
@@ -104,8 +108,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--accent-alpha-2);
-  color: var(--accent-primary);
+  color: var(--iozy-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,11 +131,13 @@
   }
 }
 
-/* Toujours lue, sans le répéter à l'écran */
-.answerInputWrapper:has(.checkText) .status {
-  @media (min-width: #{bp.$bp-md}) {
-    opacity: 0;
-  }
+/* Règle « Classique » : la coche du champ le dit déjà, la ligne n'est que lue */
+.statusQuiet {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* Saisie pas encore enregistrée : indicateur neutre, distinct du ✓ */
@@ -187,15 +192,14 @@
   flex-shrink: 0;
   /* « Passer », « Suivant », « Passer 1 sur 5 » : la même largeur */
   min-width: 10.25rem;
+  margin: 0.375rem;
   padding: 0 var(--space-4);
   border: none;
-  border-left: var(--border-width-thin) solid var(--iozy-line);
-  border-radius: 0 calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px) 0;
+  border-radius: 0.85rem;
   background: var(--iozy-surface2);
   color: var(--text-primary);
   font: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
+  font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -213,6 +217,16 @@
   box-shadow: inset var(--focus-ring);
 }
 
+/* « Suivant », à la révélation : l'action du moment */
+.answerActionsReveal .skipBtn:not(:disabled) {
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+
+  small {
+    color: inherit;
+  }
+}
+
 .skipBtn:disabled {
   cursor: not-allowed;
 }
@@ -220,7 +234,6 @@
 /* Désactivé (média pas encore lancé, ou vote déjà envoyé) : reste lisible */
 .skipBtnDisabled {
   background: transparent;
-  border-left-color: var(--color-border);
   color: var(--color-text-secondary);
 }
 
@@ -286,6 +299,17 @@
 }
 
 /* Petit mobile : le compte passe sous « Passer » pour laisser la place au champ */
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .input {
+    padding-inline: 1rem;
+    font-size: 1.0625rem;
+  }
+
+  .inputWithStatus {
+    padding-right: 3rem;
+  }
+}
+
 @media (max-width: #{bp.$bp-xs - 1px}) {
   .skipBtn {
     min-width: 6.25rem;
@@ -448,10 +472,7 @@
   }
 
   .answerActionsMulti .skipBtn {
-    min-height: 3.25rem;
-    border-left: 0;
-    border-top: 1px solid var(--iozy-line);
-    border-radius: 0 0 calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px);
+    min-height: 2.75rem;
   }
 }
 

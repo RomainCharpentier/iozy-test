@@ -217,30 +217,10 @@
   color: var(--iozy-surface);
 }
 
-.subThemes {
-  margin-top: 0.5rem;
-  padding: 0.5rem;
-  border-radius: var(--radius-lg);
-  background: var(--iozy-surface2);
-}
-
-.subTheme {
-  min-height: 2.25rem;
-  padding: 0 0.75rem;
-}
-
-.themeCount {
-  font-size: 0.75rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-secondary);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .theme,
   .mode,
-  .subToggle svg,
-  .moreChevron {
+  .subToggle svg {
     transition: none;
   }
 }
@@ -248,21 +228,23 @@
 /* La durée : le nom, puis les extraits et les minutes */
 .segment small {
   display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.15;
   color: var(--iozy-text-dim);
   white-space: nowrap;
 }
 
-.segmentedGrid:has(small) {
-  .segment {
-    min-height: 4.75rem;
-  }
+.segmented:has(small) {
+  padding: 0;
+  border-radius: 1rem;
+  background: var(--iozy-bg);
 
-  /* Quatre durées de front, sauf sur les plus petits téléphones */
-  @media (min-width: 350px) {
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  .segment {
+    min-height: 4rem;
+    border-radius: 0.95rem;
+    font-size: 1rem;
+    line-height: 1.2;
   }
 }
 
@@ -270,7 +252,9 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   gap: 0.5rem 1.25rem;
-  align-self: stretch;
+  /* Le chrono seul (« Survie ») à la place de la durée, sinon les deux sur leur ligne */
+  flex: 1 1 16rem;
+  max-width: 40rem;
 }
 
 .slider {
@@ -338,6 +322,7 @@
 
   small {
     overflow: hidden;
+    max-width: 16rem;
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--iozy-text-dim);
@@ -346,23 +331,15 @@
   }
 }
 
-.moreChevron {
-  transition: transform 0.18s ease;
-
-  .moreToggle[aria-expanded='true'] & {
-    transform: rotate(180deg);
-  }
-}
-
 /* Les cinq jeux */
 .film {
   /* Le contour du jeu choisi suit la page : les cartes, elles, restent de nuit */
   --chosen: var(--iozy-text);
-  --page: var(--iozy-bg);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 0.625rem;
+  gap: 0.8rem;
+  flex: 1;
 }
 
 /* Toujours de nuit, en thème clair aussi : une vignette, pas une surface */
@@ -373,11 +350,11 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 0.125rem;
-  height: 8.25rem;
-  padding: 0 0.875rem 0.75rem;
+  min-height: 9rem;
+  padding: 0.9rem 1rem;
   overflow: hidden;
   border: 2px solid var(--iozy-line-strong);
-  border-radius: var(--iozy-radius-card);
+  border-radius: var(--iozy-radius-sheet);
   background: var(--iozy-bg);
   color: var(--iozy-text);
   font: inherit;
@@ -392,8 +369,8 @@
     z-index: -1;
     background: linear-gradient(
       0deg,
-      color-mix(in srgb, var(--iozy-bg) 97%, transparent) 38%,
-      color-mix(in srgb, var(--iozy-bg) 12%, transparent)
+      color-mix(in srgb, var(--iozy-bg) 92%, transparent) 15%,
+      transparent 75%
     );
   }
 
@@ -403,9 +380,7 @@
 
   &[aria-checked='true'] {
     border-color: var(--chosen);
-    box-shadow:
-      0 0 0 2px var(--page),
-      0 0 0 4px var(--chosen);
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--chosen) 18%, transparent);
   }
 }
 
@@ -421,18 +396,15 @@
 
 .modeChibi {
   position: absolute;
-  z-index: -1;
-  right: -0.25rem;
-  top: 0.25rem;
-  height: 9.5rem;
-  /* Le personnage passe devant le voile et s'efface au-dessus de la règle du jeu */
-  mask-image: linear-gradient(#000 38%, transparent 62%);
+  z-index: -2;
+  right: -0.6rem;
+  top: 6%;
+  height: 112%;
 
   /* Miso est petit dans son image */
   &[data-mode='choices'] {
-    top: -2.5rem;
-    height: 12rem;
-    mask-image: linear-gradient(#000 48%, transparent 68%);
+    top: -32%;
+    height: 125%;
   }
 }
 
@@ -447,16 +419,15 @@
 }
 
 .modeName {
-  font-size: 1.0625rem;
+  font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .modeRule {
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.25;
-  color: var(--iozy-text-dim);
 }
 
 .block {
@@ -473,12 +444,13 @@
   font-weight: 800;
 }
 
-/* La durée à gauche, les thèmes à droite */
-.two {
-  display: grid;
-  grid-template-columns: minmax(0, 24.5rem) minmax(0, 1fr);
-  gap: 1.25rem 1.75rem;
-  align-items: start;
+/* Les cartes prennent la place qui reste, comme la scène */
+.modes {
+  flex: 1 1 11rem;
+}
+
+.themes {
+  flex: 0 0 auto;
 }
 
 .themesCount {
@@ -504,84 +476,135 @@
   }
 }
 
-.themeRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.universes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.25rem, 1fr));
+  gap: 0.6rem;
+
+  /* Les cinq univers de la banque, à la mesure de ce qu'ils portent */
+  @media (min-width: #{bp.$bp-lg}) {
+    &:has(> :nth-child(5):last-child) {
+      grid-template-columns: 1.2fr 1.05fr 1.1fr 0.95fr 0.95fr;
+    }
+  }
 }
 
-/* Un thème : coché = surface 2 et bordure nette ; ses sous-thèmes derrière la flèche */
-.themeChip {
-  display: inline-flex;
-  align-items: stretch;
-  height: 2.75rem;
-  box-sizing: border-box;
+/* Un univers : coché = surface 2 et bordure nette, sa case pleine */
+.universe {
+  min-width: 0;
+  padding: 0.65rem 0.7rem;
   border: 1px solid var(--iozy-line);
-  border-radius: 0.875rem;
-  color: var(--iozy-text-muted);
+  border-radius: 1.2rem;
+  background: var(--iozy-surface);
+  color: var(--iozy-text-dim);
 
-  svg {
+  &[data-on='true'] {
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface2);
+    color: var(--iozy-text);
+
+    .universeHead > svg {
+      color: var(--tone);
+    }
+  }
+}
+
+.universeHead {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+
+  > svg {
     flex: none;
   }
 
-  &[data-on='true'] {
-    border-color: var(--iozy-text-dim);
-    background: var(--iozy-surface2);
-    color: var(--iozy-text);
+  > span {
+    flex: 1;
+    min-width: 0;
   }
+}
 
-  &[data-on='false'] .themeButton svg {
-    opacity: 0.45;
+.box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border: 2px solid var(--iozy-field-border);
+  border-radius: 0.5rem;
+
+  &:has(svg) {
+    border-color: transparent;
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
   }
+}
+
+.universe .chips {
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+
+  /* Deux sous-thèmes sur une carte étroite : la flèche a tous les autres */
+  @media (min-width: #{bp.$bp-md}) and (max-width: 1535px) {
+    &[data-single] > :nth-child(n + 3):not(.subToggle) {
+      display: none;
+    }
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-pill);
+  background: none;
+  color: var(--iozy-text-dim);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 
   &:hover {
     border-color: var(--iozy-text-dim);
   }
-}
 
-.themeButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0 0.875rem;
-  border: none;
-  border-radius: inherit;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-
-  &:not(:last-child) {
-    padding-right: 0.25rem;
+  &[aria-pressed='true'],
+  &[aria-pressed='mixed'] {
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface);
+    color: var(--iozy-text);
   }
-}
 
-.themePart {
-  font-size: 0.8125rem;
-  color: var(--iozy-text-dim);
+  &[aria-pressed='mixed'] {
+    border-style: dashed;
+  }
+
+  @media (pointer: coarse) {
+    min-height: 2.5rem;
+  }
 }
 
 .subToggle {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  padding: 0;
-  border: none;
-  border-radius: inherit;
-  background: none;
-  color: var(--iozy-text-dim);
-  cursor: pointer;
+  padding: 0 0.4rem;
 
   svg {
     transition: transform 0.18s ease;
-  }
-
-  &:hover,
-  &[aria-expanded='true'] {
-    color: var(--iozy-text);
   }
 
   &[aria-expanded='true'] svg {
@@ -589,77 +612,75 @@
   }
 }
 
+.subThemes {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 1.2rem;
+  background: var(--iozy-surface2);
+
+  .chips {
+    align-items: center;
+  }
+
+  b {
+    min-width: 9rem;
+  }
+}
+
 .moreToggle,
 .mode,
 .linkButton,
-.themeButton,
-.subToggle {
+.universeHead,
+.chip {
   &:focus-visible {
     outline: 3px solid var(--accent-text);
     outline-offset: 2px;
   }
 }
 
-@media (max-width: 860px) {
-  .two {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Téléphone : le premier jeu sur toute la largeur, les autres deux par deux */
+/* Téléphone : les jeux défilent de côté, le choisi d'abord ; le premier univers sur toute la ligne */
 @media (max-width: #{bp.$bp-md - 1px}) {
   .film {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-columns: auto;
-    gap: 0.5rem;
+    grid-auto-columns: 9.6rem;
+    margin-inline: -0.5rem;
+    padding: 0.25rem 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .mode {
-    height: 7rem;
+    height: 10rem;
 
-    &:first-child,
-    &:last-child:nth-child(even) {
-      grid-column: 1 / -1;
+    &[aria-checked='true'] {
+      order: -1;
     }
   }
 
-  .modeChibi {
-    height: 8.5rem;
+  .universes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-    &[data-mode='choices'] {
-      top: -2.5rem;
-      height: 10.5rem;
+  .universe:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .section:has(small) {
+    flex: 1 1 100%;
+  }
+
+  .segmented:has(small) {
+    align-self: stretch;
+
+    .segment {
+      flex: 1;
+      padding: 0 0.125rem;
+      font-size: 0.9375rem;
     }
   }
 
-  .segmentedGrid .segment {
-    padding: 0 0.125rem;
-  }
-
-  .themeRow {
-    gap: 0.4375rem;
-  }
-
-  .themeButton {
-    gap: 0.375rem;
-    padding-inline: 0.625rem;
-    font-size: 0.875rem;
-  }
-}
-
-/* La barre du bas : les réglages deviennent un bouton */
-@media (max-width: #{bp.$bp-sm - 1px}) {
-  .moreText,
-  .moreToggle .moreChevron {
-    display: none;
-  }
-
-  .moreToggle {
-    justify-content: center;
-    width: 3.125rem;
-    min-height: 3.125rem;
-    padding: 0;
-    background: var(--iozy-surface2);
+  .segment small {
+    font-size: 0.75rem;
   }
 }

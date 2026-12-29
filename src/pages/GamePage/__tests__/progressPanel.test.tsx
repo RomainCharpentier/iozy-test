@@ -54,11 +54,11 @@ describe('Ta progression (fin de partie)', () => {
     const panel = await screen.findByTestId('progress-gain')
     expect(panel.textContent).toMatch(/\+75 XP/)
     expect(panel.textContent).toMatch(/Niveau 2 !/)
-    expect(panel.textContent).toMatch(/Succès : Première victoire/)
-    expect(screen.getByTestId('progress-packs').textContent).toMatch(/\+2 paquets à ouvrir/)
+    expect(panel.textContent).toMatch(/Première victoireSuccès débloqué/)
+    expect(screen.getByTestId('progress-packs').textContent).toMatch(/2 paquets à ouvrir/)
     expect(screen.getByRole('link', { name: 'Ouvrir mes paquets' })).toBeTruthy()
-    // Une fois au démarrage, une fois pour relire niveau et look
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2))
+    // Le compte au démarrage, puis relu (niveau et look) avec sa progression pour la barre
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
   })
 
   it('avec un compte, gains pas encore arrivés : on patiente', async () => {

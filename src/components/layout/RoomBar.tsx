@@ -37,7 +37,7 @@ export function RoomBarButton({
 }
 
 /**
- * Les commandes du salon et de la partie (chat, pause, sortie), dans le coin de la scène.
+ * Les commandes du salon et de la partie (inviter, pause, sortie), dans le coin de la scène.
  * L'en-tête, lui, est au site et au profil (2026-12-29).
  */
 export default function RoomBar({
@@ -47,7 +47,7 @@ export default function RoomBar({
   confirm,
   onQuit,
 }: {
-  /** Téléphone : le nom du salon, à gauche */
+  /** Le nom du salon, pour les lecteurs d'écran */
   children: ReactNode
   /** À droite, avant « Quitter » */
   actions?: ReactNode
@@ -59,8 +59,9 @@ export default function RoomBar({
   const [asking, setAsking] = useState(false)
   return (
     <div className={styles.bar} role="region" aria-label="Ton salon" data-testid="room-bar">
-      <div className={styles.who}>{children}</div>
-      <div className={styles.actions}>
+      <div className="iozy-sr-only">{children}</div>
+      {/* Posée sur la scène, toujours sombre */}
+      <div className={styles.actions} data-theme="dark">
         {actions}
         <RoomBarButton
           icon={LogOut}

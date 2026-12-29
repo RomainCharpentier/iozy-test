@@ -2,7 +2,7 @@
 
 /* Rien ne bouge à la révélation : les tuiles gardent leur taille, seules les couleurs changent */
 .wrapper {
-  width: 100%;
+  flex: 1 1 0;
   min-width: 0;
 }
 
@@ -28,11 +28,11 @@
   min-width: 0;
   padding: 0 var(--space-4);
   border: 2px solid var(--iozy-line-strong);
-  border-radius: var(--radius-lg);
+  border-radius: 1.2rem;
   background: var(--iozy-surface);
   color: var(--text-primary);
   font: inherit;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.15;
   text-align: left;
@@ -110,6 +110,7 @@
 .skip {
   /* « Passer » et « Suivant » : la même largeur, bordure comprise */
   min-width: 7.25rem;
+  margin: 0;
   border: 1px solid var(--iozy-line);
   border-radius: var(--radius-lg);
 }

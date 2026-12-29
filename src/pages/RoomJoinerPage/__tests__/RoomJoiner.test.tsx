@@ -34,10 +34,11 @@ vi.mock('@/utils/sounds', () => ({
 vi.mock('@/utils/socket', () => ({
   getSocket: () => fakeSocket,
 }))
-vi.mock('@/components/common/LobbyChat', () => ({ default: () => null }))
+vi.mock('@/components/common/useLobbyChat', () => ({ useLobbyChat: () => ({}) }))
 
 // Le compte vient du résumé public de la banque (F-02)
 vi.mock('@/services/bankService', () => ({
+  loadBankSummary: async () => null,
   countAvailable: async (cats: string[]) => (await getQuestionsForCategories(cats)).length,
 }))
 
@@ -82,7 +83,7 @@ describe('RoomJoiner', () => {
   it('un invité devenu hôte lance la partie avec les réglages du salon', async () => {
     renderJoiner()
     expect(screen.getByText('Tu es maintenant l’hôte.')).toBeTruthy()
-    expect(screen.queryByText('L’hôte va lancer la partie')).toBeNull()
+    expect(screen.queryByText('L’hôte prépare la partie')).toBeNull()
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Démarrer la partie/ }))
@@ -144,7 +145,7 @@ describe('RoomJoiner', () => {
   it("un invité qui n'est pas hôte attend, sans bouton de lancement", () => {
     hookState.isHost = false
     renderJoiner()
-    expect(screen.getByText('L’hôte va lancer la partie')).toBeTruthy()
+    expect(screen.getByText('L’hôte prépare la partie')).toBeTruthy()
     expect(screen.queryByRole('button', { name: /Démarrer la partie/ })).toBeNull()
   })
 

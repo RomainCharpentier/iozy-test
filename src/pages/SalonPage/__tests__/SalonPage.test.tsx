@@ -9,9 +9,11 @@ import type { GameState } from '@/lib/game/types'
 import { saveResume } from '@/lib/game/resume'
 import SalonPage from '@/pages/SalonPage/SalonPage'
 
-const { listeners } = vi.hoisted(() => ({
+const { listeners, toastSpy } = vi.hoisted(() => ({
+  toastSpy: vi.fn(),
   listeners: {} as Record<string, (payload: unknown) => void>,
 }))
+vi.mock('sonner', () => ({ toast: toastSpy }))
 vi.mock('@/utils/socket', () => ({
   connectSocket: () => ({
     on: (event: string, cb: (payload: unknown) => void) => (listeners[event] = cb),
@@ -121,4 +123,14 @@ it('retiré par l’hôte pendant une coupure : il l’apprend en revenant', asy
   await screen.findByRole('button', { name: 'Quitter' })
   act(() => listeners.error({ code: 'KICKED', message: 'L’hôte t’a retiré de ce salon.' }))
   expect(screen.queryByRole('button', { name: 'Quitter' })).toBeNull()
+})
+
+it('compte banni : le message du serveur, à l’arrivée comme en cours de partie', async () => {
+  open({ role: 'guest', stage: 'game' })
+  await screen.findByRole('button', { name: 'Quitter' })
+  act(() => listeners.error({ code: 'ACCOUNT_BANNED', message: 'Ce compte est banni.' }))
+  expect(toastSpy).toHaveBeenLastCalledWith('Ce compte est banni.')
+  expect(screen.queryByRole('button', { name: 'Quitter' })).toBeNull()
+  act(() => listeners['room:kicked']({ roomCode: 'ABCDEF', message: 'Compte suspendu.' }))
+  expect(toastSpy).toHaveBeenLastCalledWith('Compte suspendu.')
 })

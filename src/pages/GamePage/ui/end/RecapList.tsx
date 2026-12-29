@@ -1,6 +1,6 @@
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
-import { Fragment, useState, type ReactNode } from 'react'
-import { Pause, Play } from 'lucide-react'
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
+import { Check, Minus, Pause, Play, X } from 'lucide-react'
 import {
   describeFields,
   fastestOf,
@@ -10,11 +10,14 @@ import {
 } from '@/lib/game/recap'
 import { formatFoundAt } from '@/lib/game/rules'
 import type { PlayerLook } from '@/lib/game/types'
+import ThemeIcon from '@/components/common/ThemeIcon'
+import { themeLookOf } from '@/lib/game/themeLook'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 
-/** Trouveurs nommés sur une ligne ; les autres en « +N » */
-const FINDERS_SHOWN = 3
-import { getYouTubeThumbnailFromUrl } from '@/utils/youtube'
+/** Les têtes sur une ligne ; les autres en « +N » */
+const FINDERS_SHOWN = 4
+
+const VERDICTS = { found: 'trouvé', missed: 'raté', silent: 'pas répondu' }
 
 interface PlayerLike {
   id: string
@@ -77,7 +80,7 @@ export default function RecapList({
               onClick={() => setOnlyMissed(true)}
               disabled={missedCount === 0}
             >
-              Ceux que j’ai ratés {missedCount}
+              Ratés {missedCount}
             </button>
           </div>
         )}
@@ -85,24 +88,19 @@ export default function RecapList({
 
       <div className={styles.tableWrap}>
         <table className={styles.table}>
-          <thead>
+          <thead className="iozy-sr-only">
             <tr>
-              <th scope="col">
-                <span className="iozy-sr-only">Vignette</span>
-              </th>
               <th scope="col">#</th>
+              <th scope="col">Thème</th>
               <th scope="col">Réponse</th>
               <th scope="col">Qui a trouvé</th>
-              {speed && <th scope="col">Le plus rapide</th>}
               {played && <th scope="col">Toi</th>}
-              <th scope="col">
-                <span className="iozy-sr-only">Réécouter</span>
-              </th>
+              <th scope="col">Réécouter</th>
             </tr>
           </thead>
           <tbody>
             {rounds.map((round) => {
-              const thumbnail = getYouTubeThumbnailFromUrl(round.mediaUrl)
+              const category = [round.category ?? ''].flat()[0]
               const fastest = fastestOf(round)
               const self = selfResultOf(round, selfId)
               const details = describeFields(round.fields)
@@ -113,15 +111,16 @@ export default function RecapList({
                     className={`${styles.row} ${played && self.kind === 'missed' ? styles.rowMissed : ''}`}
                     data-testid="recap-row"
                   >
-                    <td className={styles.thumbCell}>
-                      {thumbnail ? (
-                        <img className={styles.thumb} src={thumbnail} alt="" loading="lazy" />
-                      ) : (
-                        <span className={styles.thumb} aria-hidden="true" />
-                      )}
-                    </td>
                     <td className={styles.indexCell}>{round.index + 1}</td>
-                    <td>
+                    <td className={styles.themeCell}>
+                      <span
+                        className={styles.theme}
+                        style={{ '--theme': themeLookOf(category).tone } as CSSProperties}
+                      >
+                        <ThemeIcon categoryId={category} size={18} />
+                      </span>
+                    </td>
+                    <td className={styles.answerCell}>
                       <span className={styles.answer}>{round.answer}</span>
                       {details && <span className={styles.details}>{details}</span>}
                       {round.aliases && round.aliases.length > 0 && (
@@ -129,8 +128,18 @@ export default function RecapList({
                           aussi accepté : {round.aliases.join(', ')}
                         </span>
                       )}
+                      {speed && self.kind === 'found' && typeof self.atMs === 'number' && (
+                        <span className={styles.details}>
+                          Toi : {formatFoundAt(self.atMs)} · +{self.points ?? 0}
+                        </span>
+                      )}
+                      {self.kind === 'missed' && (
+                        <span className={styles.wrong}>
+                          <span className="iozy-sr-only">raté · </span>« {self.text} »
+                        </span>
+                      )}
                     </td>
-                    <td className={styles.findersCell} data-label="Trouvé par">
+                    <td className={styles.findersCell}>
                       {round.found.length === 0 ? (
                         <span className={styles.muted}>personne</span>
                       ) : (
@@ -138,11 +147,9 @@ export default function RecapList({
                           className={styles.finders}
                           aria-label={round.found.map((id) => playerOf(id).name).join(', ')}
                         >
-                          {/* Têtes et noms : sans compte, toutes les têtes se ressemblent */}
                           {round.found.slice(0, FINDERS_SHOWN).map((id) => (
-                            <span key={id} className={styles.finderChip} aria-hidden="true">
+                            <span key={id} title={playerOf(id).name} aria-hidden="true">
                               <PlayerAvatar className={styles.finder} look={playerOf(id).look} />
-                              <span className={styles.finderName}>{playerOf(id).name}</span>
                             </span>
                           ))}
                           {round.found.length > FINDERS_SHOWN && (
@@ -159,51 +166,49 @@ export default function RecapList({
                           )}
                         </span>
                       )}
+                      {fastest && (
+                        <span className={styles.fastest}>
+                          {playerOf(fastest.playerId).name} · {formatFoundAt(fastest.atMs)}
+                        </span>
+                      )}
                     </td>
-                    {speed && (
-                      <td className={styles.fastest} data-label="Le plus rapide">
-                        {fastest
-                          ? `${playerOf(fastest.playerId).name} · ${formatFoundAt(fastest.atMs)}`
-                          : '—'}
-                      </td>
-                    )}
                     {played && (
-                      <td className={styles.selfCell} data-label="Toi">
-                        {self.kind === 'found' && (
-                          <span className={`${styles.pill} ${styles.pillFound}`}>
-                            {speed && typeof self.atMs === 'number'
-                              ? `${formatFoundAt(self.atMs)} · +${self.points ?? 0}`
-                              : 'trouvé'}
-                          </span>
-                        )}
-                        {/* Rien proposé : on ne sait pas s'il a voté « Passer » (P2-12) */}
-                        {self.kind === 'silent' && <span className={styles.pill}>pas répondu</span>}
-                        {self.kind === 'missed' && (
-                          <span className={`${styles.pill} ${styles.pillMissed}`}>
-                            raté · « {self.text} »
-                          </span>
-                        )}
+                      <td className={styles.selfCell}>
+                        <span
+                          className={styles.verdict}
+                          data-kind={self.kind}
+                          title={VERDICTS[self.kind]}
+                        >
+                          {self.kind === 'found' ? (
+                            <Check size={16} strokeWidth={3} aria-hidden="true" />
+                          ) : self.kind === 'missed' ? (
+                            <X size={16} strokeWidth={3} aria-hidden="true" />
+                          ) : (
+                            <Minus size={16} strokeWidth={3} aria-hidden="true" />
+                          )}
+                          <span className="iozy-sr-only">{VERDICTS[self.kind]}</span>
+                        </span>
                       </td>
                     )}
                     <td className={styles.actionCell}>
                       <button
                         type="button"
-                        className={`iozy-verre ${styles.replayButton}`}
+                        className={styles.replayButton}
                         onClick={() => onReplay(playing ? null : round)}
-                        aria-pressed={playing}
+                        aria-label={playing ? 'Arrêter' : `Réécouter ${round.answer}`}
+                        title={playing ? 'Arrêter' : 'Réécouter'}
                       >
                         {playing ? (
-                          <Pause size={14} aria-hidden="true" />
+                          <Pause size={18} aria-hidden="true" />
                         ) : (
-                          <Play size={14} aria-hidden="true" />
+                          <Play size={18} aria-hidden="true" />
                         )}
-                        {playing ? 'Arrêter' : 'Réécouter'}
                       </button>
                     </td>
                   </tr>
                   {playing && replayPlayer && (
                     <tr className={styles.replayRow}>
-                      <td colSpan={5 + Number(speed) + Number(played)}>{replayPlayer}</td>
+                      <td colSpan={5 + Number(played)}>{replayPlayer}</td>
                     </tr>
                   )}
                 </Fragment>

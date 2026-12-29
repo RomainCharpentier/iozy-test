@@ -73,52 +73,18 @@
   font-size: 0.75rem;
 }
 
-// Téléphone : le code à gauche, le lien à droite ; le QR n'y sert pas (on tient l'appareil)
 @media (max-width: #{bp.$bp-md - 1px}) {
   .invite {
-    grid-template-columns: minmax(0, 1fr);
+    justify-content: start;
   }
 
-  .qr {
-    display: none;
-  }
-
-  .text {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    justify-items: stretch;
-    gap: 0 0.75rem;
-  }
-
-  .label {
-    grid-column: 1;
-    font-size: 0.875rem;
+  .qr svg {
+    width: 5rem;
+    height: 5rem;
   }
 
   .code {
-    grid-column: 1;
-    margin: 0;
-    font-size: 1.625rem;
-    letter-spacing: 0.08em;
-  }
-
-  .copy {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    min-width: 0;
-    padding-inline: 1rem;
-    font-size: 0.9375rem;
-  }
-}
-
-@media (max-width: 359px) {
-  .code {
-    font-size: 1.25rem;
-  }
-
-  .copy {
-    padding-inline: 0.75rem;
-    font-size: 0.875rem;
+    font-size: 1.5rem;
   }
 }
 

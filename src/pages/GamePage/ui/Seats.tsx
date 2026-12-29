@@ -1,5 +1,16 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Check, Ellipsis, Flame, SkipForward, X, type LucideIcon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Ellipsis,
+  Flame,
+  LayoutGrid,
+  Rows2,
+  SkipForward,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
 import styles from '@/pages/GamePage/ui/Seats.module.scss'
 import ChibiView from '@/components/avatar/ChibiView'
 import Lives from '@/components/common/Lives'
@@ -10,13 +21,19 @@ import { isOnFire } from '@/lib/game/liveFeel'
 import { formatFoundAt } from '@/lib/game/rules'
 import { isOut } from '@/lib/game/survival'
 import { teamById } from '@/lib/game/teams'
+import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import type { Player } from '@/lib/game/types'
 import type { LiveBubble } from '@/pages/GamePage/useLiveFeel'
 
-/** Au-delà, des cases serrées avec la tête seule */
-export const SEATS_BUST_MAX = 6
-/** Au-delà, chaque case ne garde que l'essentiel : la foule */
-export const SEATS_ROOMY_MAX = 12
+/** Au-delà, une rangée qui défile, avec son tri et « Voir tout » */
+export const SEATS_ROW_MAX = 6
+
+const SORTS = [
+  { id: 'score', name: 'Score' },
+  { id: 'answer', name: 'Réponse' },
+  { id: 'name', name: 'Nom' },
+] as const
+type SeatSort = (typeof SORTS)[number]['id']
 
 export type SeatTone = 'done' | 'ok' | 'ko' | 'none'
 
@@ -79,12 +96,32 @@ export function seatStateOf(playerId: string, round: SeatRound): SeatState {
   }
 }
 
-/** L'ordre du classement, figé le temps d'un extrait : rien ne bouge à la révélation */
-function useSeatOrder(players: Player[], questionIndex: number): Player[] {
-  const orderRef = useRef<{ index: number; ids: string[] } | null>(null)
-  if (orderRef.current?.index !== questionIndex) {
-    const ranked = [...players].sort((a, b) => (b.lives ?? 0) - (a.lives ?? 0) || b.score - a.score)
-    orderRef.current = { index: questionIndex, ids: ranked.map((p) => p.id) }
+/**
+ * L'ordre des places, figé le temps d'un extrait : rien ne bouge à la révélation. Le tri
+ * « Réponse » seul suit la devinette (les premiers à répondre devant), puis se fige aussi.
+ */
+function useSeatOrder(
+  players: Player[],
+  questionIndex: number,
+  sort: SeatSort,
+  answered: string[],
+  guessing: boolean
+): Player[] {
+  const orderRef = useRef<{ index: number; sort: SeatSort; ids: string[] } | null>(null)
+  const last = orderRef.current
+  if (last?.index !== questionIndex || last.sort !== sort || (sort === 'answer' && guessing)) {
+    const place = (id: string) => {
+      const at = answered.indexOf(id)
+      return at < 0 ? Infinity : at
+    }
+    const ranked = [...players].sort(
+      (a, b) =>
+        (sort === 'name' && a.name.localeCompare(b.name, 'fr')) ||
+        (sort === 'answer' && place(a.id) !== place(b.id) && place(a.id) - place(b.id)) ||
+        (b.lives ?? 0) - (a.lives ?? 0) ||
+        b.score - a.score
+    )
+    orderRef.current = { index: questionIndex, sort, ids: ranked.map((p) => p.id) }
   }
   const { ids } = orderRef.current!
   // Un arrivant prend la dernière place
@@ -112,9 +149,9 @@ interface SeatsProps extends SeatRound {
 }
 
 /**
- * Les places des joueurs, sous la réponse : une carte chacun, dans l'ordre du classement.
- * Jusqu'à six, le chibi en buste et ce qu'il a répondu ; au-delà, des cases sur deux rangées
- * où un ✓ ou un ✗ suffit. Toucher une place ouvre la carte du joueur.
+ * Les places des joueurs, sous la réponse : une carte chacun, le personnage et ce qu'il a
+ * répondu. Jusqu'à six sur une rangée ; au-delà, la rangée défile sous une barre (tri, flèches),
+ * et « Voir tout » les montre tous en petites cases. Toucher une place ouvre la carte du joueur.
  */
 export default function Seats({
   players,
@@ -136,172 +173,214 @@ export default function Seats({
     const timeoutId = window.setTimeout(() => setSelfSad(false), 1000)
     return () => window.clearTimeout(timeoutId)
   }, [selfMissKey])
+  const [sort, setSort] = useState<SeatSort>('score')
+  const [showAll, setShowAll] = useState(false)
+  const rowRef = useRef<HTMLDivElement>(null)
   // L'animateur ne joue pas : il n'est pas classé
   const seated = useSeatOrder(
     players.filter((p) => !p.isAnimator),
-    questionIndex
+    questionIndex,
+    sort,
+    [...round.foundPlayerIds, ...round.answeredPlayers],
+    !round.isRevealPhase
   )
   const count = seated.length
   if (count === 0) return null
 
-  const busts = count <= SEATS_BUST_MAX
-  const half = Math.ceil(count / 2)
-  // Cinq et six ne tiennent pas en buste sur une fenêtre étroite
-  const tight = busts && count > 4
+  const crowd = count > SEATS_ROW_MAX
+  // La télé ne se touche pas : tout le monde y est toujours visible
+  const compact = crowd && (showAll || tv)
+  const slide = (way: number) =>
+    rowRef.current?.scrollBy({ left: way * rowRef.current.clientWidth * 0.8, behavior: 'smooth' })
   return (
     <section
       className={styles.seats}
       aria-label="Classement"
       data-testid="game-players-panel"
-      data-busts={busts || undefined}
-      data-tight={tight || undefined}
-      data-crowd={count > SEATS_ROOMY_MAX || undefined}
+      data-view={compact ? 'all' : crowd ? 'row' : 'cards'}
+      data-count={count}
       data-tv={tv || undefined}
-      style={
-        {
-          '--cols': busts ? count : Math.min(10, half),
-          '--cols-md': count <= 4 ? count : count <= SEATS_ROOMY_MAX ? half : 7,
-          '--cols-sm': count === 1 ? 1 : count <= 8 ? 2 : count <= SEATS_ROOMY_MAX ? 3 : 4,
-        } as CSSProperties
-      }
     >
-      {seated.map((player) => {
-        const isSelf = player.id === selfId
-        const base = seatStateOf(player.id, round)
-        // Essai raté pendant l'écoute : son propre chibi fait la moue, puis revient
-        const missed = isSelf && selfSad && !round.isRevealPhase && base.pose === 'neutral'
-        const pose = missed ? 'sad' : base.pose
-        const out = isOut(player)
-        const choosing = player.id === choosingId
-        // « Survie » : la chute se dit à la révélation de son dernier extrait
-        const fell = out && round.isRevealPhase && player.outAt === questionIndex + 1
-        const skipping =
-          !round.isRevealPhase && base.tone !== 'ok' && !out && skipVotes.has(player.id)
-        const tag: { tone: string; Icon?: LucideIcon; text: string; quiet?: boolean } | null = fell
-          ? { tone: 'ko', Icon: X, text: 'éliminé' }
-          : out
-            ? { tone: 'out', text: `extrait ${player.outAt}` }
-            : choosing
-              ? { tone: 'done', Icon: Ellipsis, text: 'choisit' }
-              : skipping
-                ? { tone: 'skip', Icon: SkipForward, text: 'Veut passer', quiet: true }
-                : base.label
-                  ? {
-                      tone: base.tone,
-                      Icon: base.tone === 'ko' ? X : Check,
-                      text: base.label,
-                      quiet: base.tone === 'done' || base.label === 'Raté',
-                    }
-                  : busts && searching && !round.isRevealPhase
-                    ? { tone: 'wait', Icon: Ellipsis, text: 'Cherche', quiet: true }
-                    : null
-        // Rang de compétition : égalités au même rang, aucun tant que personne n'a marqué
-        const rank = 1 + seated.filter((p) => p.score > player.score).length
-        const onFire = isOnFire(player.streak)
-        const gained = typeof base.points === 'number' && base.points > 0
-        const team = teamById(player.team)
-        const bubble = bubbles[player.id]
-        const won = base.tone === 'ok'
-        const chibi = (crop: 'bust' | 'head', className: string): ReactNode => (
-          <ChibiView
-            look={chibiOf(player.look)}
-            pose={pose}
-            crop={crop}
-            // Victoire (trouvé) ou échec (raté, essai faux), rien d'autre
-            motion={won ? 'hop' : base.tone === 'ko' || missed ? 'shake' : null}
-            motionKey={`${questionIndex}-${base.tone}-${round.isRevealPhase}-${missed ? selfMissKey : 0}`}
-            label=""
-            className={className}
-          />
-        )
-        const seat = {
-          className: styles.seat,
-          'data-testid': 'seat',
-          'data-tone': out && !fell ? 'out' : tag?.tone,
-          'data-pose': pose,
-          'data-self': isSelf || undefined,
-          'data-out': out || undefined,
-          'data-away': player.connected === false || undefined,
-        }
-        const content = (
-          <>
-            {busts && chibi('bust', styles.bust)}
-            {(!busts || count > 4) && chibi('head', styles.head)}
-            <span className={styles.text}>
-              <span className={styles.name}>
-                {team && (
-                  <span className={styles.team} style={{ background: team.tone }} title={team.name}>
-                    <span className="iozy-sr-only">Équipe {team.name} : </span>
-                  </span>
-                )}
-                <span className={styles.nameText}>{player.name}</span>
-                {isSelf && <span className="iozy-sr-only"> (toi)</span>}
-                {player.connected === false && <span className="iozy-sr-only"> (absent)</span>}
-                {out && !fell && <span className="iozy-sr-only"> (éliminé)</span>}
-              </span>
-              <span className={styles.score}>
-                {typeof player.lives === 'number' ? (
-                  <Lives lives={player.lives} size="1em" short={count > SEATS_ROOMY_MAX} />
-                ) : (
-                  <>
-                    <span>{player.score}</span>
-                    {/* Place serrée : la flamme avant l'unité */}
-                    {!(tight && onFire) && (
+      {crowd && !tv && (
+        <div className={styles.bar}>
+          <b className={styles.count}>{count} joueurs</b>
+          <div className={styles.sorts} role="radiogroup" aria-label="Trier les joueurs">
+            {SORTS.map(({ id, name }) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={sort === id}
+                tabIndex={sort === id ? 0 : -1}
+                onKeyDown={radioGroupKeys}
+                onClick={() => setSort(id)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          {!showAll && (
+            <span className={styles.arrows}>
+              <button type="button" aria-label="Joueurs précédents" onClick={() => slide(-1)}>
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Joueurs suivants" onClick={() => slide(1)}>
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </span>
+          )}
+          <button
+            type="button"
+            className={styles.all}
+            aria-expanded={showAll}
+            onClick={() => setShowAll(!showAll)}
+          >
+            {showAll ? (
+              <Rows2 size={18} aria-hidden="true" />
+            ) : (
+              <LayoutGrid size={18} aria-hidden="true" />
+            )}
+            {showAll ? 'Réduire' : 'Voir tout'}
+          </button>
+        </div>
+      )}
+      <div ref={rowRef} className={styles.list}>
+        {seated.map((player) => {
+          const isSelf = player.id === selfId
+          const base = seatStateOf(player.id, round)
+          // Essai raté pendant l'écoute : son propre chibi fait la moue, puis revient
+          const missed = isSelf && selfSad && !round.isRevealPhase && base.pose === 'neutral'
+          const pose = missed ? 'sad' : base.pose
+          const out = isOut(player)
+          const choosing = player.id === choosingId
+          // « Survie » : la chute se dit à la révélation de son dernier extrait
+          const fell = out && round.isRevealPhase && player.outAt === questionIndex + 1
+          const skipping =
+            !round.isRevealPhase && base.tone !== 'ok' && !out && skipVotes.has(player.id)
+          const tag: { tone: string; Icon?: LucideIcon; text: string; quiet?: boolean } | null =
+            fell
+              ? { tone: 'ko', Icon: X, text: 'éliminé' }
+              : out
+                ? { tone: 'out', text: `extrait ${player.outAt}` }
+                : choosing
+                  ? { tone: 'done', Icon: Ellipsis, text: 'choisit' }
+                  : skipping
+                    ? { tone: 'skip', Icon: SkipForward, text: 'Veut passer', quiet: true }
+                    : base.label
+                      ? {
+                          tone: base.tone,
+                          Icon: base.tone === 'ko' ? X : Check,
+                          text: base.label,
+                          quiet: base.tone === 'done' || base.label === 'Raté',
+                        }
+                      : !compact && searching && !round.isRevealPhase
+                        ? { tone: 'wait', Icon: Ellipsis, text: 'Cherche', quiet: true }
+                        : null
+          // Rang de compétition : égalités au même rang, aucun tant que personne n'a marqué
+          const rank = 1 + seated.filter((p) => p.score > player.score).length
+          const onFire = isOnFire(player.streak)
+          const gained = typeof base.points === 'number' && base.points > 0
+          const team = teamById(player.team)
+          const bubble = bubbles[player.id]
+          const won = base.tone === 'ok'
+          const seat = {
+            className: styles.seat,
+            'data-testid': 'seat',
+            'data-tone': out && !fell ? 'out' : tag?.tone,
+            'data-pose': pose,
+            'data-self': isSelf || undefined,
+            'data-out': out || undefined,
+            'data-away': player.connected === false || undefined,
+          }
+          const content = (
+            <>
+              <ChibiView
+                look={chibiOf(player.look)}
+                pose={pose}
+                crop={compact ? 'head' : 'full'}
+                // Victoire (trouvé) ou échec (raté, essai faux), rien d'autre
+                motion={won ? 'hop' : base.tone === 'ko' || missed ? 'shake' : null}
+                motionKey={`${questionIndex}-${base.tone}-${round.isRevealPhase}-${missed ? selfMissKey : 0}`}
+                label=""
+                className={compact ? styles.head : styles.body}
+              />
+              <span className={styles.text}>
+                <span className={styles.name}>
+                  {team && (
+                    <span
+                      className={styles.team}
+                      style={{ background: team.tone }}
+                      title={team.name}
+                    >
+                      <span className="iozy-sr-only">Équipe {team.name} : </span>
+                    </span>
+                  )}
+                  <span className={styles.nameText}>{player.name}</span>
+                  {isSelf && <span className="iozy-sr-only"> (toi)</span>}
+                  {player.connected === false && <span className="iozy-sr-only"> (absent)</span>}
+                  {out && !fell && <span className="iozy-sr-only"> (éliminé)</span>}
+                </span>
+                <span className={styles.score}>
+                  {typeof player.lives === 'number' ? (
+                    <Lives lives={player.lives} size="1em" short={compact} />
+                  ) : (
+                    <>
+                      <span>{player.score}</span>
                       <span className={styles.unit}>{player.score > 1 ? 'pts' : 'pt'}</span>
-                    )}
-                  </>
-                )}
-                {gained && (
-                  <span className={styles.points} aria-hidden={won || undefined}>
-                    +{base.points}
-                  </span>
-                )}
-                {onFire && !(tight && gained) && (
-                  <span className={styles.fire} data-testid="seat-fire">
-                    <Flame size="0.95em" strokeWidth={2.5} aria-hidden="true" />
-                    {player.streak}
-                    <span className="iozy-sr-only"> d’affilée</span>
-                  </span>
-                )}
+                    </>
+                  )}
+                  {gained && (
+                    <span className={styles.points} aria-hidden={won || undefined}>
+                      +{base.points}
+                    </span>
+                  )}
+                  {onFire && (
+                    <span className={styles.fire} data-testid="seat-fire">
+                      <Flame size="0.95em" strokeWidth={2.5} aria-hidden="true" />
+                      {player.streak}
+                      <span className="iozy-sr-only"> d’affilée</span>
+                    </span>
+                  )}
+                </span>
               </span>
               {bubble?.text && (
                 <span key={bubble.seq} className={styles.say}>
                   {bubble.text}
                 </span>
               )}
-            </span>
-            {tag && (
-              <span
-                className={styles.tag}
-                data-tone={tag.tone}
-                data-quiet={tag.quiet || undefined}
-                data-points={(tag.tone === 'ok' && gained) || undefined}
-              >
-                {tag.Icon && <tag.Icon size="1em" strokeWidth={3.5} aria-hidden="true" />}
-                <span className={styles.tagText}>{tag.text}</span>
-              </span>
-            )}
-          </>
-        )
-        return tv ? (
-          <div key={player.id} {...seat}>
-            {content}
-          </div>
-        ) : (
-          <PlayerMiniCard
-            key={player.id}
-            player={player}
-            rank={rank}
-            isSelf={isSelf}
-            roomCode={roomCode}
-            side="top"
-          >
-            <button type="button" {...seat}>
+              {tag && (
+                <span
+                  className={styles.tag}
+                  data-tone={tag.tone}
+                  data-quiet={tag.quiet || undefined}
+                  data-points={(tag.tone === 'ok' && gained) || undefined}
+                >
+                  {tag.Icon && <tag.Icon size="1em" strokeWidth={3.5} aria-hidden="true" />}
+                  <span className={styles.tagText}>{tag.text}</span>
+                </span>
+              )}
+            </>
+          )
+          return tv ? (
+            <div key={player.id} {...seat}>
               {content}
-            </button>
-          </PlayerMiniCard>
-        )
-      })}
+            </div>
+          ) : (
+            <PlayerMiniCard
+              key={player.id}
+              player={player}
+              rank={rank}
+              isSelf={isSelf}
+              roomCode={roomCode}
+              side="top"
+            >
+              <button type="button" {...seat}>
+                {content}
+              </button>
+            </PlayerMiniCard>
+          )
+        })}
+      </div>
     </section>
   )
 }

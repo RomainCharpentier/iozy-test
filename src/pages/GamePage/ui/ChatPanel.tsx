@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Flame, SendHorizontal } from 'lucide-react'
+import { Flame, PanelRightClose, SendHorizontal, X } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/ChatPanel.module.scss'
 import { CHAT_MAX_LENGTH } from '@/lib/game/liveFeel'
 import type { ChatMessage } from '@/pages/GamePage/useLiveFeel'
@@ -19,6 +19,8 @@ interface ChatPanelProps {
   coolingDown?: boolean
   /** L'annonce des séries de l'extrait (« Léa : 3 d’affilée, en feu ! ») */
   news?: string | null
+  /** Replie la colonne, ferme le tiroir */
+  onClose?: () => void
 }
 
 /**
@@ -34,6 +36,7 @@ export default function ChatPanel({
   drawer = false,
   coolingDown = false,
   news,
+  onClose,
 }: ChatPanelProps) {
   const [draft, setDraft] = useState('')
   const logRef = useRef<HTMLDivElement>(null)
@@ -66,9 +69,26 @@ export default function ChatPanel({
 
   return (
     <section className={styles.chat} aria-labelledby="game-chat-title" data-testid="game-chat">
-      <h2 id="game-chat-title" className={styles.title}>
-        Chat
-      </h2>
+      <header className={styles.header}>
+        <h2 id="game-chat-title" className={styles.title}>
+          Chat
+        </h2>
+        {onClose && (
+          <button
+            type="button"
+            className={styles.close}
+            onClick={onClose}
+            aria-label="Fermer le chat"
+            title="Fermer le chat"
+          >
+            {drawer ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <PanelRightClose size={20} aria-hidden="true" />
+            )}
+          </button>
+        )}
+      </header>
       <div ref={logRef} className={styles.log} role="log" aria-label="Messages">
         {news && (
           <div className={styles.news} data-testid="streak-news">

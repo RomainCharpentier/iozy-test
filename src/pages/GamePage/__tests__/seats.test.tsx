@@ -2,8 +2,8 @@
  * Les places des joueurs : ce que chacune montre pendant la devinette (jamais la réponse) et
  * au reveal ; un joueur sans compte porte l'« Invité ».
  */
-import { act, render, screen } from '@testing-library/react'
-import Seats, { SEATS_BUST_MAX, SEATS_ROOMY_MAX, seatStateOf } from '@/pages/GamePage/ui/Seats'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import Seats, { SEATS_ROW_MAX, seatStateOf } from '@/pages/GamePage/ui/Seats'
 import { chibiOf, GUEST_CHIBI } from '@/lib/avatar/player'
 import type { Player } from '@/lib/game/types'
 
@@ -92,20 +92,35 @@ describe('Places des joueurs', () => {
     }
   })
 
-  it('jusqu’à six, le buste ; au-delà, la tête seule ; à la foule, un cœur et le nombre', () => {
+  it('jusqu’à six, des cartes ; au-delà, une rangée à trier, et « Voir tout »', () => {
     const many = (count: number): Player[] =>
-      Array.from({ length: count }, (_, i) => ({ id: `p${i}`, name: `J${i}`, score: 0, lives: 2 }))
+      Array.from({ length: count }, (_, i) => ({ id: `p${i}`, name: `J${i}`, score: i }))
     const { rerender } = render(
-      <Seats players={many(SEATS_BUST_MAX)} questionIndex={0} {...round()} />
+      <Seats players={many(SEATS_ROW_MAX)} questionIndex={0} {...round()} />
     )
     const panel = screen.getByTestId('game-players-panel')
-    expect(panel.getAttribute('data-busts')).toBe('true')
-    rerender(<Seats players={many(SEATS_BUST_MAX + 1)} questionIndex={0} {...round()} />)
-    expect(panel.getAttribute('data-busts')).toBeNull()
-    expect(screen.getAllByTestId('lives')[0].querySelectorAll('svg')).toHaveLength(3)
-    rerender(<Seats players={many(SEATS_ROOMY_MAX + 1)} questionIndex={0} {...round()} />)
-    expect(screen.getAllByTestId('lives')[0].querySelectorAll('svg')).toHaveLength(1)
-    expect(screen.getAllByTestId('lives')[0].textContent).toBe('2')
+    expect(panel.getAttribute('data-view')).toBe('cards')
+    expect(screen.queryByRole('radiogroup')).toBeNull()
+    rerender(<Seats players={many(SEATS_ROW_MAX + 1)} questionIndex={0} {...round()} />)
+    expect(panel.getAttribute('data-view')).toBe('row')
+    fireEvent.click(screen.getByRole('button', { name: 'Voir tout' }))
+    expect(panel.getAttribute('data-view')).toBe('all')
+  })
+
+  it('tri « Réponse » : ceux qui ont répondu d’abord, sans rien changer à la révélation', () => {
+    const many: Player[] = Array.from({ length: 7 }, (_, i) => ({
+      id: `p${i}`,
+      name: `J${i}`,
+      score: 0,
+    }))
+    const first = () => screen.getAllByTestId('seat')[0].textContent
+    const r = round({ answeredPlayers: new Set(['p4']) })
+    const { rerender } = render(<Seats players={many} questionIndex={0} {...r} />)
+    expect(first()).toMatch(/J0/)
+    fireEvent.click(screen.getByRole('radio', { name: 'Réponse' }))
+    expect(first()).toMatch(/J4/)
+    rerender(<Seats players={many} questionIndex={0} {...r} isRevealPhase />)
+    expect(first()).toMatch(/J4/)
   })
 
   it('champ vidé avant la fin : rien répondu, ni ✗ ni « Raté »', () => {

@@ -1,7 +1,7 @@
 import ThemeIcon from '@/components/common/ThemeIcon'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
-import { Check, ChevronDown, Play, SlidersHorizontal } from 'lucide-react'
+import { Check, ChevronDown, Minus, Play, SlidersHorizontal } from 'lucide-react'
 import { ModeSymbol } from '@/components/common/LobbyStage'
 import LobbyBar from '@/components/common/LobbyBar'
 import { GAME_MODES, modeOf, withMode } from '@/lib/game/modes'
@@ -11,6 +11,7 @@ import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { loadBankSummary } from '@/services/bankService'
 import { isSubTheme, parentOf, subThemeLabel, subThemesOf, themeNameOf } from '@/lib/game/subThemes'
+import { universesOf, type Universe } from '@/lib/game/universes'
 import { TIMING } from '@/services/gameService'
 import { soundManager } from '@/utils/sounds'
 import { settingsService } from '@/services/settingsService'
@@ -69,10 +70,17 @@ interface RoomConfigPanelProps {
   playerCount?: number
   /** À la fin des réglages : « Enregistrer » */
   save?: ReactNode
+  /** Le chat replié, au bout de la barre du bas */
+  chat?: ReactNode
 }
 
 /** Les places proposées dans le salon (le serveur accepte aussi 2 et 10) */
 export const MAX_PLAYER_OPTIONS: (number | null)[] = [null, 4, 6, 8, 12, 16, 20]
+
+/** Les sous-thèmes montrés dans la carte d'un univers d'un seul thème ; les autres se déplient */
+const INLINE_SUBS = 4
+/** Et sur une carte étroite (RoomConfigPanel.module.scss) */
+const INLINE_SUBS_NARROW = 2
 
 /** Le plafond d'un salon public (même valeur que `PUBLIC_MAX_PLAYERS` côté serveur) */
 export const PUBLIC_MAX_PLAYERS = 12
@@ -105,6 +113,7 @@ export default function RoomConfigPanel({
   onLateJoinChange,
   playerCount = 0,
   save,
+  chat,
 }: RoomConfigPanelProps) {
   const [categoryInfos, setCategoryInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
   // Nombre de questions par thème ; null tant qu'il n'est pas connu (ou si la banque ne
@@ -114,8 +123,8 @@ export default function RoomConfigPanel({
   const [custom, setCustom] = useState(false)
   // « Modifier les règles » : fermé au départ, reste comme l'hôte l'a laissé
   const [moreOpen, setMoreOpen] = useState(false)
-  // Le thème dont les sous-thèmes sont dépliés
-  const [openTheme, setOpenTheme] = useState<Category | null>(null)
+  // L'univers dont les sous-thèmes sont dépliés
+  const [openUniverse, setOpenUniverse] = useState<string | null>(null)
 
   // Constantes
   const MIN_COUNT = 1
@@ -229,6 +238,21 @@ export default function RoomConfigPanel({
     )
   }
 
+  /** L'univers entier : le cocher complète ses thèmes, le décocher les retire tous */
+  const toggleUniverse = ({ categories }: Universe) => {
+    if (!onCategoriesChange) return
+    soundManager.playClick()
+    const others = selectedCategories.filter((c) => !categories.includes(parentOf(c)))
+    onCategoriesChange(
+      categories.every((id) => selectedCategories.includes(id))
+        ? others
+        : [
+            ...themeIds.filter((id) => categories.includes(id) || others.includes(id)),
+            ...others.filter(isSubTheme),
+          ]
+    )
+  }
+
   const toggleAll = () => {
     if (!onCategoriesChange) return
     soundManager.playClick()
@@ -277,6 +301,30 @@ export default function RoomConfigPanel({
     if (availableCount > 0) onQuestionCountChange(Math.min(format.questionCount, safeMax))
   }
 
+  const universes = universesOf(themeIds, categoryInfos)
+  const opened = universes.find((u) => u.id === openUniverse)
+
+  /** Un sous-thème à cocher, dans sa carte ou déplié */
+  const subChip = (sub: Category) => {
+    const count = countsByCategory?.get(sub) ?? 0
+    return (
+      <button
+        key={sub}
+        type="button"
+        className={styles.chip}
+        aria-pressed={
+          selectedCategories.includes(sub) || selectedCategories.includes(parentOf(sub))
+        }
+        onClick={() => toggleSubTheme(sub)}
+      >
+        {subThemeLabel(sub)}
+        <span className="iozy-sr-only">
+          , {count} extrait{count > 1 ? 's' : ''}
+        </span>
+      </button>
+    )
+  }
+
   /** Ce que l'hôte a changé dans « Plus de réglages », à lire sans l'ouvrir */
   const changed = [
     teams > 0 && `${teams} équipes`,
@@ -296,7 +344,7 @@ export default function RoomConfigPanel({
   return (
     <>
       {rules && onRulesChange && (
-        <section className={styles.block} aria-labelledby="room-mode-label">
+        <section className={`${styles.block} ${styles.modes}`} aria-labelledby="room-mode-label">
           <h2 className={styles.blockTitle} id="room-mode-label">
             Jeu
           </h2>
@@ -341,178 +389,118 @@ export default function RoomConfigPanel({
         </section>
       )}
 
-      <div className={styles.two}>
-        <section className={styles.block} aria-labelledby="room-length-label">
-          <h2 className={styles.blockTitle} id="room-length-label">
-            {survival ? 'Chrono' : 'Durée'}
+      <section className={`${styles.block} ${styles.themes}`} aria-labelledby="room-themes-label">
+        <div className={styles.labelRow}>
+          <h2 className={styles.blockTitle} id="room-themes-label">
+            Thèmes
           </h2>
-          {/* « Survie » n'a pas de nombre d'extraits : il ne reste que le chrono */}
-          {!survival && (
-            <Segmented
-              id="room-format"
-              label="Durée"
-              labelHidden
-              grid={4}
-              value={showSliders || !activeFormat ? 'perso' : activeFormat.id}
-              onChange={chooseFormat}
-              options={[
-                ...GAME_FORMATS.map((f) => ({
-                  value: f.id as string,
-                  label: f.label,
-                  meta: formatMeta(f.questionCount, f.timeLimit),
-                })),
-                {
-                  value: 'perso',
-                  label: 'Perso',
-                  meta: showSliders ? formatMeta(safeCount, timeLimit) : undefined,
-                },
-              ]}
-            />
+          {canEditThemes && (
+            <span className={styles.themesCount}>
+              {themeIds.filter(isChosen).length} sur {themeIds.length}
+            </span>
           )}
-          {(showSliders || survival) && (
-            <div className={styles.sliders}>
-              <Slider
-                id="room-time-limit"
-                label={survival ? 'Par extrait' : 'Chrono'}
-                name="Chrono par extrait"
-                min={TIMING.MIN_TIME_LIMIT}
-                max={TIMING.MAX_TIME_LIMIT}
-                step={TIMING.TIME_LIMIT_STEP}
-                value={timeLimit}
-                shown={`${timeLimit} s`}
-                onChange={(value) => {
-                  onTimeLimitChange(value)
-                  soundManager.playClick()
-                }}
-              />
-              {!survival && (
-                <Slider
-                  id="room-question-count"
-                  label="Extraits"
-                  name="Nombre d’extraits"
-                  min={MIN_COUNT}
-                  max={safeMax}
-                  value={safeCount}
-                  shown={String(safeCount)}
-                  disabled={availableCount === 0}
-                  onChange={handleQuestionCountChange}
-                />
-              )}
-            </div>
+          {canEditThemes && playableIds.length > 1 && (
+            <button type="button" className={styles.linkButton} onClick={toggleAll}>
+              {allSelected ? 'Tout décocher' : 'Tout cocher'}
+            </button>
           )}
-        </section>
-
-        <section className={styles.block} aria-labelledby="room-themes-label">
-          <div className={styles.labelRow}>
-            <h2 className={styles.blockTitle} id="room-themes-label">
-              Thèmes
-            </h2>
-            {canEditThemes && (
-              <span className={styles.themesCount}>
-                {themeIds.filter(isChosen).length} sur {themeIds.length}
-              </span>
-            )}
-            {canEditThemes && playableIds.length > 1 && (
-              <button type="button" className={styles.linkButton} onClick={toggleAll}>
-                {allSelected ? 'Tout décocher' : 'Tout cocher'}
-              </button>
-            )}
-          </div>
-          {canEditThemes ? (
-            <div className={styles.themeRow} role="group" aria-labelledby="room-themes-label">
-              {themeIds.map((id) => {
-                const { name } = getCategoryInfo(id)
-                const selected = selectedCategories.includes(id)
-                const chosenSubs = selectedCategories.filter(
-                  (c) => isSubTheme(c) && parentOf(c) === id
-                )
-                const partial = !selected && chosenSubs.length > 0
-                const count = countsByCategory?.get(id) ?? 0
-                const subs = subThemesOf(id, countsByCategory)
-                return (
-                  <div key={id} className={styles.themeChip} data-on={selected || partial}>
-                    <button
-                      type="button"
-                      className={styles.themeButton}
-                      aria-pressed={partial ? 'mixed' : selected}
-                      onClick={() => toggleTheme(id)}
-                    >
-                      <ThemeIcon categoryId={id} size={17} />
-                      {name}
-                      {partial && (
-                        <span className={styles.themePart}>
-                          {chosenSubs.length === 1
-                            ? subThemeLabel(chosenSubs[0])
-                            : chosenSubs.length}
-                        </span>
-                      )}
-                      <span className="iozy-sr-only">
-                        , {count} extrait{count > 1 ? 's' : ''}
-                      </span>
-                    </button>
-                    {subs.length > 0 && (
+        </div>
+        {canEditThemes ? (
+          <div className={styles.universes} role="group" aria-labelledby="room-themes-label">
+            {universes.map((u) => {
+              const all = u.categories.every((id) => selectedCategories.includes(id))
+              const some = !all && u.categories.some(isChosen)
+              const single = u.categories.length === 1
+              const subs = u.categories.flatMap((id) => subThemesOf(id, countsByCategory))
+              const isOpen = u.id === openUniverse
+              return (
+                <div key={u.id} className={styles.universe} data-on={all || some}>
+                  <button
+                    type="button"
+                    className={styles.universeHead}
+                    style={{ '--tone': u.tone } as CSSProperties}
+                    role="checkbox"
+                    aria-checked={some ? 'mixed' : all}
+                    onClick={() => toggleUniverse(u)}
+                  >
+                    <u.Icon size={20} aria-hidden="true" />
+                    <span>{u.name}</span>
+                    <i className={styles.box} aria-hidden="true">
+                      {all && <Check size={15} strokeWidth={3} />}
+                      {some && <Minus size={15} strokeWidth={3} />}
+                    </i>
+                  </button>
+                  <div className={styles.chips} data-single={single || undefined}>
+                    {single
+                      ? subs.slice(0, INLINE_SUBS).map(subChip)
+                      : u.categories.map((id) => {
+                          const selected = selectedCategories.includes(id)
+                          const count = countsByCategory?.get(id) ?? 0
+                          return (
+                            <button
+                              key={id}
+                              type="button"
+                              className={styles.chip}
+                              aria-pressed={selected || (isChosen(id) ? 'mixed' : false)}
+                              onClick={() => toggleTheme(id)}
+                            >
+                              {shortName(getCategoryInfo(id).name, u.name)}
+                              <span className="iozy-sr-only">
+                                , {count} extrait{count > 1 ? 's' : ''}
+                              </span>
+                            </button>
+                          )
+                        })}
+                    {subs.length > (single ? INLINE_SUBS_NARROW : 0) && (
                       <button
                         type="button"
-                        className={styles.subToggle}
-                        aria-expanded={openTheme === id}
-                        aria-controls={openTheme === id ? 'room-subthemes' : undefined}
-                        aria-label={`Sous-thèmes : ${name}`}
-                        onClick={() => setOpenTheme(openTheme === id ? null : id)}
+                        className={`${styles.chip} ${styles.subToggle}`}
+                        aria-expanded={isOpen}
+                        aria-controls={isOpen ? 'room-subthemes' : undefined}
+                        aria-label={`Sous-thèmes : ${u.name}`}
+                        title="Sous-thèmes"
+                        onClick={() => setOpenUniverse(isOpen ? null : u.id)}
                       >
                         <ChevronDown size={16} aria-hidden="true" />
                       </button>
                     )}
                   </div>
-                )
-              })}
-            </div>
-          ) : null}
-          {canEditThemes && openTheme && subThemesOf(openTheme, countsByCategory).length > 0 ? (
-            <div
-              id="room-subthemes"
-              className={`${styles.chips} ${styles.subThemes}`}
-              role="group"
-              aria-label={`Sous-thèmes : ${getCategoryInfo(openTheme).name}`}
-              data-testid="room-subthemes"
-            >
-              {subThemesOf(openTheme, countsByCategory).map((sub) => {
-                const selected =
-                  selectedCategories.includes(sub) || selectedCategories.includes(openTheme)
-                const count = countsByCategory?.get(sub) ?? 0
-                return (
-                  <button
-                    key={sub}
-                    type="button"
-                    className={`${styles.theme} ${styles.subTheme} ${selected ? styles.themeSelected : ''}`}
-                    aria-pressed={selected}
-                    onClick={() => toggleSubTheme(sub)}
+                </div>
+              )
+            })}
+          </div>
+        ) : (
+          <div className={styles.chips}>
+            {selectedCategories.map((category) => (
+              <span key={category} className={ds.chip}>
+                <ThemeIcon categoryId={category} />
+                {getCategoryInfo(category).name}
+              </span>
+            ))}
+          </div>
+        )}
+        {canEditThemes && opened && (
+          <div id="room-subthemes" className={styles.subThemes} data-testid="room-subthemes">
+            {opened.categories.map((id) => {
+              const subs = subThemesOf(id, countsByCategory)
+              const { name } = getCategoryInfo(id)
+              return (
+                subs.length > 0 && (
+                  <div
+                    key={id}
+                    className={styles.chips}
+                    role="group"
+                    aria-label={`Sous-thèmes : ${name}`}
                   >
-                    {selected && <Check size={14} strokeWidth={3} aria-hidden="true" />}
-                    {subThemeLabel(sub)}
-                    <span className={styles.themeCount}>
-                      <span className="iozy-sr-only">, </span>
-                      {count}
-                      <span className="iozy-sr-only"> extrait{count > 1 ? 's' : ''}</span>
-                    </span>
-                  </button>
+                    <b>{name}</b>
+                    {subs.map(subChip)}
+                  </div>
                 )
-              })}
-            </div>
-          ) : !canEditThemes ? (
-            <div className={styles.chips}>
-              {selectedCategories.map((category) => {
-                const catInfo = getCategoryInfo(category)
-                return (
-                  <span key={category} className={ds.chip}>
-                    <ThemeIcon categoryId={category} />
-                    {catInfo.name}
-                  </span>
-                )
-              })}
-            </div>
-          ) : null}
-        </section>
-      </div>
+              )
+            })}
+          </div>
+        )}
+      </section>
 
       {moreOpen && (
         <div id="room-more" ref={showMore} className={`${ds.card} ${styles.more}`}>
@@ -800,6 +788,7 @@ export default function RoomConfigPanel({
       )}
 
       <LobbyBar
+        chat={chat}
         note={startError}
         action={
           <button
@@ -808,34 +797,92 @@ export default function RoomConfigPanel({
             onClick={onStartGame}
             disabled={!canStart || isStarting}
           >
-            <Play size={18} fill="currentColor" aria-hidden="true" />
+            <Play size={20} fill="currentColor" aria-hidden="true" />
             {isStarting ? 'Démarrage…' : 'Lancer la partie'}
           </button>
         }
       >
+        {/* « Survie » n'a pas de nombre d'extraits : il ne reste que le chrono */}
+        {!survival && (
+          <Segmented
+            id="room-format"
+            label="Durée"
+            labelHidden
+            value={showSliders || !activeFormat ? 'perso' : activeFormat.id}
+            onChange={chooseFormat}
+            options={[
+              ...GAME_FORMATS.map((f) => ({
+                value: f.id as string,
+                label: f.label,
+                meta: formatMeta(f.questionCount, f.timeLimit),
+              })),
+              {
+                value: 'perso',
+                label: 'Perso',
+                meta: showSliders ? formatMeta(safeCount, timeLimit) : undefined,
+              },
+            ]}
+          />
+        )}
+        {(showSliders || survival) && (
+          <div className={styles.sliders}>
+            <Slider
+              id="room-time-limit"
+              label={survival ? 'Par extrait' : 'Chrono'}
+              name="Chrono par extrait"
+              min={TIMING.MIN_TIME_LIMIT}
+              max={TIMING.MAX_TIME_LIMIT}
+              step={TIMING.TIME_LIMIT_STEP}
+              value={timeLimit}
+              shown={`${timeLimit} s`}
+              onChange={(value) => {
+                onTimeLimitChange(value)
+                soundManager.playClick()
+              }}
+            />
+            {!survival && (
+              <Slider
+                id="room-question-count"
+                label="Extraits"
+                name="Nombre d’extraits"
+                min={MIN_COUNT}
+                max={safeMax}
+                value={safeCount}
+                shown={String(safeCount)}
+                disabled={availableCount === 0}
+                onChange={handleQuestionCountChange}
+              />
+            )}
+          </div>
+        )}
         <button
           type="button"
           className={styles.moreToggle}
           aria-label="Plus de réglages"
           aria-expanded={moreOpen}
           aria-controls={moreOpen ? 'room-more' : undefined}
-          aria-describedby="room-more-brief"
+          aria-describedby={changed.length > 0 ? 'room-more-brief' : undefined}
           onClick={() => setMoreOpen((open) => !open)}
         >
           <SlidersHorizontal size={20} aria-hidden="true" />
           <span className={styles.moreText}>
             <strong>Plus de réglages</strong>
-            <small id="room-more-brief" data-testid="rules-brief">
-              {changed.length > 0
-                ? changed.join(' · ')
-                : 'Équipes, niveau, indice, animateur, salon public'}
-            </small>
+            {changed.length > 0 && (
+              <small id="room-more-brief" data-testid="rules-brief">
+                {changed.join(' · ')}
+              </small>
+            )}
           </span>
-          <ChevronDown size={18} aria-hidden="true" className={styles.moreChevron} />
         </button>
       </LobbyBar>
     </>
   )
+}
+
+/** « Animes openings » sous « Animes » : « Openings » */
+function shortName(name: string, universe: string) {
+  const short = name.startsWith(`${universe} `) ? name.slice(universe.length + 1) : name
+  return short.charAt(0).toUpperCase() + short.slice(1)
 }
 
 /** Un groupe titré de « Modifier les règles » */

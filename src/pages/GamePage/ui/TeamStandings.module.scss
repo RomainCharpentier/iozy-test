@@ -6,8 +6,7 @@
 
 .final {
   width: 100%;
-  max-width: 40rem;
-  align-self: center;
+  box-sizing: border-box;
   padding: var(--space-4);
   border: 1px solid var(--iozy-line);
   border-radius: var(--iozy-radius-card);
@@ -44,7 +43,11 @@
 .block:not(.final) {
   flex: none;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-top: 0.6rem;
+
+  + * {
+    margin-top: 0.5rem;
+  }
 
   .title {
     position: absolute;

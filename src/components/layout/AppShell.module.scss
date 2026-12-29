@@ -5,7 +5,6 @@
   --header-h: 72px;
   /* La colonne du chat, au salon et en partie */
   --chat-w: 20rem;
-  --room-bar-h: 2.75rem;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -132,7 +131,11 @@
     grid-template-columns: 1fr min(100% - 2.5rem, var(--page-width)) 1fr;
   }
 
+  /* Les écrans pleine hauteur comptent dessus : 100dvh - en-tête - 1.75rem (0,5 au-dessus, 1,25 ici) */
   .footer {
-    padding-bottom: 2.5rem;
+    align-items: center;
+    height: 1.25rem;
+    padding: 0;
+    line-height: 1;
   }
 }

@@ -247,15 +247,15 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
         onBack={vi.fn()}
       />
     )
-    const films = await screen.findByRole('button', { name: /Films/ })
-    expect(films.getAttribute('aria-pressed')).toBe('true')
+    const films = await screen.findByRole('checkbox', { name: /Films/ })
+    expect(films.getAttribute('aria-checked')).toBe('true')
     expect(screen.getByText('2 sur 2')).toBeTruthy()
     // Les thèmes sans question ne sont pas proposés
-    expect(screen.queryByRole('button', { name: /Chansons/ })).toBeNull()
+    expect(screen.queryByRole('checkbox', { name: /Musique/ })).toBeNull()
 
     fireEvent.click(films)
     expect(onCategoriesChange).toHaveBeenLastCalledWith(['animes'])
-    expect(films.getAttribute('aria-pressed')).toBe('false')
+    expect(films.getAttribute('aria-checked')).toBe('false')
 
     const start = screen.getByRole('button', { name: /Lancer la partie/ })
     // Deux extraits seulement dans ce thème : les durées s’y tiennent
@@ -272,6 +272,28 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
     expect(payload.questions).toBeUndefined()
   })
 
+  it('un univers se coche en entier ; un de ses thèmes décoché le laisse à moitié', async () => {
+    getAllQuestions.mockResolvedValue([...BANK, { id: 's1', answer: 'S1', category: 'series' }])
+    const onCategoriesChange = vi.fn()
+    render(
+      <RoomCreator
+        categories={['animes', 'films']}
+        playerName="Hôte"
+        onRoomCreated={vi.fn()}
+        onCategoriesChange={onCategoriesChange}
+        onBack={vi.fn()}
+      />
+    )
+    const universe = await screen.findByRole('checkbox', { name: 'Films et séries' })
+    expect(universe.getAttribute('aria-checked')).toBe('mixed')
+    fireEvent.click(universe)
+    expect(new Set(onCategoriesChange.mock.lastCall?.[0])).toEqual(
+      new Set(['animes', 'films', 'series'])
+    )
+    fireEvent.click(universe)
+    expect(onCategoriesChange).toHaveBeenLastCalledWith(['animes'])
+  })
+
   it('sans thème coché, impossible de lancer', async () => {
     render(
       <RoomCreator
@@ -282,7 +304,7 @@ describe('RoomCreator : choix des thèmes dans le salon', () => {
         onCategoriesChange={vi.fn()}
       />
     )
-    fireEvent.click(await screen.findByRole('button', { name: /Animes/ }))
+    fireEvent.click(await screen.findByRole('checkbox', { name: /Animes/ }))
     expect(
       (screen.getByRole('button', { name: /Lancer la partie/ }) as HTMLButtonElement).disabled
     ).toBe(true)

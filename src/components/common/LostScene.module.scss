@@ -1,0 +1,65 @@
+@use '../../styles/breakpoints' as bp;
+
+.lost {
+  --figure: min(84cqh, 52rem);
+  --floor: 1cqh;
+  --drop: 12cqmax;
+  height: max(30rem, calc(100dvh - var(--header-h) - 1.75rem));
+
+  // Le voile, sous le personnage
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--iozy-bg) 88%, transparent) 10%,
+      color-mix(in srgb, var(--iozy-bg) 40%, transparent) 55%,
+      transparent
+    );
+  }
+
+  > :has(> [data-figure]) {
+    left: 40%;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  width: min(52%, 40rem);
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1rem 0 1rem 5%;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5.2cqw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .lost {
+    --figure: min(60cqh, 26rem);
+    --drop: 0px;
+
+    &::after {
+      background: linear-gradient(180deg, var(--iozy-bg) 25%, transparent 75%);
+    }
+  }
+
+  .text {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 1.5rem 1.25rem;
+  }
+}

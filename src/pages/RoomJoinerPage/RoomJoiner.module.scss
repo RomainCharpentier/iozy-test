@@ -43,91 +43,78 @@
   gap: 0.5rem;
 }
 
-/* L'état d'attente, dans la barre du bas */
+/* L'état d'attente, à droite de la partie qui attend */
 .status {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.7rem;
   margin: 0;
-  padding: 0 0.625rem;
+  padding: 0 0.6rem;
   font-weight: 700;
   line-height: 1.25;
 
   svg {
     flex: none;
-    color: var(--text-secondary);
+    color: var(--iozy-text-dim);
   }
 }
 
-/* La partie qui attend : son symbole, son nom, ses règles */
+.host {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* La partie qui attend : sa vignette, son nom, ses pastilles */
 .next {
+  flex: 1 1 20rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1.125rem 1.25rem;
-  border-radius: var(--iozy-radius-card-lg);
-  background: var(--iozy-surface);
-  box-shadow: inset 0 0 0 1px var(--iozy-line);
+  min-width: 0;
+  padding: 0.35rem;
 }
 
-.nextSymbol {
+.thumb {
   flex: none;
   display: grid;
-  place-items: center;
-  min-width: 3.75rem;
-  height: 3.75rem;
-  padding: 0 0.625rem;
-  box-sizing: border-box;
-  border-radius: 1.125rem;
-  background: var(--iozy-surface2);
-}
+  place-items: end center;
+  width: 5.6rem;
+  height: 6rem;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background: var(--iozy-bg) 50% 70% / cover;
 
-.nextName {
-  margin: 0;
-  font-family: var(--iozy-font-display);
-  font-size: 1.375rem;
-  font-weight: 800;
-  line-height: 1.2;
+  img {
+    height: 5.7rem;
+  }
 }
 
 .summary {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.6rem;
+  min-width: 0;
 }
 
-.summaryLine,
-.summaryRule {
-  margin: 0;
-  font-size: var(--font-size-sm);
-}
-
-.summaryLine {
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.summaryRule {
-  color: var(--text-secondary);
-}
-
-@media (max-width: 480px) {
-  .status {
-    gap: 0.5rem;
-    padding: 0 0.25rem;
-    font-size: 0.875rem;
-  }
-}
-
-/* Téléphone : trois cœurs à côté du texte ne laissent pas la place de le lire */
 @media (max-width: 480px) {
   .next {
     align-items: flex-start;
-    flex-direction: column;
     gap: 0.75rem;
   }
 
-  .nextSymbol {
-    min-width: 3rem;
-    height: 3rem;
+  .thumb {
+    width: 4rem;
+    height: 4.3rem;
+
+    img {
+      height: 4rem;
+    }
   }
+}
+
+.nextName {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
 }

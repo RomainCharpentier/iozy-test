@@ -10,7 +10,7 @@ import {
   useSearchParams,
 } from 'react-router-dom'
 import { Toaster } from 'sonner'
-import { MapPinOff } from 'lucide-react'
+import { House } from 'lucide-react'
 import { GameProvider } from '@/lib/game/GameContext'
 import { loadResume } from '@/lib/game/resume'
 import { UpdateNotification } from '@/components/common/UpdateNotification'
@@ -18,7 +18,7 @@ import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
 import { AccountProvider } from '@/lib/account/GameAccount'
 import { useIsLightTheme } from '@/hooks/useIsLightTheme'
-import Stage, { StageChibi } from '@/components/common/Stage'
+import LostScene from '@/components/common/LostScene'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
@@ -57,18 +57,12 @@ function NotFoundPage() {
     document.title = 'Page introuvable · IozyTest'
   }, [])
   return (
-    <Stage figure={<StageChibi pose="sad" />} labelledBy="not-found-title">
-      <p className={styles.notFoundKicker}>
-        <MapPinOff size={16} aria-hidden="true" />
-        Erreur 404
-      </p>
-      <h1 id="not-found-title" className={styles.notFoundTitle}>
-        Cette page n’existe pas
-      </h1>
-      <Link to="/" className={`${ds.btn} ${ds.btnPrimary} ${styles.notFoundAction}`}>
+    <LostScene title="Cette page n’existe pas">
+      <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>
+        <House size={20} aria-hidden="true" />
         Retour à l’accueil
       </Link>
-    </Stage>
+    </LostScene>
   )
 }
 

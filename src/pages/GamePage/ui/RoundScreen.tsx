@@ -9,6 +9,7 @@ import { ThemePickWait } from '@/pages/GamePage/ui/ThemePick'
 import type { ThemePick } from '@/pages/GamePage/useRoomControl'
 import type { LiveFeel } from '@/pages/GamePage/useLiveFeel'
 import type { Question } from '@/types'
+import type { ReactNode } from 'react'
 import type { Player } from '@/lib/game/types'
 import type { SpeedRound } from '@/pages/GamePage/useSpeedRound'
 import type { TeamStanding } from '@/lib/game/teams'
@@ -50,6 +51,8 @@ interface RoundScreenProps {
   speed?: SpeedRound
   /** Petit chat et séries */
   live?: LiveFeel
+  /** Le chat replié, au bout de la ligne de réponse */
+  chat?: ReactNode
   revealDurationSeconds?: number
   /** Écran de salon relié : manette, sans lecteur (N-03) */
   mediaOnScreen?: boolean
@@ -97,6 +100,7 @@ export default function RoundScreen({
   onMediaError,
   speed,
   live,
+  chat,
   revealDurationSeconds,
   mediaOnScreen = false,
   paused = false,
@@ -144,6 +148,7 @@ export default function RoundScreen({
         validatedAnswers={validatedAnswers}
         myRevealedAnswer={selfId ? playerAnswers[selfId] : undefined}
         muted={muted}
+        aside={chat}
         answerAckPending={answerAckPending}
         restoredAnswer={restoredAnswer}
         questionNumber={currentQuestionIndex + 1}

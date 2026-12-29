@@ -1,9 +1,6 @@
 // Le sol des décors commence vers 72 % de leur hauteur, les pieds des chibis sont à 97 % de la
 // leur : décor calé en bas, personnages posés à `--floor` du bas.
 .scene {
-  --floor: 14cqmax;
-  --figure: 24rem;
-  --drop: 0px;
   position: relative;
   isolation: isolate;
   container-type: size;
@@ -19,12 +16,12 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: var(--decor) 50% calc(100% + var(--drop)) / 100cqmax no-repeat;
+  background: var(--decor) 50% calc(100% + var(--drop, 0px)) / 100cqmax no-repeat;
 }
 
 .troupe {
   position: absolute;
-  inset: auto 0 var(--floor);
+  inset: auto 0 var(--floor, 14cqmax);
   z-index: -1;
   display: flex;
   justify-content: space-evenly;
@@ -34,7 +31,7 @@
 .figure {
   position: relative;
   flex: 0 0 auto;
-  height: calc(var(--figure) * var(--scale));
+  height: calc(var(--figure, 24rem) * var(--scale));
   aspect-ratio: 2 / 3;
   transform: translateY(3%);
 

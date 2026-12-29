@@ -1,54 +1,23 @@
 @use '../../styles/breakpoints' as bp;
 
-// La scène du salon : décor du jeu, joueurs en pied à gauche, invitation à droite. Toujours
-// sombre (`data-theme="dark"` sur la section).
-
+// La scène du salon : décor du jeu, joueurs en pied à gauche, invitation à droite.
 .stage {
-  position: relative;
-  isolation: isolate;
-  /* Le tiroir du chat passe par-dessus la suite de la page */
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto 1fr;
-  gap: 0.5rem 1.5rem;
-  height: 17.5rem;
-  box-sizing: border-box;
-  padding: 1rem 1.75rem 0.75rem 1rem;
-  color: var(--iozy-text);
-}
+  flex: 1.25 1 16rem;
+  min-height: 15rem;
+  /* Bien plus large que haute : le décor descend, l'horizon reste en vue */
+  --drop: 16cqmax;
 
-.backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  border-radius: var(--iozy-radius-sheet);
-  background: var(--iozy-bg);
-
+  // Le voile derrière l'invitation, sous les personnages
   &::after {
     content: '';
     position: absolute;
     inset: 0;
+    z-index: -2;
     background: linear-gradient(
       270deg,
-      color-mix(in srgb, var(--iozy-bg) 88%, transparent) 24%,
-      color-mix(in srgb, var(--iozy-bg) 12%, transparent) 60%
+      color-mix(in srgb, var(--iozy-bg) 78%, transparent) 15%,
+      transparent 55%
     );
-  }
-}
-
-.decor {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 78%;
-  animation: decor-in 0.45s ease both;
-}
-
-@keyframes decor-in {
-  from {
-    opacity: 0;
   }
 }
 
@@ -64,15 +33,15 @@
 }
 
 .invite {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  /* Sous la capsule du chat et de la sortie */
-  align-self: end;
-  margin-bottom: 0.5rem;
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
 }
 
 .tools {
-  position: relative;
+  position: absolute;
+  top: 1rem;
+  left: 1.1rem;
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
@@ -114,28 +83,31 @@
 }
 
 .cast {
-  align-self: end;
-  min-width: 0;
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  /* L'invitation tient à droite */
+  width: calc(100% - 22rem);
   container-type: inline-size;
 }
 
 // ---- Les joueurs : `--h` hauteur d'un personnage, `--k` place qu'il occupe (en `--h`) ----
 .crowd {
-  --h: min(11.25rem, 100cqi / (var(--n) * 0.567 + 0.1));
-  --k: 0.567;
+  --k: 0.5;
+  --h: min(62cqh, 22rem, 100cqi / (var(--n) * 0.5));
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 
   &[data-size='group'] {
     --k: 0.527;
-    --h: min(7.5rem, 100cqi / (var(--n) * 0.527 + 0.25));
+    --h: min(34cqh, 16rem, 100cqi / (var(--n) * 0.527 + 0.25));
   }
 
   &[data-size='crowd'] {
     --k: 0.403;
-    --h: min(7.125rem, 100cqi / (var(--n) * 0.403 + 0.3));
+    --h: min(32cqh, 14rem, 100cqi / (var(--n) * 0.403 + 0.3));
   }
 }
 
@@ -147,7 +119,7 @@
 
   // Le rang avant couvre les jambes du rang arrière, un demi-pas à côté
   &[data-back] {
-    left: calc(var(--h) * var(--k) * 0.25);
+    left: calc(var(--h) * var(--k) * 0.5);
     margin-bottom: calc(var(--h) * -0.5);
 
     .person {
@@ -158,18 +130,16 @@
       margin: 0 0 -0.35rem;
     }
   }
-
-  &[data-back] + .row {
-    left: calc(var(--h) * var(--k) * -0.25);
-  }
 }
 
 .person {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: calc(var(--h) * var(--k));
   margin: 0;
+
+  // La place des noms, quand le rang est large
+  width: max(var(--h) * var(--k), min(6.2rem, 100cqi / (var(--n) + 0.5)));
 
   &[data-away] {
     opacity: 0.45;
@@ -194,10 +164,10 @@
   gap: 0.25rem;
   max-width: calc(100% + 0.5rem);
   margin-top: -0.25rem;
-  padding: 0.1875rem 0.5rem;
+  padding: 0.25rem 0.7rem;
   border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
-  font-size: 0.75rem;
+  background: color-mix(in srgb, var(--iozy-bg) 86%, transparent);
+  font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.25;
 
@@ -233,26 +203,45 @@
 
 @media (max-width: #{bp.$bp-md - 1px}) {
   .stage {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    height: auto;
-    gap: 0.75rem;
-    padding: 0.875rem 0.875rem 0.75rem;
+    flex: none;
+    height: 21rem;
+    --drop: 0px;
+
+    &::after {
+      background: linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--iozy-bg) 88%, transparent) 7.5rem,
+        transparent 7.5rem
+      );
+    }
+  }
+
+  .full {
+    height: 31rem;
   }
 
   .invite {
-    grid-column: 1;
-    grid-row: auto;
-    align-self: auto;
-    margin-bottom: 0;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    left: 0.9rem;
   }
 
-  .backdrop::after {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--iozy-bg) 92%, transparent) 25%,
-      color-mix(in srgb, var(--iozy-bg) 8%, transparent) 75%
-    );
+  .tools {
+    top: 0.75rem;
+    left: 0.75rem;
+
+    // « Tester le son » : son symbole, son nom reste lu
+    button:not([aria-expanded]) {
+      gap: 0;
+      font-size: 0;
+    }
+  }
+
+  .cast {
+    right: 0.5rem;
+    bottom: 8rem;
+    left: 0.5rem;
+    width: auto;
   }
 
   .tag {
@@ -260,12 +249,22 @@
     font-size: 0.6875rem;
   }
 
+  // Au centre, le demi-pas se partage entre les deux rangs
   .crowd {
-    --h: min(9rem, 100cqi / (var(--n) * 0.567 + 0.1));
+    align-items: center;
+    --h: min(9rem, 100cqi / (var(--n) * 0.5));
 
     &[data-size='group'] {
       --k: 0.43;
       --h: 100cqi / (var(--n) * 0.43 + 0.22);
+    }
+
+    .row[data-back] {
+      left: calc(var(--h) * var(--k) * 0.25);
+
+      + .row {
+        left: calc(var(--h) * var(--k) * -0.25);
+      }
     }
   }
 
@@ -313,10 +312,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .decor {
-    animation: none;
-  }
-
   .chevron {
     transition: none;
   }

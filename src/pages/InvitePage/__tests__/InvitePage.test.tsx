@@ -76,13 +76,14 @@ beforeEach(() => {
 })
 
 describe('Invitation', () => {
-  it('dit qui invite, avec qui (trois noms au plus) et à quoi', async () => {
+  it('dit qui invite, avec qui et à quoi', async () => {
     loadRoomPreview.mockResolvedValue(preview())
     renderInvite()
     expect(
       await screen.findByRole('heading', { name: 'Romain t’invite à un blindtest' })
     ).toBeTruthy()
-    expect(screen.getByText(/avec Romain, Léa, Hugo et 1 autre/)).toBeTruthy()
+    for (const name of ['Romain', 'Léa', 'Hugo']) expect(screen.getByText(name)).toBeTruthy()
+    expect(screen.getByText(/4 joueurs/)).toBeTruthy()
     expect(await screen.findByText(/10 extraits/)).toBeTruthy()
   })
 

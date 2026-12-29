@@ -12,7 +12,7 @@
   min-height: 2.5rem;
   padding: 0 1rem;
   box-sizing: border-box;
-  border-radius: var(--iozy-radius-control);
+  border-radius: var(--iozy-radius-pill);
   background: color-mix(in srgb, var(--iozy-bg) 80%, transparent);
   color: var(--iozy-text);
   font-weight: 700;
@@ -21,7 +21,7 @@
 }
 
 .number {
-  font-size: 1.25em;
+  font-size: 1.1em;
   font-weight: 800;
 }
 
@@ -42,7 +42,7 @@
 }
 
 @media (max-width: #{bp.$bp-md - 1px}) {
-  /* La place va au nom du thème, juste à côté ; le mot reste lu */
+  /* La place va à la barre du salon, en face ; le mot reste lu */
   .word {
     position: absolute;
     width: 1px;
@@ -54,8 +54,8 @@
   .badge {
     top: 0.5rem;
     left: 0.5rem;
-    min-height: 1.875rem;
+    min-height: 2rem;
     padding: 0 0.75rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 }

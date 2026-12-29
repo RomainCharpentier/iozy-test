@@ -36,6 +36,7 @@ export default function GameChat({
         open={writable}
         coolingDown={live.coolingDown}
         news={news}
+        onClose={onClose}
       />
     </div>
   )

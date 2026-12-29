@@ -6,17 +6,46 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--spacing-sm);
+  padding: 1rem 1.25rem;
   background: var(--iozy-surface);
-  border: 1px solid var(--iozy-line-strong);
-  box-shadow: var(--iozy-shadow-lg);
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-sheet);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.5rem;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--iozy-text-dim);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+    color: var(--iozy-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+  }
 }
 
 .title {
   margin: 0;
   font-family: var(--iozy-font-display);
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--text-primary);
@@ -30,11 +59,15 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 0.5rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  font-size: var(--font-size-sm);
   line-height: 1.4;
+
+  // Les messages se posent en bas, contre le champ ; le fil défile quand il déborde
+  > :first-child {
+    margin-top: auto;
+  }
 }
 
 .message {
@@ -75,20 +108,19 @@
 
 .form {
   display: flex;
-  gap: var(--space-1);
+  position: relative;
 }
 
 .input {
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 2.5rem;
-  padding: 0 var(--space-3);
+  min-height: 3rem;
+  padding: 0 3.25rem 0 1.1rem;
   border: 1px solid var(--iozy-line);
   border-radius: var(--radius-full);
-  background: var(--iozy-surface2);
+  background: var(--iozy-bg);
   color: var(--iozy-text);
   font: inherit;
-  font-size: var(--font-size-sm);
 
   &::placeholder {
     color: var(--text-secondary);
@@ -105,24 +137,27 @@
 }
 
 .send {
-  flex: none;
-  display: inline-grid;
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--iozy-line);
+  border: 0;
   border-radius: var(--radius-full);
-  background: var(--iozy-surface2);
+  background: none;
   color: var(--iozy-text);
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    border-color: var(--iozy-line-strong);
+    background: var(--iozy-hover-surface);
   }
 
   &:focus-visible {
     outline: 2px solid var(--iozy-accent);
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 
   &:disabled {

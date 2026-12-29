@@ -1,8 +1,8 @@
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
-import { useEffect } from 'react'
-import { Package, Sparkles, Trophy, UserPlus } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Package, Trophy, UserPlus } from 'lucide-react'
 import { useAccount, useAccountRefresh } from '@/lib/account/GameAccount'
-import type { ProgressGain } from '@/services/accountService'
+import { loadProgress, type AccountProgress, type ProgressGain } from '@/services/accountService'
 
 // Un nouvel onglet : le salon reste ouvert pour la partie suivante
 const PROFILE_URL = `${import.meta.env.BASE_URL}profil`
@@ -16,8 +16,12 @@ export default function ProgressPanel({ gain }: { gain: ProgressGain | null }) {
   const refresh = useAccountRefresh()
 
   // Niveau et paquets changent l'en-tête et le Profil : on relit le compte
+  const [progress, setProgress] = useState<AccountProgress | null>(null)
   useEffect(() => {
-    if (gain) void refresh()
+    if (!gain) return
+    void refresh()
+    // Sans réponse, la barre reste vide : le niveau et les points gagnés sont déjà écrits
+    loadProgress().then(setProgress, () => {})
   }, [gain, refresh])
 
   if (!account) {
@@ -54,40 +58,58 @@ export default function ProgressPanel({ gain }: { gain: ProgressGain | null }) {
     >
       <header className={styles.panelHeader}>
         <h3 id="progress-title" className={styles.panelTitle}>
-          Ta progression
+          Niveau {gain.level}
+          {levelUp && ' !'}
         </h3>
         <span className={styles.progressXp}>+{gain.xp} XP</span>
       </header>
-      {levelUp ? (
-        <p className={styles.progressLevel} role="status">
-          <Sparkles size={16} aria-hidden="true" /> Niveau {gain.level} !
-        </p>
-      ) : (
-        <p className={styles.progressText}>Niveau {gain.level}</p>
+      {levelUp && (
+        <span className="iozy-sr-only" role="status">
+          Niveau {gain.level} atteint
+        </span>
       )}
-      {gain.achievements.length > 0 && (
+      <span className={styles.progressBar} aria-hidden="true">
+        <span
+          style={{
+            width: `${progress ? (100 * (progress.xp - progress.from)) / (progress.to - progress.from) : 0}%`,
+          }}
+        />
+      </span>
+      {(gain.achievements.length > 0 || gain.packs > 0) && (
         <ul className={styles.moments}>
           {gain.achievements.map((a) => (
-            <li key={a.id} className={styles.moment}>
+            <li key={a.id} className={styles.moment} data-kind="achievement" title={a.description}>
               <span className={styles.momentIcon} aria-hidden="true">
                 <Trophy size={18} />
               </span>
               <span className={styles.momentText}>
-                <strong>Succès : {a.name}</strong>
-                <span>{a.description}</span>
+                <strong>{a.name}</strong>
+                <span>Succès débloqué</span>
               </span>
             </li>
           ))}
+          {gain.packs > 0 && (
+            <li className={styles.moment} data-kind="pack" data-testid="progress-packs">
+              <span className={styles.momentIcon} aria-hidden="true">
+                <Package size={18} />
+              </span>
+              <span className={styles.momentText}>
+                <strong>
+                  {gain.packs} paquet{gain.packs > 1 ? 's' : ''} à ouvrir
+                </strong>
+              </span>
+              <a
+                href={PROFILE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.open}
+                aria-label="Ouvrir mes paquets"
+              >
+                Ouvrir
+              </a>
+            </li>
+          )}
         </ul>
-      )}
-      {gain.packs > 0 && (
-        <p className={styles.progressText} data-testid="progress-packs">
-          <Package size={16} aria-hidden="true" />{' '}
-          {gain.packs === 1 ? '+1 paquet à ouvrir' : `+${gain.packs} paquets à ouvrir`}.{' '}
-          <a href={PROFILE_URL} target="_blank" rel="noreferrer" className={styles.progressInline}>
-            Ouvrir mes paquets
-          </a>
-        </p>
       )}
     </section>
   )

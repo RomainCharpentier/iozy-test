@@ -16,8 +16,8 @@ import type { TeamStanding } from '@/lib/game/teams'
 type PodiumProps = ComponentProps<typeof Podium>
 
 /**
- * Fin de partie en ligne (UX-04) : le podium d'abord, la soirée et les moments à côté,
- * dessous le récapitulatif de chaque extrait avec « Réécouter » au même départ.
+ * Fin de partie en ligne (UX-04) : le podium d'abord ; dessous, chaque extrait avec
+ * « Réécouter » au même départ, et à côté la progression, les moments et la soirée.
  */
 export default function EndOfGame({
   end,
@@ -74,41 +74,42 @@ export default function EndOfGame({
       <Podium
         {...podium}
         gameNumber={evening?.games}
+        recap={
+          recap &&
+          recap.rounds.length > 0 && (
+            <RecapList
+              recap={recap}
+              players={people}
+              selfId={podium.selfId}
+              played={!!self && !self.isAnimator}
+              replayingIndex={replaying?.index ?? null}
+              replayPlayer={
+                replaying && (
+                  <ReplayPlayer
+                    key={replaying.index}
+                    round={replaying}
+                    start={replayStartOf(replaying, defaultTimeLimit)}
+                    onClose={() => setReplaying(null)}
+                  />
+                )
+              }
+              onReplay={setReplaying}
+            />
+          )
+        }
         aside={
-          showAside && (
-            <div className={styles.aside}>
+          (showAside || eveningLink) && (
+            <>
               {showProgress && <ProgressPanel gain={end?.gain ?? null} />}
+              {moments.length > 0 && <MomentsPanel moments={moments} />}
               {showEvening && (
                 <EveningPanel evening={evening} selfId={podium.selfId} players={people} />
               )}
-              {moments.length > 0 && <MomentsPanel moments={moments} />}
-            </div>
+              {eveningLink}
+            </>
           )
         }
       />
-
-      {eveningLink}
-
-      {recap && recap.rounds.length > 0 && (
-        <RecapList
-          recap={recap}
-          players={people}
-          selfId={podium.selfId}
-          played={!!self && !self.isAnimator}
-          replayingIndex={replaying?.index ?? null}
-          replayPlayer={
-            replaying && (
-              <ReplayPlayer
-                key={replaying.index}
-                round={replaying}
-                start={replayStartOf(replaying, defaultTimeLimit)}
-                onClose={() => setReplaying(null)}
-              />
-            )
-          }
-          onReplay={setReplaying}
-        />
-      )}
     </div>
   )
 }

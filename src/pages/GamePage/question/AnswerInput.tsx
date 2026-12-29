@@ -456,7 +456,9 @@ export default function AnswerInput({
         {!isReveal && (
           <p
             id={hintId}
-            className={`${styles.status} ${styles[`status_${status.tone}`]}`}
+            className={
+              attempts ? `${styles.status} ${styles[`status_${status.tone}`]}` : styles.statusQuiet
+            }
             aria-live="polite"
             data-testid="answer-status"
             data-tone={status.tone}
@@ -465,7 +467,7 @@ export default function AnswerInput({
           </p>
         )}
         {/* Sa place reste à la révélation : sans elle, tout l'écran descendait d'une ligne */}
-        {isReveal && <p className={styles.status} aria-hidden="true" />}
+        {isReveal && attempts && <p className={styles.status} aria-hidden="true" />}
       </div>
     </Popover.Root>
   )

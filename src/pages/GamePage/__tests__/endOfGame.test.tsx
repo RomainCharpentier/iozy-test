@@ -105,7 +105,7 @@ describe('Écran de fin (phase 3)', () => {
 
   it('« Ceux que j’ai ratés » filtre la liste', () => {
     renderEnd({ selfId: 'lea' })
-    fireEvent.click(screen.getByRole('radio', { name: /Ceux que j’ai ratés 1/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /Ratés 1/ }))
     const rows = screen.getAllByTestId('recap-row')
     expect(rows).toHaveLength(1)
     expect(rows[0].textContent).toContain('Naruto')

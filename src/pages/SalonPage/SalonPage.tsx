@@ -62,12 +62,19 @@ export default function SalonPage() {
   // Retiré par l'hôte (UX-02) : un message neutre, retour à l'accueil
   useEffect(() => {
     const socket = connectSocket()
-    const handleKicked = ({ roomCode: kickedFrom }: { roomCode: string }) => {
+    const handleKicked = ({
+      roomCode: kickedFrom,
+      message,
+    }: {
+      roomCode: string
+      /** Compte banni : dit à la place du texte habituel */
+      message?: string
+    }) => {
       clearCurrentRoom(kickedFrom)
       clearResume()
       leftRoom = kickedFrom
       clearGameState()
-      toast('L’hôte t’a retiré du salon.')
+      toast(message ?? 'L’hôte t’a retiré du salon.')
       navigate('/', { replace: true })
     }
     // Le même joueur a repris la partie dans un autre onglet : celui-ci s'efface. La reprise
@@ -79,8 +86,10 @@ export default function SalonPage() {
       navigate('/', { replace: true })
     }
     // Retiré pendant une coupure : seul le refus au retour le dit
-    const handleError = ({ code: reason }: { code?: string } = {}) => {
+    const handleError = ({ code: reason, message }: { code?: string; message?: string } = {}) => {
       if (reason === 'KICKED' && code) handleKicked({ roomCode: code })
+      // Compte banni, à la création comme à l'arrivée
+      if (reason === 'ACCOUNT_BANNED') handleKicked({ roomCode: code ?? '', message })
     }
     socket.on('room:kicked', handleKicked)
     socket.on('error', handleError)

@@ -30,6 +30,7 @@ vi.mock('@/utils/playerId', () => ({
   getPlayerId: () => 'me',
 }))
 
+import ChatButton from '@/components/layout/ChatButton'
 import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
 import RoundBadge from '@/pages/GamePage/ui/RoundBadge'
 import QuitGameDialog, { getQuitConfirmMessage } from '@/pages/GamePage/ui/QuitGameDialog'
@@ -100,23 +101,18 @@ describe('Barre du haut', () => {
     expect(screen.getByTestId('quit-button')).toBeTruthy()
   })
 
-  it('chat : une pastille qui s’ouvre et compte les messages non lus', () => {
+  it('chat replié : un bouton qui compte les messages non lus, une ligne au téléphone', () => {
     const onToggle = vi.fn()
-    const bar = (chat?: { open: boolean; unread: number; onToggle: () => void }) => (
-      <GameTopBar roomCode="ABC123" onQuit={() => {}} chat={chat} />
-    )
-    const { rerender } = render(bar({ open: false, unread: 2, onToggle }))
+    const chat = { open: false, unread: 2, onToggle, controls: 'game-chat' }
+    const { rerender } = render(<ChatButton {...chat} />)
     const button = screen.getByRole('button', { name: 'Chat, 2 non lus' })
     expect(button.getAttribute('aria-expanded')).toBe('false')
     fireEvent.click(button)
     expect(onToggle).toHaveBeenCalledOnce()
-    rerender(bar({ open: false, unread: 1, onToggle }))
-    expect(screen.getByRole('button', { name: 'Chat, 1 non lu' })).toBeTruthy()
-    rerender(bar({ open: true, unread: 0, onToggle }))
+    rerender(<ChatButton {...chat} unread={1} strip last={{ author: 'Léa', text: 'Facile' }} />)
+    expect(screen.getByRole('button', { name: 'Chat, 1 non lu' }).textContent).toBe('Léa Facile1')
+    rerender(<ChatButton {...chat} unread={0} open />)
     expect(screen.getByRole('button', { name: 'Chat' }).getAttribute('aria-expanded')).toBe('true')
-    // Seul : pas de chat
-    rerender(bar())
-    expect(screen.queryByTestId('chat-button')).toBeNull()
   })
 
   it('Inviter copie le lien et affiche un toast', async () => {
@@ -514,7 +510,7 @@ describe('Écran de fin : le podium', () => {
       .getAllByRole('button')
       .filter((b) => !b.closest('li'))
       .map((b) => b.textContent?.trim())
-    expect(labels).toEqual(['Rejouer', 'Retour au salon', 'Quitter le salon'])
+    expect(labels).toEqual(['Rejouer', 'Retour au salon', 'Quitter'])
     fireEvent.click(screen.getByRole('button', { name: 'Rejouer' }))
     fireEvent.click(screen.getByRole('button', { name: 'Retour au salon' }))
     fireEvent.click(screen.getByRole('button', { name: 'Quitter le salon' }))
@@ -550,7 +546,7 @@ describe('Écran de fin : le podium', () => {
       .getAllByRole('button')
       .filter((b) => !b.closest('li'))
       .map((b) => b.textContent?.trim())
-    expect(labels).toEqual(['Quitter le salon'])
+    expect(labels).toEqual(['Quitter'])
     fireEvent.click(screen.getByRole('button', { name: 'Quitter le salon' }))
     expect(handlers.onQuit).toHaveBeenCalledTimes(1)
   })

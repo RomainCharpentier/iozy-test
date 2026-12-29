@@ -12,7 +12,8 @@ import {
   Zap,
 } from 'lucide-react'
 import ChibiView from '@/components/avatar/ChibiView'
-import { chibiOf, stageOf } from '@/lib/avatar/player'
+import Scene from '@/components/common/Scene'
+import { chibiOf } from '@/lib/avatar/player'
 import { teamById } from '@/lib/game/teams'
 import type { GameModeId, GameModeInfo } from '@/lib/game/modes'
 import type { Player } from '@/lib/game/types'
@@ -33,7 +34,7 @@ export function ModeSymbol({ id, size }: { id: GameModeId; size: number }) {
 
 /**
  * La scène du salon, la même pour l'hôte et l'invité : le décor du jeu choisi, les joueurs en
- * pied à gauche, de quoi inviter à droite. Toujours sombre, comme `Stage`.
+ * pied à gauche, de quoi inviter à droite.
  */
 export default function LobbyStage({
   mode,
@@ -47,21 +48,23 @@ export default function LobbyStage({
   /** En haut à gauche : la liste des joueurs, le test du son */
   tools: ReactNode
   invite: ReactNode
-  /** Le chat et la sortie (`RoomBar`), dans le coin */
+  /** La sortie (`RoomBar`), dans le coin */
   bar: ReactNode
 }) {
   return (
-    <section className={styles.stage} data-theme="dark" aria-labelledby="room-code">
-      <span className={styles.backdrop} aria-hidden="true">
-        <img key={mode.decor} className={styles.decor} src={stageOf(mode.decor)} alt="" />
-      </span>
-      {bar}
-      <div className={styles.invite}>{invite}</div>
+    <Scene
+      bg={mode.decor}
+      figures={[]}
+      className={`${styles.stage} ${players.length > 12 ? styles.full : ''}`}
+      labelledBy="room-code"
+    >
       <div className={styles.tools}>{tools}</div>
       <div className={styles.cast}>
         <LobbyCast players={players} />
       </div>
-    </section>
+      <div className={styles.invite}>{invite}</div>
+      {bar}
+    </Scene>
   )
 }
 

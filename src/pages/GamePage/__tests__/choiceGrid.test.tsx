@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import ChoiceGrid from '@/pages/GamePage/question/ChoiceGrid'
-import { describeRules, readRules, rulesBrief } from '@/lib/game/rules'
+import { readRules, rulesBrief } from '@/lib/game/rules'
 
 const TITLES = ['Bleach', 'Naruto', 'Trigun', 'Monster']
 const base = {
@@ -54,9 +54,5 @@ describe('Quatre choix : la grille', () => {
   it('la règle se dit dans le salon et sur l’invitation', () => {
     const rules = readRules({ mode: 'classic', choices: true })
     expect(rulesBrief(rules)).toContain('Classique, quatre choix')
-    expect(describeRules(rules)).toBe('Quatre titres au choix · 1 seul essai · 1 point')
-    expect(describeRules(readRules({ mode: 'speed', attempts: 5, choices: true }))).toContain(
-      '1 seul essai'
-    )
   })
 })

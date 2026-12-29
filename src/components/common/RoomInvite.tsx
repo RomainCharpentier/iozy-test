@@ -53,7 +53,7 @@ export default function RoomInvite({
             aria-label="Afficher le QR en grand"
             title="Afficher le QR en grand"
           >
-            <InviteQr value={shareLink} size={138} />
+            <InviteQr value={shareLink} size={118} />
           </button>
         </Dialog.Trigger>
         <Dialog.Portal>

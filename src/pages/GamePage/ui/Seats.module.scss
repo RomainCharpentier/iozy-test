@@ -1,6 +1,7 @@
 @use '../../../styles/breakpoints' as bp;
 
-// Les places des joueurs (maquette F). Tout est en `em` : la télé ne change que la taille du texte.
+// Les places des joueurs (maquettes partie, partie-foule, partie-tout). Tout est en `em` : la
+// télé ne change que la taille du texte.
 
 @mixin read-only {
   position: absolute;
@@ -11,28 +12,129 @@
 }
 
 .seats {
-  --gap: 0.75em;
-  flex: 1 0 clamp(6.5em, 14.5dvh, 8em);
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 15em));
-  grid-auto-rows: minmax(0, 1fr);
-  justify-content: center;
-  gap: var(--gap);
+  --gap: 0.8em;
+  flex: 1 0 clamp(6.5em, 17dvh, 11em);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
   width: 100%;
-  max-width: 73em;
-  max-height: 11em;
+  min-width: 0;
   min-height: 0;
-  margin-inline: auto;
-  box-sizing: border-box;
-  font-size: 1rem;
+  max-height: 19em;
+  margin-top: 0.75rem;
+  // Un écran large se lit de plus loin
+  font-size: clamp(1rem, 0.5rem + 0.62vw, 1.25rem);
+
+  // La barre en plus des cartes
+  &[data-view='row'],
+  &[data-view='all'] {
+    flex-basis: clamp(9.5em, 23dvh, 14em);
+  }
 }
+
+.list {
+  flex: 1 1 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 22em);
+  justify-content: center;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---- La barre de la foule ---- */
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 0.9375em;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-height: 2.5rem;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: var(--iozy-radius-pill);
+    background: none;
+    color: var(--iozy-text-dim);
+    font: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--iozy-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--iozy-accent);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.count {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sorts {
+  display: flex;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-surface);
+
+  button {
+    margin: -1px;
+    padding: 0 0.9em;
+  }
+
+  button[aria-checked='true'] {
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface2);
+    color: var(--iozy-text);
+  }
+}
+
+.arrows {
+  display: flex;
+  gap: 0.5em;
+  margin-left: auto;
+
+  .bar & button {
+    width: 2.5rem;
+    background: var(--iozy-surface2);
+    color: var(--iozy-text);
+  }
+}
+
+.bar .all {
+  padding: 0 1em;
+  border-color: var(--iozy-line-strong);
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+
+  &:only-of-type,
+  .sorts + & {
+    margin-left: auto;
+  }
+}
+
+/* ---- Une carte ---- */
 
 .seat {
   position: relative;
-  display: flex;
-  align-items: center;
+  // Le personnage suit la hauteur de sa carte
+  container-type: size;
   min-width: 0;
-  padding: 0 0.5em 0 0;
+  padding: 0;
   overflow: hidden;
   box-sizing: border-box;
   border: 2px solid var(--iozy-line);
@@ -40,11 +142,11 @@
   background: var(--iozy-surface);
   color: var(--iozy-text);
   font: inherit;
-  text-align: start;
+  text-align: end;
   transition: border-color 0.2s ease;
 
   &[data-self] {
-    background: color-mix(in srgb, var(--iozy-accent) 16%, var(--iozy-surface));
+    background: color-mix(in srgb, var(--iozy-accent) 18%, var(--iozy-surface));
   }
 
   // Absent (téléphone verrouillé, onglet fermé) : sa place attend
@@ -53,7 +155,7 @@
   }
 
   &[data-tone='done'] {
-    border-color: var(--iozy-text);
+    border-color: var(--iozy-text-muted);
   }
 
   &[data-tone='ok'] {
@@ -66,7 +168,7 @@
 
   // « Survie », éliminé : il joue encore, en gris
   &[data-out] {
-    .bust,
+    .body,
     .head {
       filter: grayscale(1);
       opacity: 0.5;
@@ -88,31 +190,32 @@ button.seat {
 
   &:focus-visible {
     outline: 2px solid var(--iozy-accent);
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 }
 
-.bust {
-  align-self: stretch;
-  aspect-ratio: 28 / 29;
-  margin: 0 -0.5em 0 -1.25em;
-}
-
-// Jusqu'à quatre, la place ne manque pas : le nom ne touche pas le personnage
-.seats[data-busts]:not([data-tight]) .bust {
-  margin-inline: -0.75em 0.25em;
+// En pied, coupé par le bas de la carte quand elle est basse
+.body {
+  position: absolute;
+  top: 0.6em;
+  // Carte étroite : il se décale, le nom et le score gardent leur place
+  left: min(0em, 4.6em - 34cqh, (100cqw - 11em) / 2);
+  height: clamp(9em, 106cqh, 18em);
+  aspect-ratio: 2 / 3;
 }
 
 .text {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
+  position: absolute;
+  right: 0.8em;
+  bottom: 0.6em;
+  max-width: calc(100% - 3.4em);
   display: grid;
-  gap: 0.3em;
-  /* Lisible sur une manche ou une oreille claire du personnage */
+  justify-items: end;
+  // Lisible sur une manche ou une oreille claire du personnage
   text-shadow:
     0 0 0.2em var(--iozy-surface),
-    0 0 0.4em var(--iozy-surface);
+    0 0 0.35em var(--iozy-surface),
+    0 0 0.5em var(--iozy-surface);
 }
 
 .name {
@@ -120,6 +223,7 @@ button.seat {
   align-items: center;
   gap: 0.35em;
   min-width: 0;
+  max-width: 100%;
   font-weight: 800;
   line-height: 1.25;
 }
@@ -139,54 +243,59 @@ button.seat {
 
 .score {
   display: flex;
-  align-items: center;
-  gap: 0.4em;
-  overflow: hidden;
-  font-size: 0.9375em;
-  font-weight: 700;
-  line-height: 1.25;
+  align-items: baseline;
+  gap: 0.2em;
+  font-size: 1.75em;
+  font-weight: 800;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+
+  // Les cœurs de « Survie »
+  > [data-testid='lives'] {
+    align-self: center;
+    font-size: 0.65em;
+  }
 }
 
 .unit {
   color: var(--iozy-text-dim);
+  font-size: 0.55em;
+  font-weight: 700;
 }
 
 .points {
   color: var(--iozy-ok);
-  font-weight: 800;
+  font-size: 0.6em;
 }
 
 .fire {
   display: inline-flex;
   align-items: center;
+  align-self: center;
   gap: 0.1em;
   color: var(--tone-amber);
+  font-size: 0.55em;
 }
 
 // Un message du chat, par-dessus le nom et le score le temps de sa lecture
 .say {
   position: absolute;
-  inset: 50% 0 auto;
+  inset: auto 0.4em 0.4em;
   z-index: 2;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-box-pack: center;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   overflow: hidden;
-  min-height: 100%;
-  box-sizing: border-box;
-  padding: 0.35em 0.5em;
-  border-radius: 0.75em;
+  padding: 0.35em 0.6em;
+  border-radius: 0.8em;
   background: var(--iozy-text);
   color: var(--iozy-bg);
-  font-size: 0.8125em;
+  font-size: 0.875em;
   font-weight: 700;
   line-height: 1.25;
-  text-shadow: none;
+  text-align: start;
   overflow-wrap: anywhere;
-  transform: translateY(-50%);
   animation: say-in 0.2s var(--ease-out-soft, ease-out);
 }
 
@@ -199,19 +308,19 @@ button.seat {
 .tag {
   position: absolute;
   z-index: 1;
-  top: 0.45em;
-  right: 0.45em;
+  top: 0.6em;
+  right: 0.6em;
   display: flex;
   align-items: center;
   gap: 0.3em;
-  max-width: 62%;
+  max-width: calc(100% - 1.2em);
   min-height: 1.75em;
-  padding: 0 0.6em;
+  padding: 0 0.75em;
   box-sizing: border-box;
   border-radius: 99em;
   background: var(--iozy-surface2);
   color: var(--iozy-text-dim);
-  font-size: 0.8125em;
+  font-size: 0.875em;
   font-weight: 800;
 
   &[data-tone='done'] {
@@ -250,42 +359,56 @@ button.seat {
 }
 
 // « +1 » se passe de coche, et ne se répète pas à côté du score
-.seats[data-busts] .tag[data-points] svg,
-.seats[data-busts] .seat:has(.tag[data-points]) .points {
+.seats:not([data-view='all']) .tag[data-points] svg,
+.seats:not([data-view='all']) .seat:has(.tag[data-points]) .points {
   display: none;
 }
 
-.tag[data-tone='wait'] {
-  opacity: 0.7;
+/* ---- Plus de six : une rangée qui défile, sa propre place toujours en vue ---- */
+
+.seats[data-view='row'] .list {
+  justify-content: start;
+  grid-auto-columns: calc((100% - 5 * var(--gap)) / 6);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  scroll-padding-inline: 1px;
 }
 
-// Le nom passe sous l'étiquette, à la même place avec ou sans elle
-.seats[data-busts] .text {
-  padding-top: 1.5em;
+.seats[data-view='row'] .seat[data-self] {
+  position: sticky;
+  z-index: 3;
+  right: 0;
+  left: 0;
 }
 
-/* Cases serrées : la tête, le nom, le score, et l'étiquette réduite à son symbole */
-@mixin compact {
-  --gap: 0.5em;
+/* ---- « Voir tout » : la tête, le nom, le score et un symbole ---- */
+
+.seats[data-view='all'] {
+  --gap: 0.6em;
+
+  .list {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: minmax(3.4em, 1fr);
+    overflow: hidden auto;
+  }
 
   .seat {
+    display: flex;
+    align-items: center;
     gap: 0.5em;
-    padding: 0 0.5em;
+    padding: 0 0.6em;
     border-radius: 1em;
-  }
-
-  .bust {
-    display: none;
-  }
-
-  .head {
-    display: block;
-    width: min(2.875em, 34cqw);
+    text-align: start;
   }
 
   .text {
-    padding-top: 0;
-    gap: 0.1em;
+    position: static;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    justify-items: start;
   }
 
   .name {
@@ -293,25 +416,21 @@ button.seat {
   }
 
   .score {
-    font-size: 0.8125em;
+    font-size: 1.15em;
   }
 
   .unit {
-    display: none;
+    @include read-only;
   }
 
   .tag {
-    top: auto;
-    right: auto;
-    left: 0.25em;
-    bottom: 0.2em;
+    top: 0.35em;
+    right: 0.35em;
     justify-content: center;
-    width: 1.4em;
-    min-height: 1.4em;
+    width: 1.5em;
+    min-height: 1.5em;
     padding: 0;
-    border: 2px solid var(--iozy-surface);
-    box-sizing: content-box;
-    font-size: 0.6875em;
+    font-size: 0.75em;
 
     &[data-tone='out'] {
       display: none;
@@ -322,88 +441,106 @@ button.seat {
     @include read-only;
   }
 
-  .tag[data-points] svg,
-  .seat:has(.tag[data-points]) .points {
-    display: block;
-  }
-
-  .tag[data-tone='wait'] {
-    display: none;
-  }
-
   .say {
     -webkit-line-clamp: 2;
-    padding: 0.15em 0.35em;
+    inset: auto 0.2em 0.2em;
     font-size: 0.75em;
   }
 }
 
 .head {
-  display: none;
+  flex: none;
+  width: min(2.75em, 34cqw, 88cqh);
   aspect-ratio: 1;
   background: var(--iozy-bg);
 }
 
-.seats:not([data-busts]) {
-  @include compact;
-  overflow-y: auto;
-}
-
-@media (min-width: #{bp.$bp-md}) and (max-width: #{bp.$bp-lg - 1px}) {
-  .seats {
-    grid-template-columns: repeat(var(--cols-md), minmax(0, 15em));
+@media (max-width: #{bp.$bp-lg - 1px}) and (min-width: #{bp.$bp-md}) {
+  .seats[data-view='row'] .list {
+    grid-auto-columns: calc((100% - 4 * var(--gap)) / 5);
   }
 
-  .seats[data-tight] {
-    @include compact;
+  .bar .count {
+    display: none;
   }
 }
 
-/* Trois rangées à la hauteur de deux : la tête suit */
-@media (min-width: #{bp.$bp-md}) {
-  .seats:not([data-busts]) .seat {
-    min-height: 1.95em;
-  }
-
-  .seats:not([data-busts]) .head {
-    max-height: calc(100% - 0.35em);
-    width: auto;
-    height: 2.875em;
-  }
-}
-
+/* ---- Téléphone : sa place en grand, les autres deux par rangée ---- */
 @media (max-width: #{bp.$bp-md - 1px}) {
-  .seats {
-    --gap: 0.5em;
+  .seats[data-view] {
+    --gap: 0.6em;
     flex: none;
-    grid-template-columns: repeat(var(--cols-sm), minmax(0, 1fr));
-    grid-auto-rows: 6.125em;
     max-height: none;
-    overflow: visible;
   }
 
-  .seats:not([data-busts]) {
-    grid-auto-rows: 3.625em;
-    overflow: visible;
-
-    .seat {
-      gap: 0.35em;
-      padding: 0 0.3em;
-    }
+  .seats[data-view] .list {
+    flex: none;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 6.9em;
   }
 
-  /* Trois et quatre colonnes : la place va au nom */
-  .seats:not([data-busts]) .head {
-    width: calc(3em - var(--cols-sm) * 0.25em);
+  .seats:not([data-view='all']) .seat[data-self] {
+    order: -1;
   }
 
-  .seats:not([data-busts]) .name {
+  // Nombre impair : sa place prend la rangée, les autres vont par deux
+  .seats:is([data-count='1'], [data-count='3'], [data-count='5'], [data-view='row'])
+    .seat[data-self] {
+    grid-column: 1 / -1;
+  }
+
+  .seats[data-view='row'] .list,
+  .seats[data-view='all'] .list {
+    max-height: 22.5em;
+    overflow: hidden auto;
+  }
+
+  .seats[data-view='row'] .seat[data-self] {
+    top: 0;
+    bottom: 0;
+  }
+
+  .seats[data-view='all'] .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 3.9em;
+  }
+
+  .seats[data-view='all'] .seat {
+    gap: 0.35em;
+    padding: 0 0.4em;
+  }
+
+  .seats[data-view='all'] .tag {
+    top: auto;
+    bottom: 0.3em;
+  }
+
+  .seats[data-view='all'] .name {
     font-size: 0.8125em;
   }
 
-  .seats:not([data-busts]) .score {
-    gap: 0.25em;
-    font-size: 0.75em;
+  .arrows {
+    display: none;
+  }
+
+  .bar {
+    gap: 0.5em;
+    font-size: 0.8125em;
+
+    .sorts button {
+      padding: 0 0.65em;
+    }
+
+    .all {
+      margin-left: auto;
+      padding: 0 0.75em;
+    }
+
+    .all svg {
+      display: none;
+    }
   }
 }
 
@@ -411,52 +548,12 @@ button.seat {
 @media (min-width: #{bp.$bp-md}) and (max-height: 499px) {
   .seats {
     flex: none;
-    height: 8em;
-  }
-}
+    height: 9em;
 
-/* La foule : tête réduite, nom presque entier, message sur toute la case */
-.seats[data-crowd] {
-  row-gap: 0.375em;
-
-  .seat {
-    gap: 0.3em;
-    padding: 0 0.3em;
-  }
-
-  .head {
-    width: auto;
-    height: min(2.25em, 100% - 0.25em);
-  }
-
-  .text {
-    position: static;
-    gap: 0;
-  }
-
-  .name {
-    gap: 0.2em;
-    font-size: 0.8125em;
-    line-height: 1.15;
-  }
-
-  .score {
-    font-size: 0.75em;
-    line-height: 1.15;
-  }
-
-  .say {
-    inset: 0;
-    padding: 0 0.4em;
-    border-radius: 0.9em;
-    line-height: 1.15;
-    transform: none;
-  }
-}
-
-@media (max-width: #{bp.$bp-md - 1px}) {
-  .seats[data-crowd] .head {
-    height: 1.75em;
+    &[data-view='row'],
+    &[data-view='all'] {
+      height: 12em;
+    }
   }
 }
 
@@ -464,6 +561,10 @@ button.seat {
 .seats[data-tv] {
   max-width: none;
   font-size: clamp(1.25rem, 2.6vh, 2.5rem);
+
+  &[data-view='all'] .list {
+    grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

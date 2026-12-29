@@ -1526,13 +1526,22 @@ export default function Game({
 
   // Pas de chat seul, ni en jeu pour l'animateur et pour qui choisit le thème ; à la fin, pour tous
   const hasChat = !alone && (showScore || (!control.isAnimator && themePick?.playerId !== myId))
-  const chatButton = {
+  const lastMessage = live.messages.at(-1)
+  const chatToggle = {
     open: chatOpen,
     unread: chatOpen
       ? 0
       : live.messages.filter((m) => m.seq > chatSeen && m.playerId !== myId).length,
     onToggle: () => toggleChat(!chatOpen),
+    controls: 'game-chat',
+    last: lastMessage && {
+      author: nameOfPlayer(lastMessage.playerId),
+      text: lastMessage.text,
+    },
   }
+  // La colonne ouverte se replie par son propre bouton
+  const chatFolded = hasChat && !(chatDocked && chatOpen)
+  const chatButton = chatFolded && <ChatButton {...chatToggle} />
 
   return (
     <MotionConfig reducedMotion="user">
@@ -1567,7 +1576,6 @@ export default function Game({
                 ? control.pauseGame
                 : undefined
             }
-            chat={hasChat && !behindPause ? chatButton : undefined}
           />
         )}
 
@@ -1576,7 +1584,8 @@ export default function Game({
           <div className={gameStyles.gameInterfaceBody} id="game-interface-body">
             {showScore ? (
               <EndScreen
-                chat={hasChat && <ChatButton {...chatButton} controls="game-chat" />}
+                chat={chatButton}
+                chatStrip={chatFolded && <ChatButton {...chatToggle} strip />}
                 pointsMode={speed.isSpeed}
                 roomCode={roomCode ?? null}
                 end={endOfGame}
@@ -1628,6 +1637,7 @@ export default function Game({
                 paused={control.pause !== null}
                 speed={speed}
                 live={live}
+                chat={chatButton}
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
@@ -1676,6 +1686,7 @@ export default function Game({
                 onMediaStart={handleMediaStart}
               />
             )}
+            {chatFolded && !showScore && <ChatButton {...chatToggle} strip />}
             {hasChat && chatOpen && (
               <GameChat
                 live={live}
