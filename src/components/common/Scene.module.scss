@@ -1,0 +1,65 @@
+// Le sol des décors commence vers 72 % de leur hauteur, les pieds des chibis sont à 97 % de la
+// leur : décor calé en bas, personnages posés à `--floor` du bas.
+.scene {
+  --floor: 14cqmax;
+  --figure: 24rem;
+  --drop: 0px;
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-sheet);
+  background: var(--iozy-bg);
+  color: var(--iozy-text);
+}
+
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--decor) 50% calc(100% + var(--drop)) / 100cqmax no-repeat;
+}
+
+.troupe {
+  position: absolute;
+  inset: auto 0 var(--floor);
+  z-index: -1;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+}
+
+.figure {
+  position: relative;
+  flex: 0 0 auto;
+  height: calc(var(--figure) * var(--scale));
+  aspect-ratio: 2 / 3;
+  transform: translateY(3%);
+
+  // L'ombre au sol
+  &::before {
+    content: '';
+    position: absolute;
+    inset: auto 12% 0;
+    height: 7%;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--iozy-bg) 55%, transparent);
+    filter: blur(4px);
+  }
+}
+
+.chibi {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.tag {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

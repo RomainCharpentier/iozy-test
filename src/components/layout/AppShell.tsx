@@ -8,23 +8,12 @@ import TabBar from '@/components/layout/TabBar'
 import styles from '@/components/layout/AppShell.module.scss'
 import appStyles from '@/App.module.scss'
 
-/** Quatre largeurs de contenu nommées plutôt que des tests de route épars :
- *  `wide` pour l'accueil, le salon et l'éditeur (la largeur de l'en-tête),
- *  `narrow` pour les réglages (formulaire),
- *  `game` pour la partie (elle remplit la fenêtre sous l'en-tête), `medium` pour le reste. */
-type ContentWidth = 'wide' | 'medium' | 'narrow' | 'game'
+/** `wide` : la largeur de l'en-tête, pour tous les écrans (maquettes du 2026-12-29) ;
+ *  `game` : la partie, qui remplit la fenêtre sous l'en-tête ; `medium` : l'atelier d'avatars. */
+type ContentWidth = 'wide' | 'medium' | 'game'
 
-function contentWidthFor(pathname: string): ContentWidth {
-  // L'accueil occupe toute la largeur de l'en-tête (DA 4b)
-  if (pathname === '/') return 'wide'
-  if (pathname.startsWith('/editeur') || pathname.startsWith('/salon/')) return 'wide'
-  if (pathname.startsWith('/utilisateurs')) return 'wide'
-  // La cabine du Profil : la scène et l'inventaire côte à côte
-  if (pathname.startsWith('/profil')) return 'wide'
-  if (pathname.startsWith('/soirees')) return 'narrow'
-  if (pathname.startsWith('/reglages')) return 'narrow'
-  return 'medium'
-}
+const contentWidthFor = (pathname: string): ContentWidth =>
+  pathname.startsWith('/atelier-avatars') ? 'medium' : 'wide'
 
 /**
  * La coquille : l'en-tête, le même partout (2026-12-29), la barre au pouce sous 1024 px,

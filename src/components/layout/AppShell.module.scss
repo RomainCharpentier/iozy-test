@@ -84,7 +84,7 @@
   display: grid;
   grid-template-columns: 1fr min(100% - 2rem, var(--page-width)) 1fr;
   align-content: start;
-  padding: 1.5rem 0;
+  padding: 0.5rem 0 0;
 }
 
 .main > * {
@@ -96,11 +96,7 @@
 
 .main[data-width='wide'] {
   /* La largeur de la barre du kit (.iozy-barre) : le contenu s'aligne sur l'en-tête */
-  --page-width: 1600px;
-}
-
-.main[data-width='narrow'] {
-  --page-width: 672px;
+  --page-width: var(--page-max);
 }
 
 /* La partie : toute la fenêtre sous l'en-tête, jusqu'à 120rem (`.gameScreen` fait le reste) */
@@ -133,7 +129,7 @@
   }
 
   .main:not([data-width='game']) {
-    grid-template-columns: 1fr min(100% - 3rem, var(--page-width)) 1fr;
+    grid-template-columns: 1fr min(100% - 2.5rem, var(--page-width)) 1fr;
   }
 
   .footer {

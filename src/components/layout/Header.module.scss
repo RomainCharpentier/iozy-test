@@ -9,7 +9,7 @@
   align-items: center;
   gap: 0.75rem;
   height: var(--header-h);
-  padding: 0.75rem max(1.5rem, calc((100% - 1600px) / 2)) 0;
+  padding: 0.75rem max(1.25rem, calc((100% - var(--page-max)) / 2)) 0;
   box-sizing: border-box;
   pointer-events: none;
 }

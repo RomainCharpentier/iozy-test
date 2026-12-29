@@ -22,3 +22,7 @@ export function sceneOf(bg?: string | null): string | null {
 /** Le décor d'une scène (accueil, salon, Profil, carte d'un joueur) : sans fond, le studio */
 export const DEFAULT_SCENE = 'violet'
 export const stageOf = (bg?: string | null): string => sceneOf(bg) ?? sceneOf(DEFAULT_SCENE)!
+
+/** Le même décor en 1 254 px, pour une scène qui couvre l'écran (768 px y serait flou) */
+export const wideStageOf = (bg?: string | null): string =>
+  `${import.meta.env.BASE_URL}decors/grand/${bg && bg !== 'aucun' ? bg : DEFAULT_SCENE}.webp`

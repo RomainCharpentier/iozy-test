@@ -59,7 +59,7 @@
 @media (min-width: #{bp.$bp-md}) {
   .gameScreen {
     /* Les bords de l'en-tête (Header.module.scss), moins la marge de `.main[data-width='game']` */
-    --stage-edge: max(1rem, calc((100% - 1600px) / 2));
+    --stage-edge: max(1rem, calc((100% - var(--page-max)) / 2));
     padding-top: 0.5rem;
   }
 
@@ -70,9 +70,9 @@
     --stage-inset: 0rem;
     --end-inset: 0rem;
     /* Le titre de la fin reste à gauche des marches (Podium.module.scss) */
-    --heading-max: calc((min(100vw - 3rem, 1600px) - var(--chat-space)) * 0.42 - 3rem);
+    --heading-max: calc((min(100vw - 3rem, var(--page-max)) - var(--chat-space)) * 0.42 - 3rem);
     /* L'extrait en 16:9 de la largeur qui reste, et la réponse */
-    --card-max: calc((min(100vw - 3rem, 1600px) - var(--chat-space)) * 9 / 16 + 6rem);
+    --card-max: calc((min(100vw - 3rem, var(--page-max)) - var(--chat-space)) * 9 / 16 + 6rem);
   }
 
   .gameInterfaceBody:has(> .chatDock) {
@@ -81,7 +81,7 @@
   }
 
   .gameScreen .mediaRow {
-    width: min(100% - var(--stage-inset, 2rem), 1600px);
+    width: min(100% - var(--stage-inset, 2rem), var(--page-max));
     max-height: min(100cqw * 9 / 16, 900px);
     margin-inline: auto;
   }
