@@ -29,6 +29,8 @@ interface PodiumProps {
   onSoundPlayed?: () => void
   /** Sous la scène, à côté de la suite du classement : progression, soirée, moments */
   aside?: ReactNode
+  /** Le bouton du chat, dans le coin de la scène */
+  chat?: ReactNode
 }
 
 const points = (n: number) => `${n} point${n > 1 ? 's' : ''}`
@@ -53,6 +55,7 @@ export default function Podium({
   onQuit,
   onSoundPlayed,
   aside,
+  chat,
 }: PodiumProps) {
   const soundPlayedRef = useRef(false)
   const { steps, rest, leaders } = buildPodium(players)
@@ -139,6 +142,7 @@ export default function Podium({
         bg={hostBg}
         figure={figure}
         figureClassName={styles.figureZone}
+        corner={chat && <div className={styles.chat}>{chat}</div>}
         className={styles.stage}
         labelledBy="podium-title"
       >

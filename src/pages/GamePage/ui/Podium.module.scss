@@ -29,6 +29,20 @@
   pointer-events: auto;
 }
 
+.chat {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  padding: 0.1875rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-pill);
+  background: color-mix(in srgb, var(--iozy-surface) 82%, transparent);
+  color: var(--iozy-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
 .heading {
   display: flex;
   flex-direction: column;
@@ -39,7 +53,7 @@
 .heading,
 .actions,
 .waiting {
-  max-width: calc(41vw - 4rem);
+  max-width: var(--heading-max, calc(41vw - 4rem));
 }
 
 .title {

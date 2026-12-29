@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import EndOfGame from '@/pages/GamePage/ui/end/EndOfGame'
 import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
 import type { Player } from '@/lib/game/types'
@@ -23,6 +24,8 @@ interface EndScreenProps {
   onChangeThemes?: () => void
   onQuit: () => void // Ouvre la confirmation de sortie
   onSoundPlayed: () => void
+  /** Le bouton du chat, dans le coin de la scène */
+  chat?: ReactNode
 }
 
 /** Écran de fin : le podium, sur toute la largeur */
@@ -40,6 +43,7 @@ export default function EndScreen({
   onQuit,
   onSoundPlayed,
   roomCode,
+  chat,
 }: EndScreenProps) {
   return (
     <EndOfGame
@@ -57,6 +61,7 @@ export default function EndScreen({
       onChangeThemes={onChangeThemes}
       onQuit={onQuit}
       onSoundPlayed={onSoundPlayed}
+      chat={chat}
     />
   )
 }

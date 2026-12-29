@@ -12,6 +12,8 @@ interface StageProps {
   figure?: ReactNode
   /** Pour placer autrement les personnages (le podium de fin les veut plus larges) */
   figureClassName?: string
+  /** Dans le coin haut droit */
+  corner?: ReactNode
   children: ReactNode
   className?: string
   labelledBy?: string
@@ -26,6 +28,7 @@ export default function Stage({
   bg,
   figure,
   figureClassName = '',
+  corner,
   children,
   className = '',
   labelledBy,
@@ -40,6 +43,7 @@ export default function Stage({
       <span className={styles.veil} aria-hidden="true" />
       {figure && <div className={`${styles.figure} ${figureClassName}`.trim()}>{figure}</div>}
       <div className={styles.content}>{children}</div>
+      {corner}
     </section>
   )
 }

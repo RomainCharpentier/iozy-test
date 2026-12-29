@@ -4,6 +4,8 @@ import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
 import RoundScreen from '@/pages/GamePage/ui/RoundScreen'
+import GameChat from '@/pages/GamePage/ui/GameChat'
+import ChatButton from '@/components/layout/ChatButton'
 import EndScreen from '@/pages/GamePage/ui/EndScreen'
 import LoadingScreen from '@/pages/GamePage/ui/LoadingScreen'
 import LeaveGuard from '@/pages/GamePage/ui/LeaveGuard'
@@ -203,6 +205,10 @@ export default function Game({
       toggleChat(false)
     }
   }, [guessing])
+  // Le tiroir couvrirait le podium
+  useEffect(() => {
+    if (showScore && !chatDocked) toggleChat(false)
+  }, [showScore])
   const [validatedAnswers, setValidatedAnswers] = useState<Record<string, boolean>>({}) // Réponses validées par le serveur (mode multijoueur)
   const [playerAnswers, setPlayerAnswers] = useState<Record<string, string>>({}) // Réponses des joueurs
   // Champs de la question révélés au reveal (artiste, année…) et résultat de chaque joueur,
@@ -1518,6 +1524,16 @@ export default function Game({
   // La pause recouvre l'écran : ce qui est dessous sort du clavier et des lecteurs d'écran
   const behindPause = !!control.pause && !showScore
 
+  // Pas de chat seul, ni en jeu pour l'animateur et pour qui choisit le thème ; à la fin, pour tous
+  const hasChat = !alone && (showScore || (!control.isAnimator && themePick?.playerId !== myId))
+  const chatButton = {
+    open: chatOpen,
+    unread: chatOpen
+      ? 0
+      : live.messages.filter((m) => m.seq > chatSeen && m.playerId !== myId).length,
+    onToggle: () => toggleChat(!chatOpen),
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <div className={gameStyles.gameScreen} data-testid="game-screen">
@@ -1551,21 +1567,7 @@ export default function Game({
                 ? control.pauseGame
                 : undefined
             }
-            chat={
-              showScore ||
-              behindPause ||
-              alone ||
-              control.isAnimator ||
-              themePick?.playerId === myId
-                ? undefined
-                : {
-                    open: chatOpen,
-                    unread: chatOpen
-                      ? 0
-                      : live.messages.filter((m) => m.seq > chatSeen && m.playerId !== myId).length,
-                    onToggle: () => toggleChat(!chatOpen),
-                  }
-            }
+            chat={hasChat && !behindPause ? chatButton : undefined}
           />
         )}
 
@@ -1574,6 +1576,7 @@ export default function Game({
           <div className={gameStyles.gameInterfaceBody} id="game-interface-body">
             {showScore ? (
               <EndScreen
+                chat={hasChat && <ChatButton {...chatButton} controls="game-chat" />}
                 pointsMode={speed.isSpeed}
                 roomCode={roomCode ?? null}
                 end={endOfGame}
@@ -1625,16 +1628,12 @@ export default function Game({
                 paused={control.pause !== null}
                 speed={speed}
                 live={live}
-                nameOf={alone ? undefined : nameOfPlayer}
                 revealDurationSeconds={revealSeconds}
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
                 onMediaError={() => reportMediaError(roomCode ?? null, currentQuestionIndex)}
                 totalQuestions={totalQuestions}
                 themePick={themePick}
-                chatOpen={chatOpen}
-                chatDocked={chatDocked}
-                onCloseChat={() => toggleChat(false)}
                 players={gamePlayers}
                 teamStandings={teamRanking}
                 timeRemaining={timeRemaining}
@@ -1675,6 +1674,21 @@ export default function Game({
                 onSkipVote={handleSkipVote}
                 onMediaReady={handleMediaReady}
                 onMediaStart={handleMediaStart}
+              />
+            )}
+            {hasChat && chatOpen && (
+              <GameChat
+                live={live}
+                nameOf={nameOfPlayer}
+                selfId={myId}
+                docked={chatDocked}
+                writable={showScore || isRevealPhase || waitingForGo}
+                news={
+                  !showScore && isRevealPhase && live.news?.questionIndex === currentQuestionIndex
+                    ? live.news.text
+                    : null
+                }
+                onClose={() => toggleChat(false)}
               />
             )}
           </div>

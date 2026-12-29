@@ -1,4 +1,3 @@
-import gameStyles from '@/pages/GamePage/Game.module.scss'
 import QuestionCard, {
   type FieldsReveal,
   type RestoredAnswer,
@@ -6,7 +5,6 @@ import QuestionCard, {
 import RoundBadge from '@/pages/GamePage/ui/RoundBadge'
 import Seats from '@/pages/GamePage/ui/Seats'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
-import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
 import { ThemePickWait } from '@/pages/GamePage/ui/ThemePick'
 import type { ThemePick } from '@/pages/GamePage/useRoomControl'
 import type { LiveFeel } from '@/pages/GamePage/useLiveFeel'
@@ -52,8 +50,6 @@ interface RoundScreenProps {
   speed?: SpeedRound
   /** Petit chat et séries */
   live?: LiveFeel
-  /** Nom affiché d'un joueur dans le chat (« Toi » pour soi) */
-  nameOf?: (playerId: string) => string
   revealDurationSeconds?: number
   /** Écran de salon relié : manette, sans lecteur (N-03) */
   mediaOnScreen?: boolean
@@ -63,11 +59,6 @@ interface RoundScreenProps {
   teamStandings?: TeamStanding[]
   /** « Le dernier choisit » : un autre joueur choisit le thème du prochain extrait */
   themePick?: ThemePick | null
-  /** Le chat, ouvert par sa pastille de la barre du haut */
-  chatOpen?: boolean
-  /** Assez de place : le chat est une colonne à côté de la scène, pas un tiroir dessus */
-  chatDocked?: boolean
-  onCloseChat?: () => void
 }
 
 export default function RoundScreen({
@@ -106,14 +97,10 @@ export default function RoundScreen({
   onMediaError,
   speed,
   live,
-  nameOf,
   revealDurationSeconds,
   mediaOnScreen = false,
   paused = false,
   themePick,
-  chatOpen = false,
-  chatDocked = false,
-  onCloseChat,
 }: RoundScreenProps) {
   // Pendant le choix, l'extrait passé est rangé : les places reviennent au calme
   const shownReveal = isRevealPhase && !themePick
@@ -202,29 +189,6 @@ export default function RoundScreen({
         searching={!waitingForGo && !themePick}
         selfMissKey={speed?.lastGuess && !speed.lastGuess.correct ? speed.lastGuess.seq : 0}
       />
-
-      {live && nameOf && chatOpen && (
-        <div
-          className={chatDocked ? gameStyles.chatDock : gameStyles.chatDrawer}
-          id="game-chat"
-          onKeyDown={(event) => event.key === 'Escape' && !chatDocked && onCloseChat?.()}
-        >
-          <ChatPanel
-            drawer={!chatDocked}
-            messages={live.messages}
-            nameOf={nameOf}
-            selfId={selfId}
-            onSend={live.send}
-            open={isRevealPhase || waitingForGo}
-            coolingDown={live.coolingDown}
-            news={
-              isRevealPhase && live.news?.questionIndex === currentQuestionIndex
-                ? live.news.text
-                : null
-            }
-          />
-        </div>
-      )}
     </>
   )
 }

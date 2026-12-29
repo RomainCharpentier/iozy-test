@@ -524,6 +524,24 @@ describe('Écran de fin : le podium', () => {
     expect(screen.queryByText(/En attente de l'hôte/)).toBeNull()
   })
 
+  it('le bouton du chat se pose sur la scène, quand il y a quelqu’un à qui écrire', () => {
+    render(
+      <EndScreen
+        totalQuestions={5}
+        players={players}
+        isHost
+        shouldPlaySound={false}
+        onSoundPlayed={() => {}}
+        onRestart={() => {}}
+        onQuit={() => {}}
+        chat={<button type="button">Chat</button>}
+      />
+    )
+    expect(
+      within(screen.getByTestId('end-summary')).getByRole('button', { name: 'Chat' })
+    ).toBeTruthy()
+  })
+
   it('invité : message d’attente et Quitter le salon seulement', () => {
     const handlers = renderEnd(false)
     expect(screen.getByText(/En attente de l'hôte pour une nouvelle partie…/)).toBeTruthy()
