@@ -104,12 +104,17 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
   const sheetRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    void loadLinkIssues().then(setLinkIssues)
+    let cancelled = false
+    void loadLinkIssues().then((issues) => !cancelled && setLinkIssues(issues))
     void loadCategories().then((cats) => {
+      if (cancelled) return
       setCategories(cats)
       // Le thème retenu a pu être supprimé entre-temps
       setCategory((kept) => (cats.some((c) => c.id === kept) ? kept : 'all'))
     })
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const inTheme = useMemo(
