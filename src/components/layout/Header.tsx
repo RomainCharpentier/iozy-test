@@ -22,20 +22,22 @@ export default function Header() {
   const sound = muted ? 'Rétablir le son' : 'Couper le son'
   return (
     <header className={styles.header}>
-      <AppSwitcher />
-      <nav className={styles.nav} aria-label="Navigation principale">
-        {navItems.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            aria-current={item.activeWhen(pathname) ? 'page' : undefined}
-            className={styles.link}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-      <div className={styles.tools}>
+      <div className={`iozy-verre ${styles.capsule} ${styles.site}`}>
+        <AppSwitcher />
+        <nav className={styles.nav} aria-label="Navigation principale">
+          {navItems.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              aria-current={item.activeWhen(pathname) ? 'page' : undefined}
+              className={styles.link}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <div className={`iozy-verre ${styles.capsule} ${styles.tools}`}>
         <CastButton />
         <button
           type="button"

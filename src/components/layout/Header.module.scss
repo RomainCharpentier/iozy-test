@@ -1,4 +1,4 @@
-/* Le bandeau du haut : une barre pleine, toujours au même endroit, à toutes les largeurs.
+/* Le bandeau du haut : deux capsules de verre qui flottent, au même endroit à toutes les largeurs.
    Sa hauteur (`--header-h`, AppShell.module.scss) sert aux écrans qui remplissent la fenêtre. */
 .header {
   position: sticky;
@@ -9,16 +9,42 @@
   align-items: center;
   gap: 0.75rem;
   height: var(--header-h);
-  padding-inline: max(1.5rem, calc((100% - 1600px) / 2));
+  padding: 0.75rem max(1.5rem, calc((100% - 1600px) / 2)) 0;
   box-sizing: border-box;
-  border-bottom: 1px solid var(--iozy-line);
-  background: var(--iozy-surface);
+  pointer-events: none;
+
+  /* Un voile du fond derrière les capsules : la page qui défile s'efface au lieu de s'y mêler */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -0.75rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--iozy-bg) 94%, transparent) 0%,
+      color-mix(in srgb, var(--iozy-bg) 80%, transparent) 65%,
+      transparent 100%
+    );
+  }
+}
+
+.capsule {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: var(--iozy-radius-pill);
+  pointer-events: auto;
+}
+
+.site {
+  padding: 0 0.375rem 0 1rem;
 }
 
 .nav {
   display: flex;
   gap: 0.25rem;
-  margin-inline: 0.5rem 1rem;
+  margin-left: 1.25rem;
 }
 
 .link {
@@ -45,9 +71,8 @@
 }
 
 .tools {
-  display: flex;
-  align-items: center;
   gap: 0.25rem;
+  padding: 0 0.375rem;
   margin-left: auto;
 
   :global(.iozy-avatar) {
@@ -148,12 +173,16 @@
   .wide {
     display: none;
   }
+
+  .site {
+    padding-right: 1rem;
+  }
 }
 
 @media (max-width: 639px) {
   .header {
     gap: 0.5rem;
-    padding-inline: 0.5rem;
+    padding: 0.5rem 0.5rem 0;
   }
 
   .tools {
