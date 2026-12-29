@@ -4,6 +4,16 @@
 // Cooldown minimum entre deux jouages du même son (évite les boucles)
 const SOUND_COOLDOWN_MS = 500
 
+/** Les gestes du site : appuyer, changer de page, allumer, éteindre */
+export type UiSound = 'tap' | 'nav' | 'on' | 'off'
+const UI_NOTES: Record<UiSound, number[]> = {
+  tap: [659.25],
+  nav: [523.25, 783.99],
+  on: [587.33, 880],
+  off: [587.33, 440],
+}
+const UI_SOUND_GAP_MS = 60
+
 /** Ancien Safari : AudioContext préfixé */
 const legacyAudioContext = () =>
   (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext!
@@ -13,6 +23,7 @@ class SoundManager {
   private enabled: boolean = true
   private volume: number = 0.7 // 0-1 (70% par défaut)
   private lastPlayedAt: Record<string, number> = {}
+  private lastSoundAt = -Infinity
 
   constructor() {
     // Initialiser l'audio context quand l'utilisateur interagit avec la page
@@ -30,7 +41,9 @@ class SoundManager {
     }
   }
 
+  /** Appelé par chaque son, juste avant de jouer */
   private getAudioContext(): AudioContext | null {
+    this.lastSoundAt = performance.now()
     if (!this.audioContext && typeof window !== 'undefined') {
       this.audioContext = new (window.AudioContext || legacyAudioContext())()
     }
@@ -165,27 +178,32 @@ class SoundManager {
     }
   }
 
-  // Générer un son de clic
-  playClick() {
-    if (!this.enabled) return
+  /** Le son discret d'un geste ; muet si un autre son vient de partir (le même clic n'en joue qu'un) */
+  playUi(kind: UiSound) {
+    if (!this.enabled || performance.now() - this.lastSoundAt < UI_SOUND_GAP_MS) return
     const ctx = this.getAudioContext()
     if (!ctx) return
 
-    const oscillator = ctx.createOscillator()
-    const gainNode = ctx.createGain()
+    UI_NOTES[kind].forEach((freq, index) => {
+      const oscillator = ctx.createOscillator()
+      const gainNode = ctx.createGain()
+      oscillator.connect(gainNode)
+      gainNode.connect(ctx.destination)
+      const start = ctx.currentTime + index * 0.055
+      oscillator.type = 'triangle'
+      oscillator.frequency.setValueAtTime(freq, start)
+      gainNode.gain.setValueAtTime(0.0001, ctx.currentTime)
+      gainNode.gain.setValueAtTime(0.0001, start)
+      // une attaque de quelques millisecondes : sans elle, le haut-parleur claque
+      gainNode.gain.linearRampToValueAtTime(Math.max(0.09 * this.volume, 0.0001), start + 0.006)
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, start + 0.09)
+      oscillator.start(start)
+      oscillator.stop(start + 0.1)
+    })
+  }
 
-    oscillator.connect(gainNode)
-    gainNode.connect(ctx.destination)
-
-    oscillator.type = 'sine'
-    oscillator.frequency.setValueAtTime(800, ctx.currentTime)
-    oscillator.frequency.setValueAtTime(600, ctx.currentTime + 0.05)
-
-    gainNode.gain.setValueAtTime(0.2 * this.volume, ctx.currentTime)
-    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1)
-
-    oscillator.start(ctx.currentTime)
-    oscillator.stop(ctx.currentTime + 0.1)
+  playClick() {
+    this.playUi('tap')
   }
 
   // Générer un son de démarrage

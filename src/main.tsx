@@ -16,6 +16,7 @@ import 'iozykit/css/base.css'
 import 'iozykit/css/components.css'
 import '@/styles/main.scss'
 import '@/services/settingsService'
+import { installUiSounds } from '@/utils/uiSounds'
 import { registerServiceWorker } from '@/utils/serviceWorker'
 import { reloadOnStaleBuild } from '@/utils/staleBuild'
 
@@ -44,6 +45,7 @@ if (isDevelopment && 'serviceWorker' in navigator) {
 // Enregistrer le service worker (sera désactivé en développement par la fonction)
 registerServiceWorker()
 reloadOnStaleBuild()
+installUiSounds()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

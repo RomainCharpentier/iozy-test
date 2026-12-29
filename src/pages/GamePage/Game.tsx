@@ -1545,7 +1545,11 @@ export default function Game({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className={gameStyles.gameScreen} data-testid="game-screen">
+      <div
+        className={gameStyles.gameScreen}
+        data-testid="game-screen"
+        data-ui-silent={showScore ? undefined : ''}
+      >
         <h1 className={gameStyles.visuallyHidden}>
           {showScore
             ? 'Partie terminée'
