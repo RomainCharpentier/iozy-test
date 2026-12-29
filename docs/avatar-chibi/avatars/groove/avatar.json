@@ -35,17 +35,17 @@
     },
     {
       "id": "lagon",
-      "name": "Lagon",
+      "name": "Corail",
       "values": {
-        "dominant": "#4fd8e8",
-        "accent": "#ff5c9a"
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
       }
     },
     {
       "id": "cerise",
       "name": "Cerise",
       "values": {
-        "dominant": "#ff6b86",
+        "dominant": "#e5384f",
         "accent": "#ffcf5c"
       }
     },
@@ -60,11 +60,11 @@
     },
     {
       "id": "ocean",
-      "name": "Océan",
+      "name": "Minuit",
       "values": {
-        "dominant": "#4a95ff",
-        "accent": "#8fe388",
-        "outfitMain": "#23305a"
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
+        "outfitMain": "#23264a"
       },
       "finish": "glow"
     },

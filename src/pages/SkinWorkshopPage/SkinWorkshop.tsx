@@ -379,6 +379,9 @@ function SkinSettings({
   const [name, setName] = useState(piece.name)
   const [rarity, setRarity] = useState(piece.rarity)
   const [saving, setSaving] = useState(false)
+  // un chroma se montre sur le skin ouvert ; des lunettes n'ont pas d'image à refaire
+  const lookOf = (c: PieceRow) => ({ avatar: manifest.id, palette: skin.id, chroma: c.id })
+  const redoable = manifest.outfits.some((o) => o.id === skin.id)
   const changed = name.trim() !== piece.name || rarity !== piece.rarity
 
   return (
@@ -387,11 +390,8 @@ function SkinSettings({
         <h2 className={styles.subtitle}>Modifier {piece.name}</h2>
         {tools && <span className={styles.tools}>{tools}</span>}
       </header>
-      <Scene
-        className={styles.scene}
-        figures={[{ id: piece.id, look: { avatar: manifest.id, palette: piece.id } }]}
-      >
-        {skin.rarity && piece === skin && (
+      <Scene className={styles.scene} figures={[{ id: piece.id, look: lookOf(piece) }]}>
+        {redoable && piece === skin && (
           <button
             type="button"
             className={`${ds.btn} ${ds.btnSecondary} ${styles.sceneAction}`}
@@ -429,7 +429,7 @@ function SkinSettings({
           <span className={styles.label}>Chromas</span>
           <div className={styles.swatches} role="group" aria-label="Chromas">
             {[skin, ...skin.chromas].map((c) => {
-              const { colors } = resolveLook(manifest, { avatar: manifest.id, palette: c.id })
+              const { colors } = resolveLook(manifest, lookOf(c))
               return (
                 <button
                   key={c.id}

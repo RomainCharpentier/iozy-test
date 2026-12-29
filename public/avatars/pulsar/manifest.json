@@ -169,20 +169,6 @@
           "values": {}
         },
         {
-          "id": "aurore",
-          "name": {
-            "fr": "Aurore"
-          },
-          "rarity": "standard",
-          "unlock": {
-            "type": "starter"
-          },
-          "values": {
-            "dominant": "#a993ff",
-            "accent": "#ffcf5c"
-          }
-        },
-        {
           "id": "corail",
           "name": {
             "fr": "Corail"
@@ -197,18 +183,31 @@
           }
         },
         {
-          "id": "neon",
+          "id": "aurore",
           "name": {
-            "fr": "Néon"
+            "fr": "Cerise"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#ff5c9a",
-            "accent": "#4fd8e8",
-            "outfitMain": "#3b3f6b"
+            "dominant": "#e5384f",
+            "accent": "#ffcf5c"
+          }
+        },
+        {
+          "id": "neon",
+          "name": {
+            "fr": "Menthe"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#8fe388",
+            "accent": "#a993ff"
           },
           "finish": "glow"
         },
@@ -291,7 +290,7 @@
             "type": "starter"
           },
           "values": {
-            "dominant": "#f2b92e",
+            "dominant": "#f5bf35",
             "accent": "#b06d12",
             "outfitMain": "#3d2c12",
             "light": "#fff3c4"
@@ -332,9 +331,9 @@
             "type": "starter"
           },
           "values": {
-            "dominant": "#e6ecf5",
-            "accent": "#9ec3ff",
-            "outfitMain": "#2f3a52",
+            "dominant": "#e8edf6",
+            "accent": "#b8a8ff",
+            "outfitMain": "#323a50",
             "light": "#ffffff"
           },
           "finish": "platinum"

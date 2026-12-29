@@ -18,7 +18,8 @@ export interface SkinRow extends PieceRow {
 }
 
 /**
- * Les tenues d'un personnage (la dessinée d'abord) et les chromas de chacune. Nom et rareté
+ * Les tenues d'un personnage (la dessinée d'abord) et les chromas de chacune : ceux de la
+ * dessinée vont sur toutes, plus ceux faits pour elle. Nom et rareté
  * viennent du catalogue du serveur, réglages de l'admin compris.
  */
 export function wardrobeOf(
@@ -26,7 +27,9 @@ export function wardrobeOf(
   entry: ChibiCatalogEntry,
   { skins, overrides = {} }: CustomSkins
 ): SkinRow[] {
-  const outfitOf = new Map(m.outfits[0].palettes.map((p) => [p.id, p.outfit ?? null]))
+  const outfitOf = new Map(
+    m.outfits[0].palettes.map((p) => [p.id, p.outfit ?? (p.accessory ? p.id : null)])
+  )
   const rows = entry.palettes.map(({ id, name, rarity }) => ({
     id,
     name,
@@ -42,7 +45,7 @@ export function wardrobeOf(
     { ...drawn, name: m.outfits[0].name.fr, chromas: chromasOf(null) },
     ...rest
       .filter((r) => outfitOf.get(r.id) === r.id)
-      .map((r) => ({ ...r, chromas: chromasOf(r.id) })),
+      .map((r) => ({ ...r, chromas: [...chromasOf(null), ...chromasOf(r.id)] })),
   ]
 }
 

@@ -144,6 +144,20 @@
           "values": {}
         },
         {
+          "id": "lilas",
+          "name": {
+            "fr": "Corail"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff8f70",
+            "accent": "#4fd8e8"
+          }
+        },
+        {
           "id": "cerise",
           "name": {
             "fr": "Cerise"
@@ -153,52 +167,38 @@
             "type": "starter"
           },
           "values": {
-            "dominant": "#ff6b86",
-            "accent": "#4fd8e8"
-          }
-        },
-        {
-          "id": "lilas",
-          "name": {
-            "fr": "Lilas"
-          },
-          "rarity": "standard",
-          "unlock": {
-            "type": "starter"
-          },
-          "values": {
-            "dominant": "#a993ff",
+            "dominant": "#e5384f",
             "accent": "#ffcf5c"
           }
         },
         {
-          "id": "lagon",
+          "id": "bonbon",
           "name": {
-            "fr": "Lagon"
+            "fr": "Menthe"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#4fd8e8",
-            "accent": "#ff5c9a",
-            "outfitMain": "#23305a"
+            "dominant": "#8fe388",
+            "accent": "#a993ff"
           },
           "finish": "glow"
         },
         {
-          "id": "bonbon",
+          "id": "lagon",
           "name": {
-            "fr": "Bonbon"
+            "fr": "Minuit"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#ff5c9a",
-            "accent": "#8fe388"
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c",
+            "outfitMain": "#23264a"
           },
           "finish": "glow"
         },

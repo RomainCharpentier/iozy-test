@@ -93,26 +93,30 @@ export default function Wardrobe({
     : known
       ? avatar.palettes
       : []
-  const shownColor = colors.find((p) => p.id === shown.chibi.palette)
-  const wornColor =
-    avatar.id === chibi.avatar ? colors.find((p) => p.id === chibi.palette) : undefined
+  // Une couleur se porte sur la tenue dessinée (elle est la palette) ou sur un skin (son chroma)
+  const drawnId = avatar.palettes[0].id
+  const shownSkin = skins.find((p) => p.id === shown.chibi.palette)
+  const shownColor = colors.find(
+    (p) => p.id === (shownSkin ? (shown.chibi.chroma ?? drawnId) : shown.chibi.palette)
+  )
+  const inColor = (id: string): ChibiChoice =>
+    !shownSkin
+      ? { avatar: avatar.id, palette: id }
+      : { avatar: avatar.id, palette: shownSkin.id, ...(id !== drawnId && { chroma: id }) }
+  const isWorn = (c: ChibiChoice) =>
+    c.avatar === chibi.avatar && c.palette === chibi.palette && c.chroma === chibi.chroma
+  const wornDrawn = avatar.id === chibi.avatar && colors.some((p) => p.id === chibi.palette)
 
   const pickChibi = (next: ChibiChoice) =>
-    onPick(
-      next.avatar === chibi.avatar && next.palette === chibi.palette
-        ? null
-        : { slot: 'chibi', chibi: next }
-    )
+    onPick(isWorn(next) ? null : { slot: 'chibi', chibi: next })
   const pickPiece = (slot: LookSlot, id: string) => onPick(id === look[slot] ? null : { slot, id })
   const isTried = (slot: LookSlot, id: string) => trial?.slot === slot && trial.id === id
 
   /** En haut à droite : la pièce montrée de la case ouverte, sinon le skin */
-  const skinPiece = shownColor
-    ? { label: manifest?.outfits[0].name.fr ?? avatar.name, rarity: null }
-    : (() => {
-        const p = avatar.palettes.find((x) => x.id === shown.chibi.palette)
-        return { label: p?.name ?? avatar.name, rarity: p?.rarity ?? null }
-      })()
+  const skinPiece = {
+    label: shownSkin?.name ?? manifest?.outfits[0].name.fr ?? avatar.name,
+    rarity: shownSkin?.rarity ?? null,
+  }
   const slotPiece =
     category === 'skin' || shown[category] === 'aucun'
       ? undefined
@@ -205,12 +209,13 @@ export default function Wardrobe({
             <div className={styles.arc} role="group" aria-label="Couleur">
               {arcPlaces(colors.length).map(({ x, y, row }, i) => {
                 const p = colors[i]
+                // la pastille est la même sur chaque skin : celle de la tenue dessinée
                 const { palette, colors: c } = resolveLook(manifest, {
                   avatar: avatar.id,
                   palette: p.id,
                 })
-                const worn = p.id === wornColor?.id
-                const tried = trial?.slot === 'chibi' && trial.chibi.palette === p.id
+                const worn = isWorn(inColor(p.id))
+                const tried = trial?.slot === 'chibi' && !p.unlocked && p.id === shownColor?.id
                 return (
                   <button
                     key={p.id}
@@ -228,7 +233,7 @@ export default function Wardrobe({
                         '--b': palette?.values.outfitMain ?? c.accent,
                       } as CSSProperties
                     }
-                    onClick={() => pickChibi({ avatar: avatar.id, palette: p.id })}
+                    onClick={() => pickChibi(inColor(p.id))}
                   >
                     {!p.unlocked && (
                       <span className={styles.swatchLock} aria-hidden="true">
@@ -281,15 +286,13 @@ export default function Wardrobe({
             <Banner
               name={manifest.outfits[0].name.fr}
               owned
-              worn={wornColor !== undefined}
+              worn={wornDrawn}
               tried={false}
-              onClick={() =>
-                pickChibi(wornColor ? chibi : { avatar: avatar.id, palette: avatar.palettes[0].id })
-              }
+              onClick={() => pickChibi(wornDrawn ? chibi : { avatar: avatar.id, palette: drawnId })}
               art={
                 <Bust
                   look={
-                    shownColor ? shown.chibi : { avatar: avatar.id, palette: avatar.palettes[0].id }
+                    shownSkin || !manifest ? { avatar: avatar.id, palette: drawnId } : shown.chibi
                   }
                 />
               }
@@ -306,11 +309,16 @@ export default function Wardrobe({
                 worn={avatar.id === chibi.avatar && p.id === chibi.palette}
                 tried={
                   trial?.slot === 'chibi' &&
+                  !p.unlocked &&
                   trial.chibi.avatar === avatar.id &&
                   trial.chibi.palette === p.id
                 }
                 onClick={() => pickChibi({ avatar: avatar.id, palette: p.id })}
-                art={<Bust look={{ avatar: avatar.id, palette: p.id }} />}
+                art={
+                  <Bust
+                    look={p === shownSkin ? shown.chibi : { avatar: avatar.id, palette: p.id }}
+                  />
+                }
               />
             ))}
           {category !== 'skin' &&
@@ -388,7 +396,8 @@ function trialName(progress: AccountProgress, trial: Trial): string {
   if (trial.slot !== 'chibi')
     return progress.catalog[trial.slot].find((i) => i.id === trial.id)?.label ?? trial.id
   const avatar = progress.chibi.find((a) => a.id === trial.chibi.avatar)
-  return avatar?.palettes.find((p) => p.id === trial.chibi.palette)?.name ?? ''
+  const nameOf = (id?: string) => avatar?.palettes.find((p) => p.id === id)?.name
+  return [nameOf(trial.chibi.palette), nameOf(trial.chibi.chroma)].filter(Boolean).join(', ')
 }
 
 interface PieceState {

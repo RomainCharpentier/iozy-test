@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CHIBI_AVATARS, checkChibi, normalizeChibi, seededChibi } from './chibi.js';
+import { rarityOf } from './packs.js';
 import { checkLook, emptyProgress, toPublicLook, toPublicProgress } from './progress.js';
 
 const avatarsDir = fileURLToPath(new URL('../../public/avatars/', import.meta.url));
@@ -16,6 +17,40 @@ test('la table du serveur suit les manifestes publics (avatars et palettes)', ()
     const offered = manifest.outfits[0].palettes.filter(p => p.unlock.type !== 'guest');
     assert.deepEqual(avatar.palettes.map(([id]) => id), offered.map(p => p.id), avatar.id);
   }
+});
+
+test('les six chromas : mêmes noms, mêmes couleurs, mêmes raretés et même ordre pour chaque personnage', () => {
+  const chromasOf = ({ id, palettes }) => {
+    const { zones, outfits } = JSON.parse(readFileSync(`${avatarsDir}${id}/manifest.json`, 'utf8'));
+    return {
+      zones,
+      list: outfits[0].palettes
+        .filter(p => Object.keys(p.values).length && !p.accessory && p.unlock.type !== 'guest')
+        .map(p => ({ name: palettes.find(([pid]) => pid === p.id)[1], shown: p.name.fr, values: p.values, finish: p.finish, rarity: rarityOf(`palette:${id}:${p.id}`) })),
+    };
+  };
+  const model = chromasOf(CHIBI_AVATARS[0]).list;
+  assert.deepEqual(model.map(c => c.name), ['Corail', 'Cerise', 'Menthe', 'Minuit', 'Or', 'Platine']);
+  for (const avatar of CHIBI_AVATARS) {
+    const { zones, list } = chromasOf(avatar);
+    // Miso n'a pas de zone claire : ses chromas n'ont pas cette couleur
+    const expected = model.map(c => ({ ...c, values: Object.fromEntries(Object.entries(c.values).filter(([zone]) => zone in zones)) }));
+    assert.deepEqual(list, expected, avatar.id);
+    for (const c of list) assert.equal(c.name, c.shown);
+  }
+});
+
+test('un chroma se porte sur un skin, si les deux sont à soi', () => {
+  const chibi = { avatar: 'pulsar', palette: 'ninja', chroma: 'minuit' };
+  const owned = keys => ({ ...emptyProgress(), owned: keys });
+  assert.match(checkLook({ chibi }, null, owned(['palette:pulsar:ninja'])).error, /paquets/);
+  assert.match(checkLook({ chibi }, null, owned(['palette:pulsar:minuit'])).error, /paquets/);
+  const { look } = checkLook({ chibi }, null, owned(['palette:pulsar:ninja', 'palette:pulsar:minuit']));
+  assert.deepEqual(toPublicLook(look).chibi, chibi);
+  assert.ok(checkChibi({ ...chibi, chroma: 'inconnu' }).error);
+  // la couleur dessinée n'est pas un chroma ; un chroma retiré du catalogue tombe sans emporter le skin
+  assert.deepEqual(checkChibi({ ...chibi, chroma: 'origin' }).chibi, { avatar: 'pulsar', palette: 'ninja' });
+  assert.deepEqual(normalizeChibi({ ...chibi, chroma: 'retire' }), { avatar: 'pulsar', palette: 'ninja' });
 });
 
 test('l’invité : Orbit-7 en palette grise « invite », hors catalogue', () => {

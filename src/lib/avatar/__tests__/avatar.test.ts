@@ -50,7 +50,7 @@ describe('manifeste', () => {
   it('applique la palette et ignore une palette inconnue', () => {
     const { colors, palette } = resolveLook(m, { avatar: 'pulsar', palette: 'neon' })
     expect(palette.id).toBe('neon')
-    expect(colors.dominant).toBe('#ff5c9a')
+    expect(colors.dominant).toBe('#8fe388')
     expect(colors.skin).toBe(m.zones.skin.source)
     const fallback = resolveLook(m, { avatar: 'pulsar', palette: 'retiree' })
     expect(fallback.palette.id).toBe('origin')
@@ -80,6 +80,12 @@ describe('manifeste', () => {
     const look = resolveLook(withSkin, { avatar: 'pulsar', palette: 'samourai' })
     expect(look.outfit.id).toBe('samourai')
     expect(look.colors.dominant).toBe('#123456')
+    const tinted = resolveLook(withSkin, { avatar: 'pulsar', palette: 'samourai', chroma: 'neon' })
+    expect(tinted.outfit.id).toBe('samourai')
+    expect(tinted.colors.dominant).toBe(
+      resolveLook(withSkin, { avatar: 'pulsar', palette: 'neon' }).colors.dominant
+    )
+    expect(tinted.finish).toBe('glow')
     expect(resolveLook(withSkin, { avatar: 'pulsar', palette: 'neon' }).outfit.id).toBe(
       m.outfits[0].id
     )

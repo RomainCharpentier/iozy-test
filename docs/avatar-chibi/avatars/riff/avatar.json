@@ -37,27 +37,27 @@
       "values": {}
     },
     {
-      "id": "glacier",
-      "name": "Glacier",
+      "id": "soleil",
+      "name": "Corail",
       "values": {
-        "dominant": "#4fd8e8",
-        "accent": "#ff5c9a"
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
       }
     },
     {
-      "id": "soleil",
-      "name": "Soleil",
+      "id": "glacier",
+      "name": "Cerise",
       "values": {
-        "dominant": "#ffcf5c",
-        "accent": "#a993ff"
+        "dominant": "#e5384f",
+        "accent": "#ffcf5c"
       }
     },
     {
       "id": "neon",
-      "name": "Néon",
+      "name": "Menthe",
       "values": {
         "dominant": "#8fe388",
-        "accent": "#ff5c9a"
+        "accent": "#a993ff"
       },
       "finish": "glow"
     },
@@ -65,8 +65,8 @@
       "id": "minuit",
       "name": "Minuit",
       "values": {
-        "dominant": "#a993ff",
-        "accent": "#4fd8e8",
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
         "outfitMain": "#23264a"
       },
       "finish": "glow"

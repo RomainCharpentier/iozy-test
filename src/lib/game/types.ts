@@ -9,7 +9,7 @@ export interface PlayerLook {
   frame: string // id du cadre (aucun, neon, pointille, double, or, arc-en-ciel)
   title: string | null // titre affiché sous le nom
   /** L'avatar chibi du compte ; absent ou null = l'« Invité » (`lib/avatar/player`) */
-  chibi?: { avatar: string; palette: string } | null
+  chibi?: { avatar: string; palette: string; chroma?: string } | null
 }
 
 export interface Player {

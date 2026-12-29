@@ -138,20 +138,6 @@
           "values": {}
         },
         {
-          "id": "lilas",
-          "name": {
-            "fr": "Lilas"
-          },
-          "rarity": "standard",
-          "unlock": {
-            "type": "starter"
-          },
-          "values": {
-            "dominant": "#a993ff",
-            "accent": "#ffcf5c"
-          }
-        },
-        {
           "id": "corail",
           "name": {
             "fr": "Corail"
@@ -166,20 +152,18 @@
           }
         },
         {
-          "id": "minuit",
+          "id": "lilas",
           "name": {
-            "fr": "Minuit"
+            "fr": "Cerise"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#7b86ff",
-            "accent": "#ffcf5c",
-            "outfitMain": "#23264a"
-          },
-          "finish": "glow"
+            "dominant": "#e5384f",
+            "accent": "#ffcf5c"
+          }
         },
         {
           "id": "menthe",
@@ -193,6 +177,22 @@
           "values": {
             "dominant": "#8fe388",
             "accent": "#a993ff"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "minuit",
+          "name": {
+            "fr": "Minuit"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c",
+            "outfitMain": "#23264a"
           },
           "finish": "glow"
         },

@@ -26,12 +26,20 @@ import Wardrobe, { type Trial } from '@/pages/ProfilePage/ui/Wardrobe'
 /** Ce que montre la droite du Profil (`?onglet=`) : la carte par défaut, l'inventaire, toutes les parties */
 type View = 'carte' | 'cabine' | 'parties'
 
+/** Ce qui n'est pas encore à soi dans un chibi : son skin, son chroma */
+const missingOf = (progress: AccountProgress, { avatar, palette, chroma }: ChibiChoice) =>
+  (progress.chibi.find((a) => a.id === avatar)?.palettes ?? []).filter(
+    (p) => (p.id === palette || p.id === chroma) && !p.unlocked
+  )
+
 /** Ce que la pièce à l'essai coûte : à soi (prix null), ou son prix en éclats */
 function trialInfo(progress: AccountProgress, trial: Trial) {
   if (trial.slot === 'chibi') {
-    const avatar = progress.chibi.find((a) => a.id === trial.chibi.avatar)
-    const palette = avatar?.palettes.find((p) => p.id === trial.chibi.palette)
-    return { owned: palette?.unlocked ?? false, price: palette?.price ?? null }
+    const missing = missingOf(progress, trial.chibi)
+    return {
+      owned: !missing.length,
+      price: missing.length ? missing.reduce((sum, p) => sum + (p.price ?? 0), 0) : null,
+    }
   }
   const item = progress.catalog[trial.slot].find((i) => i.id === trial.id)
   return { owned: item?.unlocked ?? false, price: item?.price ?? null }
@@ -135,14 +143,14 @@ export default function ProfilePage() {
 
   /** Échange des éclats contre la pièce à l'essai, puis la porte */
   const buy = async (next: Trial) => {
-    if (next.slot === 'title') return
+    if (next.slot === 'title' || !progress) return
     setBusy(true)
     try {
-      const after =
-        next.slot === 'chibi'
-          ? await buyPiece('palette', `${next.chibi.avatar}:${next.chibi.palette}`)
-          : await buyPiece(next.slot, next.id)
-      setProgress(after)
+      if (next.slot === 'chibi')
+        // un skin et son chroma à l'essai ensemble : deux pièces, l'une après l'autre
+        for (const p of missingOf(progress, next.chibi))
+          setProgress(await buyPiece('palette', `${next.chibi.avatar}:${p.id}`))
+      else setProgress(await buyPiece(next.slot, next.id))
       toast.success('Elle est à toi.')
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)

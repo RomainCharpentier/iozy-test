@@ -93,7 +93,7 @@ const baked = new Map<string, Promise<ImageBitmap>>()
  */
 export async function bakeAvatar(look: AvatarLook, pose: Pose) {
   const m = await loadManifest(look.avatar)
-  const { outfit, palette, colors, zones } = resolveLook(m, look)
+  const { outfit, palette, colors, zones, finish } = resolveLook(m, look)
   const drawn = resolvePose(m, outfit, pose)
   const eyes = (outfit.eyes ?? m.rendering.anchor.eyes)?.[drawn]
   // un skin porte ses lunettes : elles viennent de la palette, pas d'une case à part
@@ -108,8 +108,8 @@ export async function bakeAvatar(look: AvatarLook, pose: Pose) {
   return {
     image: await p,
     framing: outfit.framing ?? m.rendering.framing,
-    // le fini de la palette et ses couleurs : la lueur prend la dominante, le reflet la lumière
-    finish: palette?.finish ?? null,
+    // le fini et ses couleurs : la lueur prend la dominante, le reflet la lumière
+    finish,
     glow: colors.dominant ?? null,
     light: colors.light ?? null,
   }

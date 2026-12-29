@@ -163,42 +163,42 @@
         {
           "id": "soleil",
           "name": {
-            "fr": "Soleil"
+            "fr": "Corail"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#ffcf5c",
+            "dominant": "#ff8f70",
             "accent": "#4fd8e8"
           }
         },
         {
           "id": "sauge",
           "name": {
-            "fr": "Sauge"
+            "fr": "Cerise"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#8fbf8a",
+            "dominant": "#e5384f",
             "accent": "#ffcf5c"
           }
         },
         {
           "id": "bonbon",
           "name": {
-            "fr": "Bonbon"
+            "fr": "Menthe"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#ff5c9a",
+            "dominant": "#8fe388",
             "accent": "#a993ff"
           },
           "finish": "glow"
@@ -206,15 +206,16 @@
         {
           "id": "lavande",
           "name": {
-            "fr": "Lavande"
+            "fr": "Minuit"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#c7a6ff",
-            "accent": "#ff9fc8"
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c",
+            "outfitMain": "#23264a"
           },
           "finish": "glow"
         },
@@ -252,10 +253,10 @@
             "type": "starter"
           },
           "values": {
-            "dominant": "#f0b02c",
-            "accent": "#fff0a8",
-            "outfitMain": "#3a2a10",
-            "light": "#fff6d8"
+            "dominant": "#f5bf35",
+            "accent": "#b06d12",
+            "outfitMain": "#3d2c12",
+            "light": "#fff3c4"
           },
           "finish": "gold"
         },
@@ -293,9 +294,9 @@
             "type": "starter"
           },
           "values": {
-            "dominant": "#dfe6f1",
-            "accent": "#bfe3ff",
-            "outfitMain": "#2e3650",
+            "dominant": "#e8edf6",
+            "accent": "#b8a8ff",
+            "outfitMain": "#323a50",
             "light": "#ffffff"
           },
           "finish": "platinum"

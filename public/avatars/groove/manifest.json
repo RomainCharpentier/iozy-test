@@ -178,15 +178,15 @@
         {
           "id": "lagon",
           "name": {
-            "fr": "Lagon"
+            "fr": "Corail"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#4fd8e8",
-            "accent": "#ff5c9a"
+            "dominant": "#ff8f70",
+            "accent": "#4fd8e8"
           }
         },
         {
@@ -199,7 +199,7 @@
             "type": "starter"
           },
           "values": {
-            "dominant": "#ff6b86",
+            "dominant": "#e5384f",
             "accent": "#ffcf5c"
           }
         },
@@ -221,16 +221,16 @@
         {
           "id": "ocean",
           "name": {
-            "fr": "Océan"
+            "fr": "Minuit"
           },
           "rarity": "standard",
           "unlock": {
             "type": "starter"
           },
           "values": {
-            "dominant": "#4a95ff",
-            "accent": "#8fe388",
-            "outfitMain": "#23305a"
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c",
+            "outfitMain": "#23264a"
           },
           "finish": "glow"
         },

@@ -37,30 +37,20 @@
       "values": {}
     },
     {
+      "id": "soleil",
+      "name": "Corail",
+      "values": {
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
       "id": "cerise",
       "name": "Cerise",
       "values": {
-        "dominant": "#ff6b86",
+        "dominant": "#e5384f",
         "accent": "#ffcf5c"
       }
-    },
-    {
-      "id": "soleil",
-      "name": "Soleil",
-      "values": {
-        "dominant": "#ffcf5c",
-        "accent": "#a993ff"
-      }
-    },
-    {
-      "id": "lagon",
-      "name": "Lagon",
-      "values": {
-        "dominant": "#4fd8e8",
-        "accent": "#ff5c9a",
-        "outfitMain": "#23305a"
-      },
-      "finish": "glow"
     },
     {
       "id": "menthe",
@@ -68,6 +58,16 @@
       "values": {
         "dominant": "#8fe388",
         "accent": "#a993ff"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "lagon",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
+        "outfitMain": "#23264a"
       },
       "finish": "glow"
     },

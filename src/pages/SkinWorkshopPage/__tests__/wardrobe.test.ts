@@ -25,9 +25,9 @@ it('range chaque chroma sous sa tenue, avec les réglages de l’admin', () => {
   })
   expect(rows.map((r) => [r.name, r.hidden, r.chromas.map((c) => c.id)])).toEqual([
     ['Studio', false, ['neon']],
-    ['rock', true, ['minuit']],
+    ['rock', true, ['neon', 'minuit']],
   ])
-  expect(rows[1].chromas[0].custom?.kind).toBe('chroma')
+  expect(rows[1].chromas[1].custom?.kind).toBe('chroma')
 })
 
 it('tire du nom un id libre, accepté par le serveur', () => {

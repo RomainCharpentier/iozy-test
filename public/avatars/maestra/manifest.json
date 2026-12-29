@@ -142,6 +142,20 @@
           "values": {}
         },
         {
+          "id": "soleil",
+          "name": {
+            "fr": "Corail"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#ff8f70",
+            "accent": "#4fd8e8"
+          }
+        },
+        {
           "id": "cerise",
           "name": {
             "fr": "Cerise"
@@ -151,39 +165,9 @@
             "type": "starter"
           },
           "values": {
-            "dominant": "#ff6b86",
+            "dominant": "#e5384f",
             "accent": "#ffcf5c"
           }
-        },
-        {
-          "id": "soleil",
-          "name": {
-            "fr": "Soleil"
-          },
-          "rarity": "standard",
-          "unlock": {
-            "type": "starter"
-          },
-          "values": {
-            "dominant": "#ffcf5c",
-            "accent": "#a993ff"
-          }
-        },
-        {
-          "id": "lagon",
-          "name": {
-            "fr": "Lagon"
-          },
-          "rarity": "standard",
-          "unlock": {
-            "type": "starter"
-          },
-          "values": {
-            "dominant": "#4fd8e8",
-            "accent": "#ff5c9a",
-            "outfitMain": "#23305a"
-          },
-          "finish": "glow"
         },
         {
           "id": "menthe",
@@ -197,6 +181,22 @@
           "values": {
             "dominant": "#8fe388",
             "accent": "#a993ff"
+          },
+          "finish": "glow"
+        },
+        {
+          "id": "lagon",
+          "name": {
+            "fr": "Minuit"
+          },
+          "rarity": "standard",
+          "unlock": {
+            "type": "starter"
+          },
+          "values": {
+            "dominant": "#7b86ff",
+            "accent": "#ffcf5c",
+            "outfitMain": "#23264a"
           },
           "finish": "glow"
         },

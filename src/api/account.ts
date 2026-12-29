@@ -101,6 +101,8 @@ export interface PackPiece {
 export interface ChibiChoice {
   avatar: string
   palette: string
+  /** Les couleurs posées sur un skin : une autre palette du même avatar */
+  chroma?: string
 }
 
 export interface ChibiCatalogEntry {

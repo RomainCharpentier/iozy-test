@@ -71,7 +71,7 @@ export default function ChibiView({
       alive = false
     }
     // le look est relu champ par champ : un objet recréé à chaque rendu ne relance pas la cuisson
-  }, [look.avatar, look.outfit, look.palette, pose])
+  }, [look.avatar, look.outfit, look.palette, look.chroma, pose])
 
   // Rejouer un mouvement recrée le canvas (clé ci-dessous) : on redessine avant l'affichage.
   // La toile est dessinée à la taille affichée : réduite par le CSS, elle crénelle (pastilles).

@@ -67,6 +67,8 @@ export interface AvatarLook {
   avatar: string
   outfit?: string
   palette?: string
+  /** Les couleurs d'une autre palette posées sur celle-ci (un skin garde sa tenue) */
+  chroma?: string
 }
 
 /**
@@ -78,12 +80,15 @@ export function resolveLook(m: AvatarManifest, look: AvatarLook) {
   // Les palettes (skins compris) sont listées sur la première tenue ; un skin repeint en prend une autre
   const listed = m.outfits[0].palettes
   const palette = listed.find((p) => p.id === look.palette) ?? listed[0]
+  const chroma = listed.find((p) => p.id === look.chroma)
   const outfit = m.outfits.find((o) => o.id === (palette?.outfit ?? look.outfit)) ?? m.outfits[0]
   const zones = outfit.zones ?? m.zones
   const colors: Record<string, Hex> = {}
   for (const [id, z] of Object.entries(zones)) colors[id] = z.source
-  for (const [id, hex] of Object.entries(palette?.values ?? {})) if (id in colors) colors[id] = hex
-  return { outfit, palette, colors, zones }
+  for (const [id, hex] of Object.entries({ ...palette?.values, ...chroma?.values }))
+    if (id in colors) colors[id] = hex
+  const finish = chroma?.finish ?? palette?.finish ?? null
+  return { outfit, palette, colors, zones, finish }
 }
 
 /** La pose dessinée la plus proche : suit les replis du manifeste, sinon la première pose. */

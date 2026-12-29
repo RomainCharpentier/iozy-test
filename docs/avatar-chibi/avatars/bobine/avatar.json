@@ -33,14 +33,6 @@
       "values": {}
     },
     {
-      "id": "lilas",
-      "name": "Lilas",
-      "values": {
-        "dominant": "#a993ff",
-        "accent": "#ffcf5c"
-      }
-    },
-    {
       "id": "corail",
       "name": "Corail",
       "values": {
@@ -49,14 +41,12 @@
       }
     },
     {
-      "id": "minuit",
-      "name": "Minuit",
+      "id": "lilas",
+      "name": "Cerise",
       "values": {
-        "dominant": "#7b86ff",
-        "accent": "#ffcf5c",
-        "outfitMain": "#23264a"
-      },
-      "finish": "glow"
+        "dominant": "#e5384f",
+        "accent": "#ffcf5c"
+      }
     },
     {
       "id": "menthe",
@@ -64,6 +54,16 @@
       "values": {
         "dominant": "#8fe388",
         "accent": "#a993ff"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "minuit",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
+        "outfitMain": "#23264a"
       },
       "finish": "glow"
     },

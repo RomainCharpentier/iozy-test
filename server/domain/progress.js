@@ -224,7 +224,9 @@ export function checkLook(requested, current, progress) {
   if (requested.chibi !== undefined) {
     const checked = checkChibi(requested.chibi);
     if (checked.error) return checked;
-    if (checked.chibi && !owns(progress, pieceKey('palette', `${checked.chibi.avatar}:${checked.chibi.palette}`))) {
+    const { avatar, palette, chroma } = checked.chibi ?? {};
+    // le skin et le chroma posé dessus : chacun doit être à soi
+    if ([palette, chroma].some(id => id && !owns(progress, pieceKey('palette', `${avatar}:${id}`)))) {
       return { error: NOT_OWNED };
     }
     if (checked.chibi) look.chibi = checked.chibi;

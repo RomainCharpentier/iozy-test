@@ -9,16 +9,21 @@
  * Pas de teint : chaque avatar garde la peau dessinée (décision du 2026-12-07).
  */
 
+/**
+ * Les six chromas (Corail, Cerise, Menthe, Minuit, Or, Platine) sont les mêmes pour tous (2026-12-29) et se
+ * portent sur chaque skin (`chroma` d'un look). Leurs ids datent d'avant (`pulsar:aurore` = Cerise) : ce sont
+ * les pièces déjà gagnées par les joueurs, ne pas les renommer.
+ */
 /** Les avatars de départ, chacun avec ses palettes (la première est celle dessinée ; un skin = une palette qui pose aussi des lunettes ou une autre tenue, voir les manifestes) */
 export const CHIBI_AVATARS = [
-  { id: 'pulsar', name: 'Pulsar', palettes: [['origin', 'Origine'], ['aurore', 'Aurore'], ['corail', 'Corail'], ['neon', 'Néon'], ['minuit', 'Minuit'], ['lecture', 'Lecture'], ['electro', 'Électro'], ['hiver', 'Hiver'], ['rock', 'Rock'], ['or', 'Or'], ['samourai', 'Samouraï'], ['ninja', 'Ninja'], ['platine', 'Platine']] },
-  { id: 'groove', name: 'Groove', palettes: [['origin', 'Origine'], ['lagon', 'Lagon'], ['cerise', 'Cerise'], ['menthe', 'Menthe'], ['ocean', 'Océan'], ['capuche', 'Capuche'], ['plage', 'Plage'], ['or', 'Or'], ['smoking', 'Smoking'], ['pirate', 'Pirate'], ['platine', 'Platine']] },
-  { id: 'orbit-7', name: 'Orbit-7', palettes: [['origin', 'Origine'], ['soleil', 'Soleil'], ['sauge', 'Sauge'], ['bonbon', 'Bonbon'], ['lavande', 'Lavande'], ['hiver', 'Hiver'], ['pilote', 'Pilote'], ['or', 'Or'], ['comete', 'Comète'], ['mecha', 'Mécha'], ['platine', 'Platine']] },
-  { id: 'bobine', name: 'Bobine', palettes: [['origin', 'Origine'], ['lilas', 'Lilas'], ['corail', 'Corail'], ['minuit', 'Minuit'], ['menthe', 'Menthe'], ['realisatrice', 'Réalisatrice'], ['pluie', 'Pluie'], ['or', 'Or'], ['tapis-rouge', 'Tapis rouge'], ['magique', 'Magique'], ['platine', 'Platine']] },
-  { id: 'kazoo', name: 'Kazoo', palettes: [['origin', 'Origine'], ['cerise', 'Cerise'], ['lilas', 'Lilas'], ['lagon', 'Lagon'], ['bonbon', 'Bonbon'], ['jazz', 'Jazz'], ['kiosque', 'Kiosque'], ['or', 'Or'], ['tambour-major', 'Tambour-major'], ['combat', 'Combat'], ['platine', 'Platine']] },
-  { id: 'miso', name: 'Miso', palettes: [['origin', 'Origine'], ['peche', 'Pêche'], ['soleil', 'Soleil'], ['bonbon', 'Bonbon'], ['lavande', 'Lavande'], ['pyjama', 'Pyjama'], ['tournoi', 'Tournoi'], ['or', 'Or'], ['mage', 'Mage'], ['detective', 'Détective'], ['platine', 'Platine']] },
-  { id: 'riff', name: 'Riff', palettes: [['origin', 'Origine'], ['glacier', 'Glacier'], ['soleil', 'Soleil'], ['neon', 'Néon'], ['minuit', 'Minuit'], ['cuir', 'Cuir'], ['garage', 'Garage'], ['or', 'Or'], ['glam', 'Glam'], ['gakuran', 'Gakuran'], ['platine', 'Platine']] },
-  { id: 'maestra', name: 'Maestra', palettes: [['origin', 'Origine'], ['cerise', 'Cerise'], ['soleil', 'Soleil'], ['lagon', 'Lagon'], ['menthe', 'Menthe'], ['repetition', 'Répétition'], ['plein-air', 'Plein air'], ['or', 'Or'], ['opera', 'Opéra'], ['sensei', 'Sensei'], ['platine', 'Platine']] },
+  { id: 'pulsar', name: 'Pulsar', palettes: [['origin', 'Origine'], ['corail', 'Corail'], ['aurore', 'Cerise'], ['neon', 'Menthe'], ['minuit', 'Minuit'], ['lecture', 'Lecture'], ['electro', 'Électro'], ['hiver', 'Hiver'], ['rock', 'Rock'], ['or', 'Or'], ['samourai', 'Samouraï'], ['ninja', 'Ninja'], ['platine', 'Platine']] },
+  { id: 'groove', name: 'Groove', palettes: [['origin', 'Origine'], ['lagon', 'Corail'], ['cerise', 'Cerise'], ['menthe', 'Menthe'], ['ocean', 'Minuit'], ['capuche', 'Capuche'], ['plage', 'Plage'], ['or', 'Or'], ['smoking', 'Smoking'], ['pirate', 'Pirate'], ['platine', 'Platine']] },
+  { id: 'orbit-7', name: 'Orbit-7', palettes: [['origin', 'Origine'], ['soleil', 'Corail'], ['sauge', 'Cerise'], ['bonbon', 'Menthe'], ['lavande', 'Minuit'], ['hiver', 'Hiver'], ['pilote', 'Pilote'], ['or', 'Or'], ['comete', 'Comète'], ['mecha', 'Mécha'], ['platine', 'Platine']] },
+  { id: 'bobine', name: 'Bobine', palettes: [['origin', 'Origine'], ['corail', 'Corail'], ['lilas', 'Cerise'], ['menthe', 'Menthe'], ['minuit', 'Minuit'], ['realisatrice', 'Réalisatrice'], ['pluie', 'Pluie'], ['or', 'Or'], ['tapis-rouge', 'Tapis rouge'], ['magique', 'Magique'], ['platine', 'Platine']] },
+  { id: 'kazoo', name: 'Kazoo', palettes: [['origin', 'Origine'], ['lilas', 'Corail'], ['cerise', 'Cerise'], ['bonbon', 'Menthe'], ['lagon', 'Minuit'], ['jazz', 'Jazz'], ['kiosque', 'Kiosque'], ['or', 'Or'], ['tambour-major', 'Tambour-major'], ['combat', 'Combat'], ['platine', 'Platine']] },
+  { id: 'miso', name: 'Miso', palettes: [['origin', 'Origine'], ['peche', 'Corail'], ['soleil', 'Cerise'], ['bonbon', 'Menthe'], ['lavande', 'Minuit'], ['pyjama', 'Pyjama'], ['tournoi', 'Tournoi'], ['or', 'Or'], ['mage', 'Mage'], ['detective', 'Détective'], ['platine', 'Platine']] },
+  { id: 'riff', name: 'Riff', palettes: [['origin', 'Origine'], ['soleil', 'Corail'], ['glacier', 'Cerise'], ['neon', 'Menthe'], ['minuit', 'Minuit'], ['cuir', 'Cuir'], ['garage', 'Garage'], ['or', 'Or'], ['glam', 'Glam'], ['gakuran', 'Gakuran'], ['platine', 'Platine']] },
+  { id: 'maestra', name: 'Maestra', palettes: [['origin', 'Origine'], ['soleil', 'Corail'], ['cerise', 'Cerise'], ['menthe', 'Menthe'], ['lagon', 'Minuit'], ['repetition', 'Répétition'], ['plein-air', 'Plein air'], ['or', 'Or'], ['opera', 'Opéra'], ['sensei', 'Sensei'], ['platine', 'Platine']] },
 ];
 
 /** Les avatars tirés pour un compte sans choix : le trio d'origine, pour que l'arrivée de Bobine, Kazoo et Miso (2026-12-08) ne change pas l'image des comptes existants */
@@ -26,13 +31,17 @@ const SEEDED = CHIBI_AVATARS.slice(0, 3);
 
 const find = id => CHIBI_AVATARS.find(a => a.id === id);
 
-/** Un chibi valide `{ avatar, palette }`, ou null (avatar inconnu) ; une palette inconnue revient à la première */
+/** Le chroma d'un look, à étaler dedans : rien pour la palette dessinée ou celle déjà portée */
+const chromaOf = (avatar, palette, chroma) =>
+  avatar.palettes.some(([id], i) => i > 0 && id === chroma && id !== palette) ? { chroma } : {};
+
+/** Un chibi valide `{ avatar, palette, chroma? }`, ou null (avatar inconnu) ; une palette inconnue revient à la première, un chroma inconnu tombe */
 export function normalizeChibi(chibi) {
   if (!chibi || typeof chibi !== 'object') return null;
   const avatar = find(chibi.avatar);
   if (!avatar) return null;
   const palette = avatar.palettes.some(([id]) => id === chibi.palette) ? chibi.palette : avatar.palettes[0][0];
-  return { avatar: avatar.id, palette };
+  return { avatar: avatar.id, palette, ...chromaOf(avatar, palette, chibi.chroma) };
 }
 
 /** Le chibi demandé (`null` = revenir à celui tiré de l'id) ou `{ error }` ; la palette doit être à soi (`checkLook`, paquets) */
@@ -44,7 +53,11 @@ export function checkChibi(requested) {
   if (requested.palette !== undefined && !avatar.palettes.some(([id]) => id === requested.palette)) {
     return { error: 'Palette invalide.' };
   }
-  return { chibi: { avatar: avatar.id, palette: requested.palette ?? avatar.palettes[0][0] } };
+  if (requested.chroma !== undefined && !avatar.palettes.some(([id]) => id === requested.chroma)) {
+    return { error: 'Palette invalide.' };
+  }
+  const palette = requested.palette ?? avatar.palettes[0][0];
+  return { chibi: { avatar: avatar.id, palette, ...chromaOf(avatar, palette, requested.chroma) } };
 }
 
 /** Le chibi d'un compte qui n'en a pas choisi : tiré de son id, toujours le même, en palette dessinée (les autres sortent des paquets) */
