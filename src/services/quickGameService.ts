@@ -1,5 +1,5 @@
 /**
- * Partie rapide : une partie lancée en un clic depuis « On joue ? », sans
+ * Salon ouvert en un clic depuis « On joue ? », sans
  * passer par le choix des thèmes. Réglages par défaut : toute la banque de
  * questions (tous les thèmes qui en ont) et dix extraits. Le salon
  * reste le même que pour une partie choisie : l'hôte partage le lien et lance.

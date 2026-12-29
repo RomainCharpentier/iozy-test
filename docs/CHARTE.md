@@ -27,7 +27,7 @@ Valeurs dans `src/styles/charte.css`. Le clair est une pénombre lavande, sans b
 | Surface 2 | `#20233F` | `#D8D5E5` | survol, élément choisi, pistes vides |
 | Texte | `#EEF0FF` | `#16172E` | |
 | Texte discret | `#A9ADCF` | `#4A4D6E` | sous-titres, libellés |
-| **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#B0164F` (encre blanche) | la seule couleur d'action : « Partie rapide », score, focus |
+| **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#B0164F` (encre blanche) | la seule couleur d'action : « Créer un salon », « Lancer », score, focus |
 | Cyan | `#4FD8E8` | `#08606B` | minuteur, question en cours |
 | Violet | `#A993FF` | `#5A3FD0` | thèmes, avatars |
 | Ambre | `#FFCF5C` | `#7A5400` | avertissement |
@@ -77,7 +77,7 @@ Les `@keyframes` se définissent dans le module CSS qui les cite : un module ren
 
 ## Les pièces propres à l'app
 
-- **La coquille** (`components/layout/AppShell.tsx`, `navItems.ts`) : deux destinations (Jouer, Éditeur), raccourcis thème et réglages, largeurs `wide` (éditeur) / `medium` (jeu) / `narrow` (réglages). Hors coquille : `/game` (plein écran, son propre bandeau) et `/username` (la porte d'entrée).
+- **La coquille** (`components/layout/AppShell.tsx`, `navItems.ts`) : le même en-tête partout, partie comprise (marque, destinations, pastille du salon, chat, pause, télé, son, réglages, compte) ; destinations au pouce sous 1024 px, sauf dans un salon. Largeurs `wide` (éditeur) / `medium` (jeu) / `narrow` (réglages). Hors coquille : `/ecran`, la télé.
 - **Les primitives** (`components/common/`) : `SectionHeader`, `BackLink`, `IconPill`, `EmptyState`, `PlayerList`, `Equalizer`. Icônes `lucide-react` ; les emojis des thèmes sont du contenu et restent.
 - **L'écran de jeu** : barre du haut neutre (progression en segments, chrono, score, actions en icônes), cadran d'écoute au centre pendant le guess, vidéo réponse en 16:9 puis la carte de résultat (verdict, bonne réponse, compte à rebours de la question suivante).
 

@@ -14,7 +14,7 @@ import type { GameMode, Player } from '@/lib/game/types'
 import { leaveRoom } from '@/lib/game/roomActions'
 import { forgetRoomChat } from '@/lib/game/chatLog'
 
-/** Un salon préréglé depuis l'accueil (« Façons de jouer ») */
+/** Un salon préréglé depuis l'accueil (solo, « Rejouer ») */
 export interface RoomPreset {
   /** Nombre d'équipes (0 = chacun pour soi) */
   teams?: number
