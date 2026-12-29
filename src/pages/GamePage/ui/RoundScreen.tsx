@@ -196,6 +196,7 @@ export default function RoundScreen({
         bubbles={live?.bubbles}
         skipVotes={themePick ? undefined : skipVotes}
         choosingId={themePick?.playerId}
+        searching={!waitingForGo && !themePick}
         selfMissKey={speed?.lastGuess && !speed.lastGuess.correct ? speed.lastGuess.seq : 0}
       />
 

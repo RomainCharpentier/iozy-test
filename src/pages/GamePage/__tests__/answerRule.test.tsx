@@ -9,6 +9,7 @@
  */
 import { vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import type { Player } from '@/lib/game/types'
 import type { Question } from '@/types'
 
@@ -164,7 +165,7 @@ afterEach(() => {
 
 /** Partie en ligne démarrée sur la question 1, chrono lancé */
 function startOnlineGame() {
-  render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+  render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, { wrapper: MemoryRouter })
   server('room:rejoined')
   server('game:start', { questions: publicQuestions, questionIndex: 0, players })
   server('game:go', { durationMs: DURATION_MS })
@@ -278,7 +279,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('rechargement en devinette : le champ retrouve la réponse gardée par le serveur', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     // Reçus d'un bloc, comme sur le réseau
     act(() => {
       fakeSocket.serverEmit('game:start', {
@@ -318,7 +321,9 @@ describe('Réponse en ligne', () => {
     ['départ aussitôt recalé par le serveur (joueur lent)', 'go puis sync'],
   ])('%s, vidéo qui ne part pas : le chrono descend quand même', (_cas, how) => {
     soundSpies.playStart?.mockClear()
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     act(() => {
       fakeSocket.serverEmit('game:start', { questions: publicQuestions, questionIndex: 0, players })
       if (how !== 'sync') fakeSocket.serverEmit('game:go', { durationMs: DURATION_MS })
@@ -345,7 +350,9 @@ describe('Réponse en ligne', () => {
 
   it('rechargé pendant une pause : le chrono montre le temps figé, et repart de là', () => {
     const pause = { reason: 'host', since: Date.now() }
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     const state = {
       phase: 'playing',
       players,
@@ -388,7 +395,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('coupure avant le « go » : la réponse déjà tapée part quand même au départ', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
     type('Naruto')
     advance(AUTO_SEND_DELAY_MS)
@@ -413,7 +422,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('par paliers : rechargée, la réponse garde la valeur du palier où elle a été donnée', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     const questions = publicQuestions.map((q) => ({ ...q, variant: 'steps' }))
     server('game:start', { questions, questionIndex: 0, players })
@@ -441,7 +452,9 @@ describe('Réponse en ligne', () => {
         questions: publicQuestions,
         game: { step: 'playing', questionIndex: 0, durationMs: DURATION_MS, ...game },
       })
-    render(<Game players={animated} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={animated} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     state({ answeredPlayers: ['other'] })
     expect(screen.getByText(/1 sur 1 a répondu/)).toBeTruthy()
     state({ correctAnswer: 'Naruto', validatedAnswers: { other: true, _validated: true } })
@@ -451,7 +464,9 @@ describe('Réponse en ligne', () => {
 
   it('animateur : personne n’a répondu, tout le monde a raté à la révélation', () => {
     const animated = [{ ...players[0], isAnimator: true }, players[1]]
-    render(<Game players={animated} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={animated} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:state', {
       phase: 'playing',
       players: animated,
@@ -539,7 +554,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('arrivée en plein reveal : le démarrage du média ne rouvre pas le champ', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     // Séquence de game:get-state pour une question déjà validée
     server('room:joined', {})
     server('room:state', {
@@ -575,7 +592,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('média lent qui démarre après le reveal serveur : le champ reste figé', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
     server('game:go', { durationMs: DURATION_MS })
@@ -695,7 +714,9 @@ describe('Réponse en ligne', () => {
       advance(5000)
       server('game:resumed', { questionIndex: 0, remainingMs: 6000 })
     } else {
-      render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+      render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+        wrapper: MemoryRouter,
+      })
       server('room:rejoined')
       server('game:start', { questions: publicQuestions, questionIndex: 0, players })
     }
@@ -774,7 +795,9 @@ describe('Réponse en ligne', () => {
       },
     ],
   ])('réponse tapée avant le départ : renvoyée à %s', (event, payload) => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
     type('Naruto')
@@ -786,7 +809,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('thème au-dessus du cadran, indice à mi-chrono', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     server('game:start', {
       questions: publicQuestions,
@@ -808,7 +833,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('manche par paliers : silence entre deux paliers, la réponse garde la valeur de son palier', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     server('game:start', {
       questions: [{ ...publicQuestions[0], variant: 'steps' }, publicQuestions[1]],
@@ -839,7 +866,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('manche éclair : annoncée, 2 points, sans indice', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     server('game:start', {
       questions: [{ ...publicQuestions[0], variant: 'flash', timeLimit: 8 }, publicQuestions[1]],
@@ -871,7 +900,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('vitesse folle : annoncée, lue à sa vitesse, normale à la révélation', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     server('game:start', {
       questions: [
@@ -905,7 +936,7 @@ describe('Réponse en ligne', () => {
 
   it('survie : des vies à la place du score, ni « sur N » ni points', () => {
     const alive = players.map((p) => ({ ...p, lives: 3, outAt: null }))
-    render(<Game players={alive} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={alive} roomCode={ROOM} onEndGame={() => {}} />, { wrapper: MemoryRouter })
     server('room:rejoined')
     server('game:start', { questions: publicQuestions, questionIndex: 0, players: alive })
     server('game:go', { durationMs: DURATION_MS })
@@ -940,7 +971,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('le dernier choisit : trois thèmes pour lui, puis l’extrait suivant', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     server('game:start', { questions: publicQuestions, questionIndex: 0, players })
     const state = (playerId: string) =>
@@ -976,7 +1009,9 @@ describe('Réponse en ligne', () => {
   })
 
   it('manche éclair avec un artiste montré : le résultat affiche ses 2 points, pas 1', () => {
-    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
     server('room:rejoined')
     const flash = [{ ...publicQuestions[0], variant: 'flash', timeLimit: 8 }, publicQuestions[1]]
     server('game:start', { questions: flash, questionIndex: 0, players })

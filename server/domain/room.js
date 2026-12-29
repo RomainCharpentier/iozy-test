@@ -7,7 +7,6 @@ import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { otherAcceptedAnswers } from './answerUtils.js';
 import { cleanFields, SHOWN_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
-import { isSpeedRound } from './round.js';
 import { isSurvival, joinSurvival } from './survival.js';
 import { assignTeams, publicTeamScores } from './teams.js';
 

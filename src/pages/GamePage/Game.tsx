@@ -6,6 +6,7 @@ import GameTopBar from '@/pages/GamePage/ui/GameTopBar'
 import RoundScreen from '@/pages/GamePage/ui/RoundScreen'
 import EndScreen from '@/pages/GamePage/ui/EndScreen'
 import LoadingScreen from '@/pages/GamePage/ui/LoadingScreen'
+import LeaveGuard from '@/pages/GamePage/ui/LeaveGuard'
 import QuitGameDialog from '@/pages/GamePage/ui/QuitGameDialog'
 import GameAnnouncer from '@/pages/GamePage/ui/GameAnnouncer'
 import type { PlayerResult } from '@/pages/GamePage/ui/GameAnnouncer'
@@ -1549,7 +1550,7 @@ export default function Game({
               : undefined
           }
           chat={
-            showScore || alone || control.isAnimator || themePick?.playerId === myId
+            showScore || behindPause || alone || control.isAnimator || themePick?.playerId === myId
               ? undefined
               : {
                   open: chatOpen,
@@ -1681,6 +1682,7 @@ export default function Game({
           />
         )}
 
+        {gameStarted && !showScore && <LeaveGuard />}
         {/* Sortie confirmée : room:leave puis retour à l'accueil (en-tête et écran de fin) */}
         <QuitGameDialog
           isOpen={showQuitConfirm}

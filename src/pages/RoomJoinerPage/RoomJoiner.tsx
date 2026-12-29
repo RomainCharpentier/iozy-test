@@ -242,11 +242,15 @@ export default function RoomJoiner({
         mode={mode}
         players={players}
         tools={
-          <PlayersToggle
-            count={connected}
-            open={playersOpen}
-            onToggle={() => setShowPlayers(!playersOpen)}
-          />
+          <>
+            <PlayersToggle
+              count={connected}
+              open={playersOpen}
+              onToggle={() => setShowPlayers(!playersOpen)}
+            />
+            {/* Devenu hôte, « Démarrer » a pris la place du test dans la barre */}
+            {isHost && <SoundCheckButton roomCode={roomCode} checked={soundChecked} />}
+          </>
         }
         invite={<RoomInvite roomCode={roomCode} shareLink={inviteLinkOf(roomCode)} />}
       />

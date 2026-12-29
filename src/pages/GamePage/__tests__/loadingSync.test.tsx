@@ -4,6 +4,7 @@
  */
 import { vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, act } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import type { Player } from '@/lib/game/types'
 import type { Question } from '@/types'
 
@@ -141,7 +142,9 @@ afterEach(() => {
 
 /** Partie en ligne : question 1 annoncée, en attente du « go » */
 function startLoading() {
-  const view = render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
+  const view = render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+    wrapper: MemoryRouter,
+  })
   server('room:rejoined')
   server('game:start', { questions: publicQuestions, questionIndex: 0, players })
   return view

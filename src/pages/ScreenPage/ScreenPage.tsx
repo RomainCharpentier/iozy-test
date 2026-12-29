@@ -341,6 +341,7 @@ export default function ScreenPage() {
           roundPoints={round.roundPoints}
           foundAt={round.foundAt}
           choosingId={choosingId}
+          searching={!round.waitingForGo && !choosingId}
           bubbles={live.bubbles}
         />
       </footer>

@@ -24,7 +24,7 @@ export default function Header() {
   const muted = useMediaMuted()
   const sound = muted ? 'Rétablir le son' : 'Couper le son'
   return (
-    <header className={styles.header} data-room={pathname.startsWith('/salon/') || undefined}>
+    <header className={styles.header}>
       <AppSwitcher />
       <nav className={styles.nav} aria-label="Navigation principale">
         {navItems.map((item) => (

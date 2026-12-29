@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import * as Popover from '@radix-ui/react-popover'
 import { CircleUserRound, Moon, Settings, SlidersHorizontal, Sun } from 'lucide-react'
@@ -21,6 +21,16 @@ export default function HeaderMenu() {
   const volume = useMediaVolume()
   const slots = useHeaderSlotRefs()
   const close = () => setOpen(false)
+  // Un clic dans la place : ses boutons viennent d'un portail, React ne le ferait pas remonter ici
+  const setMenu = slots?.menu
+  const menuRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      setMenu?.(node)
+      // Après le bouton lui-même : fermer d'abord le retirerait de la page avant son clic
+      node?.addEventListener('click', () => setTimeout(() => setOpen(false)))
+    },
+    [setMenu]
+  )
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
@@ -43,7 +53,7 @@ export default function HeaderMenu() {
           aria-label="Réglages"
         >
           {/* Le toucher d'une action de l'écran (Pause) referme le menu */}
-          <div ref={slots?.menu} className={styles.menuSlot} onClick={close} />
+          <div ref={menuRef} className={styles.menuSlot} />
           <label className={styles.volume}>
             Son
             <input
@@ -68,17 +78,11 @@ export default function HeaderMenu() {
             {light ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
             {light ? 'Thème sombre' : 'Thème clair'}
           </button>
-          {/* Petit écran, dans un salon : « Connexion » n'a plus sa place dans l'en-tête */}
-          {!account && (
-            <Link
-              to="/profil"
-              className={`${styles.menuItem} ${styles.menuNarrow}`}
-              onClick={close}
-            >
-              <CircleUserRound size={18} aria-hidden="true" />
-              Connexion
-            </Link>
-          )}
+          {/* Petit écran, dans un salon : le compte n'a plus sa place dans l'en-tête */}
+          <Link to="/profil" className={`${styles.menuItem} ${styles.menuNarrow}`} onClick={close}>
+            <CircleUserRound size={18} aria-hidden="true" />
+            {account ? 'Mon profil' : 'Connexion'}
+          </Link>
           <Link
             to="/reglages"
             // L'origine, pour que le lien retour des réglages NOMME d'où l'on vient.

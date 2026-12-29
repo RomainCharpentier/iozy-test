@@ -75,7 +75,7 @@ export function PlayersToggle({
     <button
       type="button"
       aria-expanded={open}
-      aria-controls="lobby-players"
+      aria-controls={open ? 'lobby-players' : undefined}
       onClick={onToggle}
       data-testid="players-toggle"
     >

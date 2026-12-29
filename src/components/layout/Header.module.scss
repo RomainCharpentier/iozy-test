@@ -203,7 +203,17 @@
     height: 2.5rem;
   }
 
-  .header[data-room] .tools :global(.iozy-compte) {
+  /* La pastille du salon prend la place du compte, qui passe dans le menu */
+  .header:has(:global([data-testid='room-chip'])) .tools {
+    :global(.iozy-compte),
+    :global(.iozy-avatar) {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 399px) {
+  .header :global(.iozy-apps__chevron) {
     display: none;
   }
 }

@@ -251,7 +251,7 @@ button.seat {
 
 // « +1 » se passe de coche, et ne se répète pas à côté du score
 .seats[data-busts] .tag[data-points] svg,
-.seats[data-busts] .points {
+.seats[data-busts] .seat:has(.tag[data-points]) .points {
   display: none;
 }
 
@@ -323,7 +323,7 @@ button.seat {
   }
 
   .tag[data-points] svg,
-  .points {
+  .seat:has(.tag[data-points]) .points {
     display: block;
   }
 

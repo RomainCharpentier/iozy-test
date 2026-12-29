@@ -54,8 +54,9 @@ export default function CastButton() {
       setOpen(false)
     }
     const onError = (payload: { code?: string }) => {
-      if (payload?.code !== 'SCREEN_CODE_INVALID') return
+      // Tout refus libère le champ (salon disparu, hôte remplacé…)
       setPending(false)
+      if (payload?.code !== 'SCREEN_CODE_INVALID') return
       setError('Ce code ne marche pas.')
     }
     socket.on('room:state', onState)
@@ -83,6 +84,7 @@ export default function CastButton() {
       .catch(() => {})
     return () => {
       gone = true
+      setCast(null)
     }
   }, [open, roomCode])
 
@@ -210,7 +212,8 @@ export default function CastButton() {
                     autoComplete="off"
                     placeholder="0000"
                     value={code}
-                    disabled={pending}
+                    // Lecture seule plutôt que désactivé : le curseur reste dans le champ
+                    readOnly={pending}
                     onChange={(e) => {
                       const next = e.target.value.replace(/\D/g, '').slice(0, 4)
                       setCode(next)

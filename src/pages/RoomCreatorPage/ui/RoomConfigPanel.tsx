@@ -455,7 +455,7 @@ export default function RoomConfigPanel({
                         type="button"
                         className={styles.subToggle}
                         aria-expanded={openTheme === id}
-                        aria-controls="room-subthemes"
+                        aria-controls={openTheme === id ? 'room-subthemes' : undefined}
                         aria-label={`Sous-thèmes : ${name}`}
                         onClick={() => setOpenTheme(openTheme === id ? null : id)}
                       >
@@ -818,7 +818,7 @@ export default function RoomConfigPanel({
           className={styles.moreToggle}
           aria-label="Plus de réglages"
           aria-expanded={moreOpen}
-          aria-controls="room-more"
+          aria-controls={moreOpen ? 'room-more' : undefined}
           aria-describedby="room-more-brief"
           onClick={() => setMoreOpen((open) => !open)}
         >

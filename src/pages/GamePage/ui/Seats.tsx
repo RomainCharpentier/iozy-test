@@ -96,6 +96,8 @@ interface SeatsProps extends SeatRound {
   players: Player[]
   selfId?: string
   questionIndex: number
+  /** L'extrait est parti : ceux qui n'ont rien envoyé cherchent */
+  searching?: boolean
   /** La télé du salon : lue de loin, rien à toucher */
   tv?: boolean
   /** Derniers messages du chat, par joueur */
@@ -118,6 +120,7 @@ export default function Seats({
   players,
   selfId,
   questionIndex,
+  searching = false,
   tv = false,
   bubbles = {},
   selfMissKey = 0,
@@ -189,7 +192,7 @@ export default function Seats({
                       text: base.label,
                       quiet: base.tone === 'done' || base.label === 'Raté',
                     }
-                  : busts && !round.isRevealPhase
+                  : busts && searching && !round.isRevealPhase
                     ? { tone: 'wait', Icon: Ellipsis, text: 'Cherche', quiet: true }
                     : null
         // Rang de compétition : égalités au même rang, aucun tant que personne n'a marqué
@@ -249,7 +252,7 @@ export default function Seats({
                   </>
                 )}
                 {gained && (
-                  <span className={styles.points} aria-hidden="true">
+                  <span className={styles.points} aria-hidden={won || undefined}>
                     +{base.points}
                   </span>
                 )}

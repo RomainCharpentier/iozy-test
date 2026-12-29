@@ -103,6 +103,10 @@ export default function HomePage() {
             countForCategories(summary, themes)
           )
         : setup.questionCount
+      if (questionCount === 0) {
+        toast.error('Plus aucun extrait dans ces thèmes.')
+        return
+      }
       setGameState({
         categories,
         // Le serveur tire les extraits : le client n'en a plus aucun (F-02)
