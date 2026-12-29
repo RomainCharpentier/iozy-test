@@ -3,8 +3,8 @@
  * et une pastille « Liens à réparer » qui ne garde que ces extraits.
  */
 import { vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, within } from '@testing-library/react'
-import { MemoryRouter, useLocation } from 'react-router-dom'
+import { render, screen, fireEvent } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import type { Question } from '@/types'
 
 vi.mock('@/services/categoryService', () => ({
@@ -41,7 +41,7 @@ vi.mock('@/services/extractService', async (importOriginal) => {
   }
 })
 
-import QuestionEditor from '@/pages/EditorPage/QuestionEditor'
+import QuestionEditor, { forgetEditorView } from '@/pages/EditorPage/QuestionEditor'
 
 const q = (id: string): Question => ({
   id,
@@ -61,6 +61,7 @@ function renderEditor() {
 
 describe("Liens à réparer dans l'éditeur", () => {
   beforeEach(() => {
+    forgetEditorView()
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })
 
@@ -68,8 +69,9 @@ describe("Liens à réparer dans l'éditeur", () => {
     renderEditor()
     const dead = await screen.findByTestId('link-issue-a1')
     expect(dead.textContent).toContain('Lien mort')
-    expect(dead.textContent).toContain('réimporte-le avec un autre lien')
-    expect(screen.getByTestId('link-issue-a2').textContent).toContain('signalé 2 fois')
+    expect(screen.getByTestId('link-issue-a2').textContent).toContain('Signalé')
+    // La fiche dit quoi faire
+    expect(screen.getByText(/réimporte-le avec un autre lien/)).toBeTruthy()
     expect(screen.queryByTestId('link-issue-a3')).toBeNull()
   })
 
@@ -79,23 +81,21 @@ describe("Liens à réparer dans l'éditeur", () => {
     expect(chip.textContent).toContain('2')
     fireEvent.click(chip)
     expect(chip.getAttribute('aria-pressed')).toBe('true')
-    expect(screen.getByText(/2 questions/)).toBeTruthy()
-    expect(screen.queryByText('Réponse a3')).toBeNull()
-    fireEvent.click(chip)
-    expect(screen.getByText(/3 questions/)).toBeTruthy()
-    expect(within(document.body).getByText('Réponse a3')).toBeTruthy()
+    const rows = () => screen.getByTestId('extract-list').children
+    expect(rows()).toHaveLength(2)
+    fireEvent.click(screen.getByRole('button', { name: /^Tout/ }))
+    expect(rows()).toHaveLength(3)
   })
 })
 
-it('deux plages d’une même vidéo : « Modifier » ouvre la bonne', async () => {
-  const Probe = () => <p data-testid="probe">{useLocation().search}</p>
+it('deux plages d’une même vidéo : un clic ouvre la bonne', async () => {
+  forgetEditorView()
   const twin = (id: string) => ({ ...q(id), mediaUrl: 'https://example.com/meme-video' })
   render(
     <MemoryRouter>
       <QuestionEditor questions={[twin('b1'), twin('b2')]} />
-      <Probe />
     </MemoryRouter>
   )
-  fireEvent.click((await screen.findAllByTitle('Modifier'))[1])
-  expect(screen.getByTestId('probe').textContent).toBe('?edit=b2')
+  fireEvent.click(screen.getByRole('button', { name: /Réponse b2/ }))
+  expect((screen.getByLabelText('Réponse') as HTMLInputElement).value).toBe('Réponse b2')
 })

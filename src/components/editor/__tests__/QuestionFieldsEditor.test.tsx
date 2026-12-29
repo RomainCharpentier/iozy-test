@@ -36,8 +36,7 @@ describe('QuestionFieldsEditor', () => {
     render(
       <QuestionFieldsEditor kind="song" fields={{ year: '2017' }} guess={[]} onChange={onChange} />
     )
-    const toggles = screen.getAllByRole('button', { name: /À deviner/ })
-    fireEvent.click(toggles[1])
+    fireEvent.click(screen.getByRole('button', { name: 'À deviner : Année' }))
     expect(onChange).toHaveBeenCalledWith({ year: '2017' }, ['year'])
   })
 

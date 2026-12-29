@@ -7,11 +7,9 @@ import type { Question } from '@/types'
 import QuestionEditor from '@/pages/EditorPage/QuestionEditor'
 import CategoryManager from '@/pages/EditorPage/CategoryManager'
 import BackLink from '@/components/common/BackLink'
-import { FolderOpen, ListMusic, Lock } from 'lucide-react'
+import { Lock } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-
-type EditorTab = 'questions' | 'categories'
 
 export default function EditorPage() {
   const [questions, setQuestions] = useState<Question[]>([])
@@ -20,8 +18,7 @@ export default function EditorPage() {
   const [loadError, setLoadError] = useState<string | null>(null)
   // La banque est réservée à qui peut l'éditer (A-12) : les autres voient pourquoi
   const [isReserved, setIsReserved] = useState(false)
-  const [activeTab, setActiveTab] = useState<EditorTab>('questions')
-  const [categoriesVersion, setCategoriesVersion] = useState(0)
+  const [showCategories, setShowCategories] = useState(false)
 
   useEffect(() => {
     document.title = 'Éditeur · IozyTest'
@@ -79,59 +76,45 @@ export default function EditorPage() {
     )
   }
 
-  return (
-    <>
-      <div className={styles.editorContainer}>
-        <div className={styles.editorTabs} role="tablist" aria-label="Sections de l'éditeur">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'questions'}
-            className={`${styles.editorTab} ${activeTab === 'questions' ? styles.active : ''}`}
-            onClick={() => setActiveTab('questions')}
-          >
-            <ListMusic size={16} aria-hidden="true" />
-            Questions
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'categories'}
-            className={`${styles.editorTab} ${activeTab === 'categories' ? styles.active : ''}`}
-            onClick={() => setActiveTab('categories')}
-          >
-            <FolderOpen size={16} aria-hidden="true" />
-            Catégories
-          </button>
-        </div>
-
-        <div className={styles.editorContentWrapper}>
-          {activeTab === 'categories' ? (
-            <CategoryManager
-              onCategoriesChange={() => {
-                setCategoriesVersion((v) => v + 1)
-                loadQuestions()
-              }}
-            />
-          ) : isLoading ? (
-            <div className={styles.loadingState} role="status">
-              Chargement des questions…
-            </div>
-          ) : loadError ? (
-            <div className={styles.loadingState} role="alert">
-              <p>
-                Impossible de charger les questions. L&apos;édition est désactivée pour éviter toute
-                perte de données.
-              </p>
-              <button type="button" className={styles.editorTab} onClick={() => loadQuestions()}>
-                Réessayer
-              </button>
-            </div>
-          ) : (
-            <QuestionEditor key={categoriesVersion} questions={questions} />
-          )}
-        </div>
+  if (showCategories) {
+    return (
+      <div className={styles.categories}>
+        <CategoryManager
+          onBack={() => {
+            setShowCategories(false)
+            // Relus : un thème a pu changer, et la fiche a pu enregistrer avant
+            void loadQuestions()
+          }}
+        />
       </div>
-    </>
-  )
+    )
+  }
+
+  if (isLoading) {
+    return (
+      <div className={styles.loadingState} role="status">
+        Chargement des extraits…
+      </div>
+    )
+  }
+
+  if (loadError) {
+    return (
+      <div className={styles.loadingState} role="alert">
+        <p>
+          Impossible de charger les extraits. L&apos;édition est désactivée pour éviter toute perte
+          de données.
+        </p>
+        <button
+          type="button"
+          className={`${ds.btn} ${ds.btnSecondary}`}
+          onClick={() => loadQuestions()}
+        >
+          Réessayer
+        </button>
+      </div>
+    )
+  }
+
+  return <QuestionEditor questions={questions} onOpenCategories={() => setShowCategories(true)} />
 }

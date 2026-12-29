@@ -1,50 +1,48 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
+import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/components/editor/AnswerSuggestions.module.scss'
-import { useEffect, useRef, useState } from 'react'
-import { Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Loader2, Search, WandSparkles } from 'lucide-react'
 import { ApiError } from '@/api'
-import { suggestionService, type SuggestResponse } from '@/services/suggestionService'
+import {
+  suggestionService,
+  type AnswerSuggestion,
+  type SuggestResponse,
+} from '@/services/suggestionService'
+import { useHasAi } from '@/components/editor/useHasAi'
 
 interface AnswerSuggestionsProps {
   /** Le titre de la vidéo (YouTube) : la base de la recherche */
   title: string
   /** Les catégories de la question : elles choisissent le référentiel */
   categories: string[]
-  /** La personne choisit une proposition : réponse, indice et champs (artiste, année…) à reporter dans le formulaire */
-  onPick: (answer: string, hint?: string, fields?: Record<string, string>) => void
-  /** Espacement propre au formulaire hôte */
-  className?: string
-  /**
-   * Cherche tout seul dès qu'il y a un titre et une catégorie, et reporte la
-   * première proposition tant que la réponse du formulaire est vide (`answerEmpty`).
-   */
+  /** La réponse déjà saisie, que l'IA garde */
+  answer: string
+  /** La première proposition arrive : elle remplit les champs vides du formulaire */
+  onFill: (suggestion: AnswerSuggestion) => void
+  /** La personne choisit une proposition : elle remplace la réponse et l'indice */
+  onPick: (suggestion: AnswerSuggestion) => void
+  /** Cherche tout seul dès qu'il y a un titre et une catégorie */
   auto?: boolean
-  /** La réponse du formulaire est vide : la première proposition peut la remplir */
-  answerEmpty?: boolean
-}
-
-const SOURCE_LABELS: Record<string, string> = {
-  IA: 'IA',
-  AniList: 'AniList',
-  Wikidata: 'Wikidata',
-  Deezer: 'Deezer',
+  /** À côté du bouton */
+  children?: ReactNode
 }
 
 /**
- * « Suggérer » : propose une réponse et un indice à partir du titre de la vidéo,
- * d'après les référentiels publics (AniList, Wikidata, Deezer) et, si le serveur
- * l'a réglée, l'IA. Un clic sur une proposition la reporte dans le formulaire,
- * qui reste modifiable. Avec `auto`, la recherche part seule et la première
- * proposition remplit une réponse vide (jamais une réponse déjà saisie).
+ * « Remplir avec l'IA », ou « Suggérer la réponse » d'après les seuls référentiels publics
+ * (AniList, Wikidata, Deezer) quand le serveur n'a pas l'IA. La première proposition remplit les
+ * champs vides ; les autres se choisissent d'un clic. Rien n'est enregistré.
  */
 export default function AnswerSuggestions({
   title,
   categories,
+  answer,
+  onFill,
   onPick,
-  className,
   auto = false,
-  answerEmpty = false,
+  children,
 }: AnswerSuggestionsProps) {
+  const hasAi = useHasAi()
   const [state, setState] = useState<
     | { status: 'idle' }
     | { status: 'loading' }
@@ -53,50 +51,30 @@ export default function AnswerSuggestions({
   >({ status: 'idle' })
   const [picked, setPicked] = useState<number | null>(null)
 
-  // Autre vidéo ou autres catégories : les propositions affichées ne valent plus
+  // Autre vidéo, autres catégories ou fiche fermée : la recherche en route ne vaut plus
+  const requestRef = useRef(0)
   const categoriesKey = categories.join('|')
   useEffect(() => {
     setState({ status: 'idle' })
     setPicked(null)
+    return () => {
+      requestRef.current += 1
+    }
   }, [title, categoriesKey])
 
   const canSuggest = title.trim().length > 0 && state.status !== 'loading'
-  // Lu à l'arrivée des propositions : la personne a pu taper pendant la recherche
-  const answerEmptyRef = useRef(answerEmpty)
-  answerEmptyRef.current = answerEmpty
 
-  // Recherche automatique : une fois par vidéo et par jeu de catégories (l'effet
-  // ci-dessus remet l'état à « idle » quand l'un ou l'autre change)
-  const autoReady = auto && state.status === 'idle' && title.trim() !== '' && categories.length > 0
-  useEffect(() => {
-    if (autoReady) void runSuggest(true)
-  }, [autoReady])
-
-  const count = state.status === 'done' ? state.result.suggestions.length : 0
-  const statusText =
-    state.status === 'error'
-      ? state.message
-      : state.status === 'done'
-        ? count === 0
-          ? 'Aucune proposition : essaie de corriger le titre de la vidéo ou la catégorie.'
-          : `${count} proposition${count > 1 ? 's' : ''} : clique pour la reprendre.`
-        : ''
-  // Les erreurs et l'absence de résultat se lisent ; le compte n'est que pour les lecteurs d'écran
-  const statusVisible = state.status === 'error' || (state.status === 'done' && count === 0)
-
-  const runSuggest = async (fromAuto = false) => {
+  const runSuggest = async () => {
+    const request = ++requestRef.current
     setState({ status: 'loading' })
     setPicked(null)
     try {
-      const result = await suggestionService.suggest(title, categories)
+      const result = await suggestionService.suggest(title, categories, answer)
+      if (request !== requestRef.current) return
       setState({ status: 'done', result })
-      // La première proposition ne remplace jamais une réponse déjà saisie
-      const first = result.suggestions[0]
-      if (fromAuto && first && answerEmptyRef.current) {
-        setPicked(0)
-        onPick(first.answer, first.hint, first.fields)
-      }
+      if (result.suggestions[0]) onFill(result.suggestions[0])
     } catch (error) {
+      if (request !== requestRef.current) return
       const message =
         error instanceof ApiError && error.status === 401
           ? error.message
@@ -105,30 +83,50 @@ export default function AnswerSuggestions({
     }
   }
 
-  const handleSuggest = () => {
-    if (canSuggest) void runSuggest()
-  }
+  const autoReady = auto && state.status === 'idle' && title.trim() !== '' && categories.length > 0
+  useEffect(() => {
+    if (autoReady) void runSuggest()
+  }, [autoReady])
+
+  const suggestions = state.status === 'done' ? state.result.suggestions : []
+  const statusText =
+    state.status === 'error'
+      ? state.message
+      : state.status !== 'done'
+        ? ''
+        : suggestions.length === 0
+          ? 'Aucune proposition pour cette vidéo.'
+          : state.result.ai === 'failed'
+            ? 'IA indisponible, référentiels seuls.'
+            : `${suggestions.length} proposition${suggestions.length > 1 ? 's' : ''}`
+  // Le compte n'est que pour les lecteurs d'écran
+  const statusVisible =
+    state.status === 'error' ||
+    (state.status === 'done' && (suggestions.length === 0 || state.result.ai === 'failed'))
+  const Icon = state.status === 'loading' ? Loader2 : hasAi ? WandSparkles : Search
 
   return (
-    <div className={`${styles.panel} ${className ?? ''}`}>
-      <div className={styles.header}>
+    <div className={styles.panel}>
+      <div className={styles.row}>
         <button
           type="button"
-          className={`${ds.btn} ${ds.btnSecondary} ${styles.suggestButton}`}
-          onClick={handleSuggest}
+          className={`${ds.btn} ${ds.btnSecondary} ${hasAi ? editor.white : ''}`}
+          onClick={() => canSuggest && void runSuggest()}
           disabled={!canSuggest}
           aria-busy={state.status === 'loading'}
-          title={canSuggest || state.status === 'loading' ? undefined : 'Il faut d’abord une vidéo'}
         >
-          <Sparkles size={16} aria-hidden="true" />
-          {state.status === 'loading' ? 'Recherche…' : 'Suggérer la réponse'}
+          <Icon
+            size={18}
+            aria-hidden="true"
+            className={state.status === 'loading' ? editor.spinner : undefined}
+          />
+          {state.status === 'loading'
+            ? 'Recherche…'
+            : hasAi
+              ? 'Remplir avec l’IA'
+              : 'Suggérer la réponse'}
         </button>
-        {state.status === 'done' && (
-          <span className={styles.query}>
-            pour « {state.result.query} »
-            {state.result.ai === 'failed' && ' · IA indisponible, référentiels seuls'}
-          </span>
-        )}
+        {children}
       </div>
 
       {/* Annonce courte pour les lecteurs d'écran ; la liste reste hors de la zone annoncée */}
@@ -136,28 +134,21 @@ export default function AnswerSuggestions({
         {statusText}
       </p>
 
-      {state.status === 'done' && state.result.suggestions.length > 0 && (
+      {suggestions.length > 0 && (
         <ul className={styles.list} aria-label="Propositions de réponse">
-          {state.result.suggestions.map((suggestion, index) => (
+          {suggestions.map((suggestion, index) => (
             <li key={`${suggestion.source}-${suggestion.answer}`}>
               <button
                 type="button"
-                className={`${styles.item} ${picked === index ? styles.itemPicked : ''}`}
+                className={editor.chip}
                 aria-pressed={picked === index}
+                title={suggestion.hint}
                 onClick={() => {
                   setPicked(index)
-                  onPick(suggestion.answer, suggestion.hint, suggestion.fields)
+                  onPick(suggestion)
                 }}
               >
-                <span className={styles.itemText}>
-                  <span className={styles.itemAnswer}>{suggestion.answer}</span>
-                  {suggestion.hint && <span className={styles.itemHint}>{suggestion.hint}</span>}
-                </span>
-                <span
-                  className={`${styles.source} ${suggestion.source === 'IA' ? styles.sourceAi : ''}`}
-                >
-                  {SOURCE_LABELS[suggestion.source] ?? suggestion.source}
-                </span>
+                {suggestion.answer} <small>{suggestion.source}</small>
               </button>
             </li>
           ))}

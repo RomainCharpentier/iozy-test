@@ -1,6 +1,7 @@
-import ds from '@/styles/shared/DesignSystem.module.scss'
+import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/components/editor/QuestionFieldsEditor.module.scss'
 import { useId, useState } from 'react'
+import { Check } from 'lucide-react'
 import {
   FIELD_DEFS,
   FIELD_VALUE_MAX,
@@ -17,6 +18,8 @@ export type KnownFieldValues = Record<string, Array<{ value: string; count: numb
 
 interface QuestionFieldsEditorProps {
   kind: FieldKind
+  /** Les champs à montrer, ceux du genre par défaut */
+  defs?: FieldDef[]
   fields: Record<string, string>
   guess: string[]
   onChange: (fields: Record<string, string>, guess: string[]) => void
@@ -51,7 +54,7 @@ function FieldInput({ def, id, value, known, onChange }: FieldInputProps) {
   }
 
   return (
-    <div className={styles.inputWrap}>
+    <div>
       <input
         id={id}
         type="text"
@@ -60,7 +63,7 @@ function FieldInput({ def, id, value, known, onChange }: FieldInputProps) {
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={visible && active >= 0 ? `${listId}-${active}` : undefined}
-        className={ds.input}
+        className={editor.input}
         value={value}
         maxLength={FIELD_VALUE_MAX}
         placeholder={def.placeholder}
@@ -132,19 +135,19 @@ function FieldInput({ def, id, value, known, onChange }: FieldInputProps) {
 }
 
 /**
- * Les champs d'une question selon son genre : type de morceau (animés), puis un champ par
- * ligne avec « À deviner ». Un champ qui prend une première valeur est proposé « à deviner »
- * quand le catalogue le prévoit ; ensuite la personne garde la main.
+ * Les champs d'une question selon son genre, chacun avec « À deviner », puis le type de morceau
+ * (animés). Un champ qui prend une première valeur est proposé « à deviner » quand le catalogue
+ * le prévoit ; ensuite la personne garde la main.
  */
 export default function QuestionFieldsEditor({
   kind,
+  defs = FIELD_DEFS[kind],
   fields,
   guess,
   onChange,
   known = {},
 }: QuestionFieldsEditorProps) {
   const id = useId()
-  const defs = FIELD_DEFS[kind]
   if (defs.length === 0) return null
 
   const setValue = (def: FieldDef, value: string) => {
@@ -160,23 +163,54 @@ export default function QuestionFieldsEditor({
   const toggleGuess = (key: string) =>
     onChange(fields, guess.includes(key) ? guess.filter((k) => k !== key) : [...guess, key])
 
-  const pointsPossible = 1 + defs.filter((def) => guess.includes(def.key) && fields[def.key]).length
-
   return (
     <div className={styles.root} data-testid="question-fields">
+      {defs.map((def) => {
+        const on = guess.includes(def.key)
+        return (
+          <div className={`${editor.field} ${styles.row}`} data-key={def.key} key={def.key}>
+            <label htmlFor={`${id}-${def.key}`} className={editor.label}>
+              {def.label}
+            </label>
+            <div className={styles.control}>
+              <FieldInput
+                def={def}
+                id={`${id}-${def.key}`}
+                value={fields[def.key] ?? ''}
+                known={known[def.key] ?? []}
+                onChange={(value) => setValue(def, value)}
+              />
+              <button
+                type="button"
+                className={styles.toggle}
+                aria-pressed={on}
+                aria-label={`À deviner : ${def.label}`}
+                onClick={() => toggleGuess(def.key)}
+              >
+                {on && <Check size={14} aria-hidden="true" />}À deviner
+              </button>
+            </div>
+          </div>
+        )
+      })}
+
       {kind === 'anime' && (
-        <div className={styles.field} role="group" aria-labelledby={`${id}-type`}>
-          <span id={`${id}-type`} className={styles.label}>
-            Type de morceau <span className={styles.optional}>(facultatif)</span>
+        <div
+          className={`${editor.field} ${styles.type}`}
+          role="group"
+          aria-labelledby={`${id}-type`}
+        >
+          <span id={`${id}-type`} className={editor.label}>
+            Type de morceau
           </span>
-          <div className={styles.typeRow}>
+          <div className={editor.chips}>
             {SONG_TYPES.map((type) => {
               const active = fields[TYPE_KEY] === type
               return (
                 <button
                   key={type}
                   type="button"
-                  className={`${ds.chip} ${active ? ds.chipActive : ''}`}
+                  className={editor.chip}
                   aria-pressed={active}
                   onClick={() => onChange({ ...fields, [TYPE_KEY]: active ? '' : type }, guess)}
                 >
@@ -187,7 +221,7 @@ export default function QuestionFieldsEditor({
             <input
               type="text"
               inputMode="numeric"
-              className={`${ds.input} ${styles.number}`}
+              className={`${editor.input} ${styles.number}`}
               value={fields[NUMBER_KEY] ?? ''}
               maxLength={3}
               aria-label="Numéro"
@@ -199,36 +233,6 @@ export default function QuestionFieldsEditor({
           </div>
         </div>
       )}
-
-      {defs.map((def) => {
-        const on = guess.includes(def.key)
-        return (
-          <div className={styles.row} key={def.key}>
-            <div className={styles.field}>
-              <label htmlFor={`${id}-${def.key}`} className={styles.label}>
-                {def.label}
-              </label>
-              <FieldInput
-                def={def}
-                id={`${id}-${def.key}`}
-                value={fields[def.key] ?? ''}
-                known={known[def.key] ?? []}
-                onChange={(value) => setValue(def, value)}
-              />
-            </div>
-            <button
-              type="button"
-              className={`${ds.chip} ${on ? ds.chipActive : ''} ${styles.toggle}`}
-              aria-pressed={on}
-              onClick={() => toggleGuess(def.key)}
-            >
-              {on ? '✓ ' : ''}À deviner
-            </button>
-          </div>
-        )
-      })}
-
-      {pointsPossible > 1 && <p className={styles.help}>{pointsPossible} points possibles</p>}
     </div>
   )
 }

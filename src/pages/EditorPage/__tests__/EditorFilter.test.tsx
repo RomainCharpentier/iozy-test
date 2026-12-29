@@ -1,9 +1,9 @@
 /**
- * Filtre de l'éditeur : les pastilles du haut (une par catégorie, avec son nombre de
- * questions) filtrent la liste ; recliquer la pastille active revient à « Toutes ».
+ * L'éditeur : la liste (thème, recherche, filtres, rendu progressif) et la fiche ouverte
+ * (enregistrer, suivant, saisie protégée).
  */
 import { vi, beforeEach } from 'vitest'
-import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import type { Question } from '@/types'
 
@@ -16,7 +16,7 @@ vi.mock('@/services/categoryService', () => ({
 }))
 
 vi.mock('@/services/questionService', () => ({
-  QuestionService: { getAllQuestions: vi.fn(), saveQuestions: vi.fn() },
+  QuestionService: { updateQuestion: vi.fn(), isConflict: () => false },
 }))
 
 vi.mock('sonner', () => ({
@@ -29,10 +29,15 @@ vi.mock('@/utils/youtube', async (original) => ({
   getYouTubeMetadata,
 }))
 
+import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
 import QuestionEditor, { forgetEditorView } from '@/pages/EditorPage/QuestionEditor'
 
-beforeEach(() => forgetEditorView())
+beforeEach(() => {
+  forgetEditorView()
+  vi.clearAllMocks()
+  getYouTubeMetadata.mockResolvedValue(null)
+})
 
 const q = (id: string, category: string): Question => ({
   id,
@@ -47,91 +52,134 @@ const QUESTIONS = [q('a1', 'animes'), q('a2', 'animes'), q('f1', 'films')]
 function renderEditor(questions = QUESTIONS) {
   return render(
     <MemoryRouter>
-      <QuestionEditor questions={questions} onSave={vi.fn()} />
+      <QuestionEditor questions={questions} />
     </MemoryRouter>
   )
 }
 
-const chip = (name: RegExp) =>
-  within(screen.getByRole('group', { name: 'Filtrer par catégorie' })).getByRole('button', {
-    name,
-  })
-
-describe("Filtre par catégorie de l'éditeur", () => {
-  beforeEach(() => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-  })
-
-  it('propose « Toutes » et les catégories non vides, avec leur nombre', async () => {
-    renderEditor()
-    await screen.findByRole('button', { name: /Animes/ })
-    expect(chip(/Toutes/).getAttribute('aria-pressed')).toBe('true')
-    expect(chip(/Toutes/).textContent).toContain('3')
-    expect(chip(/Animes/).textContent).toContain('2')
-    expect(chip(/Films/).textContent).toContain('1')
-    expect(screen.queryByRole('button', { name: /Jeux vidéo/ })).toBeNull()
-    // Plus de liste déroulante en doublon
-    expect(screen.queryByRole('combobox')).toBeNull()
-  })
-
-  it('filtre la liste au clic, et revient à « Toutes » au second clic', async () => {
-    renderEditor()
-    const animes = await screen.findByRole('button', { name: /Animes/ })
-    fireEvent.click(animes)
-    expect(animes.getAttribute('aria-pressed')).toBe('true')
-    expect(screen.getByText(/2 questions/)).toBeTruthy()
-    expect(screen.queryByText('Réponse f1')).toBeNull()
-
-    fireEvent.click(animes)
-    expect(chip(/Toutes/).getAttribute('aria-pressed')).toBe('true')
-    expect(screen.getByText(/3 questions/)).toBeTruthy()
-  })
-})
+const list = () => within(screen.getByTestId('extract-list'))
+const rows = () => list().getAllByRole('button')
+const theme = () => screen.getByLabelText('Thème', { selector: 'select' }) as HTMLSelectElement
+const search = () => screen.getByLabelText('Chercher un extrait') as HTMLInputElement
+const pickTheme = async (id: string, name: string) => {
+  await within(theme()).findByRole('option', { name })
+  fireEvent.change(theme(), { target: { value: id } })
+}
 
 describe("Liste de l'éditeur", () => {
-  const search = () => screen.getByPlaceholderText(/Rechercher/) as HTMLInputElement
+  it('filtre par thème, avec le nombre de ses extraits', async () => {
+    renderEditor()
+    expect(rows()).toHaveLength(3)
+    await pickTheme('films', 'Films')
+    expect(rows()).toHaveLength(1)
+    expect(screen.getByRole('button', { name: /^Tout/ }).textContent).toContain('1')
+  })
 
-  it('trouve sans les accents', async () => {
+  it('« À compléter » ne garde que les extraits à qui il manque quelque chose', async () => {
+    renderEditor([q('a1', 'films'), { ...q('f1', 'films'), hint: 'x', tags: ['Années 90'] }])
+    fireEvent.click(await screen.findByRole('button', { name: /À compléter 1/ }))
+    expect(rows().map((r) => r.textContent)).toEqual([expect.stringContaining('Réponse a1')])
+  })
+
+  it('trouve sans les accents', () => {
     renderEditor([{ ...q('p', 'films'), answer: 'Amélie Poulain' }, q('f1', 'films')])
     fireEvent.change(search(), { target: { value: 'amelie' } })
-    await waitFor(() => expect(screen.queryByText('Réponse f1')).toBeNull())
-    expect(screen.getByText('Amélie Poulain')).toBeTruthy()
+    expect(rows()).toHaveLength(1)
+    expect(list().getByText('Amélie Poulain')).toBeTruthy()
   })
 
-  it('garde recherche, thème et page au retour d’une modification', async () => {
-    const many = Array.from({ length: 45 }, (_, i) => q(`n${i}`, 'films'))
-    const view = renderEditor(many)
-    fireEvent.click(await screen.findByRole('button', { name: /^Films/ }))
-    fireEvent.change(search(), { target: { value: 'réponse' } })
-    await waitFor(() => expect(screen.getByText(/45 questions/)).toBeTruthy())
-    await act(() => new Promise((r) => setTimeout(r, 350)))
-    fireEvent.click(screen.getByRole('button', { name: /Suivant/ }))
-    view.unmount()
-    renderEditor(many)
-    expect(search().value).toBe('réponse')
-    expect((await screen.findByRole('button', { name: /^Films/ })).ariaPressed).toBe('true')
-    expect(screen.getByText('Page 2 sur 3')).toBeTruthy()
+  it('une grande banque arrive par morceaux, en défilant', () => {
+    renderEditor(Array.from({ length: 200 }, (_, i) => q(`n${i}`, 'films')))
+    expect(rows()).toHaveLength(60)
+    fireEvent.scroll(screen.getByTestId('extract-list'))
+    expect(rows()).toHaveLength(120)
   })
 
-  it('revient à « Toutes » si le thème retenu a été supprimé', async () => {
+  it('garde recherche, thème et extrait ouvert au retour', async () => {
     const view = renderEditor()
-    fireEvent.click(await screen.findByRole('button', { name: /^Films/ }))
+    await pickTheme('animes', 'Animes')
+    fireEvent.change(search(), { target: { value: 'réponse' } })
+    fireEvent.click(list().getByText('Réponse a2'))
+    view.unmount()
+    renderEditor()
+    expect(search().value).toBe('réponse')
+    expect(screen.getByRole('heading', { name: 'Réponse a2' })).toBeTruthy()
+    await waitFor(() => expect(theme().value).toBe('animes'))
+  })
+
+  it('revient à tous les thèmes si celui retenu a été supprimé', async () => {
+    const view = renderEditor()
+    await pickTheme('films', 'Films')
     view.unmount()
     vi.mocked(loadCategories).mockResolvedValueOnce([{ id: 'animes', name: 'Animes', emoji: '🎌' }])
     renderEditor([q('a1', 'animes')])
-    expect(await screen.findByText('Réponse a1')).toBeTruthy()
-    expect(chip(/Toutes/).ariaPressed).toBe('true')
+    await waitFor(() => expect(theme().value).toBe('all'))
+    expect(list().getByText('Réponse a1')).toBeTruthy()
   })
 
-  it('ne demande à YouTube que les titres de la page affichée', async () => {
-    const youtube = Array.from({ length: 30 }, (_, i) => ({
-      ...q(`y${i}`, 'films'),
-      mediaUrl: `https://www.youtube.com/watch?v=abcdefghi${String(i).padStart(2, '0')}`,
-    }))
-    getYouTubeMetadata.mockResolvedValue({ title: 'Titre', thumbnailUrl: '' })
-    renderEditor(youtube)
-    await waitFor(() => expect(getYouTubeMetadata).toHaveBeenCalledTimes(20))
-    await act(() => new Promise((r) => setTimeout(r, 50)))
-    expect(getYouTubeMetadata).toHaveBeenCalledTimes(20)
+  it('ne demande à YouTube que le titre de l’extrait ouvert', async () => {
+    renderEditor(
+      Array.from({ length: 30 }, (_, i) => ({
+        ...q(`y${i}`, 'films'),
+        mediaUrl: `https://www.youtube.com/watch?v=abcdefghi${String(i).padStart(2, '0')}`,
+      }))
+    )
+    await waitFor(() => expect(getYouTubeMetadata).toHaveBeenCalledTimes(1))
+  })
+})
+
+describe("Fiche de l'éditeur", () => {
+  const answer = () => screen.getByLabelText('Réponse') as HTMLInputElement
+
+  it('« Enregistrer et suivant » enregistre puis ouvre l’extrait d’après', async () => {
+    vi.mocked(QuestionService.updateQuestion).mockImplementation(async (_key, saved) => saved)
+    renderEditor()
+    fireEvent.change(answer(), { target: { value: 'Naruto' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer et suivant' }))
+    await waitFor(() => expect(answer().value).toBe('Réponse a2'))
+    expect(QuestionService.updateQuestion).toHaveBeenCalledExactlyOnceWith(
+      'a1',
+      expect.objectContaining({ id: 'a1', answer: 'Naruto' })
+    )
+    expect(list().getByText('Naruto')).toBeTruthy()
+  })
+
+  it('sans modification, « Enregistrer et suivant » n’écrit rien', async () => {
+    renderEditor()
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer et suivant' }))
+    await waitFor(() => expect(answer().value).toBe('Réponse a2'))
+    expect(QuestionService.updateQuestion).not.toHaveBeenCalled()
+  })
+
+  it('un refus du serveur garde la saisie et l’extrait ouvert', async () => {
+    vi.mocked(QuestionService.updateQuestion).mockRejectedValue(new Error('refusé'))
+    renderEditor()
+    fireEvent.change(answer(), { target: { value: 'Naruto' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer et suivant' }))
+    const { toast } = await import('sonner')
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('refusé'))
+    expect(answer().value).toBe('Naruto')
+  })
+
+  it('prévient avant de perdre une saisie', async () => {
+    renderEditor()
+    fireEvent.change(answer(), { target: { value: 'Naruto' } })
+    fireEvent.click(list().getByText('Réponse f1'))
+    fireEvent.click(await screen.findByRole('button', { name: 'Garder' }))
+    expect(answer().value).toBe('Naruto')
+
+    fireEvent.click(list().getByText('Réponse f1'))
+    fireEvent.click(await screen.findByRole('button', { name: 'Abandonner' }))
+    expect(answer().value).toBe('Réponse f1')
+  })
+
+  it('les autres réponses s’ajoutent et se retirent en étiquettes', () => {
+    renderEditor([{ ...q('a1', 'animes'), aliases: ['Un'] }])
+    const input = screen.getByLabelText('Aussi accepté')
+    fireEvent.change(input, { target: { value: 'Deux' } })
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(screen.getByText('Deux')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Retirer « Un »/ }))
+    expect(screen.queryByText('Un')).toBeNull()
   })
 })

@@ -1,7 +1,8 @@
+import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/pages/EditorPage/CategoryManager.module.scss'
 import * as Dialog from '@radix-ui/react-dialog'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
-import { Pencil, Plus, Save, Trash2, TriangleAlert, X } from 'lucide-react'
+import { ArrowLeft, Pencil, Plus, Save, Trash2, TriangleAlert, X } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -20,12 +21,12 @@ import { DEFAULT_CATEGORIES } from '@/types'
 import { categorySchema, type CategoryFormData } from '@/schemas/categorySchema'
 
 interface CategoryManagerProps {
-  onCategoriesChange: () => void
+  onBack: () => void
 }
 
 const sameName = (c: CategoryInfo, name: string) => c.name.toLowerCase() === name.toLowerCase()
 
-export default function CategoryManager({ onCategoriesChange }: CategoryManagerProps) {
+export default function CategoryManager({ onBack }: CategoryManagerProps) {
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [showAddForm, setShowAddForm] = useState(false)
@@ -120,7 +121,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
         emoji: data.emoji,
       })
       await loadCategoriesList()
-      onCategoriesChange()
       reset()
       setShowAddForm(false)
       toast.success('Catégorie créée avec succès')
@@ -145,7 +145,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
       await updateCategory(editingId, { name: data.name, emoji: data.emoji })
 
       await loadCategoriesList()
-      onCategoriesChange()
       reset()
       setEditingId(null)
       toast.success('Catégorie mise à jour avec succès')
@@ -167,7 +166,6 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
         try {
           await deleteCategory(categoryId)
           await loadCategoriesList()
-          onCategoriesChange()
           toast.success('Catégorie supprimée avec succès')
         } catch (error) {
           const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
@@ -249,8 +247,16 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
         onCancel={() => setConfirmDialog({ isOpen: false, message: '', onConfirm: () => {} })}
         variant="danger"
       />
-      <div className={styles.editorPanel}>
+      <div className={editor.panel}>
         <div className={styles.panelHeader}>
+          <button
+            type="button"
+            className={editor.iconButton}
+            onClick={onBack}
+            aria-label="Revenir aux extraits"
+          >
+            <ArrowLeft size={20} aria-hidden="true" />
+          </button>
           <h1>Catégories</h1>
           <button
             className={styles.addButton}
@@ -418,7 +424,7 @@ export default function CategoryManager({ onCategoriesChange }: CategoryManagerP
         </Dialog.Root>
 
         <div className={styles.panelContent}>
-          <div className={styles.panelSection}>
+          <div>
             <div className={styles.categoriesGridManager}>
               {categories.map((category) => (
                 <div key={category.id} className={styles.categoryCardManager}>

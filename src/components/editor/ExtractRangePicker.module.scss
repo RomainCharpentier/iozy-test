@@ -1,102 +1,220 @@
-/* Lecteur de l'éditeur : la vidéo, la barre de la plage retenue (la teinte de
-   l'accent), la position du lecteur (un trait) et les boutons de repère. */
-
 .picker {
+  margin-bottom: 1.25rem;
+}
+
+.header {
   display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.title {
+  flex: 1;
   min-width: 0;
+
+  p {
+    margin: 0;
+    overflow: hidden;
+    color: var(--iozy-text-dim);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
-.playerFrame {
+.frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
+  flex: 1 1 0;
+  min-height: 12rem;
   overflow: hidden;
-  background: var(--iozy-surface2);
+  border-radius: 1.3rem;
+  background: var(--iozy-bg);
 }
 
-.playerMount,
-.playerMount :global(iframe) {
-  position: absolute;
-  inset: 0;
+.mount,
+.mount iframe {
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-.playerError {
+.error {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   margin: 0;
-  padding: var(--spacing-md);
-  text-align: center;
-  color: var(--text-secondary);
+  color: var(--iozy-text-dim);
 }
 
-.track {
+/* ---- La frise : le temps en cyan (docs/CHARTE.md) ---- */
+.timeline {
+  /* Une poignée tout au bord garde son heure dans le panneau */
+  padding: 1.8rem 1rem 0;
+}
+
+.rail {
   position: relative;
-  height: 0.75rem;
-  border-radius: var(--radius-full);
-  background: var(--iozy-surface2);
-  border: 1px solid var(--iozy-line);
+  height: 3.4rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 0.9rem;
+  background: var(--iozy-bg);
   cursor: pointer;
 }
 
 .range {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: var(--radius-full);
-  background: var(--accent-alpha-4);
-  border: 1px solid var(--accent-primary);
+  inset-block: 0;
+  border-block: 3px solid var(--tone-cyan);
+  background: color-mix(in srgb, var(--tone-cyan) 30%, transparent);
 }
 
 .cursor {
   position: absolute;
-  top: -0.25rem;
-  bottom: -0.25rem;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--text-primary);
+  inset-block: -0.5rem;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 9px;
+  background: var(--iozy-text);
   pointer-events: none;
 }
 
+.handle {
+  position: absolute;
+  inset-block: -1px;
+  width: 1.3rem;
+  margin-left: -0.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--tone-cyan);
+  cursor: ew-resize;
+  touch-action: none;
+
+  /* 44 px au doigt, sans grossir le trait */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 -0.75rem;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    display: none;
+  }
+
+  b {
+    position: absolute;
+    bottom: calc(100% + 0.35rem);
+    left: 50%;
+    color: var(--tone-cyan);
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    transform: translateX(-50%);
+  }
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  min-height: 1.2rem;
+  margin-top: 0.4rem;
+  color: var(--iozy-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Commandes ---- */
 .controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-sm);
+  gap: 0.6rem 1rem;
+}
+
+.edge,
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+html .time {
+  width: 5.2rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
 }
 
 .position {
+  min-width: 4rem;
+  font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.length {
+  color: var(--iozy-text-dim);
   font-weight: 700;
-  color: var(--text-primary);
+  white-space: nowrap;
 }
 
-.total {
-  font-weight: 400;
-  color: var(--text-secondary);
+.short {
+  color: var(--iozy-warn);
 }
 
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
-}
+@media (max-width: 899px) {
+  .frame {
+    flex: none;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
 
-.summary,
-.warning {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-}
+  .cancel {
+    display: none;
+  }
 
-.warning {
-  color: var(--tone-amber);
+  .header {
+    flex-wrap: wrap;
+
+    > button:last-child {
+      flex: 1 1 100%;
+    }
+  }
+
+  .controls,
+  .transport {
+    justify-content: center;
+  }
+
+  .transport {
+    flex-wrap: wrap;
+    order: -1;
+  }
+
+  .edge {
+    width: 100%;
+    justify-content: space-between;
+  }
 }

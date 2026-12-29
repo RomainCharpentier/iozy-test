@@ -1,3 +1,4 @@
+import { ALIASES_MAX, ALIAS_MAX_LENGTH } from './questionAliases.js';
 import { cleanFields } from './questionFields.js';
 
 /**
@@ -121,10 +122,15 @@ export function finalizeSuggestions(suggestions, limit = 5) {
     let hint = String(suggestion.hint || '').trim().slice(0, 200);
     if (hint && hintRevealsAnswer(hint, answer)) hint = '';
     const fields = cleanFields(suggestion.fields);
+    const aliases = (suggestion.aliases ?? [])
+      .map((alias) => String(alias).trim().slice(0, ALIAS_MAX_LENGTH))
+      .filter((alias) => alias && alias.toLowerCase() !== answer.toLowerCase())
+      .slice(0, ALIASES_MAX);
     out.push({
       answer,
       hint: hint || undefined,
       ...(Object.keys(fields).length > 0 ? { fields } : {}),
+      ...(aliases.length > 0 ? { aliases } : {}),
       source: suggestion.source,
     });
     if (out.length >= limit) break;

@@ -1,0 +1,388 @@
+/* Les pièces communes des écrans de l'éditeur (maquettes du 2026-12-29) : panneau, champs,
+   pastilles, étiquettes, vignette. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-sheet);
+  background: var(--iozy-surface);
+}
+
+/* La hauteur de l'écran sous l'en-tête, pied de page compris : la page ne défile pas.
+   `html` : passe devant les marges de téléphone des deux écrans */
+@media (min-width: 900px) {
+  html .screen {
+    margin-bottom: 0;
+    height: calc(100dvh - var(--header-h) - 1.75rem);
+    min-height: 34rem;
+  }
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(1.4rem, 1rem + 1vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--iozy-text);
+}
+
+.iconButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--iozy-text);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+  }
+}
+
+/* Le bouton blanc des maquettes : neutre et plein. « html » : le kit se charge après. */
+html .white {
+  border-color: transparent;
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--iozy-text) 88%, var(--iozy-bg));
+    color: var(--iozy-bg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Champs ---- */
+.form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.9rem 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--iozy-text-dim);
+}
+
+html .input,
+.aliases {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0 1rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-control);
+  background: var(--iozy-bg);
+  color: var(--iozy-text);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+html .input {
+  &::placeholder {
+    font-weight: 500;
+    color: var(--iozy-text-muted);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--iozy-danger);
+  }
+}
+
+.input:focus-visible,
+.aliases:focus-within {
+  outline: 2px solid var(--iozy-accent);
+  outline-offset: 1px;
+}
+
+.aliases {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+
+  /* `input[type]` : les champs de base de l'app ont un cadre */
+  > input[type='text'] {
+    flex: 1;
+    min-width: 5rem;
+    height: 2.25rem;
+    min-height: 0;
+    padding: 0 0.5rem;
+    border: 0;
+    outline: none;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+
+    &::placeholder {
+      font-weight: 500;
+      color: var(--iozy-text-muted);
+    }
+  }
+}
+
+.alias {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding-left: 0.75rem;
+  border-radius: 0.7rem;
+  background: var(--iozy-surface2);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+
+  button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: var(--iozy-text-dim);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--iozy-text);
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chip {
+  height: 2.4rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 99px;
+  background: none;
+  color: var(--iozy-text-dim);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+
+  small {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--iozy-hover-surface);
+    color: var(--iozy-text);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* Choisi : neutre et plein, comme la destination courante de l'en-tête */
+  &[aria-pressed='true'],
+  &[aria-pressed='true']:hover {
+    border-color: transparent;
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+}
+
+.hintRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.switchLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  font-weight: 600;
+  color: var(--iozy-text-dim);
+  cursor: pointer;
+}
+
+html .switch {
+  position: relative;
+  flex: none;
+  width: 3.1rem;
+  height: 1.75rem;
+  min-height: 0;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--iozy-field-border);
+  border-radius: 99px;
+  background: var(--iozy-surface2);
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--iozy-text-dim);
+    transform: translateY(-50%);
+  }
+
+  &:checked {
+    background: var(--iozy-text);
+
+    &::after {
+      right: 0.2rem;
+      left: auto;
+      background: var(--iozy-bg);
+    }
+  }
+}
+
+/* Écran d'ordinateur portable : la fiche tient sans défiler */
+@media (min-width: 768px) and (max-height: 1000px) {
+  .form {
+    gap: 0.55rem;
+  }
+
+  .field {
+    gap: 0.25rem;
+  }
+
+  html .input,
+  .aliases {
+    min-height: 2.85rem;
+  }
+}
+
+/* Colonne étroite de l'import */
+.formNarrow {
+  gap: 0.75rem;
+
+  .pair,
+  .hintRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .input,
+  .aliases {
+    min-height: 2.75rem;
+  }
+}
+
+/* ---- Vignette ---- */
+.preview {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.1rem;
+  background: var(--iozy-bg);
+  cursor: pointer;
+
+  img,
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+}
+
+.previewPlay {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  padding-left: 0.2rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--iozy-bg) 85%, transparent);
+  color: var(--iozy-text);
+}
+
+@media (max-width: 767px) {
+  .panel {
+    padding: 1.1rem;
+  }
+
+  .pair,
+  .hintRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chip {
+    height: 2.5rem;
+  }
+
+  .alias,
+  .alias button {
+    min-height: 2.5rem;
+  }
+
+  .alias button {
+    width: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

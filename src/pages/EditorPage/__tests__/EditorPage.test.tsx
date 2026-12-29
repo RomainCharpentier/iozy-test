@@ -30,7 +30,7 @@ vi.mock('@/services/categoryService', () => ({
 vi.mock('@/utils/youtube', () => ({
   isYouTubeUrl: () => false,
   isValidUrlFormat: () => true,
-  getYouTubeThumbnailFromUrl: () => null,
+  getYouTubeThumbnailUrl: () => '',
   extractYouTubeId: () => null,
   getYouTubeMetadata: vi.fn().mockResolvedValue(null),
   extractYouTubeStartTime: () => null,
@@ -74,7 +74,7 @@ describe('EditorPage', () => {
     getAllQuestions.mockResolvedValue([question])
     renderEditor()
 
-    expect(await screen.findByText('Réponse A')).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Réponse A' })).toBeTruthy()
     await act(async () => {
       await vi.advanceTimersByTimeAsync(5000)
     })
@@ -88,7 +88,7 @@ describe('EditorPage', () => {
 
     expect(await screen.findByRole('alert')).toBeTruthy()
     expect(toastError).toHaveBeenCalled()
-    expect(screen.queryByText('Liste des questions')).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Extraits' })).toBeNull()
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(5000)
@@ -101,7 +101,7 @@ describe('EditorPage', () => {
     renderEditor()
 
     expect(await screen.findByText('Réservé à l’éditeur de la banque')).toBeTruthy()
-    expect(screen.queryByRole('tab', { name: /Questions/ })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Extraits' })).toBeNull()
     expect(toastError).not.toHaveBeenCalled()
   })
 

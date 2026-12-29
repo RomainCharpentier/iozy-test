@@ -1,10 +1,9 @@
 /**
- * Tests d'accessibilité de l'éditeur : chaque case de playlist porte le titre de sa vidéo,
- * et les libellés « Catégories » nomment bien le groupe de choix qu'ils annoncent
+ * L'import (cases nommées, réponses proposées, échec partiel) et la gestion des thèmes
  */
 import { vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import type { Question } from '@/types'
 
 const { getPlaylistVideos } = vi.hoisted(() => ({
@@ -20,7 +19,7 @@ vi.mock('@/services/categoryService', () => ({
 
 vi.mock('@/services/questionService', () => ({
   QuestionService: {
-    getAllQuestions: vi.fn(),
+    getAllQuestions: vi.fn().mockResolvedValue([]),
     saveQuestions: vi.fn(),
     addQuestion: vi.fn(),
     isConflict: () => false,
@@ -32,7 +31,7 @@ vi.mock('@/utils/youtube', () => ({
   isYouTubePlaylistUrl: () => true,
   isValidUrlFormat: () => true,
   getPlaylistVideos,
-  getYouTubeThumbnailFromUrl: () => null,
+  getYouTubeThumbnailUrl: () => '',
   extractYouTubeId: vi.fn(() => null),
   getYouTubeMetadata: vi.fn().mockResolvedValue(null),
   getYouTubeDuration: vi.fn().mockResolvedValue(null),
@@ -40,12 +39,21 @@ vi.mock('@/utils/youtube', () => ({
   looksStill: () => false,
 }))
 
+const { proposeAnswers } = vi.hoisted(() => ({ proposeAnswers: vi.fn() }))
+vi.mock('@/services/extractService', () => ({
+  proposeAnswers,
+  isConfidentProposal: (p: { source: string }) => p.source !== 'IA',
+}))
+
+vi.mock('@/services/suggestionService', () => ({
+  suggestionService: { hasAi: vi.fn().mockResolvedValue(false), suggest: vi.fn() },
+}))
+
 vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
 }))
 
 import VideoImportPage from '@/pages/EditorPage/VideoImportPage'
-import QuestionEditor from '@/pages/EditorPage/QuestionEditor'
 import CategoryManager from '@/pages/EditorPage/CategoryManager'
 
 const question: Question = {
@@ -59,6 +67,7 @@ const question: Question = {
 describe("Libellés de l'éditeur", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    proposeAnswers.mockResolvedValue([])
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })
 
@@ -91,51 +100,38 @@ describe("Libellés de l'éditeur", () => {
     expect(await screen.findByRole('checkbox', { name: 'Importer « Générique A »' })).toBeTruthy()
     expect(await screen.findByRole('checkbox', { name: 'Importer « Générique B »' })).toBeTruthy()
 
-    const group = screen.getByRole('group', { name: 'Catégories (pour toutes les vidéos)' })
-    expect(group.querySelector('button[aria-pressed="false"]')).toBeTruthy()
-    // Chaque vidéo a ses champs nommés, sans mode d'édition à ouvrir
-    expect(screen.getAllByLabelText('Réponse')).toHaveLength(2)
-    expect(screen.getAllByLabelText("Début de l'extrait")).toHaveLength(2)
+    expect(
+      screen.getByRole('group', { name: 'Thème' }).querySelector('button[aria-pressed="false"]')
+    ).toBeTruthy()
+    // Un clic sur une vidéo ouvre sa fiche
+    fireEvent.click(screen.getByRole('button', { name: /Générique B/ }))
+    expect(screen.getByRole('region', { name: 'Générique B' })).toBeTruthy()
   })
 
-  it('« Modifier » ouvre la même page que l’ajout, avec les champs de la question', async () => {
-    const { QuestionService } = await import('@/services/questionService')
-    vi.mocked(QuestionService.getAllQuestions).mockResolvedValue([
-      { ...question, hint: 'Un indice', startTime: 30, endTime: 95 },
+  it('les propositions remplissent les réponses vides, l’IA reste à confirmer', async () => {
+    getPlaylistVideos.mockResolvedValue(
+      ['v1', 'v2', 'v3'].map((id) => ({ videoId: id, videoUrl: id, title: id, thumbnailUrl: '' }))
+    )
+    proposeAnswers.mockResolvedValue([
+      { answer: 'Naruto', source: 'AniList' },
+      { answer: 'Bleach', source: 'IA' },
+      null,
     ])
-    ;(QuestionService as unknown as Record<string, unknown>).updateQuestion = vi
-      .fn()
-      .mockResolvedValue({})
-    const youtube = await import('@/utils/youtube')
-    vi.mocked(youtube.extractYouTubeId).mockReturnValue('abc')
-
     render(
-      <MemoryRouter initialEntries={['/editor/import-video?edit=a']}>
+      <MemoryRouter>
         <VideoImportPage />
       </MemoryRouter>
     )
-
-    expect(await screen.findByRole('heading', { name: 'Modifier la question' })).toBeTruthy()
-    // Pas de champ de lien : la vidéo est celle de la question
-    expect(screen.queryByLabelText("Lien d'une vidéo ou d'une playlist")).toBeNull()
-    expect(
-      ((await screen.findByLabelText(/Titre de l’œuvre|Réponse/)) as HTMLInputElement).value
-    ).toBe('Réponse A')
-    expect((screen.getByLabelText(/Indice/) as HTMLInputElement).value).toBe('Un indice')
-    expect((screen.getByLabelText("Début de l'extrait") as HTMLInputElement).value).toBe('0:30')
-    expect((screen.getByLabelText(/Fin de l'extrait/) as HTMLInputElement).value).toBe('1:35')
-    const group = screen.getByRole('group', { name: 'Catégorie' })
-    expect(group.querySelector('button[aria-pressed="true"]')).toBeTruthy()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
-    await vi.waitFor(() =>
-      expect(
-        (QuestionService as unknown as { updateQuestion: ReturnType<typeof vi.fn> }).updateQuestion
-      ).toHaveBeenCalledWith(
-        'a',
-        expect.objectContaining({ id: 'a', answer: 'Réponse A', startTime: 30, endTime: 95 })
-      )
-    )
+    fireEvent.change(screen.getByLabelText("Lien d'une vidéo ou d'une playlist"), {
+      target: { value: 'https://example.com/playlist' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Charger' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Anime' }))
+    expect((await screen.findByRole('button', { name: /Naruto/ })).textContent).toContain('Sûr')
+    expect(screen.getByRole('button', { name: /Bleach/ }).textContent).toContain('À confirmer')
+    expect(screen.getByRole('button', { name: /v3/ }).textContent).toContain('À compléter')
+    expect(proposeAnswers).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('button', { name: 'Ajouter 2 extraits' })).toBeTruthy()
   })
 
   it('import interrompu : ce qui a échoué reste à l’écran, réponse comprise', async () => {
@@ -160,19 +156,22 @@ describe("Libellés de l'éditeur", () => {
       target: { value: 'https://example.com/playlist' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Charger' }))
-    const answers = await screen.findAllByLabelText('Réponse')
-    fireEvent.change(answers[0], { target: { value: 'Un' } })
-    fireEvent.change(answers[1], { target: { value: 'Deux' } })
-    fireEvent.click(screen.getByRole('button', { name: /Anime/ }))
-    fireEvent.click(screen.getByRole('button', { name: /^(Importer|Ajouter)/ }))
-    await vi.waitFor(() => expect(screen.getAllByLabelText(/^(Titre|Réponse)/)).toHaveLength(1))
-    expect((screen.getByLabelText(/^(Titre|Réponse)/) as HTMLInputElement).value).toBe('Deux')
+    const answer = () => screen.getByLabelText('Réponse') as HTMLInputElement
+    fireEvent.click(await screen.findByRole('button', { name: 'Anime' }))
+    fireEvent.change(answer(), { target: { value: 'Un' } })
+    fireEvent.click(screen.getByRole('button', { name: /Générique v2/ }))
+    fireEvent.change(answer(), { target: { value: 'Deux' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter 2 extraits' }))
+    await vi.waitFor(() =>
+      expect(screen.getAllByRole('checkbox', { name: /^Importer/ })).toHaveLength(1)
+    )
+    expect(answer().value).toBe('Deux')
     expect(screen.getByTestId('probe').textContent).toBe('/')
   })
 
   it('renommer un thème garde son identifiant : ses extraits ne bougent pas', async () => {
     const service = await import('@/services/categoryService')
-    render(<CategoryManager onCategoriesChange={vi.fn()} />)
+    render(<CategoryManager onBack={vi.fn()} />)
     fireEvent.click(await screen.findByRole('button', { name: /Modifier/ }))
     fireEvent.change(screen.getByDisplayValue('Anime'), { target: { value: 'Dessins' } })
     fireEvent.submit(screen.getByDisplayValue('Dessins').closest('form') as HTMLFormElement)
@@ -188,7 +187,7 @@ describe("Libellés de l'éditeur", () => {
     vi.mocked(service.loadCategories).mockResolvedValueOnce([
       { id: 'films', name: 'Cinéma', emoji: '🎬' },
     ])
-    render(<CategoryManager onCategoriesChange={vi.fn()} />)
+    render(<CategoryManager onBack={vi.fn()} />)
     fireEvent.click(await screen.findByRole('button', { name: /Ajouter|Nouvelle|Créer/ }))
     const name = document.querySelector('form input') as HTMLInputElement
     fireEvent.change(name, { target: { value: 'cinéma' } })
@@ -196,19 +195,6 @@ describe("Libellés de l'éditeur", () => {
     const { toast } = await import('sonner')
     await vi.waitFor(() => expect(toast.error).toHaveBeenCalled())
     expect(service.createCategory).not.toHaveBeenCalled()
-  })
-
-  it('dans la liste, « Modifier » mène à la page de modification de la question', async () => {
-    render(
-      <MemoryRouter>
-        <Routes>
-          <Route path="/" element={<QuestionEditor questions={[question]} onSave={vi.fn()} />} />
-          <Route path="/editeur/importer" element={<LocationProbe />} />
-        </Routes>
-      </MemoryRouter>
-    )
-    fireEvent.click(await screen.findByTitle('Modifier'))
-    expect((await screen.findByTestId('probe')).textContent).toBe('/editeur/importer?edit=a')
   })
 })
 

@@ -117,7 +117,12 @@ describe('POST /api/suggest', () => {
       loadQuestionsImpl: questions,
       aiNamer: async (input) => {
         received = input;
-        return { answer: "L'Attaque des Titans", hint: 'Studio WIT · 2013' };
+        return {
+          answer: "L'Attaque des Titans",
+          hint: 'Studio WIT · 2013',
+          aliases: ['SNK', ' ', "l'attaque des titans"],
+          fields: { song: 'Guren no Yumiya', artist: '' },
+        };
       },
     });
     const { body } = await call(suggest, { title: 'Shingeki no Kyojin OP 1', categories: ['animes'] });
@@ -125,6 +130,8 @@ describe('POST /api/suggest', () => {
     assert.deepStrictEqual(body.suggestions[0], {
       answer: "L'Attaque des Titans",
       hint: 'Studio WIT · 2013',
+      fields: { song: 'Guren no Yumiya' },
+      aliases: ['SNK'],
       source: 'IA',
     });
     // Le doublon venu d'AniList est fusionné
@@ -195,6 +202,7 @@ describe('POST /api/suggest', () => {
       { title: 'x'.repeat(301) },
       { title: 'ok', categories: 'animes' },
       { title: 'ok', categories: [42] },
+      { title: 'ok', categories: [], answer: 42 },
     ]) {
       const { status } = await call(suggest, body);
       assert.strictEqual(status, 400, JSON.stringify(body));
@@ -216,14 +224,23 @@ describe('IA : réglage et requête', () => {
         messages: {
           parse: async (p) => {
             params = p;
-            return { stop_reason: 'end_turn', parsed_output: { answer: ' Naruto ', hint: 'Ninja' } };
+            return { stop_reason: 'end_turn', parsed_output: {
+              answer: ' Naruto ', hint: 'Ninja', aliases: ['NRT'], song: 'Haruka Kanata', artist: '', year: 'vers 2003',
+            } };
           },
         },
       },
     };
     const name = createAiNamer({ client });
-    const out = await name({ title: 'Naruto OP 1', categoryNames: ['Animes'], candidates: [], examples: [] });
-    assert.deepStrictEqual(out, { answer: 'Naruto', hint: 'Ninja' });
+    const out = await name({ title: 'Naruto OP 1', answer: 'Naruto', categoryNames: ['Animes'], candidates: [], examples: [] });
+    assert.deepStrictEqual(out, {
+      answer: 'Naruto',
+      hint: 'Ninja',
+      aliases: ['NRT'],
+      // Une année qui n'en est pas une est écartée
+      fields: { song: 'Haruka Kanata', artist: '', year: '' },
+    });
+    assert.match(params.messages[0].content, /Réponse déjà retenue : Naruto/);
     assert.strictEqual(params.model, 'claude-opus-5-5');
     assert.strictEqual(params.fallbacks, 'default');
     assert.deepStrictEqual(params.betas, ['server-side-fallback-2026-07-01']);

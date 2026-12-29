@@ -1,11 +1,12 @@
 /**
  * Aide au nommage des réponses dans l'éditeur.
  *
- * POST /api/suggest { title, categories, ai? } → { query, kind, suggestions, ai }
+ * POST /api/suggest { title, categories, answer?, ai? } → { query, kind, suggestions, ai }
  *   title       le titre de la vidéo YouTube (ou ce que l'éditeur a de mieux)
  *   categories  les identifiants de catégorie de la question
+ *   answer      la réponse déjà retenue : l'IA la garde et complète le reste
  *   ai          false pour se passer de l'IA (vrai par défaut si elle est réglée)
- * `suggestions` : [{ answer, hint?, source }], l'IA d'abord (source « IA »), puis
+ * `suggestions` : [{ answer, hint?, fields?, aliases?, source }], l'IA d'abord (source « IA »), puis
  * les référentiels ; `ai` vaut 'used', 'off' (non réglée ou non demandée) ou
  * 'failed' (erreur de l'API : les référentiels restent).
  * GET /api/suggest/status → { ai: boolean } (l'éditeur l'affiche).
@@ -72,8 +73,11 @@ export function createSuggestHandlers({
   }
 
   /** Les propositions pour un titre ; null si le titre ou les catégories sont invalides. */
-  async function suggestOne({ title, categories = [], ai = true } = {}) {
-    if (typeof title !== 'string' || !title.trim() || title.length > MAX_TITLE || !isCategoryList(categories)) {
+  async function suggestOne({ title, categories = [], answer = '', ai = true } = {}) {
+    if (
+      typeof title !== 'string' || !title.trim() || title.length > MAX_TITLE || !isCategoryList(categories)
+      || typeof answer !== 'string' || answer.length > MAX_TITLE
+    ) {
       return null;
     }
 
@@ -100,7 +104,7 @@ export function createSuggestHandlers({
         } catch {
           // Pas d'exemples : l'IA nomme quand même
         }
-        const named = await namer({ title: title.trim(), categoryNames, candidates, examples });
+        const named = await namer({ title: title.trim(), answer: answer.trim(), categoryNames, candidates, examples });
         if (named) fromAi.push({ ...named, source: 'IA' });
         aiStatus = 'used';
       } catch (error) {

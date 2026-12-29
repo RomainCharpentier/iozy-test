@@ -1,23 +1,47 @@
-import ThemeIcon from '@/components/common/ThemeIcon'
+import ds from '@/styles/shared/DesignSystem.module.scss'
+import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
-import { useState, useEffect, useMemo, useRef } from 'react'
-import { normalizeAnswer } from '@/utils/answerNormalization'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import {
-  ChevronLeft,
-  ChevronRight,
-  Pencil,
+  ArrowRight,
+  CircleDashed,
+  Folder,
   Plus,
+  Scissors,
   Search,
   SearchX,
+  Square,
   Trash2,
-  TriangleAlert,
+  Unlink,
+  WandSparkles,
   X,
 } from 'lucide-react'
-import type { Category, Question, CategoryInfo } from '@/types'
-import { isYouTubeUrl, getYouTubeThumbnailFromUrl, getYouTubeMetadata } from '@/utils/youtube'
-import { formatTimecode, isValidStartTime } from '@/utils/timecode'
+import type { Category, CategoryInfo, Question } from '@/types'
+import EmptyState from '@/components/common/EmptyState'
+import ThemeIcon from '@/components/common/ThemeIcon'
+import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
+import ExtractForm from '@/components/editor/ExtractForm'
+import ExtractPreview from '@/components/editor/ExtractPreview'
+import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
+import { useHasAi } from '@/components/editor/useHasAi'
+import { useUnsavedGuard } from '@/components/editor/useUnsavedGuard'
+import {
+  categoriesOf,
+  draftError,
+  draftOf,
+  fillEmpty,
+  isIncomplete,
+  kindOf,
+  questionOf,
+  rangeLabel,
+  subtitleOf,
+  type ExtractDraft,
+} from '@/components/editor/extractDraft'
+import { normalizeAnswer } from '@/utils/answerNormalization'
+import { extractYouTubeId, getYouTubeMetadata, isYouTubeUrl } from '@/utils/youtube'
+import { themeLookOf } from '@/lib/game/themeLook'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
 import {
@@ -28,216 +52,221 @@ import {
   type LinkIssue,
 } from '@/services/extractService'
 
-// Recherche, thème et page : gardés le temps d'aller modifier un extrait et de revenir
-const FIRST_VIEW = { category: 'all' as Category | 'all', search: '', page: 1 }
+type Filter = 'all' | 'todo' | 'broken'
+
+interface View {
+  category: Category | 'all'
+  search: string
+  filter: Filter
+  selected: string | null
+  /** La saisie en cours : le « Précédent » du navigateur ne la perd pas */
+  draft: ExtractDraft | null
+}
+
+// Gardée le temps d'aller importer ou jouer, et de revenir
+const FIRST_VIEW: View = {
+  category: 'all',
+  search: '',
+  filter: 'all',
+  selected: null,
+  draft: null,
+}
 let lastView = FIRST_VIEW
 export const forgetEditorView = () => {
   lastView = FIRST_VIEW
 }
 
+/** Les lignes montrées d'abord ; la suite arrive en défilant (plus de 1 100 extraits) */
+const ROWS = 60
+
 interface QuestionEditorProps {
   questions: Question[]
+  onOpenCategories?: () => void
 }
 
-export default function QuestionEditor({ questions }: QuestionEditorProps) {
+export default function QuestionEditor({ questions, onOpenCategories }: QuestionEditorProps) {
   const navigate = useNavigate()
-  const location = useLocation()
-
-  const [localQuestions, setLocalQuestions] = useState<Question[]>(questions)
-  const [filterCategory, setFilterCategory] = useState<Category | 'all'>(lastView.category)
-  const [searchQuery, setSearchQuery] = useState<string>(lastView.search)
-  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState<string>(lastView.search)
-  const [questionMetadata, setQuestionMetadata] = useState<
-    Record<string, { title: string; thumbnailUrl: string }>
-  >({})
-  const [currentPage, setCurrentPage] = useState<number>(lastView.page)
-  const questionsPerPage = 20
+  const hasAi = useHasAi()
+  const [bank, setBank] = useState<Question[]>(questions)
   const [categories, setCategories] = useState<CategoryInfo[]>([])
-  // Liens morts ou signalés (A-08), par clé d'extrait : un badge sur la carte, un filtre
   const [linkIssues, setLinkIssues] = useState<Record<string, LinkIssue>>({})
-  const [onlyBroken, setOnlyBroken] = useState(false)
-  const refreshLinkIssues = () => {
-    loadLinkIssues().then(setLinkIssues)
-  }
+
+  const [category, setCategory] = useState(lastView.category)
+  const [search, setSearch] = useState(lastView.search)
+  const [filter, setFilter] = useState(lastView.filter)
+  const [selected, setSelected] = useState(lastView.selected)
+  const [draft, setDraft] = useState(lastView.draft)
+  const [videoTitle, setVideoTitle] = useState<{ key: string; title: string } | null>(null)
+  const [picking, setPicking] = useState(false)
+  const [saving, setSaving] = useState(false)
+  // « Compléter les N avec l'IA » : la fiche se remplit toute seule, la personne enregistre
+  const [completing, setCompleting] = useState(false)
+  const sheetRef = useRef<HTMLElement>(null)
+
   useEffect(() => {
-    refreshLinkIssues()
+    void loadLinkIssues().then(setLinkIssues)
+    void loadCategories().then((cats) => {
+      setCategories(cats)
+      // Le thème retenu a pu être supprimé entre-temps
+      setCategory((kept) => (cats.some((c) => c.id === kept) ? kept : 'all'))
+    })
   }, [])
 
-  // Chaque écriture part question par question (suppression, modification sur la page
-  // d'ajout) : la liste n'écrit jamais la banque entière (A-09), un autre onglet ne
-  // peut plus être écrasé.
-  useEffect(() => {
-    setLocalQuestions(questions)
-  }, [questions])
-
-  useEffect(() => {
-    // Retour de la page d'ajout / de modification : questions importées ou question modifiée
-    if (!location.state?.imported && !location.state?.updated) return
-    if (location.state.updated) toast.success('Question mise à jour')
-    else toast.success(`${location.state.imported} question(s) importée(s)`)
-    // Recharger les questions (déjà enregistrées côté serveur : pas de sauvegarde ici)
-    QuestionService.getAllQuestions()
-      .then((allQuestions) => setLocalQuestions(allQuestions))
-      .then(refreshLinkIssues)
-      .catch(() => toast.error('Erreur lors du rechargement des questions'))
-    // Nettoyer le state
-    navigate(location.pathname, { replace: true, state: {} })
-  }, [location.state, location.pathname, navigate])
-
-  const loadCategoriesList = async () => {
-    const cats = await loadCategories()
-    setCategories(cats)
-    // Le thème retenu a pu être supprimé entre-temps
-    setFilterCategory((kept) => (cats.some((c) => c.id === kept) ? kept : 'all'))
-  }
-
-  useEffect(() => {
-    loadCategoriesList()
-  }, [])
-
-  // Debounce pour la recherche
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearchQuery(searchQuery)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [searchQuery])
-
-  // Réinitialiser la page quand les filtres changent (pas au retour d'une modification)
-  const filterKey = JSON.stringify([filterCategory, debouncedSearchQuery, onlyBroken])
-  const shownFilterRef = useRef(filterKey)
-  useEffect(() => {
-    if (shownFilterRef.current === filterKey) return
-    shownFilterRef.current = filterKey
-    setCurrentPage(1)
-  }, [filterKey])
-
-  useEffect(() => {
-    lastView = {
-      category: filterCategory,
-      search: searchQuery,
-      // « Liens à réparer » ne revient pas : sa page non plus
-      page: onlyBroken ? 1 : currentPage,
-    }
-  }, [filterCategory, searchQuery, currentPage, onlyBroken])
-
-  const filteredQuestions = useMemo(() => {
-    let filtered = localQuestions
-
-    // Les liens à réparer seulement (A-08)
-    if (onlyBroken) filtered = filtered.filter((q) => linkIssues[questionKey(q)])
-
-    // Filtre par catégorie
-    if (filterCategory !== 'all') {
-      filtered = filtered.filter((q) => {
-        const questionCategories = Array.isArray(q.category) ? q.category : [q.category]
-        return questionCategories.includes(filterCategory)
-      })
-    }
-
-    // Filtre par recherche (réponse, URL, catégorie)
-    if (debouncedSearchQuery.trim()) {
-      const query = debouncedSearchQuery.toLowerCase().trim()
-      // « pokemon » trouve « Pokémon »
-      const plainQuery = normalizeAnswer(query)
-      filtered = filtered.filter((q) => {
-        const answerMatch =
-          q.answer.toLowerCase().includes(query) ||
-          (plainQuery !== '' && normalizeAnswer(q.answer).includes(plainQuery))
-        const urlMatch = q.mediaUrl.toLowerCase().includes(query)
-        const hintMatch = q.hint?.toLowerCase().includes(query)
-        const categoryMatch = (() => {
-          const questionCategories = Array.isArray(q.category) ? q.category : [q.category]
-          return questionCategories.some((cat) => {
-            const catInfo = categories.find((c) => c.id === cat)
-            return catInfo?.name.toLowerCase().includes(query) || cat.toLowerCase().includes(query)
-          })
-        })()
-        return answerMatch || urlMatch || hintMatch || categoryMatch
-      })
-    }
-
-    return filtered
-  }, [localQuestions, filterCategory, debouncedSearchQuery, categories, onlyBroken, linkIssues])
-
-  // Calculer le nombre total de pages
-  const totalPages = Math.ceil(filteredQuestions.length / questionsPerPage)
-  // Le dernier extrait de la dernière page supprimé : la page d'avant, pas une page vide
-  const page = Math.min(currentPage, Math.max(1, totalPages))
-  const pageQuestions = useMemo(
-    () => filteredQuestions.slice((page - 1) * questionsPerPage, page * questionsPerPage),
-    [filteredQuestions, page]
+  const inTheme = useMemo(
+    () => (category === 'all' ? bank : bank.filter((q) => categoriesOf(q).includes(category))),
+    [bank, category]
+  )
+  const todo = useMemo(
+    () => new Set(inTheme.filter((q) => isIncomplete(q, categories)).map(questionKey)),
+    [inTheme, categories]
+  )
+  const brokenCount = useMemo(
+    () => inTheme.filter((q) => linkIssues[questionKey(q)]).length,
+    [inTheme, linkIssues]
   )
 
-  // Charger les métadonnées YouTube pour les questions affichées
+  const list = useMemo(() => {
+    const query = search.toLowerCase().trim()
+    // « pokemon » trouve « Pokémon »
+    const plain = normalizeAnswer(query)
+    return inTheme.filter((q) => {
+      if (filter === 'todo' && !todo.has(questionKey(q))) return false
+      if (filter === 'broken' && !linkIssues[questionKey(q)]) return false
+      if (!query) return true
+      const names = categoriesOf(q).map((id) => categories.find((c) => c.id === id)?.name ?? id)
+      const texts = [
+        q.answer,
+        q.hint ?? '',
+        ...(q.aliases ?? []),
+        ...Object.values(q.fields ?? {}),
+        ...names,
+      ]
+      return (
+        q.mediaUrl.toLowerCase().includes(query) ||
+        texts.some(
+          (text) =>
+            text.toLowerCase().includes(query) ||
+            (plain !== '' && normalizeAnswer(text).includes(plain))
+        )
+      )
+    })
+  }, [inTheme, todo, linkIssues, filter, search, categories])
+
+  const question = bank.find((q) => questionKey(q) === selected) ?? null
+  const base = useMemo(() => question && draftOf(question), [question])
+  const shown = draft ?? base
+  const dirty = !!draft && JSON.stringify(draft) !== JSON.stringify(base)
+
+  // Toujours une fiche ouverte : la première de la liste à défaut
+  const firstKey = list[0] ? questionKey(list[0]) : null
   useEffect(() => {
-    const loadMetadata = async () => {
-      const questionsToLoad = pageQuestions
-        .filter((q) => isYouTubeUrl(q.mediaUrl) && !questionMetadata[q.mediaUrl])
-        .slice(0, 10) // Limiter à 10 requêtes simultanées pour éviter la surcharge
+    if (question || !firstKey) return
+    setSelected(firstKey)
+    setDraft(null)
+  }, [question, firstKey])
 
-      if (questionsToLoad.length === 0) return
+  useEffect(() => {
+    lastView = { category, search, filter, selected, draft: dirty ? draft : null }
+  }, [category, search, filter, selected, draft, dirty])
 
-      const metadataPromises = questionsToLoad.map(async (q) => {
-        try {
-          const metadata = await getYouTubeMetadata(q.mediaUrl, true)
-          if (metadata) {
-            return { url: q.mediaUrl, metadata }
-          }
-        } catch (error) {
-          console.error('Error loading metadata for', q.mediaUrl, error)
-        }
-        return null
+  // Le titre de la vidéo : la base des propositions
+  const mediaUrl = question?.mediaUrl
+  useEffect(() => {
+    if (!mediaUrl || !selected || !isYouTubeUrl(mediaUrl)) return
+    let cancelled = false
+    void getYouTubeMetadata(mediaUrl)
+      .catch(() => null)
+      .then((metadata) => {
+        if (!cancelled) setVideoTitle({ key: selected, title: metadata?.title ?? '' })
       })
-
-      const results = await Promise.all(metadataPromises)
-      const newMetadata: Record<string, { title: string; thumbnailUrl: string }> = {}
-      results.forEach((result) => {
-        if (result) {
-          newMetadata[result.url] = {
-            title: result.metadata.title,
-            thumbnailUrl: result.metadata.thumbnailUrl,
-          }
-        }
-      })
-
-      if (Object.keys(newMetadata).length > 0) {
-        setQuestionMetadata((prev) => ({ ...prev, ...newMetadata }))
-      }
+    return () => {
+      cancelled = true
     }
+  }, [mediaUrl, selected])
 
-    loadMetadata()
-  }, [pageQuestions, questionMetadata])
+  const { guard, dialog } = useUnsavedGuard(dirty, () => {
+    setDraft(null)
+    lastView = { ...lastView, draft: null }
+  })
 
-  // La modification se fait sur la même page que l'ajout (VideoImportPage, mode `edit`)
-  const handleEdit = (index: number) => {
-    const question = filteredQuestions[index]
-    if (!question) {
-      toast.error('Question introuvable')
-      return
+  const open = (key: string | null) => {
+    setSelected(key)
+    setDraft(null)
+    // Sur petit écran, la fiche est sous la liste
+    if (window.matchMedia?.('(max-width: 899px)').matches) {
+      sheetRef.current?.scrollIntoView({ block: 'start' })
     }
-    navigate(`/editeur/importer?edit=${encodeURIComponent(question.id || question.mediaUrl)}`)
   }
 
-  const handleDelete = async (index: number) => {
-    const question = filteredQuestions[index]
-    if (!question) {
-      toast.error('Question introuvable')
-      return
-    }
+  // Stable : la liste ne se redessine pas à chaque frappe dans la fiche
+  const openRowRef = useRef<(key: string) => void>(() => {})
+  openRowRef.current = (key) => key !== selected && guard(() => open(key))
+  const openRow = useCallback((key: string) => openRowRef.current(key), [])
 
+  const nextKey = () => {
+    const at = list.findIndex((q) => questionKey(q) === selected)
+    const next = list[at + 1]
+    return next ? questionKey(next) : null
+  }
+
+  const save = async (thenNext: boolean) => {
+    if (!question || !shown || saving) return
+    const next = nextKey()
+    if (dirty) {
+      const error = draftError(shown)
+      if (error) {
+        toast.error(error)
+        return
+      }
+      setSaving(true)
+      try {
+        const key = questionKey(question)
+        const saved = await QuestionService.updateQuestion(
+          key,
+          questionOf(shown, categories, question)
+        )
+        setBank((all) => all.map((q) => (questionKey(q) === key ? saved : q)))
+        setDraft(null)
+        toast.success(`« ${saved.answer} » est enregistré.`)
+      } catch (error) {
+        // Modifié ailleurs depuis l'ouverture : on ne l'écrase pas (A-09), la saisie reste là
+        if (QuestionService.isConflict(error)) {
+          toast.error('Cet extrait a été modifié ailleurs entre-temps.', {
+            description:
+              'Rien n’a été écrasé. Recharge pour partir de la dernière version (copie ta saisie avant).',
+            duration: 20000,
+            action: { label: 'Recharger', onClick: () => window.location.reload() },
+          })
+        } else {
+          toast.error(errorText(error))
+        }
+        return
+      } finally {
+        setSaving(false)
+      }
+    }
+    if (!thenNext) return
+    if (next) open(next)
+    else setCompleting(false)
+  }
+
+  const remove = async () => {
+    if (!question) return
     // Sans « Êtes-vous sûr ? » : l'extrait part à la corbeille, « Annuler » le remet (A-09)
     const key = questionKey(question)
+    const next = nextKey()
     try {
       await QuestionService.deleteQuestion(key)
-      setLocalQuestions((list) => list.filter((q) => questionKey(q) !== key))
+      setBank((all) => all.filter((q) => questionKey(q) !== key))
+      setSelected(next)
+      setDraft(null)
       toast(`« ${question.answer} » est dans la corbeille (30 jours).`, {
         action: {
           label: 'Annuler',
           onClick: async () => {
             try {
               const restored = await restoreFromTrash(key)
-              setLocalQuestions((list) => [...list, restored])
+              setBank((all) => [...all, restored])
               toast.success(`« ${question.answer} » est revenu.`)
             } catch {
               toast.error('Impossible de le remettre : il a peut-être déjà été restauré.')
@@ -246,290 +275,329 @@ export default function QuestionEditor({ questions }: QuestionEditorProps) {
         },
       })
     } catch (error) {
-      console.error('Erreur lors de la suppression:', error)
-      const errorMessage =
-        error instanceof Error
-          ? error.message.includes('Failed to fetch')
-            ? 'Erreur de connexion au serveur. Vérifie ta connexion internet.'
-            : error.message
-          : 'Erreur inconnue lors de la suppression'
-      toast.error(`Erreur lors de la suppression: ${errorMessage}`)
+      toast.error(errorText(error))
     }
   }
 
-  const getCategoryLabel = (category: Category | Category[]) => {
-    const categoriesArray = Array.isArray(category) ? category : [category]
-    return categoriesArray
-      .map((cat) => {
-        const catInfo = categories.find((c) => c.id === cat)
-        return catInfo ? catInfo.name : cat
-      })
-      .join(', ')
+  const startCompleting = () => {
+    const first = inTheme.find((q) => todo.has(questionKey(q)))
+    if (!first) return
+    setSearch('')
+    setFilter('todo')
+    setCompleting(true)
+    open(questionKey(first))
   }
 
-  // Statistiques par catégorie
-  const categoryStats = useMemo(() => {
-    const stats: Record<string, number> = {}
-    categories.forEach((cat) => {
-      stats[cat.id] = localQuestions.filter((q) => {
-        const questionCategories = Array.isArray(q.category) ? q.category : [q.category]
-        return questionCategories.includes(cat.id)
-      }).length
+  const change = (patch: Partial<ExtractDraft>) =>
+    setDraft((current) => {
+      const from = current ?? base
+      return from && { ...from, ...patch }
     })
-    return stats
-  }, [localQuestions, categories])
 
-  // Les extraits de la liste dont le lien est mort ou signalé
-  const brokenCount = useMemo(
-    () => localQuestions.filter((q) => linkIssues[questionKey(q)]).length,
-    [localQuestions, linkIssues]
-  )
-  // Plus rien à réparer : le filtre s'éteint de lui-même
-  useEffect(() => {
-    if (brokenCount === 0) setOnlyBroken(false)
-  }, [brokenCount])
+  const issue = question ? linkIssues[questionKey(question)] : undefined
+  const videoId = question ? extractYouTubeId(question.mediaUrl) : null
+  const title = videoTitle?.key === selected ? videoTitle.title || question?.answer || '' : ''
+
+  const filters: { id: Filter; label: string; count: number; Icon?: typeof Unlink }[] = [
+    { id: 'all', label: 'Tout', count: inTheme.length },
+    { id: 'todo', label: 'À compléter', count: todo.size, Icon: CircleDashed },
+    { id: 'broken', label: 'Liens à réparer', count: brokenCount, Icon: Unlink },
+  ]
 
   return (
     <>
-      <div className={styles.editorPanel}>
-        <div className={styles.panelHeader}>
-          <div className={styles.titleRow}>
-            <h1>Questions</h1>
-            <button className={styles.addButton} onClick={() => navigate('/editeur/importer')}>
-              <Plus size={18} aria-hidden="true" />
-              Importer une vidéo
-            </button>
-          </div>
-          {/* Le filtre par catégorie : une pastille par catégorie non vide, avec son nombre de
-              questions ; cliquer la pastille active revient à « Toutes ». */}
-          <div className={styles.editorStats} role="group" aria-label="Filtrer par catégorie">
+      {dialog}
+      {picking && question && shown && videoId && (
+        <ExtractRangePicker
+          videoId={videoId}
+          title={shown.answer}
+          subtitle={subtitleOf(shown)}
+          range={shown}
+          onCancel={() => setPicking(false)}
+          onKeep={(range) => {
+            change(range)
+            setPicking(false)
+          }}
+        />
+      )}
+      <div className={`${editor.screen} ${styles.layout}`} hidden={picking}>
+        <section className={`${editor.panel} ${styles.list}`} aria-label="Extraits">
+          <div className={styles.listHeader}>
+            <h1 className={editor.title}>Extraits</h1>
             <button
               type="button"
-              className={`${styles.statItem} ${filterCategory === 'all' ? styles.statItemActive : ''}`}
-              aria-pressed={filterCategory === 'all'}
-              onClick={() => setFilterCategory('all')}
+              className={editor.iconButton}
+              onClick={() => guard(() => onOpenCategories?.())}
+              aria-label="Gérer les thèmes"
+              title="Gérer les thèmes"
             >
-              <span className={styles.statCategoryName}>Toutes</span>
-              <span className={styles.statValue}>{localQuestions.length}</span>
+              <Folder size={20} aria-hidden="true" />
             </button>
-            {categories.map((cat) => {
-              const count = categoryStats[cat.id] || 0
-              const active = filterCategory === cat.id
-              // Une catégorie vidée pendant qu'elle filtre reste affichée pour pouvoir en sortir
-              if (count === 0 && !active) return null
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  className={`${styles.statItem} ${active ? styles.statItemActive : ''}`}
-                  aria-pressed={active}
-                  onClick={() => setFilterCategory(active ? 'all' : cat.id)}
-                >
-                  <ThemeIcon categoryId={cat.id} />
-                  <span className={styles.statCategoryName}>{cat.name}</span>
-                  <span className={styles.statValue}>{count}</span>
-                </button>
-              )
-            })}
-            {brokenCount > 0 && (
-              <button
-                type="button"
-                className={`${styles.statItem} ${styles.statItemWarn} ${onlyBroken ? styles.statItemActive : ''}`}
-                aria-pressed={onlyBroken}
-                onClick={() => setOnlyBroken((v) => !v)}
-              >
-                <TriangleAlert size={15} aria-hidden="true" />
-                <span className={styles.statCategoryName}>Liens à réparer</span>
-                <span className={styles.statValue}>{brokenCount}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              className={`${ds.btn} ${ds.btnSecondary} ${styles.import}`}
+              onClick={() => guard(() => navigate('/editeur/importer'))}
+            >
+              <Plus size={18} aria-hidden="true" />
+              Importer
+            </button>
           </div>
-        </div>
 
-        <div className={styles.editorFilters}>
-          <label className={styles.searchLabel}>
-            <Search size={18} aria-hidden="true" className={styles.searchIcon} />
-            <span className="iozy-sr-only">Rechercher</span>
+          <div className={styles.search}>
+            <Search size={18} aria-hidden="true" />
             <input
               type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Rechercher par réponse, URL, indice ou catégorie..."
-              className={styles.searchInput}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Chercher"
+              aria-label="Chercher un extrait"
             />
-            {searchQuery && (
-              <button
-                type="button"
-                className={styles.searchClear}
-                onClick={() => setSearchQuery('')}
-                title="Effacer la recherche"
-                aria-label="Effacer la recherche"
-              >
+            {search && (
+              <button type="button" onClick={() => setSearch('')} aria-label="Effacer la recherche">
                 <X size={16} aria-hidden="true" />
               </button>
             )}
-          </label>
-          <div className={styles.questionCount}>
-            {filteredQuestions.length} question{filteredQuestions.length > 1 ? 's' : ''}
-            {(debouncedSearchQuery || filterCategory !== 'all' || onlyBroken) && (
-              <span className={styles.searchResultsInfo}>
-                {' '}
-                sur {localQuestions.length} total{localQuestions.length > 1 ? 'es' : 'e'}
-              </span>
+          </div>
+
+          <select
+            className={styles.theme}
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Thème"
+          >
+            <option value="all">Tous les thèmes</option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.name}
+              </option>
+            ))}
+          </select>
+
+          <div className={styles.filters} role="group" aria-label="Filtrer">
+            {filters.map(({ id, label, count, Icon }) =>
+              // Plus rien à réparer : la pastille part, sauf si c'est elle qui filtre
+              id === 'broken' && count === 0 && filter !== id ? null : (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={filter === id}
+                  data-filter={id}
+                  title={id === 'broken' ? label : undefined}
+                  onClick={() => setFilter(id)}
+                >
+                  {Icon && <Icon size={17} aria-hidden="true" />}
+                  <span className={id === 'broken' ? 'iozy-sr-only' : undefined}>{label}</span>{' '}
+                  <small>{count}</small>
+                </button>
+              )
             )}
           </div>
-        </div>
 
-        <div className={styles.panelContent}>
-          <div className={styles.panelSection}>
-            {filteredQuestions.length === 0 ? (
-              <div className={styles.noQuestionsMessage}>
-                <SearchX size={40} aria-hidden="true" className={styles.noQuestionsIcon} />
-                <p>Aucune question trouvée</p>
-                {debouncedSearchQuery && (
-                  <p className={styles.noQuestionsHint}>
-                    Essaie une autre recherche ou un autre filtre.
-                  </p>
-                )}
-              </div>
-            ) : (
-              <>
-                <div className={styles.questionsGrid}>
-                  {pageQuestions.map((question) => {
-                    const questionId = question.id || question.mediaUrl
-                    // Trouver l'index réel dans filteredQuestions pour handleEdit/handleDelete
-                    const realIndex = filteredQuestions.findIndex(
-                      (q) => questionKey(q) === questionKey(question)
-                    )
-                    const metadata = questionMetadata[question.mediaUrl]
-                    const thumbnailUrl =
-                      metadata?.thumbnailUrl ||
-                      (question.type === 'video' && isYouTubeUrl(question.mediaUrl)
-                        ? getYouTubeThumbnailFromUrl(question.mediaUrl)
-                        : null)
-                    const videoTitle = metadata?.title
-                    const linkIssue = linkIssues[questionKey(question)]
+          {list.length === 0 ? (
+            <EmptyState plain icon={SearchX} title="Aucun extrait" />
+          ) : (
+            <Rows list={list} selected={selected} linkIssues={linkIssues} onOpen={openRow} />
+          )}
 
-                    return (
-                      <div key={questionId} className={styles.questionCardEditor}>
-                        <div className={styles.questionCardHeader}>
-                          <span className={styles.questionCategory}>
-                            {getCategoryLabel(question.category)}
-                          </span>
-                          {linkIssue && (
-                            <span
-                              className={`${styles.linkBadge} ${linkIssue.status === 'dead' ? styles.linkBadgeDead : styles.linkBadgeReported}`}
-                              title={describeLinkIssue(linkIssue).detail}
-                              data-testid={`link-issue-${questionId}`}
-                            >
-                              <TriangleAlert size={13} aria-hidden="true" />
-                              {describeLinkIssue(linkIssue).label}
-                              <span className="iozy-sr-only">
-                                {' : '}
-                                {describeLinkIssue(linkIssue).detail}
-                              </span>
-                            </span>
-                          )}
-                        </div>
-                        <div className={styles.questionCardBody}>
-                          <div className={styles.questionMedia}>
-                            {thumbnailUrl && (
-                              <div className={styles.youtubeThumbnailWrapper}>
-                                <img
-                                  src={thumbnailUrl}
-                                  alt={videoTitle || 'YouTube thumbnail'}
-                                  className={styles.youtubeThumbnailSmall}
-                                  title={videoTitle || undefined}
-                                  onError={(e) => {
-                                    e.currentTarget.style.display = 'none'
-                                  }}
-                                />
-                                {videoTitle && (
-                                  <div className={styles.youtubeTitleOverlay}>
-                                    <span className={styles.youtubeTitleText}>{videoTitle}</span>
-                                  </div>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                          <div className={styles.questionInfoCompact}>
-                            <div className={styles.questionAnswerCompact}>
-                              <strong>{question.answer}</strong>
-                            </div>
-                            {videoTitle && videoTitle !== question.answer && (
-                              <div className={styles.questionVideoTitle}>{videoTitle}</div>
-                            )}
-                            {question.hint && (
-                              <div className={styles.questionHintCompact}>{question.hint}</div>
-                            )}
-                            {isValidStartTime(question.startTime) && question.startTime > 0 && (
-                              <div className={styles.questionHintCompact}>
-                                Début : {formatTimecode(question.startTime)}
-                              </div>
-                            )}
-                            {isValidStartTime(question.endTime) && (
-                              <div className={styles.questionHintCompact}>
-                                Fin : {formatTimecode(question.endTime)}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                        <div className={styles.questionCardActions}>
-                          <button
-                            className={styles.editButtonSmall}
-                            onClick={() => handleEdit(realIndex)}
-                            title="Modifier"
-                            aria-label={`Modifier « ${question.answer} »`}
-                          >
-                            <Pencil size={16} aria-hidden="true" />
-                          </button>
-                          <button
-                            className={styles.deleteButtonSmall}
-                            onClick={() => handleDelete(realIndex)}
-                            title="Supprimer"
-                            aria-label={`Supprimer « ${question.answer} »`}
-                          >
-                            <Trash2 size={16} aria-hidden="true" />
-                          </button>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
+          {completing ? (
+            <button
+              type="button"
+              className={`${ds.btn} ${ds.btnSecondary}`}
+              onClick={() => setCompleting(false)}
+            >
+              <Square size={16} fill="currentColor" aria-hidden="true" />
+              Arrêter
+            </button>
+          ) : (
+            hasAi &&
+            todo.size > 0 && (
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnSecondary}`}
+                onClick={() => guard(startCompleting)}
+              >
+                <WandSparkles size={18} aria-hidden="true" />
+                Compléter {todo.size > 1 ? `les ${todo.size}` : 'le dernier'} avec l’IA
+              </button>
+            )
+          )}
+        </section>
 
-                {/* Pagination */}
-                {totalPages > 1 && (
-                  <div
-                    className={styles.pagination}
-                    role="navigation"
-                    aria-label="Pagination des questions"
+        {question && shown && (
+          <section
+            ref={sheetRef}
+            className={`${editor.panel} ${styles.sheet}`}
+            aria-label={`Extrait « ${question.answer} »`}
+          >
+            <div className={styles.scroll}>
+              <div className={styles.head}>
+                <ExtractPreview key={selected} videoId={videoId} draft={shown} />
+                <div className={styles.headText}>
+                  <h2>{shown.answer || 'Sans réponse'}</h2>
+                  <p>{subtitleOf(shown)}</p>
+                  <AnswerSuggestions
+                    key={selected}
+                    title={title}
+                    categories={shown.categories}
+                    answer={shown.answer}
+                    auto={completing && todo.has(questionKey(question))}
+                    onFill={(suggestion) =>
+                      setDraft((current) => {
+                        const from = current ?? draftOf(question)
+                        return fillEmpty(from, suggestion, kindOf(from.categories, categories))
+                      })
+                    }
+                    onPick={(suggestion) =>
+                      setDraft((current) => {
+                        const from = current ?? draftOf(question)
+                        return fillEmpty(
+                          { ...from, answer: suggestion.answer, hint: suggestion.hint ?? '' },
+                          suggestion,
+                          kindOf(from.categories, categories)
+                        )
+                      })
+                    }
                   >
-                    <button
-                      className={styles.paginationButton}
-                      onClick={() => setCurrentPage(Math.max(1, page - 1))}
-                      disabled={page === 1}
-                    >
-                      <ChevronLeft size={16} aria-hidden="true" />
-                      Précédent
-                    </button>
-                    <span className={styles.paginationInfo} aria-current="page">
-                      Page {page} sur {totalPages}
-                    </span>
-                    <button
-                      className={styles.paginationButton}
-                      onClick={() => setCurrentPage(Math.min(totalPages, page + 1))}
-                      disabled={page === totalPages}
-                    >
-                      Suivant
-                      <ChevronRight size={16} aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        </div>
+                    {videoId && (
+                      <button
+                        type="button"
+                        className={`${ds.btn} ${ds.btnSecondary}`}
+                        onClick={() => setPicking(true)}
+                        aria-label={`Choisir l’extrait : ${rangeLabel(shown)}`}
+                      >
+                        <Scissors size={18} aria-hidden="true" />
+                        {rangeLabel(shown)}
+                      </button>
+                    )}
+                  </AnswerSuggestions>
+                </div>
+              </div>
+
+              {issue && (
+                <p className={styles.youtubeErrorMessage}>
+                  <Unlink size={18} aria-hidden="true" />
+                  <span>
+                    <b>{describeLinkIssue(issue).label}</b> {describeLinkIssue(issue).detail}
+                  </span>
+                </p>
+              )}
+
+              <ExtractForm
+                key={selected}
+                draft={shown}
+                onChange={change}
+                categories={categories}
+                bank={bank}
+              />
+            </div>
+
+            <div className={styles.actions}>
+              <button
+                type="button"
+                className={styles.delete}
+                onClick={() => guard(() => void remove())}
+              >
+                <Trash2 size={18} aria-hidden="true" />
+                Supprimer
+              </button>
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnSecondary}`}
+                onClick={() => void save(false)}
+                disabled={saving}
+              >
+                Enregistrer
+              </button>
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnPrimary} ${ds.btnLarge}`}
+                onClick={() => void save(true)}
+                disabled={saving}
+              >
+                <ArrowRight size={20} aria-hidden="true" />
+                Enregistrer et suivant
+              </button>
+            </div>
+          </section>
+        )}
       </div>
     </>
   )
 }
+
+function errorText(error: unknown): string {
+  if (!(error instanceof Error)) return 'Erreur inconnue.'
+  return error.message.includes('Failed to fetch')
+    ? 'Erreur de connexion au serveur. Vérifie ta connexion internet.'
+    : error.message
+}
+
+interface RowsProps {
+  list: Question[]
+  selected: string | null
+  linkIssues: Record<string, LinkIssue>
+  onOpen: (key: string) => void
+}
+
+/** Les extraits de la liste. La saisie dans la fiche ne la redessine pas. */
+const Rows = memo(function Rows({ list, selected, linkIssues, onOpen }: RowsProps) {
+  const [limit, setLimit] = useState(ROWS)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const at = list.findIndex((q) => questionKey(q) === selected)
+  const count = Math.max(limit, at + 10)
+
+  useEffect(() => {
+    rootRef.current?.querySelector('[aria-current]')?.scrollIntoView?.({ block: 'nearest' })
+  }, [selected, list])
+
+  return (
+    <div
+      ref={rootRef}
+      className={styles.rows}
+      data-testid="extract-list"
+      onScroll={(e) => {
+        const { scrollTop, clientHeight, scrollHeight } = e.currentTarget
+        if (count < list.length && scrollTop + clientHeight > scrollHeight - 800) {
+          setLimit(count + ROWS)
+        }
+      }}
+    >
+      {list.slice(0, count).map((q) => {
+        const key = questionKey(q)
+        const theme = categoriesOf(q)[0]
+        const issue = linkIssues[key]
+        return (
+          <button
+            key={key}
+            type="button"
+            className={styles.rowButton}
+            aria-current={key === selected || undefined}
+            onClick={() => onOpen(key)}
+          >
+            <span
+              className={styles.rowIcon}
+              style={{ '--tone': themeLookOf(theme).tone } as CSSProperties}
+            >
+              <ThemeIcon categoryId={theme} size={18} />
+            </span>
+            <span className={styles.rowText}>
+              <b>{q.answer}</b>
+              <small>{subtitleOf(q)}</small>
+            </span>
+            {issue && (
+              <span
+                className={styles.rowIssue}
+                data-status={issue.status}
+                title={describeLinkIssue(issue).label}
+                data-testid={`link-issue-${key}`}
+              >
+                <Unlink size={16} aria-hidden="true" />
+                <span className="iozy-sr-only">{describeLinkIssue(issue).label}</span>
+              </span>
+            )}
+          </button>
+        )
+      })}
+    </div>
+  )
+})
