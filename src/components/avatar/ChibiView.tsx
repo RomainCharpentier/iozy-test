@@ -79,7 +79,7 @@ export default function ChibiView({
     const canvas = canvasRef.current
     const frame = frameRef.current
     if (!canvas || !frame || !baked) return
-    const { image, framing } = baked
+    const { image, shine, framing } = baked
     const [sx, sy, sw, sh] = (crop === 'bust' && framing.head
       ? bustOf(framing.head)
       : framing[crop]) ?? [0, 0, image.width, image.height]
@@ -95,12 +95,21 @@ export default function ChibiView({
       drawn = `${w}x${h}`
       canvas.width = w
       canvas.height = h
-      const ctx = canvas.getContext('2d')!
-      ctx.imageSmoothingQuality = 'high'
-      const k = w / sw
-      ctx.drawImage(image, -sx * k, -sy * k, image.width * k, image.height * k)
-      // Le reflet d'un fini or ou platine ne passe que sur la silhouette : l'image dessinée le masque
-      if (sheenRef.current) sheenRef.current.style.maskImage = `url(${canvas.toDataURL()})`
+      const paint = (target: HTMLCanvasElement, source: ImageBitmap) => {
+        const ctx = target.getContext('2d')!
+        ctx.imageSmoothingQuality = 'high'
+        const k = w / sw
+        ctx.drawImage(source, -sx * k, -sy * k, source.width * k, source.height * k)
+      }
+      paint(canvas, image)
+      // Le reflet d'un fini or ou platine ne passe que sur ses parties colorées (`shineOf`)
+      if (sheenRef.current && shine) {
+        const mask = document.createElement('canvas')
+        mask.width = w
+        mask.height = h
+        paint(mask, shine)
+        sheenRef.current.style.maskImage = `url(${mask.toDataURL()})`
+      }
     }
     draw()
     if (typeof ResizeObserver === 'undefined') return // jsdom

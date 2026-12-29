@@ -105,14 +105,48 @@ export async function bakeAvatar(look: AvatarLook, pose: Pose) {
     p.catch(() => baked.delete(key))
     baked.set(key, p)
   }
+  const shiny = finish === 'gold' || finish === 'platinum'
   return {
     image: await p,
+    shine: shiny ? await shineOf(m, outfit.id, drawn, outfit.frames[drawn]!, zones) : null,
     framing: outfit.framing ?? m.rendering.framing,
     // le fini et ses couleurs : la lueur prend la dominante, le reflet la lumière
     finish,
     glow: colors.dominant ?? null,
     light: colors.light ?? null,
   }
+}
+
+const shines = new Map<string, Promise<ImageBitmap>>()
+/** Où passe le reflet d'un fini or ou platine : la dominante et l'accent, jamais le visage ni l'encre */
+function shineOf(
+  m: AvatarManifest,
+  outfit: string,
+  pose: Pose,
+  frame: { base: string; zones: string[] },
+  zoneSpecs: AvatarManifest['zones']
+) {
+  const key = `${m.id}@${m.version}/${outfit}/${pose}`
+  let p = shines.get(key)
+  if (!p) {
+    p = Promise.all([frame.base, ...frame.zones].map((f) => loadPixels(frameUrl(m.id, f)))).then(
+      ([base, ...masks]) => {
+        const out = new ImageData(base.width, base.height)
+        for (const id of ['dominant', 'accent']) {
+          if (!zoneSpecs[id]) continue
+          const { texture, channel } = parseMap(zoneSpecs[id].map)
+          const mask = masks[texture]?.data
+          if (!mask) continue
+          for (let i = 0; i < out.data.length; i += 4)
+            out.data[i + 3] += (mask[i + channel] * base.data[i + 3]) / 255
+        }
+        return createImageBitmap(out)
+      }
+    )
+    p.catch(() => shines.delete(key))
+    shines.set(key, p)
+  }
+  return p
 }
 
 async function bake(
