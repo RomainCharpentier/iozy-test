@@ -1,72 +1,59 @@
 import styles from '@/pages/ProfilePage/ui/PlayerCard.module.scss'
-import { Eye, Trophy } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import ChibiEffect from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
-import { chibiOf, stageOf } from '@/lib/avatar/player'
+import { chibiOf, wideStageOf } from '@/lib/avatar/player'
 import type { PlayerLook } from '@/lib/game/types'
 import type { AccountProgress } from '@/services/accountService'
 
 interface PlayerCardProps {
   name: string
-  /** Fond, cadre, effet, titre et chibi : ce que la carte montre (un essai compris) */
-  look: Pick<PlayerLook, 'bg' | 'frame' | 'chibi'> & {
-    effect?: string
-    title?: string | null
-  }
+  /** Fond, effet, titre (son libellé) et chibi portés */
+  look: Pick<PlayerLook, 'bg' | 'chibi'> & { effect?: string; title?: string | null }
   /** Avec un compte : le niveau, dans son anneau d'XP */
   progress?: AccountProgress | null
   /** Les boutons posés en haut de la carte (Paquets, Personnaliser) */
   actions?: ReactNode
-  /** Une pièce à l'essai : son nom sur la carte, et de quoi la porter ou revenir */
-  trial?: { label: string; actions: ReactNode } | null
+  /** Sur une soirée : ce qu'il y a fait, à la place du titre et du niveau */
+  result?: { label: string; points: string } | null
 }
 
 /**
- * La carte du joueur (profil-simple, 2026-12-13) : le décor porté en grand, le chibi en pied
- * posé sur sa ligne de sol, et en bas le nom, le titre et le niveau dans l'anneau d'XP.
- * Une pièce essayée dans l'inventaire s'y voit avant d'être portée.
+ * La carte du joueur, la même à gauche du Profil, de ses soirées et des Réglages : debout sur
+ * son décor, en bas le nom, le titre et le niveau. Toujours sombre : c'est un décor.
  */
-export default function PlayerCard({ name, look, progress, actions, trial }: PlayerCardProps) {
-  const scene = stageOf(look.bg)
-  const chibi = chibiOf(look)
-  // Un petit saut à chaque pièce portée ou essayée ; immobile au repos
+export default function PlayerCard({ name, look, progress, actions, result }: PlayerCardProps) {
+  const line = result ? result.label : look.title
   return (
-    <aside className={styles.card} aria-labelledby="profile-name">
-      <div className={styles.scene}>
-        <div
-          className={styles.world}
-          style={{ backgroundImage: `url(${scene})` }}
-          aria-hidden="true"
-        >
-          <div className={styles.figure}>
-            <ChibiEffect effect={look.effect} />
-            <ChibiView look={chibi} motion={null} label="" className={styles.figureChibi} />
-          </div>
-        </div>
-        {actions && <div className={styles.actions}>{actions}</div>}
-        {trial && (
-          <span className={styles.trialBadge} role="status">
-            <Eye size={14} aria-hidden="true" />
-            Essai : {trial.label}
-          </span>
-        )}
-        <div className={styles.plate}>
-          <div className={styles.who}>
-            <h1 id="profile-name" className={styles.name}>
-              {name}
-            </h1>
-            {look.title && (
-              <p className={styles.title}>
-                <Trophy size={14} aria-hidden="true" />
-                {look.title}
-              </p>
-            )}
-          </div>
-          {progress && <LevelRing progress={progress} />}
+    <aside className={styles.card} aria-labelledby="profile-name" data-theme="dark">
+      <div
+        className={styles.world}
+        style={{ backgroundImage: `url(${wideStageOf(look.bg)})` }}
+        aria-hidden="true"
+      >
+        <div className={styles.figure}>
+          <ChibiEffect effect={look.effect} />
+          <ChibiView look={chibiOf(look)} pose="happy" label="" className={styles.chibi} />
         </div>
       </div>
-      {trial && <div className={styles.trialActions}>{trial.actions}</div>}
+      {actions && <div className={styles.actions}>{actions}</div>}
+      <div className={styles.plate}>
+        <div className={styles.who}>
+          <h1
+            id="profile-name"
+            className={styles.name}
+            style={{ '--letters': name.length } as CSSProperties}
+          >
+            {name}
+          </h1>
+          {line && <p className={styles.line}>{line}</p>}
+        </div>
+        {result ? (
+          <strong className={styles.points}>{result.points}</strong>
+        ) : (
+          progress && <LevelRing progress={progress} />
+        )}
+      </div>
     </aside>
   )
 }
@@ -100,7 +87,7 @@ function LevelRing({ progress }: { progress: AccountProgress }) {
         />
       </svg>
       <b aria-hidden="true">
-        <small>Niv.</small>
+        <small>niv.</small>
         {progress.level}
       </b>
     </div>

@@ -1,22 +1,22 @@
 import { setMediaVolume, useMediaVolume } from '@/hooks/useMediaVolume'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/pages/SettingsPage/SettingsMenu.module.scss'
-import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { LogOut, RotateCcw, UserX, Volume2 } from 'lucide-react'
+import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
+import { useState, type CSSProperties } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowLeft, CircleUserRound, LogOut, Play, RotateCcw, UserX, Volume2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { settingsService, UserSettings } from '@/services/settingsService'
 import { soundManager } from '@/utils/sounds'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import BackLink from '@/components/common/BackLink'
-import SectionHeader from '@/components/common/SectionHeader'
 import { destinationLabelFor } from '@/components/layout/navItems'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
+import MyCard from '@/pages/ProfilePage/ui/MyCard'
 import { ERASED_NAME, eraseMyName } from '@/services/eveningService'
 
-/** Les réglages : une colonne étroite, une carte par sujet (Son, Compte), chaque
- *  changement enregistré aussitôt, la zone de danger à part, teintée. Le thème se
- *  change dans l'en-tête ; le nom et l'avatar, dans le Profil. */
+/** Les réglages : la carte du joueur, le son, puis le compte et la remise à zéro. Chaque
+ *  changement s'enregistre aussitôt. Le thème se change dans l'en-tête ; le personnage, dans
+ *  le Profil. */
 export default function SettingsMenu() {
   // Le lien retour NOMME d'où l'on vient (l'en-tête passe son origine en state).
   const back = destinationLabelFor((useLocation().state as { from?: string } | null)?.from)
@@ -76,124 +76,127 @@ export default function SettingsMenu() {
   }
 
   return (
-    <div className={styles.page}>
-      <BackLink to={back.to} label={back.label} />
-      <SectionHeader level={1} title="Réglages" />
-
-      <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-sound">
-        <SectionHeader title={<span id="settings-sound">Son</span>} />
-
-        <div className={styles.field}>
-          <div className={styles.row}>
-            <label htmlFor="mediaVolume" className={styles.label}>
-              Volume des vidéos
-            </label>
-            <output htmlFor="mediaVolume" className={styles.value}>
-              {mediaVolume} %
-            </output>
+    <div className={`${page.page} ${page.fit}`}>
+      <MyCard />
+      <div className={page.main}>
+        <section className={`${page.panel} ${styles.panel}`} aria-labelledby="settings-title">
+          <div className={page.head}>
+            <Link to={back.to} className={page.iconBtn} aria-label={back.label} title={back.label}>
+              <ArrowLeft size={20} aria-hidden="true" />
+            </Link>
+            <h2 id="settings-title" className={page.title}>
+              Réglages
+            </h2>
           </div>
-          <input
-            id="mediaVolume"
-            type="range"
-            min="0"
-            max="100"
-            step="5"
-            value={mediaVolume}
-            onChange={(e) => setMediaVolume(parseInt(e.target.value))}
-            className={styles.slider}
-          />
-        </div>
+          <h3 className={page.subtitle}>
+            <Volume2 size={20} aria-hidden="true" />
+            Son
+          </h3>
 
-        <div className={styles.row}>
-          <label htmlFor="soundEnabled" className={styles.rowLabel}>
-            Effets sonores
-          </label>
-          <span className={styles.toggleSwitch}>
+          <div className={styles.field}>
+            <label htmlFor="mediaVolume">Volume des vidéos</label>
+            <output htmlFor="mediaVolume">{mediaVolume} %</output>
             <input
-              type="checkbox"
-              id="soundEnabled"
-              checked={settings.soundEnabled}
-              onChange={(e) => handleSettingChange('soundEnabled', e.target.checked)}
+              id="mediaVolume"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value={mediaVolume}
+              onChange={(e) => setMediaVolume(parseInt(e.target.value))}
+              className={styles.slider}
+              style={{ '--v': `${mediaVolume}%` } as CSSProperties}
             />
-            <label htmlFor="soundEnabled" className={styles.toggleLabel} aria-hidden="true">
-              <span className={styles.toggleSlider}></span>
-            </label>
-          </span>
-        </div>
-
-        <div className={styles.field}>
-          <div className={styles.row}>
-            <label htmlFor="soundVolume" className={styles.label}>
-              Volume des effets
-            </label>
-            <output htmlFor="soundVolume" className={styles.value}>
-              {settings.soundVolume} %
-            </output>
           </div>
-          <input
-            id="soundVolume"
-            type="range"
-            min="0"
-            max="100"
-            value={settings.soundVolume}
-            onChange={(e) => handleSettingChange('soundVolume', parseInt(e.target.value))}
-            className={styles.slider}
-            disabled={!settings.soundEnabled}
-          />
-        </div>
 
-        <div>
+          <div className={styles.field}>
+            <label htmlFor="soundVolume">Volume des effets</label>
+            <output htmlFor="soundVolume">{settings.soundVolume} %</output>
+            <input
+              id="soundVolume"
+              type="range"
+              min="0"
+              max="100"
+              value={settings.soundVolume}
+              onChange={(e) => handleSettingChange('soundVolume', parseInt(e.target.value))}
+              className={styles.slider}
+              style={{ '--v': `${settings.soundVolume}%` } as CSSProperties}
+              disabled={!settings.soundEnabled}
+            />
+          </div>
+
+          <div className={styles.row}>
+            <label htmlFor="soundEnabled" className={styles.rowLabel}>
+              Effets sonores
+            </label>
+            <span className={styles.toggleSwitch}>
+              <input
+                type="checkbox"
+                id="soundEnabled"
+                checked={settings.soundEnabled}
+                onChange={(e) => handleSettingChange('soundEnabled', e.target.checked)}
+              />
+              <label htmlFor="soundEnabled" className={styles.toggleLabel} aria-hidden="true">
+                <span className={styles.toggleSlider}></span>
+              </label>
+            </span>
+          </div>
+
           <button
             type="button"
-            className={`${ds.btn} ${ds.btnSecondary}`}
-            onClick={() => {
-              if (settings.soundEnabled) {
-                soundManager.playSuccess()
-              }
-            }}
+            className={`${ds.btn} ${ds.btnSecondary} ${styles.test}`}
+            onClick={() => soundManager.playSuccess()}
             disabled={!settings.soundEnabled}
           >
-            <Volume2 size={16} aria-hidden="true" />
+            <Play size={16} fill="currentColor" aria-hidden="true" />
             Tester le son
           </button>
-        </div>
-      </section>
+        </section>
 
-      <section className={`${ds.card} ${styles.card}`} aria-labelledby="settings-account">
-        <SectionHeader title={<span id="settings-account">Compte</span>} />
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={`${ds.btn} ${ds.btnSecondary}`}
-            onClick={() => setConfirmErase(true)}
-          >
-            <UserX size={16} aria-hidden="true" />
-            Effacer mon nom des parties
-          </button>
-          {account && (
-            <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={signOut}>
-              <LogOut size={16} aria-hidden="true" />
-              Se déconnecter
-            </button>
-          )}
-        </div>
-      </section>
-
-      <section className={styles.dangerZone} aria-labelledby="settings-reset">
-        <SectionHeader
-          title={<span id="settings-reset">Réinitialiser</span>}
-          action={
-            <button
-              type="button"
-              className={`${ds.btn} ${ds.btnDanger}`}
-              onClick={() => setShowResetDialog(true)}
-            >
-              <RotateCcw size={16} aria-hidden="true" />
-              Réinitialiser
-            </button>
-          }
-        />
-      </section>
+        <section
+          className={`${page.panel} ${page.grow} ${styles.panel}`}
+          aria-labelledby="settings-account"
+        >
+          <h3 id="settings-account" className={page.subtitle}>
+            <CircleUserRound size={20} aria-hidden="true" />
+            Compte
+          </h3>
+          <div className={styles.rows}>
+            {account && (
+              <div className={styles.row}>
+                <b>{account.pseudo}</b>
+                <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={signOut}>
+                  <LogOut size={16} aria-hidden="true" />
+                  Se déconnecter
+                </button>
+              </div>
+            )}
+            <div className={styles.row}>
+              <span>Mon nom dans les parties</span>
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnSecondary}`}
+                aria-label="Effacer mon nom des parties"
+                onClick={() => setConfirmErase(true)}
+              >
+                <UserX size={16} aria-hidden="true" />
+                Effacer
+              </button>
+            </div>
+            <div className={styles.row}>
+              <span>Réglages d’origine</span>
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnTertiary} ${styles.reset}`}
+                onClick={() => setShowResetDialog(true)}
+              >
+                <RotateCcw size={16} aria-hidden="true" />
+                Réinitialiser
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <ConfirmDialog
         isOpen={showResetDialog}

@@ -7,11 +7,14 @@
  * sortent jamais. « Effacer mon nom » remplace le nom, l'avatar, et retire les clés.
  *
  * Evening = { id, roomCode, title, startedAt, updatedAt, participants, games }
- * Game = { endedAt, mode, source, questionCount, ranking, extracts }
+ * Participant = { key, name, avatar, look?, deviceKey?, accountKey?, erased? } (`look` : son visage
+ *   ce soir-là, absent des soirées d'avant le 2026-12-29 et des joueurs sans compte)
+ * Game = { endedAt, mode, rules?, source, questionCount, ranking, extracts }
  */
 import { randomUUID } from 'node:crypto';
 import { questionKey } from './bank.js';
 import { DEFAULT_AVATAR } from './room.js';
+import { isSurvival } from './survival.js';
 import { teamStandings } from './teams.js';
 
 export const ERASED_NAME = 'Invité';
@@ -85,6 +88,7 @@ export function buildGameRecord(room, endedAt) {
     key: keys[player.id],
     name: player.name,
     avatar: player.avatar || DEFAULT_AVATAR,
+    ...(player.look ? { look: player.look } : {}),
     ...(player.deviceKey ? { deviceKey: player.deviceKey } : {}),
     ...(player.accountKey ? { accountKey: player.accountKey } : {}),
   }));
@@ -122,6 +126,13 @@ export function buildGameRecord(room, endedAt) {
   const game = {
     endedAt,
     mode: room.rules?.mode === 'speed' ? 'speed' : 'classic',
+    // Ce qui nomme le jeu joué (Survie, Quatre choix, Folie)
+    rules: {
+      survival: isSurvival(room),
+      choices: room.rules?.choices === true,
+      specials: room.rules?.specials ?? 'never',
+      variants: room.rules?.variants ?? [],
+    },
     source: { categories },
     questionCount: room.questions?.length ?? 0,
     ranking,
@@ -176,6 +187,11 @@ function publicAvatar(participant) {
   return participant?.erased ? DEFAULT_AVATAR : participant?.avatar || DEFAULT_AVATAR;
 }
 
+/** Son visage : jamais celui d'un effacé ; null (sans compte, vieille soirée) = l'« Invité » */
+function publicLook(participant) {
+  return participant?.erased ? null : participant?.look ?? null;
+}
+
 /** Cumul de la soirée : points, victoires (1re place avec des points), parties jouées */
 export function eveningStandings(evening) {
   const byKey = new Map(evening.participants.map(p => [p.key, p]));
@@ -194,6 +210,7 @@ export function eveningStandings(evening) {
       participant: key,
       name: publicName(byKey.get(key)),
       avatar: publicAvatar(byKey.get(key)),
+      look: publicLook(byKey.get(key)),
       ...total,
     }))
     .sort((a, b) => b.points - a.points || b.wins - a.wins || a.name.localeCompare(b.name, 'fr'));
@@ -206,11 +223,12 @@ export function toPublicEvening(evening) {
     title: evening.title,
     startedAt: evening.startedAt,
     updatedAt: evening.updatedAt,
-    participants: evening.participants.map(p => ({ key: p.key, name: publicName(p), avatar: publicAvatar(p) })),
+    participants: evening.participants.map(p => ({ key: p.key, name: publicName(p), avatar: publicAvatar(p), look: publicLook(p) })),
     standings: eveningStandings(evening),
     games: evening.games.map(game => ({
       endedAt: game.endedAt,
       mode: game.mode,
+      ...(game.rules ? { rules: game.rules } : {}),
       source: game.source,
       questionCount: game.questionCount,
       ranking: game.ranking,
@@ -221,9 +239,14 @@ export function toPublicEvening(evening) {
   };
 }
 
-/** Une ligne de « Mes soirées » */
+/** Combien de visages une ligne de « Mes soirées » montre */
+const FACES_MAX = 5;
+
+/** Une ligne de « Mes soirées » ; `me.rank` : null pour qui n'a pas été classé (animateur) */
 export function toEveningSummary(evening, me) {
-  const [best] = eveningStandings(evening);
+  const standings = eveningStandings(evening);
+  const [best] = standings;
+  const mine = standings.find(s => s.participant === me.key);
   return {
     id: evening.id,
     title: evening.title,
@@ -232,7 +255,13 @@ export function toEveningSummary(evening, me) {
     games: evening.games.length,
     players: evening.participants.length,
     winner: best && best.points > 0 ? { name: best.name, avatar: best.avatar } : null,
-    me: { name: publicName(me) },
+    faces: standings.slice(0, FACES_MAX).map(s => s.look),
+    me: {
+      key: me.key,
+      name: publicName(me),
+      rank: mine ? 1 + standings.filter(s => s.points > mine.points).length : null,
+      won: Boolean(mine) && mine.points > 0 && mine.points === best.points,
+    },
   };
 }
 

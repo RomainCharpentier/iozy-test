@@ -158,7 +158,9 @@ describe('Mémoire (phase 7)', () => {
       assert.strictEqual(summary.games, 1)
       assert.strictEqual(summary.players, 2)
       assert.deepStrictEqual(summary.winner, { name: 'Paul', avatar: '🎮' })
-      assert.deepStrictEqual(summary.me, { name: 'Paul' })
+      const { key, ...me } = summary.me
+      assert.ok(key)
+      assert.deepStrictEqual(me, { name: 'Paul', rank: 1, won: true })
       assert.match(summary.title, /^Soirée du /)
       assert.strictEqual((await call('POST', '/evenings/mine', { deviceSecret: HOST_SECRET })).body.evenings[0].me.name, 'Hugo')
       assert.deepStrictEqual((await call('POST', '/evenings/mine', { deviceSecret: OTHER_SECRET })).body, { evenings: [] })

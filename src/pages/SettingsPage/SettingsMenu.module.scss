@@ -1,25 +1,61 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
+@use '../../styles/breakpoints' as bp;
 
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  border-radius: var(--radius-xl);
+.panel {
+  gap: 1.3rem;
+
+  @media (min-width: #{bp.$bp-lg}) {
+    padding: 1.8rem 2rem;
+  }
 }
 
 .field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem;
+
+  output {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.label {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+.slider {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(90deg, var(--iozy-accent) var(--v), var(--iozy-surface2) var(--v))
+    50% / 100% 0.5rem no-repeat;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 0;
+    border-radius: 50%;
+    appearance: none;
+    background: var(--iozy-accent);
+  }
+
+  &::-moz-range-thumb {
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--iozy-accent);
+  }
+
+  &:focus-visible {
+    border-radius: 0.5rem;
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: default;
+  }
 }
 
 .row {
@@ -27,39 +63,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  min-height: 3rem;
 }
 
 .rowLabel {
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  color: var(--text-primary);
   cursor: pointer;
 }
 
-.value {
-  font-family: var(--font-family-display);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
+.rows .row + .row {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--iozy-line);
 }
 
-.slider {
-  width: 100%;
+.test {
+  align-self: flex-start;
 }
 
-.slider:disabled {
-  opacity: var(--opacity-disabled);
+.reset {
+  color: var(--iozy-danger-text);
 }
 
-/* La zone de danger : pas d'ombre ni de ligne, un fond teinté qui dit seul
-   qu'on n'est plus dans le contenu ordinaire. */
-.dangerZone {
-  padding: 1.25rem;
-  border-radius: var(--radius-xl);
-  background: var(--error-alpha);
-}
-
-/* ---- Interrupteur : accent en aplat, encre d'accent sur le bouton ---- */
+/* ---- Interrupteur : allumé, en encre (un état choisi est neutre) ---- */
 .toggleSwitch {
   display: flex;
   align-items: center;
@@ -106,13 +131,13 @@
 }
 
 .toggleSwitch input:checked + .toggleLabel .toggleSlider {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: var(--iozy-text);
+  border-color: var(--iozy-text);
 }
 
 .toggleSwitch input:checked + .toggleLabel .toggleSlider::before {
   transform: translateX(20px);
-  background: var(--accent-ink);
+  background: var(--iozy-bg);
 }
 
 .toggleSwitch input:focus-visible + .toggleLabel .toggleSlider {
@@ -123,19 +148,4 @@
 .toggleSwitch input:disabled + .toggleLabel {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
-}
-
-/* Le choix de l'avatar : une grille de chips carrées, une seule cochée. */
-
-// Compte : effacer son nom des parties, se déconnecter
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-
-  @media (max-width: 18rem) {
-    > button {
-      white-space: normal;
-    }
-  }
 }

@@ -1,4 +1,6 @@
 import { apiRequest } from '@/api/client'
+import type { GameRules } from '@/lib/game/rules'
+import type { PlayerLook } from '@/lib/game/types'
 
 /** Une soirée dans la liste de l'appareil (N-02) */
 export interface EveningSummary {
@@ -9,19 +11,25 @@ export interface EveningSummary {
   games: number
   players: number
   winner: { name: string; avatar: string } | null
-  me: { name: string }
+  /** Les visages des premiers (null : l'« Invité ») */
+  faces: (PlayerLook | null)[]
+  /** `rank` : null sans classement (animateur) ; `won` : premier de la soirée, avec des points */
+  me: { key: string; name: string; rank: number | null; won: boolean }
 }
 
 export interface EveningParticipant {
   key: string
   name: string
   avatar: string
+  /** Son visage ce soir-là ; null : l'« Invité » */
+  look: PlayerLook | null
 }
 
 export interface EveningStanding {
   participant: string
   name: string
   avatar: string
+  look: PlayerLook | null
   points: number
   wins: number
   games: number
@@ -29,7 +37,7 @@ export interface EveningStanding {
 
 export interface EveningExtract {
   answer: string
-  category: string
+  category: string | string[]
   foundBy: string[]
   fastest: { participant: string; ms: number } | null
 }
@@ -37,6 +45,8 @@ export interface EveningExtract {
 export interface EveningGame {
   endedAt: string
   mode: 'speed' | 'classic'
+  /** Ce qui nomme le jeu joué ; absent des soirées d'avant le 2026-12-29 */
+  rules?: Partial<GameRules>
   source: { packs: string[] } | { categories: string[] }
   questionCount: number
   ranking: { participant: string; score: number; rank: number }[]

@@ -1,6 +1,6 @@
 /**
- * Profil : avatar « Invité » sans compte (rien à composer), création d'un compte, erreurs
- * du serveur ; connecté, la carte et sa vue d'ensemble, « Personnaliser » (l'inventaire),
+ * Profil : sans compte, le formulaire ; création d'un compte, erreurs du serveur ; connecté,
+ * la carte et sa vue d'ensemble, « Personnaliser » (la scène et les pièces),
  * les paquets. Le serveur est simulé (fetch) : jamais de réseau.
  */
 import { vi, afterEach, beforeEach } from 'vitest'
@@ -92,13 +92,20 @@ describe('Profil', () => {
     settingsService.resetSettings()
   })
 
-  it('sans compte : l’avatar « Invité », rien à composer', async () => {
+  it('sans compte : le formulaire, et ses soirées à portée ; rien à composer', async () => {
     const fetchMock = mockServer((url) => {
       if (url.endsWith('/api/account/me')) return reply(200, { account: null })
     })
     await renderProfile()
-    // Un seul mot pour le joueur sans compte : « Invité »
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Invité')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Créer un compte')
+    expect(screen.getByRole('link', { name: 'Mes soirées' }).getAttribute('href')).toBe(
+      '/profil?onglet=parties'
+    )
+    // L'œil montre le mot de passe
+    const password = screen.getByLabelText('Mot de passe') as HTMLInputElement
+    expect(password.type).toBe('password')
+    fireEvent.click(screen.getByRole('button', { name: 'Montrer le mot de passe' }))
+    expect(password.type).toBe('text')
     expect(screen.queryByTestId('wardrobe')).toBeNull()
     expect(screen.queryByTestId('packs')).toBeNull()
     expect(screen.queryByRole('button', { name: /Personnaliser/ })).toBeNull()
@@ -314,20 +321,21 @@ describe('Profil : la cabine', () => {
     expect((await screen.findByTestId('profile-level')).getAttribute('aria-label')).toBe(
       'Niveau 2, 50 sur 200 XP vers le niveau 3'
     )
-    // La vue d'ensemble : chiffres, succès (le gagné en pastille, le reste derrière « +1 »)
+    // La vue d'ensemble : chiffres, succès (l'autre dit ce qu'il faut faire)
     expect(screen.getByText('victoire').closest('div')?.textContent).toMatch(/1/)
     const medals = screen.getByTestId('profile-achievements')
     expect(within(medals).getByText('Première partie')).toBeTruthy()
-    expect(within(medals).queryByText(/Champion/)).toBeNull()
-    fireEvent.click(within(medals).getByRole('button', { name: 'Voir les 1 autres succès' }))
-    expect(within(medals).getByText(/Champion/)).toBeTruthy()
+    expect(within(medals).queryByText('Finir une partie.')).toBeNull()
+    expect(within(medals).getByText('Champion')).toBeTruthy()
+    expect(within(medals).getByText('Gagner 10 parties.')).toBeTruthy()
     expect(screen.getByRole('button', { name: /Paquets 2/ })).toBeTruthy()
 
     await toCabine()
-    expect((await screen.findByTestId('packs')).textContent).toMatch(/2 paquets/)
+    expect((await screen.findByTestId('packs')).textContent).toMatch(/Paquets 2/)
     expect(screen.getByTestId('shards').textContent).toBe('50')
 
     // Pas encore tiré : il s'essaie, mais il manque des éclats ; rien ne part au compte
+    fireEvent.click(screen.getByRole('button', { name: 'Fond' }))
     const bgs = screen.getByRole('group', { name: 'Fond' })
     // Le nom lu commence par le texte visible : nom, rareté, prix, puis l'état
     fireEvent.click(
@@ -348,8 +356,8 @@ describe('Profil : la cabine', () => {
     expect(within(bgs).getByRole('button', { name: 'Rose, porté' })).toBeTruthy()
     expect(screen.queryByText(/Essai :/)).toBeNull()
 
-    // « Terminé » revient à la carte
-    fireEvent.click(screen.getByRole('button', { name: /Terminé/ }))
+    // « Profil » revient à la carte
+    fireEvent.click(screen.getByRole('button', { name: 'Profil' }))
     expect(screen.queryByTestId('wardrobe')).toBeNull()
     expect(screen.getByTestId('profile-achievements')).toBeTruthy()
   })
@@ -394,20 +402,19 @@ describe('Profil : la cabine', () => {
     })
     await renderProfile()
     await toCabine()
-    const cats = await screen.findByRole('group', { name: 'Pièces' })
-    fireEvent.click(within(cats).getByRole('button', { name: /^Avatar/ }))
-    const avatars = screen.getByRole('group', { name: 'Avatar' })
-    expect(within(avatars).getByRole('button', { name: 'Pulsar, porté' })).toBeTruthy()
+    const heads = await screen.findByRole('group', { name: 'Personnage' })
+    expect(within(heads).getByRole('button', { name: 'Pulsar' }).getAttribute('aria-pressed')).toBe(
+      'true'
+    )
     await act(async () => {
-      fireEvent.click(within(avatars).getByRole('button', { name: 'Groove, à toi' }))
+      fireEvent.click(within(heads).getByRole('button', { name: 'Groove' }))
     })
     expect(patches(fetchMock)[0]).toEqual({
       look: { chibi: { avatar: 'groove', palette: 'origin' } },
     })
 
-    fireEvent.click(within(cats).getByRole('button', { name: /^Skin/ }))
-    const palettes = await screen.findByRole('group', { name: 'Skin' })
-    await waitFor(() => screen.getByRole('heading', { name: /Skins de Groove/ }))
+    // Sans manifeste (rien ne le sert ici), toutes les palettes sont rangées en skins
+    const palettes = await screen.findByRole('group', { name: 'Skins' })
     const lagon = 'Lagon, commune, 60 éclats, pas encore tiré'
     await waitFor(() => within(palettes).getByRole('button', { name: lagon }))
     fireEvent.click(within(palettes).getByRole('button', { name: lagon }))
@@ -447,7 +454,7 @@ describe('Profil : la cabine', () => {
     await toCabine()
     await screen.findByTestId('packs')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Ouvrir' }))
+      fireEvent.click(screen.getByTestId('packs'))
     })
     const dialog = await screen.findByTestId('pack-opening')
     expect(screen.getByTestId('shards').textContent).toBe('65')
@@ -490,7 +497,7 @@ describe('Profil : la cabine', () => {
     await toCabine()
     await screen.findByTestId('packs')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Ouvrir' }))
+      fireEvent.click(screen.getByTestId('packs'))
     })
     const dialog = await screen.findByTestId('pack-opening')
     expect(within(dialog).getByTestId('pack-seal')).toBeTruthy()
@@ -521,13 +528,13 @@ describe('Profil : la cabine', () => {
     expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
   })
 
-  it('aucun paquet : ni bouton « Paquets » sur la carte, ni « Ouvrir » grisé', async () => {
+  it('aucun paquet : pas de bouton « Paquets », ni sur la scène ni sur la carte', async () => {
     serve({ ...PROGRESS, packs: { earned: 1, opened: 1, available: 0 } })
     await renderProfile()
     await toCabine()
-    expect((await screen.findByTestId('packs')).textContent).toMatch(/Aucun paquet/)
-    expect(screen.queryByRole('button', { name: 'Ouvrir' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: /Terminé/ }))
+    expect(await screen.findByTestId('shards')).toBeTruthy()
+    expect(screen.queryByTestId('packs')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Profil' }))
     expect(screen.queryByRole('button', { name: /Paquets/ })).toBeNull()
   })
 

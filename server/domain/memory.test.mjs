@@ -49,6 +49,8 @@ describe('Identité (phase 7)', () => {
   });
 });
 
+const LOOK = { bg: 'rose', frame: 'or', title: null, chibi: { avatar: 'pulsar', palette: 'origin' } };
+
 /** Un salon après une partie de deux extraits : Paul trouve le 1, Léa rien, Hugo anime */
 function finishedRoom({ mode = 'speed' } = {}) {
   return {
@@ -58,7 +60,7 @@ function finishedRoom({ mode = 'speed' } = {}) {
     categories: ['anime'],
     players: [
       { id: 'p-hugo', name: 'Hugo', avatar: '🎤', score: 0, isAnimator: true, deviceKey: 'dk-hugo' },
-      { id: 'p-paul', name: 'Paul', avatar: '🦊', score: 120, deviceKey: 'dk-paul', accountKey: 'ak-paul' },
+      { id: 'p-paul', name: 'Paul', avatar: '🦊', score: 120, deviceKey: 'dk-paul', accountKey: 'ak-paul', look: LOOK },
       { id: 'p-lea', name: 'Léa', score: 0 },
     ],
     questions: [
@@ -125,6 +127,9 @@ describe('Soirées enregistrées (N-02)', () => {
     assert.strictEqual(again.participants[1].key, keys['p-paul']);
     assert.deepStrictEqual(again.game.source, { categories: ['anime'] });
     assert.strictEqual(again.game.mode, 'classic');
+    assert.strictEqual(again.game.rules.survival, false);
+    room.rules = { mode: 'classic', survival: true };
+    assert.strictEqual(buildGameRecord(room, '2026-12-04T23:00:00.000Z').game.rules.survival, true);
   });
 
   test('cumul, fiche publique sans clé secrète, résumé, effacement', () => {
@@ -158,8 +163,12 @@ describe('Soirées enregistrées (N-02)', () => {
     assert.strictEqual(findMe(evening, {}), null);
     assert.deepStrictEqual(toEveningSummary(evening, me), {
       id: 'ev1', title: 'Soirée du 4 décembre', startedAt: '2026-12-04T19:30:00.000Z', updatedAt: '2026-12-04T22:00:00.000Z',
-      games: 2, players: 3, winner: { name: 'Paul', avatar: '🦊' }, me: { name: 'Hugo' },
+      games: 2, players: 3, winner: { name: 'Paul', avatar: '🦊' }, faces: [LOOK, null],
+      me: { key: me.key, name: 'Hugo', rank: null, won: false },
     });
+    const paulLine = toEveningSummary(evening, findMe(evening, { accountKey: 'ak-paul' })).me;
+    assert.deepStrictEqual([paulLine.rank, paulLine.won], [1, true]);
+    assert.deepStrictEqual(pub.standings.map(s => s.look), [LOOK, null], 'sans compte : l’« Invité »');
 
     const { evening: erased, changed } = eraseFromEvening(evening, { accountKey: 'ak-paul' });
     assert.ok(changed);
@@ -167,6 +176,7 @@ describe('Soirées enregistrées (N-02)', () => {
     assert.deepStrictEqual(paul, { key: paul.key, name: ERASED_NAME, avatar: DEFAULT_AVATAR, erased: true });
     assert.strictEqual(eveningStandings(erased)[0].name, ERASED_NAME, 'les scores restent');
     assert.strictEqual(eveningStandings(erased)[0].points, 120);
+    assert.strictEqual(toPublicEvening(erased).participants[1].look, null, 'son visage part aussi');
     assert.strictEqual(findMe(erased, { deviceKey: 'dk-paul' }), null, 'plus retrouvable');
 
     // Un effacé le reste même si le salon renvoie son nom
@@ -182,6 +192,7 @@ describe('Soirées enregistrées (N-02)', () => {
     const record = buildGameRecord(room, '2026-12-04T21:00:00.000Z');
     const evening = applyGameToEvening(null, { id: 'ev', roomCode: 'X', startedAt: '2026-12-04T19:00:00.000Z', ...record });
     assert.strictEqual(toEveningSummary(evening, evening.participants[0]).winner, null);
+    assert.strictEqual(toEveningSummary(evening, evening.participants[1]).me.won, false);
     assert.strictEqual(eveningStandings(evening)[0].wins, 0, 'un score nul n’est pas une victoire');
     const now = Date.parse('2026-12-10T00:00:00Z');
     assert.ok(!isExpired(evening, now, 365));

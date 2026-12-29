@@ -1,10 +1,12 @@
 import styles from '@/pages/EveningsPage/Evenings.module.scss'
+import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarHeart, ChevronRight, Trophy } from 'lucide-react'
-import SectionHeader from '@/components/common/SectionHeader'
+import { ArrowLeft, CalendarHeart, ChevronRight } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
+import { radioGroupKeys } from '@/lib/radioGroupKeys'
+import { Faces, Rank } from '@/pages/EveningsPage/ui/bits'
 import {
   describeEveningSize,
   formatEveningDate,
@@ -13,20 +15,14 @@ import {
 } from '@/services/eveningService'
 
 /**
- * « Mes parties » (N-02) : les soirées jouées sur cet appareil (et, connecté, sur le
- * compte), la plus récente d'abord, gardées un an. Vit dans le Profil (`embedded` : sans
- * titre ; `limit` : les dernières seulement) ; `/soirees` y mène. « Effacer mon nom » (Q-09)
- * est dans les Réglages.
+ * « Mes soirées » (N-02), dans le Profil : celles jouées sur cet appareil (et, connecté, sur le
+ * compte), la plus récente d'abord, gardées un an. `limit` : les dernières seulement, sans titre
+ * ni filtre. « Effacer mon nom » (Q-09) est dans les Réglages.
  */
-export default function EveningsPage({
-  embedded = false,
-  limit,
-}: {
-  embedded?: boolean
-  limit?: number
-}) {
+export default function EveningsPage({ limit }: { limit?: number }) {
   const [evenings, setEvenings] = useState<EveningSummary[] | null>(null)
   const [failed, setFailed] = useState(false)
+  const [wonOnly, setWonOnly] = useState(false)
 
   const load = () => {
     setFailed(false)
@@ -39,76 +35,104 @@ export default function EveningsPage({
   }
   useEffect(load, [])
 
-  const subtitle =
-    evenings === null
-      ? 'Chargement de tes parties…'
-      : evenings.length === 0
-        ? undefined
-        : `${evenings.length} soirée${evenings.length > 1 ? 's' : ''}`
+  const won = evenings?.filter((e) => e.me.won) ?? []
 
-  return (
-    <div className={styles.page}>
-      {!embedded && (
-        <SectionHeader
-          level={1}
-          title={<span id="my-games">Mes parties</span>}
-          subtitle={subtitle}
-        />
-      )}
-
-      {evenings === null ? (
-        <div className={styles.list} role="status">
-          <span className="iozy-sr-only">Chargement de tes parties…</span>
-          {Array.from({ length: limit ?? 3 }, (_, i) => (
-            <div key={i} aria-hidden="true" className={`iozy-skeleton ${styles.skeleton}`} />
-          ))}
-        </div>
-      ) : failed ? (
-        <EmptyState
-          icon={CalendarHeart}
-          title="Tes parties ne répondent pas"
-          detail="Le serveur n’a pas pu les lire. Les parties continuent de s’enregistrer."
-          action={
-            <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={load}>
-              Réessayer
-            </button>
-          }
-        />
-      ) : evenings.length === 0 ? (
-        <EmptyState
-          plain={limit !== undefined}
-          icon={CalendarHeart}
-          title="Pas encore de partie"
-          action={
-            <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>
-              Jouer
-            </Link>
-          }
-        />
-      ) : (
-        <ul className={styles.list}>
-          {evenings.slice(0, limit).map((evening) => (
-            <li key={evening.id}>
-              <Link to={`/soirees/${evening.id}`} className={`${ds.card} ${styles.row}`}>
-                <span className={styles.rowMain}>
-                  <span className={styles.rowTitle}>{evening.title}</span>
-                  <span className={styles.rowMeta}>
-                    {formatEveningDate(evening.startedAt)} ·{' '}
-                    {describeEveningSize(evening.games, evening.players)}
-                  </span>
+  const list =
+    evenings === null ? (
+      <div className={styles.list} role="status">
+        <span className="iozy-sr-only">Chargement de tes parties…</span>
+        {Array.from({ length: limit ?? 5 }, (_, i) => (
+          <div key={i} aria-hidden="true" className={`iozy-skeleton ${styles.skeleton}`} />
+        ))}
+      </div>
+    ) : failed ? (
+      <EmptyState
+        plain
+        icon={CalendarHeart}
+        title="Tes parties ne répondent pas"
+        detail="Le serveur n’a pas pu les lire. Les parties continuent de s’enregistrer."
+        action={
+          <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={load}>
+            Réessayer
+          </button>
+        }
+      />
+    ) : evenings.length === 0 ? (
+      <EmptyState
+        plain
+        icon={CalendarHeart}
+        title="Pas encore de partie"
+        action={
+          <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>
+            Jouer
+          </Link>
+        }
+      />
+    ) : (
+      <ul className={`${styles.list} ${limit ? '' : styles.airy}`}>
+        {(wonOnly ? won : evenings).slice(0, limit).map((evening) => (
+          <li key={evening.id}>
+            <Link to={`/soirees/${evening.id}`} className={styles.row}>
+              <Rank rank={evening.me.rank} />
+              <span className={styles.rowMain}>
+                <span className={styles.rowTitle}>{evening.title}</span>
+                <span className={styles.meta}>
+                  {evening.title.includes(dayOf(evening)) ? '' : `${dayOf(evening)} · `}
+                  {describeEveningSize(evening.games, evening.players)}
                 </span>
-                {evening.winner && (
-                  <span className={styles.winner}>
-                    <Trophy size={16} aria-hidden="true" />
-                    {evening.winner.name}
-                  </span>
-                )}
-                <ChevronRight size={18} aria-hidden="true" className={styles.chevron} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+              </span>
+              <Faces looks={evening.faces} />
+              <ChevronRight size={18} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    )
+
+  if (limit) return list
+  return (
+    <section className={`${page.panel} ${page.grow}`} aria-labelledby="my-evenings">
+      <div className={page.head}>
+        <Link to="/profil" className={page.iconBtn} aria-label="Profil" title="Profil">
+          <ArrowLeft size={20} aria-hidden="true" />
+        </Link>
+        <h2 id="my-evenings" className={page.title}>
+          Mes soirées
+        </h2>
+        {evenings && evenings.length > 0 && (
+          <div
+            className={`${page.seg} ${page.aside} ${styles.filter}`}
+            role="radiogroup"
+            aria-label="Soirées montrées"
+            onKeyDown={radioGroupKeys}
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked={!wonOnly}
+              tabIndex={wonOnly ? -1 : 0}
+              onClick={() => setWonOnly(false)}
+            >
+              Toutes
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={wonOnly}
+              tabIndex={wonOnly ? 0 : -1}
+              disabled={won.length === 0}
+              onClick={() => setWonOnly(true)}
+            >
+              Gagnées {won.length}
+            </button>
+          </div>
+        )}
+      </div>
+      {list}
+    </section>
   )
 }
+
+/** « 14 décembre » : le titre par défaut le dit déjà, une soirée renommée non */
+const dayOf = (evening: EveningSummary) =>
+  formatEveningDate(evening.startedAt).replace(/ \d{4}$/, '')
