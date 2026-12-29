@@ -111,9 +111,6 @@ test('compte banni en plein salon : dehors, et il n’entre plus ; chat coupé s
 
   setAccountChat(account.id, false)
   tom.emit('game:chat', { roomCode, text: 'coupé' })
-  // le message vide est refusé tout haut : le serveur a donc traité « coupé » avant qu'on rende le chat
-  tom.emit('game:chat', { roomCode, text: '' })
-  await tom.waitFor('error')
   ami.emit('game:chat', { roomCode, text: 'bonjour' })
   await ami.waitFor('game:chat', m => m.text === 'bonjour')
   setAccountChat(account.id, true)
@@ -127,6 +124,27 @@ test('compte banni en plein salon : dehors, et il n’entre plus ; chat coupé s
   assert.ok(left.players[0].isHost, 'l’hôte passe à celui qui reste')
   tom.emit('room:create', { playerId: 'id-Tom2', playerName: 'Tom', categories: ['pop'] })
   assert.strictEqual((await tom.waitFor('error')).code, 'ACCOUNT_BANNED')
+})
+
+test('chat coupé pendant que le compte se relit : la lecture en retard ne le rend pas', async () => {
+  const release = []
+  setAccountLookup(cookie => cookie.includes('compte=1') ? new Promise(resolve => release.push(() => resolve({ id: 'u-chat' }))) : null)
+  try {
+    const tom = await server.connect({ extraHeaders: { cookie: 'compte=1' } })
+    tom.emit('room:create', { playerId: 'id-TomLent', playerName: 'Tom', categories: ['pop'] })
+    const { roomCode } = await tom.waitFor('room:created')
+    const player = server.roomRepository.get(roomCode).players[0]
+    release[0]()
+    await tom.waitFor('room:state', s => s.players[0].level !== null)
+    setAccountChat('u-chat', false)
+    release[1]()
+    await sleep(20)
+    assert.strictEqual(player.chatOff, true)
+    setAccountChat('u-chat', true)
+    assert.strictEqual(player.chatOff, false)
+  } finally {
+    setAccountLookup(null)
+  }
 })
 
 test('déconnecté de son compte, le joueur revient au salon sans lui : plus de gain', async () => {

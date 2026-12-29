@@ -181,6 +181,8 @@ export function ejectAccount(accountId) {
 
 /** Le chat d'un compte, coupé ou rendu, là où il joue déjà */
 export function setAccountChat(accountId, on) {
+  // Une lecture du compte partie avant la décision peut finir après : c'est la décision qui vaut
+  for (const identity of openIdentities.keys()) if (identity.account?.id === accountId) identity.chatOff = !on;
   for (const room of roomRepository.getAll()) {
     for (const player of room.players) if (player.accountId === accountId) player.chatOff = !on;
   }
@@ -207,7 +209,7 @@ export function setupRoomHandlers(socket, io) {
       player.accountKey = identity.accountKey;
       player.accountId = account.id;
       player.look = account.look ?? null;
-      player.chatOff = account.chatOff === true;
+      player.chatOff = identity.chatOff ?? account.chatOff === true;
       // Le niveau du compte, pour la mini-carte du classement
       player.level = levelOf(account.progress?.xp ?? 0);
     } else {
