@@ -15,8 +15,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 0.25rem;
-  padding: 0.25rem 0 var(--spacing-sm);
+  padding: 0 0 var(--spacing-sm);
   height: max(calc(100dvh - var(--header-h, 0px)), 26rem);
   min-height: 0;
   box-sizing: border-box;
@@ -47,6 +46,34 @@
   width: 100%;
   /* .mediaRow tire sa hauteur de cette largeur */
   container-type: inline-size;
+}
+
+/* Sans extrait (fin de partie, animateur, choix du thème) : de l'air sous l'en-tête */
+.gameMain:not(:has(.questionCard)) {
+  box-sizing: border-box;
+  padding-top: 0.75rem;
+}
+
+/* L'extrait monte jusqu'en haut de la fenêtre, sous l'en-tête de verre */
+@media (min-width: #{bp.$bp-md}) {
+  .questionCard {
+    margin-top: calc(var(--header-h, 0px) * -1);
+  }
+
+  .questionCard .gameInterfaceMedia {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  /* La capsule de la partie se range sous celle de l'en-tête, au même bord */
+  .gameScreen > :global([data-testid='room-bar']) {
+    top: 0.25rem;
+    right: max(1rem, calc((100% - 1600px) / 2 + 0.5rem));
+  }
+
+  :global([data-testid='room-bar']) ~ .gameMain:not(:has(.questionCard)) {
+    padding-top: 3.75rem;
+  }
 }
 
 /* Toujours sombre (`data-theme="dark"`) : le décor du thème sous un voile pendant l'écoute */
@@ -177,10 +204,10 @@
 .chatDrawer {
   position: absolute;
   z-index: 6;
-  top: 0.25rem;
-  right: 0;
-  width: min(20rem, 100%);
-  height: min(24rem, calc(100% - 0.5rem));
+  top: 3.75rem;
+  right: 1rem;
+  width: min(20rem, calc(100% - 2rem));
+  height: min(24rem, calc(100% - 4.5rem));
 }
 
 .noQuestions {

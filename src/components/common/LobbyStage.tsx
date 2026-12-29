@@ -40,18 +40,22 @@ export default function LobbyStage({
   players,
   tools,
   invite,
+  bar,
 }: {
   mode: GameModeInfo
   players: Player[]
   /** En haut à gauche : la liste des joueurs, le test du son */
   tools: ReactNode
   invite: ReactNode
+  /** Le chat et la sortie (`RoomBar`), dans le coin */
+  bar: ReactNode
 }) {
   return (
     <section className={styles.stage} data-theme="dark" aria-labelledby="room-code">
       <span className={styles.backdrop} aria-hidden="true">
         <img key={mode.decor} className={styles.decor} src={stageOf(mode.decor)} alt="" />
       </span>
+      {bar}
       <div className={styles.invite}>{invite}</div>
       <div className={styles.tools}>{tools}</div>
       <div className={styles.cast}>

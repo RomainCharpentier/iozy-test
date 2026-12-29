@@ -21,7 +21,6 @@ import RoomInvite from '@/components/common/RoomInvite'
 import { modeOf } from '@/lib/game/modes'
 import LobbyChat from '@/components/common/LobbyChat'
 import RoomBar from '@/components/layout/RoomBar'
-import barStyles from '@/components/layout/RoomBar.module.scss'
 import { inviteLinkOf } from '@/lib/game/invite'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
@@ -230,12 +229,15 @@ export default function RoomJoiner({
   // Le salon de l'invité : la même scène que l'hôte, ce qui l'attend, puis la barre du bas
   return (
     <div className={styles.page}>
-      <RoomBar onQuit={handleBack} actions={<LobbyChat roomCode={roomCode} players={players} />}>
-        <span className={barStyles.name}>
-          {isHost || !hostName ? 'Ton salon' : `Salon de ${hostName}`}
-        </span>
-      </RoomBar>
       <LobbyStage
+        bar={
+          <RoomBar
+            onQuit={handleBack}
+            actions={<LobbyChat roomCode={roomCode} players={players} />}
+          >
+            {isHost || !hostName ? 'Ton salon' : `Salon de ${hostName}`}
+          </RoomBar>
+        }
         mode={mode}
         players={players}
         tools={

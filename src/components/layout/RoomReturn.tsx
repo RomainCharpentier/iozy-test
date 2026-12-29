@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { DoorOpen } from 'lucide-react'
+import { DoorOpen, LogOut } from 'lucide-react'
 import { useGameState } from '@/lib/game/GameContext'
 import { clearResume, loadResume, type ResumeInfo } from '@/lib/game/resume'
 import { loadRoomPreview } from '@/services/roomService'
-import RoomBar from '@/components/layout/RoomBar'
-import styles from '@/components/layout/RoomBar.module.scss'
+import styles from '@/components/layout/RoomReturn.module.scss'
 
 /** Page rechargée hors du salon : ce que l'onglet a retenu, une seule fois (`/salon/…` reprend seul) */
 let atLoad = window.location.pathname.includes('/salon/') ? null : loadResume()
@@ -33,7 +32,7 @@ function useRoomBeforeReload(inRoom: boolean) {
 }
 
 /**
- * Hors de son salon (Réglages, Profil…), le salon reste ouvert : sa barre
+ * Hors de son salon (Réglages, Profil…), le salon reste ouvert : une pastille
  * y ramène, en partie comme avant. Le quitter se fait ici ou dans le salon.
  */
 export default function RoomReturn() {
@@ -45,20 +44,25 @@ export default function RoomReturn() {
   if (!code || pathname.startsWith('/salon/') || pathname.startsWith('/rejoindre/')) return null
   const inGame = current.stage === 'game'
   return (
-    <RoomBar
-      onQuit={() => {
-        forget()
-        clearResume()
-        clearGameState()
-      }}
-      actions={
-        <Link to={`/salon/${code}`} className={styles.button} data-tone="main" onClick={forget}>
-          <DoorOpen size={18} aria-hidden="true" />
-          Revenir {inGame ? 'à la partie' : 'au salon'}
-        </Link>
-      }
-    >
-      <span className={styles.name}>{inGame ? 'Partie en cours' : 'Ton salon'}</span>
-    </RoomBar>
+    <div className={styles.pill} role="region" aria-label="Ton salon" data-testid="room-bar">
+      <Link to={`/salon/${code}`} className={styles.back} onClick={forget}>
+        <DoorOpen size={16} aria-hidden="true" />
+        Revenir {inGame ? 'à la partie' : 'au salon'}
+      </Link>
+      <button
+        type="button"
+        className={styles.leave}
+        aria-label="Quitter le salon"
+        title="Quitter le salon"
+        data-testid="quit-button"
+        onClick={() => {
+          forget()
+          clearResume()
+          clearGameState()
+        }}
+      >
+        <LogOut size={15} aria-hidden="true" />
+      </button>
+    </div>
   )
 }

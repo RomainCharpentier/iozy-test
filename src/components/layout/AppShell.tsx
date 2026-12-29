@@ -57,7 +57,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
         data-width={inGame ? 'game' : contentWidthFor(pathname)}
         className={styles.main}
       >
-        <RoomReturn />
         {children}
       </main>
       {!inGame && (
@@ -75,6 +74,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       )}
       {/* Dans un salon, le pouce trouve « Lancer » ou la réponse ; la marque ramène à l'accueil */}
       {!inRoom && <TabBar />}
+      <RoomReturn />
     </div>
   )
 }

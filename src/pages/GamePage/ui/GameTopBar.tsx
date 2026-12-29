@@ -1,11 +1,10 @@
-import { Pause } from 'lucide-react'
+import { Pause, UserPlus } from 'lucide-react'
 import ChatButton from '@/components/layout/ChatButton'
-import RoomBar, { RoomBarButton, RoomCount } from '@/components/layout/RoomBar'
+import RoomBar, { RoomBarButton } from '@/components/layout/RoomBar'
+import { copyInviteLink } from '@/lib/game/invite'
 
 interface GameTopBarProps {
   roomCode: string
-  /** Joueurs connectés */
-  playerCount: number
   /** Absent en solo */
   inviteLink?: string | null
   onQuit: () => void // Ouvre la confirmation de sortie (voir QuitGameDialog)
@@ -15,10 +14,9 @@ interface GameTopBarProps {
   chat?: { open: boolean; unread: number; onToggle: () => void }
 }
 
-/** La barre du salon pendant la partie : inviter, le chat, la pause, sortir */
+/** Les commandes de la partie, sur la scène : le chat, inviter, la pause, sortir */
 export default function GameTopBar({
   roomCode,
-  playerCount,
   inviteLink,
   onQuit,
   onPause,
@@ -31,10 +29,17 @@ export default function GameTopBar({
       actions={
         <>
           {chat && <ChatButton {...chat} controls="game-chat" />}
+          {inviteLink && (
+            <RoomBarButton
+              icon={UserPlus}
+              label="Copier le lien du salon pour inviter des joueurs"
+              onClick={() => void copyInviteLink(inviteLink)}
+              data-testid="invite-button"
+            />
+          )}
           {onPause && (
             <RoomBarButton
               icon={Pause}
-              text="Pause"
               label="Mettre la partie en pause pour tout le monde"
               onClick={onPause}
               data-testid="pause-button"
@@ -43,7 +48,7 @@ export default function GameTopBar({
         </>
       }
     >
-      <RoomCount code={roomCode} count={playerCount} inviteLink={inviteLink} />
+      {inviteLink ? `Salon ${roomCode}` : 'En solo'}
     </RoomBar>
   )
 }

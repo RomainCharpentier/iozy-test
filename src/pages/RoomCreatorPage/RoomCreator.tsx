@@ -25,7 +25,6 @@ import { modeOf } from '@/lib/game/modes'
 import { getPlayerId } from '@/utils/playerId'
 import LobbyChat from '@/components/common/LobbyChat'
 import RoomBar from '@/components/layout/RoomBar'
-import barStyles from '@/components/layout/RoomBar.module.scss'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { settingsService } from '@/services/settingsService'
 
@@ -392,17 +391,19 @@ export default function RoomCreator({
 
   return (
     <div className={styles.layout}>
-      <RoomBar
-        confirm={connected > 1 ? 'Les autres joueurs restent dans le salon.' : undefined}
-        onQuit={() => {
-          leaveRoom()
-          onBack()
-        }}
-        actions={<LobbyChat roomCode={roomCode} players={players} />}
-      >
-        <span className={barStyles.name}>Ton salon</span>
-      </RoomBar>
       <LobbyStage
+        bar={
+          <RoomBar
+            confirm={connected > 1 ? 'Les autres joueurs restent dans le salon.' : undefined}
+            onQuit={() => {
+              leaveRoom()
+              onBack()
+            }}
+            actions={<LobbyChat roomCode={roomCode} players={players} />}
+          >
+            Ton salon
+          </RoomBar>
+        }
         mode={modeOf(rulesWithTeams(rules, teams))}
         players={players}
         tools={

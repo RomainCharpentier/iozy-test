@@ -4,7 +4,7 @@
 .badge {
   position: absolute;
   z-index: 4;
-  top: 1rem;
+  top: calc(var(--header-h, 0px) + 0.25rem);
   left: 1rem;
   display: flex;
   align-items: center;

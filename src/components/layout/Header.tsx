@@ -13,7 +13,7 @@ import styles from '@/components/layout/Header.module.scss'
 /**
  * Le bandeau du haut, le même sur chaque page et à chaque largeur, partie comprise : le site et
  * le joueur (marque, destinations, télé, son, réglages, compte). Rien du salon ni de la partie :
- * c'est `RoomBar`, juste dessous.
+ * c'est `RoomBar`, sur la scène.
  */
 export default function Header() {
   const { pathname } = useLocation()
@@ -22,7 +22,7 @@ export default function Header() {
   const sound = muted ? 'Rétablir le son' : 'Couper le son'
   return (
     <header className={styles.header}>
-      <div className={`iozy-verre ${styles.capsule} ${styles.site}`}>
+      <div className={`${styles.capsule} ${styles.site}`}>
         <AppSwitcher />
         <nav className={styles.nav} aria-label="Navigation principale">
           {navItems.map((item) => (
@@ -37,7 +37,7 @@ export default function Header() {
           ))}
         </nav>
       </div>
-      <div className={`iozy-verre ${styles.capsule} ${styles.tools}`}>
+      <div className={`${styles.capsule} ${styles.tools}`}>
         <CastButton />
         <button
           type="button"

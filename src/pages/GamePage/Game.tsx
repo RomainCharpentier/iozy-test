@@ -1539,28 +1539,34 @@ export default function Game({
           isGameEnded={showScore}
         />
         {!showScore && <ConnectionBanner />}
-        <GameTopBar
-          roomCode={roomCode ?? ''}
-          playerCount={gamePlayers.filter((p) => p.connected !== false).length}
-          inviteLink={inviteLink}
-          onQuit={() => setShowQuitConfirm(true)}
-          onPause={
-            isHost && !control.isAnimator && !control.pause && !showScore
-              ? control.pauseGame
-              : undefined
-          }
-          chat={
-            showScore || behindPause || alone || control.isAnimator || themePick?.playerId === myId
-              ? undefined
-              : {
-                  open: chatOpen,
-                  unread: chatOpen
-                    ? 0
-                    : live.messages.filter((m) => m.seq > chatSeen && m.playerId !== myId).length,
-                  onToggle: () => toggleChat(!chatOpen),
-                }
-          }
-        />
+        {/* À la fin, l'écran a ses propres boutons */}
+        {!showScore && (
+          <GameTopBar
+            roomCode={roomCode ?? ''}
+            inviteLink={inviteLink}
+            onQuit={() => setShowQuitConfirm(true)}
+            onPause={
+              isHost && !control.isAnimator && !control.pause && !showScore
+                ? control.pauseGame
+                : undefined
+            }
+            chat={
+              showScore ||
+              behindPause ||
+              alone ||
+              control.isAnimator ||
+              themePick?.playerId === myId
+                ? undefined
+                : {
+                    open: chatOpen,
+                    unread: chatOpen
+                      ? 0
+                      : live.messages.filter((m) => m.seq > chatSeen && m.playerId !== myId).length,
+                    onToggle: () => toggleChat(!chatOpen),
+                  }
+            }
+          />
+        )}
 
         {/* Main: Zone media/waveform centrée */}
         <div className={gameStyles.gameMain} data-testid="game-main" inert={behindPause}>

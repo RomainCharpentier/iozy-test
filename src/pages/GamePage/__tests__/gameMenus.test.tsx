@@ -66,12 +66,7 @@ function TopBarWithQuit({
   const [open, setOpen] = useState(false)
   return (
     <>
-      <GameTopBar
-        roomCode="ABC123"
-        playerCount={2}
-        inviteLink={INVITE}
-        onQuit={() => setOpen(true)}
-      />
+      <GameTopBar roomCode="ABC123" inviteLink={INVITE} onQuit={() => setOpen(true)} />
       <QuitGameDialog
         isOpen={open}
         isHost={isHost}
@@ -86,8 +81,8 @@ function TopBarWithQuit({
 }
 
 describe('Barre du haut', () => {
-  it('nomme Inviter et Quitter par aria-label et infobulle, avec le code et le nombre de joueurs', () => {
-    render(<GameTopBar roomCode="ABC123" playerCount={2} inviteLink={INVITE} onQuit={() => {}} />)
+  it('nomme Inviter et Quitter par aria-label et infobulle, avec le code', () => {
+    render(<GameTopBar roomCode="ABC123" inviteLink={INVITE} onQuit={() => {}} />)
     for (const [testId, label] of [
       ['invite-button', 'inviter'],
       ['quit-button', 'Quitter'],
@@ -96,11 +91,11 @@ describe('Barre du haut', () => {
       expect(button.getAttribute('aria-label')).toContain(label)
       expect(button.getAttribute('title')).toBe(button.getAttribute('aria-label'))
     }
-    expect(screen.getByTestId('room-bar').textContent).toBe('2 joueursABC123Quitter')
+    expect(screen.getByTestId('room-bar').textContent).toBe('Salon ABC123Quitter')
   })
 
   it('en solo : ni code ni invitation, seulement la sortie', () => {
-    render(<GameTopBar roomCode="ABC123" playerCount={1} onQuit={() => {}} />)
+    render(<GameTopBar roomCode="ABC123" onQuit={() => {}} />)
     expect(screen.getAllByRole('button')).toHaveLength(1)
     expect(screen.getByTestId('quit-button')).toBeTruthy()
   })
@@ -108,7 +103,7 @@ describe('Barre du haut', () => {
   it('chat : une pastille qui s’ouvre et compte les messages non lus', () => {
     const onToggle = vi.fn()
     const bar = (chat?: { open: boolean; unread: number; onToggle: () => void }) => (
-      <GameTopBar roomCode="ABC123" playerCount={2} onQuit={() => {}} chat={chat} />
+      <GameTopBar roomCode="ABC123" onQuit={() => {}} chat={chat} />
     )
     const { rerender } = render(bar({ open: false, unread: 2, onToggle }))
     const button = screen.getByRole('button', { name: 'Chat, 2 non lus' })
@@ -127,7 +122,7 @@ describe('Barre du haut', () => {
   it('Inviter copie le lien et affiche un toast', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-    render(<GameTopBar roomCode="ABC123" playerCount={2} inviteLink={INVITE} onQuit={() => {}} />)
+    render(<GameTopBar roomCode="ABC123" inviteLink={INVITE} onQuit={() => {}} />)
     await act(async () => {
       fireEvent.click(screen.getByTestId('invite-button'))
     })
@@ -139,7 +134,7 @@ describe('Barre du haut', () => {
     const writeText = vi.fn().mockRejectedValue(new Error('refus'))
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    render(<GameTopBar roomCode="ABC123" playerCount={2} inviteLink={INVITE} onQuit={() => {}} />)
+    render(<GameTopBar roomCode="ABC123" inviteLink={INVITE} onQuit={() => {}} />)
     await act(async () => {
       fireEvent.click(screen.getByTestId('invite-button'))
     })

@@ -1,24 +1,23 @@
 import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
-import { LogOut, UserPlus, Users, type LucideIcon } from 'lucide-react'
+import { LogOut, type LucideIcon } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import { copyInviteLink } from '@/lib/game/invite'
 import { soundManager } from '@/utils/sounds'
 import styles from '@/components/layout/RoomBar.module.scss'
 
-/** Un bouton de la barre : son symbole et son nom (le symbole seul sur téléphone) */
+/** Un bouton de la capsule : son symbole, et son nom quand `text` est donné (pas sur téléphone) */
 export function RoomBarButton({
   icon: Icon,
   text,
-  label = text,
+  label,
   tone,
   children,
   ...button
 }: {
   icon: LucideIcon
-  text: string
-  /** Le nom complet, quand le texte affiché l'abrège */
-  label?: string
-  tone?: 'danger' | 'main'
+  text?: string
+  /** Le nom complet, lu et en infobulle */
+  label: string
+  tone?: 'danger'
   children?: ReactNode
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
@@ -31,15 +30,15 @@ export function RoomBarButton({
       {...button}
     >
       <Icon size={18} aria-hidden="true" />
-      <span className={styles.text}>{text}</span>
+      {text && <span className={styles.text}>{text}</span>}
       {children}
     </button>
   )
 }
 
 /**
- * La barre du salon, sous l'en-tête et toujours au même endroit : au salon, en partie, et sur
- * les autres pages tant qu'il est ouvert. L'en-tête, lui, est au site et au profil (2026-12-29).
+ * Les commandes du salon et de la partie (chat, pause, sortie), dans le coin de la scène.
+ * L'en-tête, lui, est au site et au profil (2026-12-29).
  */
 export default function RoomBar({
   children,
@@ -48,7 +47,7 @@ export default function RoomBar({
   confirm,
   onQuit,
 }: {
-  /** À gauche : de quel salon il s'agit */
+  /** Téléphone : le nom du salon, à gauche */
   children: ReactNode
   /** À droite, avant « Quitter » */
   actions?: ReactNode
@@ -90,40 +89,5 @@ export default function RoomBar({
         onCancel={() => setAsking(false)}
       />
     </div>
-  )
-}
-
-/** En partie : combien on est, et le code (le toucher copie le lien) */
-export function RoomCount({
-  code,
-  count,
-  inviteLink,
-}: {
-  code: string
-  count: number
-  /** Absent en solo : personne ne peut entrer */
-  inviteLink?: string | null
-}) {
-  return (
-    <>
-      <span className={styles.count} title={`${count} joueur${count > 1 ? 's' : ''}`}>
-        <Users size={18} aria-hidden="true" />
-        {count}
-        <span className="iozy-sr-only"> joueur{count > 1 ? 's' : ''}</span>
-      </span>
-      {inviteLink && (
-        <button
-          type="button"
-          className={styles.button}
-          aria-label="Copier le lien du salon pour inviter des joueurs"
-          title="Copier le lien du salon pour inviter des joueurs"
-          data-testid="invite-button"
-          onClick={() => void copyInviteLink(inviteLink)}
-        >
-          <UserPlus size={18} aria-hidden="true" />
-          <span className={styles.code}>{code}</span>
-        </button>
-      )}
-    </>
   )
 }
