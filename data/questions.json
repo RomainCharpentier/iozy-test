@@ -18683,5 +18683,1150 @@
         "Ranma"
       ]
     }
+  ],
+  "youtubeurs": [
+    {
+      "id": "8ab3eaff-1246-4a14-bb1a-9f9cdb4aa7d6",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=st8xWyMZXOU",
+      "answer": "Time Time",
+      "hint": "Boys band imaginaire à l'allemande",
+      "duration": 213,
+      "fields": {
+        "artist": "Squeezie"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "4a72a556-1ca8-40d2-a0d6-b01c0ea1bfed",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UZLNgz1AqCE",
+      "answer": "Mirador",
+      "hint": "Tube de l'été né d'un défi, 2019",
+      "duration": 171,
+      "fields": {
+        "artist": "Squeezie"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "3397eb6e-6814-4b98-8577-31ee542d4d0a",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uGSu6mhk3RQ",
+      "answer": "Top 1",
+      "aliases": [
+        "Top Un"
+      ],
+      "hint": "Sommet du classement, 2018",
+      "duration": 164,
+      "fields": {
+        "artist": "Squeezie"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "a7963eb9-11ee-473b-b399-fdcc1c3eee4a",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=L3pqPw9ipCg",
+      "answer": "Bye Bye",
+      "hint": "Duo d'adieux, 2019",
+      "duration": 171,
+      "fields": {
+        "artist": "Squeezie, Joyca"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "8c030186-3ebd-4e90-b3f9-46028b1aed28",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oQ0mehzV-y8",
+      "answer": "Servis",
+      "hint": "Rap, 2020",
+      "duration": 296,
+      "fields": {
+        "artist": "Squeezie, Gambi"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "af179449-62bc-49a0-9657-06c966eeab83",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QXp8RcObYSs",
+      "answer": "Confinés",
+      "hint": "Tout le monde à la maison, printemps 2020",
+      "duration": 200,
+      "fields": {
+        "artist": "Joyca"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "80ce0d45-f36e-4440-a4ac-5b0ae3627dec",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Icey1kz5qWk",
+      "answer": "High",
+      "hint": "Rap planant, 2018",
+      "duration": 217,
+      "fields": {
+        "artist": "Joyca"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "9e9eacf9-0c08-46b0-8315-342e352a1ccd",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kaMeEfffXL0",
+      "answer": "Millionaire",
+      "aliases": [
+        "Millionnaire"
+      ],
+      "hint": "Rêves de fortune, 2020",
+      "duration": 169,
+      "fields": {
+        "artist": "Joyca"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "9e37915f-db26-4109-a550-efdde8d214ad",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=L-lJ4XJOCP4",
+      "answer": "Heart & Soul",
+      "hint": "Duo pop en partie en anglais, 2018",
+      "duration": 163,
+      "fields": {
+        "artist": "Joyca, Boostee"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "2e0484aa-ac9b-4def-bf05-cdd4169732ee",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7HIu0U1wlwk",
+      "answer": "Haut de Gamme",
+      "hint": "Duo pop, 2019",
+      "duration": 164,
+      "fields": {
+        "artist": "Joyca, Boostee"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "d2db270e-428f-44b7-a214-ac4bb10a9a5b",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LJaCSPxDrSg",
+      "answer": "Jamais",
+      "hint": "Rap en duo, 2019",
+      "duration": 195,
+      "fields": {
+        "artist": "Mister V, PLK"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "0fc3a2c9-560b-4589-a928-a4296a80a8a7",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EKsUluITbUI",
+      "answer": "Top album",
+      "hint": "Rap parodique, 2017",
+      "duration": 204,
+      "fields": {
+        "artist": "Mister V"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "44db2063-dcc0-476e-a789-06376fc7668c",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oErdnnRV9g0",
+      "answer": "Viano",
+      "hint": "Rap en duo, 2018",
+      "duration": 270,
+      "fields": {
+        "artist": "Mister V, Samy Ceezy"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "fa83ad4d-3782-45d6-a10a-7a63eb9d8bca",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9zlw7khkrMQ",
+      "answer": "Apollo 13",
+      "hint": "Rap et espace, 2017",
+      "duration": 238,
+      "fields": {
+        "artist": "Mister V, Juice"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "3d03af35-b21a-4c0c-b3a4-bcef1226a8ea",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aOEdWj8QC4A",
+      "answer": "Miami Heat",
+      "hint": "Rap et basket, 2020",
+      "duration": 174,
+      "fields": {
+        "artist": "Mister V"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "11d52e11-4fd6-4035-80c7-1d11ccc81742",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IFcxEfRO3n4",
+      "answer": "Fier",
+      "hint": "Premier clip d'un ado du Nord, 2020",
+      "duration": 143,
+      "fields": {
+        "artist": "Michou"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "e60977c5-8289-406e-83ab-4bb4343acb6d",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OwXihHvh8gc",
+      "answer": "Rockstar",
+      "hint": "Duo d'amis, 2021",
+      "duration": 209,
+      "fields": {
+        "artist": "Michou, Inoxtag"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "dd9d2931-51ad-4b04-a52a-147da94d0015",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=h4T2X2x7RFU",
+      "answer": "Dans le club",
+      "hint": "Soirée et piste de danse, 2020",
+      "duration": 164,
+      "fields": {
+        "artist": "Michou"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "97bb52b1-ad15-433f-962a-f071b5c29e4a",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7-21D09SNcw",
+      "answer": "My Life",
+      "hint": "Autoportrait en chanson, 2020",
+      "duration": 209,
+      "fields": {
+        "artist": "Michou"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "bfbd1856-18fd-4c96-b8b9-1a905a75229f",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wKQiJDWc2EE",
+      "answer": "M2LT",
+      "hint": "Un sigle pour titre, 2020",
+      "duration": 159,
+      "fields": {
+        "artist": "Michou"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "6f2d6155-70b0-4573-8ada-91c5a54d0cb5",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KGM_2z4GW-8",
+      "answer": "Mili mili",
+      "hint": "Tube d'un ado, 2019",
+      "duration": 163,
+      "fields": {
+        "artist": "Inoxtag"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "b8027337-382d-4b31-b114-fe287fe87cd8",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=56HGTFZabxA",
+      "answer": "Funkinox",
+      "hint": "Rétro et paillettes, 2020",
+      "duration": 196,
+      "fields": {
+        "artist": "Inoxtag, Kazzey"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "567f99f8-cd87-4b34-b471-687969565c14",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=J3H3TqyiW98",
+      "answer": "Pas b'soin d'toi",
+      "aliases": [
+        "Pas besoin de toi"
+      ],
+      "hint": "Duo de rupture, 2021",
+      "duration": 187,
+      "fields": {
+        "artist": "Inoxtag, La Sirène"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "76aed809-264c-40b2-b61f-033ed9f3749e",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tnykCiOUthc",
+      "answer": "Dans La Zone",
+      "hint": "Rap, 2022",
+      "duration": 177,
+      "fields": {
+        "artist": "Inoxtag"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "fd5551a2-551f-4fec-a03d-cad6c0bf4ce2",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=t4h8j9xLyxQ",
+      "answer": "Je me souviens",
+      "hint": "Clip pour les gestes barrières, 2021",
+      "duration": 283,
+      "fields": {
+        "artist": "McFly et Carlito"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "7cf61591-1018-4d28-a2d8-5b38fb16f68e",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8vPHW1ezC68",
+      "answer": "J'effectue le dab",
+      "aliases": [
+        "Le dab"
+      ],
+      "hint": "Un geste à la mode en 2016",
+      "duration": 102,
+      "fields": {
+        "artist": "McFly et Carlito"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "ba04daec-351d-4453-9227-30c0a900ea3f",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1-ac8jxb66U",
+      "answer": "Ok boomer",
+      "hint": "Choc des générations, 2020",
+      "duration": 219,
+      "fields": {
+        "artist": "McFly et Carlito"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "eff723e6-edce-41d1-afed-ebdcad9ca58b",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ExFxZme3cYQ",
+      "answer": "Infini +1000",
+      "aliases": [
+        "Infini plus mille"
+      ],
+      "hint": "Le jeu de qui en a le plus, 2021",
+      "duration": 204,
+      "fields": {
+        "artist": "McFly et Carlito"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "b1a7c5b4-537a-44ab-aefe-1aa53f2b9026",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=d-32yDORZBA",
+      "answer": "La chanson des choses inutiles",
+      "hint": "Inventaire de ce qui ne sert à rien, 2021",
+      "duration": 224,
+      "fields": {
+        "artist": "McFly et Carlito, Julien Doré"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "212a92af-1ebe-48d8-a0da-dee57a76651f",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZI3rdGB1JxU",
+      "answer": "Rap battle division",
+      "aliases": [
+        "Rap Battle"
+      ],
+      "hint": "Affrontement en rimes, 2019",
+      "duration": 319,
+      "fields": {
+        "artist": "CYRILmp4"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "49f293bd-0f88-46d0-b70a-a2ad839cacb9",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Pms4QdjCmmI",
+      "answer": "J'adore vos commentaires",
+      "hint": "Réponse aux internautes, 2018",
+      "duration": 171,
+      "fields": {
+        "artist": "CYRILmp4"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "c69f31c6-3b27-4a6e-9cf0-66f4cb37bca7",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GWkOJWRQiB0",
+      "answer": "Biban",
+      "hint": "Tube d'un vidéaste de Fortnite, 2020",
+      "duration": 178,
+      "fields": {
+        "artist": "Jeanfils"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "979876c7-95a8-4491-b60e-7bb275ca9da4",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QCP7k7N6kqA",
+      "answer": "T'es un bambi",
+      "hint": "Insulte de joueur, 2019",
+      "duration": 161,
+      "fields": {
+        "artist": "Jeanfils"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "6181b51b-63ca-4b08-9d79-c7a4db22518f",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Vs8xH3ED5D8",
+      "answer": "La fête",
+      "hint": "Soirée, 2021",
+      "duration": 176,
+      "fields": {
+        "artist": "Jeanfils"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "73845283-8229-4747-837b-81c6810bcc4c",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=W7GMFmTfXP0",
+      "answer": "Je vais à Pleasant Park",
+      "aliases": [
+        "Pleasant Park"
+      ],
+      "hint": "Virée dans une ville de Fortnite, 2018",
+      "duration": 161,
+      "fields": {
+        "artist": "Jeanfils"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "ddf73839-5421-4746-99fe-7b11347c454d",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=A6yo01UWoaU",
+      "answer": "Balade à deux",
+      "hint": "Chanson d'amour, 2022",
+      "duration": 175,
+      "fields": {
+        "artist": "Mastu"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "bb7595da-2840-4c2c-ae76-1a587f337936",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GE_juCXAVOU",
+      "answer": "Déprime",
+      "hint": "Coup de blues, 2021",
+      "duration": 200,
+      "fields": {
+        "artist": "Mastu"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "c198ba56-a865-4d4b-81bd-54b373d72483",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BeA3jyJmweo",
+      "answer": "Tsunami",
+      "hint": "Duo, 2022",
+      "duration": 166,
+      "fields": {
+        "artist": "Mastu, Sheli-Rose"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "3232e68a-c443-4dcd-935a-4ea71c79f02c",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nh6gI_hzjdw",
+      "answer": "Wayeh",
+      "hint": "Tube dansant, 2024",
+      "duration": 150,
+      "fields": {
+        "artist": "Theodort"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "d8a77a61-0e16-49b6-a346-e4c601f80413",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CV-kYMr2Rf0",
+      "answer": "Toko dombi",
+      "hint": "Tube dansant, 2024",
+      "duration": 161,
+      "fields": {
+        "artist": "Theodort"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "7ddbd107-1692-467b-b35a-38c68ce5cda0",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=umoPU_LzF5A",
+      "answer": "Taedium",
+      "hint": "Un titre en latin, 2020",
+      "duration": 260,
+      "fields": {
+        "artist": "Seb"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "4dde0906-be82-4bc1-b042-5a2cf9ac0406",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=089pIT0okmw",
+      "answer": "WAW",
+      "hint": "Freestyle, 2018",
+      "duration": 182,
+      "fields": {
+        "artist": "Seb"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "2b6c40af-f59b-4585-91aa-ebc71a9e06a4",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FUvs2XI6rPc",
+      "answer": "Je sais pas danser",
+      "hint": "Aveu sur la piste, 2016",
+      "duration": 239,
+      "fields": {
+        "artist": "Natoo"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "c62018e2-3a50-42cd-9f1a-00b0fcdc6bdc",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WFdqC2E2Llg",
+      "answer": "La chanson de l'humour",
+      "aliases": [
+        "L'humour"
+      ],
+      "hint": "Une recette pour faire rire, 2015",
+      "duration": 126,
+      "fields": {
+        "artist": "Natoo"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "5beec835-5a2f-43c5-9921-1b5d8f79dd46",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=a021WhobrLc",
+      "answer": "La chanson des licornes",
+      "aliases": [
+        "Les licornes"
+      ],
+      "hint": "Hymne à un animal imaginaire, 2014",
+      "duration": 120,
+      "fields": {
+        "artist": "Natoo"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "85041dc8-6c52-40ac-a915-f1fd579b2798",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4Ns1IVTKa_Q",
+      "answer": "La cour des grands",
+      "hint": "Clash entre vidéastes, 2019",
+      "duration": 129,
+      "fields": {
+        "artist": "Cyprien"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "fb18a2b3-7559-4c66-afef-64870eb982db",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=y5iIRi3galM",
+      "answer": "Le Patron de YouTube",
+      "hint": "Roi d'une plateforme, 2016",
+      "duration": 215,
+      "fields": {
+        "artist": "Cyprien"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "c0406f55-7560-4f1e-b991-eed148c0433c",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BrGwJC6PiB0",
+      "answer": "Comme une merde",
+      "hint": "Titre grossier, 2012",
+      "duration": 184,
+      "fields": {
+        "artist": "Cyprien, Mister V"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "a5877040-ae17-4deb-a399-219d1c090f4a",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lnbrTzMm3i8",
+      "answer": "La chanson putaclic",
+      "aliases": [
+        "Putaclic"
+      ],
+      "hint": "Tout pour attirer les vues, 2017",
+      "duration": 211,
+      "fields": {
+        "artist": "Amixem, YouTunes"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "ce551bcf-459f-45be-9380-c3988d726fd4",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=sjOZtB16NF0",
+      "answer": "La chanson des commentaires",
+      "hint": "Écrite avec les messages des abonnés, 2020",
+      "duration": 284,
+      "fields": {
+        "artist": "Amixem"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "80c256fe-4b7f-4909-a622-8d17a6d712f5",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ea8PvFSQfCI",
+      "answer": "Le Son des enfers",
+      "aliases": [
+        "Son des enfers"
+      ],
+      "hint": "Hommage à Dragon Ball, 2018",
+      "duration": 289,
+      "fields": {
+        "artist": "Kevin Tran"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "2b0eacf5-4415-41bc-89be-d61dc08644db",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aaEgiYVEjX4",
+      "answer": "Battle Royale",
+      "hint": "Cent joueurs, un survivant, 2018",
+      "duration": 154,
+      "fields": {
+        "artist": "Doigby"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "8c588b27-e110-431f-8c8f-ec65c8ce4a51",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8P5WCI0iQlo",
+      "answer": "Guerrier",
+      "hint": "Rap de joueur, 2015",
+      "duration": 166,
+      "fields": {
+        "artist": "Doigby"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "177d639d-e806-44e7-8281-0db62d30b031",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mIZyVIE_Uuc",
+      "answer": "GL HF",
+      "aliases": [
+        "Good Luck Have Fun"
+      ],
+      "hint": "Politesse avant une partie en ligne, 2017",
+      "duration": 226,
+      "fields": {
+        "artist": "Doigby, Hexakil"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "3ef7dd06-2c94-4520-a1a4-919feded13b5",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3ERFpObV_7k",
+      "answer": "Pince",
+      "hint": "Rap en duo, 2021",
+      "duration": 140,
+      "fields": {
+        "artist": "LeBouseuh, Inoxtag"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "915d9806-6257-4768-a2b7-a33b8b54200e",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZLYhZiDmWro",
+      "answer": "Ça va aller",
+      "hint": "Chanson optimiste, 2021",
+      "duration": 158,
+      "fields": {
+        "artist": "Pidi"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "d6f80340-70e0-4f1a-901d-5596407392c6",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ginDGcbqVcI",
+      "answer": "Les Boss",
+      "hint": "Duo de joueurs, 2020",
+      "duration": 178,
+      "fields": {
+        "artist": "LeBouseuh, Pidi"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "e0164740-23da-4d23-aff1-09707bf782b7",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=K84PgxF0WPU",
+      "answer": "Dans ma folie",
+      "hint": "Rap mélodique, 2021",
+      "duration": 173,
+      "fields": {
+        "artist": "Pidi"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "dcf6841f-d261-4cd8-8693-a823b163d361",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CG-6PkqqQCs",
+      "answer": "Cheveux",
+      "hint": "Affaire de coiffure, 2017",
+      "duration": 184,
+      "fields": {
+        "artist": "Maxenss"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "0d5ab24a-0602-407f-9fc6-f2fd708a0db1",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HsrJd7RGVV0",
+      "answer": "C'est toi",
+      "hint": "Chanson d'amour, 2022",
+      "duration": 185,
+      "fields": {
+        "artist": "Pidi"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "cd49cba5-9f07-455f-ba8f-53d16d39dfc7",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=R6tVYc6nXAU",
+      "answer": "Flûtiste",
+      "hint": "Musicien à vent, 2019",
+      "duration": 171,
+      "fields": {
+        "artist": "Maxenss"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "7bf72d15-8966-4163-8d3a-28027c260a48",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-HLysai9jH8",
+      "answer": "Champagne",
+      "hint": "Duo et bulles, 2026",
+      "duration": 134,
+      "fields": {
+        "artist": "Anyme, Meryl"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "e79808ce-a038-4eac-b58d-cfb6b354b337",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Uhmg30gpTiQ",
+      "answer": "Shamballa",
+      "hint": "Tube en duo, 2025",
+      "duration": 154,
+      "fields": {
+        "artist": "Anyme, Shaydee's"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "fcb34360-43a5-4b13-95be-94a886fbf3e0",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mvEPxWVI04c",
+      "answer": "Clash Tibo InShape",
+      "aliases": [
+        "Tibo InShape"
+      ],
+      "hint": "Réponse en musique dans un couple, 2020",
+      "duration": 153,
+      "fields": {
+        "artist": "Juju Fitcats"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "46a69c31-00a8-4a6f-be66-098c276067b7",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DwOrxq_dJlg",
+      "answer": "De New York à Paris",
+      "hint": "D'une ville à l'autre, 2025",
+      "duration": 115,
+      "fields": {
+        "artist": "Anyme"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "b1bbfc45-b7fb-4845-a694-67810da2e37e",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l-ymnwzJoBY",
+      "answer": "Le rap des p'tits chats",
+      "aliases": [
+        "Le rap des petits chats"
+      ],
+      "hint": "Félins en rimes, 2018",
+      "duration": 210,
+      "fields": {
+        "artist": "Juju Fitcats"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "fc48d391-5fea-4e3e-bb07-189b70109429",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NbzDYdwkPt0",
+      "answer": "C'est qui Maxime ?",
+      "aliases": [
+        "Maxime"
+      ],
+      "hint": "Une question sur un garçon, 2024",
+      "duration": 178,
+      "fields": {
+        "artist": "Léna Situations"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "635e2943-05a1-49e7-8080-8dd2b4317ca5",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DuQyjlxkZ5s",
+      "answer": "Mélanie",
+      "hint": "Un prénom, rap parodique, 2019",
+      "duration": 192,
+      "fields": {
+        "artist": "MC Guillaume"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "48123d0b-341e-4e92-904b-32b518af2cb9",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=v5o0rDYlyrk",
+      "answer": "Swipe",
+      "hint": "Appli de rencontres, 2019",
+      "duration": 214,
+      "fields": {
+        "artist": "Natoo"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "ad3f0942-d61a-4535-b234-32b85badaa9c",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Sda4R7xH970",
+      "answer": "Teamshape",
+      "hint": "Hymne de la musculation, 2017",
+      "duration": 158,
+      "fields": {
+        "artist": "Tibo InShape"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "807875fa-c470-4ffa-a60d-ca918beeb5a4",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=P_xsU0Xo0pY",
+      "answer": "Clash Juju Fitcats",
+      "aliases": [
+        "Juju Fitcats"
+      ],
+      "hint": "Dispute de couple en rimes, 2020",
+      "duration": 136,
+      "fields": {
+        "artist": "Tibo InShape"
+      },
+      "tags": [
+        "Années 2020"
+      ]
+    },
+    {
+      "id": "3fe0d1f6-f152-4ab2-a397-8de48cf8cc45",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ri4iXLV5hCU",
+      "answer": "Pokémon",
+      "hint": "Dresseur musclé, 2019",
+      "duration": 208,
+      "fields": {
+        "artist": "Tibo InShape"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    },
+    {
+      "id": "81507bea-0553-43eb-aa3b-658553601bd9",
+      "category": "youtubeurs",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Rd8UD7WUIr8",
+      "answer": "Papy InShape",
+      "hint": "Un retraité à la salle, 2017",
+      "duration": 228,
+      "fields": {
+        "artist": "Tibo InShape"
+      },
+      "tags": [
+        "Années 2010"
+      ]
+    }
   ]
 }
