@@ -5,6 +5,7 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
 import { ODDS, PACK_SIZE, PRICES, RARITY, SHARDS, buyPiece, normalizeOwned, openPack, owns, packsOf } from './packs.js'
+import { CHIBI_AVATARS } from './chibi.js'
 import { emptyProgress, normalizeProgress, openPackFor, buyPieceFor, xpForLevel } from './progress.js'
 
 /** Un tirage fixé : renvoie les valeurs dans l'ordre, en boucle */
@@ -25,13 +26,22 @@ describe('Paquets', () => {
     for (const r of Object.keys(ODDS)) assert.ok(Object.values(RARITY).includes(r), r)
   })
 
-  test('une mythique (1 %) : Platine, une tenue mythique ou le Prisme', () => {
+  test('chaque personnage a un seul skin mythique et au moins un légendaire', () => {
+    const chromas = ['Corail', 'Cerise', 'Menthe', 'Minuit', 'Or', 'Platine']
+    for (const { id, palettes } of CHIBI_AVATARS) {
+      const skins = palettes.slice(1).filter(([, name]) => !chromas.includes(name)).map(([pid]) => RARITY[`palette:${id}:${pid}`])
+      assert.strictEqual(skins.filter(r => r === 'mythique').length, 1, id)
+      assert.ok(skins.includes('legendaire'), id)
+    }
+  })
+
+  test('une mythique (1 %) : une tenue mythique ou le Prisme', () => {
     const p = { ...emptyProgress(), achievements: { a: 'T' } }
     // le tirage part des mythiques (0 à 1 %)
     const { pieces } = openPack(p, 1, fixed(0.99, 0, 0.99, 0, 0.005, 0))
     const top = pieces[PACK_SIZE - 1]
     assert.strictEqual(top.rarity, 'mythique')
-    assert.match(top.key, /^(palette:.*:(platine|samourai|smoking|comete|tapis-rouge|tambour-major|mage|glam|opera|ninja|pirate|mecha|magique|combat|detective|gakuran|sensei)|effect:prisme)$/)
+    assert.match(top.key, /^(palette:(pulsar:ninja|groove:pirate|orbit-7:mecha|bobine:magique|kazoo:combat|miso:mage|riff:glam|maestra:opera)|effect:prisme)$/)
   })
 
   test('les effets sortent des paquets, « aucun » est à tous', () => {

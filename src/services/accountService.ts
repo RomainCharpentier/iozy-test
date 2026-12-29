@@ -4,7 +4,7 @@
  */
 import { ApiError } from '@/api/client'
 import { accountApi } from '@/api/account'
-import type { AccountChange, FriendsView, GameAccount } from '@/api/account'
+import type { AccountChange, FriendsView, GameAccount, Rarity } from '@/api/account'
 
 export type {
   AccountChange,
@@ -112,6 +112,11 @@ export const RARITY_NAMES = {
   legendaire: 'Légendaire',
   mythique: 'Mythique',
 } as const
+
+const RARITY_ORDER = Object.keys(RARITY_NAMES)
+/** De la pièce de départ (sans rareté) à la mythique */
+export const byRarity = (a: { rarity: Rarity | null }, b: { rarity: Rarity | null }) =>
+  RARITY_ORDER.indexOf(a.rarity ?? '') - RARITY_ORDER.indexOf(b.rarity ?? '')
 
 /** Les amis et les demandes reçues ; null si le serveur ne répond pas */
 export async function loadFriends(): Promise<FriendsView | null> {

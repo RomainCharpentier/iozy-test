@@ -1,9 +1,9 @@
 # Skins repeints : prompts ChatGPT
 
-Un skin légendaire ou mythique = une **tenue repeinte** du même personnage, listée dans ses palettes
+Un skin = une **tenue repeinte** du même personnage, listée dans ses palettes
 (`outfit` d'une palette, `skins` dans `avatar.json`). On doit le reconnaître au premier coup d'œil :
-même visage, même coiffure ou même écran, mêmes couleurs, seule la tenue change. Les rares, elles,
-gardent le dessin d'origine (couleurs, ou lunettes dessinées par le moteur pour Pulsar).
+même visage, même coiffure ou même écran, mêmes couleurs, seule la tenue change. Les chromas et les
+lunettes de Pulsar gardent le dessin d'origine (couleurs, ou lunettes dessinées par le moteur).
 
 Les tenues **clin d'œil** (2026-12-08) vont plus loin : un genre d'anime (ninja, pirate, mécha,
 magical girl, arts martiaux, détective, voyou de lycée, vieux maître), et les **accessoires peuvent
@@ -75,19 +75,19 @@ découpe (même résultat que `split_sheet.py`, `make_masks.py`, `export_web.py`
 en superposant la tête d'origine, on enregistre : le skin entre dans les paquets (ou remplace les
 images d'un skin existant). Les scripts Python restent pour les skins livrés avec le jeu.
 
-## Raretés (revues le 2026-12-07)
+## Raretés (revues le 2026-12-29)
 
-Même échelle pour tous les personnages :
+Chromas, les mêmes pour tous : Corail et Cerise communes, Menthe et Minuit rares (lueur), Or et Platine légendaires.
 
 | Rareté | Ce que c'est | Pulsar | Groove | Orbit-7 | Bobine | Kazoo | Miso | Riff | Maestra |
 |---|---|---|---|---|---|---|---|---|---|
-| commune | une recoloration | Aurore, Corail | Lagon, Cerise | Soleil, Sauge | Lilas, Corail | Cerise, Lilas | Pêche, Soleil | Glacier, Soleil | Cerise, Soleil |
-| rare | une recoloration avec lueur, ou des lunettes | Néon, Minuit, Lecture, Électro | Menthe, Océan | Bonbon, Lavande | Minuit, Menthe | Lagon, Bonbon | Bonbon, Lavande | Néon, Minuit | Lagon, Menthe |
-| légendaire | Or, et une tenue de tous les jours repeinte | Or, Hiver, Rock | Or, Capuche, Plage | Or, Hiver, Pilote | Or, Réalisatrice, Pluie | Or, Jazz, Kiosque | Or, Pyjama, Tournoi | Or, Cuir, Garage | Or, Répétition, Plein air |
-| mythique | Platine, la tenue la plus spectaculaire (coiffe ou silhouette changée) et une tenue clin d'œil | Platine, Samouraï, Ninja | Platine, Smoking, Pirate | Platine, Comète, Mécha | Platine, Tapis rouge, Magique | Platine, Tambour-major, Combat | Platine, Mage, Détective | Platine, Glam, Gakuran | Platine, Opéra, Sensei |
+| commune | un détail change | Lecture | Capuche | | | | | | |
+| rare | une tenue de tous les jours, ou une seule pièce forte | Électro, Hiver, Rock | Plage | Hiver, Comète | Réalisatrice, Pluie | Jazz, Kiosque | Pyjama, Tournoi | Cuir, Garage | Répétition, Plein air |
+| légendaire | un costume complet | Samouraï | Smoking | Pilote | Tapis rouge | Tambour-major | Détective | Gakuran | Sensei |
+| mythique | un seul par personnage : toute la silhouette change | Ninja | Pirate | Mécha | Magique | Combat | Mage | Glam | Opéra |
 
-Dans `avatar.json` (et `CHIBI_AVATARS` côté serveur), les palettes suivent cet ordre : origine,
-communes, rares, tenues légendaires, Or, tenue mythique, tenue clin d'œil, Platine.
+Dans `avatar.json` (et `CHIBI_AVATARS` côté serveur), les palettes gardent leur ordre d'arrivée ;
+le Profil et l'atelier rangent les skins par rareté.
 
 ## Le message commun (une fois, avant le premier skin)
 
@@ -108,7 +108,7 @@ d'effet. Chaque prompt commence donc par :
 > to right: neutral, happy, sad), feet on the same ground line, plain flat grey #808080, no floor, no
 > shadow, no text, no logo, no manga symbols (no effect lines, sparkles, sweat drops or hearts).
 
-## Pulsar · Samouraï (`samourai`, mythique)
+## Pulsar · Samouraï (`samourai`, légendaire)
 
 > Generate an image: Pulsar's model sheet, outfit variant SAMURAI. Keep her soft cyan-teal hair in a
 > high messy bun with loose strands, her big teal eyes and her oversized round headphones with cyan
@@ -120,7 +120,7 @@ d'effet. Chaque prompt commence donc par :
 > hilt. 2 happy: big closed-eye smile, one fist raised at shoulder height. 3 sad: small pout, looking
 > down, one hand rubbing the back of her neck.
 
-## Groove · Capuche (`capuche`, légendaire)
+## Groove · Capuche (`capuche`, commune)
 
 > Generate an image: Groove's model sheet, outfit variant HOOD UP. Same warm brown skin, same face,
 > small hoop earrings. No cap: the navy hoodie's hood is pulled up over his head, a few dark brown
@@ -131,7 +131,7 @@ d'effet. Chaque prompt commence donc par :
 > the edge of the hood. 2 happy: wide grin with a wink, pointing at the viewer. 3 sad: small pout,
 > looking down, pulling the hood forward over his brow.
 
-## Orbit-7 · Comète (`comete`, mythique)
+## Orbit-7 · Comète (`comete`, rare)
 
 > Generate an image: Orbit-7's model sheet, outfit variant NEW HELMET "COMET". Same small DJ robot,
 > same face ONLY on the dark navy screen with simple mint pixel shapes, same off-white body with
@@ -143,7 +143,7 @@ d'effet. Chaque prompt commence donc par :
 > wide smile, fist raised. 3 sad: dot eyes with slanted lines, small wavy mouth, head down, the
 > antenna drooping.
 
-## Pulsar · Hiver (`hiver`, légendaire)
+## Pulsar · Hiver (`hiver`, rare)
 
 > Generate an image: Pulsar's model sheet, outfit variant WINTER. Keep her soft cyan-teal hair in a
 > high messy bun with loose strands, her big teal eyes and her oversized round headphones with cyan
@@ -154,7 +154,7 @@ d'effet. Chaque prompt commence donc par :
 > 2 happy: big closed-eye smile, both mittened hands raised at shoulder height. 3 sad: small pout,
 > looking down, chin hidden in the scarf, shoulders lowered.
 
-## Pulsar · Rock (`rock`, légendaire)
+## Pulsar · Rock (`rock`, rare)
 
 > Generate an image: Pulsar's model sheet, outfit variant ROCK. Keep her hair, eyes and headphones.
 > New outfit: a cropped navy leather jacket with pink lining and small silver studs on the
@@ -165,7 +165,7 @@ d'effet. Chaque prompt commence donc par :
 > belt. 2 happy: big closed-eye grin, one arm raised making the rock-and-roll horns hand sign. 3 sad:
 > small pout, looking down, both hands in the jacket pockets.
 
-## Groove · Plage (`plage`, légendaire)
+## Groove · Plage (`plage`, rare)
 
 > Generate an image: Groove's model sheet, outfit variant BEACH. Same warm brown skin, same face,
 > same dark brown curls, small hoop earrings. No cap: an amber bucket hat with a violet band, the
@@ -177,7 +177,7 @@ d'effet. Chaque prompt commence donc par :
 > happy: wide grin with a wink, thumbs up. 3 sad: small pout, looking down, pulling the hat brim
 > down.
 
-## Groove · Smoking (`smoking`, mythique)
+## Groove · Smoking (`smoking`, légendaire)
 
 > Generate an image: Groove's model sheet, outfit variant TUXEDO. Same warm brown skin, same face,
 > small hoop earrings. No cap: his dark brown curls neatly styled up, the round violet-tinted
@@ -189,7 +189,7 @@ d'effet. Chaque prompt commence donc par :
 > wide grin with a wink, pointing at the viewer with both hands. 3 sad: small pout, looking down,
 > loosening the bow tie.
 
-## Orbit-7 · Hiver (`hiver`, légendaire)
+## Orbit-7 · Hiver (`hiver`, rare)
 
 > Generate an image: Orbit-7's model sheet, outfit variant WINTER. Same small DJ robot, same round
 > violet helmet with its two antennas, same face ONLY on the dark navy screen with simple mint pixel
@@ -214,7 +214,7 @@ d'effet. Chaque prompt commence donc par :
 > two upward arcs, wide smile, fist raised. 3 sad: dot eyes with slanted lines, small wavy mouth,
 > head down, hands behind its back.
 
-## Bobine · Réalisatrice (`realisatrice`, légendaire)
+## Bobine · Réalisatrice (`realisatrice`, rare)
 
 > Generate an image: Bobine's model sheet, outfit variant FILM DIRECTOR. Same deep brown skin, same
 > face and big dark eyes, same short straight black bob with blunt bangs, small amber hoop earrings.
@@ -226,7 +226,7 @@ d'effet. Chaque prompt commence donc par :
 > fist raised at shoulder height. 3 sad: small pout, looking down, one hand rubbing the back of her
 > neck.
 
-## Bobine · Pluie (`pluie`, légendaire)
+## Bobine · Pluie (`pluie`, rare)
 
 > Generate an image: Bobine's model sheet, outfit variant RAINY DAY. Same deep brown skin, same face
 > and big dark eyes, same short straight black bob with blunt bangs, small amber hoop earrings. Same
@@ -237,7 +237,7 @@ d'effet. Chaque prompt commence donc par :
 > a pocket. 2 happy: big closed-eye smile, the closed umbrella raised high in one hand. 3 sad: small
 > pout, looking down, holding the closed umbrella low, shoulders lowered.
 
-## Bobine · Tapis rouge (`tapis-rouge`, mythique)
+## Bobine · Tapis rouge (`tapis-rouge`, légendaire)
 
 > Generate an image: Bobine's model sheet, outfit variant RED CARPET GALA. Same deep brown skin,
 > same face and big dark eyes, same short straight black bob with blunt bangs, small amber hoop
@@ -249,7 +249,7 @@ d'effet. Chaque prompt commence donc par :
 > happy: big closed-eye smile, one gloved hand waving at shoulder height. 3 sad: small pout, looking
 > down, one gloved hand rubbing the back of her neck.
 
-## Kazoo · Jazz (`jazz`, légendaire)
+## Kazoo · Jazz (`jazz`, rare)
 
 > Generate an image: Kazoo's model sheet, outfit variant JAZZ CLUB. Same light freckled skin, same
 > face, same short messy auburn hair, same stocky build, still holding his shiny amber trumpet. No
@@ -261,7 +261,7 @@ d'effet. Chaque prompt commence donc par :
 > eyebrows raised in the middle, looking down, trumpet hanging low, other hand rubbing the back of
 > his neck.
 
-## Kazoo · Kiosque (`kiosque`, légendaire)
+## Kazoo · Kiosque (`kiosque`, rare)
 
 > Generate an image: Kazoo's model sheet, outfit variant SUMMER BANDSTAND. Same light freckled skin,
 > same face, same short messy auburn hair, same stocky build, still holding his shiny amber trumpet.
@@ -272,7 +272,7 @@ d'effet. Chaque prompt commence donc par :
 > brace. 2 happy: big closed-eye grin, trumpet raised high in one fist, the other fist raised. 3
 > sad: small pout, looking down, trumpet hanging low, the other hand pulling the hat brim down.
 
-## Kazoo · Tambour-major (`tambour-major`, mythique)
+## Kazoo · Tambour-major (`tambour-major`, légendaire)
 
 > Generate an image: Kazoo's model sheet, outfit variant DRUM MAJOR. Same light freckled skin, same
 > face, same short messy auburn hair, same stocky build, still holding his shiny amber trumpet. No
@@ -284,7 +284,7 @@ d'effet. Chaque prompt commence donc par :
 > closed-eye grin, trumpet raised high in one fist, the other fist raised. 3 sad: small pout,
 > looking down, trumpet hanging low, other hand rubbing the back of his neck, the plume drooping.
 
-## Miso · Pyjama (`pyjama`, légendaire)
+## Miso · Pyjama (`pyjama`, rare)
 
 > Generate an image: Miso's model sheet, outfit variant PYJAMAS. Same small cream cat, same face,
 > big pointed ears, short tail, same small size, still holding the small navy handheld console with
@@ -295,7 +295,7 @@ d'effet. Chaque prompt commence donc par :
 > smile, one paw raised in a fist, the console in the other paw. 3 sad: small pout, ears lowered,
 > looking down, the console held low, one paw rubbing the back of its neck.
 
-## Miso · Tournoi (`tournoi`, légendaire)
+## Miso · Tournoi (`tournoi`, rare)
 
 > Generate an image: Miso's model sheet, outfit variant ESPORTS TOURNAMENT. Same small cream cat,
 > same face, big pointed ears, short tail, same small size, still holding the small navy handheld
@@ -320,7 +320,7 @@ d'effet. Chaque prompt commence donc par :
 > in the other paw. 3 sad: small pout, ears lowered, looking down, the console held low, one paw
 > rubbing the back of its neck.
 
-## Riff · Cuir (`cuir`, légendaire)
+## Riff · Cuir (`cuir`, rare)
 
 > Generate an image: Riff's model sheet, outfit variant LEATHER JACKET. Same light skin, same face,
 > same tall spiky mid pink mohawk with shaved navy sides, same mint stud earring, still with his
@@ -332,7 +332,7 @@ d'effet. Chaque prompt commence donc par :
 > closed-eye grin, one arm raised making the rock-and-roll horns hand sign. 3 sad: small pout,
 > eyebrows raised in the middle, looking down, one hand rubbing the back of his neck.
 
-## Riff · Garage (`garage`, légendaire)
+## Riff · Garage (`garage`, rare)
 
 > Generate an image: Riff's model sheet, outfit variant GARAGE BAND. Same light skin, same face,
 > same tall spiky mid pink mohawk with shaved navy sides, same mint stud earring, still with his
@@ -357,7 +357,7 @@ d'effet. Chaque prompt commence donc par :
 > raised making the rock-and-roll horns hand sign. 3 sad: small pout, looking down, the guitar
 > hanging, one hand rubbing the back of his neck.
 
-## Maestra · Répétition (`repetition`, légendaire)
+## Maestra · Répétition (`repetition`, rare)
 
 > Generate an image: Maestra's model sheet, outfit variant REHEARSAL. Same warm olive tan skin with
 > soft wrinkles, same face, same big round amber reading glasses, same huge cloud of wild curly
@@ -370,7 +370,7 @@ d'effet. Chaque prompt commence donc par :
 > raised. 3 sad: small pout, eyebrows raised in the middle, looking down, the baton held low, the
 > other hand rubbing the back of her neck.
 
-## Maestra · Plein air (`plein-air`, légendaire)
+## Maestra · Plein air (`plein-air`, rare)
 
 > Generate an image: Maestra's model sheet, outfit variant OPEN-AIR SUMMER CONCERT. Same warm olive
 > tan skin with soft wrinkles, same face, same big round amber reading glasses, same huge cloud of
@@ -483,7 +483,7 @@ voir « Planches refaites en retouche » ci-dessous.
 > happy: big closed-eye grin, one fist punching up high. 3 sad: small pout, eyebrows raised in the
 > middle, looking down, one hand rubbing the back of his neck. Reply only with the image.
 
-## Miso · Détective (`detective`, mythique, clin d'œil)
+## Miso · Détective (`detective`, légendaire, clin d'œil)
 
 > Generate an image now: Miso's model sheet, outfit variant DETECTIVE. Same small cream cat, same
 > face, big pointed ears, short tail, SAME SMALL SIZE as its original sheet. No console: it holds
@@ -495,7 +495,7 @@ voir « Planches refaites en retouche » ci-dessous.
 > the other paw. 3 sad: small pout, ears lowered, looking down, the magnifying glass held low, one
 > paw rubbing the back of its neck. Reply only with the image.
 
-## Riff · Gakuran (`gakuran`, mythique, clin d'œil)
+## Riff · Gakuran (`gakuran`, légendaire, clin d'œil)
 
 > Generate an image now: Riff's model sheet, outfit variant SCHOOL DELINQUENT. Same light skin,
 > same face, same tall spiky mid pink mohawk with shaved navy sides, same mint stud earring. A
@@ -508,7 +508,7 @@ voir « Planches refaites en retouche » ci-dessous.
 > making the rock-and-roll horns hand sign. 3 sad: small pout, eyebrows raised in the middle,
 > looking down, one hand rubbing the back of his neck. Reply only with the image.
 
-## Maestra · Sensei (`sensei`, mythique, clin d'œil)
+## Maestra · Sensei (`sensei`, légendaire, clin d'œil)
 
 > Generate an image now: Maestra's model sheet, outfit variant MARTIAL ARTS MASTER. Same warm
 > olive tan skin with soft wrinkles, same face, same big round amber reading glasses, same huge

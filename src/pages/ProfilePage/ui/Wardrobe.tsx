@@ -11,6 +11,7 @@ import { sceneOf, wideStageOf } from '@/lib/avatar/player'
 import { arcPlaces } from '@/pages/ProfilePage/ui/arc'
 import {
   RARITY_NAMES,
+  byRarity,
   type AccountProgress,
   type ChibiChoice,
   type LookChoice,
@@ -89,7 +90,7 @@ export default function Wardrobe({
   }
   const colors = manifest ? avatar.palettes.filter((p) => !isSkin(p.id)) : []
   const skins = manifest
-    ? avatar.palettes.filter((p) => isSkin(p.id))
+    ? avatar.palettes.filter((p) => isSkin(p.id)).sort(byRarity)
     : known
       ? avatar.palettes
       : []

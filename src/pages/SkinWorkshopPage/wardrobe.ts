@@ -1,4 +1,4 @@
-import type { ChibiCatalogEntry, Rarity } from '@/services/accountService'
+import { byRarity, type ChibiCatalogEntry, type Rarity } from '@/services/accountService'
 import type { CustomSkin, CustomSkins } from '@/lib/avatar/customSkins'
 import type { AvatarManifest } from '@/lib/avatar/manifest'
 
@@ -45,6 +45,7 @@ export function wardrobeOf(
     { ...drawn, name: m.outfits[0].name.fr, chromas: chromasOf(null) },
     ...rest
       .filter((r) => outfitOf.get(r.id) === r.id)
+      .sort(byRarity)
       .map((r) => ({ ...r, chromas: [...chromasOf(null), ...chromasOf(r.id)] })),
   ]
 }
