@@ -289,7 +289,7 @@ export default function RoomJoiner({
               aria-hidden="true"
             >
               <img
-                src={`${import.meta.env.BASE_URL}avatars/${mode.chibi.avatar}/${mode.chibi.outfit}/happy.webp`}
+                src={`${import.meta.env.BASE_URL}avatars/${mode.chibi.avatar}/${mode.chibi.outfit}/neutral.webp`}
                 alt=""
               />
             </span>

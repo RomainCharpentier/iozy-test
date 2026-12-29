@@ -128,17 +128,11 @@ function LobbyCast({
                   className={styles.person}
                   data-away={p.connected === false || undefined}
                 >
-                  <ChibiView
-                    look={chibiOf(p.look)}
-                    pose="happy"
-                    label=""
-                    className={styles.chibi}
-                  />
+                  <ChibiView look={chibiOf(p.look)} label="" className={styles.chibi} />
                   {shown.length > 12 && (
                     <ChibiView
                       look={chibiOf(p.look)}
                       crop="head"
-                      pose="happy"
                       label=""
                       className={styles.head}
                     />

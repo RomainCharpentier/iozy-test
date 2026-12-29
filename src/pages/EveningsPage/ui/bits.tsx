@@ -25,7 +25,7 @@ export function Faces({ looks, label }: { looks: (PlayerLook | null)[]; label?: 
       aria-hidden={label ? undefined : true}
     >
       {looks.map((look, i) => (
-        <PlayerAvatar key={i} look={bare(look)} pose="happy" className={styles.face} />
+        <PlayerAvatar key={i} look={bare(look)} className={styles.face} />
       ))}
     </span>
   )

@@ -374,9 +374,9 @@ export default function SheetMaker({
           style={{ '--decor': `url("${wideStageOf()}")` } as CSSProperties}
         >
           {result ? (
-            <img src={result.previews.happy} alt="Le skin, content" />
+            <img src={result.previews.neutral} alt="Le skin" />
           ) : (
-            <ChibiView look={look} pose="happy" className={styles.stageFigure} label="" />
+            <ChibiView look={look} className={styles.stageFigure} label="" />
           )}
         </div>
         <div className={styles.poses}>

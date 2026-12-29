@@ -92,7 +92,7 @@ export default function PlayersPanel() {
                   aria-current={account === current || undefined}
                   onClick={() => setOpenId(account.id)}
                 >
-                  <PlayerAvatar look={account.look} pose="happy" className={styles.face} />
+                  <PlayerAvatar look={account.look} className={styles.face} />
                   <span className={styles.name}>
                     <b>
                       {account.pseudo}

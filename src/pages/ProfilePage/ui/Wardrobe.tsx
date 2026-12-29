@@ -203,7 +203,7 @@ export default function Wardrobe({
           <span className={styles.disc} aria-hidden="true" />
           <div className={styles.figure}>
             <ChibiEffect effect={shown.effect} />
-            <ChibiView look={shown.chibi} pose="happy" label="" className={styles.chibi} />
+            <ChibiView look={shown.chibi} label="" className={styles.chibi} />
           </div>
           {manifest && (
             <div className={styles.arc} role="group" aria-label="Couleur">

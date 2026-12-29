@@ -39,7 +39,6 @@ export default function Daily({ summary, infos, disabled, onPlay }: DailyProps) 
         </strong>
         <ChibiView
           look={{ avatar: 'bobine', outfit: 'realisatrice' }}
-          pose="happy"
           label=""
           className={styles.chibi}
         />

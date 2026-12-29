@@ -48,7 +48,7 @@ export default function Scene({
     >
       <span className={styles.decor} aria-hidden="true" />
       <div className={styles.troupe}>
-        {figures.map(({ id, look, pose = 'happy', scale = 1, tag }) => (
+        {figures.map(({ id, look, pose, scale = 1, tag }) => (
           <div
             key={id}
             className={styles.figure}

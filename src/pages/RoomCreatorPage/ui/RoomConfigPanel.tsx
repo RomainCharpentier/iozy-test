@@ -375,7 +375,7 @@ export default function RoomConfigPanel({
                 <img
                   className={styles.modeChibi}
                   data-mode={m.id}
-                  src={`${import.meta.env.BASE_URL}avatars/${m.chibi.avatar}/${m.chibi.outfit}/happy.webp`}
+                  src={`${import.meta.env.BASE_URL}avatars/${m.chibi.avatar}/${m.chibi.outfit}/neutral.webp`}
                   alt=""
                 />
                 <span className={styles.modeSymbol}>

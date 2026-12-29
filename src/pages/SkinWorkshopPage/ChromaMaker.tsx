@@ -151,7 +151,7 @@ export default function ChromaMaker({
         data-theme="dark"
         style={{ '--decor': `url("${wideStageOf()}")` } as CSSProperties}
       >
-        {previews?.happy && <img src={previews.happy} alt={`${skin.name}, content`} />}
+        {previews?.neutral && <img src={previews.neutral} alt={skin.name} />}
         <div className={styles.stageName}>
           <b>{skin.name}</b>
           <span>

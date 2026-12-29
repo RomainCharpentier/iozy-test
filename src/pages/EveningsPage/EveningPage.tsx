@@ -135,7 +135,7 @@ export default function EveningPage() {
                 {evening.standings.map((s) => (
                   <li key={s.participant} className={styles.standing}>
                     <Rank rank={rankOf(s.points)} />
-                    <PlayerAvatar look={s.look} pose="happy" className={styles.standingFace} />
+                    <PlayerAvatar look={s.look} className={styles.standingFace} />
                     <b className={styles.standingName}>{s.name}</b>
                     <span className={styles.track} aria-hidden="true">
                       <i

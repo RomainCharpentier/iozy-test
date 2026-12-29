@@ -33,7 +33,7 @@ export default function PlayerCard({ name, look, progress, actions, result }: Pl
       >
         <div className={styles.figure}>
           <ChibiEffect effect={look.effect} />
-          <ChibiView look={chibiOf(look)} pose="happy" label="" className={styles.chibi} />
+          <ChibiView look={chibiOf(look)} label="" className={styles.chibi} />
         </div>
       </div>
       {actions && <div className={styles.actions}>{actions}</div>}

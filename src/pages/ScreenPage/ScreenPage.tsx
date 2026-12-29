@@ -125,7 +125,7 @@ export default function ScreenPage() {
         {/* La scène de l'accueil, en plein écran : le studio, le code à gauche, l'Invité à droite */}
         <img className={styles.waitingDecor} src={stageOf(null)} alt="" aria-hidden="true" />
         <span className={styles.waitingVeil} aria-hidden="true" />
-        <ChibiView look={chibiOf(null)} pose="happy" label="" className={styles.waitingChibi} />
+        <ChibiView look={chibiOf(null)} label="" className={styles.waitingChibi} />
         <div className={styles.brand}>
           <LogoMark size={40} />
           <span>
