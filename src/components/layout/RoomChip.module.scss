@@ -94,3 +94,10 @@
     margin-left: -0.375rem;
   }
 }
+
+/* Très petit écran : le nombre se passe de son symbole */
+@media (max-width: 359px) {
+  .count svg {
+    display: none;
+  }
+}
