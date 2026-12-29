@@ -100,6 +100,8 @@ describe('Une partie', () => {
     )
     const disney = { ...room, questions: [{ category: 'disney' }, { category: 'films' }] }
     assert.deepStrictEqual(gameSummaryFor(disney, room.players[0]).foundByCategory, { films: 2 }, 'Disney compte comme films')
+    const nouveaux = { ...room, questions: [{ category: 'films-animes' }, { category: 'youtubeurs' }] }
+    assert.deepStrictEqual(gameSummaryFor(nouveaux, room.players[0]).foundByCategory, { films: 1, chansons: 1 })
     assert.strictEqual(gameSummaryFor(room, room.players[1]).rank, 1, 'égalité : même rang, animateur hors classement')
     assert.strictEqual(gameSummaryFor(room, room.players[1]).teamWin, false)
   })

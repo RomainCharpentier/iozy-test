@@ -66,12 +66,13 @@ export const categoriesOf = (question: Pick<Question, 'category'>): Category[] =
 export const kindOf = (ids: Category[], infos: CategoryInfo[]): FieldKind =>
   fieldKindFor(ids.map((id) => infos.find((c) => c.id === id) ?? id))
 
-const isDisney = (ids: Category[]) => ids.includes('disney')
+/** On y devine le film à sa chanson */
+const asksSong = (ids: Category[]) => ids.some((id) => id === 'disney' || id === 'films-animes')
 
-/** Les champs du genre ; Disney a en plus la chanson, qu'aucun film n'a */
+/** Les champs du genre ; Disney et les films animés ont en plus la chanson, qu'aucun film n'a */
 export function fieldDefsFor(ids: Category[], kind: FieldKind): FieldDef[] {
   const defs = FIELD_DEFS[kind]
-  if (!isDisney(ids) || defs.some((def) => def.key === 'song')) return defs
+  if (!asksSong(ids) || defs.some((def) => def.key === 'song')) return defs
   return [{ key: 'song', label: 'Chanson', placeholder: 'Nom du morceau' }, ...defs]
 }
 
@@ -83,7 +84,7 @@ export const subtitleOf = (extract: { fields?: Record<string, string>; hint?: st
 export function isIncomplete(question: Question, infos: CategoryInfo[]): boolean {
   if (!question.hint?.trim() || !epochOf(question.tags ?? [])) return true
   const ids = categoriesOf(question)
-  const needed = isDisney(ids)
+  const needed = asksSong(ids)
     ? ['song']
     : ids.some((id) => /opening|ending/.test(id))
       ? ['song', 'artist']
@@ -161,7 +162,7 @@ export function questionOf(
   const kind = kindOf(draft.categories, infos)
   const defs = fieldDefsFor(draft.categories, kind)
   const fields = {
-    ...(isDisney(draft.categories) ? cleanFields(draft.fields, ['song']) : {}),
+    ...(asksSong(draft.categories) ? cleanFields(draft.fields, ['song']) : {}),
     ...buildQuestionFields(kind, draft.fields, []).fields,
   }
   const guess = cleanGuess(fields, draft.guess)

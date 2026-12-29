@@ -91,6 +91,8 @@ export const DECOY_TITLES = {
     'Parasite', 'Everything Everywhere All at Once', 'Top Gun: Maverick',
     'Rocketman', 'Bohemian Rhapsody', 'Mamma Mia!', 'Dirty Dancing', 'Footloose',
     'Flashdance', 'Saturday Night Fever', 'The Greatest Showman', 'Moulin Rouge',
+    'Anastasia', 'Les Trolls', 'Tous en scène', 'Rio', 'Happy Feet', 'Chicken Run', 'Megamind',
+    'Le Prince d\'Égypte', 'Hôtel Transylvanie', 'Les Croods', 'Kirikou et la Sorcière', 'Robots',
   ],
   song: [
     'Bad Guy', 'Billie Jean', 'Blinding Lights', 'Born to Run', 'Call Me Maybe',
@@ -129,6 +131,9 @@ export const DECOY_TITLES = {
     'Girls Just Want to Have Fun', 'Time After Time', 'Total Eclipse of the Heart',
     'Running Up That Hill', 'Wuthering Heights', 'Careless Whisper', 'Last Christmas',
     'All I Want for Christmas Is You',
+    // YouTubeurs
+    'Adieu les filles', 'Canard', 'Spaceship', 'Venice', 'Vice City', 'Tudo Bem', 'Jamais lâcher',
+    'Je scrolle', 'Clash Templiers', 'Les gens sales', 'Un peu de retenue', 'Salle de bain',
   ],
   game: [
     'Age of Empires', 'Among Us', 'Animal Crossing', 'Assassin\'s Creed', 'Baldur\'s Gate 3',

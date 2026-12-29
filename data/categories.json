@@ -43,5 +43,15 @@
     "id": "dessins-animes",
     "name": "Dessins animés",
     "emoji": "🖍️"
+  },
+  {
+    "id": "films-animes",
+    "name": "Films animés",
+    "emoji": "🍿"
+  },
+  {
+    "id": "youtubeurs",
+    "name": "YouTubeurs",
+    "emoji": "📹"
   }
 ]

@@ -10,6 +10,8 @@ const LABELS: Record<string, string> = {
   films: 'Film',
   jeux: 'Jeu vidéo',
   disney: 'Disney',
+  'films-animes': 'Film animé',
+  youtubeurs: 'YouTubeur',
 }
 
 /** Le thème d'un extrait tel qu'il s'annonce ; thème ajouté dans l'éditeur : son nom */

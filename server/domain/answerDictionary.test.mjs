@@ -16,6 +16,8 @@ describe('Dictionnaire d’autocomplétion', () => {
     assert.strictEqual(kindOfCategory('series'), 'series');
     assert.strictEqual(kindOfCategory('films'), 'film');
     assert.strictEqual(kindOfCategory('jeux'), 'game');
+    assert.strictEqual(kindOfCategory('films-animes'), 'film', 'pas un anime');
+    assert.strictEqual(kindOfCategory('youtubeurs'), 'song');
     assert.strictEqual(kindOfCategory('cuisine'), null);
   });
 

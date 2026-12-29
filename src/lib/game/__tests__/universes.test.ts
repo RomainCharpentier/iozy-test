@@ -18,6 +18,14 @@ describe('univers', () => {
     ])
   })
 
+  it('films animés et YouTubeurs rejoignent leur univers', () => {
+    const ids = ['chansons', 'youtubeurs', 'disney', 'films-animes']
+    expect(universesOf(ids, []).map((u) => u.categories)).toEqual([
+      ['chansons', 'youtubeurs'],
+      ['disney', 'films-animes'],
+    ])
+  })
+
   it('dit les thèmes en peu de mots', () => {
     expect(describeThemes(all, all, infos)).toBe('Tous les thèmes')
     expect(describeThemes(['series', 'films'], all, infos)).toBe('Films et séries')

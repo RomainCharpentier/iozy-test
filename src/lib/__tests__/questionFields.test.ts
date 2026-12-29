@@ -15,6 +15,8 @@ describe('questionFields', () => {
     expect(fieldKindFor(['chansons'])).toBe('song')
     expect(fieldKindFor([{ id: 'x1', name: 'Générique d’animé' }])).toBe('anime')
     expect(fieldKindFor(['jeux'])).toBe('game')
+    expect(fieldKindFor([{ id: 'films-animes', name: 'Films animés' }])).toBe('film')
+    expect(fieldKindFor([{ id: 'youtubeurs', name: 'YouTubeurs' }])).toBe('song')
     expect(fieldKindFor(['divers'])).toBe('other')
     expect(fieldKindFor(['animes', 'chansons'])).toBe('anime')
   })

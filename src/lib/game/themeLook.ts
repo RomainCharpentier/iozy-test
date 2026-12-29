@@ -3,9 +3,11 @@ import {
   Clapperboard,
   Disc3,
   Gamepad2,
+  MonitorPlay,
   Moon,
   Music,
   Palette,
+  Popcorn,
   Sparkles,
   Tag,
   Tv,
@@ -35,6 +37,8 @@ const THEME_LOOK: Record<string, ThemeLook> = {
   jeux: { decor: 'cyan', focus: '0% 60%', Icon: Gamepad2, tone: 'var(--tone-cyan)' },
   disney: { decor: 'rose', focus: '100% 65%', Icon: Castle, tone: 'var(--tone-violet)' },
   'dessins-animes': { decor: 'ambre', focus: '20% 35%', Icon: Palette, tone: 'var(--tone-amber)' },
+  'films-animes': { decor: 'vert', focus: '100% 40%', Icon: Popcorn, tone: 'var(--tone-green)' },
+  youtubeurs: { decor: 'aurore', focus: '0% 60%', Icon: MonitorPlay, tone: 'var(--tone-pink)' },
 }
 
 /** Un thème ajouté dans l'éditeur, sans image à lui : une étiquette sur le studio */

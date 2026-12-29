@@ -26,14 +26,14 @@ const UNIVERSES: Universe[] = [
     name: 'Musique',
     Icon: Music,
     tone: 'var(--tone-violet)',
-    categories: ['chansons'],
+    categories: ['chansons', 'youtubeurs'],
   },
   {
     id: 'disney',
     name: 'Disney et dessins animés',
     Icon: Castle,
     tone: 'var(--tone-amber)',
-    categories: ['disney', 'dessins-animes'],
+    categories: ['disney', 'dessins-animes', 'films-animes'],
   },
   {
     id: 'ecrans',

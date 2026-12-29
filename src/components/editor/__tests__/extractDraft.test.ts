@@ -10,7 +10,7 @@ import {
 } from '@/components/editor/extractDraft'
 import type { CategoryInfo, Question } from '@/types'
 
-const INFOS: CategoryInfo[] = ['chansons', 'films', 'disney', 'animes-openings'].map((id) => ({
+const INFOS: CategoryInfo[] = ['chansons', 'films', 'disney', 'films-animes', 'animes-openings'].map((id) => ({
   id,
   name: id,
   emoji: '',
@@ -46,9 +46,9 @@ describe('extractDraft', () => {
     expect(epochOfYear('vers 1990')).toBeUndefined()
   })
 
-  it('ouvrir puis enregistrer ne perd rien, chanson Disney, volume et version compris', () => {
+  it.each(['disney', 'films-animes'])('ouvrir puis enregistrer ne perd rien (%s)', (category) => {
     const question = q({
-      category: 'disney',
+      category,
       aliases: ['Autre'],
       fields: { song: 'Libérée' },
       guess: ['song'],
