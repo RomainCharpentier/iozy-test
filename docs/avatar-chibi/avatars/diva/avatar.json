@@ -1,0 +1,306 @@
+{
+  "name": "Diva",
+  "universe": "Cabaret",
+  "outfit": "cabaret",
+  "outfitName": "Cabaret",
+  "height": 1420,
+  "headLower": 160,
+  "zones": {
+    "dominant": [
+      "#fcbd36",
+      "#e8921e"
+    ],
+    "skin": [
+      "#a65a36",
+      "#7c3c30",
+      "#f0606e",
+      "#6a2434"
+    ],
+    "outfitMain": [
+      "#3e365c",
+      "#363660"
+    ],
+    "hair": [
+      "#372a42",
+      "#5c4270"
+    ],
+    "accent": [
+      "#fb6694",
+      "#c8447a"
+    ],
+    "light": [
+      "#f4ecec",
+      "#cfc0cf"
+    ]
+  },
+  "palettes": [
+    {
+      "id": "origin",
+      "name": "Origine",
+      "values": {}
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "values": {
+        "dominant": "#ff8f70",
+        "accent": "#4fd8e8"
+      }
+    },
+    {
+      "id": "cerise",
+      "name": "Cerise",
+      "values": {
+        "dominant": "#e5384f",
+        "accent": "#ffcf5c"
+      }
+    },
+    {
+      "id": "menthe",
+      "name": "Menthe",
+      "values": {
+        "dominant": "#8fe388",
+        "accent": "#a993ff"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "minuit",
+      "name": "Minuit",
+      "values": {
+        "dominant": "#7b86ff",
+        "accent": "#ffcf5c",
+        "outfitMain": "#23264a"
+      },
+      "finish": "glow"
+    },
+    {
+      "id": "loge",
+      "name": "Loge",
+      "outfit": "loge",
+      "values": {}
+    },
+    {
+      "id": "voyage",
+      "name": "Voyage",
+      "outfit": "voyage",
+      "values": {}
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "values": {
+        "dominant": "#f5bf35",
+        "accent": "#b06d12",
+        "outfitMain": "#3d2c12",
+        "light": "#fff3c4"
+      },
+      "finish": "gold"
+    },
+    {
+      "id": "super-heroine",
+      "name": "Super-héroïne",
+      "outfit": "super-heroine",
+      "values": {}
+    },
+    {
+      "id": "phenix",
+      "name": "Phénix",
+      "outfit": "phenix",
+      "values": {}
+    },
+    {
+      "id": "platine",
+      "name": "Platine",
+      "values": {
+        "dominant": "#e8edf6",
+        "accent": "#b8a8ff",
+        "outfitMain": "#323a50",
+        "light": "#ffffff"
+      },
+      "finish": "platinum"
+    }
+  ],
+  "skins": [
+    {
+      "outfit": "loge",
+      "name": "Loge",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              502,
+              570,
+              602,
+              652
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "voyage",
+      "name": "Voyage",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              467,
+              543,
+              566,
+              625
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "super-heroine",
+      "name": "Super-héroïne",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              474,
+              574,
+              574,
+              655
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "outfit": "phenix",
+      "name": "Phénix",
+      "scale": "sheet",
+      "patches": {
+        "happy": {
+          "skin": [
+            [
+              532,
+              570,
+              631,
+              652
+            ],
+            [
+              535,
+              698
+            ],
+            [
+              446,
+              769
+            ],
+            [
+              678,
+              752
+            ],
+            [
+              393,
+              858
+            ],
+            [
+              437,
+              1438
+            ],
+            [
+              633,
+              1438
+            ]
+          ]
+        },
+        "neutral": {
+          "skin": [
+            [
+              547,
+              591
+            ],
+            [
+              485,
+              698
+            ],
+            [
+              387,
+              769
+            ],
+            [
+              636,
+              734
+            ],
+            [
+              441,
+              1438
+            ],
+            [
+              636,
+              1438
+            ]
+          ]
+        },
+        "sad": {
+          "skin": [
+            [
+              596,
+              643
+            ],
+            [
+              516,
+              714
+            ],
+            [
+              472,
+              776
+            ],
+            [
+              632,
+              741
+            ],
+            [
+              436,
+              857
+            ],
+            [
+              445,
+              1437
+            ],
+            [
+              641,
+              1437
+            ]
+          ]
+        }
+      },
+      "zones": {
+        "dominant": [
+          "#fcbd36",
+          "#e8921e",
+          "#fd9440"
+        ],
+        "skin": [
+          "#a65a36",
+          "#7c3c30"
+        ],
+        "accent": [
+          "#fb6694",
+          "#c8447a",
+          "#fd6f70"
+        ]
+      }
+    }
+  ],
+  "patches": {
+    "happy": {
+      "skin": [
+        [
+          504,
+          568,
+          604,
+          650
+        ]
+      ]
+    }
+  }
+}

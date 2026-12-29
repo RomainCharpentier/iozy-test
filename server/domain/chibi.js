@@ -24,6 +24,7 @@ export const CHIBI_AVATARS = [
   { id: 'miso', name: 'Miso', palettes: [['origin', 'Origine'], ['peche', 'Corail'], ['soleil', 'Cerise'], ['bonbon', 'Menthe'], ['lavande', 'Minuit'], ['pyjama', 'Pyjama'], ['tournoi', 'Tournoi'], ['or', 'Or'], ['mage', 'Mage'], ['detective', 'Détective'], ['echarpe', 'Écharpe'], ['pharaon', 'Pharaon'], ['platine', 'Platine']] },
   { id: 'riff', name: 'Riff', palettes: [['origin', 'Origine'], ['soleil', 'Corail'], ['glacier', 'Cerise'], ['neon', 'Menthe'], ['minuit', 'Minuit'], ['cuir', 'Cuir'], ['garage', 'Garage'], ['or', 'Or'], ['glam', 'Glam'], ['gakuran', 'Gakuran'], ['bandana', 'Bandana'], ['squelette', 'Squelette'], ['platine', 'Platine']] },
   { id: 'maestra', name: 'Maestra', palettes: [['origin', 'Origine'], ['soleil', 'Corail'], ['cerise', 'Cerise'], ['menthe', 'Menthe'], ['lagon', 'Minuit'], ['repetition', 'Répétition'], ['plein-air', 'Plein air'], ['or', 'Or'], ['opera', 'Opéra'], ['sensei', 'Sensei'], ['ruban', 'Ruban'], ['alchimiste', 'Alchimiste'], ['platine', 'Platine']] },
+  { id: 'diva', name: 'Diva', palettes: [['origin', 'Origine'], ['corail', 'Corail'], ['cerise', 'Cerise'], ['menthe', 'Menthe'], ['minuit', 'Minuit'], ['loge', 'Loge'], ['voyage', 'Voyage'], ['or', 'Or'], ['super-heroine', 'Super-héroïne'], ['phenix', 'Phénix'], ['platine', 'Platine']] },
 ];
 
 /** Les avatars tirés pour un compte sans choix : le trio d'origine, pour que l'arrivée de Bobine, Kazoo et Miso (2026-12-08) ne change pas l'image des comptes existants */

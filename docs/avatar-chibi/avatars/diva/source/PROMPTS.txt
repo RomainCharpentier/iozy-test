@@ -1,0 +1,28 @@
+model-sheet.png — 2026-12-29, ChatGPT (image generation), 1536x1024 PNG.
+Conversation "Image Generation Request", planches de Kazoo et Groove jointes pour le style. Quatre images, trois retouches (« EDIT THE LAST IMAGE ») :
+1. la colonne de cheveux se lisait comme un haut-de-forme : « It must clearly be HAIR », peau plus foncée (#6B3E2E, ombre #4F2C24), sourcils tristes ;
+2. la spirale faisait glace italienne : « a tall 1960s BEEHIVE hairdo: one single smooth high oval dome, slightly wider in the middle than at the ribbon, with a full ROUND top, three or four thin inner lines running UPWARDS from the ribbon », liseré rose ;
+3. figures trop serrées pour la découpe : « draw the three figures 14% smaller, a full-height vertical strip of at least 40 px of plain grey between them ». Sans réponse au premier envoi, relancée.
+
+Premier prompt :
+
+ART CHARTER (strict): clean original chibi character for a music quiz app with a calm
+neon identity. 2.5 heads tall, head 40% of height, simple body, readable hands.
+Thick even outer contour and thin inner lines in dark plum #2A1F3D, never pure black.
+Flat cel shading with ONE shadow level, crisp flat fills, one highlight in hair and eyes,
+no gradients, no texture. Neutral key light from the top right and a thin rim light on
+the left in the character's accent colour, no glow, no bloom.
+Colours: one dominant and one accent from this palette only: pink #FF5C9A, cyan #4FD8E8,
+violet #A993FF, amber #FFCF5C, mint #8FE388; clothes in dark navy neutrals #20233F,
+#2E3157, #3B3F6B and off-white #EEF0FF. Hair, clothes and accessories in mid values.
+Full body, three-quarter view facing right, feet fully visible, plain flat grey
+background #808080, no floor, no shadow, no scenery.
+Expressions are clear but restrained: the face shows the emotion and the body makes one
+simple gesture. NO manga symbols, no sparkles, no sweat drops, no tears, no confetti,
+no motion lines, no text, no logo, no watermark.
+
+Generate an image. Character model sheet, landscape 3:2 (1536 x 1024), ONE NEW original chibi character shown three times side by side at the same scale, feet on the same ground line, identical hair, outfit and accessories in all three, clear grey space between the figures, nothing cropped, plain flat grey background #808080, no floor, no shadow, no text, no labels. The two attached images are STYLE REFERENCES ONLY: copy their line weight, flat shading, head-to-body ratio and eye style, and FACE THE SAME WAY as them (three-quarter view, face turned towards the RIGHT of the image). Do NOT copy their characters, hair, clothes or accessories. The new character must not resemble any existing character or real person.
+Colours: dominant amber #FFCF5C and accent pink #FF5C9A only, plus navy and off-white.
+CHARACTER: Diva, a cabaret singer in her thirties, a round, full-figured plus-size woman with deep dark brown skin, warm confident face, full cheeks. SILHOUETTE (must read in solid black at a tiny size): very dark navy-black hair swept straight up into ONE TALL SMOOTH COLUMN-shaped updo, about as tall as her face, leaning slightly back, wrapped at its base by a pink satin band (never a round afro, never a cloud of curls); a wide round body; a floor-length mid amber evening gown, fitted at the waist and flaring wide at the bottom, with a simple navy sash and off-white long gloves; her navy shoes just visible under the hem. ACCESSORY: one LARGE OPEN FAN of pink feathers with a navy handle, as wide as her head, held in the hand on the RIGHT side of the image, away from the body so it stands out in the silhouette and never covers the face. Small amber drop earrings.
+POSES left to right: 1 neutral: slight calm closed-mouth smile, eyes open, the fan held open beside her shoulder, the other hand on her hip. 2 happy: big smile with closed eyes, the fan held open and raised at head height, the other fist raised at shoulder height. 3 sad: small pout, eyebrows raised in the middle, looking down, the fan still open but held low, the other hand rubbing the back of her neck.
+Reply only with the image.

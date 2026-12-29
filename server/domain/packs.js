@@ -142,6 +142,16 @@ export const RARITY = {
   'palette:maestra:ruban': 'commune',
   'palette:maestra:alchimiste': 'legendaire',
   'palette:maestra:platine': 'legendaire',
+  'palette:diva:corail': 'commune',
+  'palette:diva:cerise': 'commune',
+  'palette:diva:menthe': 'rare',
+  'palette:diva:minuit': 'rare',
+  'palette:diva:loge': 'rare',
+  'palette:diva:voyage': 'rare',
+  'palette:diva:or': 'legendaire',
+  'palette:diva:super-heroine': 'legendaire',
+  'palette:diva:phenix': 'mythique',
+  'palette:diva:platine': 'legendaire',
 };
 /** À tout le monde dès le départ : « aucun », le Club et la palette dessinée de chaque avatar */
 export const STARTERS = new Set([

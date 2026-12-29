@@ -88,6 +88,15 @@ export const CHARACTER_BRIEFS: Record<string, CharacterBrief> = {
     accessories: 'a thin off-white conductor’s baton',
     colours: 'dominant violet #A993FF, accent amber #FFCF5C',
   },
+  diva: {
+    name: 'Diva',
+    pronoun: 'her',
+    face: 'woman in her thirties, dark brown skin, full cheeks, warm confident face, amber drop earrings',
+    hair: 'navy-black hair in a very tall smooth oval beehive updo with a round top, a pink ribbon tied around its base with a knot at the back, a soft swept fringe on the forehead',
+    body: 'round and full-figured, average height, tall updo included in the figure height',
+    accessories: 'a large open pink feather fan with a navy handle',
+    colours: 'dominant amber #FFCF5C, accent pink #FF5C9A',
+  },
 }
 
 export interface SkinPromptInput {

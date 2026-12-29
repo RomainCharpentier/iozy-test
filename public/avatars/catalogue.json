@@ -10,7 +10,8 @@
       "kazoo",
       "miso",
       "riff",
-      "maestra"
+      "maestra",
+      "diva"
     ]
   },
   "avatars": [
@@ -60,6 +61,12 @@
       "id": "maestra",
       "version": "0.1.0",
       "path": "maestra/manifest.json",
+      "status": "test-assets"
+    },
+    {
+      "id": "diva",
+      "version": "0.1.0",
+      "path": "diva/manifest.json",
       "status": "test-assets"
     }
   ]

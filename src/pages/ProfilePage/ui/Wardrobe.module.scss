@@ -56,6 +56,10 @@
   @media (max-width: #{bp.$bp-lg - 1px}) {
     --disc: min(62cqh, 86cqw);
   }
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    height: 40rem;
+  }
 }
 
 .top {
@@ -138,6 +142,10 @@
   background: transparent;
   cursor: pointer;
 
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    width: 2.3rem;
+  }
+
   &:hover {
     border-color: var(--iozy-line-strong);
   }
@@ -201,6 +209,11 @@
 
   @media (max-width: #{bp.$bp-lg - 1px}) {
     bottom: 11.2rem;
+  }
+
+  // Sous la colonne des personnages, qui couvrirait la première pastille
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    bottom: 9rem;
   }
 }
 

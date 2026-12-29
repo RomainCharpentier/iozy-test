@@ -1,0 +1,57 @@
+{
+  "zones": {
+    "dominant": {
+      "map": "0.r",
+      "source": "#febc41"
+    },
+    "skin": {
+      "map": "0.g",
+      "source": "#b15d3e"
+    },
+    "outfitMain": {
+      "map": "0.b",
+      "source": "#3b335d"
+    },
+    "hair": {
+      "map": "1.r",
+      "source": "#3f2c49"
+    },
+    "accent": {
+      "map": "1.g",
+      "source": "#f65e8d"
+    },
+    "light": {
+      "map": "1.b",
+      "source": "#fbf2f2"
+    }
+  },
+  "coverage": {
+    "neutral": {
+      "dominant": 0.14,
+      "skin": 0.073,
+      "outfitMain": 0.163,
+      "hair": 0.166,
+      "accent": 0.245,
+      "light": 0.006,
+      "lineArt": 0.207
+    },
+    "happy": {
+      "dominant": 0.135,
+      "skin": 0.076,
+      "outfitMain": 0.162,
+      "hair": 0.163,
+      "accent": 0.256,
+      "light": 0.001,
+      "lineArt": 0.207
+    },
+    "sad": {
+      "dominant": 0.129,
+      "skin": 0.078,
+      "outfitMain": 0.157,
+      "hair": 0.172,
+      "accent": 0.25,
+      "light": 0.003,
+      "lineArt": 0.211
+    }
+  }
+}

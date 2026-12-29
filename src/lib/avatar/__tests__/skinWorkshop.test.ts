@@ -203,7 +203,7 @@ describe('prompt d’un skin', () => {
     expect(prompt).not.toMatch(/shako/)
   })
 
-  it('a une fiche pour chacun des huit personnages', () => {
-    expect(Object.keys(CHARACTER_BRIEFS)).toHaveLength(8)
+  it('a une fiche pour chacun des neuf personnages', () => {
+    expect(Object.keys(CHARACTER_BRIEFS)).toHaveLength(9)
   })
 })
