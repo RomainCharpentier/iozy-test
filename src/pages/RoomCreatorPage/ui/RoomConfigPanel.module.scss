@@ -681,6 +681,6 @@
   }
 
   .segment small {
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
   }
 }

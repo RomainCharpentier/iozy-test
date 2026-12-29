@@ -4,24 +4,18 @@
 .home {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  min-height: calc(100dvh - var(--header-h) - 1.75rem);
+  gap: var(--page-gap);
+  min-height: var(--screen-h);
 }
 
 .shelves {
   flex: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
-  gap: 0.9rem;
+  gap: var(--page-gap);
 
   &[data-replay] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3fr);
-  }
-}
-
-@media (max-width: 1500px) {
-  .home {
-    gap: 0.7rem;
   }
 }
 

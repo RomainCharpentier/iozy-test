@@ -70,7 +70,7 @@
   grid-column: 1 / -1;
   box-sizing: border-box;
   width: 100%;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, 12px);
 }
 
 @media (max-width: #{bp.$bp-md - 1px}) {

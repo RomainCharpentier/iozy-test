@@ -4,7 +4,7 @@
 .layout {
   display: grid;
   grid-template-columns: clamp(20.25rem, 24vw, 28rem) minmax(0, 1fr);
-  gap: 1rem;
+  gap: var(--page-gap);
   margin-bottom: 1.25rem;
 
   > * {

@@ -14,8 +14,8 @@
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 22rem;
-  gap: 1rem;
-  height: calc(100dvh - var(--header-h) - 1.75rem);
+  gap: var(--page-gap);
+  height: var(--screen-h);
   min-height: 36rem;
 }
 
@@ -25,7 +25,7 @@
   gap: 0.9rem;
   min-width: 0;
   min-height: 0;
-  padding: 1.25rem 1.4rem;
+  padding: var(--panel-pad);
   border: 1px solid var(--iozy-line);
   border-radius: var(--iozy-radius-sheet);
   background: var(--iozy-surface);

@@ -235,7 +235,7 @@
   }
 }
 
-@media (min-width: #{bp.$bp-md}) and (max-width: 1500px) {
+@media (min-width: #{bp.$bp-md}) {
   .stage {
     --floor: 7.4rem;
   }

@@ -3,9 +3,9 @@
 // Les pages du joueur (Profil, Mes soirées, une soirée, Réglages) : sa carte à gauche, des
 // panneaux à droite, le tout à la hauteur de la fenêtre dès 1 024 px.
 .page {
-  --page-h: max(38rem, calc(100dvh - var(--header-h) - 1.75rem));
+  --page-h: max(38rem, var(--screen-h));
   display: grid;
-  gap: var(--space-4);
+  gap: var(--page-gap);
 
   @media (min-width: #{bp.$bp-lg}) {
     grid-template-columns: clamp(20rem, 24.5vw, 30rem) minmax(0, 1fr);
@@ -23,7 +23,7 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: var(--page-gap);
   min-width: 0;
   min-height: 0;
 }
@@ -33,7 +33,7 @@
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
-  padding: 1.25rem 1.4rem;
+  padding: var(--panel-pad);
   border: 1px solid var(--iozy-line);
   border-radius: var(--iozy-radius-sheet);
   background: var(--iozy-surface);

@@ -4,8 +4,8 @@
 .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(22rem, 28%, 30rem);
-  gap: 1rem;
-  min-height: max(34rem, calc(100dvh - var(--header-h) - 1.75rem));
+  gap: var(--page-gap);
+  min-height: max(34rem, var(--screen-h));
 }
 
 .loading {

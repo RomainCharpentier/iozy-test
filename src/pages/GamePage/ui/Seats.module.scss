@@ -199,7 +199,7 @@ button.seat {
   position: absolute;
   top: 0.6em;
   // Carte étroite : il se décale, le nom et le score gardent leur place
-  left: min(0em, 4.6em - 34cqh, (100cqw - 11em) / 2);
+  left: min(0em, 4.6em - 34cqh, (100cqw - 11em) / 2.6);
   height: clamp(9em, 106cqh, 18em);
   aspect-ratio: 2 / 3;
 }

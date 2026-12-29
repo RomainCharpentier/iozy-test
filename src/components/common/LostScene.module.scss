@@ -4,7 +4,7 @@
   --figure: min(84cqh, 52rem);
   --floor: 1cqh;
   --drop: 12cqmax;
-  height: max(30rem, calc(100dvh - var(--header-h) - 1.75rem));
+  height: max(30rem, var(--screen-h));
 
   // Le voile, sous le personnage
   &::after {

@@ -110,7 +110,7 @@
 
 .tileMeta {
   color: var(--iozy-text-muted);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, 12px);
 }
 
 .lobby {
@@ -158,7 +158,7 @@
   border-radius: var(--iozy-radius-pill, 999px);
   background: var(--iozy-surface2);
   color: var(--iozy-text);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, 12px);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -199,7 +199,7 @@
 
   figcaption {
     color: var(--iozy-text-muted);
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
     font-variant-numeric: tabular-nums;
   }
 }

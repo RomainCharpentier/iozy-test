@@ -3,6 +3,14 @@
 
 .shell {
   --header-h: 72px;
+  /* L'air de la page : ses marges, l'écart entre les blocs, l'intérieur des panneaux */
+  --page-edge: 1.25rem;
+  --page-gap: 1rem;
+  --panel-pad: 1.25rem;
+  --page-top: 0.5rem;
+  --page-bottom: 1.25rem;
+  /* La hauteur d'un écran qui remplit la fenêtre ; sur un très grand, il s'arrête avant */
+  --screen-h: min(calc(100dvh - var(--header-h) - var(--page-top) - var(--page-bottom)), 66rem);
   /* La colonne du chat, au salon et en partie */
   --chat-w: 20rem;
   min-height: 100vh;
@@ -83,7 +91,7 @@
   display: grid;
   grid-template-columns: 1fr min(100% - 2rem, var(--page-width)) 1fr;
   align-content: start;
-  padding: 0.5rem 0 0;
+  padding: var(--page-top) 0 0;
 }
 
 .main > * {
@@ -123,18 +131,25 @@
 }
 
 @media (min-width: 1024px) {
+  .shell {
+    --page-edge: clamp(1.25rem, 4.5vw, 6rem);
+    --page-gap: clamp(1.125rem, 1.5vw, 1.75rem);
+    --panel-pad: clamp(1.375rem, 1.7vw, 2rem);
+    --page-top: clamp(0.75rem, 2.6vh, 2.5rem);
+    --page-bottom: clamp(1.5rem, 4vh, 3.5rem);
+  }
+
   .tabBar {
     display: none !important;
   }
 
   .main:not([data-width='game']) {
-    grid-template-columns: 1fr min(100% - 2.5rem, var(--page-width)) 1fr;
+    grid-template-columns: 1fr min(100% - 2 * var(--page-edge), var(--page-width)) 1fr;
   }
 
-  /* Les écrans pleine hauteur comptent dessus : 100dvh - en-tête - 1.75rem (0,5 au-dessus, 1,25 ici) */
   .footer {
     align-items: center;
-    height: 1.25rem;
+    height: var(--page-bottom);
     padding: 0;
     line-height: 1;
   }

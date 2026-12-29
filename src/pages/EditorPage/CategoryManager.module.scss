@@ -164,7 +164,7 @@
 .formGroup small {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, 12px);
   color: var(--text-secondary);
 }
 

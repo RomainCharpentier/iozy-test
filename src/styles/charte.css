@@ -10,6 +10,13 @@
    en WCAG AA (texte ≥ 4,5:1) sur le fond, la surface et la surface 2 de chaque
    mode. */
 
+/* Écran moyen : tout un cran plus petit, l'espace gagné va autour des blocs */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  html {
+    font-size: 90%;
+  }
+}
+
 :root {
   --iozy-font-display:
     'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -20,7 +27,7 @@
   --iozy-radius-card-lg: 22px;
   --iozy-radius-sheet: 26px;
   /* La largeur de l'en-tête et de tous les écrans dessous */
-  --page-max: 114rem;
+  --page-max: 96rem;
 
   /* Mouvement : doux, jamais agressif. Tout s'arrête sous prefers-reduced-motion
      (règle globale d'iozykit/css/base.css). */

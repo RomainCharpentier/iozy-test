@@ -160,7 +160,7 @@
   small {
     display: block;
     color: var(--iozy-text-dim);
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
     font-weight: 500;
   }
 }

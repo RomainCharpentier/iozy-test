@@ -3,11 +3,11 @@
 // Personnaliser. Raretés : commune en gris, rare en cyan, légendaire en ambre, mythique en violet.
 // Le rose reste aux boutons d'action ; un choix est neutre (contour clair, coche).
 .wardrobe {
-  --page-h: max(38rem, calc(100dvh - var(--header-h) - 1.75rem));
+  --page-h: max(38rem, var(--screen-h));
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--page-gap);
 
   @media (min-width: #{bp.$bp-lg}) {
     grid-template-columns: minmax(0, 1fr) clamp(22rem, 11rem + 18vw, 34.75rem);

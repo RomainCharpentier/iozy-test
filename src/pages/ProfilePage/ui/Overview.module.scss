@@ -25,7 +25,7 @@
 
   dd {
     margin: 0;
-    font-size: clamp(1.4rem, 1rem + 1.9vw, 2.9rem);
+    font-size: clamp(1.4rem, 1rem + 1.2vw, 2.1rem);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -37,7 +37,7 @@
 .pair {
   display: grid;
   flex: 1 0 auto;
-  gap: 0.875rem;
+  gap: var(--page-gap);
 
   @media (min-width: #{bp.$bp-xl}) {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
@@ -47,8 +47,8 @@
 .bars {
   display: grid;
   flex: 1;
-  align-content: space-around;
-  gap: var(--space-4);
+  align-content: start;
+  gap: 1.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -125,7 +125,7 @@
   }
 
   small {
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
   }
 
   &[data-won] {
