@@ -1,5 +1,35 @@
 @use '../../styles/breakpoints' as bp;
 
+// Grand écran : la page du salon (`.withDock`) laisse une colonne au chat, à droite
+.withDock {
+  position: relative;
+}
+
+.withDock:has(> .dock:not(:empty)) {
+  box-sizing: border-box;
+  min-height: 30rem;
+  padding-right: calc(var(--chat-w) + 1rem);
+}
+
+.dock {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--chat-w);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Une longue page défile, le fil et son champ restent dans la fenêtre
+.docked {
+  position: sticky;
+  top: calc(var(--header-h) + 1rem);
+  height: min(100%, calc(100dvh - var(--header-h) - 3rem));
+}
+
 // Sous la capsule du salon, par-dessus la scène, comme le tiroir de la partie
 .drawer {
   position: absolute;

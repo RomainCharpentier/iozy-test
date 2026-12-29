@@ -10,6 +10,7 @@ import LeaveGuard from '@/pages/GamePage/ui/LeaveGuard'
 import QuitGameDialog from '@/pages/GamePage/ui/QuitGameDialog'
 import GameAnnouncer from '@/pages/GamePage/ui/GameAnnouncer'
 import type { PlayerResult } from '@/pages/GamePage/ui/GameAnnouncer'
+import { useChatOpen } from '@/hooks/useChatOpen'
 import { useMediaMuted } from '@/hooks/useMediaMuted'
 import { inviteLinkOf } from '@/lib/game/invite'
 import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggestions'
@@ -110,7 +111,7 @@ export default function Game({
   const teamRanking = computeTeamStandings(gamePlayers, control.teams, control.teamScores)
   // Le chat s'ouvre par sa pastille ; ce qui s'est dit au salon est déjà lu
   const lastMessageSeq = live.messages.at(-1)?.seq ?? 0
-  const [chatOpen, setChatOpen] = useState(false)
+  const { docked: chatDocked, open: chatOpen, setOpen: setChatOpen } = useChatOpen()
   const [chatSeen, setChatSeen] = useState(lastMessageSeq)
   const [showScore, setShowScore] = useState(false)
   const [isHost, setIsHost] = useState(true)
@@ -1632,6 +1633,7 @@ export default function Game({
                 totalQuestions={totalQuestions}
                 themePick={themePick}
                 chatOpen={chatOpen}
+                chatDocked={chatDocked}
                 onCloseChat={() => toggleChat(false)}
                 players={gamePlayers}
                 teamStandings={teamRanking}

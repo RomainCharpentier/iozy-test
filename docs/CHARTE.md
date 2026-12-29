@@ -77,7 +77,7 @@ Les `@keyframes` se définissent dans le module CSS qui les cite : un module ren
 
 ## Les pièces propres à l'app
 
-- **La coquille** (`components/layout/AppShell.tsx`, `navItems.ts`) : le même en-tête partout, partie comprise (marque, destinations, télé, son, réglages, compte), au site et au joueur ; deux capsules de verre flottantes ; en partie, la scène est encadrée dessous, à la même largeur ; le salon et la partie ont leur capsule dans le coin de la scène (`RoomBar` : chat, pause, quitter) ; destinations au pouce sous 1024 px, sauf dans un salon. Largeurs `wide` (éditeur) / `medium` (jeu) / `narrow` (réglages). Hors coquille : `/ecran`, la télé.
+- **La coquille** (`components/layout/AppShell.tsx`, `navItems.ts`) : le même en-tête partout, partie comprise (marque, destinations, télé, son, réglages, compte), au site et au joueur ; deux capsules de verre flottantes ; en partie, la scène est encadrée dessous, à la même largeur ; le salon et la partie ont leur capsule dans le coin de la scène (`RoomBar` : chat, pause, quitter) ; dès 1280 px le chat est une colonne ouverte à côté de la scène, à deux ils font la largeur de l'en-tête ; destinations au pouce sous 1024 px, sauf dans un salon. Largeurs `wide` (éditeur) / `medium` (jeu) / `narrow` (réglages). Hors coquille : `/ecran`, la télé.
 - **Les primitives** (`components/common/`) : `SectionHeader`, `BackLink`, `IconPill`, `EmptyState`, `PlayerList`, `Equalizer`. Icônes `lucide-react` ; les emojis des thèmes sont du contenu et restent.
 - **L'écran de jeu** : barre du haut neutre (progression en segments, chrono, score, actions en icônes), cadran d'écoute au centre pendant le guess, vidéo réponse en 16:9 puis la carte de résultat (verdict, bonne réponse, compte à rebours de la question suivante).
 

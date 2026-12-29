@@ -3,6 +3,8 @@
 
 .shell {
   --header-h: 72px;
+  /* La colonne du chat, au salon et en partie */
+  --chat-w: 20rem;
   --room-bar-h: 2.75rem;
   min-height: 100vh;
   display: flex;

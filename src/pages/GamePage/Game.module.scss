@@ -63,8 +63,22 @@
     padding-top: 0.5rem;
   }
 
+  /* Le chat en colonne (≥ 1280 px, `useChatOpen`) : la scène et lui font la largeur de l'en-tête */
+  .gameScreen:has(.chatDock) {
+    --chat-space: calc(var(--chat-w) + 0.75rem);
+    /* Les marges sont celles de `.gameInterfaceBody` */
+    --stage-inset: 0rem;
+    /* L'extrait en 16:9 de la largeur qui reste, et la réponse */
+    --card-max: calc((min(100vw - 3rem, 1600px) - var(--chat-space)) * 9 / 16 + 6rem);
+  }
+
+  .gameInterfaceBody:has(> .chatDock) {
+    box-sizing: border-box;
+    padding-inline: var(--stage-edge) calc(var(--stage-edge) + var(--chat-space));
+  }
+
   .gameScreen .mediaRow {
-    width: min(100% - 2rem, 1600px);
+    width: min(100% - var(--stage-inset, 2rem), 1600px);
     max-height: min(100cqw * 9 / 16, 900px);
     margin-inline: auto;
   }
@@ -84,16 +98,16 @@
 
   /* Très grand écran : l'extrait à sa taille maximale, les places restent près de la réponse */
   .gameScreen .questionCard {
-    max-height: calc(900px + 6rem);
+    max-height: var(--card-max, calc(900px + 6rem));
   }
 
   .gameScreen .gameInterfaceAnswer {
-    width: min(100% - 2rem, 56rem);
+    width: min(100% - var(--stage-inset, 2rem), 56rem);
   }
 
   .gameScreen > :global([data-testid='room-bar']) {
     top: 1.25rem;
-    right: calc(var(--stage-edge) + 0.75rem);
+    right: calc(var(--stage-edge) + var(--chat-space, 0rem) + 0.75rem);
   }
 
   :global([data-testid='room-bar']) ~ .gameMain:not(:has(.questionCard)) {
@@ -223,6 +237,15 @@
   max-width: 56rem;
   min-width: 0;
   margin-inline: auto;
+}
+
+.chatDock {
+  position: absolute;
+  top: 0;
+  right: var(--stage-edge);
+  width: var(--chat-w);
+  /* Jusqu'au bas des places (11rem au plus) */
+  height: min(100%, var(--card-max) + 11rem);
 }
 
 /* Le chat, ouvert par son bouton de la barre du salon : sous lui, par-dessus l'extrait */

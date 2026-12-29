@@ -20,6 +20,7 @@ import LobbyBar from '@/components/common/LobbyBar'
 import RoomInvite from '@/components/common/RoomInvite'
 import { modeOf } from '@/lib/game/modes'
 import LobbyChat from '@/components/common/LobbyChat'
+import chatStyles from '@/components/common/LobbyChat.module.scss'
 import RoomBar from '@/components/layout/RoomBar'
 import { inviteLinkOf } from '@/lib/game/invite'
 import { getPlayerId } from '@/utils/playerId'
@@ -45,6 +46,7 @@ export default function RoomJoiner({
   )
   // La liste des joueurs, sous la scène : ouverte d'office en équipes, pour choisir la sienne
   const [showPlayers, setShowPlayers] = useState<boolean | null>(null)
+  const [chatDock, setChatDock] = useState<HTMLElement | null>(null)
   const [hasJoined, setHasJoined] = useState(!!initialPlayerName)
   // Avec un compte, le nom est son pseudo : il se lit, il ne se retape pas.
   const account = useAccount()
@@ -228,12 +230,12 @@ export default function RoomJoiner({
 
   // Le salon de l'invité : la même scène que l'hôte, ce qui l'attend, puis la barre du bas
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${chatStyles.withDock}`}>
       <LobbyStage
         bar={
           <RoomBar
             onQuit={handleBack}
-            actions={<LobbyChat roomCode={roomCode} players={players} />}
+            actions={<LobbyChat roomCode={roomCode} players={players} dock={chatDock} />}
           >
             {isHost || !hostName ? 'Ton salon' : `Salon de ${hostName}`}
           </RoomBar>
@@ -331,6 +333,7 @@ export default function RoomJoiner({
           )}
         </p>
       </LobbyBar>
+      <div ref={setChatDock} className={chatStyles.dock} />
     </div>
   )
 }

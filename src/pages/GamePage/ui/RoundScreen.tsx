@@ -65,6 +65,8 @@ interface RoundScreenProps {
   themePick?: ThemePick | null
   /** Le chat, ouvert par sa pastille de la barre du haut */
   chatOpen?: boolean
+  /** Assez de place : le chat est une colonne à côté de la scène, pas un tiroir dessus */
+  chatDocked?: boolean
   onCloseChat?: () => void
 }
 
@@ -110,6 +112,7 @@ export default function RoundScreen({
   paused = false,
   themePick,
   chatOpen = false,
+  chatDocked = false,
   onCloseChat,
 }: RoundScreenProps) {
   // Pendant le choix, l'extrait passé est rangé : les places reviennent au calme
@@ -202,12 +205,12 @@ export default function RoundScreen({
 
       {live && nameOf && chatOpen && (
         <div
-          className={gameStyles.chatDrawer}
+          className={chatDocked ? gameStyles.chatDock : gameStyles.chatDrawer}
           id="game-chat"
-          onKeyDown={(event) => event.key === 'Escape' && onCloseChat?.()}
+          onKeyDown={(event) => event.key === 'Escape' && !chatDocked && onCloseChat?.()}
         >
           <ChatPanel
-            drawer
+            drawer={!chatDocked}
             messages={live.messages}
             nameOf={nameOf}
             selfId={selfId}
