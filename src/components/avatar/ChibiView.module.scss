@@ -60,6 +60,58 @@
   animation: slump 0.7s ease-out var(--chibi-delay, 0ms) both;
 }
 
+// Les danses (`DancingChibi`) : 1,6 s au plus, `DANCE_MS`
+.dance {
+  animation: dance 1.6s ease-in-out both;
+}
+
+.spin {
+  animation: spin 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+
+@keyframes dance {
+  0%,
+  100% {
+    transform: none;
+  }
+  12%,
+  37%,
+  62% {
+    transform: translateX(-4%) rotate(-5deg) scale(1.02, 0.97);
+  }
+  25%,
+  50%,
+  75% {
+    transform: translateX(4%) rotate(5deg) scale(1.02, 0.97);
+  }
+  88% {
+    transform: translateY(-5%) scale(0.98, 1.02);
+  }
+}
+
+// Le tour complet d'un dessin à plat : il se retourne puis revient, en sautant
+@keyframes spin {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.06, 0.94);
+  }
+  35% {
+    transform: translateY(-8%) scaleX(-1);
+  }
+  55% {
+    transform: translateY(-10%) scaleX(1);
+  }
+  75% {
+    transform: translateY(-4%) scaleX(-1);
+  }
+  90% {
+    transform: scale(1.04, 0.96);
+  }
+}
+
 @keyframes breath {
   50% {
     transform: scale(1.012, 0.99);

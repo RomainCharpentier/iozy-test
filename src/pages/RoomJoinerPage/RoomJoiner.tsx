@@ -225,6 +225,7 @@ export default function RoomJoiner({
   return (
     <div className={chatStyles.lobby}>
       <LobbyStage
+        roomCode={roomCode}
         bar={
           <RoomBar onQuit={handleBack}>
             {isHost || !hostName ? 'Ton salon' : `Salon de ${hostName}`}

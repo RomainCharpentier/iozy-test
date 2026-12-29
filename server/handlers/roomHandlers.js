@@ -46,6 +46,9 @@ import {
   normalizeTimeLimit,
   normalizeQuestionCount
 } from './validation.js';
+
+/** Le temps d'une danse (`DANCE_MS` du front) */
+const DANCE_COOLDOWN_MS = 1600;
 import { normalizeCategoryList } from '../domain/bank.js';
 import { isValidDifficulty } from '../domain/difficulty.js';
 import { isOptionalDeviceSecret, deviceKeyOf, accountKeyOf } from '../domain/identity.js';
@@ -592,6 +595,21 @@ export function setupRoomHandlers(socket, io) {
     player.soundChecked = true;
     roomRepository.update(roomCode, room);
     broadcastRoomState(io, roomCode, room);
+  }));
+
+  // « Danser » au salon : la salle voit le personnage du joueur le faire
+  socket.on('room:dance', withPayload(socket, 'room:dance', ({ roomCode }) => {
+    if (!isValidRoomCode(roomCode)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    const player = room && isWaiting(room) && findPlayerBySocketId(room, socket.id);
+    const now = Date.now();
+    if (!player || now - (player.lastDanceAt ?? 0) < DANCE_COOLDOWN_MS) return;
+    player.lastDanceAt = now;
+    player.dances = (player.dances ?? 0) + 1;
+    io.to(roomCode).emit('room:dance', { playerId: player.id, count: player.dances });
   }));
 
   socket.on('update-player-name', withPayload(socket, 'update-player-name', ({ roomCode, playerName }) => {

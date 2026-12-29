@@ -393,6 +393,7 @@ export default function RoomCreator({
   return (
     <div className={chatStyles.lobby}>
       <LobbyStage
+        roomCode={roomCode}
         bar={
           <RoomBar
             confirm={connected > 1 ? 'Les autres joueurs restent dans le salon.' : undefined}

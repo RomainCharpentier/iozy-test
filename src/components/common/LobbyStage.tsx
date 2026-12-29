@@ -11,8 +11,9 @@ import {
   Users,
   Zap,
 } from 'lucide-react'
-import ChibiView from '@/components/avatar/ChibiView'
+import DancingChibi, { DanceButton } from '@/components/avatar/DancingChibi'
 import Scene from '@/components/common/Scene'
+import { useRoomDances } from '@/hooks/useRoomDances'
 import { chibiOf } from '@/lib/avatar/player'
 import { teamById } from '@/lib/game/teams'
 import type { GameModeId, GameModeInfo } from '@/lib/game/modes'
@@ -37,12 +38,14 @@ export function ModeSymbol({ id, size }: { id: GameModeId; size: number }) {
  * pied à gauche, de quoi inviter à droite.
  */
 export default function LobbyStage({
+  roomCode,
   mode,
   players,
   tools,
   invite,
   bar,
 }: {
+  roomCode: string | null
   mode: GameModeInfo
   players: Player[]
   /** En haut à gauche : la liste des joueurs, le test du son */
@@ -51,6 +54,7 @@ export default function LobbyStage({
   /** La sortie (`RoomBar`), dans le coin */
   bar: ReactNode
 }) {
+  const { dances, dance } = useRoomDances(roomCode)
   return (
     <Scene
       bg={mode.decor}
@@ -58,9 +62,12 @@ export default function LobbyStage({
       className={`${styles.stage} ${players.length > 12 ? styles.full : ''}`}
       labelledBy="room-code"
     >
-      <div className={styles.tools}>{tools}</div>
+      <div className={styles.tools}>
+        {tools}
+        <DanceButton onDance={dance} />
+      </div>
       <div className={styles.cast}>
-        <LobbyCast players={players} />
+        <LobbyCast players={players} dances={dances} />
       </div>
       <div className={styles.invite}>{invite}</div>
       {bar}
@@ -102,8 +109,10 @@ const CAST_MAX = 20
  */
 function LobbyCast({
   players,
+  dances,
 }: {
   players: Pick<Player, 'id' | 'name' | 'look' | 'isHost' | 'team' | 'connected'>[]
+  dances: Record<string, number>
 }) {
   const shown = players.slice(0, CAST_MAX)
   const more = players.length - shown.length
@@ -128,12 +137,16 @@ function LobbyCast({
                   className={styles.person}
                   data-away={p.connected === false || undefined}
                 >
-                  <ChibiView look={chibiOf(p.look)} label="" className={styles.chibi} />
+                  <DancingChibi
+                    look={chibiOf(p.look)}
+                    dances={dances[p.id] ?? 0}
+                    className={styles.chibi}
+                  />
                   {shown.length > 12 && (
-                    <ChibiView
+                    <DancingChibi
                       look={chibiOf(p.look)}
+                      dances={dances[p.id] ?? 0}
                       crop="head"
-                      label=""
                       className={styles.head}
                     />
                   )}

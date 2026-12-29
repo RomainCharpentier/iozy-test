@@ -126,6 +126,26 @@ describe('En partie', () => {
     assert.strictEqual(host.received('game:chat').at(-1).text, 'trop facile')
   })
 
+  test('une danse au salon se voit chez tous, une à la fois, jamais en partie', async () => {
+    const host = await server.connect()
+    const roomCode = await createRoom(host)
+    const paul = await server.connect()
+    await joinRoom(paul, roomCode, 'Paul')
+
+    paul.emit('room:dance', { roomCode })
+    paul.emit('room:dance', { roomCode })
+    assert.deepStrictEqual(await host.waitFor('room:dance'), { playerId: 'id-Paul', count: 1 })
+    const outsider = await server.connect()
+    outsider.emit('room:dance', { roomCode })
+    await sleep(100)
+    assert.strictEqual(host.received('room:dance').length, 1)
+
+    await startGame(host, roomCode, SPEED)
+    host.emit('room:dance', { roomCode })
+    await sleep(100)
+    assert.strictEqual(host.received('room:dance').length, 1, 'en partie : rien ne part')
+  })
+
   test('une série de trois rapporte le bonus, annoncé avec la validation', async () => {
     const host = await server.connect()
     const roomCode = await createRoom(host)

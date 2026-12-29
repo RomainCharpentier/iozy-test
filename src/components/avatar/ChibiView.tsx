@@ -4,7 +4,7 @@ import { bakeAvatar } from '@/lib/avatar/bake'
 import type { AvatarLook, Pose } from '@/lib/avatar/manifest'
 
 /** Mouvements faits par le moteur (la charte n'en dessine aucun) : coupés sous mouvement réduit. */
-export type ChibiMotion = 'breath' | 'hop' | 'cheer' | 'shake' | 'slump'
+export type ChibiMotion = 'breath' | 'hop' | 'cheer' | 'shake' | 'slump' | 'dance' | 'spin'
 
 /** `full` : en pied, 2:3, pieds en bas. `head` : la tête dans un carré (pastilles, listes, petites
  *  tailles). `bust` : la tête et le haut du corps, 28:29 (places de la partie). */
@@ -32,7 +32,7 @@ export default function ChibiView({
   look,
   pose = 'neutral',
   crop = 'full',
-  // Immobile par défaut : seuls la victoire et l'échec bougent (demande du propriétaire)
+  // Immobile par défaut : seuls la victoire, l'échec et la danse demandée par le joueur bougent
   motion = null,
   motionKey = 0,
   delayMs = 0,

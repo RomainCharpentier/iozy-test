@@ -9,7 +9,7 @@ import type { RoomSettings } from '@/hooks/useRoomSocket'
 const { toastError, fakeSocket, hookState, getQuestionsForCategories } = vi.hoisted(() => ({
   toastError: vi.fn(),
   getQuestionsForCategories: vi.fn(),
-  fakeSocket: { connected: true, emit: vi.fn() },
+  fakeSocket: { connected: true, emit: vi.fn(), on: vi.fn(), off: vi.fn() },
   hookState: {
     isHost: true,
     settings: null as RoomSettings | null,

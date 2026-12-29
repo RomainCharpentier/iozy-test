@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Eye, Gem, Info, Lock, Package } from 'lucide-react'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import ChibiEffect, { EffectPreview } from '@/components/avatar/ChibiEffect'
 import ChibiView from '@/components/avatar/ChibiView'
+import DancingChibi, { DanceButton } from '@/components/avatar/DancingChibi'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { loadManifest } from '@/lib/avatar/bake'
 import { resolveLook, type AvatarManifest } from '@/lib/avatar/manifest'
@@ -65,6 +66,7 @@ export default function Wardrobe({
   opening,
   onDone,
 }: WardrobeProps) {
+  const [dances, setDances] = useState(0)
   const [category, setCategory] = useState<Category>('skin')
   const { look, catalog } = progress
   const avatar = progress.chibi.find((a) => a.id === shown.chibi.avatar) ?? progress.chibi[0]
@@ -151,6 +153,10 @@ export default function Wardrobe({
             <Gem size={18} aria-hidden="true" />
             <span data-testid="shards">{progress.shards}</span>
           </span>
+          <DanceButton
+            className={`${page.pill} ${styles.dance}`}
+            onDance={() => setDances((n) => n + 1)}
+          />
           {available > 0 && (
             <button
               type="button"
@@ -204,7 +210,7 @@ export default function Wardrobe({
           <span className={styles.disc} aria-hidden="true" />
           <div className={styles.figure}>
             <ChibiEffect effect={shown.effect} />
-            <ChibiView look={shown.chibi} label="" className={styles.chibi} />
+            <DancingChibi look={shown.chibi} dances={dances} className={styles.chibi} />
           </div>
           {manifest && (
             <div className={styles.arc} role="group" aria-label="Couleur">

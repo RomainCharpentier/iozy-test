@@ -11,7 +11,7 @@
 
 ## Événements Socket.IO
 
-- Client → serveur (phase 7 : `deviceSecret` facultatif sur `room:create|join|rejoin`, `difficulty` sur `room:settings` et `game:start`) : `room:create|join|rejoin|leave|settings|sound-check|kick|team`, `update-player-name`, `game:start|restart|get-state|ready|answer|guess|skip-vote|next|media-error|pause|resume|reveal-now|pick-theme|chat`, `screen:hello|pair|rejoin|unpair`.
+- Client → serveur (phase 7 : `deviceSecret` facultatif sur `room:create|join|rejoin`, `difficulty` sur `room:settings` et `game:start`) : `room:create|join|rejoin|leave|settings|sound-check|dance|kick|team`, `update-player-name`, `game:start|restart|get-state|ready|answer|guess|skip-vote|next|media-error|pause|resume|reveal-now|pick-theme|chat`, `screen:hello|pair|rejoin|unpair`.
 - Serveur → client : `room:state` (broadcast), `room:created|joined|rejoined|kicked|taken-over`, `error` (`{ code, message }`, codes en MAJUSCULES comme `ROOM_NOT_FOUND`), `game:start|sync|go|answer-stored|guess-result|guess-state|player-found|skip-vote-updated|answers-validated|reveal|next|end|paused|resumed|animator-answer|my-answer|chat`, `screen:code|paired|paired-ok|released`, `account:progress` (au seul joueur, fin de partie).
 - Toute modification d'un nom ou d'un payload doit être répercutée côté client (`src/pages/GamePage/Game.tsx`, `src/hooks/useRoomSocket.ts`) : il n'y a pas de types partagés.
 
@@ -140,6 +140,7 @@ Places et arrivées (2026-12-05) : `room:settings { maxPlayers, lateJoin }`, ré
 - `readyPlayers` et `skipVotes` sont des `Set` : convertir avant toute sérialisation (`getRoomState`). `game.guesses` (essais, réponses comprises) ne sort jamais : `getPublicGame` le retire et expose `foundPlayers`.
 - Salon (phase 4) : codes de 6 caractères tirés dans `ROOM_CODE_ALPHABET` (sans 0/O, 1/I), uniques (`generateRoomCode(exists)`) ; `room:join` met le code en majuscules (`normalizeRoomCodeInput`). `GET /api/rooms/:code` rend un aperçu public (`getRoomPreview` : hôte, noms et avatars, phase, réglages ; jamais d'identifiant) pour la page d'invitation, 404 sinon. `room:kick` (hôte seul, jamais lui-même) retire le joueur, lui envoie `room:kicked` et l'inscrit dans `room.kickedPlayerIds` : un `room:join` ultérieur est refusé (`KICKED`).
 - Test du son (A-14) : `room:sound-check` pose `player.soundChecked` (exposé par `toPublicPlayer`).
+- Danse : `room:dance { roomCode }`, au salon seulement, une par 1,6 s et par joueur ; la salle reçoit `room:dance { playerId, count }` (le compte choisit le geste, le même chez tous).
 - Payloads socket : tout handler est enveloppé par `withPayload` et valide ses champs via `handlers/validation.js` (erreur `INVALID_PAYLOAD`). Tout nouveau handler doit faire de même ; les callbacks de timers sont dans un try/catch.
 - Envois communs (`broadcastRoomState`, `sendError`) : `handlers/emit.js`.
 - Anti-triche : les questions envoyées aux clients n'ont **jamais** de champ `answer` ; la bonne réponse part seulement dans `game:reveal` / `game:answers-validated` (`correctAnswer`, avec `acceptedAnswers` : ses autres noms et ses sigles, calculés par `otherAcceptedAnswers` (`answerUtils.js`), aussi montrés à l'animateur, sur la télé et dans le récapitulatif). Avant validation, `room:state` expose `answeredPlayers`, pas les réponses. Les joueurs sortent via `toPublicPlayer` (pas de `socketId`).

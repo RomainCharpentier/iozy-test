@@ -65,6 +65,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  max-width: 52%; // le nom de la pièce, à droite, garde sa place
 }
 
 .shards {
@@ -75,6 +76,7 @@
 @media (max-width: #{bp.$bp-sm - 1px}) {
   .top {
     inset: 0.75rem;
+    max-width: none;
     align-items: flex-start;
     align-content: flex-start;
     pointer-events: none;
@@ -82,6 +84,12 @@
     > * {
       pointer-events: auto;
     }
+  }
+
+  // Son symbole seul : le nom de la pièce est à côté (le bouton reste nommé)
+  .dance {
+    gap: 0;
+    font-size: 0;
   }
 
   // Sous le nom, à droite : les éclats et les paquets en bas de la scène
@@ -160,6 +168,7 @@
   max-width: 60%;
   font-size: 1.1rem;
   text-align: right;
+  pointer-events: none; // sa boîte peut couvrir « Danser » au téléphone
 
   @media (max-width: #{bp.$bp-sm - 1px}) {
     top: 0.75rem;
