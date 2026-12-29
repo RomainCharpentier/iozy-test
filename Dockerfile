@@ -17,6 +17,11 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . ./
 RUN npm run build
+# Les commits de main, du plus récent au plus ancien : leur rang donne la version (1.0.N).
+# Sans réseau le fichier reste vide, et le serveur demande le rang à GitHub.
+RUN touch /commits.txt && { apk add --no-cache git \
+  && git clone --quiet --bare --single-branch --filter=tree:0 https://github.com/RomainCharpentier/iozy-test.git /history \
+  && git -C /history rev-list --topo-order HEAD > /commits.txt; } || echo "Historique indisponible"
 
 # --- Exécution ---
 FROM node:22-alpine
@@ -29,6 +34,7 @@ COPY server ./server
 # premier démarrage puis garde les questions ajoutées.
 COPY data ./data
 COPY --from=build /build/dist ./dist
+COPY --from=build /commits.txt ./server/config/commits.txt
 # Le commit construit (--build-arg IOZYTEST_COMMIT=$(git rev-parse --short HEAD)) :
 # /api/health, que le pied de page affiche ; .git n'est pas copié dans l'image.
 ARG IOZYTEST_COMMIT=

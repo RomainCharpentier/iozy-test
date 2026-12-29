@@ -18,6 +18,16 @@ test('le rang du commit : la dernière page de GitHub, null s\'il ne répond pas
   assert.strictEqual(await readBuild(env, async () => { throw new Error('hors ligne') }), null)
 })
 
+test('le rang du commit : la liste livrée dans l\'image d\'abord, sans demander à GitHub', async () => {
+  const list = 'ccc333\nbbb222\naaa111\n'
+  const never = async () => { throw new Error('appel inutile') }
+  assert.strictEqual(await readBuild({ RENDER_GIT_COMMIT: 'ccc333' }, never, list), 3)
+  assert.strictEqual(await readBuild({ RENDER_GIT_COMMIT: 'aaa1' }, never, list), 1)
+  const link = '<https://api.github.com/x?page=302>; rel="last"'
+  const github = async () => new Response('[]', { headers: { link } })
+  assert.strictEqual(await readBuild({ RENDER_GIT_COMMIT: 'ddd444' }, github, list), 302)
+})
+
 test('/api/health dit où vivent les données : redis seulement si les deux variables y sont', () => {
   const url = 'https://exemple.upstash.io'
   assert.strictEqual(storageKind(storeFromEnv({})), 'disk')

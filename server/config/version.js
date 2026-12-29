@@ -37,14 +37,27 @@ export function readCommit(env) {
   return commitFromEnv(env) || git('rev-parse', '--short', 'HEAD');
 }
 
+/** Les commits de main écrits par le Dockerfile, du plus récent au plus ancien */
+function shippedCommits() {
+  try {
+    return readFileSync(new URL('./commits.txt', import.meta.url), 'utf8');
+  } catch {
+    return '';
+  }
+}
+
 /**
- * Le rang du commit (`git rev-list --count`). L'image n'a pas l'historique : le dépôt étant
- * public, GitHub le donne sans jeton, c'est le numéro de la dernière page à un commit par page.
+ * Le rang du commit (`git rev-list --count`). L'image n'a que la liste des commits ; s'il n'y est
+ * pas, GitHub le donne sans jeton (dépôt public) : c'est la dernière page à un commit par page.
+ * Repli seulement : la limite de GitHub est par adresse, et Render partage les siennes.
  * `null` si GitHub ne répond pas ou ne connaît pas ce commit.
  */
-export async function readBuild(env, fetchImpl = fetch) {
+export async function readBuild(env, fetchImpl = fetch, shipped = shippedCommits()) {
   const commit = commitFromEnv(env);
   if (!commit) return Number(git('rev-list', '--count', 'HEAD')) || null;
+  const list = shipped.split('\n').filter(Boolean);
+  const index = list.findIndex((hash) => hash.startsWith(commit));
+  if (index >= 0) return list.length - index;
   try {
     const res = await fetchImpl(`${COMMITS_URL}?per_page=1&sha=${encodeURIComponent(commit)}`, {
       signal: AbortSignal.timeout(5000),
