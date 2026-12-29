@@ -63,7 +63,7 @@ Doux, jamais agressif. Tout s'arrête sous `prefers-reduced-motion`.
 - **Entrées** : fondu et 10 px de montée, 0,6 s, décalées de 40 à 80 ms.
 - **Apparition** (réponse, vidéo, cadran) : léger zoom de 96 % à 100 %, 0,45 s.
 - **Survol** : levée de 2 px, 180 ms.
-- **Danse** : au salon et dans « Personnaliser », quand le joueur appuie sur « Danser » ; 1,6 s au plus, puis le personnage redevient immobile.
+- **Danse** : au salon, dans « Personnaliser » et sur la télé pendant la partie, quand le joueur appuie sur « Danser » ; 1,6 s au plus, puis le personnage redevient immobile.
 - **Ouverture d'un paquet** (Profil) : le seul moment théâtral. Le paquet flotte, tremble puis éclate, les cartes se retournent ; lueurs aux couleurs des raretés (cyan, ambre, et le dégradé de la marque pour une mythique). Rien ne clignote, et tout est déjà ouvert sous mouvement réduit.
 
 Les `@keyframes` se définissent dans le module CSS qui les cite : un module renomme les noms d'animation qu'il référence.

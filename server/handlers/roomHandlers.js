@@ -597,14 +597,14 @@ export function setupRoomHandlers(socket, io) {
     broadcastRoomState(io, roomCode, room);
   }));
 
-  // « Danser » au salon : la salle voit le personnage du joueur le faire
+  // « Danser » au salon, et en partie quand une télé montre les personnages
   socket.on('room:dance', withPayload(socket, 'room:dance', ({ roomCode }) => {
     if (!isValidRoomCode(roomCode)) {
       sendInvalidPayload(socket);
       return;
     }
     const room = roomRepository.get(roomCode);
-    const player = room && isWaiting(room) && findPlayerBySocketId(room, socket.id);
+    const player = room && (isWaiting(room) || room.screen?.connected) && findPlayerBySocketId(room, socket.id);
     const now = Date.now();
     if (!player || now - (player.lastDanceAt ?? 0) < DANCE_COOLDOWN_MS) return;
     player.lastDanceAt = now;

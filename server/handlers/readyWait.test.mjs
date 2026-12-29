@@ -88,6 +88,18 @@ describe('Attente plafonnée avant le « go » (F-03)', () => {
     assert.ok(!io.events.some(e => e.event === 'game:sync'))
   })
 
+  test('avec une télé, seule à avoir le son : on l\'attend deux fois plus', async () => {
+    const room = setup()
+    const io = createMockIO()
+    room.screen = { connected: true, socketId: 'socket-tele' }
+    room.game.readyPlayers = new Set(['host-id', 'paul-id'])
+    maybeStartQuestion(io, ROOM, room, { readyWaitMs: 100 })
+    await sleep(140)
+    assert.ok(!io.events.some(e => e.event === 'game:go'), 'pas encore : la télé charge')
+    await sleep(100)
+    assert.ok(io.events.some(e => e.event === 'game:go'), 'mais jamais bloqué')
+  })
+
   test('personne de prêt : aucune échéance (rien ne part sans un joueur chargé)', async () => {
     const room = setup()
     const io = createMockIO()

@@ -469,6 +469,8 @@ function armReadyWait(io, roomCode, room, readyWaitMs) {
   const game = room.game;
   if (!readyWaitMs || game.readyWaitIndex === game.questionIndex) return;
   if (!readyStatus(room).someoneReady) return;
+  // Avec une télé, elle seule a le son : partir sans elle ne sert à personne, on l'attend plus
+  if (room.screen?.connected) readyWaitMs *= 2;
   const questionIndex = game.questionIndex;
   game.readyWaitIndex = questionIndex;
   // Une pause périme ce minuteur (F-05) : le resume en pose un neuf
@@ -482,7 +484,7 @@ function armReadyWait(io, roomCode, room, readyWaitMs) {
     if (current?.game !== game || game.questionIndex !== questionIndex || game.goAt) return;
     if (game.validatedAnswers?._validated || game.readyWaitSeq !== seq || current.pause) return;
     console.log('[game:ready] ⏱️ Attente plafonnée écoulée, départ sans les retardataires', { roomCode, questionIndex });
-    maybeStartQuestion(io, roomCode, current, { force: true, readyWaitMs });
+    maybeStartQuestion(io, roomCode, current, { force: true });
   }), readyWaitMs);
   // Ne retient pas le processus (arrêt du serveur, fin des tests)
   timer.unref?.();

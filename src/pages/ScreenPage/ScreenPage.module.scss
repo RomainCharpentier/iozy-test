@@ -83,45 +83,54 @@
   line-height: 1;
 }
 
-.players {
+/* Le salon : tous en pied, à la mesure de l'écran et de leur nombre */
+.troupe {
+  --haut: min(46vh, calc((100vw - 8rem) / var(--nombre) * 1.35));
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 1rem min(3rem, calc((100vw - 8rem) / var(--nombre) * 0.08));
   margin: 0;
   padding: 0;
   list-style: none;
-}
 
-.avatar {
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-}
-
-.player {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 1.25rem;
-  border: 2px solid var(--iozy-line);
-  border-radius: var(--iozy-radius-pill);
-  background: var(--iozy-surface);
-  font-size: 1.75rem;
-
-  &[data-found='true'] {
-    border-color: var(--success-color);
-    background: var(--success-alpha);
-    color: var(--text-primary);
+  &[data-crowd] {
+    --haut: min(27vh, calc((100vw - 8rem) / var(--nombre) * 1.35));
   }
 
-  &[data-away='true'] {
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: calc(var(--haut) * 2 / 3);
+  }
+
+  li[data-away] {
     opacity: 0.5;
   }
 }
 
+.troupeFigure {
+  height: var(--haut);
+  aspect-ratio: 2 / 3;
+}
+
+.troupeName {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: min(2rem, calc(var(--haut) * 0.14));
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Équipes (N-04) : le ton ne colore que le repère, le texte reste en encre */
+
 .teamDot {
+  display: inline-block;
+  margin-right: 0.5rem;
   width: 0.875rem;
   height: 0.875rem;
   border-radius: var(--iozy-radius-pill);
@@ -159,57 +168,111 @@
   font-weight: var(--font-weight-bold);
 }
 
-.playerName {
-  font-weight: var(--font-weight-semibold);
-}
-
 .playerScore {
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }
 
-// 3,7 % de marge en haut et en bas (zone sûre des télés HD) : l'extrait prend le reste
+// L'extrait aussi grand que possible en 16:9, les joueurs dans la colonne qui reste à droite.
+// Tout suit la hauteur de l'écran : 720p, 1080p ou 4K donnent la même image.
 .game {
-  gap: 1.25rem;
-  padding-block: 2.5rem;
+  --pad: 3.4vh;
+  --gap: 2vh;
+  --head: 8.5vh;
+  --side: 15.5vw;
+  --video: min(
+    100vw - 2 * var(--pad) - var(--gap) - var(--side),
+    (100vh - 2 * var(--pad) - var(--gap) - var(--head)) * 16 / 9
+  );
+  display: grid;
+  grid-template: var(--head) calc(var(--video) * 9 / 16) / var(--video) minmax(0, 1fr);
+  align-content: center;
+  gap: var(--gap);
+  padding: var(--pad);
+
+  // La foule : deux colonnes de petites cases
+  &:has([data-testid='seat']:nth-child(11)) {
+    --side: 22vw;
+  }
 }
 
-// Les équipes au milieu : une rangée de moins sous l'extrait, qui grandit d'autant
 .gameHeader {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 1rem;
-  font-size: 2.5rem;
+  gap: 3vh;
   white-space: nowrap;
+}
+
+.progress,
+.count {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.progress {
+  font-size: 4.2vh;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.count {
+  font-size: 2.8vh;
+  color: var(--text-secondary);
 }
 
 .timer {
   grid-column: 3;
-  justify-self: end;
   font-family: var(--font-family-display);
-  font-size: 4rem;
-  font-weight: var(--font-weight-bold);
+  font-size: 7.5vh;
+  font-weight: 800;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
+  color: var(--tone-cyan);
+
+  &[data-urgent] {
+    color: var(--iozy-danger-text);
+  }
 }
 
 .stage {
   position: relative;
-  // Le cadran se mesure à la scène, pas à l'écran : il n'est plus rogné quand elle est basse
+  // Le cadran, le thème et l'indice se mesurent à la scène, pas à l'écran
   container-type: size;
+  --dial-size: 46cqh;
+  --stage-label-gap: 4cqh;
+  --stage-label-max: 90cqw;
+  --stage-theme-size: 7cqh;
+  --stage-hint-size: 6cqh;
   display: grid;
   // Une rangée de la hauteur de la scène : sinon le lecteur 16:9 suit la largeur et la vidéo est rognée
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  flex: 1;
-  // Cadre 16:9 exact, comme en partie : pas de bandes noires autour de la vidéo
-  align-self: center;
-  aspect-ratio: 16 / 9;
-  max-width: 100%;
   place-items: center;
   min-height: 0;
   border-radius: var(--iozy-radius-card-lg);
-  background: var(--iozy-surface);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--iozy-bg) 68%, transparent),
+      color-mix(in srgb, var(--iozy-bg) 68%, transparent)
+    ),
+    var(--decor) var(--decor-focus, 50% 45%) / cover,
+    var(--iozy-surface);
   overflow: hidden;
+
+  // Les symboles (thème, ampoule) à la taille de leur texte
+  p > span {
+    font-size: inherit;
+  }
+
+  p svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  &[data-reveal] {
+    background: #000;
+  }
 }
 
 // Révélation : lecteur plus haut que son cadre, le titre et les boutons de YouTube tombent
@@ -218,32 +281,6 @@
   position: relative;
   top: -4rem;
   height: calc(100% + 8rem) !important;
-}
-
-.overlayText {
-  position: absolute;
-  margin: 0;
-  font-size: 4rem;
-  font-family: var(--font-family-display);
-}
-
-.tempo {
-  font-weight: 800;
-  color: var(--tone-amber);
-
-  // Le cadran prend le milieu dès que le son part
-  &[data-playing] {
-    bottom: 1rem;
-    font-size: 2rem;
-  }
-}
-
-.gameFooter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  text-align: center;
 }
 
 .answer {
@@ -401,27 +438,6 @@
 @media (max-height: 800px) {
   .screen {
     padding: 2rem;
-  }
-
-  .game {
-    gap: 0.75rem;
-    padding-block: 1.625rem;
-  }
-
-  .gameHeader {
-    font-size: 1.75rem;
-  }
-
-  .timer {
-    font-size: 3rem;
-  }
-
-  .game .lead {
-    font-size: 2rem;
-  }
-
-  .gameFooter {
-    gap: 0.5rem;
   }
 
   /* Quatre équipes à quatre chiffres tiennent sur la ligne du haut */

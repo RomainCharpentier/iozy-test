@@ -4,6 +4,7 @@ import QuestionCard, {
 } from '@/pages/GamePage/question/QuestionCard'
 import RoundBadge from '@/pages/GamePage/ui/RoundBadge'
 import Seats from '@/pages/GamePage/ui/Seats'
+import ControllerPad from '@/pages/GamePage/ui/ControllerPad'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
 import { ThemePickWait } from '@/pages/GamePage/ui/ThemePick'
 import type { ThemePick } from '@/pages/GamePage/useRoomControl'
@@ -109,7 +110,17 @@ export default function RoundScreen({
   // Pendant le choix, l'extrait passé est rangé : les places reviennent au calme
   const shownReveal = isRevealPhase && !themePick
   const answered = themePick ? new Set<string>() : answeredPlayers
-  const found = speed?.isSpeed && !themePick ? speed.foundPlayerIds : []
+  const self = players.find((p) => p.id === selfId)
+  const seatRound = {
+    // Le chrono finit ici un instant avant le verdict du serveur : pas de moue d'ici là
+    isRevealPhase: shownReveal && revealedAnswer !== undefined,
+    foundPlayerIds: speed?.isSpeed && !themePick ? speed.foundPlayerIds : [],
+    answeredPlayers: answered,
+    playerAnswers,
+    validatedAnswers,
+    roundPoints: speed?.roundPoints?.points,
+    foundAt: speed?.roundPoints?.foundAt,
+  }
   return (
     <>
       <QuestionCard
@@ -169,31 +180,27 @@ export default function RoundScreen({
         }
       />
 
-      {teamStandings && teamStandings.length > 0 && (
-        <TeamStandings
-          standings={teamStandings}
-          selfTeam={players.find((p) => p.id === selfId)?.team ?? null}
-        />
+      {mediaOnScreen ? (
+        self && <ControllerPad roomCode={roomCode} player={self} round={seatRound} />
+      ) : (
+        <>
+          {teamStandings && teamStandings.length > 0 && (
+            <TeamStandings standings={teamStandings} selfTeam={self?.team ?? null} />
+          )}
+          <Seats
+            roomCode={roomCode}
+            players={players}
+            selfId={selfId}
+            questionIndex={currentQuestionIndex}
+            {...seatRound}
+            bubbles={live?.bubbles}
+            skipVotes={themePick ? undefined : skipVotes}
+            choosingId={themePick?.playerId}
+            searching={!waitingForGo && !themePick}
+            selfMissKey={speed?.lastGuess && !speed.lastGuess.correct ? speed.lastGuess.seq : 0}
+          />
+        </>
       )}
-      <Seats
-        roomCode={roomCode}
-        players={players}
-        selfId={selfId}
-        questionIndex={currentQuestionIndex}
-        // Le chrono finit ici un instant avant le verdict du serveur : pas de moue d'ici là
-        isRevealPhase={shownReveal && revealedAnswer !== undefined}
-        foundPlayerIds={found}
-        answeredPlayers={answered}
-        playerAnswers={playerAnswers}
-        validatedAnswers={validatedAnswers}
-        roundPoints={speed?.roundPoints?.points}
-        foundAt={speed?.roundPoints?.foundAt}
-        bubbles={live?.bubbles}
-        skipVotes={themePick ? undefined : skipVotes}
-        choosingId={themePick?.playerId}
-        searching={!waitingForGo && !themePick}
-        selfMissKey={speed?.lastGuess && !speed.lastGuess.correct ? speed.lastGuess.seq : 0}
-      />
     </>
   )
 }

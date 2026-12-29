@@ -199,11 +199,6 @@
   width: min(100cqw, 100cqh * 16 / 9);
   height: min(100cqh, 100cqw * 9 / 16);
   background: #000;
-
-  // Manette : la vidéo est sur la télé, le décor reste
-  &:has(.onScreen) {
-    background: none;
-  }
 }
 
 .gameInterfaceMedia[data-reveal] .mediaStage {
@@ -378,26 +373,36 @@
   }
 }
 
-/* Manette (N-03) : l'extrait joue sur l'écran du salon */
-.onScreen {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  min-height: 10rem;
-  height: 100%;
-  color: var(--text-secondary);
-  text-align: center;
+/* Manette (N-03) : l'extrait est sur la télé. L'avancée et le chrono sur une ligne, en face de la
+   barre du salon, puis la réponse */
+.controllerBar {
+  position: relative;
+  flex: none;
+  height: 3.25rem;
 
-  // La réponse se pose dessus
-  &[data-reveal] {
-    visibility: hidden;
+  > div {
+    top: 0.875rem;
+    left: 0;
   }
+}
 
-  p {
-    margin: 0;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
+.gameScreen .controllerCard {
+  flex: none;
+  max-height: none;
+}
+
+.gameScreen:has(.controllerCard) {
+  height: auto;
+}
+
+@media (min-width: #{bp.$bp-md}) {
+  .gameScreen:has(.controllerCard) {
+    --stage-edge: max(var(--page-edge) - 0.5rem, calc((100% - 44rem) / 2));
+  }
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .controllerBar {
+    height: 3rem;
   }
 }

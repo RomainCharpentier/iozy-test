@@ -29,6 +29,8 @@ interface MediaPlayerProps {
   rate?: number
   /** Manche « À l'image » : la vidéo montrée floutée pendant la devinette (px) */
   veil?: number
+  /** YouTube : lu en sourdine puis remis en pause avant de se dire prêt (voir YouTubePlayer) */
+  preroll?: boolean
 }
 
 export default function MediaPlayer({
@@ -51,6 +53,7 @@ export default function MediaPlayer({
   loudness,
   rate = 1,
   veil,
+  preroll,
 }: MediaPlayerProps) {
   const gain = loudnessGain(loudness)
   useEffect(() => {
@@ -101,6 +104,7 @@ export default function MediaPlayer({
         gain={gain}
         rate={rate}
         veil={veil}
+        preroll={preroll}
       />
     )
   }

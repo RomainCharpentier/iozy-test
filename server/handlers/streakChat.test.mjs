@@ -143,7 +143,11 @@ describe('En partie', () => {
     await startGame(host, roomCode, SPEED)
     host.emit('room:dance', { roomCode })
     await sleep(100)
-    assert.strictEqual(host.received('room:dance').length, 1, 'en partie : rien ne part')
+    assert.strictEqual(host.received('room:dance').length, 1, 'en partie sans télé : rien ne part')
+
+    server.roomRepository.get(roomCode).screen = { connected: true, socketId: 'tele' }
+    host.emit('room:dance', { roomCode })
+    assert.deepStrictEqual((await paul.waitFor('room:dance', d => d.playerId === 'id-Hugo')).count, 1)
   })
 
   test('une série de trois rapporte le bonus, annoncé avec la validation', async () => {

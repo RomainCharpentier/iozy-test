@@ -61,6 +61,31 @@ describe('la page de la télé', () => {
     expect(screen.getByText('0 sur 2 a répondu')).toBeTruthy()
   })
 
+  it('l’indice s’ouvre à la moitié du chrono, comme sur les téléphones', () => {
+    vi.useFakeTimers()
+    try {
+      render(<ScreenPage />)
+      receive('screen:paired', {
+        roomCode: 'ABCDEF',
+        screenToken: 't',
+        state: {
+          phase: 'playing',
+          players: [player('Léa')],
+          settings: { rules: { hintAtStart: false } },
+        },
+      })
+      const question = { id: '1', type: 'video', mediaUrl: 'x', category: 'films', timeLimit: 20 }
+      receive('game:start', { questionIndex: 0, questions: [{ ...question, hint: 'Un requin' }] })
+      receive('game:go', { startedAt: 0, durationMs: 20000, serverTime: 0 })
+      expect(screen.queryByText(/Un requin/)).toBeNull()
+      expect(screen.getByTestId('round-hint-wait')).toBeTruthy()
+      act(() => vi.advanceTimersByTime(10500))
+      expect(screen.getByTestId('round-hint').textContent).toContain('Un requin')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('un absent n’est plus attendu, sauf s’il a déjà répondu', () => {
     play('classic')
     const away = { ...player('Karim'), connected: false }

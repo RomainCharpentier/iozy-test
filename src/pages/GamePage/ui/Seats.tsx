@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/Seats.module.scss'
-import ChibiView from '@/components/avatar/ChibiView'
+import DancingChibi from '@/components/avatar/DancingChibi'
 import Lives from '@/components/common/Lives'
 import PlayerMiniCard from '@/components/common/PlayerMiniCard'
 import type { Pose } from '@/lib/avatar/manifest'
@@ -142,6 +142,8 @@ interface SeatsProps extends SeatRound {
   /** Change à chaque essai raté du joueur local : déçu une seconde (UX-6) */
   selfMissKey?: number
   skipVotes?: Set<string>
+  /** La télé : les danses lancées depuis les téléphones */
+  dances?: Record<string, number>
   /** « Le dernier choisit » : qui choisit le thème en ce moment */
   choosingId?: string | null
   /** Le salon : la carte d'un joueur se lit avec */
@@ -164,6 +166,7 @@ export default function Seats({
   skipVotes = new Set(),
   choosingId = null,
   roomCode = null,
+  dances = {},
   ...round
 }: SeatsProps) {
   const [selfSad, setSelfSad] = useState(false)
@@ -188,8 +191,8 @@ export default function Seats({
   if (count === 0) return null
 
   const crowd = count > SEATS_ROW_MAX
-  // La télé ne se touche pas : tout le monde y est toujours visible
-  const compact = crowd && (showAll || tv)
+  // La télé ne se touche pas : tout le monde y est toujours visible, dans la hauteur de l'extrait
+  const compact = tv ? count > 3 : crowd && showAll
   const slide = (way: number) =>
     rowRef.current?.scrollBy({ left: way * rowRef.current.clientWidth * 0.8, behavior: 'smooth' })
   return (
@@ -294,14 +297,14 @@ export default function Seats({
           }
           const content = (
             <>
-              <ChibiView
+              <DancingChibi
+                dances={dances[player.id] ?? 0}
                 look={chibiOf(player.look)}
                 pose={pose}
                 crop={compact ? 'head' : 'full'}
                 // Victoire (trouvé) ou échec (raté, essai faux), rien d'autre
                 motion={won ? 'hop' : base.tone === 'ko' || missed ? 'shake' : null}
                 motionKey={`${questionIndex}-${base.tone}-${round.isRevealPhase}-${missed ? selfMissKey : 0}`}
-                label=""
                 className={compact ? styles.head : styles.body}
               />
               <span className={styles.text}>

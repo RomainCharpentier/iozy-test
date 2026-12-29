@@ -1524,8 +1524,11 @@ export default function Game({
   // La pause recouvre l'écran : ce qui est dessous sort du clavier et des lecteurs d'écran
   const behindPause = !!control.pause && !showScore
 
-  // Pas de chat seul, ni en jeu pour l'animateur et pour qui choisit le thème ; à la fin, pour tous
-  const hasChat = !alone && (showScore || (!control.isAnimator && themePick?.playerId !== myId))
+  // Pas de chat seul, ni en jeu pour l'animateur, pour qui choisit le thème, et devant une télé
+  // (le téléphone n'est qu'une manette) ; à la fin, pour tous
+  const hasChat =
+    !alone &&
+    (showScore || (!control.isAnimator && !control.screenConnected && themePick?.playerId !== myId))
   const lastMessage = live.messages.at(-1)
   const chatToggle = {
     open: chatOpen,

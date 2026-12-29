@@ -101,6 +101,49 @@ beforeEach(() => {
   FakePlayer.instances = []
 })
 
+describe('YouTubePlayer - la télé (`preroll`)', () => {
+  it('ne se dit prêt qu’une fois l’extrait lu en sourdine, puis part avec le son', () => {
+    const props = { mediaUrl: URL, startSeconds: 30, timeLimit: 20, preroll: true }
+    const onMediaReady = vi.fn()
+    const onMediaStart = vi.fn()
+    const { rerender } = render(
+      <YouTubePlayer {...props} {...{ onMediaReady, onMediaStart }} shouldPause />
+    )
+    const player = FakePlayer.instances[0]
+    // Une télé met du temps à charger : la lecture demandée ne part pas tout de suite
+    player.playVideo.mockImplementationOnce(() => player.setState(3))
+    act(() => player.ready())
+    expect(player.isMutedFlag).toBe(true)
+    expect(player.pauseVideo).not.toHaveBeenCalled()
+    expect(onMediaReady).not.toHaveBeenCalled()
+
+    act(() => player.setState(1))
+    expect(player.state).toBe(2)
+    expect(player.currentTime).toBe(30)
+    expect(player.isMutedFlag).toBe(false)
+    expect(onMediaReady).toHaveBeenCalledTimes(1)
+    expect(onMediaStart).not.toHaveBeenCalled()
+
+    rerender(
+      <YouTubePlayer {...props} {...{ onMediaReady, onMediaStart }} autoPlay shouldPause={false} />
+    )
+    expect(player.state).toBe(1)
+    expect(onMediaStart).toHaveBeenCalledTimes(1)
+  })
+
+  it('départ donné pendant le chargement : le son revient quand même', () => {
+    const props = { mediaUrl: URL, startSeconds: 0, timeLimit: 20, preroll: true }
+    const { rerender } = render(<YouTubePlayer {...props} shouldPause />)
+    const player = FakePlayer.instances[0]
+    player.playVideo.mockImplementation(() => player.setState(3))
+    act(() => player.ready())
+    rerender(<YouTubePlayer {...props} autoPlay shouldPause={false} />)
+    act(() => player.setState(1))
+    expect(player.isMutedFlag).toBe(false)
+    expect(player.state).toBe(1)
+  })
+})
+
 describe('YouTubePlayer - point de départ', () => {
   it('coupe les sous-titres à leur chargement et à chaque reprise de lecture', () => {
     const { player } = setup()

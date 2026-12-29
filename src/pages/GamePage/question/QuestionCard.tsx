@@ -1,5 +1,6 @@
 import { stageOf } from '@/lib/avatar/player'
 import { themeLookOf } from '@/lib/game/themeLook'
+import { categoryLabel } from '@/lib/game/categoryLabel'
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useEffect, useRef, useCallback, type CSSProperties, type ReactNode } from 'react'
 import type { Question } from '@/types'
@@ -7,7 +8,6 @@ import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
-import { Tv } from 'lucide-react'
 import AnswerInput, { guessStatus } from '@/pages/GamePage/question/AnswerInput'
 import ChoiceGrid from '@/pages/GamePage/question/ChoiceGrid'
 import choiceStyles from '@/pages/GamePage/question/ChoiceGrid.module.scss'
@@ -446,22 +446,6 @@ export default function QuestionCard({
         ? 'pending'
         : 'saved'
 
-  // Libellé au singulier pour les catégories par défaut ; catégorie personnalisée : son nom
-  const getCategoryLabel = (category: string | string[]) => {
-    const categoryStr = Array.isArray(category) ? category[0] : category
-    const labels: Record<string, string> = {
-      series: 'Série TV',
-      animes: 'Animé',
-      'animes-openings': 'Opening d’animé',
-      'animes-endings': 'Ending d’animé',
-      chansons: 'Chanson',
-      films: 'Film',
-      jeux: 'Jeu vidéo',
-      disney: 'Disney',
-    }
-    return labels[categoryStr] || getCategoryInfo(categoryStr)?.name || 'Média'
-  }
-
   const getCategoryId = (category: string | string[]) => {
     return Array.isArray(category) ? category[0] : category
   }
@@ -489,7 +473,7 @@ export default function QuestionCard({
   const categoryId = getCategoryId(question.category)
   const categoryInfo = getCategoryInfo(categoryId)
   const themeLook = themeLookOf(categoryId)
-  const label = getCategoryLabel(question.category)
+  const label = categoryLabel(categoryId, categories)
   // « Opening d’animé » le dit déjà
   const songType = formatSongType(question.publicFields)
   const categoryIcon = <ThemeIcon categoryId={categoryId} size={20} colored={false} />
@@ -554,6 +538,8 @@ export default function QuestionCard({
 
   // « Quatre choix » : un seul essai, le premier titre choisi reste
   const choices = question.choices
+  // La télé montre tout : ici, l'avancée et la réponse. Le choix du thème garde sa scène
+  const controller = mediaOnScreen && !interlude
   const choiceLocked = speedOn ? mainLocked || attempts!.pending : trimmedAnswer !== ''
   const handlePick = (title: string) => {
     // En pause, le serveur ne reçoit rien : les touches ne choisissent pas sous le voile
@@ -570,152 +556,147 @@ export default function QuestionCard({
   }
 
   return (
-    <div className={gameStyles.questionCard}>
-      <div className={gameStyles.mediaRow}>
-        <div
-          className={`${gameStyles.mediaContainer} ${gameStyles.gameInterfaceMedia}`}
-          data-testid="media-container"
-          data-theme="dark"
-          style={
-            {
-              '--decor': `url(${stageOf(themeLook.decor)})`,
-              '--decor-focus': themeLook.focus,
-            } as CSSProperties
-          }
-          data-reveal={showResult || undefined}
-        >
-          {question.mediaUrl && (
-            <>
-              {/* Transition entre questions : jusqu'au « go » du serveur */}
-              {waitingForGo && gameStep !== 'playing' && (
-                <MediaSyncOverlay
-                  gameStep={gameStep}
-                  mediaReady={mediaReady}
-                  questionNumber={questionNumber}
-                  totalQuestions={totalQuestions}
-                  categoryLabel={label}
-                  categoryIcon={categoryIcon}
-                  variant={variant}
+    <div className={`${gameStyles.questionCard} ${controller ? gameStyles.controllerCard : ''}`}>
+      {controller ? (
+        <div className={gameStyles.controllerBar}>{overlay}</div>
+      ) : (
+        <div className={gameStyles.mediaRow}>
+          <div
+            className={`${gameStyles.mediaContainer} ${gameStyles.gameInterfaceMedia}`}
+            data-testid="media-container"
+            data-theme="dark"
+            style={
+              {
+                '--decor': `url(${stageOf(themeLook.decor)})`,
+                '--decor-focus': themeLook.focus,
+              } as CSSProperties
+            }
+            data-reveal={showResult || undefined}
+          >
+            {question.mediaUrl && (
+              <>
+                {/* Transition entre questions : jusqu'au « go » du serveur */}
+                {waitingForGo && gameStep !== 'playing' && (
+                  <MediaSyncOverlay
+                    gameStep={gameStep}
+                    mediaReady={mediaReady}
+                    questionNumber={questionNumber}
+                    totalQuestions={totalQuestions}
+                    categoryLabel={label}
+                    categoryIcon={categoryIcon}
+                    variant={variant}
+                    rate={question.rate}
+                    worth={worth}
+                    readyStatus={
+                      readyPlayerIds
+                        ? getReadyStatus(players, readyPlayerIds, selfId, mediaReady)
+                        : undefined
+                    }
+                  />
+                )}
+                {/* Scène du lecteur : passe en 16:9 contraint par la hauteur au reveal vidéo */}
+                <div
+                  className={`${gameStyles.mediaStage} ${!mediaOnScreen && (isVideoReveal || veil !== undefined) ? gameStyles.mediaStageVideo : ''} ${isRevealPhase ? gameStyles.mediaStageReveal : ''}`}
+                >
+                  {!mediaOnScreen && (
+                    <RoundClockContext.Provider value={roundClock}>
+                      <MediaPlayer
+                        type={question.type}
+                        mediaUrl={question.mediaUrl}
+                        autoPlay={shouldStartMedia && !waitingForGo && mediaReady}
+                        showVideo={isRevealPhase}
+                        restartVideo={false}
+                        timeLimit={playSecondsOf(totalSeconds, question.rate)}
+                        rate={isRevealPhase ? 1 : question.rate}
+                        onVideoRestarted={() => {}}
+                        // Pendant la transition, l'extrait se charge mais ne joue pas
+                        // Par paliers : silence entre deux paliers
+                        shouldPause={
+                          shouldPause ||
+                          waitingForGo ||
+                          !!interlude ||
+                          (steps !== null && !steps.playing)
+                        }
+                        onMediaReady={handleMediaReady}
+                        onMediaStart={() => {
+                          markSound()
+                          if (onMediaStart) {
+                            onMediaStart()
+                          }
+                        }}
+                        onMediaError={onMediaError}
+                        startTime={startTime}
+                        startSeconds={getQuestionStartTime(question)}
+                        startFraction={question.startFraction}
+                        mediaDuration={getQuestionPlayableEnd(question)}
+                        muted={muted || veil !== undefined}
+                        loudness={question.loudness}
+                        veil={veil}
+                      />
+                    </RoundClockContext.Provider>
+                  )}
+                  {/* Révélation vidéo (UX-10) : un voile empêche le survol (qui montre le titre de
+                  la vidéo, le partage et « Plus de vidéos ») */}
+                  {/* À l'image : le même voile pendant la devinette (survol, titre de la vidéo) */}
+                  {veil !== undefined && !mediaOnScreen && (
+                    <div className={gameStyles.revealShield} data-testid="image-shield" />
+                  )}
+                  {isVideoReveal && !mediaOnScreen && (
+                    <div className={gameStyles.revealShield} data-testid="reveal-shield" />
+                  )}
+                </div>
+                {/* Thème au-dessus du cadran, indice dessous : pendant la devinette seulement */}
+                <StageLabels
+                  visible={!isRevealPhase && !waitingForGo}
+                  icon={categoryIcon}
+                  label={label}
+                  detail={songType && !label.startsWith(songType) ? songType : undefined}
+                  spread={veil !== undefined}
                   rate={question.rate}
-                  worth={worth}
-                  readyStatus={
-                    readyPlayerIds
-                      ? getReadyStatus(players, readyPlayerIds, selfId, mediaReady)
+                  hint={
+                    question.hint && variant !== 'flash'
+                      ? {
+                          text: question.hint,
+                          secondsLeft: secondsUntilHint(
+                            rules,
+                            // Chrono pas encore parti : l'indice attend
+                            timeRemaining <= 0 ? totalSeconds : timeRemaining,
+                            totalSeconds,
+                            variant
+                          ),
+                        }
                       : undefined
                   }
                 />
-              )}
-              {/* Scène du lecteur : passe en 16:9 contraint par la hauteur au reveal vidéo */}
-              <div
-                className={`${gameStyles.mediaStage} ${isVideoReveal || veil !== undefined ? gameStyles.mediaStageVideo : ''} ${isRevealPhase ? gameStyles.mediaStageReveal : ''}`}
-              >
-                {mediaOnScreen ? (
-                  <div
-                    className={gameStyles.onScreen}
-                    role="status"
-                    data-reveal={showResult || undefined}
-                  >
-                    <Tv size={40} aria-hidden="true" />
-                    <p>Le son est sur l’écran du salon.</p>
-                  </div>
-                ) : (
-                  <RoundClockContext.Provider value={roundClock}>
-                    <MediaPlayer
-                      type={question.type}
-                      mediaUrl={question.mediaUrl}
-                      autoPlay={shouldStartMedia && !waitingForGo && mediaReady}
-                      showVideo={isRevealPhase}
-                      restartVideo={false}
-                      timeLimit={playSecondsOf(totalSeconds, question.rate)}
-                      rate={isRevealPhase ? 1 : question.rate}
-                      onVideoRestarted={() => {}}
-                      // Pendant la transition, l'extrait se charge mais ne joue pas
-                      // Par paliers : silence entre deux paliers
-                      shouldPause={
-                        shouldPause ||
-                        waitingForGo ||
-                        !!interlude ||
-                        (steps !== null && !steps.playing)
+              </>
+            )}
+            {showResult && (
+              <RevealResult
+                mine={userAnswer}
+                isCorrect={isCurrentPlayerCorrect}
+                correctAnswer={revealedAnswer}
+                acceptedAnswers={choices ? undefined : acceptedAnswers}
+                rows={revealRows}
+                points={roundTotal}
+                survival={
+                  me?.lives == null
+                    ? undefined
+                    : {
+                        lostLife: me.lostAt === questionNumber,
+                        out: me.lives === 0,
                       }
-                      onMediaReady={handleMediaReady}
-                      onMediaStart={() => {
-                        markSound()
-                        if (onMediaStart) {
-                          onMediaStart()
-                        }
-                      }}
-                      onMediaError={onMediaError}
-                      startTime={startTime}
-                      startSeconds={getQuestionStartTime(question)}
-                      startFraction={question.startFraction}
-                      mediaDuration={getQuestionPlayableEnd(question)}
-                      muted={muted || veil !== undefined}
-                      loudness={question.loudness}
-                      veil={veil}
-                    />
-                  </RoundClockContext.Provider>
-                )}
-                {/* Révélation vidéo (UX-10) : un voile empêche le survol (qui montre le titre de
-                  la vidéo, le partage et « Plus de vidéos ») */}
-                {/* À l'image : le même voile pendant la devinette (survol, titre de la vidéo) */}
-                {veil !== undefined && !mediaOnScreen && (
-                  <div className={gameStyles.revealShield} data-testid="image-shield" />
-                )}
-                {isVideoReveal && !mediaOnScreen && (
-                  <div className={gameStyles.revealShield} data-testid="reveal-shield" />
-                )}
-              </div>
-              {/* Thème au-dessus du cadran, indice dessous : pendant la devinette seulement */}
-              <StageLabels
-                visible={!isRevealPhase && !waitingForGo}
-                icon={categoryIcon}
-                label={label}
-                detail={songType && !label.startsWith(songType) ? songType : undefined}
-                spread={veil !== undefined}
-                rate={question.rate}
-                hint={
-                  question.hint && variant !== 'flash'
-                    ? {
-                        text: question.hint,
-                        secondsLeft: secondsUntilHint(
-                          rules,
-                          // Chrono pas encore parti : l'indice attend
-                          timeRemaining <= 0 ? totalSeconds : timeRemaining,
-                          totalSeconds,
-                          variant
-                        ),
-                      }
-                    : undefined
+                }
+                secondsRemaining={timeRemaining}
+                durationSeconds={
+                  serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
                 }
               />
-            </>
-          )}
-          {showResult && (
-            <RevealResult
-              mine={userAnswer}
-              isCorrect={isCurrentPlayerCorrect}
-              correctAnswer={revealedAnswer}
-              acceptedAnswers={choices ? undefined : acceptedAnswers}
-              rows={revealRows}
-              points={roundTotal}
-              survival={
-                me?.lives == null
-                  ? undefined
-                  : {
-                      lostLife: me.lostAt === questionNumber,
-                      out: me.lives === 0,
-                    }
-              }
-              secondsRemaining={timeRemaining}
-              durationSeconds={
-                serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
-              }
-            />
-          )}
-          {interlude}
-          {overlay}
+            )}
+            {interlude}
+            {overlay}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className={gameStyles.gameInterfaceAnswer}>
         {choices ? (

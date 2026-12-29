@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { announceScreenCode } from '@/lib/game/castScreen'
 import { connectSocket } from '@/utils/socket'
 import type { Question } from '@/types'
+import { CLASSIC_RULES, type GameRules } from '@/lib/game/rules'
 
 export interface ScreenPlayer {
   id: string
@@ -129,7 +130,7 @@ export function useScreenSession() {
   const [players, setPlayers] = useState<ScreenPlayer[]>([])
   // Équipes (N-04) : nombre réglé dans le salon, cumul calculé par le serveur
   const [teams, setTeams] = useState(0)
-  const [isSpeed, setIsSpeed] = useState(false)
+  const [rules, setRules] = useState<GameRules>(CLASSIC_RULES)
   const [teamScores, setTeamScores] = useState<Record<string, number> | null>(null)
   const [round, setRound] = useState<ScreenRound>(EMPTY_ROUND)
   const [choosingId, setChoosingId] = useState<string | null>(null)
@@ -156,7 +157,7 @@ export function useScreenSession() {
       players?: ScreenPlayer[]
       phase?: string
       pause?: { reason: string } | null
-      settings?: { teams?: number; rules?: { mode?: string } }
+      settings?: { teams?: number; rules?: Partial<GameRules> }
       teamScores?: Record<string, number> | null
       game?: RoomGame | null
     }) => {
@@ -164,7 +165,7 @@ export function useScreenSession() {
       if (state.players && !ended) setPlayers(state.players)
       if (state.settings && !ended) {
         setTeams(state.settings.teams ?? 0)
-        setIsSpeed(state.settings.rules?.mode === 'speed')
+        setRules({ ...CLASSIC_RULES, ...state.settings.rules })
       }
       if (state.teamScores !== undefined && !ended) setTeamScores(state.teamScores ?? null)
       if (state.pause !== undefined) setPaused(state.pause?.reason ?? null)
@@ -407,7 +408,7 @@ export function useScreenSession() {
     players,
     teams,
     teamScores,
-    isSpeed,
+    rules,
     round,
     choosingId,
     paused,

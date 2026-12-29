@@ -45,8 +45,9 @@
 .tempo,
 .hint {
   margin: 0;
-  max-width: 36rem;
-  font-size: clamp(1rem, 3.4cqh, 1.375rem);
+  max-width: var(--stage-label-max, 36rem);
+  /* La télé donne ses propres tailles (`ScreenPage.module.scss`) */
+  font-size: var(--stage-hint-size, clamp(1rem, 3.4cqh, 1.375rem));
   line-height: 1.3;
   text-align: center;
 }
@@ -61,7 +62,7 @@
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--tone-violet);
-  font-size: clamp(1.0625rem, 4.4cqh, 1.75rem);
+  font-size: var(--stage-theme-size, clamp(1.0625rem, 4.4cqh, 1.75rem));
 }
 
 .tempo {
@@ -113,11 +114,11 @@
 
 @media (max-width: #{bp.$bp-md - 1px}) {
   .theme {
-    font-size: 1rem;
+    font-size: var(--stage-theme-size, 1rem);
   }
 
   .tempo,
   .hint {
-    font-size: 0.875rem;
+    font-size: var(--stage-hint-size, 0.875rem);
   }
 }

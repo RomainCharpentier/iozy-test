@@ -559,11 +559,55 @@ button.seat {
 
 /* La télé, lue du canapé */
 .seats[data-tv] {
+  // Une colonne à droite de l'extrait, de sa hauteur
   max-width: none;
-  font-size: clamp(1.25rem, 2.6vh, 2.5rem);
+  max-height: none;
+  margin: 0;
+  font-size: 2.6vh;
+
+  .list {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 13em);
+  }
 
   &[data-view='all'] .list {
-    grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+    overflow: hidden;
+
+    &:has(.seat:nth-child(11)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  // Une seule colonne : la tête en grand, et ce qu'il a répondu à côté du score
+  &[data-view='all'] .list:not(:has(.seat:nth-child(11))) {
+    grid-auto-rows: minmax(0, 9em);
+
+    .head {
+      width: min(76cqh, 32cqw);
+    }
+
+    .name {
+      font-size: 1em;
+    }
+
+    .tag {
+      top: auto;
+      bottom: 0.6em;
+      width: auto;
+      max-width: 48%;
+      padding: 0 0.6em;
+    }
+
+    .tag:not([data-quiet]) .tagText {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
   }
 }
 

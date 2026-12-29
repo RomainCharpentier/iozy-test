@@ -21,6 +21,9 @@ const YT_STATE = {
 /** Sans lecture après ce délai, le navigateur a sans doute refusé le son automatique */
 const STALLED_MS = 2500
 
+/** Sans image après ce délai, l'extrait se dit prêt quand même */
+const PREROLL_MAX_MS = 10000
+
 /** Sous-titres et paroles : YouTube les remet selon les réglages du joueur, et après un saut */
 function hideCaptions(player: YT.Player) {
   try {
@@ -59,6 +62,12 @@ interface YouTubePlayerProps {
   rate?: number // Vitesse de lecture (« Vitesse folle ») ; 1 à la révélation
   /** Manche « À l'image » : la vidéo visible pendant la devinette, floutée de N px */
   veil?: number
+  /**
+   * La télé du salon : « prêt » n'est dit qu'une fois l'extrait vraiment chargé, lu un instant en
+   * sourdine puis remis en pause. Le lecteur affiché ne suffit pas : une télé met encore plusieurs
+   * secondes à remplir sa mémoire, que le chrono mangeait.
+   */
+  preroll?: boolean
 }
 
 /** Message affiché quand l'extrait ne peut pas être lu (le jeu continue) */
@@ -89,6 +98,7 @@ export default function YouTubePlayer({
   muted = false,
   rate = 1,
   veil,
+  preroll = false,
 }: YouTubePlayerProps) {
   // Visible : à la révélation, ou floutée pendant une manche « À l'image »
   const visible = showVideo || veil !== undefined
@@ -158,6 +168,16 @@ export default function YouTubePlayer({
   const callbacksRef = useRef({ onMediaReady, onMediaStart, onMediaError })
   callbacksRef.current = { onMediaReady, onMediaStart, onMediaError }
 
+  const shouldPauseRef = useRef(shouldPause)
+  shouldPauseRef.current = shouldPause
+  const prerollTimerRef = useRef<number | null>(null)
+  const endPreroll = (player: YT.Player) => {
+    if (prerollTimerRef.current === null) return
+    clearTimeout(prerollTimerRef.current)
+    prerollTimerRef.current = null
+    if (!mutedRef.current) player.unMute()
+  }
+
   // Initialiser le player quand l'API est prête
   useEffect(() => {
     if (!isReady || !YT || !videoId) {
@@ -217,6 +237,15 @@ export default function YouTubePlayer({
           if (mutedRef.current) player.mute()
           player.setVolume?.(Math.round(volumeRef.current))
           setIsPlayerReady(true)
+          if (preroll && shouldPauseRef.current) {
+            prerollTimerRef.current = window.setTimeout(
+              () => callbacksRef.current.onMediaReady?.(),
+              PREROLL_MAX_MS
+            )
+            player.mute()
+            player.playVideo()
+            return
+          }
           callbacksRef.current.onMediaReady?.()
         },
         onError: (event: YT.OnErrorEvent) => {
@@ -234,7 +263,16 @@ export default function YouTubePlayer({
           // L'API peut réécrire le titre de l'iframe à chaque changement d'état
           forceGenericIframeTitle(event.target.getIframe?.())
 
-          if (state === YT_STATE.PLAYING) {
+          if (state === YT_STATE.PLAYING && prerollTimerRef.current !== null) {
+            event.target.pauseVideo()
+            // Durée enfin connue, départ corrigé : il se charge pendant l'attente
+            const start = getPlayableStart()
+            if (Math.abs(event.target.getCurrentTime() - start) > 1) {
+              event.target.seekTo(start, true)
+            }
+            endPreroll(event.target)
+            callbacksRef.current.onMediaReady?.()
+          } else if (state === YT_STATE.PLAYING) {
             hideCaptions(event.target)
             // YouTube oublie une vitesse demandée avant la lecture
             applyRate(event.target, rateRef.current)
@@ -285,6 +323,8 @@ export default function YouTubePlayer({
     // Cleanup
     return () => {
       cleanup()
+      if (prerollTimerRef.current !== null) clearTimeout(prerollTimerRef.current)
+      prerollTimerRef.current = null
       stopTitleGuard()
       if (playerRef.current) {
         try {
@@ -337,9 +377,11 @@ export default function YouTubePlayer({
 
     try {
       if (shouldPause) {
-        playerRef.current.pauseVideo()
+        // Le chargement en sourdine se met en pause tout seul
+        if (prerollTimerRef.current === null) playerRef.current.pauseVideo()
       } else if (autoPlay && !hasStartedRef.current) {
         // Premier démarrage (game:go) : s'assurer d'être au point de départ de l'extrait
+        endPreroll(playerRef.current)
         const start = getPlayableStart()
         if (Math.abs(playerRef.current.getCurrentTime() - start) > 1) {
           playerRef.current.seekTo(start, true)
@@ -376,7 +418,7 @@ export default function YouTubePlayer({
     try {
       if (muted) {
         playerRef.current.mute()
-      } else if (playerRef.current.isMuted?.()) {
+      } else if (prerollTimerRef.current === null && playerRef.current.isMuted?.()) {
         playerRef.current.unMute()
       }
     } catch (error) {
