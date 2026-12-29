@@ -1,0 +1,357 @@
+@use '../../styles/breakpoints' as bp;
+
+.stage {
+  --floor: 8.6rem;
+  --figure: 27vh;
+  --drop: 9cqmax;
+  flex: 1;
+  min-height: 24rem;
+
+  // Le bas s'assombrit sous les boutons
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--iozy-bg) 82%, transparent),
+      transparent 26%
+    );
+  }
+}
+
+// Des noms sous les pieds : la troupe remonte
+.signedIn {
+  --floor: 11.6rem;
+  --figure: 25vh;
+}
+
+.title {
+  position: absolute;
+  inset: 3vh 0 auto;
+  margin: 0;
+  font-family: var(--iozy-font-display);
+  font-size: clamp(3.2rem, 5.4cqw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 0.06em 0 color-mix(in srgb, var(--iozy-bg) 45%, transparent);
+}
+
+.friends {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-pill);
+  background: color-mix(in srgb, var(--iozy-bg) 82%, transparent);
+  color: var(--iozy-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.3rem;
+  box-sizing: border-box;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+  font-size: 0.8125rem;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 0.3rem 0 1.1rem;
+  border-radius: var(--iozy-radius-pill);
+  background: color-mix(in srgb, var(--iozy-bg) 88%, transparent);
+  font-size: 1.0625rem;
+  font-weight: 700;
+
+  &:not(:has(button)) {
+    padding-right: 1.1rem;
+  }
+}
+
+.friend {
+  max-width: 9rem;
+  min-height: 2.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dock {
+  position: absolute;
+  inset: auto 1rem 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.status {
+  flex: 0 0 100%;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+
+  a {
+    color: inherit;
+  }
+}
+
+.create,
+.solo,
+.join {
+  height: 4.4rem;
+  box-sizing: border-box;
+  border-radius: var(--iozy-radius-pill);
+}
+
+.create,
+.solo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 2.2rem;
+  border: 0;
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.create {
+  background: var(--iozy-accent);
+  color: var(--iozy-accent-ink);
+  box-shadow: var(--iozy-shadow-accent);
+}
+
+.solo {
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+}
+
+.join {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 18.5rem;
+  padding: 0 0.6rem 0 1.7rem;
+  border: 1px solid var(--iozy-line-strong);
+  background: color-mix(in srgb, var(--iozy-bg) 88%, transparent);
+
+  &:focus-within {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+.code {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--iozy-text);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  &:not(:placeholder-shown) {
+    letter-spacing: 0.12em;
+  }
+
+  &::placeholder {
+    color: var(--iozy-text-dim);
+    opacity: 1;
+  }
+}
+
+.missing {
+  flex: none;
+  color: var(--iozy-text-dim);
+}
+
+.enter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:not(:disabled) {
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+}
+
+.friends,
+.friend,
+.create,
+.solo,
+.enter {
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: #{bp.$bp-md}) and (max-width: 1500px) {
+  .stage {
+    --floor: 7.4rem;
+  }
+
+  .signedIn {
+    --floor: 9.7rem;
+    --figure: 23vh;
+  }
+
+  .title {
+    font-size: 3.4rem;
+  }
+
+  .dock {
+    bottom: 1rem;
+  }
+
+  .create,
+  .solo,
+  .join {
+    height: 3.5rem;
+    font-size: 1.1rem;
+  }
+
+  .join {
+    width: 16rem;
+    padding-left: 1.4rem;
+  }
+
+  .code {
+    font-size: 1rem;
+  }
+
+  .enter {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .tag {
+    min-height: 2.7rem;
+    font-size: 0.95rem;
+  }
+}
+
+// Pas la place des boutons sous chacun : « Inviter » et « Rejoindre » sont dans la liste, ouverte
+// en touchant le nom
+@media (max-width: 1199px) {
+  .tag {
+    padding: 0 0.8rem;
+
+    > :nth-child(2) {
+      display: none;
+    }
+  }
+}
+
+// Téléphone : trois personnages, les boutons l'un sous l'autre sur fond uni
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .stage {
+    --floor: 15rem;
+    --figure: 10rem;
+    --drop: -10.6rem;
+    flex: none;
+    height: 33rem;
+    background: var(--iozy-surface);
+
+    [data-figure]:first-child,
+    [data-figure]:last-child {
+      display: none;
+    }
+
+    &::after {
+      background: linear-gradient(0deg, var(--iozy-surface) 10.8rem, transparent 13rem);
+    }
+  }
+
+  .title {
+    top: 1.2rem;
+    font-size: 2.8rem;
+  }
+
+  .friends {
+    top: 5rem;
+    right: 0.75rem;
+    padding: 0 0.9rem;
+  }
+
+  .tag {
+    min-height: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .friend {
+    max-width: 5.5rem;
+  }
+
+  .dock {
+    flex-flow: column;
+    gap: 0.6rem;
+    bottom: 1rem;
+  }
+
+  .create,
+  .solo,
+  .join {
+    width: 100%;
+    height: 3.2rem;
+    font-size: 1.1rem;
+  }
+
+  .code {
+    font-size: 1rem;
+  }
+
+  .enter {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}

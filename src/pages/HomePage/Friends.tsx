@@ -1,77 +1,74 @@
 import styles from '@/pages/HomePage/Friends.module.scss'
-import { sceneRowStyles as row } from '@/components/common/SceneRow'
-import { useEffect, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
+import { useState, type FormEvent } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
 import { Check, UserPlus, X } from 'lucide-react'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { soundManager } from '@/utils/sounds'
-import { useAccount } from '@/lib/account/GameAccount'
-import {
-  accountErrorOf,
-  addFriend,
-  loadFriends,
-  removeFriend,
-  type Friend,
-  type FriendsView,
-} from '@/services/accountService'
-import { PUBLIC_ROOMS_REFRESH_MS } from '@/pages/HomePage/PublicRooms'
+import { addFriend, removeFriend, type Friend, type FriendsView } from '@/services/accountService'
+import { useReturnFocus } from '@/hooks/useReturnFocus'
 
 type State = 'waiting' | 'playing' | 'idle'
 
 function statusOf(friend: Friend): { text: string; state: State } {
   if (!friend.mutual) return { text: 'Demande envoyée', state: 'idle' }
   if (!friend.room) return { text: `Niveau ${friend.level}`, state: 'idle' }
-  if (friend.room.phase === 'playing') {
-    return { text: `En partie · ${friend.room.players} joueurs`, state: 'playing' }
-  }
   const n = friend.room.players
+  if (friend.room.phase === 'playing') return { text: `En partie · ${n} joueurs`, state: 'playing' }
   return { text: `Dans son salon · ${n} joueur${n > 1 ? 's' : ''}`, state: 'waiting' }
 }
 
-/**
- * Les amis (accueil, avec un compte) : deux comptes qui se sont ajoutés l'un l'autre se
- * voient en jeu et se rejoignent sans lien. Relu toutes les 10 s quand l'onglet est visible.
- * Sans compte, rien : « Connexion » est dans l'en-tête.
- */
-export default function Friends() {
-  const account = useAccount()
-  const navigate = useNavigate()
-  const [view, setView] = useState<FriendsView | null>(null)
+interface FriendActionProps {
+  friend: Friend
+  disabled: boolean
+  onJoin: (code: string) => void
+  onInvite: (pseudo: string) => void
+}
+
+/** Ce qu'on fait avec un ami : le rejoindre où il joue, sinon l'inviter */
+export function FriendAction({ friend, disabled, onJoin, onInvite }: FriendActionProps) {
+  const { room, pseudo } = friend
+  if (!friend.mutual) return null
+  return room ? (
+    <button
+      type="button"
+      className={styles.action}
+      data-join
+      disabled={room.full}
+      onClick={() => {
+        soundManager.playClick()
+        onJoin(room.code)
+      }}
+      aria-label={room.full ? `Salon de ${pseudo} complet` : `Rejoindre ${pseudo}`}
+    >
+      {room.full ? 'Complet' : 'Rejoindre'}
+    </button>
+  ) : (
+    <button
+      type="button"
+      className={styles.action}
+      disabled={disabled}
+      onClick={() => {
+        soundManager.playClick()
+        onInvite(pseudo)
+      }}
+      aria-label={`Inviter ${pseudo}`}
+    >
+      Inviter
+    </button>
+  )
+}
+
+interface FriendsProps extends Omit<FriendActionProps, 'friend'> {
+  view: FriendsView | null
+  busy: boolean
+  run: (action: () => Promise<FriendsView>) => Promise<boolean>
+  onClose: () => void
+}
+
+/** Tous les amis : demandes reçues, qui joue, ajouter, retirer */
+export default function Friends({ view, busy, run, onClose, ...actions }: FriendsProps) {
   const [pseudo, setPseudo] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  useEffect(() => {
-    if (!account) return
-    let alive = true
-    const read = () =>
-      loadFriends().then((next) => {
-        if (alive && next) setView(next)
-      })
-    read()
-    const id = window.setInterval(() => {
-      if (document.visibilityState === 'visible') read()
-    }, PUBLIC_ROOMS_REFRESH_MS)
-    return () => {
-      alive = false
-      window.clearInterval(id)
-    }
-  }, [account])
-
-  if (!account) return null
-
-  const run = async (action: () => Promise<FriendsView>) => {
-    setBusy(true)
-    try {
-      setView(await action())
-      return true
-    } catch (error) {
-      toast.error(accountErrorOf(error).message)
-      return false
-    } finally {
-      setBusy(false)
-    }
-  }
+  const returnFocus = useReturnFocus()
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -81,110 +78,97 @@ export default function Friends() {
     if (await run(() => addFriend(name))) setPseudo('')
   }
 
-  const friends = view?.friends ?? []
-  const requests = view?.requests ?? []
-  // Ceux qui jouent d'abord : on les rejoint d'un geste
-  const sorted = [...friends].sort((a, b) => Number(!!b.room) - Number(!!a.room))
-
   return (
-    <section className={styles.panel} aria-labelledby="friends-title" data-testid="friends">
-      <h2 id="friends-title" className={styles.title}>
-        Amis
-      </h2>
-
-      {(requests.length > 0 || friends.length > 0) && (
-        <ul className={styles.list}>
-          {requests.map((request) => (
-            <li key={`r-${request.pseudo}`} className={styles.friend} data-testid="friend-request">
-              <PlayerAvatar className={styles.head} look={request.look} />
-              <span className={styles.who}>
-                <span className={styles.name}>{request.pseudo}</span>
-                <span className={styles.meta}>Veut être ton ami</span>
-              </span>
-              <button
-                type="button"
-                className={row.pill}
-                disabled={busy}
-                onClick={() => run(() => addFriend(request.pseudo))}
-              >
-                <Check size={14} aria-hidden="true" />
-                Accepter
-              </button>
-            </li>
-          ))}
-          {sorted.map((friend) => {
-            const status = statusOf(friend)
-            return (
+    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className={styles.overlay} />
+        <Dialog.Content
+          className={styles.dialog}
+          aria-describedby={undefined}
+          data-testid="friends"
+          {...returnFocus}
+        >
+          <header className={styles.header}>
+            <Dialog.Title className={styles.title}>Amis</Dialog.Title>
+            <Dialog.Close className={styles.icon} aria-label="Fermer">
+              <X size={18} aria-hidden="true" />
+            </Dialog.Close>
+          </header>
+          <form className={styles.form} onSubmit={submit}>
+            <input
+              className="iozy-field"
+              value={pseudo}
+              onChange={(event) => setPseudo(event.target.value)}
+              placeholder="Pseudo d’un ami"
+              aria-label="Pseudo d’un ami"
+              maxLength={20}
+              autoComplete="off"
+            />
+            <button
+              type="submit"
+              className="iozy-btn iozy-btn--secondary"
+              disabled={busy || !pseudo.trim()}
+              aria-label="Ajouter un ami"
+            >
+              <UserPlus size={17} aria-hidden="true" />
+              Ajouter
+            </button>
+          </form>
+          <ul className={styles.list}>
+            {view?.requests.map((request) => (
               <li
-                key={friend.pseudo}
+                key={`r-${request.pseudo}`}
                 className={styles.friend}
-                data-state={status.state}
-                data-testid="friend"
+                data-testid="friend-request"
               >
-                <PlayerAvatar className={styles.head} look={friend.look} />
+                <PlayerAvatar className={styles.head} look={request.look} />
                 <span className={styles.who}>
-                  <span className={styles.name}>{friend.pseudo}</span>
-                  <span className={styles.meta}>{status.text}</span>
+                  <span className={styles.name}>{request.pseudo}</span>
+                  <span className={styles.meta}>Veut être ton ami</span>
                 </span>
-                {friend.room ? (
+                <button
+                  type="button"
+                  className={styles.action}
+                  disabled={busy}
+                  onClick={() => run(() => addFriend(request.pseudo))}
+                  aria-label={`Accepter ${request.pseudo}`}
+                >
+                  <Check size={14} aria-hidden="true" />
+                  Accepter
+                </button>
+              </li>
+            ))}
+            {view?.friends.map((friend) => {
+              const status = statusOf(friend)
+              return (
+                <li
+                  key={friend.pseudo}
+                  className={styles.friend}
+                  data-state={status.state}
+                  data-testid="friend"
+                >
+                  <PlayerAvatar className={styles.head} look={friend.look} />
+                  <span className={styles.who}>
+                    <span className={styles.name}>{friend.pseudo}</span>
+                    <span className={styles.meta}>{status.text}</span>
+                  </span>
+                  <FriendAction friend={friend} {...actions} />
                   <button
                     type="button"
-                    className={row.pill}
-                    disabled={friend.room.full}
-                    onClick={() => {
-                      soundManager.playClick()
-                      navigate(`/rejoindre/${friend.room!.code}`)
-                    }}
-                    aria-label={`Rejoindre ${friend.pseudo}`}
-                  >
-                    {friend.room.full ? 'Complet' : 'Rejoindre'}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className={styles.remove}
+                    className={styles.icon}
                     disabled={busy}
                     onClick={() => run(() => removeFriend(friend.pseudo))}
                     aria-label={`Retirer ${friend.pseudo}`}
                     title="Retirer"
                   >
-                    <X size={15} aria-hidden="true" />
+                    <X size={16} aria-hidden="true" />
                   </button>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-
-      {friends.length === 0 && requests.length === 0 && (
-        <div className={styles.slots} aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-      )}
-
-      <form className={styles.form} onSubmit={submit}>
-        <input
-          className={styles.input}
-          value={pseudo}
-          onChange={(event) => setPseudo(event.target.value)}
-          placeholder="Pseudo d’un ami"
-          aria-label="Pseudo d’un ami"
-          maxLength={20}
-          autoComplete="off"
-        />
-        <button
-          type="submit"
-          className={styles.add}
-          disabled={busy || !pseudo.trim()}
-          aria-label="Ajouter un ami"
-          title="Ajouter"
-        >
-          <UserPlus size={17} aria-hidden="true" />
-        </button>
-      </form>
-    </section>
+                </li>
+              )
+            })}
+          </ul>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

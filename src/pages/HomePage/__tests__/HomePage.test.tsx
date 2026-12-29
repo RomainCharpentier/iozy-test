@@ -113,7 +113,7 @@ describe('On joue ?', () => {
       films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
     })
     renderHome()
-    expect(await screen.findByText(/^5.extraits/)).toBeTruthy()
+    await screen.findByRole('button', { name: /Jouer : Films/ })
     fireEvent.click(screen.getByRole('button', { name: 'Jouer en solo' }))
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.preset).toEqual({ solo: true, lateJoin: false })
@@ -142,10 +142,13 @@ describe('On joue ?', () => {
     rememberGame(game)
     rememberGame(game)
     renderHome()
-    expect(await screen.findAllByTestId('replay')).toHaveLength(2)
-    expect(await screen.findByRole('button', { name: /8 extraits · Tous les thèmes/ })).toBeTruthy()
+    // La plus récente d'abord ; l'autre à un geste
+    await screen.findByRole('button', { name: /Jouer : Films/ })
+    fireEvent.click(screen.getByRole('button', { name: 'Partie plus ancienne' }))
+    expect(screen.getByRole('button', { name: /Tous les thèmes, 8 extraits/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Partie plus récente' }))
     fireEvent.click(
-      screen.getByRole('button', { name: 'Rejouer : Rapidité, En solo · 8 extraits · Films' })
+      screen.getByRole('button', { name: 'Rejouer : Rapidité, Films, 8 extraits · En solo' })
     )
     expect(await screen.findByText('Salon ouvert')).toBeTruthy()
     expect(lastState?.categories).toEqual(['films'])

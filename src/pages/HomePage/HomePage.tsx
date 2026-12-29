@@ -2,12 +2,11 @@ import styles from '@/pages/HomePage/HomePage.module.scss'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
-import Doors from '@/pages/HomePage/Doors'
+import HomeStage from '@/pages/HomePage/HomeStage'
+import Universes from '@/pages/HomePage/Universes'
+import Daily from '@/pages/HomePage/Daily'
 import Replay from '@/pages/HomePage/Replay'
-import ThemeTiles from '@/pages/HomePage/ThemeTiles'
 import PublicRooms from '@/pages/HomePage/PublicRooms'
-import Friends from '@/pages/HomePage/Friends'
-import PlayerStrip from '@/pages/HomePage/PlayerStrip'
 import { countForCategories, type BankSummary } from '@/services/bankService'
 import { loadCategories } from '@/services/categoryService'
 import { DEFAULT_CATEGORIES, type Category, type CategoryInfo } from '@/types'
@@ -17,8 +16,9 @@ import { settingsService } from '@/services/settingsService'
 import { buildQuickGame, loadQuestionBank } from '@/services/quickGameService'
 import { normalizeRoomCode } from '@/services/roomService'
 import { getFormat } from '@/lib/game/formats'
-import type { RecentGame } from '@/lib/game/recentGames'
-import { useAccount } from '@/lib/account/GameAccount'
+import { recentBeside, type RecentGame } from '@/lib/game/recentGames'
+import { usePrefs } from '@/lib/account/usePrefs'
+import { accountErrorOf, inviteFriend } from '@/services/accountService'
 
 /** Ce qu'une partie gardée règle dans le salon, en plus des thèmes, du nombre et du chrono */
 const presetOf = (g: RecentGame): RoomPreset => ({
@@ -33,8 +33,8 @@ const presetOf = (g: RecentGame): RoomPreset => ({
 })
 
 /**
- * L'accueil (2026-12-29) : trois portes (un salon, un code, seul), « Rejouer » pour l'habitué,
- * puis les thèmes, les salons ouverts et les amis.
+ * L'accueil (maquettes du 2026-12-29) : la scène (le joueur, ses amis, les trois façons
+ * d'entrer), les univers, puis le thème du jour, « Rejouer » et les salons publics.
  * Aucune page avant lui : le nom se demande au premier geste qui en a besoin.
  */
 export default function HomePage() {
@@ -43,7 +43,7 @@ export default function HomePage() {
   const roomParam = searchParams.get('room')
   const { setGameState } = useGameState()
   const { ensureName, sheet } = useEnsureName()
-  const account = useAccount()
+  const { prefs } = usePrefs()
   // Le résumé de la banque est lu dès l'arrivée : les thèmes s'affichent,
   // et le clic sur « Créer un salon » n'attend plus le réseau.
   const [bank, setBank] = useState<BankSummary | null | undefined>(undefined)
@@ -128,42 +128,48 @@ export default function HomePage() {
   }
 
   const empty = bank?.total === 0
+  const disabled = isPreparing || empty
+  const playThemes = (themes: Category[]) => ensureName((name) => createRoom(name, themes))
+  const hasReplay = prefs.gameTypes.length > 0 || recentBeside(prefs.gameTypes).length > 0
+
+  // L'ami l'apprend quand le salon existe : le serveur garde l'invitation jusque-là
+  const invite = (pseudo: string) =>
+    ensureName((name) => {
+      inviteFriend(pseudo)
+        .then(() => toast.success(`Invitation envoyée à ${pseudo}`))
+        .catch((error) => toast.error(accountErrorOf(error).message))
+      createRoom(name)
+    })
 
   return (
     <div className={styles.home}>
-      <header className={styles.head}>
-        <h1 className={styles.title}>On joue ?</h1>
-        <PlayerStrip />
-      </header>
-      {(bank === null || empty) && (
-        <p className={styles.status} role="status">
-          {empty ? (
+      <HomeStage
+        disabled={disabled}
+        busy={isPreparing}
+        status={
+          empty ? (
             <>
               La banque est vide. <Link to="/editeur">Ouvrir l’éditeur</Link>
             </>
-          ) : (
+          ) : bank === null ? (
             'La banque d’extraits ne répond pas pour l’instant.'
-          )}
-        </p>
-      )}
-
-      <Doors
-        disabled={isPreparing || empty}
-        busy={isPreparing}
-        format={format}
-        available={bank?.total}
-        look={account?.look}
+          ) : undefined
+        }
         onCreate={() => ensureName(createRoom)}
         onSolo={() =>
           ensureName((name) => createRoom(name, undefined, { solo: true, lateJoin: false }))
         }
+        onInvite={invite}
       />
-
-      <div className={styles.replay}>
+      {bank && !empty && (
+        <Universes summary={bank} infos={infos} disabled={isPreparing} onPlay={playThemes} />
+      )}
+      <div className={styles.shelves} data-replay={hasReplay || undefined}>
+        {bank && <Daily summary={bank} infos={infos} disabled={isPreparing} onPlay={playThemes} />}
         <Replay
           summary={bank}
           infos={infos}
-          disabled={isPreparing || empty}
+          disabled={disabled}
           onPlay={(game) =>
             ensureName((name) =>
               createRoom(name, game.categories, presetOf(game), {
@@ -173,18 +179,13 @@ export default function HomePage() {
             )
           }
         />
-      </div>
-
-      <ThemeTiles
-        summary={bank}
-        infos={infos}
-        disabled={isPreparing}
-        onPlay={(themes) => ensureName((name) => createRoom(name, themes))}
-      />
-
-      <div className={styles.people}>
-        <PublicRooms />
-        <Friends />
+        <PublicRooms
+          summary={bank}
+          infos={infos}
+          columns={hasReplay ? 3 : 4}
+          disabled={disabled}
+          onOpen={() => ensureName((name) => createRoom(name, undefined, { isPublic: true }))}
+        />
       </div>
       {sheet}
     </div>

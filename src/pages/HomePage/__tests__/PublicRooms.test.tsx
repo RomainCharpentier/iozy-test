@@ -21,6 +21,7 @@ const room = (over: Partial<PublicRoom> = {}): PublicRoom => ({
     avatar: '🦊',
     look: { bg: 'rose', frame: 'aucun', accessory: '👑', title: null },
   },
+  looks: [null, null, null],
   players: 3,
   maxPlayers: 12,
   full: false,
@@ -49,11 +50,18 @@ function Invite() {
   return <p>invitation {useParams().code}</p>
 }
 
+const onOpen = vi.fn()
+
 function renderList() {
   render(
     <MemoryRouter>
       <Routes>
-        <Route path="/" element={<PublicRooms />} />
+        <Route
+          path="/"
+          element={
+            <PublicRooms summary={null} infos={[]} columns={4} disabled={false} onOpen={onOpen} />
+          }
+        />
         <Route path="/rejoindre/:code" element={<Invite />} />
       </Routes>
     </MemoryRouter>
@@ -64,7 +72,7 @@ describe('Parties publiques', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('décrit la partie qui attend', () => {
-    expect(describePublicRoom(room())).toBe('Rapidité · 10 extraits · 2 thèmes')
+    expect(describePublicRoom(room())).toBe('Rapidité')
     expect(
       describePublicRoom(
         room({
@@ -76,10 +84,10 @@ describe('Parties publiques', () => {
           },
         })
       )
-    ).toBe('Classique · 1 thème · 2 équipes')
+    ).toBe('Classique · 2 équipes')
   })
 
-  it('liste les salons, « Complet » désactivé, « Rejoindre » mène à l’invitation', async () => {
+  it('liste les salons, « Complet » désactivé, « Entrer » mène à l’invitation', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       reply({
         rooms: [
@@ -99,19 +107,25 @@ describe('Parties publiques', () => {
     renderList()
     const rows = await screen.findAllByTestId('public-room')
     expect(rows).toHaveLength(2)
-    expect(rows[1].textContent).toMatch(/En partie · extrait 4 sur 10/)
+    expect(rows[1].textContent).toMatch(/En partie · 4\/10/)
     expect(screen.getByRole('button', { name: 'Salon de Zoé complet' })).toHaveProperty(
       'disabled',
       true
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Rejoindre le salon de Romain' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Entrer dans le salon de Romain' }))
     expect(await screen.findByText('invitation ABCDEF')).toBeTruthy()
   })
 
-  it('aucun salon, ou serveur muet : la section disparaît', async () => {
-    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ rooms: [] }))
+  it('aucun salon : on peut ouvrir le sien', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply({ rooms: [] }))
     renderList()
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled())
-    expect(screen.queryByTestId('public-rooms')).toBeNull()
+    fireEvent.click(await screen.findByRole('button', { name: 'Ouvrir le mien' }))
+    expect(onOpen).toHaveBeenCalled()
+  })
+
+  it('serveur muet : la section disparaît', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('réseau'))
+    renderList()
+    await waitFor(() => expect(screen.queryByText('Salons publics')).toBeNull())
   })
 })

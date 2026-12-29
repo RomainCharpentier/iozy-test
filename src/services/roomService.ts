@@ -19,6 +19,9 @@ export async function loadPlayerCard(
   }
 }
 
+/** L'accueil relit les salons publics et les amis toutes les 10 s tant qu'il est visible */
+export const PUBLIC_ROOMS_REFRESH_MS = 10_000
+
 /** Les salons publics ouverts, pour l'accueil ; null si le serveur ne répond pas */
 export async function loadPublicRooms(): Promise<PublicRoom[] | null> {
   try {
@@ -51,16 +54,4 @@ export async function loadRoomPreview(code: string): Promise<PreviewResult> {
 /** L'adresse d'invitation, celle du lien et du QR (sous le préfixe de l'app) */
 export function inviteLink(code: string): string {
   return `${window.location.origin}${import.meta.env.BASE_URL}rejoindre/${code}`
-}
-
-/** « Romain, Léa, Hugo et 2 autres » : trois noms au plus (UX-01) */
-export function describePlayers(names: string[], max = 3): string {
-  if (names.length === 0) return ''
-  if (names.length <= max) {
-    return names.length === 1
-      ? names[0]
-      : `${names.slice(0, -1).join(', ')} et ${names[names.length - 1]}`
-  }
-  const rest = names.length - max
-  return `${names.slice(0, max).join(', ')} et ${rest} autre${rest > 1 ? 's' : ''}`
 }
