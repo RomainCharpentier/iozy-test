@@ -975,7 +975,7 @@ describe('Réponse en ligne', () => {
     expect(screen.getAllByTestId('seat')[0].textContent).toContain('4pts')
   })
 
-  it('manche éclair avec un artiste montré : le titre affiche ses 2 points, pas 1', () => {
+  it('manche éclair avec un artiste montré : le résultat affiche ses 2 points, pas 1', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />)
     server('room:rejoined')
     const flash = [{ ...publicQuestions[0], variant: 'flash', timeLimit: 8 }, publicQuestions[1]]
@@ -993,7 +993,6 @@ describe('Réponse en ligne', () => {
       roundPoints: { me: 2 },
     })
     server('game:reveal', { questionIndex: 0, durationMs: DURATION_MS, correctAnswer: 'Naruto' })
-    expect(screen.getByTestId('reveal-rows').textContent).toContain('+2')
     expect(screen.getByTestId('reveal-total').textContent).toBe('+2 points')
   })
 

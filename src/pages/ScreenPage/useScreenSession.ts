@@ -6,6 +6,7 @@
  */
 import type { PlayerLook } from '@/lib/game/types'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { announceScreenCode } from '@/lib/game/castScreen'
 import { connectSocket } from '@/utils/socket'
 import type { Question } from '@/types'
 
@@ -181,6 +182,7 @@ export function useScreenSession() {
     const onCode = (payload: { code: string; expiresAt: number }) => {
       setCode(payload)
       setError(null)
+      announceScreenCode(payload.code)
     }
     const onPaired = (payload: {
       roomCode: string

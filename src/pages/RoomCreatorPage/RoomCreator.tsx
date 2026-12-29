@@ -13,7 +13,6 @@ import { countAvailable } from '@/services/bankService'
 import RoomConnectingState from '@/pages/RoomCreatorPage/ui/RoomConnectingState'
 import RoomPlayersPanel from '@/pages/RoomCreatorPage/ui/RoomPlayersPanel'
 import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
-import ScreenPairPanel from '@/pages/RoomCreatorPage/ui/ScreenPairPanel'
 import SaveGameType from '@/pages/RoomCreatorPage/ui/SaveGameType'
 import { rememberGame } from '@/lib/game/recentGames'
 import { usePrefs } from '@/lib/account/usePrefs'
@@ -481,8 +480,6 @@ export default function RoomCreator({
           />
         }
       />
-
-      <ScreenPairPanel roomCode={roomCode} defaultOpen={preset?.screen} />
 
       <ConfirmDialog
         isOpen={removing !== null}

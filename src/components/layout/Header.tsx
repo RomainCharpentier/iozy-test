@@ -5,6 +5,7 @@ import { useAccount } from '@/lib/account/GameAccount'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import { toggleMediaMuted, useMediaMuted } from '@/hooks/useMediaMuted'
 import AccountLink from '@/components/layout/AccountLink'
+import CastButton from '@/components/layout/CastButton'
 import AppSwitcher from '@/components/layout/AppSwitcher'
 import HeaderMenu from '@/components/layout/HeaderMenu'
 import RoomReturn from '@/components/layout/RoomReturn'
@@ -41,6 +42,7 @@ export default function Header() {
       <RoomReturn />
       <div className={styles.tools}>
         <div ref={slots?.tools} className={styles.slot} />
+        <CastButton />
         <button
           type="button"
           className={`${styles.iconBtn} ${styles.wide}`}

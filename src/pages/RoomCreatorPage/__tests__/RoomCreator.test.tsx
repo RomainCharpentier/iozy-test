@@ -311,13 +311,6 @@ describe('RoomCreator : la grande scène du salon', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
-  it('écran de salon : replié, « Relier une télé » montre l’adresse à ouvrir', async () => {
-    renderCreator()
-    expect(screen.queryByTestId('screen-url')).toBeNull()
-    fireEvent.click(await screen.findByRole('button', { name: 'Relier une télé' }))
-    expect(screen.getByTestId('screen-url').textContent).toMatch(/\/ecran$/)
-  })
-
   it('retirer un joueur : confirmation puis room:kick', async () => {
     renderCreator()
     await openPlayers()

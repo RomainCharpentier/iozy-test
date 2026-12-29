@@ -20,8 +20,6 @@ export interface RoomPreset {
   teams?: number
   /** L'hôte joue (vrai) ou anime (faux) */
   hostPlays?: boolean
-  /** « Relier une télé » déjà ouvert */
-  screen?: boolean
   /** Seul : le salon lance la partie tout de suite, sans s'afficher */
   solo?: boolean
   /** Salon public, listé sur l'accueil */
