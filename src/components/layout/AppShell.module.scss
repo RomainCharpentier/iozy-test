@@ -10,7 +10,7 @@
   --page-top: 0.5rem;
   --page-bottom: 1.25rem;
   /* La hauteur d'un écran qui remplit la fenêtre ; sur un très grand, il s'arrête avant */
-  --screen-h: min(calc(100dvh - var(--header-h) - var(--page-top) - var(--page-bottom)), 66rem);
+  --screen-h: min(calc(100dvh - var(--header-h) - var(--page-top) - var(--page-bottom)), 78rem);
   /* La colonne du chat, au salon et en partie */
   --chat-w: 20rem;
   min-height: 100vh;
@@ -135,8 +135,8 @@
     --page-edge: clamp(1.25rem, 4.5vw, 6rem);
     --page-gap: clamp(1.125rem, 1.5vw, 1.75rem);
     --panel-pad: clamp(1.375rem, 1.7vw, 2rem);
-    --page-top: clamp(0.75rem, 2.6vh, 2.5rem);
-    --page-bottom: clamp(1.5rem, 4vh, 3.5rem);
+    --page-top: clamp(0.75rem, 2vh, 1.75rem);
+    --page-bottom: clamp(1.5rem, 3.4vh, 3rem);
   }
 
   .tabBar {

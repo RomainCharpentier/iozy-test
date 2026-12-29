@@ -27,7 +27,7 @@
   --iozy-radius-card-lg: 22px;
   --iozy-radius-sheet: 26px;
   /* La largeur de l'en-tête et de tous les écrans dessous */
-  --page-max: 96rem;
+  --page-max: 106rem;
 
   /* Mouvement : doux, jamais agressif. Tout s'arrête sous prefers-reduced-motion
      (règle globale d'iozykit/css/base.css). */
