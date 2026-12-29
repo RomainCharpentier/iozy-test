@@ -15,13 +15,15 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  padding: 0.875rem 0 var(--spacing-sm);
+  gap: 0.25rem;
+  padding: 0.25rem 0 var(--spacing-sm);
   height: max(calc(100dvh - var(--header-h, 0px)), 26rem);
   min-height: 0;
   box-sizing: border-box;
 }
 
 .gameMain {
+  position: relative;
   isolation: isolate;
 }
 
@@ -171,14 +173,14 @@
   margin-inline: auto;
 }
 
-/* Le chat, ouvert par son bouton de l'en-tête : sous lui, par-dessus l'extrait */
+/* Le chat, ouvert par son bouton de la barre du salon : sous lui, par-dessus l'extrait */
 .chatDrawer {
   position: absolute;
   z-index: 6;
-  top: 0.875rem;
-  right: 0.5rem;
-  width: min(20rem, calc(100% - 1rem));
-  height: min(24rem, calc(100% - 1.75rem));
+  top: 0.25rem;
+  right: 0;
+  width: min(20rem, 100%);
+  height: min(24rem, calc(100% - 0.5rem));
 }
 
 .noQuestions {
@@ -246,7 +248,7 @@
 
   .chatDrawer {
     position: fixed;
-    top: calc(var(--header-h) + 0.5rem);
+    top: calc(var(--header-h) + var(--room-bar-h) + 0.5rem);
     right: 0.5rem;
     left: 0.5rem;
     width: auto;
@@ -269,7 +271,7 @@
 
   .mediaRow {
     flex: none;
-    height: max(9rem, calc(100dvh - var(--header-h) - 7rem));
+    height: max(9rem, calc(100dvh - var(--header-h) - var(--room-bar-h) - 7rem));
   }
 }
 

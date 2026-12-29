@@ -8,19 +8,16 @@ import AccountLink from '@/components/layout/AccountLink'
 import CastButton from '@/components/layout/CastButton'
 import AppSwitcher from '@/components/layout/AppSwitcher'
 import HeaderMenu from '@/components/layout/HeaderMenu'
-import RoomReturn from '@/components/layout/RoomReturn'
-import { useHeaderSlotRefs } from '@/components/layout/HeaderSlots'
 import styles from '@/components/layout/Header.module.scss'
 
 /**
- * Le bandeau du haut, le même sur chaque page et à chaque largeur, partie comprise : la
- * marque, les destinations (au pouce sous 1024 px, `TabBar`), la pastille du salon, puis les
- * boutons et l'avatar. L'écran d'un salon y pose les siens (`HeaderSlot`).
+ * Le bandeau du haut, le même sur chaque page et à chaque largeur, partie comprise : le site et
+ * le joueur (marque, destinations, télé, son, réglages, compte). Rien du salon ni de la partie :
+ * c'est `RoomBar`, juste dessous.
  */
 export default function Header() {
   const { pathname } = useLocation()
   const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
-  const slots = useHeaderSlotRefs()
   const muted = useMediaMuted()
   const sound = muted ? 'Rétablir le son' : 'Couper le son'
   return (
@@ -38,10 +35,7 @@ export default function Header() {
           </Link>
         ))}
       </nav>
-      <div ref={slots?.room} className={styles.slot} />
-      <RoomReturn />
       <div className={styles.tools}>
-        <div ref={slots?.tools} className={styles.slot} />
         <CastButton />
         <button
           type="button"

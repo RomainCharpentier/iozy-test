@@ -44,11 +44,6 @@
   }
 }
 
-/* Les places remplies par l'écran affiché n'ont pas de boîte à elles */
-.slot {
-  display: contents;
-}
-
 .tools {
   display: flex;
   align-items: center;
@@ -91,24 +86,6 @@
     outline: 2px solid var(--iozy-accent);
     outline-offset: 1px;
   }
-}
-
-/* Messages arrivés le chat fermé */
-.unread {
-  position: absolute;
-  top: 0.125rem;
-  right: 0;
-  min-width: 1.125rem;
-  padding: 0 0.25rem;
-  box-sizing: border-box;
-  border-radius: var(--iozy-radius-pill);
-  background: var(--iozy-text);
-  color: var(--iozy-bg);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  line-height: 1.125rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
 .menu {
@@ -165,18 +142,7 @@
   cursor: pointer;
 }
 
-.menuSlot {
-  display: contents;
-}
-
-@media (min-width: 1024px) {
-  .menuSlot,
-  .menuNarrow {
-    display: none;
-  }
-}
-
-/* Les destinations passent au pouce ; le son et la pause, dans le menu */
+/* Les destinations passent au pouce , le son dans le menu */
 @media (max-width: 1023px) {
   .nav,
   .wide {
@@ -202,24 +168,10 @@
     width: 2.5rem;
     height: 2.5rem;
   }
-
-  /* La pastille du salon prend la place du compte, qui passe dans le menu */
-  .header:has(:global([data-testid='room-chip'])) .tools {
-    :global(.iozy-compte),
-    :global(.iozy-avatar) {
-      display: none;
-    }
-  }
 }
 
 @media (max-width: 399px) {
   .header :global(.iozy-apps__chevron) {
-    display: none;
-  }
-}
-
-@media (min-width: 640px) {
-  .menuNarrow {
     display: none;
   }
 }

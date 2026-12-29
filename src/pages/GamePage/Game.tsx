@@ -1683,7 +1683,7 @@ export default function Game({
         )}
 
         {gameStarted && !showScore && <LeaveGuard />}
-        {/* Sortie confirmée : room:leave puis retour à l'accueil (en-tête et écran de fin) */}
+        {/* Sortie confirmée : room:leave puis retour à l'accueil (barre du salon et écran de fin) */}
         <QuitGameDialog
           isOpen={showQuitConfirm}
           isHost={isHost}

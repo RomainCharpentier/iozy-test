@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useGameState } from '@/lib/game/GameContext'
 import { useSiteVersion } from '@/services/versionService'
 import Header from '@/components/layout/Header'
-import { HeaderSlotsProvider } from '@/components/layout/HeaderSlots'
+import RoomReturn from '@/components/layout/RoomReturn'
 import TabBar from '@/components/layout/TabBar'
 import styles from '@/components/layout/AppShell.module.scss'
 import appStyles from '@/App.module.scss'
@@ -45,37 +45,36 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const inGame = inRoom && gameState?.stage === 'game'
 
   return (
-    <HeaderSlotsProvider>
-      <div className={styles.shell}>
-        {/* Le premier arrêt de tabulation : sauter l'en-tête (P2-2) */}
-        <a href="#contenu" className={styles.skipLink}>
-          Aller au contenu
-        </a>
-        <Header />
-        <main
-          id="contenu"
-          tabIndex={-1}
-          data-width={inGame ? 'game' : contentWidthFor(pathname)}
-          className={styles.main}
-        >
-          {children}
-        </main>
-        {!inGame && (
-          <footer className={styles.footer}>
-            {/* Servie sous /test à côté d'IozyCore, l'app a la page d'accueil à la
+    <div className={styles.shell}>
+      {/* Le premier arrêt de tabulation : sauter l'en-tête (P2-2) */}
+      <a href="#contenu" className={styles.skipLink}>
+        Aller au contenu
+      </a>
+      <Header />
+      <main
+        id="contenu"
+        tabIndex={-1}
+        data-width={inGame ? 'game' : contentWidthFor(pathname)}
+        className={styles.main}
+      >
+        <RoomReturn />
+        {children}
+      </main>
+      {!inGame && (
+        <footer className={styles.footer}>
+          {/* Servie sous /test à côté d'IozyCore, l'app a la page d'accueil à la
             racine du même site ; seule et à la racine (Vercel, dev), elle n'en a pas. */}
-            {import.meta.env.BASE_URL !== '/' && <a href="/">Toutes les apps</a>}
-            {site && (
-              <span data-testid="site-version">
-                {site.version && `v${site.version} · `}
-                {site.commit?.slice(0, 7)}
-              </span>
-            )}
-          </footer>
-        )}
-        {/* Dans un salon, le pouce trouve « Lancer » ou la réponse ; la marque ramène à l'accueil */}
-        {!inRoom && <TabBar />}
-      </div>
-    </HeaderSlotsProvider>
+          {import.meta.env.BASE_URL !== '/' && <a href="/">Toutes les apps</a>}
+          {site && (
+            <span data-testid="site-version">
+              {site.version && `v${site.version} · `}
+              {site.commit?.slice(0, 7)}
+            </span>
+          )}
+        </footer>
+      )}
+      {/* Dans un salon, le pouce trouve « Lancer » ou la réponse ; la marque ramène à l'accueil */}
+      {!inRoom && <TabBar />}
+    </div>
   )
 }

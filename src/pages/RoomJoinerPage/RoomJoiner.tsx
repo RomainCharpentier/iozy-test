@@ -20,8 +20,8 @@ import LobbyBar from '@/components/common/LobbyBar'
 import RoomInvite from '@/components/common/RoomInvite'
 import { modeOf } from '@/lib/game/modes'
 import LobbyChat from '@/components/common/LobbyChat'
-import { HeaderSlot } from '@/components/layout/HeaderSlots'
-import RoomChip from '@/components/layout/RoomChip'
+import RoomBar from '@/components/layout/RoomBar'
+import barStyles from '@/components/layout/RoomBar.module.scss'
 import { inviteLinkOf } from '@/lib/game/invite'
 import { getPlayerId } from '@/utils/playerId'
 import { loadCategories } from '@/services/categoryService'
@@ -230,14 +230,11 @@ export default function RoomJoiner({
   // Le salon de l'invité : la même scène que l'hôte, ce qui l'attend, puis la barre du bas
   return (
     <div className={styles.page}>
-      <HeaderSlot name="room">
-        <RoomChip
-          code={roomCode}
-          count={connected}
-          inviteLink={inviteLinkOf(roomCode)}
-          onQuit={handleBack}
-        />
-      </HeaderSlot>
+      <RoomBar onQuit={handleBack} actions={<LobbyChat roomCode={roomCode} players={players} />}>
+        <span className={barStyles.name}>
+          {isHost || !hostName ? 'Ton salon' : `Salon de ${hostName}`}
+        </span>
+      </RoomBar>
       <LobbyStage
         mode={mode}
         players={players}
@@ -272,7 +269,6 @@ export default function RoomJoiner({
           ) : null}
         </section>
       )}
-      <LobbyChat roomCode={roomCode} players={players} />
 
       {settings && (settings.questionCount || settings.rules) && (
         <section className={styles.next} data-testid="joiner-game-summary">

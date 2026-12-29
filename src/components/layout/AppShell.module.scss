@@ -3,6 +3,7 @@
 
 .shell {
   --header-h: 68px;
+  --room-bar-h: 2.75rem;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -65,8 +66,8 @@
   display: block;
 }
 
-/* Téléphone : la tuile seule, la place va à la pastille du salon ; le nom reste dans l'aria-label */
-@media (max-width: 639px) {
+/* Très petit écran : la tuile seule ; le nom reste dans l'aria-label */
+@media (max-width: 359px) {
   .wordmark > span {
     display: none;
   }

@@ -1,0 +1,119 @@
+/* `--room-bar-h` (AppShell.module.scss) : la partie remplit la fenêtre sous l'en-tête et elle */
+.bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: var(--room-bar-h, 2.75rem);
+  color: var(--iozy-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.who,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 0.25rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  height: 2.5rem;
+  padding: 0 0.875rem;
+  box-sizing: border-box;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-surface);
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--iozy-text-dim);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 1px;
+  }
+
+  &[aria-expanded='true'],
+  &[data-tone='main'] {
+    border-color: var(--iozy-text);
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+
+  &[data-tone='danger'] {
+    color: var(--iozy-danger-text);
+  }
+}
+
+/* Hors du salon : au-dessus de la page, qui n'a pas d'écart entre ses blocs */
+:global(main:not([data-width='game'])) > .bar {
+  margin-bottom: 1rem;
+}
+
+/* En partie, l'écran va presque d'un bord à l'autre : la barre s'aligne sur l'en-tête */
+@media (min-width: 1024px) {
+  :global(main[data-width='game']) .bar {
+    padding-inline: 1rem;
+  }
+}
+
+/* Messages arrivés le chat fermé */
+.unread {
+  min-width: 1.25rem;
+  padding: 0 0.3125rem;
+  box-sizing: border-box;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+  .button {
+    padding-inline: 0.625rem;
+
+    /* Le symbole seul ; « Revenir » et le code gardent leur texte */
+    &:not([data-tone='main']) > .text {
+      display: none;
+    }
+  }
+}

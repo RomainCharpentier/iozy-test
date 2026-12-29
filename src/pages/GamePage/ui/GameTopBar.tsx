@@ -1,7 +1,6 @@
-import { MessageCircle, Pause } from 'lucide-react'
-import { HeaderSlot } from '@/components/layout/HeaderSlots'
-import RoomChip from '@/components/layout/RoomChip'
-import headerStyles from '@/components/layout/Header.module.scss'
+import { Pause } from 'lucide-react'
+import ChatButton from '@/components/layout/ChatButton'
+import RoomBar, { RoomBarButton, RoomCount } from '@/components/layout/RoomBar'
 
 interface GameTopBarProps {
   roomCode: string
@@ -16,7 +15,7 @@ interface GameTopBarProps {
   chat?: { open: boolean; unread: number; onToggle: () => void }
 }
 
-/** Ce que la partie pose dans l'en-tête : la pastille du salon, le chat et la pause */
+/** La barre du salon pendant la partie : inviter, le chat, la pause, sortir */
 export default function GameTopBar({
   roomCode,
   playerCount,
@@ -26,74 +25,25 @@ export default function GameTopBar({
   chat,
 }: GameTopBarProps) {
   return (
-    <>
-      <HeaderSlot name="room">
-        <RoomChip
-          code={roomCode}
-          count={playerCount}
-          inviteLink={inviteLink}
-          quitLabel="Quitter la partie"
-          onQuit={onQuit}
-        />
-      </HeaderSlot>
-      <HeaderSlot name="tools">
-        {chat && <ChatButton {...chat} controls="game-chat" />}
-        {onPause && (
-          <button
-            type="button"
-            className={`${headerStyles.iconBtn} ${headerStyles.wide}`}
-            aria-label="Mettre la partie en pause pour tout le monde"
-            title="Mettre la partie en pause pour tout le monde"
-            onClick={onPause}
-            data-testid="pause-button"
-          >
-            <Pause size={20} aria-hidden="true" />
-          </button>
-        )}
-      </HeaderSlot>
-      {onPause && (
-        <HeaderSlot name="menu">
-          <button type="button" className={headerStyles.menuItem} onClick={onPause}>
-            <Pause size={18} aria-hidden="true" />
-            Mettre en pause
-          </button>
-        </HeaderSlot>
-      )}
-    </>
-  )
-}
-
-/** Le chat, dans l'en-tête : ouvre le tiroir et compte les messages arrivés fermé */
-export function ChatButton({
-  open,
-  unread,
-  onToggle,
-  controls,
-}: {
-  open: boolean
-  unread: number
-  onToggle: () => void
-  /** L'identifiant du tiroir */
-  controls: string
-}) {
-  const label = unread > 0 ? `Chat, ${unread} non lu${unread > 1 ? 's' : ''}` : 'Chat'
-  return (
-    <button
-      type="button"
-      className={headerStyles.iconBtn}
-      aria-label={label}
-      title={label}
-      aria-expanded={open}
-      aria-controls={open ? controls : undefined}
-      onClick={onToggle}
-      data-testid="chat-button"
+    <RoomBar
+      quitLabel="Quitter la partie"
+      onQuit={onQuit}
+      actions={
+        <>
+          {chat && <ChatButton {...chat} controls="game-chat" />}
+          {onPause && (
+            <RoomBarButton
+              icon={Pause}
+              text="Pause"
+              label="Mettre la partie en pause pour tout le monde"
+              onClick={onPause}
+              data-testid="pause-button"
+            />
+          )}
+        </>
+      }
     >
-      <MessageCircle size={20} aria-hidden="true" />
-      {unread > 0 && (
-        <span className={headerStyles.unread} aria-hidden="true">
-          {Math.min(unread, 99)}
-        </span>
-      )}
-    </button>
+      <RoomCount code={roomCode} count={playerCount} inviteLink={inviteLink} />
+    </RoomBar>
   )
 }

@@ -96,7 +96,7 @@ describe('Barre du haut', () => {
       expect(button.getAttribute('aria-label')).toContain(label)
       expect(button.getAttribute('title')).toBe(button.getAttribute('aria-label'))
     }
-    expect(screen.getByTestId('room-chip').textContent).toBe('2 joueursABC123')
+    expect(screen.getByTestId('room-bar').textContent).toBe('2 joueursABC123Quitter')
   })
 
   it('en solo : ni code ni invitation, seulement la sortie', () => {

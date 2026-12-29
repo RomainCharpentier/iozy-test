@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
-import { ChatButton } from '@/pages/GamePage/ui/GameTopBar'
+import ChatButton from '@/components/layout/ChatButton'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
-import { HeaderSlot } from '@/components/layout/HeaderSlots'
 import { getPlayerId } from '@/utils/playerId'
 import type { Player } from '@/lib/game/types'
 import styles from '@/components/common/LobbyChat.module.scss'
 
-/** Le chat dès le salon, derrière son bouton de l'en-tête comme en partie : le même fil */
+/** Le chat dès le salon, derrière son bouton de la barre du salon comme en partie : le même fil */
 export default function LobbyChat({ roomCode, players }: { roomCode: string; players: Player[] }) {
   const selfId = getPlayerId()
   const nameOf = (id: string) =>
@@ -25,16 +24,14 @@ export default function LobbyChat({ roomCode, players }: { roomCode: string; pla
 
   return (
     <>
-      <HeaderSlot name="tools">
-        <ChatButton
-          open={open}
-          unread={
-            open ? 0 : live.messages.filter((m) => m.seq > seen && m.playerId !== selfId).length
-          }
-          onToggle={() => toggle(!open)}
-          controls="lobby-chat"
-        />
-      </HeaderSlot>
+      <ChatButton
+        open={open}
+        unread={
+          open ? 0 : live.messages.filter((m) => m.seq > seen && m.playerId !== selfId).length
+        }
+        onToggle={() => toggle(!open)}
+        controls="lobby-chat"
+      />
       {open && (
         <div
           id="lobby-chat"
