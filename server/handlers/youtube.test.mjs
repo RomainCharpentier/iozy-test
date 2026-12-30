@@ -52,4 +52,14 @@ describe('GET /api/youtube/duration/:videoId', () => {
     assert.strictEqual((await read()).code, 502);
     assert.strictEqual((await read({ api: { ok: true, json: async () => ({ items: [] }) } })).code, 404);
   });
+
+  test('clé refusée : le journal dit pourquoi, jamais la clé', async t => {
+    process.env.YOUTUBE_API_KEY = 'cle-secrete';
+    const warn = t.mock.method(console, 'warn', () => {});
+    const error = { errors: [{ reason: 'forbidden' }], details: [{ '@type': 'x' }, { reason: 'SERVICE_DISABLED' }] };
+    await read({ api: { ok: false, status: 403, json: async () => ({ error }) } });
+    const line = warn.mock.calls.at(-1).arguments.join(' ');
+    assert.match(line, /403 \(SERVICE_DISABLED\)/);
+    assert.ok(!line.includes('cle-secrete'));
+  });
 });

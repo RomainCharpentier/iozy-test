@@ -41,7 +41,10 @@ async function readDataApi(videoId) {
     { headers: { 'X-Goog-Api-Key': key }, signal: AbortSignal.timeout(10000) }
   );
   if (!response.ok) {
-    console.warn(`API YouTube : réponse ${response.status} pour ${videoId}`);
+    // « 403 » seul ne dit pas quoi corriger : API éteinte, clé limitée, quota épuisé…
+    const { error } = await response.json().catch(() => ({}));
+    const reason = error?.details?.find(detail => detail.reason)?.reason ?? error?.errors?.[0]?.reason;
+    console.warn(`API YouTube : réponse ${response.status} (${reason ?? 'sans raison'}) pour ${videoId}`);
     return null;
   }
   const video = (await response.json()).items?.[0];
