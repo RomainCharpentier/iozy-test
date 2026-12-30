@@ -15065,7 +15065,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=O9VOud8y3tg",
       "answer": "Zombie Land Saga",
-      "hint": "Des idoles mortes-vivantes à Saga",
+      "hint": "Des idoles revenues d'entre les morts",
       "duration": 105,
       "fields": {
         "type": "Opening",
@@ -24072,7 +24072,7 @@
       "aliases": [
         "Lady and the Tramp"
       ],
-      "hint": "Belle nuit",
+      "hint": "Un dîner de spaghettis aux chandelles",
       "duration": 152,
       "fields": {
         "song": "Belle nuit"
@@ -28763,7 +28763,7 @@
         "Le Chat potté",
         "Puss in Boots"
       ],
-      "hint": "Neuvième et dernière vie",
+      "hint": "Il ne lui reste plus qu'une vie",
       "duration": 176,
       "fields": {
         "song": "Fearless Hero"
