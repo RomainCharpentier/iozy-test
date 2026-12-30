@@ -50,18 +50,21 @@ export async function restoreFromTrash(id: string): Promise<Question> {
 
 // ── Import en lot (A-10) ─────────────────────────────────────────────────────
 
+/** Vidéos par appel (le serveur en prend 50 au plus) */
+const BATCH_SIZE = 10
+
 /**
- * Une réponse proposée par vidéo, d'un coup (références publiques d'abord, IA en
- * complément : Q-07). `null` quand rien n'est proposé ou que l'aide est en panne.
+ * Une réponse proposée par vidéo, d'un coup : la première du serveur, l'IA avant les
+ * références publiques (Q-07). `null` quand rien n'est proposé ou que l'aide est en panne.
  */
 export async function proposeAnswers(
   titles: string[],
   categories: string[]
 ): Promise<(AnswerSuggestion | null)[]> {
   const proposals: (AnswerSuggestion | null)[] = []
-  // Le serveur prend 50 vidéos par appel
-  for (let start = 0; start < titles.length; start += 50) {
-    const chunk = titles.slice(start, start + 50)
+  // L'IA prend quelques secondes par vidéo : des appels courts, dont un raté perd peu
+  for (let start = 0; start < titles.length; start += BATCH_SIZE) {
+    const chunk = titles.slice(start, start + BATCH_SIZE)
     try {
       const { results } = await suggestApi.batch(chunk.map((title) => ({ title, categories })))
       chunk.forEach((_, i) => {
@@ -69,8 +72,7 @@ export async function proposeAnswers(
         const list = Array.isArray(raw)
           ? (raw as AnswerSuggestion[])
           : ((raw as { suggestions?: AnswerSuggestion[] } | undefined)?.suggestions ?? [])
-        // Les références publiques d'abord, l'IA en complément (Q-07)
-        proposals.push(list.find((s) => !isAiSource(s.source)) ?? list[0] ?? null)
+        proposals.push(list[0] ?? null)
       })
     } catch {
       chunk.forEach(() => proposals.push(null))

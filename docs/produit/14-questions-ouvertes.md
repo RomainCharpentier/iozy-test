@@ -107,3 +107,4 @@ Les décisions qui te reviennent. Chaque question dit ce qu'elle change, les opt
 - 2026-12-04 — Revue de l'édition : plus de packs (N-01 refusée, Q-05 sans objet, l'essai de Q-14 est à refaire autrement) ; navigation Jouer · Profil pour tous, Éditeur pour l'éditeur, Utilisateurs pour l'admin (remplace la décision Q-13) ; rôles de compte joueur / éditeur / admin (précise Q-04).
 - 2026-12-05 — A-02 : plus de contestation en fin de partie (« Ma réponse aurait dû compter », panneau de l'hôte, file « À vérifier ») ; les autres réponses acceptées se saisissent seulement dans l'éditeur.
 - 2026-12-05 — Avatar des joueurs sans compte : le même pour tous (« Invité »), non modifiable ; le personnage se compose seulement avec un compte.
+- 2026-12-30 — Q-07, révisée : à l'import d'une playlist, l'IA d'abord, les références publiques si elle n'a rien donné (elles se trompent quand le titre ne cite que le morceau, et l'appel à l'IA est payé de toute façon).

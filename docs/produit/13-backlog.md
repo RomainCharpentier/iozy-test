@@ -179,7 +179,7 @@ Les écrans cités sont dans la [galerie](maquettes/index.html) ; les fiches UX 
 ### A-10 · Compléter la banque en lot
 
 - **A-10.1** En tant qu'hôte, je veux importer une playlist avec les réponses proposées pour toutes les vidéos, afin de ne plus nommer une vidéo à la fois. *Fait quand* : chaque ligne dit sa source et sa confiance ; les sûres sont cochées ; une playlist de 20 vidéos devient un pack jouable en moins de 5 minutes. `packs-import` · M
-- **A-10.2** En tant qu'hôte, je veux connaître le coût de l'IA avant un lot, afin de décider. *Fait quand* : estimation affichée avant d'appeler l'IA ; référentiels publics d'abord (Q-07). · S
+- **A-10.2** En tant qu'hôte, je veux connaître le coût de l'IA avant un lot, afin de décider. *Fait quand* : estimation affichée avant d'appeler l'IA ; l'IA d'abord, puis les référentiels publics (Q-07, révisée le 2026-12-30). · S
 
 ---
 
