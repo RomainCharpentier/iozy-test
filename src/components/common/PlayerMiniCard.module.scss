@@ -22,7 +22,8 @@
 // Le décor du joueur, carré, rogné à la hauteur de la scène ; le chibi debout sur sa ligne de sol
 .scene {
   position: relative;
-  height: 11.5rem;
+  // De quoi loger le plus haut des dessins (chignon, chapeau) au-dessus de la ligne de sol
+  height: 13rem;
   container-type: size;
   overflow: hidden;
 }

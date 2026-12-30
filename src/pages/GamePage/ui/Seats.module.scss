@@ -194,13 +194,16 @@ button.seat {
   }
 }
 
-// En pied, coupé par le bas de la carte quand elle est basse
+// En pied, posé sur le bas de sa carte ; coupé par le bas seulement au téléphone
 .body {
+  // Jamais plus large que sa carte (2:3)
+  --h: min(clamp(var(--min-h, 7.5em), 100cqh - 0.4em, 18em), 150cqw);
   position: absolute;
-  top: 0.6em;
-  // Carte étroite : il se décale, le nom et le score gardent leur place
-  left: min(0em, 4.6em - 34cqh, (100cqw - 11em) / 2.6);
-  height: clamp(9em, 106cqh, 18em);
+  top: max(0.4em, 100cqh - var(--h));
+  // Carte étroite : il se décale, le nom et le score gardent leur place. Pas plus que la marge
+  // vide des dessins les plus larges (9 % de la largeur) : ailes et capes restent entières
+  left: clamp(var(--h) * -0.06, (100cqw - 11em) / 2.6, 0em);
+  height: var(--h);
   aspect-ratio: 2 / 3;
 }
 
@@ -471,6 +474,7 @@ button.seat {
 @media (max-width: #{bp.$bp-md - 1px}) {
   .seats[data-view] {
     --gap: 0.6em;
+    --min-h: 9em;
     flex: none;
     max-height: none;
   }

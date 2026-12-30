@@ -55,6 +55,11 @@
     &::after {
       background: linear-gradient(180deg, var(--iozy-bg) 25%, transparent 75%);
     }
+
+    // Le texte est au-dessus : le personnage au centre
+    > :has(> [data-figure]) {
+      left: 0;
+    }
   }
 
   .text {

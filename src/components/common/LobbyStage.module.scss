@@ -87,14 +87,15 @@
   bottom: 1rem;
   left: 1rem;
   /* L'invitation tient à droite */
-  width: calc(100% - 22rem);
+  width: calc(100% - 23rem);
   container-type: inline-size;
 }
 
-// ---- Les joueurs : `--h` hauteur d'un personnage, `--k` place qu'il occupe (en `--h`) ----
+// ---- Les joueurs : `--h` hauteur d'un personnage, `--k` place qu'il occupe (en `--h`) ; ce qui
+// s'ajoute à `--n * --k` : ce que le dernier dessin, plus large que sa place, déborde ----
 .crowd {
   --k: 0.5;
-  --h: min(62cqh, 22rem, 100cqi / (var(--n) * 0.5));
+  --h: min(62cqh, 22rem, 100cqi / (var(--n) * 0.5 + 0.1));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -102,12 +103,12 @@
 
   &[data-size='group'] {
     --k: 0.527;
-    --h: min(34cqh, 16rem, 100cqi / (var(--n) * 0.527 + 0.25));
+    --h: min(34cqh, 16rem, 100cqi / (var(--n) * 0.527 + 0.34));
   }
 
   &[data-size='crowd'] {
     --k: 0.403;
-    --h: min(32cqh, 14rem, 100cqi / (var(--n) * 0.403 + 0.3));
+    --h: min(32cqh, 14rem, 100cqi / (var(--n) * 0.403 + 0.34));
   }
 }
 
@@ -139,7 +140,7 @@
   margin: 0;
 
   // La place des noms, quand le rang est large
-  width: max(var(--h) * var(--k), min(6.2rem, 100cqi / (var(--n) + 0.5)));
+  width: max(var(--h) * var(--k), min(6.2rem, 100cqi / (var(--n) + 1)));
 
   &[data-away] {
     opacity: 0.45;
@@ -216,6 +217,11 @@
     }
   }
 
+  // Deux rangs en pied : ils tiennent sous les boutons
+  .stage:has([data-size='group']) {
+    height: 25rem;
+  }
+
   .full {
     height: 31rem;
   }
@@ -252,11 +258,11 @@
   // Au centre, le demi-pas se partage entre les deux rangs
   .crowd {
     align-items: center;
-    --h: min(9rem, 100cqi / (var(--n) * 0.5));
+    --h: min(8.6rem, 100cqi / (var(--n) * 0.5 + 0.1));
 
     &[data-size='group'] {
       --k: 0.43;
-      --h: 100cqi / (var(--n) * 0.43 + 0.22);
+      --h: calc(100cqi / (var(--n) * 0.43 + 0.4));
     }
 
     .row[data-back] {

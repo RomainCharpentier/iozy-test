@@ -92,6 +92,8 @@
   --marche: 25cqh;
   --figure: 38cqh;
   --chiffre: clamp(1.75rem, 9cqh, 3rem);
+  // Du haut de la marche au bas des noms, écrits dessus (pieds à 97 % du dessin)
+  --noms: calc(2.15rem + var(--figure) * 0.03);
   order: 3;
   display: flex;
   flex-direction: column;
@@ -121,9 +123,16 @@
   max-width: calc(var(--places) * 16rem);
 }
 
+.step:has(.stepTitle) {
+  --noms: calc(3.25rem + var(--figure) * 0.03);
+}
+
+// Devant la marche ; avec ou sans titre sous le nom, tous les pieds à la même hauteur
 .stepPlayers {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   width: 100%;
 }
@@ -199,7 +208,9 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: var(--marche);
+  min-height: calc(var(--marche) + var(--noms));
+  margin-top: calc(var(--noms) * -1);
+  padding-top: var(--noms);
   box-sizing: border-box;
   border: 1px solid var(--iozy-line-strong);
   border-bottom: 0;
