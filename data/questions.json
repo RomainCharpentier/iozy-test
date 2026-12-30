@@ -3280,6 +3280,3148 @@
         "Années 2010",
         "Pop"
       ]
+    },
+    {
+      "id": "9b730372-9975-4195-ab81-db0aadcf8490",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_UgsqtaXiwI",
+      "answer": "Plus tard",
+      "hint": "Rap français, années 2010",
+      "duration": 210,
+      "fields": {
+        "artist": "Bigflo & Oli"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 1
+    },
+    {
+      "id": "5db1f210-f8bb-4eb9-b56e-333603b0103a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=d-VE9Kba3GY",
+      "answer": "Demain",
+      "hint": "Rap français, années 2010",
+      "duration": 252,
+      "fields": {
+        "artist": "Bigflo & Oli, Petit Biscuit"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 3.3
+    },
+    {
+      "id": "f61890f3-5521-445a-9cb4-6c25cb2348e4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=F8do1V5ivbI",
+      "answer": "Coup de vieux",
+      "hint": "Rap français, années 2020",
+      "duration": 324,
+      "fields": {
+        "artist": "Bigflo & Oli, Julien Doré"
+      },
+      "tags": [
+        "Années 2020",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 0.2
+    },
+    {
+      "id": "1169eb3f-7bd8-4a4c-a440-7a124910282c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wv7yHnwQMPc",
+      "answer": "Sur la lune",
+      "hint": "Rap français, années 2010",
+      "duration": 233,
+      "fields": {
+        "artist": "Bigflo & Oli"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 1.8
+    },
+    {
+      "id": "da06a108-b437-411b-9165-4ee443fc41aa",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0J3wIDAaLSU",
+      "answer": "J'irai où tu iras",
+      "hint": "Duo de variété française, années 90",
+      "duration": 209,
+      "fields": {
+        "artist": "Céline Dion, Jean-Jacques Goldman"
+      },
+      "still": true,
+      "tags": [
+        "Années 90",
+        "Chanson française"
+      ],
+      "loudness": 2.4
+    },
+    {
+      "id": "3e055777-6123-42e0-a601-fb25a924f16e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3tOsUgwBgko",
+      "answer": "On ne change pas",
+      "hint": "Variété française, années 90",
+      "duration": 226,
+      "fields": {
+        "artist": "Céline Dion"
+      },
+      "tags": [
+        "Années 90",
+        "Chanson française"
+      ],
+      "loudness": 1.9
+    },
+    {
+      "id": "db20ff0e-2f75-4428-96f1-4977ea8e7422",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2vmHANYQcVw",
+      "answer": "S'il suffisait d'aimer",
+      "hint": "Variété française, années 90",
+      "duration": 216,
+      "fields": {
+        "artist": "Céline Dion"
+      },
+      "still": true,
+      "tags": [
+        "Années 90",
+        "Chanson française"
+      ],
+      "loudness": -1.9
+    },
+    {
+      "id": "ccd46d30-80f5-489d-91f6-b1c1474124dd",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DO8NSL5Wyeg",
+      "answer": "L'Enfer",
+      "hint": "Chanson belge, années 2020",
+      "duration": 195,
+      "fields": {
+        "artist": "Stromae"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 0.1
+    },
+    {
+      "id": "0db8d871-7ae6-48e9-9311-3a325ebd9eb8",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j-RpvIuazmc",
+      "answer": "Ma meilleure ennemie",
+      "hint": "Pop en duo, tirée d’une série, années 2020",
+      "duration": 169,
+      "fields": {
+        "artist": "Stromae, Pomme"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 0.1
+    },
+    {
+      "id": "2530e90c-d63f-4944-81f1-654bc18b5013",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rXF1Si3LEEU",
+      "answer": "La Quête",
+      "hint": "Rap français, années 2020",
+      "duration": 234,
+      "fields": {
+        "artist": "Orelsan"
+      },
+      "tags": [
+        "Années 2020",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 3.1
+    },
+    {
+      "id": "b7c77fe5-f14e-4f2e-98fc-b1535c92af24",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=a79iLjV-HKw",
+      "answer": "Bruxelles je t'aime",
+      "aliases": [
+        "Bruxelles"
+      ],
+      "hint": "Pop belge, années 2020",
+      "duration": 242,
+      "fields": {
+        "artist": "Angèle"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 1.9
+    },
+    {
+      "id": "d501fbf6-a2e2-4a85-acf8-cbc22248e9b6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uWH00ehhLP8",
+      "answer": "Respire encore",
+      "hint": "Disco-pop française, années 2020",
+      "duration": 229,
+      "fields": {
+        "artist": "Clara Luciani"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 2.3
+    },
+    {
+      "id": "814674c8-8c0e-439a-b7f4-d83a5bcbbf06",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VJuD7AnV-uw",
+      "answer": "Voilà",
+      "hint": "Chanson française, Eurovision, années 2020",
+      "duration": 179,
+      "fields": {
+        "artist": "Barbara Pravi"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": -0.6
+    },
+    {
+      "id": "df03c06f-d301-44bf-ba07-81830ec0bdd6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c5j9NrWV9cI",
+      "answer": "La Symphonie des éclairs",
+      "hint": "Chanson française, années 2020",
+      "duration": 195,
+      "fields": {
+        "artist": "Zaho de Sagazan"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": -0.9
+    },
+    {
+      "id": "fca06743-451c-4245-9d6d-b82374be4f92",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5RM8GCD6xQM",
+      "answer": "Popcorn salé",
+      "aliases": [
+        "Pop-corn salé"
+      ],
+      "hint": "Ballade française, années 2020",
+      "duration": 238,
+      "fields": {
+        "artist": "Santa"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 0.6
+    },
+    {
+      "id": "37546378-cc97-4a61-aea8-53b95eab0da5",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ltISht2ab9M",
+      "answer": "Mauvais garçon",
+      "hint": "Pop française, années 2020",
+      "duration": 180,
+      "fields": {
+        "artist": "Helena"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 4.5
+    },
+    {
+      "id": "f4edaa7c-0947-4f76-9dd0-16e824ef4215",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xhG45EjK14I",
+      "answer": "Ceux qu'on était",
+      "aliases": [
+        "Ceux qu’on était"
+      ],
+      "hint": "Variété française, années 2020",
+      "duration": 174,
+      "fields": {
+        "artist": "Pierre Garnier"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 3.4
+    },
+    {
+      "id": "9ca6e2c9-3b38-41e0-8221-1d59535aa288",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nd8RD3tjNQE",
+      "answer": "Soleil bleu",
+      "hint": "Électro-pop française, années 2020",
+      "duration": 203,
+      "fields": {
+        "artist": "Bleu Soleil, Luiza"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 4.3
+    },
+    {
+      "id": "c969345f-f9d3-4478-967a-ca520aaa7260",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NLXiGXbxl6Q",
+      "answer": "Spider",
+      "hint": "Pop urbaine, années 2020",
+      "duration": 225,
+      "fields": {
+        "artist": "GIMS, Dystinct"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 5
+    },
+    {
+      "id": "518ec34b-16ea-450c-92ff-7b79e0891bd4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Sq5EDI7JktA",
+      "answer": "Sois pas timide",
+      "hint": "Pop urbaine, années 2020",
+      "duration": 165,
+      "fields": {
+        "artist": "GIMS"
+      },
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 5.3
+    },
+    {
+      "id": "6e9487e2-dee2-4aa5-954f-25ac1d905288",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fC6YV65JJ6g",
+      "answer": "La Même",
+      "hint": "Pop en duo, années 2010",
+      "duration": 200,
+      "fields": {
+        "artist": "GIMS, Vianney"
+      },
+      "tags": [
+        "Années 2010",
+        "Chanson française"
+      ],
+      "loudness": 5.2
+    },
+    {
+      "id": "f5c40f27-55e1-4eba-a9e9-1673a1c17389",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=U-Z_bZS8t3M",
+      "answer": "Sur ma route",
+      "hint": "Rap français, années 2010",
+      "duration": 252,
+      "fields": {
+        "artist": "Black M"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 3.3
+    },
+    {
+      "id": "2b605bb0-b527-40b1-b8ff-8ff76ca52fb1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lN2ozTZNJC0",
+      "answer": "Avant qu'elle parte",
+      "hint": "Rap français, années 2010",
+      "duration": 281,
+      "fields": {
+        "artist": "Sexion d'Assaut"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 1.7
+    },
+    {
+      "id": "f9d2fe18-8295-4cf1-9d7d-614820d98e7a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RHb5LKnnxLg",
+      "answer": "Ramenez la coupe à la maison",
+      "aliases": [
+        "Ramenez la coupe"
+      ],
+      "hint": "Tube de supporters, années 2010",
+      "duration": 258,
+      "fields": {
+        "artist": "Vegedream"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 4.3
+    },
+    {
+      "id": "2da66ba1-dacd-4af2-a3f4-b1456b3944b3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NLAbYWKwrfk",
+      "answer": "Désolé",
+      "hint": "Rap français, années 2010",
+      "duration": 275,
+      "fields": {
+        "artist": "Sexion d'Assaut"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": -11
+    },
+    {
+      "id": "c7e4d59a-9b7a-4f1a-83ae-bccd21de8d68",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qmtWgkxMlRw",
+      "answer": "Tchikita",
+      "hint": "Rap marseillais, années 2010",
+      "duration": 200,
+      "fields": {
+        "artist": "Jul"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 4.9
+    },
+    {
+      "id": "d5d06193-7437-45b1-b3df-f24512f9eb08",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-CVn3-3g_BI",
+      "answer": "Bande organisée",
+      "hint": "Rap marseillais, collectif, années 2020",
+      "duration": 374,
+      "fields": {
+        "artist": "Jul, SCH, Naps..."
+      },
+      "tags": [
+        "Années 2020",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 7.4
+    },
+    {
+      "id": "b69173e6-1384-45e9-a708-ee743778c4d4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3r9vJI5OiV8",
+      "answer": "La Kiffance",
+      "hint": "Rap marseillais, années 2020",
+      "duration": 154,
+      "fields": {
+        "artist": "Naps"
+      },
+      "tags": [
+        "Années 2020",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 1.2
+    },
+    {
+      "id": "6923a713-60d6-4cef-9212-1de6fb73b398",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BtyHYIpykN0",
+      "answer": "Au DD",
+      "aliases": [
+        "Au deudeu"
+      ],
+      "hint": "Rap français, années 2010",
+      "duration": 290,
+      "fields": {
+        "artist": "PNL"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 4.2
+    },
+    {
+      "id": "e7d2129e-c285-4457-91b1-b54f3d2e65fb",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tul6zYBp9tA",
+      "answer": "Réseaux",
+      "hint": "Rap français, années 2010",
+      "duration": 210,
+      "fields": {
+        "artist": "Niska"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 4.2
+    },
+    {
+      "id": "1e66a1cb-1af5-4fe4-83ad-4a6c74ab8296",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=k1niwMJLFP4",
+      "answer": "Clown",
+      "hint": "Rap français, années 2010",
+      "duration": 252,
+      "fields": {
+        "artist": "Soprano"
+      },
+      "tags": [
+        "Années 2010",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 6
+    },
+    {
+      "id": "c75952a3-38dc-434b-ba5d-fd51c37b8243",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TwhoaPgBwI8",
+      "answer": "Confessions nocturnes",
+      "hint": "Rap et R&B, en duo, années 2000",
+      "duration": 322,
+      "fields": {
+        "artist": "Diam's, Vitaa"
+      },
+      "tags": [
+        "Années 2000",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": 4.4
+    },
+    {
+      "id": "4c0803b5-5817-42b0-aa0c-bd2f33f75f38",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=niyGWxVE-e4",
+      "answer": "Avenir",
+      "hint": "Pop française, années 2010",
+      "duration": 195,
+      "fields": {
+        "artist": "Louane"
+      },
+      "tags": [
+        "Années 2010",
+        "Chanson française"
+      ],
+      "loudness": 0
+    },
+    {
+      "id": "b46ab563-10d2-40a3-9a42-5bab4e37ae67",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MNYsmMDZfiA",
+      "answer": "Bouge de là",
+      "hint": "Rap français, années 90",
+      "duration": 191,
+      "fields": {
+        "artist": "MC Solaar"
+      },
+      "tags": [
+        "Années 90",
+        "Rap",
+        "Chanson française"
+      ],
+      "loudness": -5.8
+    },
+    {
+      "id": "741ca3ed-e3cd-4739-99ee-1eaf82a6a201",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=63K5VMx2BZM",
+      "answer": "Color Gitano",
+      "hint": "Pop gitane, années 2010",
+      "duration": 195,
+      "fields": {
+        "artist": "Kendji Girac"
+      },
+      "tags": [
+        "Années 2010",
+        "Chanson française"
+      ],
+      "loudness": 2.2
+    },
+    {
+      "id": "198d8767-58b8-4d2c-a90a-65cd92e27f6a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kQysGibXphE",
+      "answer": "J'ai cherché",
+      "hint": "Pop française, Eurovision, années 2010",
+      "duration": 213,
+      "fields": {
+        "artist": "Amir"
+      },
+      "tags": [
+        "Années 2010",
+        "Chanson française"
+      ],
+      "loudness": 3.3
+    },
+    {
+      "id": "d7bf9043-998a-435b-a876-0285a442953c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5NjJLFI_oYs",
+      "answer": "Amour plastique",
+      "hint": "Pop synthétique française, années 2010",
+      "duration": 232,
+      "fields": {
+        "artist": "Videoclub"
+      },
+      "tags": [
+        "Années 2010",
+        "Chanson française"
+      ],
+      "loudness": 1.1
+    },
+    {
+      "id": "d555ee37-c4b7-4875-821a-6914ead843df",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CLuOd8xMRRo",
+      "answer": "Le Chemin",
+      "hint": "Pop rock français, années 2000",
+      "duration": 203,
+      "fields": {
+        "artist": "Kyo, Sita"
+      },
+      "tags": [
+        "Années 2000",
+        "Chanson française"
+      ],
+      "loudness": 3
+    },
+    {
+      "id": "1520f8f9-92db-4d74-a90e-7b06fdb2615c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CQPNj38WscM",
+      "answer": "Butterfly",
+      "hint": "Pop rock français, années 2000",
+      "duration": 238,
+      "fields": {
+        "artist": "Superbus"
+      },
+      "tags": [
+        "Années 2000",
+        "Chanson française"
+      ],
+      "loudness": -4
+    },
+    {
+      "id": "02443f55-7c6e-40ae-8e7a-cb84afa4ca9d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jasIqn8IifQ",
+      "answer": "En apesanteur",
+      "hint": "Pop rock français, années 2000",
+      "duration": 218,
+      "fields": {
+        "artist": "Calogero"
+      },
+      "tags": [
+        "Années 2000",
+        "Chanson française"
+      ],
+      "loudness": -7.1
+    },
+    {
+      "id": "acc50e3f-308b-4149-b0d1-4de335b6e7b2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=svuEn_HfgHw",
+      "answer": "Seul",
+      "hint": "Variété française, années 2000",
+      "duration": 267,
+      "fields": {
+        "artist": "Garou"
+      },
+      "tags": [
+        "Années 2000",
+        "Chanson française"
+      ],
+      "loudness": -8.7
+    },
+    {
+      "id": "57652596-29d0-49e9-90b4-6840285cc87c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=03-V4y-giBI",
+      "answer": "Au soleil",
+      "hint": "Pop française, années 2000",
+      "duration": 197,
+      "fields": {
+        "artist": "Jenifer"
+      },
+      "tags": [
+        "Années 2000",
+        "Chanson française"
+      ],
+      "loudness": -6.8
+    },
+    {
+      "id": "f4e2828e-269f-4b70-9963-db15caabacaf",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T1rdEgF29FQ",
+      "answer": "Près de moi",
+      "hint": "Pop française, années 2000",
+      "duration": 221,
+      "fields": {
+        "artist": "Lorie"
+      },
+      "tags": [
+        "Années 2000",
+        "Chanson française"
+      ],
+      "loudness": -7.6
+    },
+    {
+      "id": "cf4c9801-1394-4d53-986c-d3a9cfb94778",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=G4LIM9VYhB0",
+      "answer": "J'en ai marre !",
+      "hint": "Pop française, années 2000",
+      "duration": 241,
+      "fields": {
+        "artist": "Alizée"
+      },
+      "tags": [
+        "Années 2000",
+        "Chanson française"
+      ],
+      "loudness": -3
+    },
+    {
+      "id": "bcbd4648-fef1-4c6c-9535-9baf17cd36f3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l4n6x24RRM4",
+      "answer": "Aller plus haut",
+      "hint": "Pop française, années 90",
+      "duration": 239,
+      "fields": {
+        "artist": "Tina Arena"
+      },
+      "tags": [
+        "Années 90",
+        "Chanson française"
+      ],
+      "loudness": 3.6
+    },
+    {
+      "id": "af4e1afb-b6e9-42dd-a682-5cab4eae7181",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-adMrwyTJU0",
+      "answer": "Partir un jour",
+      "hint": "Boys band, années 90",
+      "duration": 218,
+      "fields": {
+        "artist": "2Be3"
+      },
+      "still": true,
+      "tags": [
+        "Années 90",
+        "Chanson française"
+      ],
+      "loudness": 3.9
+    },
+    {
+      "id": "c22c8015-ec5d-4d91-a1fb-2d787d637b9a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=odyNmYfPD4s",
+      "answer": "Belle",
+      "aliases": [
+        "Belle (Notre-Dame de Paris)"
+      ],
+      "hint": "Comédie musicale, années 90",
+      "duration": 278,
+      "fields": {
+        "artist": "Garou, Daniel Lavoie, Patrick Fiori"
+      },
+      "still": true,
+      "tags": [
+        "Années 90",
+        "Chanson française"
+      ],
+      "loudness": 2.6
+    },
+    {
+      "id": "c585669c-04a8-4078-8aeb-724a7b27f77d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=g-gh2hIRhkc",
+      "answer": "Savoir aimer",
+      "hint": "Variété française, années 90",
+      "duration": 276,
+      "fields": {
+        "artist": "Florent Pagny"
+      },
+      "tags": [
+        "Années 90",
+        "Chanson française"
+      ],
+      "loudness": 4.3
+    },
+    {
+      "id": "53bd02ba-a227-424f-88d4-44a1bcdf3400",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8Sc4Pb7d1Nk",
+      "answer": "Quelque chose de Tennessee",
+      "hint": "Rock français, années 80",
+      "duration": 226,
+      "fields": {
+        "artist": "Johnny Hallyday"
+      },
+      "tags": [
+        "Années 80",
+        "Chanson française"
+      ],
+      "loudness": -2.1
+    },
+    {
+      "id": "f269996e-0383-487e-950e-d9b22532ba10",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Vav-2sgJ4MI",
+      "answer": "Il suffira d'un signe",
+      "hint": "Variété française, années 80",
+      "duration": 256,
+      "fields": {
+        "artist": "Jean-Jacques Goldman"
+      },
+      "tags": [
+        "Années 80",
+        "Chanson française"
+      ],
+      "loudness": 2.6
+    },
+    {
+      "id": "c9a26bb9-88ef-4184-8c67-429f848f806d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Mtpnv1D-HXo",
+      "answer": "Trois nuits par semaine",
+      "hint": "New wave française, années 80",
+      "duration": 313,
+      "fields": {
+        "artist": "Indochine"
+      },
+      "still": true,
+      "tags": [
+        "Années 80",
+        "Chanson française"
+      ],
+      "loudness": -3.1
+    },
+    {
+      "id": "76f62652-66d4-4676-904c-40587d96874a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NlgmH5q9uNk",
+      "answer": "Voyage, voyage",
+      "hint": "Synthpop française, années 80",
+      "duration": 251,
+      "fields": {
+        "artist": "Desireless"
+      },
+      "tags": [
+        "Années 80",
+        "Chanson française"
+      ],
+      "loudness": 5.5
+    },
+    {
+      "id": "48ba29a5-ed04-4c4d-aac3-fabb3768ff1e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yTzyJ7kDLL4",
+      "answer": "Nuit de folie",
+      "hint": "Tube de l’été, années 80",
+      "duration": 244,
+      "fields": {
+        "artist": "Début de Soirée"
+      },
+      "tags": [
+        "Années 80",
+        "Chanson française"
+      ],
+      "loudness": 2.3
+    },
+    {
+      "id": "3e460324-9f1c-463a-9e13-42b26f73aaca",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SRXH9AbT280",
+      "answer": "The Emptiness Machine",
+      "hint": "Nu metal, années 2020",
+      "duration": 201,
+      "fields": {
+        "artist": "Linkin Park"
+      },
+      "tags": [
+        "Années 2020",
+        "Rock"
+      ],
+      "loudness": 7.8
+    },
+    {
+      "id": "c3027cc8-6f47-49ae-a0c8-e143704d07f6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fKopy74weus",
+      "answer": "Thunder",
+      "hint": "Pop rock, années 2010",
+      "duration": 204,
+      "fields": {
+        "artist": "Imagine Dragons"
+      },
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": 7.3
+    },
+    {
+      "id": "e58907dc-c933-4548-a101-e20f8eb0a9af",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mWRsgZuwf_8",
+      "answer": "Demons",
+      "hint": "Pop rock, années 2010",
+      "duration": 236,
+      "fields": {
+        "artist": "Imagine Dragons"
+      },
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": -1.5
+    },
+    {
+      "id": "9aa16acc-47ca-47c3-8a23-9aab186f2aca",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pXRviuL6vMY",
+      "answer": "Stressed Out",
+      "hint": "Rock alternatif, années 2010",
+      "duration": 225,
+      "fields": {
+        "artist": "Twenty One Pilots"
+      },
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": 5.9
+    },
+    {
+      "id": "17f92ba5-f84f-4326-8eb4-a0adc93b5be4",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bpOSxM0rNPM",
+      "answer": "Do I Wanna Know?",
+      "hint": "Rock, années 2010",
+      "duration": 266,
+      "fields": {
+        "artist": "Arctic Monkeys"
+      },
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": 4.9
+    },
+    {
+      "id": "5a35ef0e-b7f0-4794-9b7c-721f6702b573",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hT_nvWreIhg",
+      "answer": "Counting Stars",
+      "hint": "Pop rock, années 2010",
+      "duration": 283,
+      "fields": {
+        "artist": "OneRepublic"
+      },
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": -2.2
+    },
+    {
+      "id": "da55e4da-de13-45e3-ad3f-11bd14c5d81c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=w8KQmps-Sog",
+      "answer": "Uprising",
+      "hint": "Rock, années 2000",
+      "duration": 252,
+      "fields": {
+        "artist": "Muse"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 5.8
+    },
+    {
+      "id": "3d55591a-b04e-480f-b602-81aeee41a5d1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MYSVMgRr6pw",
+      "answer": "Take Me to Church",
+      "hint": "Rock soul, années 2010",
+      "duration": 240,
+      "fields": {
+        "artist": "Hozier"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": 2.9
+    },
+    {
+      "id": "5b44ecff-9b63-4668-8ed4-ce41084aaf68",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Pgum6OT_VH8",
+      "answer": "Starlight",
+      "hint": "Rock, années 2000",
+      "duration": 245,
+      "fields": {
+        "artist": "Muse"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 0.9
+    },
+    {
+      "id": "3341470c-1c59-49e8-bcb3-726981e524d8",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RRKJiM9Njr8",
+      "answer": "Welcome to the Black Parade",
+      "aliases": [
+        "The Black Parade"
+      ],
+      "hint": "Rock emo, années 2000",
+      "duration": 315,
+      "fields": {
+        "artist": "My Chemical Romance"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 5.3
+    },
+    {
+      "id": "bb150804-c5d8-4383-ac9f-abae503f6148",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aCyGvGEtOwc",
+      "answer": "Misery Business",
+      "hint": "Pop punk, années 2000",
+      "duration": 199,
+      "fields": {
+        "artist": "Paramore"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 3.4
+    },
+    {
+      "id": "2825f528-713f-4a69-8f4d-5bd8d731bb9c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ee_uujKuJMI",
+      "answer": "American Idiot",
+      "hint": "Punk rock, années 2000",
+      "duration": 181,
+      "fields": {
+        "artist": "Green Day"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 5.4
+    },
+    {
+      "id": "0e1f4845-8cc1-4696-ac58-7adb7d1d82a1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vc6vs-l5dkc",
+      "answer": "I Write Sins Not Tragedies",
+      "hint": "Rock, années 2000",
+      "duration": 186,
+      "fields": {
+        "artist": "Panic! at the Disco"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 4.5
+    },
+    {
+      "id": "d9bc0ecd-a6dd-4a38-835c-2a5e4e9a0df6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ijk4j-r7qPA",
+      "answer": "Take Me Out",
+      "hint": "Rock, années 2000",
+      "duration": 240,
+      "fields": {
+        "artist": "Franz Ferdinand"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 6.4
+    },
+    {
+      "id": "3b838d9f-15ef-403c-ab03-532f70ca5f50",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3YxaaGgTQYM",
+      "answer": "Bring Me to Life",
+      "hint": "Metal, années 2000",
+      "duration": 254,
+      "fields": {
+        "artist": "Evanescence"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 1.5
+    },
+    {
+      "id": "7c441f39-5b83-49bb-a016-ed4d8a67b12a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5NPBIwQyPWE",
+      "answer": "Complicated",
+      "hint": "Pop rock, années 2000",
+      "duration": 253,
+      "fields": {
+        "artist": "Avril Lavigne"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 2.3
+    },
+    {
+      "id": "0abe5ec8-d886-48fa-bd23-d10b82a97aa8",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TIy3n2b7V9k",
+      "answer": "Sk8er Boi",
+      "aliases": [
+        "Skater Boy",
+        "Skater Boi"
+      ],
+      "hint": "Pop punk, années 2000",
+      "duration": 219,
+      "fields": {
+        "artist": "Avril Lavigne"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 5.1
+    },
+    {
+      "id": "c4754b5c-f630-406c-8a6a-a16e4c7f3f90",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=emGri7i8Y2Y",
+      "answer": "In Too Deep",
+      "hint": "Pop punk, années 2000",
+      "duration": 220,
+      "fields": {
+        "artist": "Sum 41"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 6.3
+    },
+    {
+      "id": "4f4970fb-813f-4253-ac63-1b6dafc75f84",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9Ht5RZpzPqw",
+      "answer": "All the Small Things",
+      "hint": "Pop punk, années 90",
+      "duration": 171,
+      "fields": {
+        "artist": "blink-182"
+      },
+      "tags": [
+        "Années 90",
+        "Rock"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "e25013d6-4559-4862-8b1f-0a457487e1a2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QtTR-_Klcq8",
+      "answer": "Pretty Fly (for a White Guy)",
+      "aliases": [
+        "Pretty Fly",
+        "Pretty Fly for a White Guy"
+      ],
+      "hint": "Punk rock, années 90",
+      "duration": 193,
+      "fields": {
+        "artist": "The Offspring"
+      },
+      "tags": [
+        "Années 90",
+        "Rock"
+      ],
+      "loudness": 5.4
+    },
+    {
+      "id": "112cf6a5-5006-4599-9d3c-2956e7106d14",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=k4V3Mo61fJM",
+      "answer": "Fix You",
+      "hint": "Rock, années 2000",
+      "duration": 294,
+      "fields": {
+        "artist": "Coldplay"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": -0.2
+    },
+    {
+      "id": "deb1e235-7963-47a6-86c7-52e124c195cf",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ow_qI_F2ZJI",
+      "answer": "Throne",
+      "hint": "Metalcore, années 2010",
+      "duration": 190,
+      "fields": {
+        "artist": "Bring Me the Horizon"
+      },
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": 6.9
+    },
+    {
+      "id": "9cb7f907-7654-4a0f-9aee-a8a3e7f4af6c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5abamRO41fE",
+      "answer": "Psychosocial",
+      "hint": "Metal, années 2000",
+      "duration": 302,
+      "fields": {
+        "artist": "Slipknot"
+      },
+      "tags": [
+        "Années 2000",
+        "Rock"
+      ],
+      "loudness": 7.1
+    },
+    {
+      "id": "7c9face0-f0bb-4913-886b-04bdefa023b9",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hq0rZ3IiyWw",
+      "answer": "Everlong",
+      "hint": "Rock, années 90",
+      "duration": 251,
+      "fields": {
+        "artist": "Foo Fighters"
+      },
+      "still": true,
+      "tags": [
+        "Années 90",
+        "Rock"
+      ],
+      "loudness": 6.2
+    },
+    {
+      "id": "019c3c0e-8b43-4625-b7ff-aa9588826c84",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vabnZ9-ex7o",
+      "answer": "Come as You Are",
+      "hint": "Grunge, années 90",
+      "duration": 224,
+      "fields": {
+        "artist": "Nirvana"
+      },
+      "tags": [
+        "Années 90",
+        "Rock"
+      ],
+      "loudness": 5.5
+    },
+    {
+      "id": "67e6c989-f4f8-4fb0-ac9d-28617da29317",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8SbUC-UaAxE",
+      "answer": "November Rain",
+      "hint": "Ballade rock, années 90",
+      "duration": 557,
+      "fields": {
+        "artist": "Guns N' Roses"
+      },
+      "tags": [
+        "Années 90",
+        "Rock"
+      ],
+      "loudness": -9
+    },
+    {
+      "id": "a42beb89-9fa4-40f4-8a25-83f0a2584533",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=f4Mc-NYPHaQ",
+      "answer": "I Want to Break Free",
+      "hint": "Rock, années 80",
+      "duration": 271,
+      "fields": {
+        "artist": "Queen"
+      },
+      "tags": [
+        "Années 80",
+        "Rock"
+      ],
+      "loudness": -3.5
+    },
+    {
+      "id": "4c5358df-b089-41a0-9b2a-ec2c9dfe5f00",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ujNeHIo7oTE",
+      "answer": "With or Without You",
+      "hint": "Rock, années 80",
+      "duration": 292,
+      "fields": {
+        "artist": "U2"
+      },
+      "tags": [
+        "Années 80",
+        "Rock"
+      ],
+      "loudness": 2.1
+    },
+    {
+      "id": "939c6961-215b-4bbc-9b28-02870fdae2bc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pAgnJDJN4VA",
+      "answer": "Back in Black",
+      "hint": "Hard rock, années 80",
+      "duration": 254,
+      "fields": {
+        "artist": "AC/DC"
+      },
+      "tags": [
+        "Années 80",
+        "Rock"
+      ],
+      "loudness": 4.9
+    },
+    {
+      "id": "0a7bf9f8-29fd-45f0-a3e2-c8e1afce5390",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-tJYN-eG1zk",
+      "answer": "We Will Rock You",
+      "hint": "Rock, années 70",
+      "duration": 135,
+      "fields": {
+        "artist": "Queen"
+      },
+      "tags": [
+        "Avant 1980",
+        "Rock"
+      ],
+      "loudness": -0.1
+    },
+    {
+      "id": "81e8e50b-51c7-403a-a5bf-7bf5474aa10a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Q2FzZSBD5LE",
+      "answer": "Smoke on the Water",
+      "hint": "Hard rock, années 70",
+      "duration": 375,
+      "fields": {
+        "artist": "Deep Purple"
+      },
+      "tags": [
+        "Avant 1980",
+        "Rock"
+      ],
+      "loudness": 3.3
+    },
+    {
+      "id": "2381d1b3-891c-4967-918e-888ecdc8c69a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HrxX9TBj2zY",
+      "answer": "Another Brick in the Wall",
+      "aliases": [
+        "Another Brick in the Wall, Part 2",
+        "Another Brick in the Wall Part II"
+      ],
+      "hint": "Rock, années 70",
+      "duration": 199,
+      "fields": {
+        "artist": "Pink Floyd"
+      },
+      "tags": [
+        "Avant 1980",
+        "Rock"
+      ],
+      "loudness": -11
+    },
+    {
+      "id": "ab6ed802-96d7-49b7-88a7-efe0232ea0cf",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MSSxnv1_J2g",
+      "answer": "Satisfaction",
+      "aliases": [
+        "(I Can't Get No) Satisfaction",
+        "I Can't Get No Satisfaction"
+      ],
+      "hint": "Rock, années 60",
+      "duration": 223,
+      "fields": {
+        "artist": "The Rolling Stones"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980",
+        "Rock"
+      ],
+      "loudness": 2.2
+    },
+    {
+      "id": "975f7d79-d1a6-4cb0-962e-ec143b5e11d2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mQER0A0ej0M",
+      "answer": "Hey Jude",
+      "hint": "Rock, années 60",
+      "duration": 426,
+      "fields": {
+        "artist": "The Beatles"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980",
+        "Rock"
+      ],
+      "loudness": 3.1
+    },
+    {
+      "id": "29bcb4aa-9aee-4c89-9fc9-803c0b322078",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=e-ORhEE9VVg",
+      "answer": "Blank Space",
+      "hint": "Pop, années 2010",
+      "duration": 272,
+      "fields": {
+        "artist": "Taylor Swift"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 3.9
+    },
+    {
+      "id": "597e8813-579e-4f85-a098-f71748762ed8",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VuNIsY6JdUw",
+      "answer": "You Belong with Me",
+      "hint": "Pop, années 2000",
+      "duration": 229,
+      "fields": {
+        "artist": "Taylor Swift"
+      },
+      "tags": [
+        "Années 2000",
+        "Pop"
+      ],
+      "loudness": -8.1
+    },
+    {
+      "id": "f8f9db48-d942-487e-a57c-bb4b935d5379",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3tmd-ClpJxA",
+      "answer": "Look What You Made Me Do",
+      "aliases": [
+        "LWYMMD"
+      ],
+      "hint": "Pop, années 2010",
+      "duration": 256,
+      "fields": {
+        "artist": "Taylor Swift"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 0
+    },
+    {
+      "id": "b3c4a609-7c6e-49b2-a1b6-4452284aaf02",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xd0Dp1aSRqs",
+      "answer": "I Knew You Were Trouble",
+      "hint": "Pop, années 2010",
+      "duration": 220,
+      "fields": {
+        "artist": "Taylor Swift"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 4.4
+    },
+    {
+      "id": "7f392e8d-f686-4168-a1ec-6b6f55059882",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ic8j13piAhQ",
+      "answer": "Cruel Summer",
+      "hint": "Pop, années 2010",
+      "duration": 179,
+      "fields": {
+        "artist": "Taylor Swift"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 6.2
+    },
+    {
+      "id": "32923c2e-e7a9-495b-ab9a-e4b8801b3904",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ko70cExuzZM",
+      "answer": "The Fate of Ophelia",
+      "hint": "Pop, années 2020",
+      "duration": 238,
+      "fields": {
+        "artist": "Taylor Swift"
+      },
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": -0.1
+    },
+    {
+      "id": "ff7f3822-ab1a-48a6-8383-d2c7f3f6a2df",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Oe9VB8t3m2w",
+      "answer": "It's All Coming Back to Me Now",
+      "aliases": [
+        "It's All Coming Back"
+      ],
+      "hint": "Ballade pop, années 90",
+      "duration": 365,
+      "fields": {
+        "artist": "Céline Dion"
+      },
+      "tags": [
+        "Années 90",
+        "Pop"
+      ],
+      "loudness": 0.2
+    },
+    {
+      "id": "b1d6ec93-2c57-4d13-a201-40c7f9ffccdc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Y8HOfcYWZoo",
+      "answer": "The Power of Love",
+      "aliases": [
+        "Power of Love"
+      ],
+      "hint": "Ballade pop, années 90",
+      "duration": 288,
+      "fields": {
+        "artist": "Céline Dion"
+      },
+      "tags": [
+        "Années 90",
+        "Pop"
+      ],
+      "loudness": 2.8
+    },
+    {
+      "id": "8f506a92-75a7-4507-8742-43101398a28f",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NJsa6-y4sDs",
+      "answer": "I'm Alive",
+      "hint": "Pop, années 2000",
+      "duration": 210,
+      "fields": {
+        "artist": "Céline Dion"
+      },
+      "tags": [
+        "Années 2000",
+        "Pop"
+      ],
+      "loudness": 4.4
+    },
+    {
+      "id": "e511f86f-168c-482f-a2d1-eb0448d82ad3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CJCdu352v-Y",
+      "answer": "Easy on Me",
+      "hint": "Ballade pop, années 2020",
+      "duration": 225,
+      "fields": {
+        "artist": "Adele"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": 4.6
+    },
+    {
+      "id": "0600160a-e8eb-4097-85c7-cd89206f8b8a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LXuSOkf2M3c",
+      "answer": "Abracadabra",
+      "hint": "Pop, années 2020",
+      "duration": 224,
+      "fields": {
+        "artist": "Lady Gaga"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "79b67d85-b926-4825-8dc2-32b4e9e45b56",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2Abk1jAONjw",
+      "answer": "Just Dance",
+      "hint": "Pop, années 2000",
+      "duration": 247,
+      "fields": {
+        "artist": "Lady Gaga"
+      },
+      "tags": [
+        "Années 2000",
+        "Pop"
+      ],
+      "loudness": 5.6
+    },
+    {
+      "id": "fe521052-4413-4408-bd7a-91e0c648bb58",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0KSOMA3QBU0",
+      "answer": "Dark Horse",
+      "hint": "Pop, années 2010",
+      "duration": 225,
+      "fields": {
+        "artist": "Katy Perry"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": -1.2
+    },
+    {
+      "id": "ad6f5e67-8524-4660-9e8a-73eaed95966b",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yd8jh9QYfEs",
+      "answer": "Don't Stop the Music",
+      "hint": "Pop, années 2000",
+      "duration": 233,
+      "fields": {
+        "artist": "Rihanna"
+      },
+      "tags": [
+        "Années 2000",
+        "Pop"
+      ],
+      "loudness": -3.2
+    },
+    {
+      "id": "eb825293-ffb5-4373-a672-fb33ea40e315",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lp-EO5I60KA",
+      "answer": "Thinking Out Loud",
+      "hint": "Ballade pop, années 2010",
+      "duration": 289,
+      "fields": {
+        "artist": "Ed Sheeran"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 4.4
+    },
+    {
+      "id": "9b070279-5e17-4e7d-a995-a522dc278320",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+      "answer": "Perfect",
+      "hint": "Ballade pop, années 2010",
+      "duration": 282,
+      "fields": {
+        "artist": "Ed Sheeran"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 5.9
+    },
+    {
+      "id": "59fbc520-adcb-449d-9609-304c85738148",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LjhCEhWiKXk",
+      "answer": "Just the Way You Are",
+      "hint": "Pop, années 2010",
+      "duration": 237,
+      "fields": {
+        "artist": "Bruno Mars"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 5.3
+    },
+    {
+      "id": "d1ae9796-a899-4804-b521-c44fb05decdb",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5OeR5XBEahU",
+      "answer": "thank u, next",
+      "aliases": [
+        "Thank You, Next"
+      ],
+      "hint": "Pop, années 2010",
+      "duration": 208,
+      "fields": {
+        "artist": "Ariana Grande"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 5.3
+    },
+    {
+      "id": "2d8b5442-7a02-4669-a6c0-ffe8b34dfc65",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Oa_RSwwpPaA",
+      "answer": "Beautiful Things",
+      "hint": "Pop, années 2020",
+      "duration": 193,
+      "fields": {
+        "artist": "Benson Boone"
+      },
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": 4.8
+    },
+    {
+      "id": "45078a4a-81f6-4499-868c-8bf90cb43547",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=u2ah9tWTkmk",
+      "answer": "Ordinary",
+      "hint": "Pop, années 2020",
+      "duration": 187,
+      "fields": {
+        "artist": "Alex Warren"
+      },
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": 5.4
+    },
+    {
+      "id": "85d006a1-2bcc-4040-a8df-9381408048ba",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kTJczUoc26U",
+      "answer": "Stay",
+      "hint": "Pop, années 2020",
+      "duration": 158,
+      "fields": {
+        "artist": "The Kid LAROI, Justin Bieber"
+      },
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": 5.2
+    },
+    {
+      "id": "b95869eb-4351-4745-93e4-568da4a54876",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=u6lihZAcy4s",
+      "answer": "Save Your Tears",
+      "hint": "Pop, années 2020",
+      "duration": 217,
+      "fields": {
+        "artist": "The Weeknd"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": -0.9
+    },
+    {
+      "id": "a70cae72-2d03-49ad-af77-10cf85ecfef1",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rqCva6XlDck",
+      "answer": "Dance Monkey",
+      "hint": "Pop, années 2010",
+      "duration": 209,
+      "fields": {
+        "artist": "Tones and I"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 4.6
+    },
+    {
+      "id": "5d092a3a-b3bb-442e-8348-0f2f12535581",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zABLecsR5UE",
+      "answer": "Someone You Loved",
+      "hint": "Ballade pop, années 2010",
+      "duration": 185,
+      "fields": {
+        "artist": "Lewis Capaldi"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 5.5
+    },
+    {
+      "id": "f37f115d-b70b-4d77-b4ee-2f93a081f556",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=J1b22l1kFKY",
+      "answer": "Cheap Thrills",
+      "hint": "Pop, années 2010",
+      "duration": 213,
+      "fields": {
+        "artist": "Sia"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 4.8
+    },
+    {
+      "id": "482980c4-5725-4231-9943-f08c9918901a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nfs8NYg7yQM",
+      "answer": "Attention",
+      "hint": "Funk pop, années 2010",
+      "duration": 232,
+      "fields": {
+        "artist": "Charlie Puth"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 6.7
+    },
+    {
+      "id": "69fc15f4-a1a6-4da7-9fa0-15e7786da343",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7PCkvCPvDXk",
+      "answer": "All About That Bass",
+      "hint": "Pop, années 2010",
+      "duration": 190,
+      "fields": {
+        "artist": "Meghan Trainor"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 3.8
+    },
+    {
+      "id": "fe9161b7-1991-4d36-b044-2eb892e2d840",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nlcIKh6sBtc",
+      "answer": "Royals",
+      "hint": "Pop, années 2010",
+      "duration": 200,
+      "fields": {
+        "artist": "Lorde"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": -9.2
+    },
+    {
+      "id": "6de05522-8651-41b9-b88d-2e1a228285fe",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QJO3ROT-A4E",
+      "answer": "What Makes You Beautiful",
+      "hint": "Boys band, années 2010",
+      "duration": 206,
+      "fields": {
+        "artist": "One Direction"
+      },
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 7.4
+    },
+    {
+      "id": "4f42505b-4055-4eb4-bb1a-1b1032ef0356",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oofSnsGkops",
+      "answer": "You're Beautiful",
+      "hint": "Ballade pop, années 2000",
+      "duration": 202,
+      "fields": {
+        "artist": "James Blunt"
+      },
+      "tags": [
+        "Années 2000",
+        "Pop"
+      ],
+      "loudness": 3.8
+    },
+    {
+      "id": "22cd1f5f-42a8-4298-a9ac-c8f447d7ca32",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4fndeDfaWCg",
+      "answer": "I Want It That Way",
+      "hint": "Boys band, années 90",
+      "duration": 219,
+      "fields": {
+        "artist": "Backstreet Boys"
+      },
+      "tags": [
+        "Années 90",
+        "Pop"
+      ],
+      "loudness": 2.5
+    },
+    {
+      "id": "df25d5b4-fd4d-4e99-8889-08c339c9af3c",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0CGVgAYJyjk",
+      "answer": "Grace Kelly",
+      "hint": "Pop, années 2000",
+      "duration": 195,
+      "fields": {
+        "artist": "Mika"
+      },
+      "tags": [
+        "Années 2000",
+        "Pop"
+      ],
+      "loudness": -9.2
+    },
+    {
+      "id": "f5793363-6400-4503-b8d5-941846a5ae05",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RyABPvnYdFc",
+      "answer": "PARADISE (Kill the Silence)",
+      "aliases": [
+        "Paradise",
+        "Kill the Silence"
+      ],
+      "hint": "Metalcore japonais, années 2020",
+      "duration": 322,
+      "fields": {
+        "artist": "coldrain"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 7.3
+    },
+    {
+      "id": "39562344-a932-40a7-9a83-817664cfbf5e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Hh9yZWeTmVM",
+      "answer": "The Beginning",
+      "hint": "Rock japonais, années 2010",
+      "duration": 314,
+      "fields": {
+        "artist": "ONE OK ROCK"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7
+    },
+    {
+      "id": "2e6e1837-c20d-4d04-973a-7e7c5fcd1da5",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qs4Q4cQxyU4",
+      "answer": "Wherever You Are",
+      "hint": "Ballade rock japonaise, années 2010",
+      "duration": 296,
+      "fields": {
+        "artist": "ONE OK ROCK"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "e8d91832-df8e-4040-8ef8-b2740693bdbc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UjZqcDYbvAE",
+      "answer": "Mighty Long Fall",
+      "hint": "Rock japonais, années 2010",
+      "duration": 245,
+      "fields": {
+        "artist": "ONE OK ROCK"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.5
+    },
+    {
+      "id": "850a1cd1-c58a-4f62-8f9a-1628da09d9bc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6YZlFdTIdzM",
+      "answer": "Clock Strikes",
+      "hint": "Rock japonais, années 2010",
+      "duration": 239,
+      "fields": {
+        "artist": "ONE OK ROCK"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.2
+    },
+    {
+      "id": "9dc9e402-cf09-4bcb-9203-4975b835eaad",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WIKqgE4BwAY",
+      "answer": "Gimme Chocolate!!",
+      "aliases": [
+        "Gimme Choco",
+        "Gimme Chocolate"
+      ],
+      "hint": "Metal japonais, années 2010",
+      "duration": 243,
+      "fields": {
+        "artist": "BABYMETAL"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 8.1
+    },
+    {
+      "id": "df559496-964e-4954-812f-e0e6a2043025",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=EDnIEWyVIlE",
+      "answer": "RATATATA",
+      "hint": "Metal japonais et allemand, années 2020",
+      "duration": 222,
+      "fields": {
+        "artist": "BABYMETAL, Electric Callboy"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "8ba1a653-dd7c-4c78-b233-054128cfe998",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cK3NMZAUKGw",
+      "answer": "Megitsune",
+      "aliases": [
+        "メギツネ"
+      ],
+      "hint": "Metal japonais, années 2010",
+      "duration": 250,
+      "fields": {
+        "artist": "BABYMETAL"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 9.8
+    },
+    {
+      "id": "37a102a7-8d4a-41a6-be2b-06512273241d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vyUMYYc8lxU",
+      "answer": "KiLLiNG ME",
+      "hint": "Rock japonais, années 2010",
+      "duration": 189,
+      "fields": {
+        "artist": "SiM"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 8.3
+    },
+    {
+      "id": "cb6ba35b-ad5e-4186-9196-697dbccce8f2",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DPd25u3QbkY",
+      "answer": "Fukagyaku Replace",
+      "aliases": [
+        "不可逆リプレイス"
+      ],
+      "hint": "Rock japonais, années 2010",
+      "duration": 242,
+      "fields": {
+        "artist": "MY FIRST STORY"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "0ea2ff37-0384-42b8-994f-64e412c84f9a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1QEKNvw4DPU",
+      "answer": "FLY AGAIN",
+      "hint": "Rock japonais, années 2010",
+      "duration": 267,
+      "fields": {
+        "artist": "MAN WITH A MISSION"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.5
+    },
+    {
+      "id": "49dc1d9e-281f-4318-87c7-8d8705a906ae",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WmM-KTcG3QY",
+      "answer": "HONEY",
+      "hint": "Rock japonais, années 90",
+      "duration": 241,
+      "fields": {
+        "artist": "L'Arc~en~Ciel"
+      },
+      "tags": [
+        "Années 90",
+        "Japonaise"
+      ],
+      "loudness": 7.4
+    },
+    {
+      "id": "877cf1eb-562d-45d8-9a33-1acd976ccac7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=by4SYYWlhEs",
+      "answer": "Yoru ni Kakeru",
+      "aliases": [
+        "Racing into the Night",
+        "夜に駆ける"
+      ],
+      "hint": "Pop japonaise, années 2010",
+      "duration": 261,
+      "fields": {
+        "artist": "YOASOBI"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "153afaf9-00e6-4bc8-ad14-7443cf146f36",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Y4nEEZwckuU",
+      "answer": "Gunjou",
+      "aliases": [
+        "Gunjo",
+        "Blue",
+        "群青"
+      ],
+      "hint": "Pop japonaise, années 2020",
+      "duration": 262,
+      "fields": {
+        "artist": "YOASOBI"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 7.8
+    },
+    {
+      "id": "c6a6f627-f053-4d77-a4d0-2ff11e04789e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Qp3b-RXtz4w",
+      "answer": "Usseewa",
+      "aliases": [
+        "Ussewa",
+        "Usseewa",
+        "うっせぇわ"
+      ],
+      "hint": "Pop japonaise, années 2020",
+      "duration": 203,
+      "fields": {
+        "artist": "Ado"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 8.9
+    },
+    {
+      "id": "88e4cbe9-e639-46cb-b1cf-6f3747fd13e7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YnSW8ian29w",
+      "answer": "Odo",
+      "aliases": [
+        "Odou",
+        "Dance",
+        "踊"
+      ],
+      "hint": "Pop japonaise, années 2020",
+      "duration": 209,
+      "fields": {
+        "artist": "Ado"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 10
+    },
+    {
+      "id": "657e42aa-453d-4aba-be67-e836bf9e948d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SX_ViT4Ra7k",
+      "answer": "Lemon",
+      "hint": "Ballade japonaise, années 2010",
+      "duration": 274,
+      "fields": {
+        "artist": "Kenshi Yonezu"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "364e2c32-7083-4881-9072-03d9754c833d",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Dx_fKPBPYUI",
+      "answer": "LOSER",
+      "hint": "Pop japonaise, années 2010",
+      "duration": 242,
+      "fields": {
+        "artist": "Kenshi Yonezu"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 3.6
+    },
+    {
+      "id": "c71d257f-09f6-4d5b-a074-20b32d28a340",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-tKVN2mAKRI",
+      "answer": "Uchiage Hanabi",
+      "aliases": [
+        "Fireworks",
+        "打上花火"
+      ],
+      "hint": "Pop japonaise, années 2010",
+      "duration": 293,
+      "fields": {
+        "artist": "DAOKO, Kenshi Yonezu"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 5.6
+    },
+    {
+      "id": "f4929655-77f3-4239-8311-c1f06f01dbfc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TQ8WlA2GXbk",
+      "answer": "Pretender",
+      "hint": "Pop rock japonais, années 2010",
+      "duration": 336,
+      "fields": {
+        "artist": "Official HIGE DANdism"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 6.5
+    },
+    {
+      "id": "bab9ccd7-b97f-47fc-8f1c-a6ed77e3d395",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ony539T074w",
+      "answer": "Hakujitsu",
+      "aliases": [
+        "白日"
+      ],
+      "hint": "Pop rock japonais, années 2010",
+      "duration": 280,
+      "fields": {
+        "artist": "King Gnu"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 8.5
+    },
+    {
+      "id": "d6587200-5a91-454f-b911-d0c312c5d9cb",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UM9XNpgrqVk",
+      "answer": "Kaiju no Hanauta",
+      "aliases": [
+        "怪獣の花唄"
+      ],
+      "hint": "Rock japonais, années 2020",
+      "duration": 233,
+      "fields": {
+        "artist": "Vaundy"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 7.7
+    },
+    {
+      "id": "d31c1dcd-6de2-45e8-a2f8-e23248f090e7",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7HgJIAUtICU",
+      "answer": "Odoriko",
+      "aliases": [
+        "踊り子"
+      ],
+      "hint": "Pop japonaise, années 2020",
+      "duration": 245,
+      "fields": {
+        "artist": "Vaundy"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 5
+    },
+    {
+      "id": "afe2f6df-4fe1-45f5-9dc4-f07659d0fa87",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dawrQnvwMTY",
+      "answer": "Shinunoga E-Wa",
+      "aliases": [
+        "Shinu no ga E-Wa",
+        "Shinunoga E Wa",
+        "死ぬのがいいわ"
+      ],
+      "hint": "Pop japonaise, années 2020",
+      "duration": 191,
+      "fields": {
+        "artist": "Fujii Kaze"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 5.3
+    },
+    {
+      "id": "2d1a4a21-b708-47cb-b896-1591afc3c066",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l446hUqQ7GY",
+      "answer": "OTONABLUE",
+      "aliases": [
+        "Otona Blue",
+        "オトナブルー"
+      ],
+      "hint": "Pop japonaise, années 2020",
+      "duration": 190,
+      "fields": {
+        "artist": "ATARASHII GAKKO!"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 5.5
+    },
+    {
+      "id": "c5734fc7-80e1-4787-97de-2088bb9f570a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kagoEGKHZvU",
+      "answer": "NIGHT DANCER",
+      "aliases": [
+        "Night Dancer"
+      ],
+      "hint": "Pop japonaise, années 2020",
+      "duration": 211,
+      "fields": {
+        "artist": "imase"
+      },
+      "tags": [
+        "Années 2020",
+        "Japonaise"
+      ],
+      "loudness": 4
+    },
+    {
+      "id": "3fcfb25e-467a-470c-be88-7bf1fde4eb29",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=m34DPnRUfMU",
+      "answer": "Ao to Natsu",
+      "aliases": [
+        "Blue and Summer",
+        "青と夏"
+      ],
+      "hint": "Pop rock japonais, années 2010",
+      "duration": 313,
+      "fields": {
+        "artist": "Mrs. GREEN APPLE"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 6.9
+    },
+    {
+      "id": "fdd64009-a8db-4675-89e0-7ac0192bed83",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GJI4Gv7NbmE",
+      "answer": "Byoushin wo Kamu",
+      "aliases": [
+        "Byoushinwo Kamu",
+        "Biting the Second Hand",
+        "秒針を噛む"
+      ],
+      "hint": "Pop japonaise, années 2010",
+      "duration": 272,
+      "fields": {
+        "artist": "ZUTOMAYO"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.3
+    },
+    {
+      "id": "2f4185e1-fd79-4cc8-bd6d-4a14a9de41ae",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-VKIqrvVOpo",
+      "answer": "Tada Kimi ni Hare",
+      "aliases": [
+        "Cloudless",
+        "Tada Kimi ni Hare Cloudless"
+      ],
+      "hint": "Pop rock japonais, années 2010",
+      "duration": 200,
+      "fields": {
+        "artist": "Yorushika"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 6.5
+    },
+    {
+      "id": "179820ed-71a8-49bf-936c-074c229b99cf",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jJzw1h5CR-I",
+      "answer": "Dramaturgy",
+      "aliases": [
+        "ドラマツルギー"
+      ],
+      "hint": "Pop rock japonais, années 2010",
+      "duration": 246,
+      "fields": {
+        "artist": "Eve"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 8.9
+    },
+    {
+      "id": "559448fb-fc03-418b-9766-7a10e66976c0",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0xSiBpUdW4E",
+      "answer": "Marigold",
+      "aliases": [
+        "マリーゴールド"
+      ],
+      "hint": "Pop japonaise, années 2010",
+      "duration": 322,
+      "fields": {
+        "artist": "Aimyon"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "e9f2fc1f-7e75-4ceb-afd6-3bd7d8e5d742",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KbiSxunJatM",
+      "answer": "Polyrhythm",
+      "aliases": [
+        "ポリリズム"
+      ],
+      "hint": "Pop japonaise, années 2000",
+      "duration": 258,
+      "fields": {
+        "artist": "Perfume"
+      },
+      "tags": [
+        "Années 2000",
+        "Japonaise"
+      ],
+      "loudness": 3.8
+    },
+    {
+      "id": "2833a663-20f5-46dd-8e09-22398223af05",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=o1sUaVJUeB0",
+      "answer": "First Love",
+      "hint": "Ballade japonaise, années 90",
+      "duration": 258,
+      "fields": {
+        "artist": "Hikaru Utada"
+      },
+      "tags": [
+        "Années 90",
+        "Japonaise"
+      ],
+      "loudness": -11.1
+    },
+    {
+      "id": "8a229a6f-c8de-4d90-bf6b-e1c8e0dd02f3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4r454dad7tc",
+      "answer": "Non, je ne regrette rien",
+      "aliases": [
+        "Je ne regrette rien",
+        "Non rien de rien"
+      ],
+      "hint": "Chanson française, années 60",
+      "duration": 142,
+      "fields": {
+        "artist": "Édith Piaf"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980",
+        "Chanson française"
+      ],
+      "loudness": 3.6
+    },
+    {
+      "id": "697f64d1-18be-4c13-9598-f607eb1ceb68",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YYhppd4a1Yc",
+      "answer": "World Is Mine",
+      "aliases": [
+        "ワールドイズマイン"
+      ],
+      "hint": "Vocaloid, années 2000",
+      "duration": 253,
+      "fields": {
+        "artist": "Hatsune Miku"
+      },
+      "still": true,
+      "tags": [
+        "Années 2000",
+        "Japonaise"
+      ],
+      "loudness": 3.7
+    },
+    {
+      "id": "10ebe6f1-0ce9-4bde-8d77-9c32d9e24631",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T_lC2O1oIew",
+      "answer": "Plastic Love",
+      "aliases": [
+        "プラスティック・ラブ"
+      ],
+      "hint": "City pop, années 80",
+      "duration": 309,
+      "fields": {
+        "artist": "Mariya Takeuchi"
+      },
+      "tags": [
+        "Années 80",
+        "Japonaise"
+      ],
+      "loudness": 5
+    },
+    {
+      "id": "320b0274-3fe9-4bcd-ac24-0e7eb859b723",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lags8E4hvow",
+      "answer": "Mayonaka no Door (Stay with Me)",
+      "aliases": [
+        "Mayonaka no Door",
+        "Stay with Me",
+        "真夜中のドア"
+      ],
+      "hint": "City pop, années 70",
+      "duration": 276,
+      "fields": {
+        "artist": "Miki Matsubara"
+      },
+      "tags": [
+        "Avant 1980",
+        "Japonaise"
+      ],
+      "loudness": 5.7
+    },
+    {
+      "id": "948ec0ac-bbca-4496-9e5e-6d4c32dd4701",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hHehItEdNwc",
+      "answer": "Libertine",
+      "hint": "Pop française, années 80",
+      "duration": 272,
+      "fields": {
+        "artist": "Mylène Farmer"
+      },
+      "still": true,
+      "tags": [
+        "Années 80",
+        "Chanson française"
+      ],
+      "loudness": 3.3
+    },
+    {
+      "id": "084132e8-e831-46b9-97e9-75cce789bea9",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OknmyT__mvY",
+      "answer": "Les Lacs du Connemara",
+      "aliases": [
+        "Le Lac du Connemara",
+        "Lacs du Connemara",
+        "Connemara"
+      ],
+      "hint": "Variété française, années 80",
+      "duration": 361,
+      "fields": {
+        "artist": "Michel Sardou"
+      },
+      "still": true,
+      "tags": [
+        "Années 80",
+        "Chanson française"
+      ],
+      "loudness": 3.5
+    },
+    {
+      "id": "88544d0d-0a10-4728-91b9-d13b995d2d42",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RANuU1yv-pM",
+      "answer": "Laissez-moi danser",
+      "aliases": [
+        "Monday Tuesday",
+        "Laissez-moi danser (Monday, Tuesday)"
+      ],
+      "hint": "Disco française, années 70",
+      "duration": 226,
+      "fields": {
+        "artist": "Dalida"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980",
+        "Chanson française"
+      ],
+      "loudness": 7.1
+    },
+    {
+      "id": "ec91b289-cf56-460c-9ae9-beccf66401d3",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ll5uAeEanjY",
+      "answer": "Melodrama",
+      "hint": "Pop en duo, années 2020",
+      "duration": 176,
+      "fields": {
+        "artist": "Disiz, Theodora"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020",
+        "Chanson française"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "50041a55-c0e8-49f4-8dcc-bfedaeb048fc",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=D557gnClcwc",
+      "answer": "Beggin'",
+      "aliases": [
+        "Begging"
+      ],
+      "hint": "Rock italien, années 2010",
+      "duration": 211,
+      "fields": {
+        "artist": "Måneskin"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Rock"
+      ],
+      "loudness": 5.8
+    },
+    {
+      "id": "36497c67-f7f3-4d6d-a52d-4770fbc01f62",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uaIGhSfcKXo",
+      "answer": "Master of Puppets",
+      "hint": "Metal, années 80",
+      "duration": 515,
+      "fields": {
+        "artist": "Metallica"
+      },
+      "still": true,
+      "tags": [
+        "Années 80",
+        "Rock"
+      ],
+      "loudness": 2.9
+    },
+    {
+      "id": "d88dbba3-621a-4d51-bd0f-1cfc85a43b07",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=mRFHAvdwXXs",
+      "answer": "Wrecking Ball",
+      "hint": "Pop, années 2010",
+      "duration": 224,
+      "fields": {
+        "artist": "Miley Cyrus"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 4.3
+    },
+    {
+      "id": "d6a05114-21ae-43f7-96f6-3c54680d971a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zAgVtzhjfCA",
+      "answer": "Please Please Please",
+      "hint": "Pop, années 2020",
+      "duration": 186,
+      "fields": {
+        "artist": "Sabrina Carpenter"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": 6.4
+    },
+    {
+      "id": "f2700000-304c-4609-807f-53a47c1de9c6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MdTN0k1i14E",
+      "answer": "Montero (Call Me by Your Name)",
+      "aliases": [
+        "Montero",
+        "Call Me by Your Name"
+      ],
+      "hint": "Pop, années 2020",
+      "duration": 138,
+      "fields": {
+        "artist": "Lil Nas X"
+      },
+      "still": true,
+      "tags": [
+        "Années 2020",
+        "Pop"
+      ],
+      "loudness": 4.5
+    },
+    {
+      "id": "0c8df935-ed02-467d-be1f-ffa1b1579256",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GhH4rTap48M",
+      "answer": "Sugar",
+      "hint": "Pop, années 2010",
+      "duration": 235,
+      "fields": {
+        "artist": "Maroon 5"
+      },
+      "still": true,
+      "tags": [
+        "Années 2010",
+        "Pop"
+      ],
+      "loudness": 5
+    },
+    {
+      "id": "6f5e9069-646d-46c4-8ca9-b1379983e2c6",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YP3W-E0OamU",
+      "answer": "Black or White",
+      "hint": "Pop, années 90",
+      "duration": 199,
+      "fields": {
+        "artist": "Michael Jackson"
+      },
+      "still": true,
+      "tags": [
+        "Années 90",
+        "Pop"
+      ],
+      "loudness": 5.9
+    },
+    {
+      "id": "c65f2f49-5037-4173-8027-f02c491fa8aa",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OTRGMcEMRAo",
+      "answer": "Gone",
+      "hint": "Metalcore japonais, années 2010",
+      "duration": 265,
+      "fields": {
+        "artist": "coldrain"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": -8
+    },
+    {
+      "id": "72c7e7c3-ba19-4319-971c-331cd8fb69c8",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kZbALa9CVgA",
+      "answer": "The Revelation",
+      "aliases": [
+        "Revelation"
+      ],
+      "hint": "Metalcore japonais, années 2010",
+      "duration": 286,
+      "fields": {
+        "artist": "coldrain"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.9
+    },
+    {
+      "id": "4a071801-f1f9-446e-a33b-5e748c7a503a",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=shs0rAiwsGQ",
+      "answer": "Senbonzakura",
+      "aliases": [
+        "Senbon Zakura",
+        "千本桜",
+        "Thousand Cherry Blossoms"
+      ],
+      "hint": "Vocaloid, années 2010",
+      "duration": 244,
+      "fields": {
+        "artist": "Hatsune Miku"
+      },
+      "tags": [
+        "Années 2010",
+        "Japonaise"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "ac95b125-fd48-495e-b41e-1681437546c8",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TpHFFW_ne-E",
+      "answer": "Emmenez-moi",
+      "hint": "Chanson française, années 60",
+      "duration": 214,
+      "fields": {
+        "artist": "Charles Aznavour"
+      },
+      "still": true,
+      "tags": [
+        "Avant 1980",
+        "Chanson française"
+      ],
+      "loudness": 5.4
+    },
+    {
+      "id": "949b244d-8f30-4f6b-96cf-462deafb8c6e",
+      "category": "chansons",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Yvvv17czHM4",
+      "answer": "Final Destination",
+      "hint": "Metalcore japonais, années 2000",
+      "duration": 222,
+      "fields": {
+        "artist": "coldrain"
+      },
+      "tags": [
+        "Années 2000",
+        "Japonaise"
+      ],
+      "loudness": 8.9
     }
   ],
   "series": [
