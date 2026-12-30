@@ -78,12 +78,13 @@
 /* Lecture refusée par le navigateur : un geste du joueur la débloque */
 .playButton {
   position: absolute;
-  top: 50%;
+  /* Sur le cadran, sans en déborder (Game.module.scss) */
+  top: calc(50% + var(--stage-shift, 0rem));
   left: 50%;
   display: grid;
   place-items: center;
-  width: 7rem;
-  height: 7rem;
+  width: min(7rem, var(--dial-size, 7rem));
+  aspect-ratio: 1;
   border: 0;
   border-radius: 50%;
   background: var(--accent-primary);

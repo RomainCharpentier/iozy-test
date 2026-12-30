@@ -313,9 +313,11 @@
   }
 
   .gameInterfaceMedia {
-    --dial-size: 46cqh;
-    /* Le thème passe sous l'étiquette et la barre du salon */
-    --stage-shift: 0.8rem;
+    /* Le thème passe sous l'étiquette et la barre du salon (3,5 rem) : 7,3 rem pris au cadran
+       par la barre, le thème, l'indice et leurs marges, l'ensemble descendu d'autant */
+    --dial-size: min(46cqh, 100cqh - 7.3rem);
+    --stage-shift: 1.7rem;
+    --stage-edge-top: 3.6rem;
     --stage-label-gap: 0.4rem;
     width: 100%;
     border-radius: 1.2rem;

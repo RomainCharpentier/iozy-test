@@ -28,7 +28,7 @@
 .slotAbove.slotEdge {
   top: 0;
   bottom: auto;
-  padding-top: var(--spacing-md);
+  padding-top: var(--stage-edge-top, var(--spacing-md));
   padding-bottom: var(--spacing-xl);
   background: linear-gradient(180deg, var(--color-bg-overlay) 45%, transparent);
 }
