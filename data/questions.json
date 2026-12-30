@@ -7762,15 +7762,15 @@
       "id": "b2ffd676-c400-4df2-b607-514d8c5d5666",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=y9cFHVUHmjc",
+      "mediaUrl": "https://www.youtube.com/watch?v=gR2LdbagFW4",
       "answer": "24 heures chrono",
       "hint": "Jack Bauer",
       "aliases": [
         "24"
       ],
-      "duration": 288,
+      "duration": 279,
       "still": true,
-      "loudness": -7.5,
+      "loudness": -0.7,
       "tags": [
         "Années 2000"
       ]
@@ -7863,15 +7863,15 @@
       "id": "f7593169-26e8-471b-bb19-ee42293cd7b1",
       "category": "series",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=cva8jmY3IXk",
+      "mediaUrl": "https://www.youtube.com/watch?v=frWH6ZCJtyM",
       "answer": "Six Feet Under",
       "hint": "Pompes funèbres",
-      "duration": 91,
-      "still": true,
-      "loudness": 4.9,
+      "duration": 94,
+      "loudness": -6.3,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "endTime": 87
     },
     {
       "id": "65578f8f-4f2d-40ff-85d0-39eeccfccdf7",
@@ -9708,14 +9708,14 @@
       "id": "6c04c704-34d1-4036-8ce8-aae2c8de869e",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=eNvD-D6Gw6c",
+      "mediaUrl": "https://www.youtube.com/watch?v=7EuTPTVpuNI",
       "answer": "Puella Magi Madoka Magica",
       "hint": "Contrat de magical girl",
       "aliases": [
         "Madoka Magica"
       ],
-      "duration": 273,
-      "loudness": 5.4,
+      "duration": 267,
+      "loudness": 2.8,
       "tags": [
         "Années 2010"
       ]
@@ -16748,14 +16748,14 @@
       "id": "2ebd5442-0272-4222-96b8-f90bf55899a4",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=OAousczRk0s",
+      "mediaUrl": "https://www.youtube.com/watch?v=ilz3UpuHExw",
       "answer": "Kenshin le vagabond",
       "hint": "Épée à lame inversée",
       "aliases": [
         "Rurouni Kenshin",
         "Kenshin"
       ],
-      "duration": 271,
+      "duration": 95,
       "fields": {
         "type": "Ending",
         "song": "HEART OF SWORD",
@@ -16764,8 +16764,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 6.4,
-      "still": true
+      "loudness": 5.8
     },
     {
       "id": "a6994e61-a13d-4399-9a70-686f8e5c115f",
@@ -19215,18 +19214,18 @@
       "id": "0d3696f0-29ad-4995-ae42-b8fd460b2324",
       "category": "films",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=KwVbcjJYctM",
+      "mediaUrl": "https://www.youtube.com/watch?v=1yu-83mWkIU",
       "answer": "Matrix",
       "hint": "Pilule rouge ou bleue",
       "aliases": [
         "The Matrix"
       ],
-      "duration": 243,
+      "duration": 241,
       "still": true,
       "tags": [
         "Années 90"
       ],
-      "loudness": 3.6
+      "loudness": 1.4
     },
     {
       "id": "9f7bb1d6-f902-4a12-a01b-72aea9e1ef83",
@@ -19721,15 +19720,15 @@
       "id": "da48b97b-271f-41e3-becc-9518a10bc4ac",
       "category": "films",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=w6EjJBelBV0",
+      "mediaUrl": "https://www.youtube.com/watch?v=KF_sKUbOiJg",
       "answer": "Titanic",
       "hint": "James Cameron",
-      "duration": 239,
+      "duration": 243,
       "still": true,
       "tags": [
         "Années 90"
       ],
-      "loudness": -0.8
+      "loudness": -8.3
     },
     {
       "id": "28c3d829-332a-49e6-ab26-54ecbf33d7f1",
@@ -21341,15 +21340,15 @@
       "id": "74197b2c-03c6-470f-90d8-62e32322d7b8",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=wMdxqyAjFNw",
+      "mediaUrl": "https://www.youtube.com/watch?v=7xkM8mWC4Kk",
       "answer": "Hollow Knight",
       "hint": "Royaume d'insectes en ruine",
-      "duration": 181,
+      "duration": 167,
       "still": true,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 1.1
+      "loudness": 1
     },
     {
       "id": "29b1dbb2-5313-475c-b14c-7c7add0adde3",
@@ -22307,7 +22306,7 @@
       "id": "21418884-73db-4b17-8246-40be579e807a",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=vumJiWdxQSs",
+      "mediaUrl": "https://www.youtube.com/watch?v=U_Mm4Tia9zI",
       "answer": "Zelda : Breath of the Wild",
       "aliases": [
         "Breath of the Wild",
@@ -22317,11 +22316,12 @@
         "BOTW"
       ],
       "hint": "Un héros se réveille après cent ans",
-      "duration": 230,
+      "duration": 122,
       "tags": [
         "Années 2010"
       ],
-      "loudness": -4.1
+      "loudness": 3.5,
+      "still": true
     },
     {
       "id": "e51bd2a2-34c9-49ad-9c6c-2099f88e30df",
@@ -22601,7 +22601,7 @@
       "id": "c053d51f-7712-4b3c-8ba8-3054048cd085",
       "category": "animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=5mJUmxEUkm0",
+      "mediaUrl": "https://www.youtube.com/watch?v=iTPNaUsjksM",
       "answer": "Ghost in the Shell",
       "hint": "Mamoru Oshii, 1995",
       "aliases": [
@@ -22612,7 +22612,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 9.8
+      "loudness": -1.7
     },
     {
       "id": "03c1f8b2-d103-4729-8132-2f2a4d69827b",
@@ -23534,10 +23534,10 @@
       "id": "fe997084-c4b9-4068-8404-e98e76ba00c4",
       "category": "disney",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=MZXXdPO71VA",
+      "mediaUrl": "https://www.youtube.com/watch?v=4u66ofTlnuU",
       "answer": "Pocahontas",
       "hint": "L'air du vent",
-      "duration": 256,
+      "duration": 214,
       "fields": {
         "song": "L'air du vent"
       },
@@ -23545,7 +23545,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 4.6
+      "loudness": 0.2
     },
     {
       "id": "f1e81601-23c9-492a-8c87-37dee6eff1c5",
@@ -25176,18 +25176,19 @@
       "id": "cf63c124-48e3-4bfe-83c2-8ca0daf989c4",
       "category": "dessins-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=SAp_QXPNd1A",
+      "mediaUrl": "https://www.youtube.com/watch?v=juQl2UbcD7w",
       "answer": "Olive et Tom",
       "hint": "Football, version Club Dorothée",
       "aliases": [
         "Captain Tsubasa"
       ],
-      "duration": 184,
-      "still": true,
+      "duration": 107,
       "tags": [
         "Années 80"
       ],
-      "loudness": 4.4
+      "loudness": -8.8,
+      "startTime": 15,
+      "endTime": 97
     },
     {
       "id": "08167e01-765b-4055-ab33-ec902257646e",
