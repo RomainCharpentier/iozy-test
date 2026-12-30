@@ -12,7 +12,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Rick Astley"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=kJQP7kiw5Fk",
@@ -25,7 +28,10 @@
       "loudness": 5.7,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Luis Fonsi, Daddy Yankee"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=9bZkp7q19f0",
@@ -41,7 +47,10 @@
         "Années 2010",
         "Pop",
         "K-pop"
-      ]
+      ],
+      "fields": {
+        "artist": "PSY"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
@@ -56,7 +65,10 @@
       "tags": [
         "Avant 1980",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Queen"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=djV11Xbc914",
@@ -71,7 +83,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "a-ha"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=JGwWNGJdvx8",
@@ -85,7 +100,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Ed Sheeran"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=OPf0YbXqDm0",
@@ -98,7 +116,10 @@
       "loudness": 3.5,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Mark Ronson, Bruno Mars"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
@@ -112,7 +133,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Michael Jackson"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=FTQbiNvZqaY",
@@ -127,7 +151,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Toto"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=hTWKbfoikeg",
@@ -141,7 +168,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Nirvana"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=1w7OgIMMRc4",
@@ -155,7 +185,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Guns N' Roses"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=YQHsXMglC9A",
@@ -169,7 +202,10 @@
       "loudness": -3.2,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Adele"
+      }
     },
     {
       "id": "https://www.youtube.com/watch?v=WNIPqafd4As",
@@ -183,7 +219,10 @@
       "tags": [
         "Années 90",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Céline Dion"
+      }
     },
     {
       "id": "1618db93-072a-40ca-9e33-7ce0343c89e9",
@@ -196,7 +235,10 @@
       "loudness": -6.1,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Stromae"
+      }
     },
     {
       "id": "3025d1f7-aa50-46d9-b9a4-c85a9a6cf9c8",
@@ -209,7 +251,10 @@
       "loudness": 2.1,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Daft Punk"
+      }
     },
     {
       "id": "c7912105-875e-4ca1-8186-c0c85262d599",
@@ -223,7 +268,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Michael Jackson"
+      }
     },
     {
       "id": "79c072da-d8fc-4bf3-84b3-fbbf3bcf3f5c",
@@ -237,7 +285,10 @@
       "loudness": 6.2,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "ABBA"
+      }
     },
     {
       "id": "910e46d0-9442-41fd-b56e-4e107fd3c954",
@@ -251,7 +302,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Pharrell Williams"
+      }
     },
     {
       "id": "8f4d30e7-7035-41ff-be1e-6b6f25b7a7c7",
@@ -265,7 +319,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Gotye, Kimbra"
+      }
     },
     {
       "id": "f78f683c-7eac-447f-a5c5-f261ff4427bd",
@@ -279,7 +336,10 @@
       "tags": [
         "Années 90",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Britney Spears"
+      }
     },
     {
       "id": "9f318d58-2982-46bb-8032-a0a15b21f560",
@@ -296,7 +356,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Mika"
+      }
     },
     {
       "id": "2af10f23-1e51-45d4-9cb3-7363a145855a",
@@ -310,7 +373,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Dua Lipa"
+      }
     },
     {
       "id": "b0cbc0a2-ac40-429d-87eb-6e6a31d0488f",
@@ -324,7 +390,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Lady Gaga"
+      }
     },
     {
       "id": "e316907d-19e4-4fe5-890e-38c97d142e50",
@@ -339,7 +408,10 @@
         "Années 2000",
         "Rock",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Coldplay"
+      }
     },
     {
       "id": "712c4f52-6a4d-4241-8251-fd0edad9d02a",
@@ -354,7 +426,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Angèle"
+      }
     },
     {
       "id": "3548c312-8fd7-4dc1-933e-bd51ade2ed5c",
@@ -367,7 +442,10 @@
       "loudness": 1.9,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Stromae"
+      }
     },
     {
       "id": "a0f36809-0902-4a18-9daf-f376fe17fb52",
@@ -381,7 +459,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Whitney Houston"
+      }
     },
     {
       "id": "5c83d039-7400-47e0-ac93-ccfce001059e",
@@ -395,7 +476,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Madonna"
+      }
     },
     {
       "id": "1b1f7537-ebaa-4311-863f-79f1ddd98e91",
@@ -409,7 +493,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Cyndi Lauper"
+      }
     },
     {
       "id": "d7972d0c-45d2-4acb-bc31-e650ee90e7b4",
@@ -423,7 +510,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Eurythmics"
+      }
     },
     {
       "id": "45f77b48-f2bc-4312-a45e-6b7b35cf1ed4",
@@ -436,7 +526,10 @@
       "loudness": 2,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Beyoncé"
+      }
     },
     {
       "id": "973499e2-404e-40fc-86d0-0ceedb0342fb",
@@ -449,7 +542,10 @@
       "loudness": -7.6,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Avicii"
+      }
     },
     {
       "id": "6131c1c8-846f-4e13-a114-c8c7ab87f2a4",
@@ -464,7 +560,10 @@
         "Années 2010",
         "Rock",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Imagine Dragons"
+      }
     },
     {
       "id": "2519625e-86f5-4dc3-ac34-19b5c17a365c",
@@ -478,7 +577,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Billie Eilish"
+      }
     },
     {
       "id": "9f1cddc1-e560-4d50-9af5-23eaa36ebd6a",
@@ -492,7 +594,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Harry Styles"
+      }
     },
     {
       "id": "c427dee9-a1c3-42e0-a747-44ca6f87cd16",
@@ -506,7 +611,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Shakira"
+      }
     },
     {
       "id": "2b5e71bd-006b-4acb-ac52-77ccd83b1793",
@@ -520,7 +628,10 @@
       "tags": [
         "Années 90",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Céline Dion"
+      }
     },
     {
       "id": "d10c82c0-1c50-4ae3-b30d-6d4e3ed4dccf",
@@ -536,7 +647,10 @@
         "Années 90",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Mylène Farmer"
+      }
     },
     {
       "id": "82e0de53-ea84-4974-87f4-fc121e2fc826",
@@ -550,7 +664,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Zaz"
+      }
     },
     {
       "id": "74fd5126-9dda-45e2-905f-8b4d62cc2c6f",
@@ -564,7 +681,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "The Black Eyed Peas"
+      }
     },
     {
       "id": "36b5f65e-ebd2-415d-8319-e1e5a803e6dc",
@@ -577,7 +697,10 @@
       "loudness": 0.2,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "LMFAO"
+      }
     },
     {
       "id": "0aba79c2-8011-4155-98a2-1a21a88f03e3",
@@ -590,7 +713,10 @@
       "loudness": -10.2,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "Village People"
+      }
     },
     {
       "id": "94a25145-e7f1-4789-844a-5144692d1012",
@@ -604,7 +730,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Britney Spears"
+      }
     },
     {
       "id": "0846339e-6c87-4bd1-9c0c-a6e1ce0d9921",
@@ -619,7 +748,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Indila"
+      }
     },
     {
       "id": "75655da8-40ac-453f-abb0-1a84bb440a25",
@@ -633,7 +765,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "The Weeknd"
+      }
     },
     {
       "id": "90d1ab94-7368-4009-b425-ebd0bc357b3a",
@@ -646,7 +781,10 @@
       "loudness": 5.3,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Rihanna"
+      }
     },
     {
       "id": "d847c486-7cd8-4275-b7a4-03b679f3cdb9",
@@ -660,7 +798,10 @@
         "Années 2010",
         "Chanson française"
       ],
-      "duration": 175
+      "duration": 175,
+      "fields": {
+        "artist": "Aya Nakamura"
+      }
     },
     {
       "id": "fb1fce4e-0334-4423-93f2-7336b29daec0",
@@ -674,7 +815,10 @@
       "tags": [
         "Avant 1980",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Queen"
+      }
     },
     {
       "id": "4a434e8a-eb77-4949-9053-54503a4927d0",
@@ -689,7 +833,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "The White Stripes"
+      }
     },
     {
       "id": "15358b07-5b3a-4989-a5d2-7a0ce4fc6ba9",
@@ -703,7 +850,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "The Killers"
+      }
     },
     {
       "id": "70e84a8c-ff0d-4055-bf10-5ba23afcf9a2",
@@ -716,7 +866,10 @@
       "loudness": -2.1,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Outkast"
+      }
     },
     {
       "id": "5421f884-0e43-4557-93d7-61715037f177",
@@ -731,7 +884,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Bon Jovi"
+      }
     },
     {
       "id": "4f059b03-0e3e-4a2e-b9ab-db719c386a3b",
@@ -746,7 +902,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Oasis"
+      }
     },
     {
       "id": "92074432-3883-4ea9-8ecb-fa3fa1884ce7",
@@ -759,7 +918,10 @@
       "loudness": 1.5,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "Boney M."
+      }
     },
     {
       "id": "320a67a2-20f5-4bd5-b4e8-976f26a96806",
@@ -773,7 +935,10 @@
       "loudness": 3.5,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Daft Punk, Pharrell Williams"
+      }
     },
     {
       "id": "59a53a67-2968-4d35-9b42-7bda197be27e",
@@ -786,7 +951,10 @@
       "loudness": -3.4,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "Gloria Gaynor"
+      }
     },
     {
       "id": "bf860d8d-748c-4521-b790-3f08a0a3ea8f",
@@ -801,7 +969,10 @@
         "Avant 1980",
         "Rock"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "Eagles"
+      }
     },
     {
       "id": "631e1a8f-587b-4410-b4ab-69a9e913de90",
@@ -814,7 +985,10 @@
       "loudness": -3.1,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "Earth Wind & Fire"
+      }
     },
     {
       "id": "7538b92a-30b7-4074-8ce7-cd9cf24a618a",
@@ -827,7 +1001,10 @@
       "loudness": -2.8,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Adele"
+      }
     },
     {
       "id": "cc603580-32e0-4e20-aa78-2503d291415f",
@@ -841,7 +1018,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Carly Rae Jepsen"
+      }
     },
     {
       "id": "b5034ba0-d2a5-4b6e-bba3-bf259ed9786d",
@@ -854,7 +1034,10 @@
       "loudness": -0.1,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Los del Río"
+      }
     },
     {
       "id": "eefc2710-9ad8-4744-a306-1042ff56dcfd",
@@ -868,7 +1051,10 @@
       "tags": [
         "Années 90",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Spice Girls"
+      }
     },
     {
       "id": "14e46f37-dcdd-489a-95bb-b1432bbb5931",
@@ -881,7 +1067,10 @@
       "loudness": 6.1,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Aqua"
+      }
     },
     {
       "id": "089a745e-85c2-4662-8998-9b2492f81553",
@@ -895,7 +1084,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "The Cranberries"
+      }
     },
     {
       "id": "a1627737-7c3c-4327-8afe-f5cc1137ff93",
@@ -909,7 +1101,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Miley Cyrus"
+      }
     },
     {
       "id": "3f3eb047-9bf6-4283-a111-5c16cde145cc",
@@ -922,7 +1117,10 @@
       "loudness": 1.6,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Ricky Martin"
+      }
     },
     {
       "id": "b53c140b-6c4a-4c51-9a7c-30c79ed9c0c9",
@@ -938,7 +1136,10 @@
         "Années 80",
         "Rock",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Indochine"
+      }
     },
     {
       "id": "83128d90-7ddf-4c5a-bc6f-7b581b3a930d",
@@ -953,7 +1154,10 @@
         "Années 2000",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Alizée"
+      }
     },
     {
       "id": "3af66287-ed1f-4b82-9004-66634fe4ddfe",
@@ -968,7 +1172,10 @@
       "tags": [
         "Années 90",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Khaled"
+      }
     },
     {
       "id": "df9b76c9-5c02-4020-98a5-a70b14247739",
@@ -984,7 +1191,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Clara Luciani"
+      }
     },
     {
       "id": "00155bd2-6949-48ae-bd99-7a7c9471bf48",
@@ -998,7 +1208,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Kendji Girac"
+      }
     },
     {
       "id": "349454a4-7a38-4be4-bd67-4407256aa2dc",
@@ -1012,7 +1225,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "GIMS"
+      }
     },
     {
       "id": "427536ed-7f4b-4146-9fb2-1048c975c95a",
@@ -1029,7 +1245,10 @@
       "tags": [
         "Avant 1980",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Joe Dassin"
+      }
     },
     {
       "id": "18aa1e62-c18b-494d-be02-662f2a22fd80",
@@ -1043,7 +1262,10 @@
       "tags": [
         "Avant 1980",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Nino Ferrer"
+      }
     },
     {
       "id": "180dc017-b724-443f-af70-2fa396823fad",
@@ -1058,7 +1280,10 @@
         "Années 80",
         "Rock",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Johnny Hallyday"
+      }
     },
     {
       "id": "50a2c079-5dfc-4809-a212-db12bafbadd7",
@@ -1072,7 +1297,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Bigflo & Oli"
+      }
     },
     {
       "id": "cdf7e05a-4509-4e7d-b9fa-b74b43480b44",
@@ -1085,7 +1313,10 @@
       "loudness": -0.4,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Stromae"
+      }
     },
     {
       "id": "828aa127-e649-42e4-ac5a-d6afff5661f7",
@@ -1098,7 +1329,10 @@
       "loudness": 3.8,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Stromae"
+      }
     },
     {
       "id": "775b6632-6c60-4281-aa9f-a8cddb503c2b",
@@ -1113,7 +1347,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Angèle, Roméo Elvis"
+      }
     },
     {
       "id": "ba83600c-00d7-4aa2-85cb-e89f83dc891f",
@@ -1127,7 +1364,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Aya Nakamura"
+      }
     },
     {
       "id": "15fb3578-ce7a-4f8a-98bf-f53a2aec4a25",
@@ -1141,7 +1381,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "GIMS, Niska"
+      }
     },
     {
       "id": "894c5050-274b-4cef-b2a5-9a89a02c9b3f",
@@ -1158,7 +1401,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "GIMS"
+      }
     },
     {
       "id": "c27572f5-4c42-47ea-8adf-a8d7d248ff41",
@@ -1173,7 +1419,10 @@
         "Années 2000",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Cœur de pirate"
+      }
     },
     {
       "id": "900187eb-f296-4e1e-bc82-5a0c38c82071",
@@ -1191,7 +1440,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Christine and the Queens"
+      }
     },
     {
       "id": "70a91a58-cab6-402e-9258-b8a8cad93d35",
@@ -1208,7 +1460,10 @@
       "tags": [
         "Années 2000",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "K.Maro"
+      }
     },
     {
       "id": "3d0e2c8b-2c9d-409e-83f3-8cbce6cf1d2a",
@@ -1223,7 +1478,10 @@
         "Années 80",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Vanessa Paradis"
+      }
     },
     {
       "id": "3a386cce-e778-4911-9288-cb124dfb2681",
@@ -1238,7 +1496,10 @@
         "Années 90",
         "Rock",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Zebda"
+      }
     },
     {
       "id": "1270fc2e-9046-4f81-8e03-e74605931b18",
@@ -1251,7 +1512,10 @@
       "loudness": 4.9,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Manau"
+      }
     },
     {
       "id": "5e18bb85-26ee-4e38-a4ab-de10a803f6f2",
@@ -1265,7 +1529,10 @@
       "tags": [
         "Années 2000",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Amel Bent"
+      }
     },
     {
       "id": "6f895f8a-f05e-4639-9dcd-3103bf4be5d5",
@@ -1280,7 +1547,10 @@
         "Avant 1980",
         "Chanson française"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "Francis Cabrel"
+      }
     },
     {
       "id": "88c93f97-9797-4538-b35a-ce5317b0edc6",
@@ -1296,7 +1566,10 @@
         "Années 80",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "France Gall"
+      }
     },
     {
       "id": "31b1c383-0649-4c91-9e09-4b15faa3aa9c",
@@ -1311,7 +1584,10 @@
         "Années 80",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Images"
+      }
     },
     {
       "id": "7a96db33-5ffc-4250-913a-c2119ced285e",
@@ -1326,7 +1602,10 @@
         "Années 90",
         "Rock",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Johnny Hallyday"
+      }
     },
     {
       "id": "b4eb0a0e-ba65-47cc-8c92-7e3ec77a253c",
@@ -1340,7 +1619,10 @@
       "tags": [
         "Années 90",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Alain Souchon"
+      }
     },
     {
       "id": "f5e2bec1-48b5-4f4b-92e2-0777a904f5a9",
@@ -1355,7 +1637,10 @@
         "Années 80",
         "Rock",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Téléphone"
+      }
     },
     {
       "id": "669a89bc-ff16-4efa-ae5e-8f00c34a9869",
@@ -1370,7 +1655,10 @@
         "Années 2000",
         "Rock",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Indochine"
+      }
     },
     {
       "id": "38016be0-40a4-4493-97b8-b40ca93a19df",
@@ -1384,7 +1672,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Garou, Céline Dion"
+      }
     },
     {
       "id": "05aa8fad-0e37-4d35-92cf-4208f0b8d4ea",
@@ -1399,7 +1690,10 @@
         "Avant 1980",
         "Chanson française"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "Claude François"
+      }
     },
     {
       "id": "ad7fdd67-7b39-4a45-b655-909b0e0c4d3c",
@@ -1413,7 +1707,10 @@
       "tags": [
         "Avant 1980",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Daniel Balavoine"
+      }
     },
     {
       "id": "42c8864b-49e3-49f3-a1b8-e865fe1f8f2c",
@@ -1427,7 +1724,10 @@
       "tags": [
         "Années 80",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Daniel Balavoine"
+      }
     },
     {
       "id": "8705b235-028e-4d1f-89d0-42f3ee0ffaa4",
@@ -1441,7 +1741,10 @@
       "tags": [
         "Années 80",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Jean-Jacques Goldman"
+      }
     },
     {
       "id": "941b444e-2e7c-439f-aea9-ec90e5f13c42",
@@ -1455,7 +1758,10 @@
       "tags": [
         "Années 80",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Jean-Jacques Goldman"
+      }
     },
     {
       "id": "52843c85-23b4-4a1f-88c5-7d0dbfe0e689",
@@ -1469,7 +1775,10 @@
       "tags": [
         "Années 80",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Jean-Jacques Goldman, Michael Jones"
+      }
     },
     {
       "id": "5f0a9298-6ffa-4067-9904-7b8c563d896f",
@@ -1483,7 +1792,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Kids United"
+      }
     },
     {
       "id": "309d78f9-df85-4d52-ade4-f28c3ea8990e",
@@ -1498,7 +1810,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Indila"
+      }
     },
     {
       "id": "eda481d8-d729-4754-8f96-244b56795b2b",
@@ -1514,7 +1829,10 @@
         "Pop",
         "Chanson française"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "M. Pokora"
+      }
     },
     {
       "id": "a2e6ad43-fc6b-4899-b57f-cb968a2cde03",
@@ -1528,7 +1846,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Vitaa, Slimane"
+      }
     },
     {
       "id": "996524aa-2306-44d9-a4fc-bfe6d4643fbc",
@@ -1542,7 +1863,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Orelsan, Stromae"
+      }
     },
     {
       "id": "169b95f8-8681-4ba6-b1bc-e731ce456cf6",
@@ -1556,7 +1880,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Orelsan"
+      }
     },
     {
       "id": "a08a6a5d-ac9a-44b0-8a94-358422d0c2cb",
@@ -1570,7 +1897,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Orelsan"
+      }
     },
     {
       "id": "4402e608-641f-4fab-86d4-f8ad110c07d1",
@@ -1585,7 +1915,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Vianney"
+      }
     },
     {
       "id": "7c7b0c31-595a-4c36-aaf4-9a68bc7b46b3",
@@ -1600,7 +1933,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Vianney"
+      }
     },
     {
       "id": "8d21ac1b-701b-47d2-83f3-8ff38e0ce611",
@@ -1614,7 +1950,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Fatal Bazooka"
+      }
     },
     {
       "id": "91399739-88d4-40b2-b21c-872207e5cfff",
@@ -1628,7 +1967,10 @@
       "tags": [
         "Années 2000",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Diam's"
+      }
     },
     {
       "id": "164c88b9-8d28-45da-b52e-ed0e480d6cf5",
@@ -1642,7 +1984,10 @@
       "tags": [
         "Années 2000",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Diam's"
+      }
     },
     {
       "id": "c94f7ce7-b583-496b-9912-a36f3c4978a4",
@@ -1656,7 +2001,10 @@
       "tags": [
         "Années 90",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "IAM"
+      }
     },
     {
       "id": "e3e38cb8-a229-4634-b84c-b24c59fdd784",
@@ -1670,7 +2018,10 @@
       "tags": [
         "Années 90",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "IAM"
+      }
     },
     {
       "id": "e3cc459a-069b-4b04-b6d3-0dfafa6f7b1d",
@@ -1683,7 +2034,10 @@
       "loudness": 5.8,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Willy William"
+      }
     },
     {
       "id": "5c6b8f3a-a3ea-4b8e-9549-cee3185d9a67",
@@ -1697,7 +2051,10 @@
       "tags": [
         "Années 2000",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Mafia K'1 Fry"
+      }
     },
     {
       "id": "3f04c9ca-e433-4d33-b4f6-dfc5aab28675",
@@ -1711,7 +2068,10 @@
       "tags": [
         "Années 2010",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Aya Nakamura"
+      }
     },
     {
       "id": "341b4b3c-e914-4de8-b451-9dd917ff9f69",
@@ -1724,7 +2084,10 @@
       "loudness": -3.5,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Stromae"
+      }
     },
     {
       "id": "00ef9370-256e-45e4-a348-ea5cc42d6def",
@@ -1737,7 +2100,10 @@
       "loudness": 1.6,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "fields": {
+        "artist": "Stromae"
+      }
     },
     {
       "id": "17e5e3c5-e791-4955-a4aa-84ba4b7238d7",
@@ -1752,7 +2118,10 @@
         "Années 2010",
         "Pop",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Carla"
+      }
     },
     {
       "id": "bc73c507-a3b0-4b7c-a650-44334d2119f7",
@@ -1766,7 +2135,10 @@
       "tags": [
         "Années 2000",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Renan Luce"
+      }
     },
     {
       "id": "0b3a2277-26a9-4235-8fbe-190883af294b",
@@ -1781,7 +2153,10 @@
         "Années 80",
         "Rock",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Indochine"
+      }
     },
     {
       "id": "7880fbf4-7d4f-4820-87e8-f153adcb4a80",
@@ -1795,7 +2170,10 @@
       "tags": [
         "Années 2000",
         "Chanson française"
-      ]
+      ],
+      "fields": {
+        "artist": "Patrick Sébastien"
+      }
     },
     {
       "id": "0e00bb65-4e51-46da-9b26-9bda4229ce4a",
@@ -1809,7 +2187,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Michael Jackson"
+      }
     },
     {
       "id": "ea83a620-518d-4de6-b1e8-098e24fe0330",
@@ -1823,7 +2204,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Michael Jackson"
+      }
     },
     {
       "id": "7893a643-fed8-4d6f-b89e-cde3d7ad2fb1",
@@ -1837,7 +2221,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Madonna"
+      }
     },
     {
       "id": "e6bfbd46-54d2-4c84-bef2-913672b29aee",
@@ -1851,7 +2238,10 @@
       "tags": [
         "Années 90",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Madonna"
+      }
     },
     {
       "id": "103abc15-769c-4b14-bbba-888f1cf76b92",
@@ -1864,7 +2254,10 @@
       "loudness": 1.9,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Beyoncé, Jay-Z"
+      }
     },
     {
       "id": "90dacacd-af0e-4957-81ac-f9848f4dc4cf",
@@ -1877,7 +2270,10 @@
       "loudness": 3.9,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Beyoncé"
+      }
     },
     {
       "id": "954a7ec4-9b50-4abb-be2e-d4952dcbc9e9",
@@ -1890,7 +2286,10 @@
       "loudness": 6.6,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Amy Winehouse"
+      }
     },
     {
       "id": "a80e1c03-5d06-414c-9c94-3e53ca896047",
@@ -1903,7 +2302,10 @@
       "loudness": 1.3,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Shakira, Wyclef Jean"
+      }
     },
     {
       "id": "2d4d2780-3ef3-4f19-af1d-ce761df04beb",
@@ -1916,7 +2318,10 @@
       "loudness": -9.5,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Mark Ronson, Amy Winehouse"
+      }
     },
     {
       "id": "debd0fb2-abe3-4077-b944-8c4c32a183e7",
@@ -1929,7 +2334,10 @@
       "loudness": 3.2,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Shakira"
+      }
     },
     {
       "id": "347cd0be-f9f7-4966-813f-bace986581e3",
@@ -1943,7 +2351,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Britney Spears"
+      }
     },
     {
       "id": "46cdf30e-404e-4fc3-b864-8b309a565779",
@@ -1957,7 +2368,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Lady Gaga"
+      }
     },
     {
       "id": "0c7dab3c-e1a2-4f15-9bb4-7d801ae7d337",
@@ -1971,7 +2385,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Taylor Swift"
+      }
     },
     {
       "id": "7c866daf-cb90-4731-81ab-98bacbe1b7df",
@@ -1985,7 +2402,10 @@
       "tags": [
         "Années 2000",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Taylor Swift"
+      }
     },
     {
       "id": "7bd953d7-b683-490f-ad5b-3eb203437e2a",
@@ -1999,7 +2419,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Taylor Swift"
+      }
     },
     {
       "id": "2862a68b-5714-4610-914a-71221b300ab2",
@@ -2013,7 +2436,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Katy Perry"
+      }
     },
     {
       "id": "b6b41c37-3e84-4053-bfaf-669ad30b4288",
@@ -2027,7 +2453,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Katy Perry"
+      }
     },
     {
       "id": "2c97e7ac-168d-4c75-be51-f881a70c5b10",
@@ -2041,7 +2470,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Dua Lipa"
+      }
     },
     {
       "id": "be147300-eea2-43c5-9bb8-8abbb41f938c",
@@ -2054,7 +2486,10 @@
       "loudness": 5.6,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "The Weeknd, Daft Punk"
+      }
     },
     {
       "id": "9bf6e56f-e427-48fb-8653-32d7371eb09a",
@@ -2068,7 +2503,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Dua Lipa, DaBaby"
+      }
     },
     {
       "id": "4b51ecd9-af00-474f-bc0d-0352171058f1",
@@ -2082,7 +2520,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Justin Bieber"
+      }
     },
     {
       "id": "52a01506-8f63-405f-8427-eadf6531fc59",
@@ -2096,7 +2537,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "The Weeknd"
+      }
     },
     {
       "id": "f350d0be-ad66-49b5-a7fe-15a3733182ed",
@@ -2110,7 +2554,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Justin Bieber, Ludacris"
+      }
     },
     {
       "id": "f77ad5ab-8ca3-4448-b7f5-09188a2e9aea",
@@ -2124,7 +2571,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Harry Styles"
+      }
     },
     {
       "id": "b2a15367-c4dd-4b9d-85f1-a94e006b2251",
@@ -2138,7 +2588,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Adele"
+      }
     },
     {
       "id": "fc2210b4-e7d0-43b3-81f2-d7b0250e7425",
@@ -2152,7 +2605,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Sia"
+      }
     },
     {
       "id": "8c2e337d-1c4f-4d32-9959-6105cc3a4b96",
@@ -2165,7 +2621,10 @@
       "loudness": 7.2,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "David Guetta, Sia"
+      }
     },
     {
       "id": "625b0334-8947-41e8-8b63-3dfd20734c13",
@@ -2178,7 +2637,10 @@
       "loudness": 5.9,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Major Lazer, DJ Snake, MØ"
+      }
     },
     {
       "id": "f346c155-882e-40f1-ac69-d9b366a15ffd",
@@ -2191,7 +2653,10 @@
       "loudness": 5.9,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Martin Garrix"
+      }
     },
     {
       "id": "3c796a7c-ce1a-4f1f-a331-6a228ba0b593",
@@ -2204,7 +2669,10 @@
       "loudness": 4.9,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Avicii"
+      }
     },
     {
       "id": "e2b54bbe-db15-46a7-bd96-1f05d4b3d4d1",
@@ -2222,7 +2690,10 @@
         "Années 2010",
         "Pop",
         "K-pop"
-      ]
+      ],
+      "fields": {
+        "artist": "BLACKPINK"
+      }
     },
     {
       "id": "85a6287f-be6c-45b6-8f0f-151e81c46c83",
@@ -2237,7 +2708,10 @@
         "Années 2020",
         "Pop",
         "K-pop"
-      ]
+      ],
+      "fields": {
+        "artist": "BLACKPINK"
+      }
     },
     {
       "id": "76d1be4d-ee77-4e07-8e00-4b66d4114bfe",
@@ -2255,7 +2729,10 @@
         "Années 2020",
         "Pop",
         "K-pop"
-      ]
+      ],
+      "fields": {
+        "artist": "ROSÉ, Bruno Mars"
+      }
     },
     {
       "id": "d3647f81-80e4-4b80-93c8-e5cb7a8392e7",
@@ -2271,7 +2748,10 @@
         "Pop",
         "K-pop"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "Girls' Generation"
+      }
     },
     {
       "id": "c29a1ecf-2171-4d19-be1f-f0d5a069a4d0",
@@ -2287,7 +2767,10 @@
         "Pop",
         "K-pop"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "NewJeans"
+      }
     },
     {
       "id": "0c606b85-2ba8-47f3-a695-63b13919c97b",
@@ -2301,7 +2784,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Queen"
+      }
     },
     {
       "id": "ae0d702e-69d6-4d28-9c0d-0cb448ff0239",
@@ -2315,7 +2801,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "AC/DC"
+      }
     },
     {
       "id": "9804c93c-f753-49b5-9ce8-1e3a6f43ceca",
@@ -2329,7 +2818,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Metallica"
+      }
     },
     {
       "id": "3df82559-0ffc-4522-a381-4cc68f4793cc",
@@ -2343,7 +2835,10 @@
       "tags": [
         "Avant 1980",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "AC/DC"
+      }
     },
     {
       "id": "046c7eea-21ef-4c00-b1e2-29f87b6d742f",
@@ -2357,7 +2852,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Metallica"
+      }
     },
     {
       "id": "37dc1af2-67fc-44ba-9965-882ef99fcbec",
@@ -2371,7 +2869,10 @@
       "tags": [
         "Avant 1980",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "John Lennon"
+      }
     },
     {
       "id": "5ec87ed2-bea4-4754-834b-0fa67518673f",
@@ -2385,7 +2886,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Linkin Park"
+      }
     },
     {
       "id": "afb250d7-6a66-42cc-aefa-c565a605d1dc",
@@ -2399,7 +2903,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Linkin Park"
+      }
     },
     {
       "id": "0b347936-728e-4081-8dcf-12d734ed7a81",
@@ -2413,7 +2920,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "System of a Down"
+      }
     },
     {
       "id": "edd585c5-84a2-46a6-a3b0-d8ab1964f467",
@@ -2427,7 +2937,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Green Day"
+      }
     },
     {
       "id": "1199e964-eeb3-48c4-83f2-cdad53d77b4f",
@@ -2441,7 +2954,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Green Day"
+      }
     },
     {
       "id": "c9940d45-4ab4-4fc0-927c-137e88491a44",
@@ -2455,7 +2971,10 @@
       "tags": [
         "Années 90",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Red Hot Chili Peppers"
+      }
     },
     {
       "id": "8fdd7d10-c174-43e5-ab5b-78465d39c754",
@@ -2469,7 +2988,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Red Hot Chili Peppers"
+      }
     },
     {
       "id": "c5b0ad3b-95de-4b0e-9aa7-2d3a19f14cea",
@@ -2483,7 +3005,10 @@
       "tags": [
         "Années 2000",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Kings of Leon"
+      }
     },
     {
       "id": "5fbf3a27-6f58-4974-b09e-9bbf0909d242",
@@ -2498,7 +3023,10 @@
         "Années 2000",
         "Rock",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Coldplay"
+      }
     },
     {
       "id": "1438769a-10bb-4ef9-9026-f35c1fedff09",
@@ -2513,7 +3041,10 @@
         "Années 2000",
         "Rock",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Coldplay"
+      }
     },
     {
       "id": "461b5962-37a4-4514-8fe0-d263b2b8f7a4",
@@ -2528,7 +3059,10 @@
         "Années 2010",
         "Rock",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Imagine Dragons"
+      }
     },
     {
       "id": "a2ffe215-d924-437c-bb82-b749c249a314",
@@ -2541,7 +3075,10 @@
       "loudness": -4.2,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Gorillaz"
+      }
     },
     {
       "id": "68434c3a-ee65-48f5-94cd-fbbd2e1f828b",
@@ -2554,7 +3091,10 @@
       "loudness": -2.2,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Gorillaz"
+      }
     },
     {
       "id": "868b0989-52a1-4c13-866b-ea3eae9f21b6",
@@ -2567,7 +3107,10 @@
       "loudness": -1.4,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Eminem"
+      }
     },
     {
       "id": "dc73366a-89a6-46c1-b3e5-2efc37224982",
@@ -2580,7 +3123,10 @@
       "loudness": 2.9,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Eminem"
+      }
     },
     {
       "id": "2b763461-5efc-448a-96cb-a13b73ee6007",
@@ -2593,7 +3139,10 @@
       "loudness": 5.1,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Eminem"
+      }
     },
     {
       "id": "3f7c0bcd-93b3-4a49-a469-2899c696e205",
@@ -2606,7 +3155,10 @@
       "loudness": -0.2,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "50 Cent"
+      }
     },
     {
       "id": "00ca6d99-aefa-4242-9239-fcf783468c7a",
@@ -2619,7 +3171,10 @@
       "loudness": 3.7,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Kendrick Lamar"
+      }
     },
     {
       "id": "0362f227-5cc9-47fa-9d95-2dac2e9b84cf",
@@ -2632,7 +3187,10 @@
       "loudness": -1.4,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Kanye West, Jamie Foxx"
+      }
     },
     {
       "id": "6359c4ce-6af4-4e56-b9b4-0d04bcd71515",
@@ -2645,7 +3203,10 @@
       "loudness": 5.6,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Travis Scott, Drake"
+      }
     },
     {
       "id": "e69dee19-3da4-4832-8704-386be7b89542",
@@ -2658,7 +3219,10 @@
       "loudness": 5.8,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Lil Nas X, Billy Ray Cyrus"
+      }
     },
     {
       "id": "5d7b8bbc-35da-4c18-8cde-e6ec9d76daad",
@@ -2671,7 +3235,10 @@
       "loudness": -0.9,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Drake"
+      }
     },
     {
       "id": "d09db3e3-f9b6-4e6b-bc85-526d7fe2a6dc",
@@ -2685,7 +3252,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Rihanna"
+      }
     },
     {
       "id": "bc308197-14a7-45b1-8383-843d3ae4f3e5",
@@ -2699,7 +3269,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Rihanna, Calvin Harris"
+      }
     },
     {
       "id": "a9b1b535-f2f2-445b-9dd0-aa4a075f54d3",
@@ -2712,7 +3285,10 @@
       "loudness": 5.1,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "ABBA"
+      }
     },
     {
       "id": "936bf2c5-af2b-4d33-99b3-6e6c9b7ace1e",
@@ -2728,7 +3304,10 @@
       "loudness": 5.3,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "Bee Gees"
+      }
     },
     {
       "id": "c7a83460-5f5a-472e-ab91-0c8d25a82e93",
@@ -2741,7 +3320,10 @@
       "loudness": 4.6,
       "tags": [
         "Avant 1980"
-      ]
+      ],
+      "fields": {
+        "artist": "ABBA"
+      }
     },
     {
       "id": "7557b3ba-3142-41db-8240-7c4f992a49f7",
@@ -2755,7 +3337,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Simple Minds"
+      }
     },
     {
       "id": "382d29d5-81e8-43f0-8906-e84417609e81",
@@ -2769,7 +3354,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Soft Cell"
+      }
     },
     {
       "id": "59758454-9514-47e0-bebe-bf61dcfde4fc",
@@ -2783,7 +3371,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "The Police"
+      }
     },
     {
       "id": "7a1a72bb-2b79-4734-9c3e-1e80e6534955",
@@ -2800,7 +3391,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Europe"
+      }
     },
     {
       "id": "02ae9a50-20f4-496e-ba0f-95923afb1070",
@@ -2814,7 +3408,10 @@
       "tags": [
         "Années 80",
         "Rock"
-      ]
+      ],
+      "fields": {
+        "artist": "Van Halen"
+      }
     },
     {
       "id": "fd2c9a63-dfc7-41c6-93ef-393eb77dc7d2",
@@ -2828,7 +3425,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Bonnie Tyler"
+      }
     },
     {
       "id": "355f7e3c-d386-4a14-a64f-c2afb3aff262",
@@ -2842,7 +3442,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "George Michael"
+      }
     },
     {
       "id": "33afc917-58af-449e-9680-ba1292c9b24a",
@@ -2856,7 +3459,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Wham!"
+      }
     },
     {
       "id": "75162dd1-e104-4047-8e9b-47e5a6dc2ec4",
@@ -2870,7 +3476,10 @@
       "tags": [
         "Années 80",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Wham!"
+      }
     },
     {
       "id": "cef39944-b621-4173-a381-4940af19d239",
@@ -2887,7 +3496,10 @@
       "tags": [
         "Années 90",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Mariah Carey"
+      }
     },
     {
       "id": "a4f5a998-7ae0-4a52-9cdc-f9cba6a7020d",
@@ -2900,7 +3512,10 @@
       "loudness": 3.2,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Coolio"
+      }
     },
     {
       "id": "1d9b647a-b0af-4f2c-94aa-428fed6c21ac",
@@ -2918,7 +3533,10 @@
       "tags": [
         "Années 90"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "Eiffel 65"
+      }
     },
     {
       "id": "bcfaa798-0a47-4e32-a505-093986e9d2fa",
@@ -2932,7 +3550,10 @@
       "tags": [
         "Années 90"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "Gala"
+      }
     },
     {
       "id": "6d6d344d-fc51-417e-81ae-157176dfd75d",
@@ -2945,7 +3566,10 @@
       "loudness": -3,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Snap!"
+      }
     },
     {
       "id": "ac46bf00-1276-462e-8122-84344124154b",
@@ -2958,7 +3582,10 @@
       "loudness": -8.3,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Darude"
+      }
     },
     {
       "id": "79f4aaa4-3034-4b50-8e67-905055569899",
@@ -2971,7 +3598,10 @@
       "loudness": 6.3,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Corona"
+      }
     },
     {
       "id": "30a61030-f977-47c8-aa10-39833401fccd",
@@ -2984,7 +3614,10 @@
       "loudness": 5.7,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Alice Deejay"
+      }
     },
     {
       "id": "da7511b0-4b98-4bd8-b261-ad45691e9d00",
@@ -2997,7 +3630,10 @@
       "loudness": -0.2,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Rednex"
+      }
     },
     {
       "id": "58a89e8d-31e6-456d-bbfe-a0f472373f99",
@@ -3013,7 +3649,10 @@
       "loudness": 0.6,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "fields": {
+        "artist": "Lou Bega"
+      }
     },
     {
       "id": "20c3f16d-ec6b-4da9-a11a-ab326c09dd99",
@@ -3026,7 +3665,10 @@
       "loudness": 0.4,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Enrique Iglesias"
+      }
     },
     {
       "id": "06ad54c8-6f9d-48dd-b746-664204be43e0",
@@ -3043,7 +3685,10 @@
       "tags": [
         "Années 2000"
       ],
-      "still": true
+      "still": true,
+      "fields": {
+        "artist": "O-Zone"
+      }
     },
     {
       "id": "3d935035-e7de-4751-85fe-c40789e45d34",
@@ -3056,7 +3701,10 @@
       "loudness": -4.6,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Lucenzo, Don Omar"
+      }
     },
     {
       "id": "64ab7ee6-5f5e-42e3-ad75-e83cf0f5e09d",
@@ -3069,7 +3717,10 @@
       "loudness": -8,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "fields": {
+        "artist": "Daddy Yankee"
+      }
     },
     {
       "id": "7dd1baba-29b1-4117-ab80-1f665bc4f9ef",
@@ -3082,7 +3733,10 @@
       "loudness": 5.8,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "Marc Anthony"
+      }
     },
     {
       "id": "d42f9404-97e2-46dd-bf42-394e68ceb111",
@@ -3096,7 +3750,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Sabrina Carpenter"
+      }
     },
     {
       "id": "f4a86229-ced9-4b10-a97f-e719b64e891e",
@@ -3110,7 +3767,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Lady Gaga, Bruno Mars"
+      }
     },
     {
       "id": "a08ba4d0-f50e-43ba-b490-2876bed1c246",
@@ -3124,7 +3784,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Billie Eilish"
+      }
     },
     {
       "id": "6254013b-7498-4da2-8d55-2198f145361d",
@@ -3137,7 +3800,10 @@
       "loudness": 6.6,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "fields": {
+        "artist": "KAROL G, Nicki Minaj"
+      }
     },
     {
       "id": "56b446c5-369b-4b54-ae3b-a1efb0a6fd78",
@@ -3151,7 +3817,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Olivia Rodrigo"
+      }
     },
     {
       "id": "ca93bce3-bfbd-4730-aea4-8a7ed7e93815",
@@ -3169,7 +3838,10 @@
         "Années 2020",
         "Rock",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Olivia Rodrigo"
+      }
     },
     {
       "id": "44dfb3a5-66ca-465c-ad51-7dafba943de9",
@@ -3183,7 +3855,10 @@
       "tags": [
         "Années 2020",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Glass Animals"
+      }
     },
     {
       "id": "382a09c2-7a03-4aca-a6d4-acc26ec2e800",
@@ -3197,7 +3872,10 @@
       "tags": [
         "Années 2010",
         "Pop"
-      ]
+      ],
+      "fields": {
+        "artist": "Lady Gaga, Bradley Cooper"
+      }
     },
     {
       "id": "9b730372-9975-4195-ab81-db0aadcf8490",
@@ -3665,7 +4343,7 @@
       "hint": "Rap marseillais, collectif, années 2020",
       "duration": 374,
       "fields": {
-        "artist": "Jul, SCH, Naps..."
+        "artist": "Jul, SCH, Naps"
       },
       "tags": [
         "Années 2020",

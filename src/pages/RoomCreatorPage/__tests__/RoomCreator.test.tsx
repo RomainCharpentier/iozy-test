@@ -392,6 +392,38 @@ describe('RoomCreator : places, arrivées et essais', () => {
     expect(checkedMode()).toBe('mode-classic')
   })
 
+  it('« Artistes » ne montre et ne joue que les chansons ; les autres thèmes reviennent après', async () => {
+    getAllQuestions.mockResolvedValue([
+      { id: 'q1', answer: 'A', category: 'films' },
+      { id: 'q2', answer: 'B', category: 'chansons' },
+    ])
+    render(
+      <RoomCreator
+        categories={['films']}
+        playerName="Hôte"
+        onRoomCreated={vi.fn()}
+        onBack={vi.fn()}
+      />
+    )
+    const films = () => screen.queryByRole('checkbox', { name: /Films/ })
+    await waitFor(() => expect(films()).toBeTruthy())
+    // Aucune chanson cochée : le jeu les coche
+    fireEvent.click(screen.getByTestId('mode-artists'))
+    expect(checkedMode()).toBe('mode-artists')
+    expect(films()).toBeNull()
+    await waitFor(() =>
+      expect(lastSettings()).toMatchObject({ rules: { artists: true }, categories: ['chansons'] })
+    )
+    fireEvent.click(screen.getByTestId('mode-classic'))
+    expect(films()?.getAttribute('aria-checked')).toBe('true')
+    await waitFor(() =>
+      expect(lastSettings()).toMatchObject({
+        rules: { artists: false },
+        categories: ['films', 'chansons'],
+      })
+    )
+  })
+
   it('envoie les places, les arrivées en pleine partie et le nombre d’essais', async () => {
     renderCreator()
     await openRules()

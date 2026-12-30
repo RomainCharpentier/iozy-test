@@ -87,6 +87,7 @@ describe('ExtraAnswerField', () => {
     const registerFlush = vi.fn()
     render(
       <ExtraAnswerField
+        suggestionPool={[]}
         fieldKey="artist"
         label="Artiste"
         active

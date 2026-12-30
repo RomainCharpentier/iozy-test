@@ -45,6 +45,8 @@ import { useTypeToAnswer } from '@/pages/GamePage/question/useTypeToAnswer'
 
 /** Marge avant la fin de la devinette (serveur) pour proposer un texte resté dans un champ */
 const LAST_CALL_LEAD_MS = 1500
+// Constante : un `[]` neuf à chaque rendu relancerait l'effet des suggestions
+const NO_SUGGESTIONS: string[] = []
 
 /** Ce qu'il faut taper, selon le thème (UX-7) ; thème inconnu : « Ta réponse… » */
 const ANSWER_PLACEHOLDERS: Partial<Record<FieldKind, string>> = {
@@ -78,6 +80,7 @@ interface QuestionCardProps {
   isGameEnded?: boolean // Indique si la partie est terminée
   isMediaReady?: boolean // Indique si le média est prêt et lancé
   answerSuggestions?: string[] // Réponses proposées en autocomplétion
+  artistSuggestions?: string[] // Les mêmes pour le champ « Artiste »
   revealedAnswer?: string // Bonne réponse reçue du serveur au reveal (mode multijoueur)
   acceptedAnswers?: string[] // Autres noms et sigles acceptés, reçus avec elle
   validatedAnswers?: Record<string, boolean> // Réponses validées par le serveur (mode multijoueur)
@@ -139,6 +142,7 @@ export default function QuestionCard({
   isGameEnded = false,
   isMediaReady = false,
   answerSuggestions = [],
+  artistSuggestions = NO_SUGGESTIONS,
   revealedAnswer,
   acceptedAnswers,
   validatedAnswers = {},
@@ -752,6 +756,9 @@ export default function QuestionCard({
                       key={key}
                       fieldKey={key}
                       label={label}
+                      suggestionPool={
+                        rules.typingHelp && key === 'artist' ? artistSuggestions : NO_SUGGESTIONS
+                      }
                       restored={restoredAnswer?.fields[key]}
                       active={isGuessActive}
                       isReveal={isRevealPhase}

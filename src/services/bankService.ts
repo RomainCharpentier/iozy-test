@@ -42,13 +42,20 @@ export async function countAvailable(categories: Category[]): Promise<number> {
   return summary ? countForCategories(summary, categories) : 0
 }
 
-/** Réponses possibles des thèmes, triées ; vide si le serveur ne répond pas. */
-export async function loadSuggestions(categories: Category[]): Promise<string[]> {
-  if (categories.length === 0) return []
+/** Ce que l'autocomplétion propose : titres, et artistes des chansons */
+export interface Suggestions {
+  titles: string[]
+  artists: string[]
+}
+
+/** Réponses possibles des thèmes, triées ; vides si le serveur ne répond pas. */
+export async function loadSuggestions(categories: Category[]): Promise<Suggestions> {
+  if (categories.length === 0) return { titles: [], artists: [] }
   try {
-    return (await bankApi.suggestions(categories)).suggestions
+    const { suggestions, artists } = await bankApi.suggestions(categories)
+    return { titles: suggestions, artists: artists ?? [] }
   } catch {
-    return []
+    return { titles: [], artists: [] }
   }
 }
 

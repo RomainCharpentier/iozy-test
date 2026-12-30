@@ -1,12 +1,15 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
 import { useEffect, useRef, useState } from 'react'
 import { useAnswerAutoSend } from '@/pages/GamePage/question/useAnswerAutoSend'
+import SuggestionList, { useSuggestionList } from '@/pages/GamePage/question/SuggestionList'
 import AttemptsBadge from '@/pages/GamePage/question/AttemptsBadge'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
 interface ExtraAnswerFieldProps {
   fieldKey: string
   label: string
+  /** Ce que la frappe propose (les artistes des thèmes joués) */
+  suggestionPool: string[]
   /** Valeur rendue par le serveur après un rechargement en devinette */
   restored?: string
   /** Phase de devinette en cours : en dehors, le champ est figé et plus rien n'est envoyé */
@@ -41,6 +44,7 @@ interface ExtraAnswerFieldProps {
 export default function ExtraAnswerField({
   fieldKey,
   label,
+  suggestionPool,
   restored,
   active,
   isReveal,
@@ -85,6 +89,21 @@ export default function ExtraAnswerField({
   // Règle « rapidité » : figé une fois trouvé ou sans essai
   const locked = isReveal || (!!guess && (guess.target.found || guess.target.attemptsLeft <= 0))
 
+  const change = (next: string) => {
+    if (locked) return
+    setValue(next)
+    guess?.onDraft?.(fieldKey, next)
+    if (!guess) autoSend.update(next)
+  }
+  const list = useSuggestionList({
+    value,
+    pool: suggestionPool,
+    disabled: locked,
+    onChange: change,
+    onSubmit: (picked = value) =>
+      guess ? guess.submit(fieldKey, picked) : autoSend.submit(picked),
+  })
+
   const [shaking, setShaking] = useState(false)
   const shakeKey = guess?.shakeKey
   useEffect(() => {
@@ -104,22 +123,10 @@ export default function ExtraAnswerField({
         maxLength={200}
         placeholder={isReveal ? 'Pas de réponse' : label}
         aria-label={label}
-        autoComplete="off"
+        {...list.inputProps}
         readOnly={locked}
         aria-disabled={locked || undefined}
-        onChange={(e) => {
-          if (locked) return
-          setValue(e.target.value)
-          guess?.onDraft?.(fieldKey, e.target.value)
-          if (!guess) autoSend.update(e.target.value)
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !locked) {
-            e.preventDefault()
-            if (guess) guess.submit(fieldKey, value)
-            else autoSend.submit(value)
-          }
-        }}
+        onChange={(e) => change(e.target.value)}
       />
       {!isReveal && guess && <AttemptsBadge target={guess.target} pending={guess.pending} />}
       {!isReveal && !guess && status === 'saved' && (
@@ -136,6 +143,7 @@ export default function ExtraAnswerField({
           …
         </span>
       )}
+      <SuggestionList list={list} />
     </div>
   )
 }

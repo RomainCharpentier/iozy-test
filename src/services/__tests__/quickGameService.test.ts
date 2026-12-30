@@ -90,11 +90,15 @@ describe('loadQuestionBank et loadSuggestions', () => {
   })
 
   it('suggestions : vides sans thème ou sans serveur', async () => {
-    expect(await loadSuggestions([])).toEqual([])
+    const none = { titles: [], artists: [] }
+    expect(await loadSuggestions([])).toEqual(none)
     expect(suggestions).not.toHaveBeenCalled()
-    suggestions.mockResolvedValue({ suggestions: ['Africa', 'Naruto'] })
-    expect(await loadSuggestions(['films'])).toEqual(['Africa', 'Naruto'])
+    suggestions.mockResolvedValue({ suggestions: ['Africa', 'Naruto'], artists: ['Toto'] })
+    expect(await loadSuggestions(['films'])).toEqual({
+      titles: ['Africa', 'Naruto'],
+      artists: ['Toto'],
+    })
     suggestions.mockRejectedValue(new Error('réseau'))
-    expect(await loadSuggestions(['films'])).toEqual([])
+    expect(await loadSuggestions(['films'])).toEqual(none)
   })
 })

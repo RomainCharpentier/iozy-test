@@ -14,9 +14,9 @@ export interface BankSummary {
 export const bankApi = {
   summary: (): Promise<BankSummary> => apiRequest<BankSummary>('/api/bank/summary'),
 
-  /** Réponses possibles des thèmes, triées (autocomplétion de la partie) */
-  suggestions: (categories: Category[]): Promise<{ suggestions: string[] }> =>
-    apiRequest<{ suggestions: string[] }>(
+  /** Réponses possibles des thèmes et artistes de leurs chansons, triés (autocomplétion de la partie) */
+  suggestions: (categories: Category[]): Promise<{ suggestions: string[]; artists?: string[] }> =>
+    apiRequest<{ suggestions: string[]; artists?: string[] }>(
       `/api/bank/suggestions?categories=${encodeURIComponent(categories.join(','))}`
     ),
 

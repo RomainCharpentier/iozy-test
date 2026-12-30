@@ -11,6 +11,7 @@ import { broadcastRoomState, sendError } from './emit.js';
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { buildPool, normalizeCategoryList, playableQuestions, questionKey } from '../domain/bank.js';
 import { loadDeadKeys, recordMediaReport } from '../infrastructure/linkCheckRepository.js';
+import { isSongWithArtist } from '../domain/artists.js';
 import { normalizeRules, isSpeedRound, submitGuess, guessStateOf, everyoneDone, CLASSIC_RULES } from '../domain/round.js';
 import { FIELD_KEY_RE, cleanFields, guessKeys } from '../domain/questionFields.js';
 import { getPublicEvening } from '../domain/recap.js';
@@ -174,12 +175,17 @@ function refuseUnbalancedTeams(socket, room) {
  * l'un des deux quand il faut lire la banque (les cas sans lecture restent
  * synchrones, l'ordre des événements ne change pas).
  */
-function resolveQuestionPool(questions, categories, timeLimit) {
-  if (Array.isArray(questions) && questions.length > 0) return { pool: questions };
+function resolveQuestionPool(questions, categories, timeLimit, rules) {
+  // « Artistes » : que des chansons dont on connaît l'artiste
+  const suits = question => !rules.artists || isSongWithArtist(question);
+  if (Array.isArray(questions) && questions.length > 0) {
+    const pool = questions.filter(suits);
+    return pool.length > 0 ? { pool } : { error: ['NO_QUESTIONS', 'Aucune chanson dans cette sélection'] };
+  }
   if (!categories) return { error: ['NO_QUESTIONS', 'Aucune question disponible'] };
   return Promise.all([loadQuestions({ recent: true }), loadDeadKeys()]).then(
     ([data, dead]) => {
-      const playable = playableQuestions(data, dead);
+      const playable = playableQuestions(data, dead).filter(suits);
       const pool = buildPool(playable, categories, timeLimit);
       return pool.length > 0 ? { pool } : { error: ['NO_QUESTIONS', 'Aucune question dans ces thèmes'] };
     },
@@ -588,7 +594,10 @@ export function setupGameHandlers(socket, io) {
     // Thèmes cochés dans le salon, sinon ceux de room:create (invité devenu hôte)
     const chosenCategories = normalizeCategoryList(categories) ?? normalizeCategoryList(room.categories);
     const timeLimit = normalizeTimeLimit(defaultTimeLimit, room.defaultTimeLimit);
-    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit);
+    // Règles du salon : celles envoyées, sinon celles réglées dans le salon, sinon la
+    // règle classique (un client d'avant n'envoie pas de règles)
+    const chosenRules = normalizeRules(rules, room.rules ?? CLASSIC_RULES);
+    let resolved = resolveQuestionPool(questions, chosenCategories, timeLimit, chosenRules);
     if (resolved instanceof Promise) {
       resolved = await resolved;
       // La banque a été lue pendant que le salon pouvait changer : revérifier
@@ -614,9 +623,7 @@ export function setupGameHandlers(socket, io) {
 
     // Le serveur tire `questionCount` questions au hasard dans le pool
     // startTime conservé tel quel s'il est valide (diffusé aux clients, comme mediaUrl)
-    // Règles du salon : celles envoyées, sinon celles réglées dans le salon, sinon la
-    // règle classique (un client d'avant n'envoie pas de règles)
-    room.rules = normalizeRules(rules, room.rules ?? CLASSIC_RULES);
+    room.rules = chosenRules;
     startGame(room, sanitizeQuestionsFields(sanitizeQuestionsStartTime(resolved.pool)), timeLimit, normalizeQuestionCount(questionCount));
     // Thèmes choisis dans le salon après sa création : ils remplacent ceux de room:create
     // (pré-remplissage de « Changer les thèmes » en fin de partie).

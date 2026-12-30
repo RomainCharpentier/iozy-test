@@ -1,14 +1,12 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
-import { useState, useEffect, useId, useRef } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { CornerDownLeft } from 'lucide-react'
-import * as Popover from '@radix-ui/react-popover'
 import type { Player } from '@/lib/game/types'
 import SkipVoteButton from '@/pages/GamePage/question/SkipVoteButton'
-import { SUGGESTION_MIN_CHARS, formatFoundAt } from '@/lib/game/rules'
-import { normalizeAnswer } from '@/utils/answerNormalization'
-import { matchRange, rankSuggestions } from '@/pages/GamePage/question/suggestionMatch'
+import { formatFoundAt } from '@/lib/game/rules'
+import SuggestionList, { useSuggestionList } from '@/pages/GamePage/question/SuggestionList'
 import AttemptsBadge from '@/pages/GamePage/question/AttemptsBadge'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
@@ -46,20 +44,6 @@ interface AnswerInputProps {
   worth?: number
   /** Libellé du vote à la révélation quand la majorité suffit (A-05) */
   skipNeeded?: number
-}
-
-/** La suggestion, avec la partie qui correspond à la saisie en gras */
-function Highlighted({ text, typed }: { text: string; typed: string }) {
-  const range = matchRange(text, typed)
-  if (!range) return <>{text}</>
-  const [from, to] = range
-  return (
-    <>
-      {text.slice(0, from)}
-      <mark className={styles.suggestionMatch}>{text.slice(from, to)}</mark>
-      {text.slice(to)}
-    </>
-  )
 }
 
 type StatusTone = 'info' | 'pending' | 'miss' | 'found' | 'out' | 'saved'
@@ -141,105 +125,15 @@ export default function AnswerInput({
   worth,
   skipNeeded,
 }: AnswerInputProps) {
-  const [suggestions, setSuggestions] = useState<string[]>([])
-  const [selectedIndex, setSelectedIndex] = useState(-1)
-  const [open, setOpen] = useState(false)
-  // Valeur pour laquelle la liste a été fermée (suggestion choisie, Entrée, Échap) :
-  // elle ne se rouvre qu'à la prochaine modification du champ, qui reste toujours éditable.
-  const [dismissedValue, setDismissedValue] = useState<string | null>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const listboxId = useId()
   const hintId = useId()
-  const optionId = (index: number) => `${listboxId}-option-${index}`
-
-  // Suggestions : préfixe sur le pool, recalculées à chaque modification
-  useEffect(() => {
-    // Pas avant trois caractères (A-03) : deux lettres réduisaient le choix à une réponse
-    if (
-      disabled ||
-      !value.trim() ||
-      value.trim().length < SUGGESTION_MIN_CHARS ||
-      suggestionPool.length === 0
-    ) {
-      setSuggestions([])
-      setOpen(false)
-      setSelectedIndex(-1)
-      return
-    }
-
-    // « pokemon » propose « Pokémon », « aruto » → « Naruto » (suggestionMatch)
-    const matching = rankSuggestions(suggestionPool, value)
-
-    setSuggestions(matching)
-    setOpen(matching.length > 0 && value !== dismissedValue)
-    // La première est présélectionnée : Entrée sur « Supe » propose « Super Mario Bros. »
-    // au lieu de gâcher un essai sur un mot coupé. Échap ferme la liste pour envoyer la saisie.
-    setSelectedIndex(matching.length > 0 ? 0 : -1)
-  }, [value, suggestionPool, disabled, dismissedValue])
-
-  // Scroll automatique vers la suggestion sélectionnée
-  useEffect(() => {
-    if (selectedIndex >= 0 && contentRef.current) {
-      const selectedElement = contentRef.current.children[selectedIndex] as HTMLElement
-      // scrollIntoView absent de jsdom
-      selectedElement?.scrollIntoView?.({
-        behavior: 'smooth',
-        block: 'nearest',
-      })
-    }
-  }, [selectedIndex])
-
-  const closeSuggestions = (forValue: string) => {
-    setDismissedValue(forValue)
-    setOpen(false)
-    setSelectedIndex(-1)
-  }
-
-  // Choix d'une suggestion (clavier ou souris) : complète le champ, SANS l'envoyer.
-  // On relit, puis Entrée (ou « Proposer ») envoie : en règle « rapidité », un essai
-  // ne part jamais d'un choix dans la liste fait trop vite.
-  const chooseSuggestion = (suggestion: string) => {
-    closeSuggestions(suggestion)
-    onChange(suggestion)
-  }
-
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (disabled) return
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      const picked = open && selectedIndex >= 0 ? suggestions[selectedIndex] : undefined
-      // La suggestion est déjà ce qui est tapé (« bleach » → « Bleach ») : rien à
-      // compléter, Entrée envoie
-      if (picked && normalizeAnswer(picked) !== normalizeAnswer(value)) {
-        chooseSuggestion(picked)
-      } else if (picked) {
-        closeSuggestions(picked)
-        onChange(picked)
-        onSubmit(picked)
-      } else {
-        closeSuggestions(value)
-        onSubmit()
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      if (open && suggestions.length > 0) {
-        setSelectedIndex((prev) => (prev < suggestions.length - 1 ? prev + 1 : 0))
-      } else if (suggestions.length > 0) {
-        setOpen(true)
-        setSelectedIndex(0)
-      }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      if (open && suggestions.length > 0) {
-        setSelectedIndex((prev) => (prev > 0 ? prev - 1 : suggestions.length - 1))
-      } else if (suggestions.length > 0) {
-        setOpen(true)
-        setSelectedIndex(suggestions.length - 1)
-      }
-    } else if (e.key === 'Escape') {
-      if (open) closeSuggestions(value)
-    }
-  }
+  // Jamais de suggestions pendant le reveal
+  const list = useSuggestionList({
+    value,
+    pool: suggestionPool,
+    disabled: disabled || isReveal,
+    onChange,
+    onSubmit,
+  })
 
   // Essai raté (règle « rapidité ») : le champ tremble, le texte reste sélectionné
   const [shaking, setShaking] = useState(false)
@@ -266,24 +160,7 @@ export default function AnswerInput({
   }, [found])
   const out = !isReveal && !!attempts && !attempts.target.found && attempts.target.attemptsLeft <= 0
   const missed = !!attempts?.shakeKey && !attempts.target.found
-  // Jamais de suggestions pendant le reveal, ni quand la seule est déjà écrite
-  const nothingToAdd =
-    suggestions.length === 1 && normalizeAnswer(suggestions[0]) === normalizeAnswer(value)
-  const shouldOpen = open && suggestions.length > 0 && !nothingToAdd && !isReveal && !disabled
-
-  // Téléphone, clavier ouvert : la liste s'ouvre dessous. La page remonte juste assez pour la
-  // montrer, sans porter le champ plus haut que 45 % de la place : le cadran reste au-dessus.
-  useEffect(() => {
-    const list = contentRef.current
-    const view = window.visualViewport
-    if (!shouldOpen || !list?.parentElement || !view) return
-    const hidden = list.getBoundingClientRect().bottom + 8 - (view.offsetTop + view.height)
-    const room =
-      list.parentElement.getBoundingClientRect().top - view.offsetTop - view.height * 0.45
-    const by = Math.min(hidden, room)
-    if (by > 0) window.scrollBy({ top: by, behavior: 'smooth' })
-  }, [shouldOpen, suggestions.length])
-  const status = guessStatus({ attempts, saveStatus, missed, listOpen: shouldOpen })
+  const status = guessStatus({ attempts, saveStatus, missed, listOpen: list.isOpen })
   // « Proposer » (règle rapidité) : visible tant qu'on peut encore essayer
   const showPropose = !!attempts && !isReveal && !found && !out
   const hasAnswer = value.trim().length > 0
@@ -299,176 +176,128 @@ export default function AnswerInput({
     : {}
 
   return (
-    <Popover.Root
-      open={shouldOpen}
-      onOpenChange={(newOpen) => {
-        setOpen(newOpen)
-      }}
-    >
-      <div className={styles.answerInputWrapper}>
-        <Popover.Anchor asChild>
-          <motion.div
-            className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? `${styles.answerActionsMiss} ${styles.inputShake}` : ''}`}
-            {...revealAnimation}
-          >
-            <div className={styles.inputWrapper}>
-              {label && <span className={styles.fieldLabel}>{label}</span>}
-              <input
-                ref={inputRef}
-                type="text"
-                role="combobox"
-                // Au reveal, « Pas de réponse » est déjà le titre du résultat
-                placeholder={isReveal ? '' : placeholder}
-                value={found && foundMasked ? 'Trouvé ✓' : value}
-                onChange={(e) => {
-                  const newValue = e.target.value
-                  if (newValue.length <= 200) {
-                    onChange(newValue)
-                  }
-                }}
-                onKeyDown={handleKeyPress}
-                // Figé au reveal : lecture seule plutôt que disabled, pour que le focus
-                // clavier reste sur le champ (un champ désactivé le perd au profit de <body>)
-                readOnly={disabled}
-                aria-disabled={disabled || undefined}
-                maxLength={200}
-                className={`${styles.input} ${worth !== undefined && !isReveal ? styles.inputWithWorth : ''} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && !attempts && saveStatus !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && attempts ? styles.inputWithAttempts : ''} ${!isReveal && attempts?.target.found ? styles.inputFound : ''}`}
-                aria-label={label ?? 'Ta réponse'}
-                aria-describedby={hintId}
-                aria-autocomplete="list"
-                aria-expanded={shouldOpen}
-                aria-controls={listboxId}
-                aria-activedescendant={
-                  shouldOpen && selectedIndex >= 0 ? optionId(selectedIndex) : undefined
-                }
-                autoComplete="off"
-              />
-              {/* Au reveal, le résultat est lu avec le champ ; pendant la devinette, la ligne
+    <div className={styles.answerInputWrapper}>
+      <motion.div
+        className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? `${styles.answerActionsMiss} ${styles.inputShake}` : ''}`}
+        {...revealAnimation}
+      >
+        <div className={styles.inputWrapper}>
+          {label && <span className={styles.fieldLabel}>{label}</span>}
+          <input
+            ref={inputRef}
+            type="text"
+            {...list.inputProps}
+            // Au reveal, « Pas de réponse » est déjà le titre du résultat
+            placeholder={isReveal ? '' : placeholder}
+            value={found && foundMasked ? 'Trouvé ✓' : value}
+            onChange={(e) => {
+              const newValue = e.target.value
+              if (newValue.length <= 200) {
+                onChange(newValue)
+              }
+            }}
+            // Figé au reveal : lecture seule plutôt que disabled, pour que le focus
+            // clavier reste sur le champ (un champ désactivé le perd au profit de <body>)
+            readOnly={disabled}
+            aria-disabled={disabled || undefined}
+            maxLength={200}
+            className={`${styles.input} ${worth !== undefined && !isReveal ? styles.inputWithWorth : ''} ${label ? styles.inputLabelled : ''} ${disabled ? styles.inputDisabled : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.inputCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.inputIncorrect : ''} ${!isReveal && !attempts && saveStatus !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && attempts ? styles.inputWithAttempts : ''} ${!isReveal && attempts?.target.found ? styles.inputFound : ''}`}
+            aria-label={label ?? 'Ta réponse'}
+            aria-describedby={hintId}
+          />
+          {/* Au reveal, le résultat est lu avec le champ ; pendant la devinette, la ligne
                   d'état visible sous le champ porte cet identifiant */}
-              {isReveal && (
-                <span id={hintId} className={styles.visuallyHidden}>
-                  {isCorrect === true
-                    ? 'Réponse correcte.'
-                    : isCorrect === false
-                      ? 'Réponse incorrecte.'
-                      : ''}
-                </span>
-              )}
-              {!isReveal && attempts && (
-                <AttemptsBadge target={attempts.target} pending={attempts.pending} />
-              )}
-              {!isReveal && !attempts && worth !== undefined && (
-                <span
-                  className={`${styles.worth} ${saveStatus === 'saved' ? styles.worthKept : ''}`}
-                  data-testid="answer-worth"
-                >
-                  {worth} pt{worth > 1 ? 's' : ''}
-                </span>
-              )}
-              {!isReveal && !attempts && saveStatus === 'saved' && (
-                <span
-                  className={styles.checkIcon}
-                  title="Réponse enregistrée"
-                  aria-hidden="true"
-                  data-testid="answer-status-saved"
-                >
-                  ✓{worth === undefined && <span className={styles.checkText}>Envoyée</span>}
-                </span>
-              )}
-              {!isReveal && !attempts && saveStatus === 'pending' && (
-                <span
-                  className={`${styles.checkIcon} ${styles.checkIconPending}`}
-                  title="Enregistrement de la réponse…"
-                  aria-hidden="true"
-                  data-testid="answer-status-pending"
-                >
-                  …
-                </span>
-              )}
-            </div>
-            {extra}
-            {showPropose && (
-              <button
-                type="button"
-                className={styles.proposeBtn}
-                onClick={() => {
-                  closeSuggestions(value)
-                  onSubmit()
-                }}
-                // Le focus reste dans le champ : on retape tout de suite après un raté
-                onMouseDown={(e) => e.preventDefault()}
-                disabled={disabled || !hasAnswer || attempts?.pending}
-                data-testid="propose-button"
-              >
-                <CornerDownLeft size={16} aria-hidden="true" />
-                <span className={styles.proposeLabel}>Proposer</span>
-                <span className={styles.visuallyHidden}>ma réponse</span>
-              </button>
-            )}
-            {onSkipVote && (
-              <SkipVoteButton
-                onVote={() => {
-                  closeSuggestions(value)
-                  onSkipVote()
-                }}
-                skipVotes={skipVotes}
-                players={players}
-                isReveal={isReveal}
-                isGameEnded={isGameEnded}
-                ready={isMediaReady && !waitingForGo}
-                needed={skipNeeded}
-              />
-            )}
-            {shouldOpen && (
-              <div
-                className={styles.suggestions}
-                role="listbox"
-                id={listboxId}
-                aria-label="Suggestions"
-                ref={contentRef}
-              >
-                {suggestions.map((suggestion, index) => (
-                  <div
-                    key={suggestion}
-                    id={optionId(index)}
-                    role="option"
-                    // Le surlignage coupe le texte en morceaux : le nom reste entier
-                    aria-label={suggestion}
-                    aria-selected={index === selectedIndex}
-                    className={`${styles.suggestion} ${index === selectedIndex ? styles.suggestionActive : ''}`}
-                    onClick={() => chooseSuggestion(suggestion)}
-                    // La liste s'ouvre parfois sous une souris immobile : elle n'a rien choisi
-                    onMouseMove={(e) => {
-                      if (e.movementX || e.movementY) setSelectedIndex(index)
-                    }}
-                    onMouseDown={(e) => {
-                      // Garder le focus dans le champ
-                      e.preventDefault()
-                    }}
-                  >
-                    <Highlighted text={suggestion} typed={value} />
-                  </div>
-                ))}
-              </div>
-            )}
-          </motion.div>
-        </Popover.Anchor>
-        {!isReveal && (
-          <p
-            id={hintId}
-            className={
-              attempts ? `${styles.status} ${styles[`status_${status.tone}`]}` : styles.statusQuiet
-            }
-            aria-live="polite"
-            data-testid="answer-status"
-            data-tone={status.tone}
+          {isReveal && (
+            <span id={hintId} className={styles.visuallyHidden}>
+              {isCorrect === true
+                ? 'Réponse correcte.'
+                : isCorrect === false
+                  ? 'Réponse incorrecte.'
+                  : ''}
+            </span>
+          )}
+          {!isReveal && attempts && (
+            <AttemptsBadge target={attempts.target} pending={attempts.pending} />
+          )}
+          {!isReveal && !attempts && worth !== undefined && (
+            <span
+              className={`${styles.worth} ${saveStatus === 'saved' ? styles.worthKept : ''}`}
+              data-testid="answer-worth"
+            >
+              {worth} pt{worth > 1 ? 's' : ''}
+            </span>
+          )}
+          {!isReveal && !attempts && saveStatus === 'saved' && (
+            <span
+              className={styles.checkIcon}
+              title="Réponse enregistrée"
+              aria-hidden="true"
+              data-testid="answer-status-saved"
+            >
+              ✓{worth === undefined && <span className={styles.checkText}>Envoyée</span>}
+            </span>
+          )}
+          {!isReveal && !attempts && saveStatus === 'pending' && (
+            <span
+              className={`${styles.checkIcon} ${styles.checkIconPending}`}
+              title="Enregistrement de la réponse…"
+              aria-hidden="true"
+              data-testid="answer-status-pending"
+            >
+              …
+            </span>
+          )}
+        </div>
+        {extra}
+        {showPropose && (
+          <button
+            type="button"
+            className={styles.proposeBtn}
+            onClick={() => {
+              list.close(value)
+              onSubmit()
+            }}
+            // Le focus reste dans le champ : on retape tout de suite après un raté
+            onMouseDown={(e) => e.preventDefault()}
+            disabled={disabled || !hasAnswer || attempts?.pending}
+            data-testid="propose-button"
           >
-            {status.text}
-          </p>
+            <CornerDownLeft size={16} aria-hidden="true" />
+            <span className={styles.proposeLabel}>Proposer</span>
+            <span className={styles.visuallyHidden}>ma réponse</span>
+          </button>
         )}
-        {/* Sa place reste à la révélation : sans elle, tout l'écran descendait d'une ligne */}
-        {isReveal && attempts && <p className={styles.status} aria-hidden="true" />}
-      </div>
-    </Popover.Root>
+        {onSkipVote && (
+          <SkipVoteButton
+            onVote={() => {
+              list.close(value)
+              onSkipVote()
+            }}
+            skipVotes={skipVotes}
+            players={players}
+            isReveal={isReveal}
+            isGameEnded={isGameEnded}
+            ready={isMediaReady && !waitingForGo}
+            needed={skipNeeded}
+          />
+        )}
+        <SuggestionList list={list} />
+      </motion.div>
+      {!isReveal && (
+        <p
+          id={hintId}
+          className={
+            attempts ? `${styles.status} ${styles[`status_${status.tone}`]}` : styles.statusQuiet
+          }
+          aria-live="polite"
+          data-testid="answer-status"
+          data-tone={status.tone}
+        >
+          {status.text}
+        </p>
+      )}
+      {/* Sa place reste à la révélation : sans elle, tout l'écran descendait d'une ligne */}
+      {isReveal && attempts && <p className={styles.status} aria-hidden="true" />}
+    </div>
   )
 }

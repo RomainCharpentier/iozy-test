@@ -79,12 +79,27 @@ export function normalizeFieldAnswers(fieldAnswers, answerMax = 200) {
   return clean;
 }
 
+/** « Lady Gaga, Bruno Mars » : les artistes d'une chanson, un par un */
+export function artistNames(artist) {
+  return artist.split(',').map(name => name.trim()).filter(Boolean);
+}
+
+/** Un champ est-il juste ? Pour l'artiste d'un duo, un seul suffit ; aucun nom faux à côté */
+export function matchesField(key, answer, expected) {
+  if (compareAnswers(answer, expected)) return true;
+  if (key !== 'artist' || typeof answer !== 'string') return false;
+  const names = artistNames(expected);
+  const isOne = text => names.some(name => compareAnswers(text, name));
+  const typed = answer.split(/,|&|\s(?:et|and|feat\.?|ft\.?)\s/i).map(text => text.trim()).filter(Boolean);
+  return isOne(answer) || (typed.length > 1 && typed.every(isOne));
+}
+
 /** Juste/faux de chaque champ à deviner pour les réponses d'un joueur */
 export function validateFieldAnswers(question, fieldAnswers) {
   const fields = cleanFields(question?.fields);
   const result = {};
   for (const key of guessKeys(question)) {
-    result[key] = compareAnswers(fieldAnswers?.[key] ?? '', fields[key]);
+    result[key] = matchesField(key, fieldAnswers?.[key] ?? '', fields[key]);
   }
   return result;
 }

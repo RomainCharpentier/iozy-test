@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
-import { GAME_MODES, modeOf, withMode } from '../modes'
+import { GAME_MODES, isSongTheme, modeOf, withMode } from '../modes'
 import { DEFAULT_RULES, rulesWithTeams } from '../rules'
 
-describe('les cinq jeux', () => {
+describe('les six jeux', () => {
   it('chaque jeu se retrouve dans les règles qu’il pose, d’où qu’on vienne', () => {
     for (const from of GAME_MODES) {
       const before = withMode(DEFAULT_RULES, from.id)
@@ -37,6 +37,11 @@ describe('les cinq jeux', () => {
   it('des manches spéciales « Parfois » ne font pas « Folie »', () => {
     expect(modeOf({ ...DEFAULT_RULES, specials: 'sometimes' }).id).toBe('classic')
     expect(modeOf({ ...DEFAULT_RULES, specials: 'often', variants: [] }).id).toBe('classic')
+  })
+
+  it('« Artistes » ne garde que les thèmes de chansons', () => {
+    const themes = ['chansons', 'chansons:Rock', 'youtubeurs', 'animes-openings', 'disney', 'jeux']
+    expect(themes.filter(isSongTheme)).toEqual(['chansons', 'chansons:Rock', 'youtubeurs'])
   })
 
   it('les images existent', () => {

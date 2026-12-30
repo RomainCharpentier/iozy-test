@@ -75,7 +75,7 @@ vi.mock('@/services/categoryService', () => ({
 }))
 
 vi.mock('@/pages/GamePage/question/useAnswerSuggestions', () => ({
-  useAnswerSuggestions: () => SUGGESTIONS,
+  useAnswerSuggestions: () => SUGGESTIONS_FOUND,
 }))
 
 vi.mock('@/utils/sounds', () => ({
@@ -95,6 +95,8 @@ import Game from '@/pages/GamePage/Game'
 import { AUTO_SEND_DELAY_MS } from '@/pages/GamePage/question/useAnswerAutoSend'
 
 const SUGGESTIONS = ['Naruto', 'Nana', 'Bleach']
+// Le même objet à chaque rendu, comme l'état du vrai hook
+const SUGGESTIONS_FOUND = { titles: SUGGESTIONS, artists: ['Lady Gaga', 'Bruno Mars'] }
 const ROOM = 'ABC123'
 const DURATION_MS = 20000
 
@@ -1107,5 +1109,38 @@ describe('Fin de partie manquée pendant une coupure', () => {
     expect(input().readOnly).toBe(false)
     type('Bleach')
     expect(input().value).toBe('Bleach')
+  })
+})
+
+describe('Jeu « Artistes »', () => {
+  const artist = () => screen.getByRole('combobox', { name: 'Artiste' }) as HTMLInputElement
+  const fieldsSent = () =>
+    fakeSocket.emitted.filter((e) => e.event === 'game:answer').map((e) => e.payload.fields)
+
+  it('l’artiste a son autocomplétion : Entrée complète, puis envoie', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
+    server('room:rejoined')
+    server('game:start', {
+      questions: publicQuestions.map((q) => ({ ...q, guess: ['artist'] })),
+      questionIndex: 0,
+      players,
+    })
+    server('game:go', { durationMs: DURATION_MS })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(150)
+
+    fireEvent.change(artist(), { target: { value: 'gaga' } })
+    expect(screen.getAllByRole('option').map((o) => o.getAttribute('aria-label'))).toEqual([
+      'Lady Gaga',
+    ])
+    fireEvent.keyDown(artist(), { key: 'Enter' })
+    expect(artist().value).toBe('Lady Gaga')
+    expect(screen.queryByRole('listbox')).toBeNull()
+    advance(AUTO_SEND_DELAY_MS)
+    expect(fieldsSent().at(-1)).toEqual({ artist: 'Lady Gaga' })
   })
 })

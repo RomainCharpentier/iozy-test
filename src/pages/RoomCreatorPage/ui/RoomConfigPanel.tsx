@@ -4,7 +4,7 @@ import styles from '@/pages/RoomCreatorPage/ui/RoomConfigPanel.module.scss'
 import { Check, ChevronDown, Minus, Play, SlidersHorizontal } from 'lucide-react'
 import { ModeSymbol } from '@/components/common/LobbyStage'
 import LobbyBar from '@/components/common/LobbyBar'
-import { GAME_MODES, modeOf, withMode } from '@/lib/game/modes'
+import { GAME_MODES, isSongTheme, modeOf, withMode } from '@/lib/game/modes'
 import { stageOf } from '@/lib/avatar/player'
 import { VARIANT_ICONS } from '@/lib/game/variantIcons'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
@@ -197,9 +197,10 @@ export default function RoomConfigPanel({
 
   // Les thèmes proposés : ceux qui ont des questions, dans l'ordre de la banque, plus un
   // thème coché qui n'en aurait plus (pour pouvoir le décocher).
-  const playableIds = countsByCategory
+  const withQuestions = countsByCategory
     ? categoryInfos.map((c) => c.id).filter((id) => (countsByCategory.get(id) ?? 0) > 0)
     : []
+  const playableIds = rules?.artists ? withQuestions.filter(isSongTheme) : withQuestions
   const themeIds = [
     ...playableIds,
     ...selectedCategories.filter((id) => !playableIds.includes(id) && !isSubTheme(id)),
@@ -369,6 +370,13 @@ export default function RoomConfigPanel({
                   if (m.id === mode.id) return
                   soundManager.playClick()
                   onRulesChange(withMode(rules, m.id))
+                  // Aucune chanson cochée : toutes, plutôt qu'une partie vide
+                  if (m.id === 'artists' && !selectedCategories.some(isSongTheme)) {
+                    onCategoriesChange?.([
+                      ...selectedCategories,
+                      ...withQuestions.filter(isSongTheme),
+                    ])
+                  }
                 }}
               >
                 <img className={styles.modeDecor} src={stageOf(m.decor)} alt="" />
@@ -563,7 +571,7 @@ export default function RoomConfigPanel({
                 label="Réponse"
                 small
                 value={rules.choices}
-                onChange={(choices) => setRules({ choices })}
+                onChange={(choices) => setRules({ choices, artists: false })}
                 options={[
                   { value: false, label: 'Écrire', testId: 'choices-off' },
                   { value: true, label: 'Choisir parmi quatre', testId: 'choices-on' },

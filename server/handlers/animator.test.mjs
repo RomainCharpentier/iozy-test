@@ -66,7 +66,7 @@ describe('Hôte animateur (DR-10)', () => {
       answer: 'Le Roi Lion',
       aliases: ['Lion King', 'LRL'],
       fields: { artist: 'Elton John' },
-      guess: ['artist'],
+      guess: [],
     })
     await sleep(50)
     for (const client of [paul, lea, tv]) {
@@ -102,8 +102,6 @@ describe('Hôte animateur (DR-10)', () => {
     for (const [client, text] of [[paul, 'Le Roi Lion'], [lea, 'Lion King']]) {
       client.emit('game:guess', { roomCode, text })
       assert.strictEqual((await client.waitFor('game:guess-result')).correct, true)
-      client.emit('game:guess', { roomCode, text: 'Elton John', field: 'artist' })
-      await client.waitFor('game:guess-result')
     }
     await paul.waitFor('game:reveal')
 

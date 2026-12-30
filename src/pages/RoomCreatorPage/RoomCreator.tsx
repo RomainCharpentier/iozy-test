@@ -1,5 +1,5 @@
 import type { RoomPreset } from '@/lib/game/GameContext'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { toast } from 'sonner'
 import type { Category } from '@/types'
 import type { Player } from '@/lib/game/types'
@@ -20,7 +20,7 @@ import { teamsReady } from '@/lib/game/teams'
 import LobbyStage, { PlayersToggle } from '@/components/common/LobbyStage'
 import RoomInvite from '@/components/common/RoomInvite'
 import SoundCheckButton from '@/components/common/SoundCheckButton'
-import { modeOf } from '@/lib/game/modes'
+import { isSongTheme, modeOf } from '@/lib/game/modes'
 import { getPlayerId } from '@/utils/playerId'
 import { useLobbyChat } from '@/components/common/useLobbyChat'
 import chatStyles from '@/components/common/LobbyChat.module.scss'
@@ -151,6 +151,11 @@ export default function RoomCreator({
     roomGone,
     leaveRoom,
   } = socketCreate
+  // « Artistes » ne joue que des chansons ; les autres thèmes cochés reviennent avec les autres jeux
+  const gameCategories = useMemo(
+    () => (rules.artists ? selectedCategories.filter(isSongTheme) : selectedCategories),
+    [rules.artists, selectedCategories]
+  )
   const chat = useLobbyChat(roomCode, players)
 
   // Charger le nombre de questions disponibles lorsque les catégories changent
@@ -159,7 +164,7 @@ export default function RoomCreator({
     const loadAvailableCount = async () => {
       try {
         // Le résumé public suffit (F-02)
-        const availableCount = await countAvailable(selectedCategories)
+        const availableCount = await countAvailable(gameCategories)
         if (cancelled) return
         if (isNaN(availableCount) || availableCount < 0) {
           setAvailableQuestionsCount(0)
@@ -195,7 +200,7 @@ export default function RoomCreator({
     return () => {
       cancelled = true
     }
-  }, [selectedCategories, initialQuestionCount])
+  }, [gameCategories, initialQuestionCount])
 
   // Réglages envoyés au serveur à chaque changement : les invités lisent la partie
   // qui les attend (nombre, thèmes, durée, règle) avant le premier extrait (A-06)
@@ -205,7 +210,7 @@ export default function RoomCreator({
       getSocket()?.emit('room:settings', {
         roomCode,
         rules,
-        categories: selectedCategories,
+        categories: gameCategories,
         defaultTimeLimit: timeLimit,
         hostPlays,
         difficulty,
@@ -220,7 +225,7 @@ export default function RoomCreator({
   }, [
     roomCode,
     rules,
-    selectedCategories,
+    gameCategories,
     timeLimit,
     questionCount,
     hostPlays,
@@ -248,7 +253,7 @@ export default function RoomCreator({
 
   /** Les réglages du salon, à garder pour rejouer cette partie */
   const currentGame = () => ({
-    categories: selectedCategories,
+    categories: gameCategories,
     questionCount: questionCount >= QUESTION_COUNT.MIN ? questionCount : QUESTION_COUNT.DEFAULT,
     timeLimit,
     rules,
@@ -334,7 +339,7 @@ export default function RoomCreator({
         roomCode,
         defaultTimeLimit: timeLimit,
         questionCount: questionCount,
-        categories: selectedCategories,
+        categories: gameCategories,
         rules,
         hostPlays,
         difficulty,
@@ -353,7 +358,7 @@ export default function RoomCreator({
     if (questionCount === 0 || availableQuestionsCount === 0) return
     soloStartedRef.current = true
     // Les réglages partent 150 ms après un changement, trop tard : le salon se démonte au départ
-    getSocket()?.emit('room:settings', { roomCode, categories: selectedCategories, lateJoin })
+    getSocket()?.emit('room:settings', { roomCode, categories: gameCategories, lateJoin })
     void handleStartGame()
     // Un seul lancement, au premier état prêt (handleStartGame lit l’état du rendu courant)
   }, [preset?.solo, roomCode, questionCount, availableQuestionsCount])
@@ -370,7 +375,7 @@ export default function RoomCreator({
   }
 
   const getStartError = (): string | null => {
-    if (selectedCategories.length === 0) return 'Choisis au moins un thème'
+    if (gameCategories.length === 0) return 'Choisis au moins un thème'
     if (!currentPlayerName) return 'Tu dois choisir ton nom pour lancer'
     if (players.length === 0) return 'Attends qu’au moins un joueur arrive'
     if (!hostPlays && players.filter((p) => !p.isHost).length === 0)
@@ -438,8 +443,12 @@ export default function RoomCreator({
       )}
       <RoomConfigPanel
         chat={chat.button}
-        categories={selectedCategories}
-        onCategoriesChange={handleCategoriesChange}
+        categories={gameCategories}
+        onCategoriesChange={(next) =>
+          handleCategoriesChange(
+            rules.artists ? [...selectedCategories.filter((id) => !isSongTheme(id)), ...next] : next
+          )
+        }
         timeLimit={timeLimit}
         questionCount={questionCount >= QUESTION_COUNT.MIN ? questionCount : 0}
         availableQuestionsCount={Math.max(0, availableQuestionsCount || 0)}
@@ -447,7 +456,7 @@ export default function RoomCreator({
         onQuestionCountChange={setQuestionCount}
         onStartGame={handleStartGame}
         canStart={
-          selectedCategories.length > 0 &&
+          gameCategories.length > 0 &&
           !!currentPlayerName &&
           players.length > 0 &&
           (hostPlays || players.some((p) => !p.isHost)) &&
@@ -473,7 +482,7 @@ export default function RoomCreator({
         playerCount={players.length}
         save={
           <SaveGameType
-            disabled={selectedCategories.length === 0}
+            disabled={gameCategories.length === 0}
             onSave={(name) => {
               saveGameType({ name, ...currentGame() })
               toast.success(`Enregistrée : ${name}`)

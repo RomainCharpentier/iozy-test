@@ -72,7 +72,7 @@ vi.mock('@/services/categoryService', () => ({
 }))
 
 vi.mock('@/pages/GamePage/question/useAnswerSuggestions', () => ({
-  useAnswerSuggestions: () => SUGGESTIONS,
+  useAnswerSuggestions: () => SUGGESTIONS_FOUND,
 }))
 
 vi.mock('@/utils/sounds', () => ({
@@ -91,6 +91,8 @@ vi.mock('@/utils/playerId', () => ({
 import Game from '@/pages/GamePage/Game'
 
 const SUGGESTIONS = ['Naruto', 'Nana', 'Bleach']
+// Le même objet à chaque rendu, comme l'état du vrai hook
+const SUGGESTIONS_FOUND = { titles: SUGGESTIONS, artists: ['Lady Gaga', 'Bruno Mars'] }
 const ROOM = 'ABC123'
 const DURATION_MS = 20000
 

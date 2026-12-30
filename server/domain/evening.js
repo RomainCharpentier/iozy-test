@@ -126,10 +126,11 @@ export function buildGameRecord(room, endedAt) {
   const game = {
     endedAt,
     mode: room.rules?.mode === 'speed' ? 'speed' : 'classic',
-    // Ce qui nomme le jeu joué (Survie, Quatre choix, Folie)
+    // Ce qui nomme le jeu joué (Survie, Quatre choix, Artistes, Folie)
     rules: {
       survival: isSurvival(room),
       choices: room.rules?.choices === true,
+      artists: room.rules?.artists === true,
       specials: room.rules?.specials ?? 'never',
       variants: room.rules?.variants ?? [],
     },

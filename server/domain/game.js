@@ -7,6 +7,7 @@ import { matchesAnswer, otherAcceptedAnswers } from './answerUtils.js';
 import { guessKeys, cleanFields, validateFieldAnswers } from './questionFields.js';
 import { dedupeQuestions, drawQuestions } from './questionDraw.js';
 import { withStartFractions } from './questionMedia.js';
+import { withArtists } from './artists.js';
 import { withChoices } from './choices.js';
 import { isSpeedRound, totalizeSpeedRound, withVariants, guessDurationMs, classicPoints } from './round.js';
 import { buildRecap, recordEvening, recordRound } from './recap.js';
@@ -67,12 +68,12 @@ function drawForEvening(room, pool, count) {
     return drawQuestions(pool, count, { avoid: played.slice(0, -1), previous: played.at(-1) ?? [], priority: drawPriority(room) });
 }
 
-/** Prépare des extraits tirés : départ au hasard, manches spéciales, titres à choisir */
+/** Prépare des extraits tirés : départ au hasard, manches spéciales, artiste à trouver, titres à choisir */
 export function prepareQuestions(room, selection) {
     const pool = room.questionPool?.length ? room.questionPool : selection;
-    const prepared = withChoices(withVariants(withStartFractions(selection), room.rules), room.rules, pool);
     // « Survie » : le titre seul sauve une vie, pas de champ en plus
-    return isSurvival(room) ? prepared.map(({ guess: _guess, ...question }) => question) : prepared;
+    const asked = withArtists(withStartFractions(selection), isSurvival(room) ? null : room.rules);
+    return withChoices(withVariants(asked, room.rules), room.rules, pool);
 }
 
 /**

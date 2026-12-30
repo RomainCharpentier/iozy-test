@@ -239,7 +239,8 @@ export default function Game({
     answer: string
     accepted?: string[]
   } | null>(null)
-  const answerSuggestions = useAnswerSuggestions(gameQuestions)
+  const { titles: answerSuggestions, artists: artistSuggestions } =
+    useAnswerSuggestions(gameQuestions)
 
   // La liste d'extraits de la partie en cours. « Le dernier choisit » et la fin d'une « Survie »
   // la changent en route : seul `game:start` décide qu'une autre partie commence.
@@ -1663,6 +1664,7 @@ export default function Game({
                 }
                 validatedAnswers={validatedAnswers}
                 answerSuggestions={answerSuggestions}
+                artistSuggestions={artistSuggestions}
                 revealedAnswer={currentRevealedAnswer}
                 acceptedAnswers={currentReveal?.accepted}
                 waitingForGo={waitingForGo}

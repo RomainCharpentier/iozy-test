@@ -13,8 +13,8 @@
  * qu'à la validation de fin de chrono : le classement ne bouge qu'à la révélation.
  */
 
-import { matchesAnswer, compareAnswers } from './answerUtils.js';
-import { cleanFields, guessKeys } from './questionFields.js';
+import { matchesAnswer } from './answerUtils.js';
+import { cleanFields, guessKeys, matchesField } from './questionFields.js';
 import { isOut, isSurvival, survivalPoints } from './survival.js';
 
 export const MAX_ATTEMPTS = 3;
@@ -44,7 +44,7 @@ export const FLASH_POINTS = 2;
 export const TEMPO_RATES = [0.5, 2];
 export const TEMPO_POINTS = 2;
 
-export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, hints: true, typingHelp: true, choices: false, survival: false, lastPicks: false, specials: 'never', variants: VARIANTS });
+export const CLASSIC_RULES = Object.freeze({ mode: 'classic', hintAtStart: true, hints: true, typingHelp: true, choices: false, survival: false, artists: false, lastPicks: false, specials: 'never', variants: VARIANTS });
 
 /**
  * Règles reçues d'un client : `mode`, `hintAtStart` (indice dès le début, sinon à
@@ -64,6 +64,8 @@ export function normalizeRules(input, fallback = CLASSIC_RULES) {
     choices: typeof input.choices === 'boolean' ? input.choices : (fallback.choices ?? false),
     // « Survie » : trois vies, sans équipes seulement (`survival.js`)
     survival: typeof input.survival === 'boolean' ? input.survival : (fallback.survival ?? false),
+    // « Artistes » : que des chansons, l'artiste à trouver aussi (`artists.js`)
+    artists: typeof input.artists === 'boolean' ? input.artists : (fallback.artists ?? false),
     // « Le dernier choisit » le thème, tous les trois extraits (`themePick.js`)
     lastPicks: typeof input.lastPicks === 'boolean' ? input.lastPicks : (fallback.lastPicks ?? false),
     attempts: ATTEMPT_CHOICES.includes(input.attempts) ? input.attempts : (fallback.attempts ?? MAX_ATTEMPTS),
@@ -248,7 +250,7 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
     game.answers[playerId] = trimmed;
   }
 
-  const correct = field ? compareAnswers(trimmed, expected) : matchesAnswer(trimmed, question);
+  const correct = field ? matchesField(field, trimmed, expected) : matchesAnswer(trimmed, question);
   if (correct) {
     const atMs = Math.max(0, Math.min(now - game.startedAt, game.durationMs));
     target.found = true;

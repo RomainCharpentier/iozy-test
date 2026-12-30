@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Category, Question } from '@/types'
-import { loadSuggestions } from '@/services/bankService'
+import { loadSuggestions, type Suggestions } from '@/services/bankService'
 
 /**
  * Construit une liste de suggestions dédoublonnée et triée (l'ordre ne trahit aucune question).
@@ -18,9 +18,11 @@ export function buildSuggestionPool(answers: unknown[]): string[] {
  * triés, via la route publique `/api/bank/suggestions` (la banque
  * entière est réservée à l'éditeur, F-02). Les questions reçues du serveur de jeu
  * n'ont plus de champ `answer` avant le reveal, et la liste ne permet pas de savoir
- * quelle réponse correspond à la question en cours.
+ * quelle réponse correspond à la question en cours. Les artistes servent au jeu « Artistes ».
  */
-export function useAnswerSuggestions(questions: Question[]): string[] {
+const NONE: Suggestions = { titles: [], artists: [] }
+
+export function useAnswerSuggestions(questions: Question[]): Suggestions {
   const categoriesKey = useMemo(() => {
     const categories = new Set<string>()
     for (const q of questions) {
@@ -30,18 +32,18 @@ export function useAnswerSuggestions(questions: Question[]): string[] {
     return Array.from(categories).sort().join('|')
   }, [questions])
 
-  const [pool, setPool] = useState<string[]>([])
+  const [pool, setPool] = useState<Suggestions>(NONE)
 
   useEffect(() => {
     if (!categoriesKey) {
-      setPool([])
+      setPool(NONE)
       return
     }
     let cancelled = false
     const categories = categoriesKey.split('|') as Category[]
     // Vide si l'API est indisponible : suggestions désactivées
-    loadSuggestions(categories).then((answers) => {
-      if (!cancelled) setPool(buildSuggestionPool(answers))
+    loadSuggestions(categories).then(({ titles, artists }) => {
+      if (!cancelled) setPool({ titles: buildSuggestionPool(titles), artists })
     })
     return () => {
       cancelled = true

@@ -10,6 +10,7 @@ import {
   Check,
   Heart,
   LayoutGrid,
+  MicVocal,
   Pencil,
   Sparkles,
   X,
@@ -50,6 +51,7 @@ const MODE_ICONS: Record<GameModeId, typeof Zap> = {
   speed: Zap,
   survival: Heart,
   choices: LayoutGrid,
+  artists: MicVocal,
   frenzy: Sparkles,
 }
 

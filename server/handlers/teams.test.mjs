@@ -9,7 +9,7 @@ import assert from 'node:assert'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { startServer, createRoom, joinRoom, startGame, sleep, CLASSIC, SPEED } from './socketTestKit.mjs'
+import { startServer, createRoom, joinRoom, startGame, sleep, ARTISTS, CLASSIC, SPEED } from './socketTestKit.mjs'
 import { flushMemoryWrites } from './eveningRecorder.js'
 import { loadEvenings } from '../infrastructure/eveningRepository.js'
 import { getRoomPreview } from '../domain/room.js'
@@ -135,7 +135,7 @@ describe('Équipes (N-04) : salon et partie', () => {
     // rose : Hugo, Lea ; violet : Paul, Max
     assert.deepStrictEqual(teamsOf(state), { Hugo: 'rose', Paul: 'violet', Lea: 'rose', Max: 'violet' })
 
-    const started = await startGame(host, roomCode, CLASSIC)
+    const started = await startGame(host, roomCode, ARTISTS)
     assert.deepStrictEqual(Object.fromEntries(started.players.map(p => [p.name, p.team])), teamsOf(state))
     const all = [host, paul, lea, max]
     const idOf = name => started.players.find(p => p.name === name).id

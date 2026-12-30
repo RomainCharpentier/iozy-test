@@ -1,7 +1,10 @@
+import type { Category } from '@/types'
+import { fieldKindFor } from '@/lib/questionFields'
 import { VARIANTS, type GameRules } from './rules'
+import { parentOf } from './subThemes'
 
-/** Les cinq jeux du salon : des raccourcis vers les règles, rien que le serveur ne connaisse */
-export type GameModeId = 'classic' | 'speed' | 'survival' | 'choices' | 'frenzy'
+/** Les six jeux du salon : des raccourcis vers les règles, rien que le serveur ne connaisse */
+export type GameModeId = 'classic' | 'speed' | 'survival' | 'choices' | 'artists' | 'frenzy'
 
 export interface GameModeInfo {
   id: GameModeId
@@ -44,6 +47,13 @@ export const GAME_MODES: GameModeInfo[] = [
     chibi: { avatar: 'miso', outfit: 'detective' },
   },
   {
+    id: 'artists',
+    name: 'Artistes',
+    rule: 'Titre et artiste',
+    decor: 'vert',
+    chibi: { avatar: 'diva', outfit: 'cabaret' },
+  },
+  {
     id: 'frenzy',
     name: 'Folie',
     rule: 'Vitesse, image, éclair',
@@ -58,9 +68,11 @@ export function modeOf(rules: GameRules): GameModeInfo {
     ? 'survival'
     : rules.choices
       ? 'choices'
-      : rules.specials === 'often' && rules.variants.length > 0
-        ? 'frenzy'
-        : rules.mode
+      : rules.artists
+        ? 'artists'
+        : rules.specials === 'often' && rules.variants.length > 0
+          ? 'frenzy'
+          : rules.mode
   return GAME_MODES.find((mode) => mode.id === id) ?? GAME_MODES[0]
 }
 
@@ -72,7 +84,11 @@ export function withMode(rules: GameRules, id: GameModeId): GameRules {
     mode: id === 'speed' ? 'speed' : 'classic',
     survival: id === 'survival',
     choices: id === 'choices',
+    artists: id === 'artists',
     specials: id === 'frenzy' ? 'often' : 'never',
     variants: id === 'frenzy' ? VARIANTS : rules.variants,
   }
 }
+
+/** Un thème de chansons, le seul genre du jeu « Artistes » (même lecture que le serveur) */
+export const isSongTheme = (id: Category) => fieldKindFor([parentOf(id)]) === 'song'

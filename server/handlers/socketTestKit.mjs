@@ -9,18 +9,19 @@ import { io as connectClient } from 'socket.io-client'
 export const QUESTIONS = [
   {
     id: 'q1',
-    category: 'pop',
+    category: 'musique',
     mediaUrl: 'https://youtu.be/aaaaaaaaaaa',
     answer: 'Le Roi Lion',
     aliases: ['Lion King'],
     fields: { artist: 'Elton John' },
-    guess: ['artist'],
     timeLimit: 10,
   },
-  { id: 'q2', category: 'pop', mediaUrl: 'https://youtu.be/bbbbbbbbbbb', answer: 'Song 2', timeLimit: 10 },
+  { id: 'q2', category: 'musique', mediaUrl: 'https://youtu.be/bbbbbbbbbbb', answer: 'Song 2', fields: { artist: 'Blur' }, timeLimit: 10 },
 ]
 
 export const SPEED = { mode: 'speed', hintAtStart: true, typingHelp: true }
+/** Le jeu « Artistes » : l'artiste à trouver en plus du titre */
+export const ARTISTS = { mode: 'classic', artists: true, hintAtStart: true, typingHelp: true }
 export const CLASSIC = { mode: 'classic', hintAtStart: true, typingHelp: true }
 
 export const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))

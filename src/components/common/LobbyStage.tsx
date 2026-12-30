@@ -6,6 +6,7 @@ import {
   Gauge,
   Heart,
   LayoutGrid,
+  MicVocal,
   Pencil,
   Timer,
   Users,
@@ -20,7 +21,7 @@ import type { GameModeId, GameModeInfo } from '@/lib/game/modes'
 import type { Player } from '@/lib/game/types'
 import styles from '@/components/common/LobbyStage.module.scss'
 
-/** Le jeu en symboles, sans phrase : crayon, éclair, trois cœurs, quatre cases, surprises */
+/** Le jeu en symboles, sans phrase : crayon, éclair, trois cœurs, quatre cases, micro, surprises */
 export function ModeSymbol({ id, size }: { id: GameModeId; size: number }) {
   return (
     <span className={styles.symbol} data-mode={id} aria-hidden="true">
@@ -28,6 +29,7 @@ export function ModeSymbol({ id, size }: { id: GameModeId; size: number }) {
       {id === 'speed' && <Zap size={size} fill="currentColor" />}
       {id === 'survival' && [0, 1, 2].map((i) => <Heart key={i} size={size} fill="currentColor" />)}
       {id === 'choices' && <LayoutGrid size={size} fill="currentColor" />}
+      {id === 'artists' && <MicVocal size={size} />}
       {id === 'frenzy' && [Gauge, EyeOff, Timer].map((Icon, i) => <Icon key={i} size={size} />)}
     </span>
   )

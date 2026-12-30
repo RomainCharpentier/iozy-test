@@ -41,6 +41,8 @@ export interface GameRules {
   choices: boolean
   /** « Survie » : trois vies, la partie s'arrête au dernier debout (sans équipes seulement) */
   survival: boolean
+  /** « Artistes » : que des chansons, l'artiste à trouver en plus du titre */
+  artists: boolean
   /** « Le dernier choisit » le thème, tous les trois extraits */
   lastPicks: boolean
   /** Essais par cible en règle « rapidité » : 1, 3 ou 5 */
@@ -58,6 +60,7 @@ export const DEFAULT_RULES: GameRules = {
   typingHelp: true,
   choices: false,
   survival: false,
+  artists: false,
   lastPicks: false,
   attempts: 3,
   // Éclair (8 s), à l'image (sans son) et par paliers (son haché) se demandent : personne ne
@@ -73,6 +76,7 @@ export const CLASSIC_RULES: GameRules = {
   typingHelp: true,
   choices: false,
   survival: false,
+  artists: false,
   lastPicks: false,
   attempts: 3,
   specials: 'never',
@@ -100,6 +104,7 @@ export function readRules(input: unknown, fallback: GameRules = CLASSIC_RULES): 
     typingHelp: typeof raw.typingHelp === 'boolean' ? raw.typingHelp : fallback.typingHelp,
     choices: typeof raw.choices === 'boolean' ? raw.choices : fallback.choices,
     survival: typeof raw.survival === 'boolean' ? raw.survival : fallback.survival,
+    artists: typeof raw.artists === 'boolean' ? raw.artists : fallback.artists,
     lastPicks: typeof raw.lastPicks === 'boolean' ? raw.lastPicks : fallback.lastPicks,
     attempts:
       typeof raw.attempts === 'number' &&
@@ -146,6 +151,7 @@ export function rulesBrief(rules: GameRules): string {
     mode,
     rules.survival && 'survie',
     rules.choices && 'quatre choix',
+    rules.artists && 'artistes',
     rules.lastPicks && 'le dernier choisit',
     specials && 'manches spéciales',
     hint,
