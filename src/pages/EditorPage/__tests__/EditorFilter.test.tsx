@@ -27,14 +27,17 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
 }))
 
-const { getYouTubeMetadata, getYouTubeInfo } = vi.hoisted(() => ({
+const { getYouTubeMetadata, measureLoudness } = vi.hoisted(() => ({
   getYouTubeMetadata: vi.fn(),
-  getYouTubeInfo: vi.fn(),
+  measureLoudness: vi.fn(),
+}))
+vi.mock('@/lib/media/measureLoudness', () => ({
+  canMeasureLoudness: () => true,
+  measureLoudness,
 }))
 vi.mock('@/utils/youtube', async (original) => ({
   ...(await original<typeof import('@/utils/youtube')>()),
   getYouTubeMetadata,
-  getYouTubeInfo,
 }))
 
 import { QuestionService } from '@/services/questionService'
@@ -184,12 +187,19 @@ describe("Fiche de l'éditeur", () => {
     renderEditor([{ ...q('a1', 'films'), mediaUrl: 'https://www.youtube.com/watch?v=abcdefghijk' }])
     expect(screen.getByText('non mesuré')).toBeTruthy()
     const measure = () => screen.getByRole('button', { name: 'Mesurer le volume' })
-    getYouTubeInfo.mockResolvedValueOnce({})
+    // Partage de l'onglet refusé : rien à dire
+    measureLoudness.mockRejectedValueOnce(new DOMException('', 'NotAllowedError'))
+    fireEvent.click(measure())
+    await waitFor(() => expect((measure() as HTMLButtonElement).disabled).toBe(false))
+    expect(toast.error).not.toHaveBeenCalled()
+    measureLoudness.mockRejectedValueOnce(new Error('sans son'))
     fireEvent.click(measure())
     await waitFor(() => expect(toast.error).toHaveBeenCalled())
-    getYouTubeInfo.mockResolvedValueOnce({ loudness: -8.2 })
+    await waitFor(() => expect((measure() as HTMLButtonElement).disabled).toBe(false))
+    measureLoudness.mockResolvedValueOnce(-8.2)
     fireEvent.click(measure())
     expect(await screen.findByText('-8,2 dB')).toBeTruthy()
+    expect(measureLoudness).toHaveBeenLastCalledWith('abcdefghijk', 0, undefined)
     expect((screen.getByLabelText('Volume') as HTMLInputElement).value).toBe('100')
   })
 

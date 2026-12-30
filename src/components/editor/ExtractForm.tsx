@@ -9,6 +9,7 @@ import QuestionFieldsEditor, {
 import {
   EPOCHS,
   categoriesOf,
+  endOf,
   epochOf,
   epochOfYear,
   fieldDefsFor,
@@ -17,7 +18,10 @@ import {
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
 import { extractGain } from '@/hooks/useMediaVolume'
-import { getYouTubeInfo, isYouTubeUrl } from '@/utils/youtube'
+import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
+import { canMeasureLoudness, measureLoudness } from '@/lib/media/measureLoudness'
+import { parseTimecode } from '@/utils/timecode'
+import { extractYouTubeId } from '@/utils/youtube'
 import type { CategoryInfo, Question } from '@/types'
 
 interface ExtractFormProps {
@@ -137,7 +141,9 @@ export default function ExtractForm({
     return [...new Set(found)].sort((a, b) => a.localeCompare(b, 'fr'))
   }, [bank, themeKey])
   const volume = Math.round(extractGain(draft) * 100)
-  const measurable = isYouTubeUrl(mediaUrl)
+  const videoId = extractYouTubeId(mediaUrl)
+  const measurable = !!videoId && canMeasureLoudness()
+  useYouTubeAPI()
   const [measuring, setMeasuring] = useState(false)
   // La fiche a pu passer à une autre vidéo pendant la mesure
   const mediaRef = useRef<string | null>(mediaUrl)
@@ -148,11 +154,20 @@ export default function ExtractForm({
     onChange({ volume: undefined })
     if (draft.loudness !== undefined || !measurable) return
     setMeasuring(true)
-    const { loudness } = await getYouTubeInfo(mediaUrl)
-    if (mediaRef.current !== mediaUrl) return
-    setMeasuring(false)
-    if (loudness === undefined) toast.error('YouTube ne donne pas le volume de cette vidéo.')
-    else onChange({ loudness })
+    try {
+      const start = parseTimecode(draft.startText) ?? 0
+      const loudness = await measureLoudness(videoId, start, endOf(draft) ?? undefined)
+      if (mediaRef.current !== mediaUrl) return
+      if (loudness === null) toast.error('Cet extrait est muet.')
+      else onChange({ loudness })
+    } catch (error) {
+      // Partage de l'onglet refusé : la personne a changé d'avis
+      if (error instanceof DOMException && error.name === 'NotAllowedError') return
+      console.error('Mesure du volume :', error)
+      toast.error('Le volume n’a pas pu être mesuré.')
+    } finally {
+      setMeasuring(false)
+    }
   }
 
   const styleOptions = [...new Set([...bankStyles, ...chosenStyles])]
@@ -255,8 +270,8 @@ export default function ExtractForm({
               onChange={(e) => onChange({ volume: Number(e.target.value) })}
             />
             <output htmlFor={`${id}-volume`}>{volume} %</output>
-            {measurable && (
-              <small title="Niveau mesuré par YouTube">
+            {videoId && (
+              <small title="Niveau mesuré">
                 {draft.loudness === undefined ? 'non mesuré' : decibels(draft.loudness)}
               </small>
             )}
