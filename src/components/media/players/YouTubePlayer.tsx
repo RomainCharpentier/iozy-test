@@ -1,6 +1,6 @@
 import styles from '@/components/media/MediaPlayer.module.scss'
 import { useEffect, useRef, useState } from 'react'
-import { extractYouTubeId, isBrokenLinkError } from '@/utils/youtube'
+import { extractYouTubeId, hideCaptions, isBrokenLinkError } from '@/utils/youtube'
 import { pickPlayableStart, normalizeStartTime } from '@/utils/timecode'
 import { forceGenericIframeTitle, guardIframeTitle } from '@/utils/iframeTitle'
 import Soundwave from '@/components/media/Soundwave'
@@ -23,15 +23,6 @@ const STALLED_MS = 2500
 
 /** Sans image après ce délai, l'extrait se dit prêt quand même */
 const PREROLL_MAX_MS = 10000
-
-/** Sous-titres et paroles : YouTube les remet selon les réglages du joueur, et après un saut */
-function hideCaptions(player: YT.Player) {
-  try {
-    player.unloadModule?.('captions')
-  } catch {
-    // Sans sous-titres, rien à couper
-  }
-}
 
 function applyRate(player: YT.Player, rate: number) {
   try {

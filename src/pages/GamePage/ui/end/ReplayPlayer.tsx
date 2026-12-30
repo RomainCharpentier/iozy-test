@@ -1,7 +1,9 @@
+import { useEffect, useRef } from 'react'
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { X } from 'lucide-react'
 import type { RecapRound } from '@/lib/game/recap'
-import { extractYouTubeId } from '@/utils/youtube'
+import { extractYouTubeId, hideCaptions } from '@/utils/youtube'
+import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 
 /**
  * « Réécouter » (A-04) : l'extrait relu au départ joué pendant la partie, dans une carte en
@@ -19,6 +21,19 @@ export default function ReplayPlayer({
 }) {
   const youtubeId = extractYouTubeId(round.mediaUrl)
   const fragment = `#t=${start}`
+  const frameRef = useRef<HTMLIFrameElement>(null)
+  const { isReady } = useYouTubeAPI()
+
+  // L'API se branche sur l'iframe déjà posée, sans `destroy` : React la retire lui-même
+  useEffect(() => {
+    if (!isReady || !frameRef.current) return
+    new window.YT.Player(frameRef.current as unknown as string, {
+      events: {
+        onApiChange: ({ target }) => hideCaptions(target),
+        onStateChange: ({ target }) => hideCaptions(target),
+      },
+    })
+  }, [isReady, youtubeId])
 
   let media
   if (youtubeId) {
@@ -27,9 +42,12 @@ export default function ReplayPlayer({
       start: String(start),
       rel: '0',
       playsinline: '1',
+      enablejsapi: '1',
+      origin: window.location.origin,
     })
     media = (
       <iframe
+        ref={frameRef}
         className={styles.replayFrame}
         src={`https://www.youtube-nocookie.com/embed/${youtubeId}?${params}`}
         title={`Réécouter : ${round.answer}`}

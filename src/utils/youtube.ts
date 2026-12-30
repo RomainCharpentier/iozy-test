@@ -13,6 +13,18 @@ export function isBrokenLinkError(code: number): boolean {
 }
 
 /**
+ * Sous-titres : YouTube les affiche de lui-même (réglages du joueur, lecture en sourdine, saut),
+ * même avec `cc_load_policy: 0`. À rappeler à chaque `onApiChange` et changement d'état.
+ */
+export function hideCaptions(player: YT.Player) {
+  try {
+    player.unloadModule?.('captions')
+  } catch {
+    // Sans sous-titres, rien à couper
+  }
+}
+
+/**
  * Vérifie si une chaîne est un format URL valide
  * @param url La chaîne à vérifier
  * @returns true si c'est un format URL valide

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Play } from 'lucide-react'
 import styles from '@/components/editor/Editor.module.scss'
 import ThemeIcon from '@/components/common/ThemeIcon'
-import { getYouTubeThumbnailUrl } from '@/utils/youtube'
+import { getYouTubeThumbnailUrl, hideCaptions } from '@/utils/youtube'
 import { endOf, type ExtractDraft } from '@/components/editor/extractDraft'
 import { parseTimecode } from '@/utils/timecode'
 import { extractGain, useMediaVolume } from '@/hooks/useMediaVolume'
@@ -62,7 +62,11 @@ function ExtractPlayer({ videoId, draft }: { videoId: string; draft: ExtractDraf
     const created = new window.YT.Player(mount as unknown as string, {
       videoId,
       playerVars: { autoplay: 1, rel: 0, playsinline: 1, ...range },
-      events: { onReady: () => setPlayer(created) },
+      events: {
+        onReady: () => setPlayer(created),
+        onApiChange: ({ target }) => hideCaptions(target),
+        onStateChange: ({ target }) => hideCaptions(target),
+      },
     })
     return () => {
       setPlayer(null)

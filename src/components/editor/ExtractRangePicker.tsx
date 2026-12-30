@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { ArrowLeft, ArrowLeftToLine, ArrowRightToLine, Check, Pause, Play } from 'lucide-react'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 import { formatTimecode, parseTimecode } from '@/utils/timecode'
+import { hideCaptions } from '@/utils/youtube'
 import { TIMING } from '@/services/gameService'
 import { endOf } from '@/components/editor/extractDraft'
 
@@ -82,6 +83,8 @@ export default function ExtractRangePicker({
           playerRef.current = player
           setPlayerReady(true)
         },
+        onApiChange: ({ target }) => hideCaptions(target),
+        onStateChange: ({ target }) => hideCaptions(target),
       },
     })
     return () => {
