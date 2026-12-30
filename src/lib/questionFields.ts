@@ -14,8 +14,8 @@ export interface FieldDef {
   key: string
   label: string
   placeholder?: string
-  /** Proposé « à deviner » dès qu'une valeur est saisie */
-  guessByDefault?: boolean
+  /** Donne presque la réponse : absent de l'indice composé */
+  revealing?: boolean
 }
 
 /** Type de morceau d'un anime : montré dès la devinette, jamais à deviner */
@@ -30,12 +30,12 @@ const YEAR: FieldDef = { key: 'year', label: 'Année', placeholder: 'ex. 1987' }
 
 export const FIELD_DEFS: Record<FieldKind, FieldDef[]> = {
   song: [
-    { key: 'artist', label: 'Artiste', placeholder: 'Artiste ou groupe', guessByDefault: true },
+    { key: 'artist', label: 'Artiste', placeholder: 'Artiste ou groupe', revealing: true },
     YEAR,
   ],
   anime: [
-    { key: 'song', label: 'Chanson', placeholder: 'Nom du morceau', guessByDefault: true },
-    { key: 'artist', label: 'Artiste', placeholder: 'Artiste ou groupe', guessByDefault: true },
+    { key: 'song', label: 'Chanson', placeholder: 'Nom du morceau', revealing: true },
+    { key: 'artist', label: 'Artiste', placeholder: 'Artiste ou groupe', revealing: true },
     { key: 'studio', label: 'Studio', placeholder: 'ex. Pierrot' },
     YEAR,
   ],
@@ -105,13 +105,6 @@ export function cleanFields(
   return clean
 }
 
-/** Clés à deviner : celles de `guess` qui ont une valeur, jamais type ni numéro */
-export function cleanGuess(fields: Record<string, string>, guess: string[] | undefined): string[] {
-  return [...new Set(guess ?? [])].filter(
-    (key) => !PUBLIC_FIELD_KEYS.includes(key) && Object.hasOwn(fields, key)
-  )
-}
-
 /** « Opening 1 » : le type de morceau montré aux joueurs, ou null s'il n'y en a pas */
 export function formatSongType(fields: Record<string, string> | undefined): string | null {
   const type = fields?.[TYPE_KEY]?.trim()
@@ -120,35 +113,12 @@ export function formatSongType(fields: Record<string, string> | undefined): stri
   return number ? `${type} ${number}` : type
 }
 
-/**
- * Indice composé avec les champs qui ne sont pas à deviner (« Wit Studio · 2013 ») : sert
- * quand l'indice est laissé vide. Les champs à deviner n'y figurent jamais.
- */
-export function composeHint(
-  fields: Record<string, string>,
-  guess: string[],
-  defs: FieldDef[]
-): string {
+/** L'indice laissé vide, composé avec les champs qui ne donnent pas la réponse (« Wit Studio · 2013 ») */
+export function composeHint(fields: Record<string, string>, defs: FieldDef[]): string {
   return defs
-    .filter((def) => !guess.includes(def.key) && fields[def.key])
+    .filter((def) => !def.revealing && fields[def.key])
     .map((def) => fields[def.key])
     .join(' · ')
-}
-
-/**
- * Les champs et clés à deviner à enregistrer pour une question : nettoyés, limités à ceux du
- * genre (+ type et numéro), et rien si tout est vide.
- */
-export function buildQuestionFields(
-  kind: FieldKind,
-  fields: Record<string, string>,
-  guess: string[]
-): Pick<Question, 'fields' | 'guess'> {
-  const allowed = [...FIELD_DEFS[kind].map((def) => def.key), ...PUBLIC_FIELD_KEYS]
-  const clean = cleanFields(fields, allowed)
-  if (Object.keys(clean).length === 0) return {}
-  const keys = cleanGuess(clean, guess)
-  return keys.length > 0 ? { fields: clean, guess: keys } : { fields: clean }
 }
 
 /** Les champs de la question à deviner en partie : { clé, libellé } dans l'ordre de `guess` */

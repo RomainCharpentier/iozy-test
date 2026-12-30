@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   FIELD_DEFS,
-  buildQuestionFields,
   cleanFields,
   composeHint,
   fieldKindFor,
@@ -33,22 +32,9 @@ describe('questionFields', () => {
     expect(formatSongType({ artist: 'A' })).toBeNull()
   })
 
-  it('compose l’indice sans les champs à deviner', () => {
+  it('compose l’indice sans ce qui donne la réponse', () => {
     const fields = { studio: 'Wit Studio', year: '2013', artist: 'Linked Horizon' }
-    expect(composeHint(fields, ['artist'], FIELD_DEFS.anime)).toBe('Wit Studio · 2013')
-  })
-
-  it('construit les champs à enregistrer, sans guess hors fields ni type à deviner', () => {
-    expect(
-      buildQuestionFields('song', { artist: 'Luis Fonsi', year: '' }, ['artist', 'year'])
-    ).toEqual({
-      fields: { artist: 'Luis Fonsi' },
-      guess: ['artist'],
-    })
-    expect(buildQuestionFields('song', {}, ['artist'])).toEqual({})
-    expect(
-      buildQuestionFields('anime', { type: 'Opening', number: '1' }, ['type']).guess
-    ).toBeUndefined()
+    expect(composeHint(fields, FIELD_DEFS.anime)).toBe('Wit Studio · 2013')
   })
 
   it('liste les champs à deviner avec leur libellé', () => {

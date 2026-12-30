@@ -27,10 +27,14 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
 }))
 
-const { getYouTubeMetadata } = vi.hoisted(() => ({ getYouTubeMetadata: vi.fn() }))
+const { getYouTubeMetadata, getYouTubeInfo } = vi.hoisted(() => ({
+  getYouTubeMetadata: vi.fn(),
+  getYouTubeInfo: vi.fn(),
+}))
 vi.mock('@/utils/youtube', async (original) => ({
   ...(await original<typeof import('@/utils/youtube')>()),
   getYouTubeMetadata,
+  getYouTubeInfo,
 }))
 
 import { QuestionService } from '@/services/questionService'
@@ -173,6 +177,27 @@ describe("Fiche de l'éditeur", () => {
     )
     fireEvent.click(reset())
     expect(volume().value).toBe('63')
+  })
+
+  it('un extrait sans mesure se mesure d’un clic, et un échec se dit', async () => {
+    const { toast } = await import('sonner')
+    renderEditor([{ ...q('a1', 'films'), mediaUrl: 'https://www.youtube.com/watch?v=abcdefghijk' }])
+    expect(screen.getByText('non mesuré')).toBeTruthy()
+    const measure = () => screen.getByRole('button', { name: 'Mesurer le volume' })
+    getYouTubeInfo.mockResolvedValueOnce({})
+    fireEvent.click(measure())
+    await waitFor(() => expect(toast.error).toHaveBeenCalled())
+    getYouTubeInfo.mockResolvedValueOnce({ loudness: -8.2 })
+    fireEvent.click(measure())
+    expect(await screen.findByText('-8,2 dB')).toBeTruthy()
+    expect((screen.getByLabelText('Volume') as HTMLInputElement).value).toBe('100')
+  })
+
+  it('l’année saisie remplace le choix de l’époque', () => {
+    renderEditor([{ ...q('a1', 'films'), tags: ['Années 90'] }])
+    expect(screen.getByRole('group', { name: 'Époque' })).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Année'), { target: { value: '1994' } })
+    expect(screen.queryByRole('group', { name: 'Époque' })).toBeNull()
   })
 
   it('un refus du serveur garde la saisie et l’extrait ouvert', async () => {

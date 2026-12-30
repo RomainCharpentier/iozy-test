@@ -1,5 +1,4 @@
-/* Champs structurés d'une question (artiste, chanson, année…), et « À deviner » dans chaque
-   champ que les joueurs doivent aussi trouver en partie. */
+/* Champs structurés d'une question (artiste, chanson, année…). */
 
 .root {
   display: flex;
@@ -31,40 +30,6 @@
 
 .control {
   position: relative;
-}
-
-.control input {
-  padding-right: 6.8rem;
-}
-
-.toggle {
-  position: absolute;
-  top: 0.3rem;
-  right: 0.3rem;
-  bottom: 0.3rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0 0.7rem;
-  border: 0;
-  border-radius: 0.7rem;
-  background: none;
-  color: var(--iozy-text-muted);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-
-  &:hover {
-    color: var(--iozy-text);
-  }
-
-  &[aria-pressed='true'] {
-    background: var(--iozy-surface2);
-    color: var(--iozy-text);
-    font-weight: 700;
-  }
 }
 
 html .number {

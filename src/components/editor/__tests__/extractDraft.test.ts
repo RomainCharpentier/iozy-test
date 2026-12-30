@@ -5,12 +5,19 @@ import {
   epochOfYear,
   fillEmpty,
   isIncomplete,
+  pickSuggestion,
   questionOf,
   rangeLabel,
 } from '@/components/editor/extractDraft'
 import type { CategoryInfo, Question } from '@/types'
 
-const INFOS: CategoryInfo[] = ['chansons', 'films', 'disney', 'films-animes', 'animes-openings'].map((id) => ({
+const INFOS: CategoryInfo[] = [
+  'chansons',
+  'films',
+  'disney',
+  'films-animes',
+  'animes-openings',
+].map((id) => ({
   id,
   name: id,
   emoji: '',
@@ -51,7 +58,6 @@ describe('extractDraft', () => {
       category,
       aliases: ['Autre'],
       fields: { song: 'Libérée' },
-      guess: ['song'],
       startTime: 12,
       endTime: 42,
       duration: 200,
@@ -80,12 +86,44 @@ describe('extractDraft', () => {
       source: 'IA',
     }
     const filled = fillEmpty(draft, suggestion, 'song')
-    expect(filled).toMatchObject({ answer: 'Hello', hint: 'À moi', aliases: ['Helo'], guess: [] })
+    expect(filled).toMatchObject({ answer: 'Hello', hint: 'À moi', aliases: ['Helo'] })
     expect(filled.fields.artist).toBe('Adele')
     expect(filled.tags).toEqual(['Années 2010'])
-    expect(fillEmpty(draft, suggestion, 'song', true).guess).toEqual(['artist'])
+    // L'époque déjà choisie l'emporte sur une année qui la contredit
+    const dated = fillEmpty({ ...draft, tags: ['Années 90'] }, suggestion, 'song')
+    expect(dated.tags).toEqual(['Années 90'])
+    expect(dated.fields.year).toBeUndefined()
     // Une autre œuvre que la réponse déjà là : rien
     expect(fillEmpty(draft, { ...suggestion, answer: 'Skyfall' }, 'song')).toBe(draft)
+  })
+
+  it('l’année donne l’époque à l’enregistrement', () => {
+    const question = q({ tags: ['Années 90', 'Rock'] })
+    const draft = draftOf(question)
+    const saved = questionOf({ ...draft, fields: { year: '1987' } }, INFOS, question)
+    expect(saved.tags).toEqual(['Années 80', 'Rock'])
+    // Sans année lisible, l'époque cochée reste
+    expect(questionOf({ ...draft, fields: { year: '198' } }, INFOS, question).tags).toEqual(
+      question.tags
+    )
+  })
+
+  it('un champ « à deviner » d’avant est retiré à l’enregistrement', () => {
+    const question = q({ category: 'chansons', fields: { artist: 'A' }, guess: ['artist'] })
+    expect(questionOf(draftOf(question), INFOS, question)).not.toHaveProperty('guess')
+  })
+
+  it('choisir une autre proposition ne garde rien de la première', () => {
+    const wrong = { answer: 'Hello', fields: { artist: 'Adele', year: '2015' }, aliases: ['Helo'] }
+    const right = { answer: 'Halo', hint: 'Beyoncé', fields: { artist: 'Beyoncé', year: '2008' } }
+    const first = fillEmpty(
+      { ...emptyDraft(), categories: ['chansons'] },
+      { ...wrong, source: 'Deezer' },
+      'song'
+    )
+    const picked = pickSuggestion(first, { ...right, source: 'Deezer' }, 'song')
+    expect(picked).toMatchObject({ answer: 'Halo', aliases: [], hint: 'Beyoncé' })
+    expect(picked.fields).toEqual({ artist: 'Beyoncé', year: '2008' })
   })
 
   it('contrôle et nomme la plage', () => {

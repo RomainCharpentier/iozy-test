@@ -34,6 +34,7 @@ import {
   fillEmpty,
   isIncomplete,
   kindOf,
+  pickSuggestion,
   questionOf,
   rangeLabel,
   subtitleOf,
@@ -455,11 +456,7 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
                     onPick={(suggestion) =>
                       setDraft((current) => {
                         const from = current ?? draftOf(question)
-                        return fillEmpty(
-                          { ...from, answer: suggestion.answer, hint: suggestion.hint ?? '' },
-                          suggestion,
-                          kindOf(from.categories, categories)
-                        )
+                        return pickSuggestion(from, suggestion, kindOf(from.categories, categories))
                       })
                     }
                   >
@@ -491,6 +488,7 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
                 key={selected}
                 draft={shown}
                 onChange={change}
+                mediaUrl={question.mediaUrl}
                 categories={categories}
                 bank={bank}
               />

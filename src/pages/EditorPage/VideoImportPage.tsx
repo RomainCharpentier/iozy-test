@@ -33,6 +33,7 @@ import {
   emptyDraft,
   fillEmpty,
   kindOf,
+  pickSuggestion,
   questionOf,
   rangeLabel,
   type ExtractDraft,
@@ -242,8 +243,7 @@ export default function VideoImportPage() {
           const draft = fillEmpty(
             { ...video.draft, categories: themes },
             proposal,
-            kindOf(themes, categories),
-            true
+            kindOf(themes, categories)
           )
           return video.draft.answer.trim()
             ? { ...video, draft }
@@ -554,24 +554,14 @@ export default function VideoImportPage() {
                 onFill={(suggestion) =>
                   updateVideo(current.videoId, (v) => ({
                     ...v,
-                    draft: fillEmpty({ ...v.draft, categories: themes }, suggestion, kind, true),
+                    draft: fillEmpty({ ...v.draft, categories: themes }, suggestion, kind),
                   }))
                 }
                 onPick={(suggestion) =>
                   updateVideo(current.videoId, (v) => ({
                     ...v,
                     proposal: undefined,
-                    draft: fillEmpty(
-                      {
-                        ...v.draft,
-                        categories: themes,
-                        answer: suggestion.answer,
-                        hint: suggestion.hint ?? '',
-                      },
-                      suggestion,
-                      kind,
-                      true
-                    ),
+                    draft: pickSuggestion({ ...v.draft, categories: themes }, suggestion, kind),
                   }))
                 }
               >
@@ -600,6 +590,7 @@ export default function VideoImportPage() {
                 narrow
                 draft={currentDraft}
                 onChange={(patch) => updateDraft(current.videoId, patch)}
+                mediaUrl={current.videoUrl}
                 categories={categories}
                 bank={bank}
               />

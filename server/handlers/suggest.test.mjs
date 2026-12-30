@@ -108,6 +108,77 @@ describe('POST /api/suggest', () => {
     });
   });
 
+  test('AniList refuse un User-Agent accentué : l’en-tête reste en ASCII', async () => {
+    const agents = [];
+    const inner = fakeFetch();
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: (url, init) => {
+        agents.push(init.headers['User-Agent']);
+        return inner(url, init);
+      },
+      loadCategoriesImpl: categories,
+    });
+    await call(suggest, { title: 'Shingeki no Kyojin OP 1', categories: ['animes'] });
+    assert.ok(agents.length > 0);
+    for (const agent of agents) assert.match(agent, /^[\x20-\x7e]+$/);
+  });
+
+  test('une source qui demande d’attendre (429) est rappelée, et une panne n’est pas gardée', async () => {
+    let status = 429;
+    let count = 0;
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: async () => {
+        count += 1;
+        if (status === 200) {
+          return { ok: true, status, json: async () => ({ search: [{ label: 'Dune', description: 'film de 2021' }] }) };
+        }
+        return { ok: false, status, headers: new Headers({ 'retry-after': '0' }), json: async () => ({}) };
+      },
+      loadCategoriesImpl: categories,
+    });
+    const first = await call(suggest, { title: 'Dune', categories: ['films'] });
+    assert.deepStrictEqual(first.body.suggestions, []);
+    assert.strictEqual(count, 2);
+    status = 200;
+    const second = await call(suggest, { title: 'Dune', categories: ['films'] });
+    assert.strictEqual(second.body.suggestions[0].answer, 'Dune');
+    assert.deepStrictEqual(second.body.suggestions[0].fields, { year: '2021' });
+  });
+
+  test('le titre du morceau ne donne rien : l’œuvre citée plus loin est cherchée', async () => {
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: async (url) => {
+        const found = new URL(url).searchParams.get('search') === 'Super Mario Odyssey';
+        const search = found ? [{ label: 'Super Mario Odyssey', description: 'jeu vidéo de 2017' }] : [];
+        return { ok: true, status: 200, json: async () => ({ search }) };
+      },
+      loadCategoriesImpl: categories,
+    });
+    const { body } = await call(suggest, {
+      title: 'Jump Up, Super Star! - Super Mario Odyssey (Nintendo Switch)',
+      categories: ['jeux'],
+    });
+    assert.strictEqual(body.suggestions[0].answer, 'Super Mario Odyssey');
+  });
+
+  test('Deezer ne connaît pas le morceau : ses autres titres ne sont pas proposés', async () => {
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: async (url) => ({
+        ok: true,
+        status: 200,
+        json: async () =>
+          String(url).includes('deezer') ? { data: [{ title: 'Maladie', artist: { name: 'Maxence' } }] } : { search: [] },
+      }),
+      loadCategoriesImpl: categories,
+    });
+    const { body } = await call(suggest, { title: 'MAXOULEZOZO - Cheveux', categories: ['chansons'] });
+    assert.deepStrictEqual(body.suggestions, []);
+  });
+
   test('l’IA passe en tête, reçoit les propositions et les exemples de la banque', async () => {
     let received;
     const { suggest } = createSuggestHandlers({

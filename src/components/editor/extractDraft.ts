@@ -5,9 +5,8 @@
 import type { AnswerSuggestion } from '@/services/suggestionService'
 import {
   FIELD_DEFS,
-  buildQuestionFields,
+  PUBLIC_FIELD_KEYS,
   cleanFields,
-  cleanGuess,
   composeHint,
   fieldKindFor,
   type FieldDef,
@@ -28,7 +27,6 @@ export interface ExtractDraft {
   answer: string
   aliases: string[]
   fields: Record<string, string>
-  guess: string[]
   /** Époque et styles : les sous-thèmes de l'extrait */
   tags: string[]
   hint: string
@@ -103,7 +101,6 @@ export const emptyDraft = (startText = '0:00', still = false): ExtractDraft => (
   answer: '',
   aliases: [],
   fields: {},
-  guess: [],
   tags: [],
   hint: '',
   startText,
@@ -116,7 +113,6 @@ export const draftOf = (question: Question): ExtractDraft => ({
   answer: question.answer,
   aliases: question.aliases ?? [],
   fields: question.fields ?? {},
-  guess: question.guess ?? [],
   tags: question.tags ?? [],
   hint: question.hint ?? '',
   startText: formatTimecode(getQuestionStartTime(question)),
@@ -168,11 +164,10 @@ export function questionOf(
   } = base
   const kind = kindOf(draft.categories, infos)
   const defs = fieldDefsFor(draft.categories, kind)
-  const fields = {
-    ...(asksSong(draft.categories) ? cleanFields(draft.fields, ['song']) : {}),
-    ...buildQuestionFields(kind, draft.fields, []).fields,
-  }
-  const guess = cleanGuess(fields, draft.guess)
+  const fields = cleanFields(draft.fields, [...defs.map((def) => def.key), ...PUBLIC_FIELD_KEYS])
+  // L'année donne l'époque ; sans elle, celle qui est cochée reste
+  const epoch = epochOfYear(fields.year)
+  const tags = epoch ? [epoch, ...stylesOf(draft.tags)] : draft.tags
   const answer = draft.answer.trim()
   const aliases = parseAliases(draft.aliases.join('\n'), answer)
   const end = endOf(draft)
@@ -182,12 +177,10 @@ export function questionOf(
     ...rest,
     category: draft.categories.length === 1 ? draft.categories[0] : draft.categories,
     answer,
-    // Indice laissé vide : composé avec les champs qui ne sont pas à deviner
-    hint: draft.hint.trim() || composeHint(fields, guess, defs) || undefined,
+    hint: draft.hint.trim() || composeHint(fields, defs) || undefined,
     ...(aliases.length > 0 ? { aliases } : {}),
     ...(Object.keys(fields).length > 0 ? { fields } : {}),
-    ...(guess.length > 0 ? { guess } : {}),
-    ...(draft.tags.length > 0 ? { tags: draft.tags } : {}),
+    ...(tags.length > 0 ? { tags } : {}),
     startTime: parseTimecode(draft.startText) ?? 0,
     ...(end ? { endTime: end } : {}),
     ...(duration ? { duration } : {}),
@@ -200,32 +193,50 @@ export function questionOf(
 /**
  * Reporte une proposition dans les champs vides, jamais par-dessus une saisie. Une proposition
  * qui parle d'une autre œuvre que la réponse déjà là est laissée de côté.
- * `guessNew` : un champ trouvé est « à deviner » quand le catalogue le prévoit (extrait neuf).
  */
 export function fillEmpty(
   draft: ExtractDraft,
   suggestion: AnswerSuggestion,
-  kind: FieldKind,
-  guessNew = false
+  kind: FieldKind
 ): ExtractDraft {
   const answer = draft.answer.trim() || suggestion.answer
   if (normalizeAnswer(answer) !== normalizeAnswer(suggestion.answer)) return draft
   const fields = { ...draft.fields }
-  const guess = [...draft.guess]
+  const chosen = epochOf(draft.tags)
+  const found = epochOfYear(suggestion.fields?.year)
   for (const def of fieldDefsFor(draft.categories, kind)) {
-    const found = suggestion.fields?.[def.key]
-    if (!found || fields[def.key]?.trim()) continue
-    fields[def.key] = found
-    if (guessNew && def.guessByDefault && !guess.includes(def.key)) guess.push(def.key)
+    const value = suggestion.fields?.[def.key]
+    if (!value || fields[def.key]?.trim()) continue
+    // L'année écraserait l'époque déjà choisie
+    if (def.key === 'year' && chosen && chosen !== found) continue
+    fields[def.key] = value
   }
-  const epoch = epochOf(draft.tags) ? undefined : epochOfYear(suggestion.fields?.year)
   return {
     ...draft,
     answer,
     aliases: draft.aliases.length > 0 ? draft.aliases : (suggestion.aliases ?? []),
     fields,
-    guess,
-    tags: epoch ? [epoch, ...draft.tags] : draft.tags,
+    tags: !chosen && found ? [found, ...draft.tags] : draft.tags,
     hint: draft.hint.trim() ? draft.hint : (suggestion.hint ?? ''),
   }
+}
+
+/** Une proposition choisie remplace la réponse et ce qui venait de la précédente */
+export function pickSuggestion(
+  draft: ExtractDraft,
+  suggestion: AnswerSuggestion,
+  kind: FieldKind
+): ExtractDraft {
+  const same = normalizeAnswer(draft.answer) === normalizeAnswer(suggestion.answer)
+  return fillEmpty(
+    {
+      ...draft,
+      answer: suggestion.answer,
+      hint: suggestion.hint ?? '',
+      aliases: same ? draft.aliases : [],
+      fields: { ...draft.fields, ...suggestion.fields },
+    },
+    suggestion,
+    kind
+  )
 }

@@ -25,6 +25,7 @@ export async function getVideoDuration(req, res) {
       signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) {
+      console.warn(`Durée et volume : YouTube a répondu ${response.status} pour ${videoId}`);
       return res.status(502).json({ error: 'Page YouTube inaccessible' });
     }
     const html = await response.text();

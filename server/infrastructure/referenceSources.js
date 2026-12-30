@@ -8,17 +8,20 @@
  * panne ou lente renvoie [] (jamais d'exception). `fetchImpl` est injectable (tests).
  */
 
-import { capitalize, wikidataMatchesKind } from '../domain/answerSuggest.js';
+import { capitalize, sameWork, titleInQuery, wikidataMatchesKind } from '../domain/answerSuggest.js';
 
 const TIMEOUT_MS = 6000;
 // Wikimedia demande un User-Agent qui nomme l'outil, idéalement avec un contact :
 // `IOZYTEST_USER_AGENT` permet d'en donner un en production (rien de personnel par défaut).
+// Sans accent : AniList refuse (403) un en-tête qui en porte.
 const USER_AGENT =
-  process.env.IOZYTEST_USER_AGENT || 'IozyTest/1.0 (jeu de blindtest ; aide au nommage des réponses)';
+  process.env.IOZYTEST_USER_AGENT || 'IozyTest/1.0 (jeu de blindtest ; aide au nommage)';
 // Wikidata refuse les rafales (429) : ses appels passent un par un, espacés.
 const WIKIDATA_SPACING_MS = 250;
+// Trop d'appels (429) : on attend ce que la source demande, une fois, si c'est raisonnable
+const MAX_RETRY_AFTER_S = 60;
 let wikidataQueue = Promise.resolve();
-const SUB_ITEM = /^(?:saison|season|épisode|episode)\b/i;
+const SUB_ITEM = /^(?:saison|season|épisode|episode|filmographie|liste)\b/i;
 
 /** Une source en panne ne bloque rien, mais se voit dans le journal. */
 function warn(source, error) {
@@ -34,11 +37,18 @@ function throttleWikidata(task) {
 }
 
 async function getJson(fetchImpl, url, init = {}) {
-  const response = await fetchImpl(url, {
-    ...init,
-    headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...(init.headers || {}) },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
+  const send = () =>
+    fetchImpl(url, {
+      ...init,
+      headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...(init.headers || {}) },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  let response = await send();
+  const wait = response.status === 429 ? Number(response.headers?.get('retry-after') ?? NaN) : NaN;
+  if (wait <= MAX_RETRY_AFTER_S) {
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    response = await send();
+  }
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
@@ -46,7 +56,8 @@ async function getJson(fetchImpl, url, init = {}) {
 const ANILIST_QUERY = `query ($search: String) {
   Page(perPage: 6) {
     media(search: $search, type: ANIME, sort: SEARCH_MATCH) {
-      title { romaji english }
+      title { romaji english native }
+      synonyms
       seasonYear
       format
       studios(isMain: true) { nodes { name } }
@@ -77,7 +88,12 @@ export async function searchAniList(query, { fetchImpl = globalThis.fetch, frenc
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: ANILIST_QUERY, variables: { search: query } }),
     });
-    const media = rankAniListMedia(data?.data?.Page?.media || []);
+    // AniList répond à peu près : « Shine » ramène « Shine Post », mais aussi des titres sans rapport
+    const media = rankAniListMedia(
+      (data?.data?.Page?.media || []).filter((item) =>
+        sameWork([...Object.values(item.title || {}), ...(item.synonyms || [])], query)
+      )
+    );
     return await Promise.all(
       media.map(async (item, index) => {
         const english = item.title?.english;
@@ -129,7 +145,16 @@ export async function searchWikidata(query, kind, { fetchImpl = globalThis.fetch
           !SUB_ITEM.test(item.description)
       )
       .slice(0, limit)
-      .map((item) => ({ answer: item.label, hint: capitalize(item.description), source: 'Wikidata' }));
+      .map((item) => {
+        // « film de 2021 »
+        const year = item.description.match(/\b(?:19|20)\d{2}\b/)?.[0];
+        return {
+          answer: item.label,
+          hint: capitalize(item.description),
+          ...(year ? { fields: { year } } : {}),
+          source: 'Wikidata',
+        };
+      });
   } catch (error) {
     warn('Wikidata', error);
     return [];
@@ -150,12 +175,15 @@ export async function searchDeezer(query, { fetchImpl = globalThis.fetch } = {})
   try {
     const url = `https://api.deezer.com/search?limit=5&q=${encodeURIComponent(query)}`;
     const data = await getJson(fetchImpl, url);
-    return (data?.data || []).map((track) => ({
-      answer: track.title_short || track.title,
-      hint: track.artist?.name,
-      fields: track.artist?.name ? { artist: track.artist.name } : {},
-      source: 'Deezer',
-    }));
+    return (data?.data || [])
+      .map((track) => ({
+        answer: track.title_short || track.title,
+        hint: track.artist?.name,
+        fields: track.artist?.name ? { artist: track.artist.name } : {},
+        source: 'Deezer',
+      }))
+      // Un morceau que Deezer ne connaît pas ramène d'autres titres du même artiste
+      .filter((track) => titleInQuery(track.answer, query));
   } catch (error) {
     warn('Deezer', error);
     return [];

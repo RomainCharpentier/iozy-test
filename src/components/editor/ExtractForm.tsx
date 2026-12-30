@@ -1,4 +1,5 @@
-import { useId, useMemo } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { toast } from 'sonner'
 import { RotateCcw } from 'lucide-react'
 import styles from '@/components/editor/Editor.module.scss'
 import AliasInput from '@/components/editor/AliasInput'
@@ -9,17 +10,21 @@ import {
   EPOCHS,
   categoriesOf,
   epochOf,
+  epochOfYear,
   fieldDefsFor,
   kindOf,
   stylesOf,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
 import { extractGain } from '@/hooks/useMediaVolume'
+import { getYouTubeInfo, isYouTubeUrl } from '@/utils/youtube'
 import type { CategoryInfo, Question } from '@/types'
 
 interface ExtractFormProps {
   draft: ExtractDraft
   onChange: (patch: Partial<ExtractDraft>) => void
+  /** Le média de l'extrait : son volume s'y mesure */
+  mediaUrl: string
   categories: CategoryInfo[]
   /** La banque : ses valeurs connues et ses styles sont proposés */
   bank: Question[]
@@ -99,19 +104,27 @@ function Chips({
   )
 }
 
+/** « +5,7 dB » */
+const decibels = (value: number) =>
+  `${value.toLocaleString('fr-FR', { signDisplay: 'exceptZero' })} dB`
+
 const asOptions = (values: string[]) => values.map((value) => ({ value, label: value }))
 
 /** Les champs d'un extrait : la même fiche dans l'éditeur et à l'import. */
 export default function ExtractForm({
   draft,
   onChange,
+  mediaUrl,
   categories,
   bank,
   narrow = false,
 }: ExtractFormProps) {
   const id = useId()
   const kind = kindOf(draft.categories, categories)
+  const defs = fieldDefsFor(draft.categories, kind)
   const epoch = epochOf(draft.tags)
+  // L'année donne l'époque : la choisir ne sert que sans année
+  const dated = defs.some((def) => def.key === 'year') && !!epochOfYear(draft.fields.year?.trim())
   const chosenStyles = stylesOf(draft.tags)
   const known = useMemo(() => knownValuesOf(bank), [bank])
   const themeKey = draft.categories.join('|')
@@ -124,6 +137,24 @@ export default function ExtractForm({
     return [...new Set(found)].sort((a, b) => a.localeCompare(b, 'fr'))
   }, [bank, themeKey])
   const volume = Math.round(extractGain(draft) * 100)
+  const measurable = isYouTubeUrl(mediaUrl)
+  const [measuring, setMeasuring] = useState(false)
+  // La fiche a pu passer à une autre vidéo pendant la mesure
+  const mediaRef = useRef<string | null>(mediaUrl)
+  mediaRef.current = mediaUrl
+  useEffect(() => () => void (mediaRef.current = null), [])
+
+  const detectVolume = async () => {
+    onChange({ volume: undefined })
+    if (draft.loudness !== undefined || !measurable) return
+    setMeasuring(true)
+    const { loudness } = await getYouTubeInfo(mediaUrl)
+    if (mediaRef.current !== mediaUrl) return
+    setMeasuring(false)
+    if (loudness === undefined) toast.error('YouTube ne donne pas le volume de cette vidéo.')
+    else onChange({ loudness })
+  }
+
   const styleOptions = [...new Set([...bankStyles, ...chosenStyles])]
 
   return (
@@ -157,11 +188,10 @@ export default function ExtractForm({
 
       <QuestionFieldsEditor
         kind={kind}
-        defs={fieldDefsFor(draft.categories, kind)}
+        defs={defs}
         fields={draft.fields}
-        guess={draft.guess}
         known={known}
-        onChange={(fields, guess) => onChange({ fields, guess })}
+        onChange={(fields) => onChange({ fields })}
       />
 
       {!narrow && (
@@ -171,14 +201,16 @@ export default function ExtractForm({
           onChange={(ids) => onChange({ categories: ids })}
         />
       )}
-      <Chips
-        label="Époque"
-        options={asOptions(EPOCHS)}
-        selected={epoch ? [epoch] : []}
-        onToggle={(tag) =>
-          onChange({ tags: tag === epoch ? chosenStyles : [tag, ...chosenStyles] })
-        }
-      />
+      {!dated && (
+        <Chips
+          label="Époque"
+          options={asOptions(EPOCHS)}
+          selected={epoch ? [epoch] : []}
+          onToggle={(tag) =>
+            onChange({ tags: tag === epoch ? chosenStyles : [tag, ...chosenStyles] })
+          }
+        />
+      )}
       {styleOptions.length > 0 && (
         <Chips
           label="Style"
@@ -223,15 +255,29 @@ export default function ExtractForm({
               onChange={(e) => onChange({ volume: Number(e.target.value) })}
             />
             <output htmlFor={`${id}-volume`}>{volume} %</output>
+            {measurable && (
+              <small title="Niveau mesuré par YouTube">
+                {draft.loudness === undefined ? 'non mesuré' : decibels(draft.loudness)}
+              </small>
+            )}
             <button
               type="button"
               className={styles.iconButton}
-              disabled={draft.volume === undefined}
-              onClick={() => onChange({ volume: undefined })}
-              title="Volume détecté"
-              aria-label="Revenir au volume détecté"
+              disabled={
+                measuring ||
+                (draft.volume === undefined && (draft.loudness !== undefined || !measurable))
+              }
+              onClick={() => void detectVolume()}
+              title={draft.loudness === undefined ? 'Mesurer le volume' : 'Volume détecté'}
+              aria-label={
+                draft.loudness === undefined ? 'Mesurer le volume' : 'Revenir au volume détecté'
+              }
             >
-              <RotateCcw size={18} aria-hidden="true" />
+              <RotateCcw
+                size={18}
+                aria-hidden="true"
+                className={measuring ? styles.spinner : undefined}
+              />
             </button>
           </div>
         </div>

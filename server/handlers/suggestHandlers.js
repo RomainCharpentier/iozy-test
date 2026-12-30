@@ -17,7 +17,7 @@
  * réservée à qui peut modifier la banque.
  */
 
-import { categoryKind, cleanVideoTitle, finalizeSuggestions } from '../domain/answerSuggest.js';
+import { categoryKind, cleanVideoTitle, finalizeSuggestions, workQueries } from '../domain/answerSuggest.js';
 import { searchReferences } from '../infrastructure/referenceSources.js';
 import { createAiNamer, isAiNamingAvailable } from '../infrastructure/aiNamer.js';
 import { loadCategories } from '../infrastructure/categoryRepository.js';
@@ -67,6 +67,8 @@ export function createSuggestHandlers({
     const hit = cache.get(key);
     if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.value;
     const value = await searchReferences(query, kind, { fetchImpl });
+    // Rien trouvé : peut-être une panne, qu'on ne garde pas une heure
+    if (value.length === 0) return value;
     if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value);
     cache.set(key, { at: Date.now(), value });
     return value;
@@ -90,8 +92,16 @@ export function createSuggestHandlers({
     }
 
     const kind = categoryKind([...categories, ...categoryNames]);
-    const query = cleanVideoTitle(title, kind) || title.trim();
-    const candidates = await references(query, kind);
+    // Hors chansons, le titre de la vidéo peut être celui du morceau : on essaie les noms d'œuvre
+    // qu'il contient, jusqu'au premier que les référentiels connaissent
+    const queries = kind === 'song' ? [cleanVideoTitle(title, kind) || title.trim()] : workQueries(title, kind);
+    let query = queries[0] ?? '';
+    let candidates = await references(query, kind);
+    for (const other of queries.slice(1)) {
+      if (candidates.length > 0) break;
+      query = other;
+      candidates = await references(query, kind);
+    }
 
     let aiStatus = 'off';
     const fromAi = [];

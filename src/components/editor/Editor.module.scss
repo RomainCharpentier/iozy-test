@@ -261,6 +261,13 @@ html .input {
     font-variant-numeric: tabular-nums;
     text-align: right;
   }
+
+  small {
+    min-width: 4.6rem;
+    color: var(--iozy-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 }
 
 .switchLabel {

@@ -10,12 +10,15 @@ import { cleanFields } from './questionFields.js';
  * { answer, hint, source } dédoublonnées.
  */
 
+// Même règle que KIND_PATTERNS de src/lib/questionFields.ts
 const KIND_PATTERNS = [
+  ['series', /dessins?[- ]anim/],
+  ['film', /films?[- ]anim/],
   ['anime', /anim[eé]s?|manga/],
   ['song', /chanson|musique|music|song|single|tube/],
   ['game', /jeux?|game|vid[eé]oludique/],
   ['series', /s[eé]ries?|tv|t[eé]l[eé]/],
-  ['film', /films?|cin[eé]ma|movie/],
+  ['film', /films?|cin[eé]ma|movie|disney/],
 ];
 
 function normalize(text) {
@@ -54,7 +57,7 @@ const NOISE = [
 const NOISE_RE = new RegExp(`\\b(?:${NOISE.join('|')})\\b`, 'gi');
 // Hors chansons : le nom de l'œuvre s'arrête au premier « Opening », « OP 1 », « Générique »…
 const WORK_END_RE =
-  /\s(?:opening|ending|op|ed|intro|outro|g[ée]n[ée]rique|theme\s+song|main\s+theme)\b.*$/i;
+  /\s(?:opening|ending|op|ed|intro|outro|g[ée]n[ée]rique|musique|soundtrack|theme\s+song|main\s+(?:title\s+)?theme)\b.*$/i;
 
 /**
  * Le titre de la vidéo, débarrassé de l'habillage : « Naruto Shippuden Opening 16 |
@@ -73,7 +76,7 @@ export function cleanVideoTitle(title, kind = 'other') {
   // Contenu entre crochets ou parenthèses : presque toujours de l'habillage
   text = text.replace(/[[(【「『][^\])】」』]*[\])】」』]/g, ' ');
   // Invités d'une chanson : « ft. », « feat. »
-  text = text.replace(/\s(?:ft|feat|featuring)\.?\s.*$/i, ' ');
+  text = text.replace(/\s(?:ft|feat|featuring)\.?\s.*?(?=\s[-–—]\s|$)/i, ' ');
   if (kind !== 'song') {
     // Hors chansons, ce qui suit « Opening 1 », « | » ou « - » parle du morceau ou de
     // la chaîne, pas de l'œuvre : on garde ce qui précède
@@ -87,6 +90,62 @@ export function cleanVideoTitle(title, kind = 'other') {
   // Séparateur resté seul en fin de titre (« Breaking Bad - »)
   text = text.replace(/\s*[-–—:]+\s*$/, ' ');
   return text.replace(/\s{2,}/g, ' ').trim();
+}
+
+const MAX_WORK_QUERIES = 3;
+// « Music from the Video Game » : ce n'est pas un titre
+const GENERIC_WORK =
+  /^(?:the\s+)?(?:original\s+)?(?:motion\s+picture|video\s*game|game|film|movie|series|tv|anime|main|end|opening|ending|soundtrack|official|officiel|le|la|les)(?:\s+(?:soundtrack|series|title))?$/i;
+const WORK_MENTIONS = [
+  // « (De "Encanto") », « (From "WandaVision: Episode 7") »
+  /\b(?:from|de|du\s+film)\s+["“«]\s*([^"”»]+?)\s*["”»]/gi,
+  // « 【TVアニメ「Œuvre」EDテーマ】 », « 『Œuvre』OP主題歌 »
+  /(?:アニメ|劇場版|映画)\s*[「『]([^」』]+)[」』]/g,
+  /[「『]([^」』]+)[」』]\s*(?:OP|ED|オープニング|エンディング|主題歌)/g,
+  // « from the RIO 2 Soundtrack », « (From The Smurfs 2) »
+  /\bfrom\s+(?:the\s+(?=[^()"|]+\s(?:soundtrack|movie)))?([^()"“|[\]]+?)\s*(?:soundtrack|[)）\]|]|$)/gi,
+  // « (Fall Guys Theme) », « (NieR:Automata Original Soundtrack) »
+  /\(([^()]+?)\s+(?:main\s+)?(?:theme|original\s+soundtrack|soundtrack|ost)\b/gi,
+];
+
+/**
+ * Les noms d'œuvre à chercher pour une vidéo, du plus sûr au moins sûr : celui que le titre
+ * cite (« De "Encanto" », « Fall Guys Theme »), le début du titre, puis ses autres morceaux
+ * (« Jump Up, Super Star! - Super Mario Odyssey »).
+ */
+export function workQueries(title, kind) {
+  const text = String(title || '');
+  const cited = WORK_MENTIONS.flatMap((pattern) => [...text.matchAll(pattern)].map((m) => m[1].trim()));
+  const parts = text
+    .replace(/[[(【][^\])】]*[\])】]/g, ' ')
+    .split(/\s*[|｜]\s*|\s[-–—~]\s/)
+    .map((part) =>
+      cleanVideoTitle(part.replace(/^\s*(?:la\s+|le\s+)?(?:g[ée]n[ée]rique|musique)\s+(?:de\s+(?:la\s+)?|du\s+|des\s+)/i, ''), kind)
+    );
+  const names = [
+    // « Encanto: La fantastique famille Madrigal » : le nom court aussi
+    ...cited.flatMap((name) => [name.split(/\s*:\s|\s[-–—]\s/)[0], name]),
+    ...parts.slice(0, 1),
+    cleanVideoTitle(text, kind),
+    // Le dernier morceau nomme plus souvent l'œuvre que celui du milieu
+    ...parts.slice(1).reverse(),
+  ];
+  const queries = names.map((name) => name.trim()).filter((name) => name.length > 1 && !GENERIC_WORK.test(name));
+  return [...new Set(queries)].slice(0, MAX_WORK_QUERIES);
+}
+
+/** Vrai si le titre d'un morceau se lit dans la recherche : sinon le référentiel a répondu à côté. */
+export function titleInQuery(title, query) {
+  return compact(title) !== '' && compact(query).includes(compact(title));
+}
+
+// NFKD : « ８号 » (pleine chasse) vaut « 8号 »
+const compact = (value) => normalize(value).normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** Vrai si l'un des titres de l'œuvre contient la recherche, ou s'y lit. */
+export function sameWork(titles, query) {
+  const wanted = compact(query);
+  return titles.map(compact).some((title) => title.length > 2 && (wanted.includes(title) || title.includes(wanted)));
 }
 
 /** Première lettre en capitale (les descriptions Wikidata commencent en minuscule). */
@@ -142,7 +201,7 @@ export function finalizeSuggestions(suggestions, limit = 5) {
 export const WIKIDATA_KIND_WORDS = {
   anime: ['anime', 'animation', 'animé'],
   film: ['film'],
-  series: ['série télévisée', 'série tv', 'feuilleton', 'série de télévision', 'série web', 'sitcom'],
+  series: ['série télévisée', 'série tv', 'feuilleton', 'série de télévision', 'série web', 'sitcom', 'série d’animation', 'série animée', 'dessin animé'],
   game: ['jeu vidéo', 'jeu de'],
   song: ['chanson', 'single', 'morceau', 'titre'],
   other: [],
@@ -152,6 +211,7 @@ export const WIKIDATA_KIND_WORDS = {
 export function wikidataMatchesKind(description, kind) {
   const words = WIKIDATA_KIND_WORDS[kind] || [];
   if (words.length === 0) return true;
-  const text = normalize(description);
-  return words.some((word) => text.includes(normalize(word)));
+  // « série d'animation » s'écrit avec l'une ou l'autre apostrophe
+  const plain = (value) => normalize(value).replace(/’/g, "'");
+  return words.some((word) => plain(description).includes(plain(word)));
 }

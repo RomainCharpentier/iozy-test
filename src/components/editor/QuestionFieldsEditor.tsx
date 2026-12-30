@@ -1,7 +1,6 @@
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/components/editor/QuestionFieldsEditor.module.scss'
 import { useId, useState } from 'react'
-import { Check } from 'lucide-react'
 import {
   FIELD_DEFS,
   FIELD_VALUE_MAX,
@@ -21,8 +20,7 @@ interface QuestionFieldsEditorProps {
   /** Les champs à montrer, ceux du genre par défaut */
   defs?: FieldDef[]
   fields: Record<string, string>
-  guess: string[]
-  onChange: (fields: Record<string, string>, guess: string[]) => void
+  onChange: (fields: Record<string, string>) => void
   known?: KnownFieldValues
 }
 
@@ -134,65 +132,35 @@ function FieldInput({ def, id, value, known, onChange }: FieldInputProps) {
   )
 }
 
-/**
- * Les champs d'une question selon son genre, chacun avec « À deviner », puis le type de morceau
- * (animés). Un champ qui prend une première valeur est proposé « à deviner » quand le catalogue
- * le prévoit ; ensuite la personne garde la main.
- */
+/** Les champs d'une question selon son genre, puis le type de morceau (animés). */
 export default function QuestionFieldsEditor({
   kind,
   defs = FIELD_DEFS[kind],
   fields,
-  guess,
   onChange,
   known = {},
 }: QuestionFieldsEditorProps) {
   const id = useId()
   if (defs.length === 0) return null
 
-  const setValue = (def: FieldDef, value: string) => {
-    const next = { ...fields, [def.key]: value }
-    const wasEmpty = !(fields[def.key] ?? '').trim()
-    const nextGuess =
-      wasEmpty && value.trim() && def.guessByDefault && !guess.includes(def.key)
-        ? [...guess, def.key]
-        : guess
-    onChange(next, nextGuess)
-  }
-
-  const toggleGuess = (key: string) =>
-    onChange(fields, guess.includes(key) ? guess.filter((k) => k !== key) : [...guess, key])
-
   return (
     <div className={styles.root} data-testid="question-fields">
-      {defs.map((def) => {
-        const on = guess.includes(def.key)
-        return (
-          <div className={`${editor.field} ${styles.row}`} data-key={def.key} key={def.key}>
-            <label htmlFor={`${id}-${def.key}`} className={editor.label}>
-              {def.label}
-            </label>
-            <div className={styles.control}>
-              <FieldInput
-                def={def}
-                id={`${id}-${def.key}`}
-                value={fields[def.key] ?? ''}
-                known={known[def.key] ?? []}
-                onChange={(value) => setValue(def, value)}
-              />
-              <button
-                type="button"
-                className={styles.toggle}
-                aria-pressed={on}
-                aria-label={`À deviner : ${def.label}`}
-                onClick={() => toggleGuess(def.key)}
-              >
-                {on && <Check size={14} aria-hidden="true" />}À deviner
-              </button>
-            </div>
+      {defs.map((def) => (
+        <div className={`${editor.field} ${styles.row}`} data-key={def.key} key={def.key}>
+          <label htmlFor={`${id}-${def.key}`} className={editor.label}>
+            {def.label}
+          </label>
+          <div className={styles.control}>
+            <FieldInput
+              def={def}
+              id={`${id}-${def.key}`}
+              value={fields[def.key] ?? ''}
+              known={known[def.key] ?? []}
+              onChange={(value) => onChange({ ...fields, [def.key]: value })}
+            />
           </div>
-        )
-      })}
+        </div>
+      ))}
 
       {kind === 'anime' && (
         <div
@@ -212,7 +180,7 @@ export default function QuestionFieldsEditor({
                   type="button"
                   className={editor.chip}
                   aria-pressed={active}
-                  onClick={() => onChange({ ...fields, [TYPE_KEY]: active ? '' : type }, guess)}
+                  onClick={() => onChange({ ...fields, [TYPE_KEY]: active ? '' : type })}
                 >
                   {type}
                 </button>
@@ -227,7 +195,7 @@ export default function QuestionFieldsEditor({
               aria-label="Numéro"
               placeholder="N°"
               onChange={(e) =>
-                onChange({ ...fields, [NUMBER_KEY]: e.target.value.replace(/\D/g, '') }, guess)
+                onChange({ ...fields, [NUMBER_KEY]: e.target.value.replace(/\D/g, '') })
               }
             />
           </div>
