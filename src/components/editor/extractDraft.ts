@@ -44,6 +44,8 @@ export interface ExtractDraft {
   loudness?: number
   /** Volume choisi (%) ; absent : celui de la mesure */
   volume?: number
+  /** Année de mise en ligne de la vidéo : préremplit l'année d'une chanson */
+  videoYear?: string
 }
 
 export const EPOCHS = [
@@ -146,14 +148,42 @@ export function isSwapped(
   return !id || id !== videoIdOf(base.mediaUrl)
 }
 
+/**
+ * L'année du clip dans une chanson qui n'en a pas. Un vieux titre est souvent mis en ligne bien
+ * après sa sortie : elle ne contredit jamais l'époque cochée, et `fillEmpty` la remplace.
+ */
+export function withVideoYear(draft: ExtractDraft, kind: FieldKind): ExtractDraft {
+  const { videoYear, fields } = draft
+  if (!videoYear) return draft
+  if (kind === 'song') {
+    const epoch = epochOf(draft.tags)
+    if (fields.year?.trim() || (epoch && epoch !== epochOfYear(videoYear))) return draft
+    return { ...draft, fields: { ...fields, year: videoYear } }
+  }
+  return fields.year === videoYear ? { ...draft, fields: withoutYear(fields) } : draft
+}
+
+const withoutYear = ({ year: _year, ...fields }: Record<string, string>) => fields
+
 /** Un autre lien : la plage, la durée, l'image fixe et le volume tenaient à l'ancienne vidéo */
-export function withVideo(mediaUrl: string, base: Question): Partial<ExtractDraft> {
+export function withVideo(
+  mediaUrl: string,
+  base: Question,
+  current: ExtractDraft
+): Partial<ExtractDraft> {
+  // L'année venue du lien précédent part avec lui
+  const { videoYear, fields } = current
+  const year = {
+    videoYear: undefined,
+    fields: videoYear && fields.year === videoYear ? withoutYear(fields) : fields,
+  }
   if (!isSwapped({ mediaUrl }, base)) {
     const { startText, endText, duration, still, loudness, volume } = draftOf(base)
-    return { mediaUrl, startText, endText, duration, still, loudness, volume }
+    return { mediaUrl, ...year, startText, endText, duration, still, loudness, volume }
   }
   return {
     mediaUrl,
+    ...year,
     startText: formatTimecode(normalizeStartTime(extractYouTubeStartTime(mediaUrl) ?? 0)),
     endText: '',
     duration: undefined,
@@ -251,7 +281,9 @@ export function fillEmpty(
   const found = epochOfYear(suggestion.fields?.year)
   for (const def of fieldDefsFor(draft.categories, kind)) {
     const value = suggestion.fields?.[def.key]
-    if (!value || fields[def.key]?.trim()) continue
+    // L'année de la vidéo n'est qu'un repli
+    const isFallback = def.key === 'year' && fields.year === draft.videoYear
+    if (!value || (fields[def.key]?.trim() && !isFallback)) continue
     // L'année écraserait l'époque déjà choisie
     if (def.key === 'year' && chosen && chosen !== found) continue
     fields[def.key] = value

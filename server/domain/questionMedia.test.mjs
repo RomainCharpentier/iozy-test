@@ -8,6 +8,8 @@ import {
   withStartFractions,
   parseYouTubeLengthSeconds,
   parseYouTubeLoudness,
+  parseYouTubeYear,
+  parseIsoDuration,
   isValidDuration,
   isValidEndTime
 } from './questionMedia.js';
@@ -65,6 +67,20 @@ describe('questionMedia - durée', () => {
     assert.strictEqual(parseYouTubeLengthSeconds('..."lengthSeconds":"213",...'), 213);
     assert.strictEqual(parseYouTubeLengthSeconds('<html>pas de durée</html>'), null);
     assert.strictEqual(parseYouTubeLengthSeconds(undefined), null);
+  });
+
+  test('parseYouTubeYear lit la date de mise en ligne', () => {
+    assert.strictEqual(parseYouTubeYear('"publishDate":"2017-01-12T21:00:02-08:00"'), 2017);
+    assert.strictEqual(parseYouTubeYear('<html></html>'), null);
+    assert.strictEqual(parseYouTubeYear(undefined), null);
+  });
+
+  test('parseIsoDuration lit une durée de l’API YouTube', () => {
+    assert.strictEqual(parseIsoDuration('PT3M48S'), 228);
+    assert.strictEqual(parseIsoDuration('PT1H2S'), 3602);
+    assert.strictEqual(parseIsoDuration('P0D'), null);
+    assert.strictEqual(parseIsoDuration('3:48'), null);
+    assert.strictEqual(parseIsoDuration(undefined), null);
   });
 
   test('parseYouTubeLoudness lit loudnessDb, arrondi au dixième', () => {

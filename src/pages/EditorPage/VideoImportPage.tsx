@@ -1,7 +1,7 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/pages/EditorPage/VideoImportPage.module.scss'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import {
@@ -36,6 +36,7 @@ import {
   pickSuggestion,
   questionOf,
   rangeLabel,
+  withVideoYear,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
 import {
@@ -148,9 +149,21 @@ export default function VideoImportPage() {
   useEffect(() => {
     if (!current || current.draft.loudness !== undefined) return
     void getYouTubeInfo(current.videoUrl).then((info) =>
-      updateVideo(current.videoId, (v) => ({ ...v, draft: { ...info, ...v.draft } }))
+      updateVideo(current.videoId, (v) => ({
+        ...v,
+        draft: v.draft.videoYear
+          ? { ...info, ...v.draft }
+          : withVideoYear({ ...info, ...v.draft }, kindRef.current),
+      }))
     )
   }, [currentUrl])
+
+  // L'année du clip suit le genre choisi ; ici et à la lecture seulement, pour pouvoir l'effacer
+  const kindRef = useRef(kind)
+  kindRef.current = kind
+  useEffect(() => {
+    setVideos((all) => all.map((v) => ({ ...v, draft: withVideoYear(v.draft, kind) })))
+  }, [kind])
 
   const loadVideos = useCallback(async (url: string) => {
     setLoading(true)
@@ -280,8 +293,10 @@ export default function VideoImportPage() {
       try {
         const info = video.draft.loudness === undefined ? await getYouTubeInfo(video.videoUrl) : {}
         // Le serveur donne l'identifiant (A-09) : deux plages d'une vidéo sont deux extraits
+        const draft = { ...info, ...video.draft, categories: themes }
         await QuestionService.addQuestion(
-          questionOf({ ...info, ...video.draft, categories: themes }, categories, {
+          // Déjà ouverte : son année a été proposée, et peut-être effacée
+          questionOf(video.draft.videoYear ? draft : withVideoYear(draft, kind), categories, {
             type: 'video',
             mediaUrl: video.videoUrl,
           })

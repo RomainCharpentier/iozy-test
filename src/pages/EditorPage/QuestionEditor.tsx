@@ -42,6 +42,7 @@ import {
   videoIdOf,
   watchUrlOf,
   withVideo,
+  withVideoYear,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
 import { normalizeAnswer } from '@/utils/answerNormalization'
@@ -315,8 +316,8 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
     })
 
   const changeVideo = (url: string) => {
-    if (!question) return
-    const patch = withVideo(url, question)
+    if (!question || !shown) return
+    const patch = withVideo(url, question, shown)
     change(patch)
     const id = videoIdOf(url)
     if (!id || !isSwapped(patch, question)) return
@@ -325,12 +326,16 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
       setDraft((current) =>
         // Le lien a pu changer encore, ou la fiche se fermer
         current && videoIdOf(current.mediaUrl) === id
-          ? {
-              ...current,
-              duration: current.duration ?? info.duration,
-              loudness: current.loudness ?? info.loudness,
-              still: current.still || looksStill(metadata?.title ?? ''),
-            }
+          ? withVideoYear(
+              {
+                ...current,
+                duration: current.duration ?? info.duration,
+                loudness: current.loudness ?? info.loudness,
+                still: current.still || looksStill(metadata?.title ?? ''),
+                videoYear: info.videoYear,
+              },
+              kindOf(current.categories, categories)
+            )
           : current
       )
     )

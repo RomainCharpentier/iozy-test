@@ -19,6 +19,9 @@ services:
         sync: false
       - key: UPSTASH_REDIS_REST_TOKEN
         sync: false
+      # API YouTube Data v3 (gratuite) : durée et année des vidéos, que YouTube refuse à Render
+      - key: YOUTUBE_API_KEY
+        sync: false
       # Pseudo(s) admin, séparés par des virgules
       - key: IOZYTEST_ADMINS
         sync: false

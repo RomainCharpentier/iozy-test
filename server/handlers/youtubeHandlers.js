@@ -2,15 +2,61 @@
  * Gestionnaires d'API pour YouTube (playlists, etc.)
  */
 
-import { parseYouTubeLengthSeconds, parseYouTubeLoudness } from '../domain/questionMedia.js';
+import {
+  parseIsoDuration,
+  parseYouTubeLengthSeconds,
+  parseYouTubeLoudness,
+  parseYouTubeYear
+} from '../domain/questionMedia.js';
 
 const BROWSER_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
+/** Durée, niveau sonore et année de mise en ligne, lus sur la page publique ; null si YouTube la refuse */
+async function readWatchPage(videoId) {
+  const response = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+    headers: { 'User-Agent': BROWSER_USER_AGENT, 'Accept-Language': 'fr' },
+    // L'import attend cette lecture avant d'ajouter l'extrait
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) {
+    console.warn(`Page de la vidéo : YouTube a répondu ${response.status} pour ${videoId}`);
+    return null;
+  }
+  const html = await response.text();
+  return {
+    duration: parseYouTubeLengthSeconds(html),
+    loudness: parseYouTubeLoudness(html),
+    year: parseYouTubeYear(html)
+  };
+}
+
+/** Les mêmes par l'API officielle (sans le niveau sonore, qu'elle ne donne pas) ; null sans clé */
+async function readDataApi(videoId) {
+  const key = process.env.YOUTUBE_API_KEY;
+  if (!key) return null;
+  const response = await fetch(
+    `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${videoId}`,
+    // La clé dans un en-tête : une adresse finit dans les journaux
+    { headers: { 'X-Goog-Api-Key': key }, signal: AbortSignal.timeout(10000) }
+  );
+  if (!response.ok) {
+    console.warn(`API YouTube : réponse ${response.status} pour ${videoId}`);
+    return null;
+  }
+  const video = (await response.json()).items?.[0];
+  const year = Number(video?.snippet?.publishedAt?.slice(0, 4));
+  return {
+    duration: parseIsoDuration(video?.contentDetails?.duration),
+    loudness: null,
+    year: year || null
+  };
+}
+
 /**
- * GET /api/youtube/duration/:videoId - Durée (secondes) et niveau sonore (dB) d'une vidéo, pour l'éditeur.
- * Lus sur la page de la vidéo (pas de clé d'API) : sert à tirer un départ aléatoire
- * qui laisse assez de vidéo jusqu'à la fin du chrono.
+ * GET /api/youtube/duration/:videoId - Durée (secondes), niveau sonore (dB) et année de mise en
+ * ligne d'une vidéo, pour l'éditeur. La durée sert à tirer un départ aléatoire qui laisse assez de
+ * vidéo jusqu'à la fin du chrono. YouTube refuse sa page aux hébergeurs : l'API prend le relais.
  */
 export async function getVideoDuration(req, res) {
   const { videoId } = req.params;
@@ -18,27 +64,23 @@ export async function getVideoDuration(req, res) {
     return res.status(400).json({ error: 'Identifiant de vidéo invalide' });
   }
 
-  try {
-    const response = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
-      headers: { 'User-Agent': BROWSER_USER_AGENT, 'Accept-Language': 'fr' },
-      // L'import attend cette lecture avant d'ajouter l'extrait
-      signal: AbortSignal.timeout(10000)
-    });
-    if (!response.ok) {
-      console.warn(`Durée et volume : YouTube a répondu ${response.status} pour ${videoId}`);
-      return res.status(502).json({ error: 'Page YouTube inaccessible' });
-    }
-    const html = await response.text();
-    const duration = parseYouTubeLengthSeconds(html);
-    const loudness = parseYouTubeLoudness(html);
-    if (duration === null) {
-      return res.status(404).json({ error: 'Durée introuvable pour cette vidéo' });
-    }
-    res.json({ videoId, duration, ...(loudness !== null ? { loudness } : {}) });
-  } catch (error) {
-    console.error('Error fetching video duration:', error);
-    res.status(502).json({ error: 'Erreur lors de la récupération de la durée' });
+  const attempt = read => read(videoId).catch(error => {
+    console.error('Lecture de la vidéo :', error.message);
+    return null;
+  });
+  const page = await attempt(readWatchPage);
+  const info = page?.duration ? page : await attempt(readDataApi) ?? page;
+  if (!info) return res.status(502).json({ error: 'Page YouTube inaccessible' });
+  if (info.duration === null) {
+    return res.status(404).json({ error: 'Durée introuvable pour cette vidéo' });
   }
+  const { duration, loudness, year } = info;
+  res.json({
+    videoId,
+    duration,
+    ...(loudness !== null ? { loudness } : {}),
+    ...(year !== null ? { year } : {})
+  });
 }
 
 /**

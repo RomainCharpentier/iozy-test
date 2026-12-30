@@ -9,6 +9,7 @@ import {
   questionOf,
   rangeLabel,
   withVideo,
+  withVideoYear,
 } from '@/components/editor/extractDraft'
 import type { CategoryInfo, Question } from '@/types'
 
@@ -137,7 +138,7 @@ describe('extractDraft', () => {
       still: true,
     })
     const swap = (url: string) =>
-      questionOf({ ...draftOf(base), ...withVideo(url, base) }, INFOS, base)
+      questionOf({ ...draftOf(base), ...withVideo(url, base, draftOf(base)) }, INFOS, base)
     const saved = swap('https://youtu.be/ZZZZZZZZZZZ?t=12')
     expect(saved).toMatchObject({
       id: 'a',
@@ -152,6 +153,27 @@ describe('extractDraft', () => {
     // Le même identifiant sous une autre forme : rien ne change
     expect(swap('https://www.youtube.com/watch?v=abcdefghijk&list=X')).toEqual(swap(base.mediaUrl))
     expect(swap(base.mediaUrl)).toMatchObject({ mediaUrl: base.mediaUrl, volume: 40, endTime: 60 })
+  })
+
+  it('l’année du clip : une chanson sans année, et jamais contre l’époque cochée', () => {
+    const draft = { ...emptyDraft(), answer: 'Halo', videoYear: '2009' }
+    const year = (d: typeof draft, kind: 'song' | 'film' = 'song') =>
+      withVideoYear(d, kind).fields.year
+    expect(year(draft)).toBe('2009')
+    expect(year(draft, 'film')).toBeUndefined()
+    expect(year({ ...draft, fields: { year: '1975' } })).toBe('1975')
+    expect(year({ ...draft, tags: ['Avant 1980'] })).toBeUndefined()
+    expect(year({ ...draft, tags: ['Années 2000'] })).toBe('2009')
+    // Le thème change : elle repart
+    const filled = withVideoYear(draft, 'song')
+    expect(withVideoYear(filled, 'film').fields).toEqual({})
+    // Une proposition fiable la remplace, pas une année tapée
+    const known = { answer: 'Halo', fields: { year: '2008' }, source: 'Deezer' }
+    const song = { ...filled, categories: ['chansons'] }
+    expect(fillEmpty(song, known, 'song').fields.year).toBe('2008')
+    expect(fillEmpty({ ...song, fields: { year: '2007' } }, known, 'song').fields.year).toBe('2007')
+    // Un autre lien l'emporte avec l'ancien
+    expect(withVideo('https://youtu.be/ZZZZZZZZZZZ', q({}), filled).fields).toEqual({})
   })
 
   it('contrôle et nomme la plage', () => {

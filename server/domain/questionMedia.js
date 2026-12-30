@@ -90,6 +90,21 @@ export function parseYouTubeLengthSeconds(html) {
   return isValidDuration(seconds) ? seconds : null;
 }
 
+/** Année de mise en ligne, lue dans la même page, ou null */
+export function parseYouTubeYear(html) {
+  const match = typeof html === 'string' && html.match(/"publishDate":"(\d{4})-/);
+  return match ? Number(match[1]) : null;
+}
+
+/** Une durée de l'API YouTube (« PT3M48S ») en secondes, ou null */
+export function parseIsoDuration(text) {
+  const match = typeof text === 'string' && text.match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+  if (!match) return null;
+  const [days, hours, minutes, seconds] = match.slice(1).map(part => Number(part ?? 0));
+  const total = ((days * 24 + hours) * 60 + minutes) * 60 + seconds;
+  return isValidDuration(total) ? total : null;
+}
+
 /** Niveau sonore (dB, au dixième) lu dans la même page (`"loudnessDb":1.23`), ou null */
 export function parseYouTubeLoudness(html) {
   const match = typeof html === 'string' && html.match(/"loudnessDb":(-?[\d.]+)/);
