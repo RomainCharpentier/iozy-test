@@ -190,6 +190,7 @@ export function finalizeSuggestions(suggestions, limit = 5) {
       hint: hint || undefined,
       ...(Object.keys(fields).length > 0 ? { fields } : {}),
       ...(aliases.length > 0 ? { aliases } : {}),
+      ...(suggestion.category ? { category: suggestion.category } : {}),
       source: suggestion.source,
     });
     if (out.length >= limit) break;

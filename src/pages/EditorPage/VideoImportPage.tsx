@@ -53,6 +53,7 @@ import type { Category, CategoryInfo, Question } from '@/types'
 import { loadCategories } from '@/services/categoryService'
 import { QuestionService } from '@/services/questionService'
 import { isConfidentProposal, proposeAnswers } from '@/services/extractService'
+import type { AnswerSuggestion } from '@/services/suggestionService'
 
 interface ImportVideo {
   videoId: string
@@ -87,6 +88,19 @@ const newVideo = (
     looksStill(video.title)
   ),
 })
+
+/** Pour quelle liste et quels thèmes les réponses ont été cherchées */
+const proposalKey = (videos: ImportVideo[], themes: Category[]) =>
+  `${videos[0]?.videoId}:${themes.join(',')}`
+
+/** Le thème qui revient le plus dans les propositions de l'IA */
+function mainTheme(proposals: (AnswerSuggestion | null)[]): string | undefined {
+  const counts = new Map<string, number>()
+  for (const id of proposals.map((p) => p?.category)) {
+    if (id) counts.set(id, (counts.get(id) ?? 0) + 1)
+  }
+  return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0]
+}
 
 /** Ce que dit la ligne d'une vidéo */
 function stateOf(video: ImportVideo) {
@@ -132,6 +146,16 @@ export default function VideoImportPage() {
 
   const current = videos.find((v) => v.videoId === currentId) ?? videos[0]
   const kind = kindOf(themes, categories)
+
+  // Le thème proposé par l'IA, coché s'il n'y en a pas encore ; rend ceux qui valent
+  const themesRef = useRef(themes)
+  themesRef.current = themes
+  const adoptTheme = useCallback((id: string | undefined): Category[] => {
+    if (themesRef.current.length > 0 || !id) return themesRef.current
+    themesRef.current = [id]
+    setThemes([id])
+    return [id]
+  }, [])
 
   const updateVideo = (videoId: string, change: (video: ImportVideo) => ImportVideo) =>
     setVideos((all) => all.map((v) => (v.videoId === videoId ? change(v) : v)))
@@ -189,6 +213,8 @@ export default function VideoImportPage() {
         }
         setVideos([newVideo({ ...metadata, videoUrl: url })])
       }
+      // Autres vidéos, autre thème : l'IA le propose
+      setThemes([])
       // Le mode vient de ce qui a été chargé, pas du champ : il est vidé juste après
       setIsPlaylist(playlist)
       setProposedFor(null)
@@ -241,22 +267,27 @@ export default function VideoImportPage() {
   // Toute la playlist d'un coup (A-10) : seuls les champs vides sont remplis, jamais une saisie ;
   // les références publiques sont « sûres », l'IA « à confirmer » (Q-07)
   const proposeAll = useCallback(async () => {
-    if (videos.length === 0 || themes.length === 0) return
+    // Chaque vidéo envoyée se paie (IA) : celles qui ont leur réponse n'y retournent pas
+    const empty = videos.filter((v) => !v.draft.answer.trim())
+    if (empty.length === 0) return
     setIsProposing(true)
     try {
       const proposals = await proposeAnswers(
-        videos.map((v) => v.title),
+        empty.map((v) => v.title),
         themes
       )
-      const byId = new Map(videos.map((v, i) => [v.videoId, proposals[i]]))
+      const chosen = adoptTheme(mainTheme(proposals))
+      // Le thème vient d'elles : les vidéos restées vides ne repartent pas pour lui
+      if (themes.length === 0) setProposedFor(proposalKey(videos, chosen))
+      const byId = new Map(empty.map((v, i) => [v.videoId, proposals[i]]))
       setVideos((all) =>
         all.map((video) => {
           const proposal = byId.get(video.videoId)
           if (!proposal) return video
           const draft = fillEmpty(
-            { ...video.draft, categories: themes },
+            { ...video.draft, categories: chosen },
             proposal,
-            kindOf(themes, categories)
+            kindOf(chosen, categories)
           )
           return video.draft.answer.trim()
             ? { ...video, draft }
@@ -271,15 +302,15 @@ export default function VideoImportPage() {
     } finally {
       setIsProposing(false)
     }
-  }, [videos, themes, categories])
+  }, [videos, themes, categories, adoptTheme])
 
   useEffect(() => {
-    if (!isPlaylist || videos.length === 0 || themes.length === 0) return
-    const key = `${videos[0].videoId}:${themes.join(',')}`
+    if (!isPlaylist || isProposing || videos.length === 0 || themes.length === 0) return
+    const key = proposalKey(videos, themes)
     if (proposedFor === key) return
     setProposedFor(key)
     void proposeAll()
-  }, [isPlaylist, videos, themes, proposedFor, proposeAll])
+  }, [isPlaylist, isProposing, videos, themes, proposedFor, proposeAll])
 
   const toImport = videos.filter((v) => v.selected && v.draft.answer.trim())
   const unanswered = videos.filter((v) => v.selected && !v.draft.answer.trim()).length
@@ -448,8 +479,12 @@ export default function VideoImportPage() {
                 type="button"
                 className={`${ds.btn} ${ds.btnSecondary} ${hasAi ? editor.white : ''}`}
                 onClick={() => void proposeAll()}
-                disabled={isProposing || themes.length === 0}
-                title={themes.length === 0 ? 'Choisis d’abord le thème' : undefined}
+                disabled={
+                  isProposing ||
+                  (themes.length === 0 && !hasAi) ||
+                  videos.every((v) => v.draft.answer.trim())
+                }
+                title={themes.length === 0 && !hasAi ? 'Choisis d’abord le thème' : undefined}
               >
                 <BatchIcon
                   size={18}
@@ -566,12 +601,17 @@ export default function VideoImportPage() {
                 categories={themes}
                 answer={current.draft.answer}
                 auto={!isPlaylist}
-                onFill={(suggestion) =>
+                onFill={(suggestion) => {
+                  const chosen = adoptTheme(suggestion.category)
                   updateVideo(current.videoId, (v) => ({
                     ...v,
-                    draft: fillEmpty({ ...v.draft, categories: themes }, suggestion, kind),
+                    draft: fillEmpty(
+                      { ...v.draft, categories: chosen },
+                      suggestion,
+                      kindOf(chosen, categories)
+                    ),
                   }))
-                }
+                }}
                 onPick={(suggestion) =>
                   updateVideo(current.videoId, (v) => ({
                     ...v,

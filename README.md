@@ -150,7 +150,7 @@ To use audio-only mode, click the "Video" toggle button to hide the video and ke
 
 ### Answer and hint suggestions
 
-In the editor (and the YouTube import), « Suggérer la réponse » proposes an answer and a hint from the video title. Nothing is filled in until you click a proposal.
+In the editor (and the YouTube import), « Suggérer la réponse » proposes an answer and a hint from the video title. When importing a single video, a server with AI fills the empty fields and picks the theme on its own, in one call.
 
 - **Public reference sources**, no key needed: AniList (anime), Wikidata (films, series, games, anything else, French labels) and Deezer (songs).
 - **AI (optional)**: Claude (`claude-opus-5-5`, low effort, server-side fallbacks enabled) picks the best name in French, in the style of your existing questions. It is on only when the server has `ANTHROPIC_API_KEY`; each suggestion is a small paid API call. `IOZYTEST_AI_SUGGEST=off` turns it off while keeping the key.

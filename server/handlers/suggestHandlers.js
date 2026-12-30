@@ -3,10 +3,10 @@
  *
  * POST /api/suggest { title, categories, answer?, ai? } → { query, kind, suggestions, ai }
  *   title       le titre de la vidéo YouTube (ou ce que l'éditeur a de mieux)
- *   categories  les identifiants de catégorie de la question
+ *   categories  les identifiants de catégorie de la question ; vide, l'IA propose le thème
  *   answer      la réponse déjà retenue : l'IA la garde et complète le reste
  *   ai          false pour se passer de l'IA (vrai par défaut si elle est réglée)
- * `suggestions` : [{ answer, hint?, fields?, aliases?, source }], l'IA d'abord (source « IA »), puis
+ * `suggestions` : [{ answer, hint?, fields?, aliases?, category?, source }], l'IA d'abord (source « IA »), puis
  * les référentiels ; `ai` vaut 'used', 'off' (non réglée ou non demandée) ou
  * 'failed' (erreur de l'API : les référentiels restent).
  * GET /api/suggest/status → { ai: boolean } (l'éditeur l'affiche).
@@ -61,6 +61,24 @@ export function createSuggestHandlers({
   // Les référentiels répondent la même chose d'une minute à l'autre : on garde
   // leurs réponses une heure (en mémoire, borné).
   const cache = new Map();
+  // Un appel à l'IA se paie : la même demande (second clic, page rouverte) reprend sa réponse.
+  // On garde la promesse : deux demandes en même temps n'en paient qu'une.
+  const named = new Map();
+
+  function nameOnce(input) {
+    const key = JSON.stringify([input.title, input.answer, input.categoryNames]);
+    const hit = named.get(key);
+    if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.value;
+    namer ??= createAiNamer();
+    const value = Promise.resolve(namer(input));
+    named.delete(key);
+    if (named.size >= CACHE_MAX) named.delete(named.keys().next().value);
+    named.set(key, { at: Date.now(), value });
+    // Une panne ou un refus ne se garde pas
+    const forget = () => named.get(key)?.value === value && named.delete(key);
+    value.then((result) => result || forget(), forget);
+    return value;
+  }
 
   async function references(query, kind) {
     const key = `${kind}|${query.toLowerCase()}`;
@@ -84,8 +102,9 @@ export function createSuggestHandlers({
     }
 
     let categoryNames = categories;
+    let all = [];
     try {
-      const all = await loadCategoriesImpl();
+      all = await loadCategoriesImpl();
       categoryNames = categories.map((id) => all.find((c) => c.id === id)?.name || id);
     } catch {
       // Les noms servent à l'IA et à reconnaître le genre ; les identifiants suffisent
@@ -96,32 +115,49 @@ export function createSuggestHandlers({
     // qu'il contient, jusqu'au premier que les référentiels connaissent
     const queries = kind === 'song' ? [cleanVideoTitle(title, kind) || title.trim()] : workQueries(title, kind);
     let query = queries[0] ?? '';
-    let candidates = await references(query, kind);
-    for (const other of queries.slice(1)) {
-      if (candidates.length > 0) break;
-      query = other;
-      candidates = await references(query, kind);
-    }
+    let candidates = [];
+    const lookUp = async () => {
+      for (const next of queries.length > 0 ? queries : ['']) {
+        query = next;
+        candidates = await references(query, kind);
+        if (candidates.length > 0) break;
+      }
+    };
 
     let aiStatus = 'off';
     const fromAi = [];
-    if (ai !== false && aiAvailable()) {
+    const useAi = ai !== false && aiAvailable();
+    // Sans thème, les référentiels cherchent au hasard : l'IA s'en passe, ils ne servent qu'à la relayer
+    const aiAlone = useAi && categories.length === 0;
+    if (!aiAlone) await lookUp();
+    if (useAi) {
       try {
-        namer ??= createAiNamer();
         let examples = [];
         try {
           examples = pickExamples(await loadQuestionsImpl(), categories);
         } catch {
           // Pas d'exemples : l'IA nomme quand même
         }
-        const named = await namer({ title: title.trim(), answer: answer.trim(), categoryNames, candidates, examples });
-        if (named) fromAi.push({ ...named, source: 'IA' });
+        const found = await nameOnce({
+          title: title.trim(),
+          answer: answer.trim(),
+          categoryNames,
+          themes: aiAlone ? all.map(({ id, name }) => ({ id, name })) : [],
+          candidates,
+          examples,
+        });
+        if (found) {
+          // Un thème inventé, ou donné alors qu'il est déjà choisi, ne compte pas
+          const category = aiAlone && all.some((c) => c.id === found.category) ? found.category : undefined;
+          fromAi.push({ ...found, category, source: 'IA' });
+        }
         aiStatus = 'used';
       } catch (error) {
         log('Aide au nommage : échec de l’IA :', error?.message || error);
         aiStatus = 'failed';
       }
     }
+    if (aiAlone && fromAi.length === 0) await lookUp();
 
     return { query, kind, suggestions: finalizeSuggestions([...fromAi, ...candidates]), ai: aiStatus };
   }

@@ -8,6 +8,8 @@ export interface AnswerSuggestion {
   fields?: Record<string, string>
   /** Autres réponses à accepter (IA) */
   aliases?: string[]
+  /** Le thème (IA), quand la demande n'en donnait pas */
+  category?: string
   source: string
 }
 

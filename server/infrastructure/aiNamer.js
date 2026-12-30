@@ -21,6 +21,7 @@ const NamingSchema = z.object({
   song: z.string(),
   artist: z.string(),
   year: z.string(),
+  theme: z.string(),
 });
 
 const SYSTEM = `Tu aides l'éditeur d'un jeu de blindtest francophone à nommer la réponse d'un extrait vidéo : les joueurs entendent l'extrait et tapent la réponse.
@@ -32,6 +33,7 @@ const SYSTEM = `Tu aides l'éditeur d'un jeu de blindtest francophone à nommer 
 - song : pour une œuvre, le titre du morceau entendu dans la vidéo ; vide pour une chanson.
 - artist : l'interprète du morceau.
 - year : l'année de sortie du morceau ou de la saison de l'œuvre dont il vient, sur quatre chiffres.
+- theme : si des thèmes possibles sont donnés, l'identifiant de celui qui convient à l'extrait ; vide si aucun ne convient ou si la liste manque.
 Pour song, artist et year : une chaîne vide dès que tu n'es pas sûr, jamais une supposition.
 
 Si une réponse est déjà retenue, garde-la telle quelle dans answer et complète le reste pour elle.
@@ -44,8 +46,11 @@ export function isAiNamingAvailable(env = process.env) {
   return Boolean(env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN);
 }
 
-function describe({ title, answer, categoryNames, candidates, examples }) {
+function describe({ title, answer, categoryNames, themes = [], candidates, examples }) {
   const lines = [`Titre de la vidéo : ${title}`, `Catégorie : ${categoryNames.join(', ') || 'non précisée'}`];
+  if (themes.length > 0) {
+    lines.push(`Thèmes possibles : ${themes.map((t) => `${t.id} (${t.name})`).join(', ')}`);
+  }
   if (answer) lines.push(`Réponse déjà retenue : ${answer}`);
   lines.push('', 'Propositions des référentiels :');
   if (candidates.length === 0) lines.push('(aucune)');
@@ -62,7 +67,7 @@ function describe({ title, answer, categoryNames, candidates, examples }) {
 /**
  * Crée la fonction de nommage. `client` est injectable (tests) ; par défaut le
  * client Anthropic lit ses identifiants dans l'environnement, au premier appel.
- * Renvoie { answer, hint, aliases, fields } ou null (refus, réponse vide).
+ * Renvoie { answer, hint, aliases, fields, category? } ou null (refus, réponse vide).
  */
 export function createAiNamer({ client } = {}) {
   let anthropic = client;
@@ -82,12 +87,13 @@ export function createAiNamer({ client } = {}) {
     if (response.stop_reason === 'refusal') return null;
     const parsed = response.parsed_output;
     if (!parsed?.answer?.trim()) return null;
-    const { song, artist, year } = parsed;
+    const { song, artist, year, theme } = parsed;
     return {
       answer: parsed.answer.trim(),
       hint: parsed.hint?.trim() || '',
       aliases: parsed.aliases ?? [],
       fields: { song, artist, year: /^\d{4}$/.test(year) ? year : '' },
+      ...(theme ? { category: theme } : {}),
     };
   };
 }

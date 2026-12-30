@@ -212,6 +212,56 @@ describe('POST /api/suggest', () => {
     assert.ok(received.candidates.length > 0);
   });
 
+  test('sans thème, l’IA en propose un, seule et une seule fois payée', async () => {
+    const calls = [];
+    let fetched = 0;
+    let category = 'animes';
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: async (...args) => {
+        fetched += 1;
+        return fakeFetch()(...args);
+      },
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+      aiNamer: async (input) => {
+        calls.push(input);
+        return { answer: 'Naruto Shippuden', category };
+      },
+    });
+    const body = { title: 'Blue Bird - Ikimono Gakari', categories: [] };
+    const [first, second] = await Promise.all([call(suggest, body), call(suggest, body)]);
+    assert.strictEqual(first.body.suggestions[0].category, 'animes');
+    assert.deepStrictEqual(second.body.suggestions, first.body.suggestions);
+    await call(suggest, body);
+    assert.strictEqual(calls.length, 1);
+    assert.strictEqual(fetched, 0);
+    assert.ok(calls[0].themes.some((t) => t.id === 'animes' && t.name === 'Animes'));
+
+    // Un thème qui n'existe pas est écarté
+    category = 'inconnu';
+    const other = await call(suggest, { title: 'Autre vidéo', categories: [] });
+    assert.strictEqual(other.body.suggestions[0].category, undefined);
+  });
+
+  test('une réponse vide de l’IA n’est pas gardée, et les référentiels prennent le relais', async () => {
+    let calls = 0;
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+      aiNamer: async () => {
+        calls += 1;
+        return null;
+      },
+    });
+    const { body } = await call(suggest, { title: 'Inception', categories: [] });
+    assert.ok(body.suggestions.length > 0);
+    await call(suggest, { title: 'Inception', categories: [] });
+    assert.strictEqual(calls, 2);
+  });
+
   test('une IA en panne laisse les référentiels', async () => {
     const { suggest } = createSuggestHandlers({
       env: {},
@@ -296,7 +346,7 @@ describe('IA : réglage et requête', () => {
           parse: async (p) => {
             params = p;
             return { stop_reason: 'end_turn', parsed_output: {
-              answer: ' Naruto ', hint: 'Ninja', aliases: ['NRT'], song: 'Haruka Kanata', artist: '', year: 'vers 2003',
+              answer: ' Naruto ', hint: 'Ninja', aliases: ['NRT'], song: 'Haruka Kanata', artist: '', year: 'vers 2003', theme: 'animes-openings',
             } };
           },
         },
@@ -310,6 +360,7 @@ describe('IA : réglage et requête', () => {
       aliases: ['NRT'],
       // Une année qui n'en est pas une est écartée
       fields: { song: 'Haruka Kanata', artist: '', year: '' },
+      category: 'animes-openings',
     });
     assert.match(params.messages[0].content, /Réponse déjà retenue : Naruto/);
     assert.strictEqual(params.model, 'claude-opus-5-5');

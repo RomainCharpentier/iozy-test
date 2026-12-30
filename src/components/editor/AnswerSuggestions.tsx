@@ -22,7 +22,7 @@ interface AnswerSuggestionsProps {
   onFill: (suggestion: AnswerSuggestion) => void
   /** La personne choisit une proposition : elle remplace la réponse et l'indice */
   onPick: (suggestion: AnswerSuggestion) => void
-  /** Cherche tout seul dès qu'il y a un titre et une catégorie */
+  /** Cherche tout seul dès qu'il y a un titre, et un thème si le serveur n'a pas l'IA */
   auto?: boolean
   /** À côté du bouton */
   children?: ReactNode
@@ -51,16 +51,28 @@ export default function AnswerSuggestions({
   >({ status: 'idle' })
   const [picked, setPicked] = useState<number | null>(null)
 
-  // Autre vidéo, autres catégories ou fiche fermée : la recherche en route ne vaut plus
+  // Autre vidéo, autres catégories ou fiche fermée : la recherche en route ne vaut plus.
+  // Sauf celle de l'IA, qui se paie : un thème coché après coup ne la fait pas recommencer
   const requestRef = useRef(0)
+  const titleRef = useRef(title)
   const categoriesKey = categories.join('|')
   useEffect(() => {
+    const paid =
+      state.status === 'done'
+        ? state.result.ai === 'used' && state.result.suggestions.length > 0
+        : state.status === 'loading' && hasAi
+    if (paid && titleRef.current === title) return
+    titleRef.current = title
+    requestRef.current += 1
     setState({ status: 'idle' })
     setPicked(null)
-    return () => {
-      requestRef.current += 1
-    }
   }, [title, categoriesKey])
+  useEffect(
+    () => () => {
+      requestRef.current += 1
+    },
+    []
+  )
 
   const canSuggest = title.trim().length > 0 && state.status !== 'loading'
 
@@ -83,7 +95,8 @@ export default function AnswerSuggestions({
     }
   }
 
-  const autoReady = auto && state.status === 'idle' && title.trim() !== '' && categories.length > 0
+  const autoReady =
+    auto && state.status === 'idle' && title.trim() !== '' && (hasAi || categories.length > 0)
   useEffect(() => {
     if (autoReady) void runSuggest()
   }, [autoReady])

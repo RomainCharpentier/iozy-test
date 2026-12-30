@@ -6,8 +6,10 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import type { Question } from '@/types'
 
-const { getPlaylistVideos } = vi.hoisted(() => ({
+const { getPlaylistVideos, getYouTubeMetadata, isYouTubePlaylistUrl } = vi.hoisted(() => ({
   getPlaylistVideos: vi.fn(),
+  getYouTubeMetadata: vi.fn(),
+  isYouTubePlaylistUrl: vi.fn(),
 }))
 
 vi.mock('@/services/categoryService', () => ({
@@ -28,12 +30,12 @@ vi.mock('@/services/questionService', () => ({
 
 vi.mock('@/utils/youtube', () => ({
   isYouTubeUrl: () => true,
-  isYouTubePlaylistUrl: () => true,
+  isYouTubePlaylistUrl,
   isValidUrlFormat: () => true,
   getPlaylistVideos,
   getYouTubeThumbnailUrl: () => '',
   extractYouTubeId: vi.fn(() => null),
-  getYouTubeMetadata: vi.fn().mockResolvedValue(null),
+  getYouTubeMetadata,
   getYouTubeInfo: vi.fn().mockResolvedValue({ duration: 90, loudness: -2.5 }),
   extractYouTubeStartTime: () => null,
   looksStill: () => false,
@@ -57,6 +59,7 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
 }))
 
+import { suggestionService } from '@/services/suggestionService'
 import VideoImportPage from '@/pages/EditorPage/VideoImportPage'
 import CategoryManager from '@/pages/EditorPage/CategoryManager'
 
@@ -71,6 +74,9 @@ const question: Question = {
 describe("Libellés de l'éditeur", () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(suggestionService.hasAi).mockResolvedValue(false)
+    isYouTubePlaylistUrl.mockReturnValue(true)
+    getYouTubeMetadata.mockResolvedValue(null)
     proposeAnswers.mockResolvedValue([])
     vi.spyOn(console, 'error').mockImplementation(() => {})
   })
@@ -136,6 +142,57 @@ describe("Libellés de l'éditeur", () => {
     expect(screen.getByRole('button', { name: /v3/ }).textContent).toContain('À compléter')
     expect(proposeAnswers).toHaveBeenCalledTimes(1)
     expect(screen.getByRole('button', { name: 'Ajouter 2 extraits' })).toBeTruthy()
+  })
+
+  const load = () => {
+    render(
+      <MemoryRouter>
+        <VideoImportPage />
+      </MemoryRouter>
+    )
+    fireEvent.change(screen.getByLabelText("Lien d'une vidéo ou d'une playlist"), {
+      target: { value: 'https://example.com/x' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Charger' }))
+  }
+  const pressed = () =>
+    screen.getByRole('button', { name: 'Anime' }).getAttribute('aria-pressed') === 'true'
+
+  it('avec l’IA, une vidéo arrive avec sa réponse et son thème, en un seul appel', async () => {
+    vi.mocked(suggestionService.hasAi).mockResolvedValue(true)
+    vi.mocked(suggestionService.suggest).mockResolvedValue({
+      query: '',
+      kind: 'other',
+      ai: 'used',
+      suggestions: [{ answer: 'Naruto', source: 'IA', category: 'anime' }],
+    })
+    isYouTubePlaylistUrl.mockReturnValue(false)
+    getYouTubeMetadata.mockResolvedValue({ videoId: 'v', title: 'Blue Bird', thumbnailUrl: '' })
+    load()
+    await vi.waitFor(() => expect(pressed()).toBe(true))
+    expect((screen.getByLabelText('Réponse') as HTMLInputElement).value).toBe('Naruto')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(suggestionService.suggest).toHaveBeenCalledExactlyOnceWith('Blue Bird', [], '')
+  })
+
+  it('avec l’IA, une playlist prend le thème qui revient le plus, sans rien renvoyer', async () => {
+    vi.mocked(suggestionService.hasAi).mockResolvedValue(true)
+    getPlaylistVideos.mockResolvedValue(
+      ['v1', 'v2'].map((id) => ({ videoId: id, videoUrl: id, title: id, thumbnailUrl: '' }))
+    )
+    proposeAnswers.mockResolvedValue([{ answer: 'Naruto', source: 'IA', category: 'anime' }, null])
+    load()
+    // Rien ne part (ni ne se paie) avant le clic
+    const fill = (await screen.findAllByRole('button', { name: 'Remplir avec l’IA' }))[0]
+    expect(proposeAnswers).not.toHaveBeenCalled()
+    fireEvent.click(fill)
+    await vi.waitFor(() => expect(pressed()).toBe(true))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(proposeAnswers).toHaveBeenCalledExactlyOnceWith(['v1', 'v2'], [])
+    // Redemander n'envoie que la vidéo restée vide
+    fireEvent.click(fill)
+    await vi.waitFor(() => expect(proposeAnswers).toHaveBeenCalledTimes(2))
+    expect(proposeAnswers).toHaveBeenLastCalledWith(['v2'], ['anime'])
   })
 
   it('import interrompu : ce qui a échoué reste à l’écran, réponse comprise', async () => {

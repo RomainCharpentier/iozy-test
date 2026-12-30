@@ -93,6 +93,26 @@ describe('AnswerSuggestions', () => {
     expect(suggest).toHaveBeenCalledTimes(1)
   })
 
+  it('avec l’IA, cherche sans thème, et un thème coché ensuite ne la relance pas', async () => {
+    hasAi.mockResolvedValue(true)
+    let answer: (value: unknown) => void = () => {}
+    suggest.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)))
+    const { rerender } = render(ui({ auto: true, categories: [] }))
+    await vi.waitFor(() => expect(suggest).toHaveBeenCalledTimes(1))
+    // Pendant la recherche, puis après
+    rerender(ui({ auto: true, categories: ['chansons'] }))
+    answer(found({ ...titans, category: 'animes' }))
+    await vi.waitFor(() => expect(onFill).toHaveBeenCalledTimes(1))
+    rerender(ui({ auto: true, categories: ['animes'] }))
+    expect(await screen.findByRole('button', { name: /L'Attaque des Titans/ })).toBeTruthy()
+    expect(suggest).toHaveBeenCalledTimes(1)
+
+    // Une autre vidéo, elle, se cherche
+    suggest.mockResolvedValue(found(attack))
+    rerender(ui({ auto: true, categories: ['animes'], title: 'autre vidéo' }))
+    await vi.waitFor(() => expect(suggest).toHaveBeenCalledTimes(2))
+  })
+
   it('une réponse arrivée après un changement de vidéo est ignorée', async () => {
     let answerLate: (value: unknown) => void = () => {}
     suggest.mockReturnValueOnce(new Promise((resolve) => (answerLate = resolve)))
