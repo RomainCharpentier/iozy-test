@@ -5461,19 +5461,20 @@
       "id": "b3c4a609-7c6e-49b2-a1b6-4452284aaf02",
       "category": "chansons",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=xd0Dp1aSRqs",
+      "mediaUrl": "https://www.youtube.com/watch?v=vNoKguSdy4Y",
       "answer": "I Knew You Were Trouble",
       "hint": "Pop, années 2010",
-      "duration": 220,
+      "duration": 357,
       "fields": {
         "artist": "Taylor Swift"
       },
-      "still": true,
       "tags": [
         "Années 2010",
         "Pop"
       ],
-      "loudness": 4.4
+      "loudness": -3.3,
+      "startTime": 123,
+      "endTime": 340
     },
     {
       "id": "7f392e8d-f686-4168-a1ec-6b6f55059882",
@@ -22222,19 +22223,19 @@
       "id": "462a8a2a-a8f6-4667-aeac-7b681683a306",
       "category": "jeux",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=t2seVncZMH4",
+      "mediaUrl": "https://www.youtube.com/watch?v=LhKlCp5Sh9I",
       "answer": "Five Nights at Freddy's",
       "aliases": [
         "FNAF",
         "Freddy"
       ],
       "hint": "Gardien de nuit et peluches mécaniques",
-      "duration": 68,
+      "duration": 62,
       "still": true,
       "tags": [
         "Années 2010"
       ],
-      "loudness": -9.8
+      "loudness": 1.5
     },
     {
       "id": "902f0342-3ed5-4113-8519-f89f922ff9ab",
@@ -29766,13 +29767,13 @@
       "id": "206e8494-f0e5-4356-9deb-ff3cdd8f6ef6",
       "category": "films-animes",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=tUcRIw4QV_U",
+      "mediaUrl": "https://www.youtube.com/watch?v=dLHCS6oL7lo",
       "answer": "Shrek 2",
       "aliases": [
         "Shrek"
       ],
       "hint": "Un ogre chez ses beaux-parents",
-      "duration": 201,
+      "duration": 236,
       "fields": {
         "song": "Holding Out for a Hero"
       },
@@ -29780,7 +29781,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 4.3
+      "loudness": 5.1,
+      "startTime": 2
     }
   ]
 }
