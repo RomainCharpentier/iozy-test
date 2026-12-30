@@ -15,6 +15,14 @@ describe('useMediaVolume', () => {
   })
 })
 
+describe('extractGain', () => {
+  it('le réglage de l’éditeur passe devant la mesure', async () => {
+    const { extractGain, loudnessGain } = await import('@/hooks/useMediaVolume')
+    expect(extractGain({ loudness: 3, volume: 40 })).toBe(0.4)
+    expect(extractGain({ loudness: 3 })).toBe(loudnessGain(3))
+  })
+})
+
 describe('loudnessGain', () => {
   it('baisse un extrait fort jusqu’au niveau visé, laisse un faible tel quel', async () => {
     const { loudnessGain, LOUDNESS_TARGET_DB } = await import('@/hooks/useMediaVolume')

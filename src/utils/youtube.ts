@@ -178,22 +178,27 @@ export async function getPlaylistVideos(playlistUrl: string): Promise<PlaylistVi
 }
 
 /**
- * Durée d'une vidéo YouTube en secondes (lue par le backend), ou null si indisponible.
- * Sert au tirage du départ aléatoire (départ + chrono ≤ durée).
+ * Durée (secondes) et niveau sonore (dB) d'une vidéo YouTube, lus par le backend ; ce qui est
+ * indisponible manque. La durée sert au tirage du départ aléatoire (départ + chrono ≤ durée).
  */
-export async function getYouTubeDuration(url: string): Promise<number | null> {
+export async function getYouTubeInfo(
+  url: string
+): Promise<{ duration?: number; loudness?: number }> {
   const videoId = extractYouTubeId(url)
-  if (!videoId) return null
+  if (!videoId) return {}
   try {
     const response = await fetch(
       `${API_BASE_URL}/api/youtube/duration/${encodeURIComponent(videoId)}`
     )
-    if (!response.ok) return null
-    const data = await response.json()
-    return typeof data.duration === 'number' && data.duration > 0 ? data.duration : null
+    if (!response.ok) return {}
+    const { duration, loudness } = await response.json()
+    return {
+      ...(typeof duration === 'number' && duration > 0 ? { duration } : {}),
+      ...(typeof loudness === 'number' ? { loudness } : {}),
+    }
   } catch (error) {
-    console.error('Error fetching YouTube duration:', error)
-    return null
+    console.error('Error fetching YouTube info:', error)
+    return {}
   }
 }
 

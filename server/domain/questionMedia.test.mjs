@@ -7,6 +7,7 @@ import {
   sanitizeQuestionsStartTime,
   withStartFractions,
   parseYouTubeLengthSeconds,
+  parseYouTubeLoudness,
   isValidDuration,
   isValidEndTime
 } from './questionMedia.js';
@@ -64,6 +65,12 @@ describe('questionMedia - durée', () => {
     assert.strictEqual(parseYouTubeLengthSeconds('..."lengthSeconds":"213",...'), 213);
     assert.strictEqual(parseYouTubeLengthSeconds('<html>pas de durée</html>'), null);
     assert.strictEqual(parseYouTubeLengthSeconds(undefined), null);
+  });
+
+  test('parseYouTubeLoudness lit loudnessDb, arrondi au dixième', () => {
+    assert.strictEqual(parseYouTubeLoudness('..."loudnessDb":-3.4699,...'), -3.5);
+    assert.strictEqual(parseYouTubeLoudness('"perceptualLoudnessDb":-13.01'), null);
+    assert.strictEqual(parseYouTubeLoudness(undefined), null);
   });
 
   test('durée invalide retirée, durée valide conservée', () => {

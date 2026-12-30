@@ -34,7 +34,7 @@ vi.mock('@/utils/youtube', () => ({
   getYouTubeThumbnailUrl: () => '',
   extractYouTubeId: vi.fn(() => null),
   getYouTubeMetadata: vi.fn().mockResolvedValue(null),
-  getYouTubeDuration: vi.fn().mockResolvedValue(null),
+  getYouTubeInfo: vi.fn().mockResolvedValue({ duration: 90, loudness: -2.5 }),
   extractYouTubeStartTime: () => null,
   looksStill: () => false,
 }))
@@ -47,6 +47,10 @@ vi.mock('@/services/extractService', () => ({
 
 vi.mock('@/services/suggestionService', () => ({
   suggestionService: { hasAi: vi.fn().mockResolvedValue(false), suggest: vi.fn() },
+}))
+
+vi.mock('@/utils/sounds', () => ({
+  soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
 
 vi.mock('sonner', () => ({
@@ -166,6 +170,11 @@ describe("Libellés de l'éditeur", () => {
       expect(screen.getAllByRole('checkbox', { name: /^Importer/ })).toHaveLength(1)
     )
     expect(answer().value).toBe('Deux')
+    // Le volume mesuré part avec l'extrait
+    expect(vi.mocked(QuestionService.addQuestion).mock.calls[0][0]).toMatchObject({
+      duration: 90,
+      loudness: -2.5,
+    })
     expect(screen.getByTestId('probe').textContent).toBe('/')
   })
 

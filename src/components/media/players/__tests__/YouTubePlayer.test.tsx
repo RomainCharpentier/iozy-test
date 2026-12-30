@@ -36,6 +36,7 @@ class FakePlayer {
   })
   isMuted = () => this.isMutedFlag
   unloadModule = vi.fn()
+  setVolume = vi.fn()
   destroy = vi.fn()
 
   constructor(elementId: string, options: FakePlayer['options']) {
@@ -99,6 +100,15 @@ function setup(startSeconds = 30, timeLimit = 20) {
 
 beforeEach(() => {
   FakePlayer.instances = []
+})
+
+describe('YouTubePlayer - volume', () => {
+  it('joue l’extrait à son facteur du volume de l’appareil', () => {
+    render(<YouTubePlayer mediaUrl={URL} gain={0.5} />)
+    const [player] = FakePlayer.instances
+    act(() => player.ready())
+    expect(player.setVolume).toHaveBeenLastCalledWith(30)
+  })
 })
 
 describe('YouTubePlayer - la télé (`preroll`)', () => {

@@ -37,6 +37,10 @@ vi.mock('@/utils/youtube', () => ({
   looksStill: () => false,
 }))
 
+vi.mock('@/utils/sounds', () => ({
+  soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
+}))
+
 vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: toastError, success: vi.fn() }),
 }))

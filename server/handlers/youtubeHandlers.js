@@ -2,14 +2,14 @@
  * Gestionnaires d'API pour YouTube (playlists, etc.)
  */
 
-import { parseYouTubeLengthSeconds } from '../domain/questionMedia.js';
+import { parseYouTubeLengthSeconds, parseYouTubeLoudness } from '../domain/questionMedia.js';
 
 const BROWSER_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
 /**
- * GET /api/youtube/duration/:videoId - Durée d'une vidéo (secondes), pour l'éditeur.
- * Lue sur la page de la vidéo (pas de clé d'API) : sert à tirer un départ aléatoire
+ * GET /api/youtube/duration/:videoId - Durée (secondes) et niveau sonore (dB) d'une vidéo, pour l'éditeur.
+ * Lus sur la page de la vidéo (pas de clé d'API) : sert à tirer un départ aléatoire
  * qui laisse assez de vidéo jusqu'à la fin du chrono.
  */
 export async function getVideoDuration(req, res) {
@@ -20,16 +20,20 @@ export async function getVideoDuration(req, res) {
 
   try {
     const response = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
-      headers: { 'User-Agent': BROWSER_USER_AGENT, 'Accept-Language': 'fr' }
+      headers: { 'User-Agent': BROWSER_USER_AGENT, 'Accept-Language': 'fr' },
+      // L'import attend cette lecture avant d'ajouter l'extrait
+      signal: AbortSignal.timeout(10000)
     });
     if (!response.ok) {
       return res.status(502).json({ error: 'Page YouTube inaccessible' });
     }
-    const duration = parseYouTubeLengthSeconds(await response.text());
+    const html = await response.text();
+    const duration = parseYouTubeLengthSeconds(html);
+    const loudness = parseYouTubeLoudness(html);
     if (duration === null) {
       return res.status(404).json({ error: 'Durée introuvable pour cette vidéo' });
     }
-    res.json({ videoId, duration });
+    res.json({ videoId, duration, ...(loudness !== null ? { loudness } : {}) });
   } catch (error) {
     console.error('Error fetching video duration:', error);
     res.status(502).json({ error: 'Erreur lors de la récupération de la durée' });

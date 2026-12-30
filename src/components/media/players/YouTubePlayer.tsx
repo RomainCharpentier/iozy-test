@@ -58,7 +58,7 @@ interface YouTubePlayerProps {
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   muted?: boolean // Son coupé localement
-  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
+  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir extractGain)
   rate?: number // Vitesse de lecture (« Vitesse folle ») ; 1 à la révélation
   /** Manche « À l'image » : la vidéo visible pendant la devinette, floutée de N px */
   veil?: number
@@ -96,6 +96,7 @@ export default function YouTubePlayer({
   startFraction,
   mediaDuration,
   muted = false,
+  gain = 1,
   rate = 1,
   veil,
   preroll = false,
@@ -162,7 +163,7 @@ export default function YouTubePlayer({
   mutedRef.current = muted
   const rateRef = useRef(rate)
   rateRef.current = rate
-  const volume = useMediaVolume()
+  const volume = useMediaVolume() * gain
   const volumeRef = useRef(volume)
   volumeRef.current = volume
   const callbacksRef = useRef({ onMediaReady, onMediaStart, onMediaError })

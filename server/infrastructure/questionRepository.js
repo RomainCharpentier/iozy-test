@@ -153,6 +153,10 @@ function assertValidStartTime(question) {
   if (question.loudness !== undefined && !(Number.isFinite(question.loudness) && Math.abs(question.loudness) <= 60)) {
     throw new InvalidQuestionsDataError('loudness doit être un nombre de décibels entre -60 et 60');
   }
+  // Volume choisi dans l'éditeur (%), à la place de celui de la mesure
+  if (question.volume !== undefined && !(Number.isInteger(question.volume) && question.volume >= 1 && question.volume <= 100)) {
+    throw new InvalidQuestionsDataError('volume doit être un entier entre 1 et 100');
+  }
   // Image fixe (pochette, paroles) : jamais de manche à l'image
   if (question.still !== undefined && typeof question.still !== 'boolean') {
     throw new InvalidQuestionsDataError('still doit être vrai ou faux');

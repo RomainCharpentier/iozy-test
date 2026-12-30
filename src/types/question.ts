@@ -33,6 +33,8 @@ export interface Question {
   still?: boolean
   /** Niveau sonore mesuré par YouTube (dB, 0 = sa référence) : les extraits trop forts sont baissés */
   loudness?: number
+  /** Volume choisi dans l'éditeur (1 à 100 %), à la place de celui déduit de `loudness` */
+  volume?: number
   /**
    * Fin de l'extrait en secondes (entier > startTime), choisie dans l'éditeur : les départs
    * sont tirés entre `startTime` et « endTime − chrono ». Absent : jusqu'à la fin du média.

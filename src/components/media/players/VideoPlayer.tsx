@@ -20,7 +20,7 @@ interface VideoPlayerProps {
   startFraction?: number // Départ aléatoire de la partie (voir pickPlayableStart)
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   muted?: boolean // Son coupé localement
-  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
+  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir extractGain)
   rate?: number // Vitesse de la devinette (« Vitesse folle »)
 }
 
@@ -38,6 +38,7 @@ export default function VideoPlayer({
   mediaDuration,
   timeLimit,
   muted = false,
+  gain = 1,
   rate = 1,
 }: VideoPlayerProps) {
   const audioVideoRef = useRef<HTMLVideoElement>(null) // Vidéo pour l'audio (toujours présente, invisible)
@@ -276,7 +277,7 @@ export default function VideoPlayer({
     audioVideoRef.current.playbackRate = rate
   }, [rate])
 
-  const volume = useMediaVolume()
+  const volume = useMediaVolume() * gain
   useEffect(() => {
     if (audioVideoRef.current) audioVideoRef.current.volume = volume / 100
     if (displayVideoRef.current) displayVideoRef.current.volume = volume / 100

@@ -19,6 +19,10 @@ vi.mock('@/services/questionService', () => ({
   QuestionService: { updateQuestion: vi.fn(), isConflict: () => false },
 }))
 
+vi.mock('@/utils/sounds', () => ({
+  soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
+}))
+
 vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
 }))
@@ -149,6 +153,26 @@ describe("Fiche de l'éditeur", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer et suivant' }))
     await waitFor(() => expect(answer().value).toBe('Réponse a2'))
     expect(QuestionService.updateQuestion).not.toHaveBeenCalled()
+  })
+
+  it('le volume part de la mesure, se règle, et revient au volume détecté', async () => {
+    vi.mocked(QuestionService.updateQuestion).mockImplementation(async (_key, saved) => saved)
+    renderEditor([{ ...q('a1', 'films'), loudness: 2 }])
+    const volume = () => screen.getByLabelText('Volume') as HTMLInputElement
+    const reset = () =>
+      screen.getByRole('button', { name: 'Revenir au volume détecté' }) as HTMLButtonElement
+    expect(volume().value).toBe('63')
+    expect(reset().disabled).toBe(true)
+    fireEvent.change(volume(), { target: { value: '40' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    await waitFor(() =>
+      expect(QuestionService.updateQuestion).toHaveBeenCalledWith(
+        'a1',
+        expect.objectContaining({ volume: 40, loudness: 2 })
+      )
+    )
+    fireEvent.click(reset())
+    expect(volume().value).toBe('63')
   })
 
   it('un refus du serveur garde la saisie et l’extrait ouvert', async () => {

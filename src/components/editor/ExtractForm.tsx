@@ -1,4 +1,5 @@
 import { useId, useMemo } from 'react'
+import { RotateCcw } from 'lucide-react'
 import styles from '@/components/editor/Editor.module.scss'
 import AliasInput from '@/components/editor/AliasInput'
 import QuestionFieldsEditor, {
@@ -13,6 +14,7 @@ import {
   stylesOf,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
+import { extractGain } from '@/hooks/useMediaVolume'
 import type { CategoryInfo, Question } from '@/types'
 
 interface ExtractFormProps {
@@ -121,6 +123,7 @@ export default function ExtractForm({
       .flatMap((q) => stylesOf(q.tags ?? []))
     return [...new Set(found)].sort((a, b) => a.localeCompare(b, 'fr'))
   }, [bank, themeKey])
+  const volume = Math.round(extractGain(draft) * 100)
   const styleOptions = [...new Set([...bankStyles, ...chosenStyles])]
 
   return (
@@ -204,6 +207,33 @@ export default function ExtractForm({
             autoComplete="off"
             onChange={(e) => onChange({ hint: e.target.value })}
           />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${id}-volume`} className={styles.label}>
+            Volume
+          </label>
+          <div className={styles.volume}>
+            <input
+              id={`${id}-volume`}
+              type="range"
+              min={5}
+              max={100}
+              value={volume}
+              aria-valuetext={`${volume} %`}
+              onChange={(e) => onChange({ volume: Number(e.target.value) })}
+            />
+            <output htmlFor={`${id}-volume`}>{volume} %</output>
+            <button
+              type="button"
+              className={styles.iconButton}
+              disabled={draft.volume === undefined}
+              onClick={() => onChange({ volume: undefined })}
+              title="Volume détecté"
+              aria-label="Revenir au volume détecté"
+            >
+              <RotateCcw size={18} aria-hidden="true" />
+            </button>
+          </div>
         </div>
         <label className={styles.switchLabel}>
           <input

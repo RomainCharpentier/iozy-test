@@ -90,6 +90,12 @@ export function parseYouTubeLengthSeconds(html) {
   return isValidDuration(seconds) ? seconds : null;
 }
 
+/** Niveau sonore (dB, au dixième) lu dans la même page (`"loudnessDb":1.23`), ou null */
+export function parseYouTubeLoudness(html) {
+  const match = typeof html === 'string' && html.match(/"loudnessDb":(-?[\d.]+)/);
+  return match ? Math.round(Number(match[1]) * 10) / 10 : null;
+}
+
 /**
  * Départ aléatoire de l'extrait : le serveur ne connaît pas la durée des vidéos, il tire
  * donc une fraction dans [0, 1) par question et par partie. Chaque client la convertit en

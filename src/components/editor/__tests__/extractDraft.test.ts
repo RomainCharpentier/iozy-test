@@ -57,9 +57,17 @@ describe('extractDraft', () => {
       duration: 200,
       still: true,
       loudness: -9,
+      volume: 40,
       updatedAt: '2026-12-01',
     } as Partial<Question>)
     expect(questionOf(draftOf(question), INFOS, question)).toEqual(question)
+  })
+
+  it('revenir au volume détecté retire le réglage', () => {
+    const question = q({ loudness: -9, volume: 40 })
+    const saved = questionOf({ ...draftOf(question), volume: undefined }, INFOS, question)
+    expect(saved).not.toHaveProperty('volume')
+    expect(saved.loudness).toBe(-9)
   })
 
   it('une proposition ne remplit que les champs vides', () => {

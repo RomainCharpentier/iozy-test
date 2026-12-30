@@ -46,8 +46,13 @@
   color: var(--iozy-text);
   cursor: pointer;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: var(--iozy-hover-surface);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 }
 
@@ -232,9 +237,30 @@ html .input {
 
 .hintRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 1rem;
   align-items: end;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.85rem;
+
+  input {
+    flex: 1;
+    min-width: 8rem;
+    accent-color: var(--iozy-text-dim);
+    cursor: pointer;
+  }
+
+  output {
+    min-width: 3.2rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
 }
 
 .switchLabel {

@@ -38,6 +38,10 @@ export interface ExtractDraft {
   endText: string
   duration?: number
   still: boolean
+  /** Niveau mesuré par YouTube (dB) */
+  loudness?: number
+  /** Volume choisi (%) ; absent : celui de la mesure */
+  volume?: number
 }
 
 export const EPOCHS = [
@@ -119,6 +123,8 @@ export const draftOf = (question: Question): ExtractDraft => ({
   endText: isValidStartTime(question.endTime) ? formatTimecode(question.endTime) : '',
   duration: question.duration,
   still: question.still === true,
+  loudness: question.loudness,
+  volume: question.volume,
 })
 
 /** La fin saisie : undefined si vide, null si elle ne va pas (format, ou avant le début) */
@@ -144,7 +150,7 @@ export function draftError(draft: ExtractDraft): string | null {
   return null
 }
 
-/** La question à enregistrer : `base` garde ce que la fiche ne montre pas (volume, version…) */
+/** La question à enregistrer : `base` garde ce que la fiche ne montre pas (version…) */
 export function questionOf(
   draft: ExtractDraft,
   infos: CategoryInfo[],
@@ -157,6 +163,7 @@ export function questionOf(
     aliases: _aliases,
     still: _still,
     tags: _tags,
+    volume: _volume,
     ...rest
   } = base
   const kind = kindOf(draft.categories, infos)
@@ -170,6 +177,7 @@ export function questionOf(
   const aliases = parseAliases(draft.aliases.join('\n'), answer)
   const end = endOf(draft)
   const duration = draft.duration ?? base.duration
+  const loudness = draft.loudness ?? base.loudness
   return {
     ...rest,
     category: draft.categories.length === 1 ? draft.categories[0] : draft.categories,
@@ -184,6 +192,8 @@ export function questionOf(
     ...(end ? { endTime: end } : {}),
     ...(duration ? { duration } : {}),
     ...(draft.still ? { still: true } : {}),
+    ...(loudness !== undefined ? { loudness } : {}),
+    ...(draft.volume !== undefined ? { volume: draft.volume } : {}),
   }
 }
 

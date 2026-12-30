@@ -332,6 +332,7 @@ export default function ScreenPage() {
             shouldPause={round.waitingForGo || paused !== null || silent || !!choosingId}
             muted={veil !== undefined}
             loudness={question.loudness}
+            volume={question.volume}
             veil={veil}
             preroll
             onMediaReady={mediaReady}

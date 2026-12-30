@@ -31,6 +31,10 @@ export function loudnessGain(loudness?: number): number {
   return Math.min(1, 10 ** ((LOUDNESS_TARGET_DB - Math.min(measured, 0)) / 20))
 }
 
+/** Facteur de volume d'un extrait : le réglage de l'éditeur, sinon d'après sa mesure */
+export const extractGain = (extract: { loudness?: number; volume?: number }): number =>
+  extract.volume === undefined ? loudnessGain(extract.loudness) : extract.volume / 100
+
 export function useMediaVolume(): number {
   return useSyncExternalStore(subscribe, read, read)
 }

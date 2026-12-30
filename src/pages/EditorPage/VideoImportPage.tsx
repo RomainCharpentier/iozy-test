@@ -40,7 +40,7 @@ import {
 import {
   extractYouTubeStartTime,
   getPlaylistVideos,
-  getYouTubeDuration,
+  getYouTubeInfo,
   getYouTubeMetadata,
   isYouTubePlaylistUrl,
   isYouTubeUrl,
@@ -142,6 +142,15 @@ export default function VideoImportPage() {
       proposal: patch.answer === undefined ? v.proposal : undefined,
     }))
 
+  // Durée et volume de la vidéo ouverte ; ceux des autres d'une playlist sont lus à l'ajout
+  const currentUrl = current?.videoUrl
+  useEffect(() => {
+    if (!current || current.draft.loudness !== undefined) return
+    void getYouTubeInfo(current.videoUrl).then((info) =>
+      updateVideo(current.videoId, (v) => ({ ...v, draft: { ...info, ...v.draft } }))
+    )
+  }, [currentUrl])
+
   const loadVideos = useCallback(async (url: string) => {
     setLoading(true)
     try {
@@ -165,12 +174,6 @@ export default function VideoImportPage() {
           return
         }
         setVideos([newVideo({ ...metadata, videoUrl: url })])
-        // La durée sert au tirage du départ ; le lecteur la redonnera s'il s'ouvre
-        void getYouTubeDuration(url).then((duration) => {
-          if (duration) {
-            updateVideo(metadata.videoId, (v) => ({ ...v, draft: { duration, ...v.draft } }))
-          }
-        })
       }
       // Le mode vient de ce qui a été chargé, pas du champ : il est vidé juste après
       setIsPlaylist(playlist)
@@ -275,9 +278,10 @@ export default function VideoImportPage() {
     for (const [i, video] of toImport.entries()) {
       setProgress({ current: i + 1, total: toImport.length })
       try {
+        const info = video.draft.loudness === undefined ? await getYouTubeInfo(video.videoUrl) : {}
         // Le serveur donne l'identifiant (A-09) : deux plages d'une vidéo sont deux extraits
         await QuestionService.addQuestion(
-          questionOf({ ...video.draft, categories: themes }, categories, {
+          questionOf({ ...info, ...video.draft, categories: themes }, categories, {
             type: 'video',
             mediaUrl: video.videoUrl,
           })

@@ -228,6 +228,14 @@ describe('questionRepository', () => {
     }
   });
 
+  test('volume : un pourcentage entier conservé, toute autre valeur refusée', async () => {
+    await addQuestion({ ...q('a', 'films'), volume: 45 });
+    assert.strictEqual((await readJson()).films[0].volume, 45);
+    for (const volume of [0, 101, 12.5, '50', null]) {
+      await assert.rejects(addQuestion({ ...q('b', 'films'), volume }), InvalidQuestionsDataError);
+    }
+  });
+
   test('un startTime invalide déjà présent ne rend pas le fichier corrompu', async () => {
     await writeRaw(JSON.stringify({ films: [{ ...q('a', 'films'), startTime: 'abc' }] }));
     const loaded = await loadQuestions();

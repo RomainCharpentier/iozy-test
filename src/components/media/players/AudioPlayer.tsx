@@ -16,7 +16,7 @@ interface AudioPlayerProps {
   mediaDuration?: number // Durée connue (éditeur), prioritaire sur celle lue par le lecteur
   timeLimit?: number // Durée du chrono : le départ est avancé si l'extrait serait trop court
   muted?: boolean // Son coupé localement
-  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir loudnessGain)
+  gain?: number // Facteur de volume propre à l'extrait (égalisation, voir extractGain)
   rate?: number // Vitesse de la devinette (« Vitesse folle »)
 }
 
@@ -31,6 +31,7 @@ export default function AudioPlayer({
   mediaDuration,
   timeLimit,
   muted = false,
+  gain = 1,
   rate = 1,
 }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -164,7 +165,7 @@ export default function AudioPlayer({
     audioRef.current.playbackRate = rate
   }, [rate])
 
-  const volume = useMediaVolume()
+  const volume = useMediaVolume() * gain
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume / 100
   }, [volume])
