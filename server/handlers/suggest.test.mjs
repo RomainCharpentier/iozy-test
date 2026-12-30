@@ -363,7 +363,7 @@ describe('IA : réglage et requête', () => {
       category: 'animes-openings',
     });
     assert.match(params.messages[0].content, /Réponse déjà retenue : Naruto/);
-    assert.strictEqual(params.model, 'claude-opus-5-5');
+    assert.strictEqual(params.model, 'claude-sonnet-5-6');
     assert.strictEqual(params.fallbacks, 'default');
     assert.deepStrictEqual(params.betas, ['server-side-fallback-2026-07-01']);
     assert.strictEqual(params.output_config.effort, 'low');

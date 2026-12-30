@@ -12,7 +12,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import * as z from 'zod/v4';
 
-const MODEL = 'claude-opus-5-5';
+// Comparé le 2026-12-30 sur 43 vidéos de la banque : 34 bonnes réponses (Opus 5.5 : 32, Haiku 5.5 : 14), 43 % moins cher qu'Opus
+const MODEL = 'claude-sonnet-5-6';
 
 const NamingSchema = z.object({
   answer: z.string(),
