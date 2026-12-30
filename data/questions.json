@@ -243,14 +243,15 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=VHoT4N43jK8",
       "answer": "Alors on danse",
-      "hint": "Électro belge, années 2010",
+      "hint": "Électro belge, années 2000",
       "duration": 235,
       "loudness": -6.1,
       "tags": [
-        "Années 2010"
+        "Années 2000"
       ],
       "fields": {
-        "artist": "Stromae"
+        "artist": "Stromae",
+        "year": "2009"
       }
     },
     {
@@ -387,15 +388,16 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=oygrmJFKYZY",
       "answer": "Don't Start Now",
-      "hint": "Pop, années 2020",
+      "hint": "Pop, années 2010",
       "duration": 182,
       "loudness": 5,
       "tags": [
-        "Années 2020",
+        "Années 2010",
         "Pop"
       ],
       "fields": {
-        "artist": "Dua Lipa"
+        "artist": "Dua Lipa",
+        "year": "2019"
       }
     },
     {
@@ -2179,15 +2181,16 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bSi8w6xJwVc",
       "answer": "Jolie nana",
-      "hint": "Pop urbaine française, années 2010",
+      "hint": "Pop urbaine française, années 2020",
       "duration": 418,
       "loudness": 4.1,
       "tags": [
-        "Années 2010",
+        "Années 2020",
         "Chanson française"
       ],
       "fields": {
-        "artist": "Aya Nakamura"
+        "artist": "Aya Nakamura",
+        "year": "2020"
       }
     },
     {
@@ -15121,17 +15124,18 @@
       "category": "animes-openings",
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZmeudwRMrsU",
-      "answer": "Fullmetal Alchemist: Brotherhood",
-      "hint": "Alchimie",
+      "answer": "Fullmetal Alchemist",
+      "hint": "Alchimie (2003)",
       "aliases": [
-        "Fullmetal Alchemist",
+        "Hagane no Renkinjutsushi",
         "FMA"
       ],
       "duration": 227,
       "fields": {
         "type": "Opening",
         "song": "Rewrite",
-        "artist": "ASIAN KUNG-FU GENERATION"
+        "artist": "ASIAN KUNG-FU GENERATION",
+        "year": "2004"
       },
       "tags": [
         "Années 2000"
@@ -25806,11 +25810,12 @@
       ],
       "duration": 145,
       "fields": {
-        "song": "Parler"
+        "song": "Parler",
+        "year": "2019"
       },
       "still": true,
       "tags": [
-        "Années 90"
+        "Années 2010"
       ],
       "loudness": 4.2
     },
