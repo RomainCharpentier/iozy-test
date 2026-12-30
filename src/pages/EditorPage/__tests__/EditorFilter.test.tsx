@@ -27,7 +27,8 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
 }))
 
-const { getYouTubeMetadata, measureLoudness } = vi.hoisted(() => ({
+const { getYouTubeInfo, getYouTubeMetadata, measureLoudness } = vi.hoisted(() => ({
+  getYouTubeInfo: vi.fn(),
   getYouTubeMetadata: vi.fn(),
   measureLoudness: vi.fn(),
 }))
@@ -37,6 +38,7 @@ vi.mock('@/lib/media/measureLoudness', () => ({
 }))
 vi.mock('@/utils/youtube', async (original) => ({
   ...(await original<typeof import('@/utils/youtube')>()),
+  getYouTubeInfo,
   getYouTubeMetadata,
 }))
 
@@ -48,6 +50,7 @@ beforeEach(() => {
   forgetEditorView()
   vi.clearAllMocks()
   getYouTubeMetadata.mockResolvedValue(null)
+  getYouTubeInfo.mockResolvedValue({})
 })
 
 const q = (id: string, category: string): Question => ({
@@ -201,6 +204,49 @@ describe("Fiche de l'éditeur", () => {
     expect(await screen.findByText('-8,2 dB')).toBeTruthy()
     expect(measureLoudness).toHaveBeenLastCalledWith('abcdefghijk', 0, undefined)
     expect((screen.getByLabelText('Volume') as HTMLInputElement).value).toBe('100')
+  })
+
+  it('change la vidéo : le reste de la fiche reste, la durée et l’image fixe se relisent', async () => {
+    vi.mocked(QuestionService.updateQuestion).mockImplementation(async (_key, saved) => saved)
+    getYouTubeMetadata.mockResolvedValue({ title: 'Titre (Official Audio)' })
+    getYouTubeInfo.mockResolvedValue({ duration: 180 })
+    renderEditor([{ ...q('a1', 'films'), hint: 'Indice', startTime: 30, loudness: 2 }])
+    const video = () => screen.getByLabelText('Vidéo') as HTMLInputElement
+    fireEvent.change(video(), { target: { value: 'https://youtu.be/abcdefghijk' } })
+    expect(screen.getByText('non mesuré')).toBeTruthy()
+    await waitFor(() =>
+      expect((screen.getByLabelText('Image fixe') as HTMLInputElement).checked).toBe(true)
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    await waitFor(() =>
+      expect(QuestionService.updateQuestion).toHaveBeenCalledWith(
+        'a1',
+        expect.objectContaining({
+          id: 'a1',
+          mediaUrl: 'https://www.youtube.com/watch?v=abcdefghijk',
+          hint: 'Indice',
+          startTime: 0,
+          duration: 180,
+          still: true,
+        })
+      )
+    )
+    await waitFor(() => expect(video().value).toBe('https://www.youtube.com/watch?v=abcdefghijk'))
+  })
+
+  it('refuse un lien incomplet ou une vidéo introuvable', async () => {
+    const { toast } = await import('sonner')
+    renderEditor([q('a1', 'films')])
+    const type = (value: string) =>
+      fireEvent.change(screen.getByLabelText('Vidéo'), { target: { value } })
+    type('https://youtu.be/abc')
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    expect(toast.error).toHaveBeenCalledWith('Lien YouTube invalide.')
+    type('https://youtu.be/abcdefghijk')
+    expect((await screen.findByRole('alert')).textContent).toMatch(/introuvable/)
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(2))
+    expect(QuestionService.updateQuestion).not.toHaveBeenCalled()
   })
 
   it('l’année saisie remplace le choix de l’époque', () => {

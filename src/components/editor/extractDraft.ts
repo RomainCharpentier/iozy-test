@@ -18,11 +18,15 @@ import {
   formatTimecode,
   getQuestionStartTime,
   isValidStartTime,
+  normalizeStartTime,
   parseTimecode,
 } from '@/utils/timecode'
+import { extractYouTubeId, extractYouTubeStartTime } from '@/utils/youtube'
 import type { Category, CategoryInfo, Question } from '@/types'
 
 export interface ExtractDraft {
+  /** Le lien tel qu'il est tapé ; absent à l'import, où la vidéo est déjà choisie */
+  mediaUrl?: string
   categories: Category[]
   answer: string
   aliases: string[]
@@ -109,6 +113,7 @@ export const emptyDraft = (startText = '0:00', still = false): ExtractDraft => (
 })
 
 export const draftOf = (question: Question): ExtractDraft => ({
+  mediaUrl: question.mediaUrl,
   categories: categoriesOf(question),
   answer: question.answer,
   aliases: question.aliases ?? [],
@@ -122,6 +127,41 @@ export const draftOf = (question: Question): ExtractDraft => ({
   loudness: question.loudness,
   volume: question.volume,
 })
+
+/** L'identifiant d'une vidéo YouTube ; null pour un lien encore incomplet */
+export const videoIdOf = (url = '') => {
+  const id = extractYouTubeId(url)
+  return id && /^[\w-]{11}$/.test(id) ? id : null
+}
+
+export const watchUrlOf = (videoId: string) => `https://www.youtube.com/watch?v=${videoId}`
+
+/** Le lien saisi mène ailleurs que celui de l'extrait enregistré */
+export function isSwapped(
+  draft: Pick<ExtractDraft, 'mediaUrl'>,
+  base: Pick<Question, 'mediaUrl'>
+): boolean {
+  if (draft.mediaUrl === undefined || draft.mediaUrl.trim() === base.mediaUrl) return false
+  const id = videoIdOf(draft.mediaUrl)
+  return !id || id !== videoIdOf(base.mediaUrl)
+}
+
+/** Un autre lien : la plage, la durée, l'image fixe et le volume tenaient à l'ancienne vidéo */
+export function withVideo(mediaUrl: string, base: Question): Partial<ExtractDraft> {
+  if (!isSwapped({ mediaUrl }, base)) {
+    const { startText, endText, duration, still, loudness, volume } = draftOf(base)
+    return { mediaUrl, startText, endText, duration, still, loudness, volume }
+  }
+  return {
+    mediaUrl,
+    startText: formatTimecode(normalizeStartTime(extractYouTubeStartTime(mediaUrl) ?? 0)),
+    endText: '',
+    duration: undefined,
+    still: false,
+    loudness: undefined,
+    volume: undefined,
+  }
+}
 
 /** La fin saisie : undefined si vide, null si elle ne va pas (format, ou avant le début) */
 export function endOf(draft: Pick<ExtractDraft, 'startText' | 'endText'>) {
@@ -160,6 +200,8 @@ export function questionOf(
     still: _still,
     tags: _tags,
     volume: _volume,
+    duration: baseDuration,
+    loudness: baseLoudness,
     ...rest
   } = base
   const kind = kindOf(draft.categories, infos)
@@ -171,10 +213,13 @@ export function questionOf(
   const answer = draft.answer.trim()
   const aliases = parseAliases(draft.aliases.join('\n'), answer)
   const end = endOf(draft)
-  const duration = draft.duration ?? base.duration
-  const loudness = draft.loudness ?? base.loudness
+  const swapped = isSwapped(draft, base)
+  const videoId = swapped && videoIdOf(draft.mediaUrl)
+  const duration = draft.duration ?? (swapped ? undefined : baseDuration)
+  const loudness = draft.loudness ?? (swapped ? undefined : baseLoudness)
   return {
     ...rest,
+    ...(videoId ? { type: 'video' as const, mediaUrl: watchUrlOf(videoId) } : {}),
     category: draft.categories.length === 1 ? draft.categories[0] : draft.categories,
     answer,
     hint: draft.hint.trim() || composeHint(fields, defs) || undefined,

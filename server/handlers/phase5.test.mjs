@@ -166,6 +166,21 @@ describe('Contrôle des liens (REST et tâche)', () => {
     });
   });
 
+  test('changer la vidéo d’un extrait mort le remet dans le tirage', async () => {
+    const dead = { q1: { status: 'dead', checkedAt: '2026-12-01T00:00:00.000Z' } };
+    await writeJson(process.env.LINK_CHECKS_FILE, dead);
+    await withApps(async ({ editor }) => {
+      const put = body => editor('PUT', '/api/questions/q1', { ...Q1, ...body });
+      const kept = await (await put({ hint: 'Autre indice' })).json();
+      assert.deepStrictEqual(await readJson(process.env.LINK_CHECKS_FILE), dead);
+      const mediaUrl = 'https://www.youtube.com/watch?v=zzzzzzzzzzz';
+      const response = await put({ mediaUrl, updatedAt: kept.updatedAt });
+      assert.strictEqual(response.status, 200);
+      assert.strictEqual((await response.json()).mediaUrl, mediaUrl);
+      assert.deepStrictEqual(await readJson(process.env.LINK_CHECKS_FILE), {});
+    });
+  });
+
   test('POST /api/links/check : une requête par vidéo, morts enregistrés, illisibles signalés, inconnus ignorés', async () => {
     const calls = [];
     const linkFetch = async url => {

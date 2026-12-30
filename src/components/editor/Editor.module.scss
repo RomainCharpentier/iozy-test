@@ -90,6 +90,10 @@ html .white {
   gap: 0.9rem 1rem;
 }
 
+.fieldError {
+  color: var(--error-text);
+}
+
 .field {
   display: grid;
   gap: 0.4rem;

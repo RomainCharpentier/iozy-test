@@ -33,15 +33,19 @@ import {
   draftOf,
   fillEmpty,
   isIncomplete,
+  isSwapped,
   kindOf,
   pickSuggestion,
   questionOf,
   rangeLabel,
   subtitleOf,
+  videoIdOf,
+  watchUrlOf,
+  withVideo,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
 import { normalizeAnswer } from '@/utils/answerNormalization'
-import { extractYouTubeId, getYouTubeMetadata, isYouTubeUrl } from '@/utils/youtube'
+import { getYouTubeInfo, getYouTubeMetadata, isYouTubeUrl, looksStill } from '@/utils/youtube'
 import { themeLookOf } from '@/lib/game/themeLook'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
@@ -80,6 +84,8 @@ export const forgetEditorView = () => {
 /** Les lignes montrées d'abord ; la suite arrive en défilant (plus de 1 100 extraits) */
 const ROWS = 60
 
+const VIDEO_MISSING = 'Vidéo introuvable, ou interdite hors de YouTube.'
+
 interface QuestionEditorProps {
   questions: Question[]
   onOpenCategories?: () => void
@@ -97,7 +103,7 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
   const [filter, setFilter] = useState(lastView.filter)
   const [selected, setSelected] = useState(lastView.selected)
   const [draft, setDraft] = useState(lastView.draft)
-  const [videoTitle, setVideoTitle] = useState<{ key: string; title: string } | null>(null)
+  const [videoTitle, setVideoTitle] = useState<{ url: string; title: string | null } | null>(null)
   const [picking, setPicking] = useState(false)
   const [saving, setSaving] = useState(false)
   // « Compléter les N avec l'IA » : la fiche se remplit toute seule, la personne enregistre
@@ -176,19 +182,21 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
   }, [category, search, filter, selected, draft, dirty])
 
   // Le titre de la vidéo : la base des propositions
-  const mediaUrl = question?.mediaUrl
+  const videoId = shown ? videoIdOf(shown.mediaUrl) : null
+  const swapped = !!question && !!shown && isSwapped(shown, question)
+  const mediaUrl = swapped ? videoId && watchUrlOf(videoId) : question?.mediaUrl
   useEffect(() => {
-    if (!mediaUrl || !selected || !isYouTubeUrl(mediaUrl)) return
+    if (!mediaUrl || !isYouTubeUrl(mediaUrl)) return
     let cancelled = false
     void getYouTubeMetadata(mediaUrl)
       .catch(() => null)
       .then((metadata) => {
-        if (!cancelled) setVideoTitle({ key: selected, title: metadata?.title ?? '' })
+        if (!cancelled) setVideoTitle({ url: mediaUrl, title: metadata?.title ?? null })
       })
     return () => {
       cancelled = true
     }
-  }, [mediaUrl, selected])
+  }, [mediaUrl])
 
   const { guard, dialog } = useUnsavedGuard(dirty, () => {
     setDraft(null)
@@ -219,19 +227,25 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
     if (!question || !shown || saving) return
     const next = nextKey()
     if (dirty) {
-      const error = draftError(shown)
+      const error = draftError(shown) ?? (swapped && !videoId ? 'Lien YouTube invalide.' : null)
       if (error) {
         toast.error(error)
         return
       }
       setSaving(true)
       try {
+        if (swapped && mediaUrl && !(await getYouTubeMetadata(mediaUrl))) {
+          toast.error(VIDEO_MISSING)
+          return
+        }
         const key = questionKey(question)
         const saved = await QuestionService.updateQuestion(
           key,
           questionOf(shown, categories, question)
         )
         setBank((all) => all.map((q) => (questionKey(q) === key ? saved : q)))
+        // Le serveur oublie aussi l'état de l'ancien lien
+        if (swapped) setLinkIssues(({ [key]: _repaired, ...others }) => others)
         setDraft(null)
         toast.success(`« ${saved.answer} » est enregistré.`)
       } catch (error) {
@@ -300,9 +314,31 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
       return from && { ...from, ...patch }
     })
 
-  const issue = question ? linkIssues[questionKey(question)] : undefined
-  const videoId = question ? extractYouTubeId(question.mediaUrl) : null
-  const title = videoTitle?.key === selected ? videoTitle.title || question?.answer || '' : ''
+  const changeVideo = (url: string) => {
+    if (!question) return
+    const patch = withVideo(url, question)
+    change(patch)
+    const id = videoIdOf(url)
+    if (!id || !isSwapped(patch, question)) return
+    const video = watchUrlOf(id)
+    void Promise.all([getYouTubeMetadata(video), getYouTubeInfo(video)]).then(([metadata, info]) =>
+      setDraft((current) =>
+        // Le lien a pu changer encore, ou la fiche se fermer
+        current && videoIdOf(current.mediaUrl) === id
+          ? {
+              ...current,
+              duration: current.duration ?? info.duration,
+              loudness: current.loudness ?? info.loudness,
+              still: current.still || looksStill(metadata?.title ?? ''),
+            }
+          : current
+      )
+    )
+  }
+
+  const issue = question && !swapped ? linkIssues[questionKey(question)] : undefined
+  const knownTitle = videoTitle?.url === mediaUrl ? videoTitle : null
+  const title = knownTitle ? knownTitle.title || question?.answer || '' : ''
 
   const filters: { id: Filter; label: string; count: number; Icon?: typeof Unlink }[] = [
     { id: 'all', label: 'Tout', count: inTheme.length },
@@ -437,7 +473,7 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
           >
             <div className={styles.scroll}>
               <div className={styles.head}>
-                <ExtractPreview key={selected} videoId={videoId} draft={shown} />
+                <ExtractPreview key={`${selected} ${videoId}`} videoId={videoId} draft={shown} />
                 <div className={styles.headText}>
                   <h2>{shown.answer || 'Sans réponse'}</h2>
                   <p>{subtitleOf(shown)}</p>
@@ -487,8 +523,11 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
               <ExtractForm
                 key={selected}
                 draft={shown}
-                onChange={change}
-                mediaUrl={question.mediaUrl}
+                onChange={(patch) =>
+                  patch.mediaUrl === undefined ? change(patch) : changeVideo(patch.mediaUrl)
+                }
+                mediaUrl={mediaUrl ?? ''}
+                videoError={swapped && knownTitle?.title === null ? VIDEO_MISSING : null}
                 categories={categories}
                 bank={bank}
               />

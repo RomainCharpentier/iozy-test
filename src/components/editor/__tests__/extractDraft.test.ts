@@ -8,6 +8,7 @@ import {
   pickSuggestion,
   questionOf,
   rangeLabel,
+  withVideo,
 } from '@/components/editor/extractDraft'
 import type { CategoryInfo, Question } from '@/types'
 
@@ -124,6 +125,33 @@ describe('extractDraft', () => {
     const picked = pickSuggestion(first, { ...right, source: 'Deezer' }, 'song')
     expect(picked).toMatchObject({ answer: 'Halo', aliases: [], hint: 'Beyoncé' })
     expect(picked.fields).toEqual({ artist: 'Beyoncé', year: '2008' })
+  })
+
+  it('une autre vidéo garde la fiche, pas ce qui tenait à l’ancienne', () => {
+    const base = q({
+      startTime: 30,
+      endTime: 60,
+      duration: 200,
+      loudness: 3,
+      volume: 40,
+      still: true,
+    })
+    const swap = (url: string) =>
+      questionOf({ ...draftOf(base), ...withVideo(url, base) }, INFOS, base)
+    const saved = swap('https://youtu.be/ZZZZZZZZZZZ?t=12')
+    expect(saved).toMatchObject({
+      id: 'a',
+      mediaUrl: 'https://www.youtube.com/watch?v=ZZZZZZZZZZZ',
+      answer: 'Titre',
+      hint: 'Indice',
+      startTime: 12,
+    })
+    for (const key of ['endTime', 'duration', 'loudness', 'volume', 'still']) {
+      expect(saved).not.toHaveProperty(key)
+    }
+    // Le même identifiant sous une autre forme : rien ne change
+    expect(swap('https://www.youtube.com/watch?v=abcdefghijk&list=X')).toEqual(swap(base.mediaUrl))
+    expect(swap(base.mediaUrl)).toMatchObject({ mediaUrl: base.mediaUrl, volume: 40, endTime: 60 })
   })
 
   it('contrôle et nomme la plage', () => {

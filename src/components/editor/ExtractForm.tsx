@@ -34,6 +34,8 @@ interface ExtractFormProps {
   bank: Question[]
   /** Dans une colonne étroite (import) : le thème s'y choisit ailleurs */
   narrow?: boolean
+  /** Ce qui ne va pas avec le lien de la vidéo */
+  videoError?: string | null
 }
 
 /** Les valeurs de champs de la banque, les plus fréquentes d'abord */
@@ -122,6 +124,7 @@ export default function ExtractForm({
   categories,
   bank,
   narrow = false,
+  videoError,
 }: ExtractFormProps) {
   const id = useId()
   const kind = kindOf(draft.categories, categories)
@@ -174,6 +177,29 @@ export default function ExtractForm({
 
   return (
     <div className={`${styles.form} ${narrow ? styles.formNarrow : ''}`}>
+      {draft.mediaUrl !== undefined && (
+        <div className={styles.field}>
+          <label htmlFor={`${id}-video`} className={styles.label}>
+            Vidéo
+          </label>
+          <input
+            id={`${id}-video`}
+            type="url"
+            className={styles.input}
+            value={draft.mediaUrl}
+            autoComplete="off"
+            aria-invalid={!!videoError}
+            aria-describedby={videoError ? `${id}-video-error` : undefined}
+            onFocus={(e) => e.target.select()}
+            onChange={(e) => onChange({ mediaUrl: e.target.value })}
+          />
+          {videoError && (
+            <small id={`${id}-video-error`} role="alert" className={styles.fieldError}>
+              {videoError}
+            </small>
+          )}
+        </div>
+      )}
       <div className={styles.pair}>
         <div className={styles.field}>
           <label htmlFor={`${id}-answer`} className={styles.label}>

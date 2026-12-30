@@ -16,6 +16,7 @@ import {
   DuplicateQuestionError
 } from '../infrastructure/questionRepository.js';
 import { addToTrash, removeFromTrash } from '../infrastructure/trashRepository.js';
+import { deleteLinkCheck } from '../infrastructure/linkCheckRepository.js';
 import { questionKey } from '../domain/bank.js';
 
 /**
@@ -141,7 +142,12 @@ export async function updateQuestion(req, res) {
       });
     }
 
+    const previous = Object.values(await loadQuestions()).flat().find(q => questionKey(q) === id);
     const savedQuestion = await replaceQuestion(id, question);
+    // Autre vidéo : « Lien mort » parlait de l'ancienne, et l'extrait resterait hors du tirage
+    if (previous && previous.mediaUrl !== savedQuestion.mediaUrl) {
+      await deleteLinkCheck(id).catch(error => console.error('État du lien non effacé :', error.message));
+    }
     res.json(savedQuestion);
   } catch (error) {
     console.error('Erreur lors de la modification de la question:', error);
