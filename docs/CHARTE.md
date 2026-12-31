@@ -64,7 +64,7 @@ Doux, jamais agressif. Tout s'arrête sous `prefers-reduced-motion`.
 - **Apparition** (réponse, vidéo, cadran) : léger zoom de 96 % à 100 %, 0,45 s.
 - **Survol** : levée de 2 px, 180 ms.
 - **Danse** : au salon, dans « Personnaliser » et sur la télé pendant la partie, quand le joueur appuie sur « Danser » ; 1,6 s au plus, puis le personnage redevient immobile.
-- **Ouverture d'un paquet** (Profil) : le seul moment théâtral. Le paquet flotte, tremble puis éclate, les cartes se retournent ; lueurs aux couleurs des raretés (cyan, ambre, et le dégradé de la marque pour une mythique). Rien ne clignote, et tout est déjà ouvert sous mouvement réduit.
+- **Ouverture d'un paquet** (Profil) : le seul moment théâtral. Une scène de nuit dans les deux thèmes : le sachet se déchire, puis une grande carte à la fois se retourne et la pièce entière prend la couleur de sa rareté (argent, cyan, ambre, les quatre tons pour une mythique). Le film holographique reste derrière le personnage : il ne change jamais ses couleurs. Rien ne clignote, et tout est déjà ouvert sous mouvement réduit.
 
 Les `@keyframes` se définissent dans le module CSS qui les cite : un module renomme les noms d'animation qu'il référence.
 

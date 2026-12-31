@@ -496,7 +496,7 @@ describe('Profil : la cabine', () => {
     )
   })
 
-  it('ouvre un paquet : le paquet éclate, les cartes se retournent, la nouvelle pièce se porte', async () => {
+  it('ouvre un paquet : le sachet se déchire, les cartes se retournent une à une, la nouvelle pièce se porte', async () => {
     const PIECES = [
       { slot: 'effect', id: 'halo', label: 'Halo', rarity: 'commune', isNew: false, shards: 15 },
       {
@@ -526,17 +526,29 @@ describe('Profil : la cabine', () => {
     })
     const dialog = await screen.findByTestId('pack-opening')
     expect(screen.getByTestId('shards').textContent).toBe('65')
-    // Le paquet fermé, puis il éclate : trois cartes face cachée
-    fireEvent.click(within(dialog).getByTestId('pack-seal'))
-    const backs = await within(dialog).findAllByRole(
-      'button',
-      { name: 'Retourner la carte' },
-      { timeout: 3000 }
+    // Le sachet se déchire, puis une carte à la fois : la retourner, passer à la suivante
+    const press = async (testId: string, label: string) => {
+      await waitFor(
+        () => expect(within(dialog).getByTestId(testId).getAttribute('aria-label')).toBe(label),
+        { timeout: 3000 }
+      )
+      fireEvent.click(within(dialog).getByTestId(testId))
+    }
+    await press('pack-seal', 'Ouvrir le paquet')
+    await press('pack-card', 'Retourner la carte')
+    await waitFor(() =>
+      expect(within(dialog).getByText(/^Effet Halo, Commune, doublon/)).toBeTruthy()
     )
-    expect(backs).toHaveLength(3)
-    fireEvent.click(backs[0])
+    await press('pack-card', 'Continuer')
+    await press('pack-card', 'Retourner la carte')
+    await waitFor(() =>
+      expect(within(dialog).getByText('Skin de Pulsar Néon, Rare, nouveau')).toBeTruthy()
+    )
     expect(within(dialog).queryByRole('button', { name: /Porter/ })).toBeNull()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Tout retourner' }))
+    // Les trois côte à côte, et le focus les suit
+    expect(within(dialog).getAllByRole('listitem')).toHaveLength(3)
+    expect(document.activeElement).toBe(within(dialog).getByRole('list'))
     expect(within(dialog).getByText(/\+15 pour toi/)).toBeTruthy()
     expect(within(dialog).getByText('Skin de Pulsar')).toBeTruthy()
     expect(within(dialog).getByText('Effet')).toBeTruthy()
