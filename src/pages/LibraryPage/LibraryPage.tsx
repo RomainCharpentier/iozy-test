@@ -4,9 +4,11 @@ import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { memo, useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CloudOff, Library, Play, Plus, Search, SearchX, X } from 'lucide-react'
+import { CloudOff, Inbox, Library, ListMusic, Play, Plus, Search, SearchX, X } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
 import WorkSheet from '@/pages/LibraryPage/WorkSheet'
+import { useCanEdit } from '@/hooks/useCanEdit'
+import { useProposalCount } from '@/lib/bank/proposalCount'
 import { universesOf } from '@/lib/game/universes'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import { loadCategories } from '@/services/categoryService'
@@ -28,6 +30,8 @@ export default function LibraryPage() {
   const [query, setQuery] = useState('')
   const [universe, setUniverse] = useState<string | null>(null)
   const [open, setOpen] = useState<Work | null>(null)
+  const canEdit = useCanEdit() === true
+  const waiting = useProposalCount()
 
   const load = () => {
     setWorks(undefined)
@@ -63,10 +67,32 @@ export default function LibraryPage() {
             </small>
           )}
         </h1>
-        <Link to="/bibliotheque/proposer" className={`${ds.btn} ${ds.btnPrimary} ${ds.btnLarge}`}>
-          <Plus size={20} strokeWidth={2.5} aria-hidden="true" />
-          Proposer un son
-        </Link>
+        {canEdit ? (
+          <nav className={styles.manage} aria-label="Banque de sons">
+            <Link to="/editeur" className={`${ds.btn} ${ds.btnSecondary}`}>
+              <ListMusic size={18} aria-hidden="true" />
+              Gérer
+            </Link>
+            <Link to="/editeur/propositions" className={`${ds.btn} ${ds.btnSecondary}`}>
+              <Inbox size={18} aria-hidden="true" />
+              Propositions
+              {waiting > 0 && <span className={styles.badge}>{waiting}</span>}
+            </Link>
+            <Link
+              to="/editeur/importer"
+              state={{ from: '/bibliotheque' }}
+              className={`${ds.btn} ${ds.btnPrimary}`}
+            >
+              <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
+              Importer
+            </Link>
+          </nav>
+        ) : (
+          <Link to="/bibliotheque/proposer" className={`${ds.btn} ${ds.btnPrimary} ${ds.btnLarge}`}>
+            <Plus size={20} strokeWidth={2.5} aria-hidden="true" />
+            Proposer un son
+          </Link>
+        )}
       </header>
 
       <div className={styles.tools}>
@@ -136,7 +162,9 @@ export default function LibraryPage() {
       ) : (
         <Works works={shown} infos={infos} onOpen={setOpen} />
       )}
-      {open && <WorkSheet work={open} infos={infos} onClose={() => setOpen(null)} />}
+      {open && (
+        <WorkSheet work={open} infos={infos} canEdit={canEdit} onClose={() => setOpen(null)} />
+      )}
     </div>
   )
 }

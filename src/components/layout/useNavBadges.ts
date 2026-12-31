@@ -5,6 +5,6 @@ import { useProposalCount } from '@/lib/bank/proposalCount'
 export function useNavBadges(): Record<string, number> {
   return {
     '/amis': useFriends().view?.requests.length ?? 0,
-    '/editeur': useProposalCount(),
+    '/bibliotheque': useProposalCount(),
   }
 }

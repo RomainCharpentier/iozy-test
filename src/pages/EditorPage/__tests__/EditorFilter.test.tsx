@@ -42,6 +42,7 @@ vi.mock('@/utils/youtube', async (original) => ({
   getYouTubeMetadata,
 }))
 
+import { toast } from 'sonner'
 import { QuestionService } from '@/services/questionService'
 import { loadCategories } from '@/services/categoryService'
 import QuestionEditor, { forgetEditorView } from '@/pages/EditorPage/QuestionEditor'
@@ -63,9 +64,9 @@ const q = (id: string, category: string): Question => ({
 
 const QUESTIONS = [q('a1', 'animes'), q('a2', 'animes'), q('f1', 'films')]
 
-function renderEditor(questions = QUESTIONS) {
+function renderEditor(questions = QUESTIONS, entry = '/editeur') {
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[entry]}>
       <QuestionEditor questions={questions} />
     </MemoryRouter>
   )
@@ -79,6 +80,40 @@ const pickTheme = async (id: string, name: string) => {
   await within(theme()).findByRole('option', { name })
   fireEvent.change(theme(), { target: { value: id } })
 }
+
+describe('Le crayon de la Bibliothèque', () => {
+  const video = (id: string, startTime?: number): Question => ({
+    ...q(id, 'animes'),
+    mediaUrl: 'https://www.youtube.com/watch?v=abcdefghijk',
+    startTime,
+  })
+  const bank = [q('a1', 'animes'), video('v1'), video('v2', 30)]
+  const sheet = (id: string) => screen.findByRole('region', { name: `Extrait « Réponse ${id} »` })
+
+  it('ouvre la fiche du son : sa vidéo et son début', async () => {
+    renderEditor(bank, '/editeur?video=abcdefghijk&debut=30')
+    expect(await sheet('v2')).toBeTruthy()
+    expect(search().value).toBe('Réponse v2')
+  })
+
+  it('un son parti entre-temps le dit', async () => {
+    renderEditor(bank, '/editeur?video=abcdefghijk&debut=99')
+    expect(await sheet('a1')).toBeTruthy()
+    expect(toast.error).toHaveBeenCalledWith('Cet extrait n’est plus dans la banque.')
+  })
+
+  it('une saisie en cours n’est pas perdue sans accord', async () => {
+    const first = renderEditor(bank)
+    fireEvent.change(await screen.findByDisplayValue('Réponse a1'), {
+      target: { value: 'Brouillon' },
+    })
+    first.unmount()
+    renderEditor(bank, '/editeur?video=abcdefghijk&debut=0')
+    expect(await screen.findByDisplayValue('Brouillon')).toBeTruthy()
+    fireEvent.click(await screen.findByRole('button', { name: 'Abandonner' }))
+    expect(await sheet('v1')).toBeTruthy()
+  })
+})
 
 describe("Liste de l'éditeur", () => {
   it('filtre par thème, avec le nombre de ses extraits', async () => {

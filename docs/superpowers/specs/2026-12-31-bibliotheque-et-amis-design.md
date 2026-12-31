@@ -8,10 +8,10 @@ Le menu du haut paraît vide pour un joueur sans rôle : « Jouer » et « Profi
 
 ## Le menu
 
-- Tout le monde : **Jouer · Bibliothèque · Amis**. Puis Éditeur, Skins et Utilisateurs selon le rôle, comme aujourd'hui.
+- Tout le monde : **Jouer · Bibliothèque · Amis**. Puis Skins et Utilisateurs pour un admin. L'éditeur est rangé dans la Bibliothèque : « Gérer », « Propositions », « Importer » et un crayon par son.
 - « Profil » sort du menu, en bureau comme sur téléphone. On y va par l'avatar (« Connexion » sans compte).
 - En bureau, l'avatar est suivi du pseudo et du niveau avec sa barre. Sur téléphone, l'avatar seul.
-- Pastilles : demandes d'amis reçues sur « Amis », propositions à traiter sur « Éditeur ».
+- Pastilles : demandes d'amis reçues sur « Amis », propositions à traiter sur « Bibliothèque ».
 
 ## Bibliothèque (`/bibliotheque`)
 
@@ -31,7 +31,7 @@ Le menu du haut paraît vide pour un joueur sans rôle : « Jouer » et « Profi
 
 ## Côté éditeur
 
-- Onglet « Propositions » dans l'Éditeur : vidéo à écouter, titre, thème, qui l'a proposée.
+- Page « Propositions », ouverte depuis la Bibliothèque par un éditeur : vidéo à écouter, titre, thème, qui l'a proposée.
 - **Ajouter** : entre dans la banque telle quelle. **Modifier** : ouvre le formulaire actuel déjà rempli (plage, indice, autres réponses), et enregistrer vaut « Ajouter ». **Refuser** : sans motif.
 - Un son accepté suit le même chemin et les mêmes contrôles qu'un extrait créé par un éditeur.
 - Deux éditeurs en même temps : le second apprend qu'elle est déjà traitée ; rien n'est ajouté deux fois.

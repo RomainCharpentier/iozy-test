@@ -14,7 +14,8 @@ vi.mock('sonner', () => ({ toast }))
 vi.mock('@/utils/sounds', () => ({
   soundManager: { play: vi.fn(), playIfQuiet: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
-vi.mock('@/hooks/useCanEdit', () => ({ useCanEdit: () => true }))
+let canEdit = true
+vi.mock('@/hooks/useCanEdit', () => ({ useCanEdit: () => canEdit }))
 vi.mock('@/components/editor/ExtractPreview', () => ({
   default: () => null,
   ExtractPlayer: ({ videoId }: { videoId: string }) => <div data-testid="player">{videoId}</div>,
@@ -112,7 +113,10 @@ const titles = () =>
     .getAllByRole('button')
     .map((card) => card.querySelector('b')?.textContent)
 
-beforeEach(() => localStorage.clear())
+beforeEach(() => {
+  localStorage.clear()
+  canEdit = true
+})
 afterEach(() => vi.restoreAllMocks())
 
 describe('Bibliothèque', () => {
@@ -156,11 +160,39 @@ describe('Bibliothèque', () => {
     await open(<LibraryPage />)
     fireEvent.click(await screen.findByRole('button', { name: /Naruto/ }))
     expect(screen.getByTestId('player').textContent).toContain('naruto00001')
-    fireEvent.click(screen.getByRole('button', { name: /Ending/ }))
+    expect(screen.getByText('R★O★C★K★S - OP1')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Wind - ED1/ }))
     expect(screen.getAllByTestId('player')).toHaveLength(1)
     expect(screen.getByTestId('player').textContent).toContain('naruto00002')
     fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
     expect(screen.queryByTestId('player')).toBeNull()
+  })
+
+  it('un éditeur y a ses outils, et un crayon par son vers sa fiche', async () => {
+    mockServer()
+    await open(<LibraryPage />)
+    const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href')
+    expect(href('Gérer')).toBe('/editeur')
+    expect(href('Propositions')).toBe('/editeur/propositions')
+    expect(href('Importer')).toBe('/editeur/importer')
+    expect(screen.queryByRole('link', { name: 'Proposer un son' })).toBeNull()
+    fireEvent.click(await screen.findByRole('button', { name: /Naruto/ }))
+    expect(href('Modifier « Wind - ED1 »')).toBe('/editeur?video=naruto00002&debut=0')
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
+    // Un seul son : le crayon est à côté de « Fermer »
+    fireEvent.click(screen.getByRole('button', { name: /Déjà vu/ }))
+    expect(href('Modifier « Déjà vu »')).toBe('/editeur?video=beyonce0001&debut=10')
+  })
+
+  it('un joueur propose un son, sans aucun outil d’éditeur', async () => {
+    canEdit = false
+    mockServer()
+    await open(<LibraryPage />)
+    fireEvent.click(await screen.findByRole('button', { name: /Naruto/ }))
+    expect(screen.queryByRole('link', { name: /Modifier/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
+    expect(screen.getByRole('link', { name: 'Proposer un son' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: /Gérer|Propositions|Importer/ })).toBeNull()
   })
 })
 

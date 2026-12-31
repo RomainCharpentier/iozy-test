@@ -2,7 +2,6 @@ import { Link, useLocation } from 'react-router-dom'
 import { visibleNavItems } from '@/components/layout/navItems'
 import { useAccount } from '@/lib/account/GameAccount'
 import { useProfileLink } from '@/lib/account/profileLink'
-import { useCanEdit } from '@/hooks/useCanEdit'
 import { useNavBadges } from '@/components/layout/useNavBadges'
 import header from '@/components/layout/Header.module.scss'
 import styles from '@/components/layout/AppShell.module.scss'
@@ -13,7 +12,7 @@ import styles from '@/components/layout/AppShell.module.scss'
 export default function TabBar() {
   const { pathname } = useLocation()
   const linkState = useProfileLink()
-  const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
+  const navItems = visibleNavItems(useAccount()?.admin === true)
   const badges = useNavBadges()
   return (
     <nav

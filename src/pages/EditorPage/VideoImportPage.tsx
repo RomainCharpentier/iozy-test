@@ -2,7 +2,7 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/pages/EditorPage/VideoImportPage.module.scss'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import {
   ArrowLeft,
@@ -111,6 +111,12 @@ function stateOf(video: ImportVideo) {
 
 export default function VideoImportPage() {
   const navigate = useNavigate()
+  // On revient d'où l'on vient : la Bibliothèque ou la liste des extraits
+  const from = (useLocation().state as { from?: string } | null)?.from
+  const back =
+    from === '/bibliotheque'
+      ? { to: from, label: 'Revenir à la bibliothèque' }
+      : { to: '/editeur', label: 'Revenir aux extraits' }
   const hasAi = useHasAi()
   const [videoUrl, setVideoUrl] = useState('')
   // Lien vide ou qui n'est pas YouTube : dit sous le champ, pas dans un toast (UX-24)
@@ -345,7 +351,7 @@ export default function VideoImportPage() {
     }
     if (imported.size > 0) toast.success(`${imported.size} extrait(s) ajouté(s)`)
     if (imported.size === toImport.length) {
-      navigate('/editeur')
+      navigate(back.to)
       return
     }
     // Un échec garde la page : la saisie de ce qui n'est pas passé resterait perdue
@@ -434,8 +440,8 @@ export default function VideoImportPage() {
             <button
               type="button"
               className={editor.iconButton}
-              onClick={() => guard(() => navigate('/editeur'))}
-              aria-label="Revenir aux extraits"
+              onClick={() => guard(() => navigate(back.to))}
+              aria-label={back.label}
             >
               <ArrowLeft size={20} aria-hidden="true" />
             </button>

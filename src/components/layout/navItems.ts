@@ -1,4 +1,4 @@
-import { Library, ListMusic, Play, Shirt, UserCog, Users, type LucideIcon } from 'lucide-react'
+import { Library, Play, Shirt, UserCog, Users, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -7,9 +7,6 @@ export interface NavItem {
   /** Les routes qui allument aussi cette entrée (la page des thèmes et le
    *  salon restent sous « Jouer ») : `NavLink` seul ne compare qu'un préfixe. */
   activeWhen: (pathname: string) => boolean
-  /** Montrée seulement à qui peut éditer la banque (A-12) : un invité ne
-   *  tombe pas sur la liste des réponses. */
-  editorOnly?: boolean
   /** Montrée seulement à un compte admin (la gestion des utilisateurs) */
   adminOnly?: boolean
 }
@@ -19,9 +16,9 @@ export interface NavItem {
  * bureau et par la barre d'onglets mobile (même principe qu'IozyCore : deux
  * copies « tenues à jour à la main » finissent toujours par diverger).
  *
- * Trois entrées pour tout le monde : jouer, les sons du jeu, ses amis. « Éditeur » pour qui gère
- * la banque de sons, « Skins » (l'atelier des skins) et « Utilisateurs » pour un admin. Le Profil
- * s'ouvre par l'avatar, les réglages et le thème par l'en-tête.
+ * Trois entrées pour tout le monde : jouer, les sons du jeu, ses amis ; « Skins » (l'atelier des
+ * skins) et « Utilisateurs » pour un admin. L'éditeur s'ouvre depuis la Bibliothèque, dont il est
+ * l'outil ; le Profil par l'avatar, les réglages et le thème par l'en-tête.
  */
 export const NAV_ITEMS: NavItem[] = [
   {
@@ -34,20 +31,13 @@ export const NAV_ITEMS: NavItem[] = [
     to: '/bibliotheque',
     label: 'Bibliothèque',
     icon: Library,
-    activeWhen: (p) => p.startsWith('/bibliotheque'),
+    activeWhen: (p) => p.startsWith('/bibliotheque') || p.startsWith('/editeur'),
   },
   {
     to: '/amis',
     label: 'Amis',
     icon: Users,
     activeWhen: (p) => p.startsWith('/amis') || p.startsWith('/soirees'),
-  },
-  {
-    to: '/editeur',
-    label: 'Éditeur',
-    icon: ListMusic,
-    activeWhen: (p) => p.startsWith('/editeur'),
-    editorOnly: true,
   },
   {
     to: '/atelier-skins',
@@ -65,11 +55,9 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ]
 
-/** Les destinations à montrer : l'éditeur si `canEdit`, les utilisateurs si `isAdmin`. */
-export function visibleNavItems(canEdit: boolean | undefined, isAdmin = false): NavItem[] {
-  return NAV_ITEMS.filter(
-    (item) => (!item.editorOnly || canEdit === true) && (!item.adminOnly || isAdmin)
-  )
+/** Les destinations à montrer : les skins et les utilisateurs si `isAdmin`. */
+export function visibleNavItems(isAdmin: boolean): NavItem[] {
+  return NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin)
 }
 
 /** Le libellé de la destination qui contient `pathname` — pour un lien retour

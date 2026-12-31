@@ -3,10 +3,10 @@ import browse from '@/styles/shared/Browse.module.scss'
 import editor from '@/components/editor/Editor.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Check, CloudOff, Inbox, Pencil, Scissors, X } from 'lucide-react'
 import { ApiError } from '@/api'
+import BackLink from '@/components/common/BackLink'
 import EmptyState from '@/components/common/EmptyState'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ExtractForm from '@/components/editor/ExtractForm'
@@ -24,7 +24,6 @@ import {
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
 import EditorReserved from '@/pages/EditorPage/EditorReserved'
-import EditorTabs from '@/pages/EditorPage/EditorTabs'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import { setProposalCount } from '@/lib/bank/proposalCount'
 import { loadCategories } from '@/services/categoryService'
@@ -60,7 +59,6 @@ async function draftOfProposal(
 /** `/editeur/propositions` : les sons proposés par les joueurs, à ajouter à la banque ou à refuser. */
 export default function ProposalsPage() {
   const canEdit = useCanEdit()
-  const navigate = useNavigate()
   // undefined : en route ; null : le serveur ne répond pas
   const [list, setList] = useState<PendingProposal[] | null | undefined>(undefined)
   const [infos, setInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
@@ -150,9 +148,9 @@ export default function ProposalsPage() {
 
   return (
     <div className={browse.screen}>
+      <BackLink to="/bibliotheque" label="Bibliothèque" />
       <header className={browse.head}>
-        <h1 className={browse.title}>Éditeur</h1>
-        <EditorTabs current="/editeur/propositions" onGo={navigate} />
+        <h1 className={browse.title}>Propositions</h1>
       </header>
       {list === undefined ? (
         <p role="status">Chargement des propositions…</p>

@@ -21,9 +21,8 @@ import styles from '@/components/layout/Header.module.scss'
 export default function Header() {
   const { pathname } = useLocation()
   const linkState = useProfileLink()
-  const canEdit = useCanEdit()
-  const navItems = visibleNavItems(canEdit, useAccount()?.admin === true)
-  useWatchProposals(canEdit === true)
+  const navItems = visibleNavItems(useAccount()?.admin === true)
+  useWatchProposals(useCanEdit() === true)
   const badges = useNavBadges()
   const muted = useMediaMuted()
   const sound = muted ? 'Rétablir le son' : 'Couper le son'

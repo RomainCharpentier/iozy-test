@@ -2,7 +2,7 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/pages/EditorPage/QuestionEditor.module.scss'
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import {
   ArrowRight,
@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import type { Category, CategoryInfo, Question } from '@/types'
+import BackLink from '@/components/common/BackLink'
 import EmptyState from '@/components/common/EmptyState'
 import ThemeIcon from '@/components/common/ThemeIcon'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
@@ -26,7 +27,6 @@ import ExtractForm from '@/components/editor/ExtractForm'
 import ExtractPreview from '@/components/editor/ExtractPreview'
 import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
 import { useHasAi } from '@/components/editor/useHasAi'
-import EditorTabs from '@/pages/EditorPage/EditorTabs'
 import { useUnsavedGuard } from '@/components/editor/useUnsavedGuard'
 import {
   categoriesOf,
@@ -219,6 +219,27 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
   openRowRef.current = (key) => key !== selected && guard(() => open(key))
   const openRow = useCallback((key: string) => openRowRef.current(key), [])
 
+  // `?video=…&debut=…` : le crayon d'un son de la Bibliothèque. Lu une fois, puis retiré.
+  const [params, setParams] = useSearchParams()
+  useEffect(() => {
+    const video = params.get('video')
+    if (!video) return
+    setParams({}, { replace: true })
+    const start = Number(params.get('debut'))
+    const wanted = bank.find((q) => videoIdOf(q.mediaUrl) === video && (q.startTime ?? 0) === start)
+    if (!wanted) {
+      toast.error('Cet extrait n’est plus dans la banque.')
+      return
+    }
+    if (questionKey(wanted) === selected) return
+    guard(() => {
+      setCategory('all')
+      setFilter('all')
+      setSearch(wanted.answer)
+      open(questionKey(wanted))
+    })
+  }, [])
+
   const nextKey = () => {
     const at = list.findIndex((q) => questionKey(q) === selected)
     const next = list[at + 1]
@@ -370,6 +391,7 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
       )}
       <div className={`${editor.screen} ${styles.layout}`} hidden={picking}>
         <section className={`${editor.panel} ${styles.list}`} aria-label="Extraits">
+          <BackLink to="/bibliotheque" label="Bibliothèque" />
           <div className={styles.listHeader}>
             <h1 className={editor.title}>Extraits</h1>
             <button
@@ -390,8 +412,6 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
               Importer
             </button>
           </div>
-
-          <EditorTabs current="/editeur" onGo={(to) => guard(() => navigate(to))} />
 
           <div className={styles.search}>
             <Search size={18} aria-hidden="true" />
