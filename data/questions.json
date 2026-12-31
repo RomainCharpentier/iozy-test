@@ -17222,6 +17222,1434 @@
         "Années 2020"
       ],
       "loudness": 8.2
+    },
+    {
+      "id": "f3f00dd3-ba5f-47e3-917e-200dc72a6479",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0nkJ8wPseSM",
+      "answer": "Blood Blockade Battlefront",
+      "aliases": [
+        "Kekkai Sensen",
+        "BBB"
+      ],
+      "hint": "Hellsalem's Lot et l'organisation Libra",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Hello,world!",
+        "artist": "BUMP OF CHICKEN",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.9
+    },
+    {
+      "id": "4cfe2973-246a-42f6-b3d5-6eecee63c7ff",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3nSg8JNqTQU",
+      "answer": "Saiki Kusuo no Psi-nan",
+      "aliases": [
+        "Saiki K.",
+        "The Disastrous Life of Saiki K.",
+        "Saiki"
+      ],
+      "hint": "Un lycéen télépathe qui veut la paix",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Seishun wa Zankoku ja nai",
+        "artist": "Natsuki Hanae",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.1
+    },
+    {
+      "id": "736e55ab-ea14-4ff2-b5da-aae07c8266b8",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5mhVBxfIuKw",
+      "answer": "Beelzebub",
+      "hint": "Un voyou élève le fils du roi des démons",
+      "duration": 218,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "DaDaDa",
+        "artist": "Group Tamashii",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.9
+    },
+    {
+      "id": "9966fc37-b5ea-4c63-aa88-5f6a08983f31",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IaR0hMh9rYY",
+      "answer": "K Project",
+      "aliases": [
+        "K",
+        "Project K"
+      ],
+      "hint": "Sept rois et leurs clans de couleur",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "KINGS",
+        "artist": "angela",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.7
+    },
+    {
+      "id": "8073f356-95a0-4411-be0a-55a989f81599",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=F2dBykuDJgA",
+      "answer": "Accel World",
+      "hint": "Un garçon complexé et un duel accéléré",
+      "duration": 234,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Chase the world",
+        "artist": "May'n",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.7
+    },
+    {
+      "id": "8c0a24e2-41d8-4484-a78b-20482c374597",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6S1Ql39yAtQ",
+      "answer": "Btooom!",
+      "hint": "Un jeu de survie à la bombe sur une île",
+      "duration": 205,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "No pain, No game",
+        "artist": "nano",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "24ee1ac0-a5a7-4bb2-96a7-82cd45d0a204",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TC1YfGbgCxc",
+      "answer": "Date A Live",
+      "aliases": [
+        "DAL"
+      ],
+      "hint": "Il séduit des Esprits pour sauver la ville",
+      "still": true,
+      "duration": 108,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Date A Live",
+        "artist": "sweet ARMS",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 8.4
+    },
+    {
+      "id": "0ad99ddc-5ec0-4ef5-abef-591606f7c03a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9Pfng9ETJk8",
+      "answer": "My Teen Romantic Comedy SNAFU",
+      "aliases": [
+        "OreGairu",
+        "Yahari Ore no Seishun Love Comedy wa Machigatteiru",
+        "SNAFU"
+      ],
+      "hint": "Hachiman et le club des bénévoles",
+      "duration": 89,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Yukitoki",
+        "artist": "Nagi Yanagi",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.7
+    },
+    {
+      "id": "9aa94c89-f974-4dd0-bda4-73afb6cb6260",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ztt4JKdbygw",
+      "answer": "Beyond the Boundary",
+      "aliases": [
+        "Kyoukai no Kanata"
+      ],
+      "hint": "Une chasseuse à lunettes manie son sang",
+      "still": true,
+      "duration": 291,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kyoukai no Kanata",
+        "artist": "Minori Chihara",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.7
+    },
+    {
+      "id": "97368adf-41f0-4ad2-9607-77c535105c04",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gC68s6hlHwM",
+      "answer": "Strike the Blood",
+      "hint": "Un lycéen vampire et sa surveillante",
+      "duration": 92,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Strike the Blood",
+        "artist": "Kishida Kyoudan & The Akeboshi Rockets",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -1.6
+    },
+    {
+      "id": "06941ada-4e78-4488-aaf0-0813bf1d6499",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fZ0UsDLs_zw",
+      "answer": "Nagi no Asukara",
+      "aliases": [
+        "Nagi-Asu: A Lull in the Sea",
+        "A Lull in the Sea"
+      ],
+      "hint": "Des enfants venus d'un village sous la mer",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "lull ~Soshite Bokura wa~",
+        "artist": "Ray",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.5
+    },
+    {
+      "id": "104700bd-dae3-40d7-b744-aad513259da1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=l_cB9m4GM6k",
+      "answer": "Non Non Biyori",
+      "hint": "Cinq élèves dans une école de campagne",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Nanairo Biyori",
+        "artist": "nano.RIPE",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.3
+    },
+    {
+      "id": "c91f4330-ede2-43d2-b895-56401c3aa931",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5rKArAGGMwM",
+      "answer": "Black Bullet",
+      "hint": "Des fillettes contre les Gastrea",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "black bullet",
+        "artist": "fripSide",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.1
+    },
+    {
+      "id": "e495dfa1-35be-461e-bd66-dcbb36ec18f9",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nPnI43ZaYJo",
+      "answer": "Knights of Sidonia",
+      "aliases": [
+        "Sidonia no Kishi"
+      ],
+      "hint": "Un vaisseau géant poursuivi par les Gaunas",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Sidonia",
+        "artist": "angela",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.3
+    },
+    {
+      "id": "7fb17267-ac8a-4b5d-b370-1f553cb710f4",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cVKb_oerO7w",
+      "answer": "The Irregular at Magic High School",
+      "aliases": [
+        "Mahouka Koukou no Rettousei",
+        "Mahouka"
+      ],
+      "hint": "Tatsuya et sa sœur Miyuki",
+      "duration": 254,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Rising Hope",
+        "artist": "LiSA",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "ebed95c2-4469-4bb0-813e-c24eec09f0e0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_NbjKXEbde4",
+      "answer": "Monthly Girls' Nozaki-kun",
+      "aliases": [
+        "Gekkan Shoujo Nozaki-kun",
+        "Nozaki-kun"
+      ],
+      "hint": "Un lycéen dessine des mangas d'amour en secret",
+      "still": true,
+      "duration": 231,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kimi Janakya Dame Mitai",
+        "artist": "Masayoshi Oishi",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.9
+    },
+    {
+      "id": "06ac89c6-6c1a-4e47-b745-f262ae90cc4c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Tv8yJbgnxz0",
+      "answer": "Shirobako",
+      "hint": "Les coulisses d'un studio d'animation",
+      "duration": 91,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "COLORFUL BOX",
+        "artist": "Yoko Ishida",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.4
+    },
+    {
+      "id": "3b31a598-70ef-42d7-a5fa-26f70dda7685",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PbTDo1bWgms",
+      "answer": "Yona, princesse de l'aube",
+      "aliases": [
+        "Akatsuki no Yona",
+        "Yona of the Dawn",
+        "Yona"
+      ],
+      "hint": "Une rousse en exil cherche quatre dragons",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Akatsuki no Hana",
+        "artist": "Cyntia",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -3.6
+    },
+    {
+      "id": "e7138f57-ea3a-4473-abdc-0d9aa3d2662c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=37Xm0ruEvoc",
+      "answer": "Rage of Bahamut",
+      "aliases": [
+        "Shingeki no Bahamut",
+        "Rage of Bahamut: Genesis"
+      ],
+      "hint": "Favaro, Kaisar et la fille à la queue de démon",
+      "duration": 97,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "EXiSTENCE",
+        "artist": "SiM",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -1.6
+    },
+    {
+      "id": "5fd21b08-c3dd-43cc-b4ba-3cdf2a3b4bcb",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PSGYL-ZD0_Q",
+      "answer": "The Heroic Legend of Arslan",
+      "aliases": [
+        "Arslan Senki",
+        "Arslan"
+      ],
+      "hint": "Un prince reconquiert son royaume de Parse",
+      "duration": 104,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Boku no Kotoba de wa Nai Kore wa Bokutachi no Kotoba",
+        "artist": "UVERworld",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.4
+    },
+    {
+      "id": "90760167-675e-4fa4-83a7-a89ebd99d735",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jr-YAO5loV8",
+      "answer": "Gate",
+      "hint": "L'armée japonaise dans un monde de fantasy",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "GATE Sore wa Akatsuki no you ni",
+        "artist": "Kishida Kyoudan & The Akeboshi Rockets",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -7.8
+    },
+    {
+      "id": "a151fe2e-0e66-49c1-ab65-edf3f19066fa",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=XjtTsCCTZUY",
+      "answer": "Shirayuki aux cheveux rouges",
+      "aliases": [
+        "Akagami no Shirayuki-hime",
+        "Snow White with the Red Hair"
+      ],
+      "hint": "Une herboriste rencontre le prince Zen",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Yasashii Kibou",
+        "artist": "Saori Hayami",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8.3
+    },
+    {
+      "id": "15733ced-e301-4603-8b1d-11526b0080a0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FIHyfZC09oM",
+      "answer": "Gundam: Iron-Blooded Orphans",
+      "aliases": [
+        "Mobile Suit Gundam: Iron-Blooded Orphans",
+        "Iron-Blooded Orphans",
+        "Gundam IBO",
+        "Gundam"
+      ],
+      "hint": "Mikazuki et les enfants soldats de Mars",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Raise your flag",
+        "artist": "MAN WITH A MISSION",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.6
+    },
+    {
+      "id": "0d509042-c2bf-4f54-bc50-404b3a345159",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_KBjmHGXluI",
+      "answer": "Mr. Osomatsu",
+      "aliases": [
+        "Osomatsu-san"
+      ],
+      "hint": "Des sextuplés adultes et fainéants",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Hanamaru Pippi wa Yoi Ko dake",
+        "artist": "A Ōō P",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -11.3
+    },
+    {
+      "id": "c127f50a-fb02-4927-be61-e1c1399b3912",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yHCh8ffTZWM",
+      "answer": "Grimgar",
+      "aliases": [
+        "Hai to Gensou no Grimgar",
+        "Grimgar, le monde des cendres et de fantaisie"
+      ],
+      "hint": "Des amnésiques apprennent à tuer des gobelins",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Knew day",
+        "artist": "(K)NoW_NAME",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8.8
+    },
+    {
+      "id": "5ff431de-de3c-4c85-b25c-5b0da3919347",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LM6RhRm2GQM",
+      "answer": "Kiznaiver",
+      "hint": "Sept lycéens partagent la même douleur",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "LAY YOUR HANDS ON ME",
+        "artist": "BOOM BOOM SATELLITES",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8.9
+    },
+    {
+      "id": "9f18fa73-9240-445e-8471-33d956c1b3aa",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=81xOowkrs3E",
+      "answer": "Twin Star Exorcists",
+      "aliases": [
+        "Sousei no Onmyouji"
+      ],
+      "hint": "Rokuro et Benio contre les Impurs",
+      "duration": 268,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Valkyrie Ikusa Otome",
+        "artist": "Wagakki Band",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.8
+    },
+    {
+      "id": "f562dac7-395f-43f1-8c95-c917c51d1528",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jkd__a6WmS4",
+      "answer": "91 Days",
+      "hint": "Une vengeance chez les mafieux de la Prohibition",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Signal",
+        "artist": "TK from Ling tosite sigure",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8.1
+    },
+    {
+      "id": "02f028a6-8c5e-4519-88f8-9b753a705b4a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7wKO5vWzxwA",
+      "answer": "Orange",
+      "hint": "Une lettre venue de dix ans plus tard",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Hikari no Hahen",
+        "artist": "Yu Takahashi",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.4
+    },
+    {
+      "id": "e189a73f-2463-4808-ad40-dbeee27e54e2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CNpdA16z1yU",
+      "answer": "Drifters",
+      "hint": "Des guerriers de l'Histoire dans un autre monde",
+      "duration": 184,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Gospel of the Throttle",
+        "artist": "Minutes Til Midnight",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.5
+    },
+    {
+      "id": "14335ae9-506d-47e9-92c3-cdcd6145d487",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cKWqPXkLgzY",
+      "answer": "March Comes In like a Lion",
+      "aliases": [
+        "Sangatsu no Lion"
+      ],
+      "hint": "Un joueur de shogi et trois sœurs",
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Answer",
+        "artist": "BUMP OF CHICKEN",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -1.2
+    },
+    {
+      "id": "822d623c-af2a-446e-998b-e2e96206c488",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5DhE_5AWnQM",
+      "answer": "Scum's Wish",
+      "aliases": [
+        "Kuzu no Honkai"
+      ],
+      "hint": "Deux lycéens font semblant de s'aimer",
+      "duration": 223,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Uso no Hibana",
+        "artist": "96neko",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.5
+    },
+    {
+      "id": "9fad1e87-e36e-4a95-bab1-7820873f5208",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5Z_Bpk2L0GM",
+      "answer": "Re:Creators",
+      "hint": "Des personnages de fiction débarquent chez nous",
+      "duration": 233,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "gravityWall",
+        "artist": "SawanoHiroyuki[nZk]",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 0.9
+    },
+    {
+      "id": "201507d3-e7b5-4b77-81a6-00f9490ac973",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fZmTF3ekdL4",
+      "answer": "Welcome to the Ballroom",
+      "aliases": [
+        "Ballroom e Youkoso"
+      ],
+      "hint": "Un lycéen se met à la danse de salon",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "10% roll, 10% romance",
+        "artist": "UNISON SQUARE GARDEN",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.5
+    },
+    {
+      "id": "af036e80-e045-4e39-87fc-6bb52c5317f0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KuZbmLLv1vM",
+      "answer": "The Ancient Magus' Bride",
+      "aliases": [
+        "Mahoutsukai no Yome"
+      ],
+      "hint": "Chise et un sorcier à tête de crâne",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Here",
+        "artist": "JUNNA",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.2
+    },
+    {
+      "id": "a556ab86-c4f7-40c7-99ba-1d185fe764a3",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qBMX1QH1jEg",
+      "answer": "Girls' Last Tour",
+      "aliases": [
+        "Shoujo Shuumatsu Ryokou"
+      ],
+      "hint": "Deux filles en Kettenkrad dans un monde en ruine",
+      "still": true,
+      "duration": 275,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Ugoku, Ugoku",
+        "artist": "Inori Minase, Yurika Kubo",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.5
+    },
+    {
+      "id": "3e407bf5-9693-48b8-a66a-acc37c977fcb",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TmrosfxGifQ",
+      "answer": "Pop Team Epic",
+      "aliases": [
+        "Poputepipikku"
+      ],
+      "hint": "Popuko et Pipimi",
+      "duration": 93,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "POP TEAM EPIC",
+        "artist": "Sumire Uesaka",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.4
+    },
+    {
+      "id": "10d4016a-e6b2-4f5f-ad4c-d3851df0a76c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2ukU1meKcD0",
+      "answer": "After the Rain",
+      "aliases": [
+        "Koi wa Ameagari no You ni",
+        "Après la pluie"
+      ],
+      "hint": "Une serveuse craque pour son patron",
+      "duration": 240,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Nostalgic Rainfall",
+        "artist": "CHiCO with HoneyWorks",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.5
+    },
+    {
+      "id": "4ea4f82b-4108-4756-9078-e9f53b44e6ba",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ByMrJy5p7q8",
+      "answer": "Megalobox",
+      "aliases": [
+        "Megalo Box"
+      ],
+      "hint": "De la boxe avec un exosquelette",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Bite",
+        "artist": "LEO Imai",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.9
+    },
+    {
+      "id": "c65b6d37-74d1-469d-a41f-39fbacf8c5b6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aFe3srrhLdI",
+      "answer": "Les Brigades immunitaires",
+      "aliases": [
+        "Cells at Work!",
+        "Hataraku Saibou",
+        "Cells at Work"
+      ],
+      "hint": "Un globule rouge et un globule blanc",
+      "duration": 98,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Mission! Ken-Kou-Dai-Ichi",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.5
+    },
+    {
+      "id": "e3dd0cfb-a0f3-4ea5-9886-786cd817c530",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TxWJPjaXbLk",
+      "answer": "Bloom Into You",
+      "aliases": [
+        "Yagate Kimi ni Naru"
+      ],
+      "hint": "Yuu et la présidente du conseil des élèves",
+      "still": true,
+      "duration": 252,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kimi ni Furete",
+        "artist": "Riko Azuna",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 8.2
+    },
+    {
+      "id": "47360535-9ca8-400b-a793-1da79d08cf85",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ku6Lz0dlTfs",
+      "answer": "SSSS.Gridman",
+      "aliases": [
+        "Gridman"
+      ],
+      "hint": "Un héros géant dans un vieil ordinateur",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "UNION",
+        "artist": "OxT",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -1.9
+    },
+    {
+      "id": "6c034349-cf57-4a6d-9166-fd435ac74918",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0YF8vecQWYs",
+      "answer": "Domestic Girlfriend",
+      "aliases": [
+        "Domestic na Kanojo",
+        "Love X Dilemma"
+      ],
+      "hint": "Sa prof et sa sœur emménagent chez lui",
+      "duration": 253,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kawaki wo Ameku",
+        "artist": "Minami",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.4
+    },
+    {
+      "id": "1faeeca7-0800-4f84-a10d-819c6f82432f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=k45EpgweT9o",
+      "answer": "Carole & Tuesday",
+      "aliases": [
+        "Carole and Tuesday"
+      ],
+      "hint": "Deux musiciennes sur Mars",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kiss Me",
+        "artist": "Nai Br.XX & Celeina Ann",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.1
+    },
+    {
+      "id": "b48c4e09-dae8-4b63-b7db-a2176e6627b0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tPf8m_CryzM",
+      "answer": "Sarazanmai",
+      "hint": "Trois garçons changés en kappas",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Massara",
+        "artist": "KANA-BOON",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.9
+    },
+    {
+      "id": "ebe6ffe6-6b8e-4b12-90c7-260ba94df701",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jekubzaLQ3w",
+      "answer": "Arifureta",
+      "hint": "Trahi, il survit au fond d'un labyrinthe",
+      "duration": 310,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "FLARE",
+        "artist": "Void_Chords feat. LIO",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 1.7
+    },
+    {
+      "id": "4925bf7b-3eda-47ce-b5cb-ac4a7554674e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ULjbIMvP6A0",
+      "answer": "How Heavy Are the Dumbbells You Lift?",
+      "aliases": [
+        "Dumbbell Nan Kilo Moteru?",
+        "Dumbbell"
+      ],
+      "hint": "Une lycéenne gourmande à la salle de sport",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Onegai Muscle",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -7.3
+    },
+    {
+      "id": "544414f9-a4e6-4099-bb35-796ba21431d6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=12sLLzvrkEQ",
+      "answer": "The Tatami Galaxy",
+      "aliases": [
+        "Yojouhan Shinwa Taikei"
+      ],
+      "hint": "Un étudiant de Kyoto recommence sa vie",
+      "still": true,
+      "duration": 297,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Maigoinu to Ame no Beat",
+        "artist": "ASIAN KUNG-FU GENERATION",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.3
+    },
+    {
+      "id": "8f2d8489-c554-4dab-813e-7ff778b533ca",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=3s2I0Fdi_fI",
+      "answer": "Arakawa Under the Bridge",
+      "hint": "Un héritier vit au bord d'une rivière",
+      "duration": 198,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Venus to Jesus",
+        "artist": "Etsuko Yakushimaru",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.1
+    },
+    {
+      "id": "6d074f4a-1100-4d11-8f10-68bfd7514bc9",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9A2uEc68AHY",
+      "answer": "Nura : Le Seigneur des Yokaï",
+      "aliases": [
+        "Nurarihyon no Mago",
+        "Nura: Rise of the Yokai Clan",
+        "Nura"
+      ],
+      "hint": "Rikuo, petit-fils du chef des esprits",
+      "still": true,
+      "duration": 255,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Fast Forward",
+        "artist": "MONKEY MAJIK",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7
+    },
+    {
+      "id": "82436f5f-4fb6-40a8-8a0f-92fff6a51f1c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zEinLKXD9_w",
+      "answer": "Sket Dance",
+      "hint": "Bossun, Himeko et Switch aident les élèves",
+      "duration": 253,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kakkowarui I Love You!",
+        "artist": "French Kiss",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6
+    },
+    {
+      "id": "c417d904-f30e-423f-bbc4-fdb3452b31a8",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=B0Po_B_d_Uw",
+      "answer": "Hanasaku Iroha",
+      "hint": "Une lycéenne travaille dans une auberge thermale",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Hana no Iro",
+        "artist": "nano.RIPE",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.5
+    },
+    {
+      "id": "7c2eae4f-cbd9-4c2e-9ba8-d4134f2702de",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BlEmAcDm8pY",
+      "answer": "Mawaru Penguindrum",
+      "aliases": [
+        "Penguindrum"
+      ],
+      "hint": "Trois manchots et une sœur à sauver",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Nornir",
+        "artist": "Etsuko Yakushimaru",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "73f60a50-67c6-4d6f-a726-d0820bc49cf1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=we1WnfLpY4I",
+      "answer": "My Little Monster",
+      "aliases": [
+        "Tonari no Kaibutsu-kun",
+        "Le Garçon d'à côté"
+      ],
+      "hint": "Une élève studieuse et un voisin de classe bagarreur",
+      "duration": 311,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Q&A Recital!",
+        "artist": "Haruka Tomatsu",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.1
+    },
+    {
+      "id": "ceb6324d-f3ec-40a9-add0-291af6125bca",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2tkuZtej4jI",
+      "answer": "Inu x Boku SS",
+      "aliases": [
+        "Inu x Boku",
+        "Youko x Boku SS"
+      ],
+      "hint": "Une résidence et des gardes du corps démons",
+      "duration": 235,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Nirvana",
+        "artist": "MUCC",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.5
+    },
+    {
+      "id": "aeb8c95b-c558-4229-9f8a-de4a15f42135",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LsIPMcM3bHg",
+      "answer": "Kids on the Slope",
+      "aliases": [
+        "Sakamichi no Apollon"
+      ],
+      "hint": "Du jazz au lycée dans les années 60",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Sakamichi no Melody",
+        "artist": "YUKI",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -7.1
+    },
+    {
+      "id": "a056c06e-9e7d-4fa6-9561-862d626ce938",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AwYBtfgUS5c",
+      "answer": "Silver Spoon",
+      "aliases": [
+        "Gin no Saji"
+      ],
+      "hint": "Un citadin dans un lycée agricole",
+      "duration": 266,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kiss you",
+        "artist": "miwa",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.6
+    },
+    {
+      "id": "5845de13-c5b1-4c29-b349-60431f892bed",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NVI1NohUuAI",
+      "answer": "WataMote",
+      "aliases": [
+        "Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!"
+      ],
+      "hint": "Tomoko, lycéenne solitaire et cernée",
+      "still": true,
+      "duration": 196,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui",
+        "artist": "Konomi Suzuki & Kiba of Akiba",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.8
+    },
+    {
+      "id": "6111d525-5e58-4dab-b92d-1dd1c82aaf4a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YIPVQPa_rs4",
+      "answer": "Gargantia",
+      "aliases": [
+        "Gargantia on the Verdurous Planet",
+        "Suisei no Gargantia"
+      ],
+      "hint": "Un pilote de robot recueilli par une flotte",
+      "still": true,
+      "duration": 223,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Kono Sekai wa Bokura wo Matteita",
+        "artist": "Minori Chihara",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 8.8
+    },
+    {
+      "id": "08a52bbb-eaea-4d5e-a55e-3ce8c44b7402",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CAWl-zvIKXg",
+      "answer": "Angels of Death",
+      "aliases": [
+        "Satsuriku no Tenshi"
+      ],
+      "hint": "Rachel et Zack dans un immeuble de tueurs",
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Vital",
+        "artist": "Masaaki Endoh",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.4
+    },
+    {
+      "id": "bd3540b2-d133-4812-84ca-a1eff6860788",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eaQpo6ogFlc",
+      "answer": "Fate/Apocrypha",
+      "aliases": [
+        "Fate Apocrypha"
+      ],
+      "hint": "Deux camps et Jeanne d'Arc pour arbitre",
+      "duration": 283,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Eiyuu Unmei no Uta",
+        "artist": "EGOIST",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 8
+    },
+    {
+      "id": "59633700-67f4-43c2-9f2c-f5fb390d3d5c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=f1EtNsq9yfM",
+      "answer": "Karakuri Circus",
+      "aliases": [
+        "Le Cirque de Karakuri"
+      ],
+      "hint": "Des marionnettes et la maladie Zonapha",
+      "still": true,
+      "duration": 287,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Gekkou",
+        "artist": "BUMP OF CHICKEN",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "f8bbc8e5-a9f7-4d34-a699-9f266aadeb5e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8QjqkATvH9M",
+      "answer": "Princess Principal",
+      "hint": "Des espionnes dans un Londres coupé en deux",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "The Other Side of the Wall",
+        "artist": "Void_Chords feat. MARU",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -2.3
     }
   ],
   "animes-endings": [
