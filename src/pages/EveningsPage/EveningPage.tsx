@@ -94,19 +94,23 @@ export default function EveningPage() {
 
   // Rang de compétition : les ex æquo partagent le rang (classement déjà trié par points)
   const rankOf = (pts: number) => evening!.standings.findIndex((s) => s.points === pts) + 1
+  // Personne n'a marqué : pas de premier
+  const scored = (evening?.standings[0]?.points ?? 0) > 0
   const mine = evening?.standings.find((s) => s.participant === myKey)
 
   return (
     <div className={`${page.page} ${page.fit}`}>
       <MyCard
         result={
-          mine && {
-            label:
-              rankOf(mine.points) === 1 && mine.points > 0
-                ? 'Gagne la soirée'
-                : `${rankLabel(rankOf(mine.points))} de la soirée`,
-            points: points(mine.points),
-          }
+          mine && scored
+            ? {
+                label:
+                  rankOf(mine.points) === 1 && mine.points > 0
+                    ? 'Gagne la soirée'
+                    : `${rankLabel(rankOf(mine.points))} de la soirée`,
+                points: points(mine.points),
+              }
+            : undefined
         }
       />
       <div className={page.main}>
@@ -136,7 +140,7 @@ export default function EveningPage() {
               >
                 {evening.standings.map((s) => (
                   <li key={s.participant} className={styles.standing}>
-                    <Rank rank={rankOf(s.points)} />
+                    <Rank rank={scored ? rankOf(s.points) : null} />
                     <PlayerAvatar look={s.look} className={styles.standingFace} />
                     <b className={styles.standingName}>{s.name}</b>
                     <span className={styles.track} aria-hidden="true">

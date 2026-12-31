@@ -193,6 +193,7 @@ describe('Soirées enregistrées (N-02)', () => {
     const evening = applyGameToEvening(null, { id: 'ev', roomCode: 'X', startedAt: '2026-12-04T19:00:00.000Z', ...record });
     assert.strictEqual(toEveningSummary(evening, evening.participants[0]).winner, null);
     assert.strictEqual(toEveningSummary(evening, evening.participants[1]).me.won, false);
+    assert.strictEqual(toEveningSummary(evening, evening.participants[1]).me.rank, null, 'personne n’a marqué : pas de premier');
     assert.strictEqual(eveningStandings(evening)[0].wins, 0, 'un score nul n’est pas une victoire');
     const now = Date.parse('2026-12-10T00:00:00Z');
     assert.ok(!isExpired(evening, now, 365));

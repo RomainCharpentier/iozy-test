@@ -243,7 +243,7 @@ export function toPublicEvening(evening) {
 /** Combien de visages une ligne de « Mes soirées » montre */
 const FACES_MAX = 5;
 
-/** Une ligne de « Mes soirées » ; `me.rank` : null pour qui n'a pas été classé (animateur) */
+/** Une ligne de « Mes soirées » ; `me.rank` : null pour qui n'a pas été classé (animateur), ou si personne n'a marqué */
 export function toEveningSummary(evening, me) {
   const standings = eveningStandings(evening);
   const [best] = standings;
@@ -260,7 +260,7 @@ export function toEveningSummary(evening, me) {
     me: {
       key: me.key,
       name: publicName(me),
-      rank: mine ? 1 + standings.filter(s => s.points > mine.points).length : null,
+      rank: mine && best.points > 0 ? 1 + standings.filter(s => s.points > mine.points).length : null,
       won: Boolean(mine) && mine.points > 0 && mine.points === best.points,
     },
   };
