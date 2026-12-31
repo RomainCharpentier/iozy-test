@@ -9,7 +9,7 @@ import { loadCategories, addCategory, updateCategory, deleteCategory } from '../
  */
 export async function getAllCategories(req, res) {
   try {
-    const categories = await loadCategories();
+    const categories = await loadCategories({ recent: true });
     res.json(categories);
   } catch (error) {
     console.error('Erreur lors de la récupération des catégories:', error);

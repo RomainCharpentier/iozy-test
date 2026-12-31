@@ -9,6 +9,7 @@ import { getAllQuestions, createQuestion, updateQuestion, removeQuestion, update
 import { getAllCategories, createCategory, updateCategoryHandler, removeCategory } from '../handlers/categoryHandlers.js';
 import { getPlaylistVideos, getVideoDuration } from '../handlers/youtubeHandlers.js';
 import { createWriteGuard } from './writeGuard.js';
+import { clientIp, createCounter } from './rateLimit.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
 import { createEveningHandlers } from '../handlers/eveningHandlers.js';
@@ -25,6 +26,18 @@ import { storageKind } from '../infrastructure/storage.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { getRoomPreview, listPublicRooms, normalizeRoomCodeInput } from '../domain/room.js';
 import { isValidRoomCode } from '../handlers/validation.js';
+
+/** Requêtes d'API par adresse et par minute : large, une salle entière partage la même box */
+const API_MAX_PER_MINUTE = 1200;
+
+/** Seuls nos scripts et le lecteur YouTube s'exécutent ; l'app ne s'affiche pas dans un autre site */
+const SECURITY_HEADERS = {
+  'Content-Security-Policy':
+    "script-src 'self' https://www.youtube.com https://s.ytimg.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+  'X-Content-Type-Options': 'nosniff',
+  // YouTube refuse de lire une vidéo sans savoir quel site la montre : l'origine reste envoyée
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
 
 /**
  * @param basePath  le préfixe sous lequel tout est servi : '' à la racine,
@@ -52,6 +65,7 @@ export function createExpressApp({
   skinHandlers = createSkinHandlers(),
 } = {}) {
   const app = express();
+  app.disable('x-powered-by');
   // Derrière le nginx du NAS (réseau Docker privé) : la vraie adresse du joueur et le
   // HTTPS d'origine, pour le frein aux connexions et le cookie Secure
   app.set('trust proxy', 'loopback, linklocal, uniquelocal');
@@ -70,7 +84,17 @@ export function createExpressApp({
         credentials: true
       };
 
+  app.use((req, res, next) => {
+    res.set(SECURITY_HEADERS);
+    next();
+  });
   app.use(cors(corsOptions));
+  // Avant toute lecture de corps ou de compte ; /health reste libre pour l'hébergeur
+  const requests = createCounter({ windowMs: 60_000 });
+  app.use(`${basePath}/api`, (req, res, next) => {
+    if (req.path === '/health' || requests.hit(clientIp(req.headers, req.ip)) <= API_MAX_PER_MINUTE) return next();
+    res.set('Retry-After', '60').status(429).json({ error: 'Trop de requêtes. Réessaie dans une minute.' });
+  });
   // Un skin de l'atelier arrive avec ses neuf images (data URL) : une limite à lui, lue après la
   // garde (un inconnu n'envoie pas 24 Mo à analyser) et avant l'analyseur de toutes les routes
   // Atelier des skins : admins seulement, la garde avant la lecture du corps (24 Mo d'images)
@@ -201,9 +225,9 @@ export function createExpressApp({
   api.put('/categories/:id', writeGuard, updateCategoryHandler);
   api.delete('/categories/:id', writeGuard, removeCategory);
 
-  // YouTube
-  api.get('/youtube/playlist/:playlistId', getPlaylistVideos);
-  api.get('/youtube/duration/:videoId', getVideoDuration);
+  // YouTube : l'éditeur seul s'en sert, et chaque appel sort du serveur
+  api.get('/youtube/playlist/:playlistId', writeGuard, getPlaylistVideos);
+  api.get('/youtube/duration/:videoId', writeGuard, getVideoDuration);
 
   // Aide au nommage (éditeur) : gardée comme une écriture, l'IA peut coûter
   api.get('/suggest/status', suggestHandlers.status);
@@ -242,6 +266,14 @@ export function createExpressApp({
       res.sendFile(path.resolve(staticDir, 'index.html'));
     });
   }
+
+  // Corps illisible, trop gros, adresse mal codée… : en JSON, sans détail interne
+  app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    const status = error.status >= 400 && error.status < 500 ? error.status : 500;
+    if (status === 500) console.error('[http]', error);
+    res.status(status).json({ error: status === 500 ? 'Erreur serveur.' : 'Requête invalide.' });
+  });
 
   return app;
 }

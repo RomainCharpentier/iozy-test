@@ -81,7 +81,7 @@ export function createSkinHandlers({
 
   async function list(req, res) {
     try {
-      const { skins, overrides = {} } = await repository.read();
+      const { skins, overrides = {} } = await repository.read({ recent: true });
       res.set('Cache-Control', 'no-store');
       res.json({ skins: skins.map(toPublicSkin), overrides });
     } catch (error) {
@@ -151,6 +151,9 @@ export function createSkinHandlers({
     const { avatar, outfit, rev, file } = req.params;
     if (![avatar, outfit, rev].every(s => SEGMENT_RE.test(s)) || !FILE_RE.test(file)) return res.status(404).end();
     try {
+      // Une adresse inventée s'arrête au registre : chaque image lue est une commande Redis
+      const { skins } = await repository.read({ recent: true });
+      if (!skins.some(s => s.avatar === avatar && s.outfit === outfit && s.rev === rev)) return res.status(404).end();
       const bytes = await repository.readImage(avatar, outfit, rev, file);
       if (!bytes) return res.status(404).end();
       res.type(path.extname(file)).set('Cache-Control', 'public, max-age=31536000, immutable').send(bytes);

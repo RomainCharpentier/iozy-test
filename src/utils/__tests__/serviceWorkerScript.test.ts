@@ -8,16 +8,22 @@ const script = readFileSync(resolve(process.cwd(), 'public/sw.js'), 'utf8')
 
 type Handler = (event: Record<string, unknown>) => void
 
-function fakeCaches(existing: string[]) {
+function fakeCaches(existing: string[], entries: string[] = []) {
   const opened: string[] = []
   const precached: string[][] = []
   const deleted: string[] = []
+  const forgotten: string[] = []
   const cache = {
     addAll: async (urls: string[]) => {
       precached.push(urls)
     },
     match: async () => undefined,
     put: async () => undefined,
+    keys: async () => entries.map((url) => ({ url })),
+    delete: async ({ url }: { url: string }) => {
+      forgotten.push(url)
+      return true
+    },
   }
   const api = {
     open: async (name: string) => {
@@ -30,7 +36,7 @@ function fakeCaches(existing: string[]) {
       return true
     },
   }
-  return { api, opened, precached, deleted }
+  return { api, opened, precached, deleted, forgotten }
 }
 
 function loadWorker(
@@ -80,7 +86,16 @@ describe('public/sw.js', () => {
     expect(caches.deleted).toEqual(['blindtest-20261017', 'iozyplay-v1'])
   })
 
-  it("laisse passer l'API commune du site et ne sert que sous son préfixe", () => {
+  it("oublie à l'activation les réponses d'API gardées par les versions d'avant", async () => {
+    const caches = fakeCaches(
+      [],
+      ['http://localhost:8081/test/api/account/me', 'http://localhost:8081/test/assets/a.js']
+    )
+    await fire(loadWorker(caches.api).activate)
+    expect(caches.forgotten).toEqual(['http://localhost:8081/test/api/account/me'])
+  })
+
+  it("laisse passer toute l'API et ne sert que sous son préfixe", () => {
     const handlers = loadWorker(fakeCaches([]).api)
     const handled = (url: string) => {
       let responded = false
@@ -93,7 +108,7 @@ describe('public/sw.js', () => {
     expect(handled('http://localhost:8081/api/auth/me')).toBe(false)
     expect(handled('http://localhost:8081/core/')).toBe(false)
     expect(handled('http://localhost:8081/test/socket.io/?EIO=4')).toBe(false)
-    expect(handled('http://localhost:8081/test/api/health')).toBe(true)
+    expect(handled('http://localhost:8081/test/api/account/me')).toBe(false)
     expect(handled('http://localhost:8081/test/assets/index-abc.js')).toBe(true)
   })
 

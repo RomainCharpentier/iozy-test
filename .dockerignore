@@ -4,4 +4,13 @@ dist
 .github
 coverage
 *.local.md
+# Données d'une installation (comptes, soirées, skins) : jamais dans une image
+data/accounts.json
+data/evenings.json
+data/extract-stats.json
+data/link-checks.json
+data/trash.json
+data/contests.json
+data/profiles.json
+data/skins
 .env

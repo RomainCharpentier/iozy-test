@@ -26,6 +26,7 @@ import {
   findSessionAccount, readSession, listAccounts, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
+import { clientIp, createCounter } from '../config/rateLimit.js';
 import {
   buyPieceFor, checkLook, isBaseAllowed, normalizeProgress, openPackFor, toPublicLook, toPublicProgress,
   unlockProgressOf,
@@ -37,6 +38,9 @@ import { roomRepository } from '../infrastructure/roomRepository.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 10;
+/** Comptes créés par adresse et par heure : une soirée entière derrière la même box */
+const SIGNUP_WINDOW_MS = 60 * 60 * 1000;
+const SIGNUP_MAX = 30;
 const MESSAGES = {
   pseudo: `Pseudo de ${PSEUDO_MIN} à ${PSEUDO_MAX} caractères : lettres, chiffres, espace, point, tiret.`,
   password: `Mot de passe d’au moins ${PASSWORD_MIN} caractères.`,
@@ -89,23 +93,8 @@ export async function isEditorRequest(req) {
  * @param rng      tirage des paquets, `() => [0, 1)` (tests)
  */
 export function createAccountHandlers({ basePath = '', now = Date.now, rng = Math.random } = {}) {
-  const failures = new Map(); // adresse → { count, until }
-
-  function throttled(ip) {
-    const entry = failures.get(ip);
-    if (!entry) return false;
-    if (entry.until <= now()) {
-      failures.delete(ip);
-      return false;
-    }
-    return entry.count >= LOGIN_MAX_FAILURES;
-  }
-
-  function recordFailure(ip) {
-    const entry = failures.get(ip);
-    if (!entry || entry.until <= now()) failures.set(ip, { count: 1, until: now() + LOGIN_WINDOW_MS });
-    else entry.count += 1;
-  }
+  const attempts = createCounter({ windowMs: LOGIN_WINDOW_MS, now });
+  const signups = createCounter({ windowMs: SIGNUP_WINDOW_MS, now });
 
   function cookieOptions(req) {
     const secure = req.secure || req.get('x-forwarded-proto') === 'https';
@@ -139,6 +128,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     const pseudo = normalizePseudo(body.pseudo);
     if (!pseudo) return res.status(400).json({ error: MESSAGES.pseudo, field: 'pseudo' });
     if (!isValidPassword(body.password)) return res.status(400).json({ error: MESSAGES.password, field: 'password' });
+    if (signups.hit(clientIp(req.headers, req.ip)) > SIGNUP_MAX) return res.status(429).json({ error: MESSAGES.throttled });
     try {
       const account = await createAccount({
         pseudo,
@@ -160,8 +150,9 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
   async function login(req, res) {
     const body = readBody(req, res);
     if (!body) return;
-    const ip = req.ip || 'inconnue';
-    if (throttled(ip)) return res.status(429).json({ error: MESSAGES.throttled });
+    const ip = clientIp(req.headers, req.ip);
+    // Compté avant de vérifier : cent essais lancés ensemble ne passent pas tous
+    if (attempts.hit(ip) > LOGIN_MAX_FAILURES) return res.status(429).json({ error: MESSAGES.throttled });
     const pseudo = normalizePseudo(body.pseudo);
     const account = pseudo ? await findAccountByPseudo(pseudo) : null;
     // Même travail et même réponse que le pseudo existe ou non
@@ -169,11 +160,9 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
       typeof body.password === 'string' ? body.password : '',
       account?.passwordHash ?? 'scrypt$AAAAAAAAAAAAAAAAAAAAAA$' + 'A'.repeat(86)
     );
-    if (!account || !ok) {
-      recordFailure(ip);
-      return res.status(401).json({ error: MESSAGES.wrong });
-    }
-    failures.delete(ip);
+    if (!account || !ok) return res.status(401).json({ error: MESSAGES.wrong });
+    // Seul cet essai est oublié : se connecter chez soi ne rend pas d'essais contre les autres
+    attempts.undo(ip);
     // Dit seulement à qui connaît le mot de passe
     if (isBanned(account, now())) return res.status(403).json({ error: banMessage(account.ban) });
     const { token } = await createSession(account.id, now());

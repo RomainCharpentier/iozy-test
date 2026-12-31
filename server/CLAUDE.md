@@ -134,6 +134,19 @@ Places et arrivées (2026-12-05) : `room:settings { maxPlayers, lateJoin }`, ré
 - **Lancement** : `game:start` et `game:restart` refusent avec `TEAMS_UNBALANCED` (« Il faut au moins deux équipes avec des joueurs ») si des équipes sont réglées et que moins de deux ont un joueur (vérifié juste avant le départ, après les lectures asynchrones).
 - Tests : `domain/teams.test.mjs` (calcul pur), `handlers/teams.test.mjs` (salon, refus, partie réelle jusqu'à `game:end` et soirée, dossier temporaire).
 
+## Protection du serveur (2026-12-31)
+
+Petite instance (0,1 CPU, 512 Mo, trafic sortant compté) ouverte à tous. `config/hardening.test.mjs` vérifie tout ceci.
+- **Freins** (`config/rateLimit.js`, en mémoire) par adresse : 1 200 requêtes d'API par minute (`/health` libre), 10 échecs de connexion par quart d'heure (comptés avant de vérifier), 30 inscriptions par heure, 120 sockets par minute, 60 salons par 10 min (`TOO_MANY_ROOMS`). Par socket : au-delà de 200 messages en 10 s ils sont ignorés, à 1 000 la connexion est coupée ; 64 ko par message. Larges exprès : une salle entière partage la même box. Un banc de charge local doit varier `X-Forwarded-For`.
+- `clientIp` : `CF-Connecting-IP` chez Render seulement (`RENDER`), sinon la dernière adresse publique de `X-Forwarded-For`.
+- **Salon « sans limite »** : plein à 50 (`ROOM_PLAYERS_MAX`), chaque état part à tous.
+- `room:state` **diffusé** n'a pas `questions` (`broadcastRoomState`) ; `game:start` et `game:next` les portent, l'état envoyé à un seul joueur aussi.
+- `game:start { questions }` (extraits envoyés par l'hôte) est ignoré en production : réservé aux tests.
+- **Lectures `recent`** (moins d'une minute, sans commande Redis) pour tout ce qui s'affiche ; jamais avant de modifier. `loadQuestions({ recent: true })` rend le **même objet** à toutes les parties : ne jamais le modifier.
+- **CSP** (`config/server.js`) : scripts du site et de YouTube seulement. Un nouveau script externe s'y ajoute.
+- **Pseudo de `IOZYTEST_ADMINS`** : refusé (« déjà pris ») dès qu'un autre compte est admin ; un second admin se nomme dans « Utilisateurs ».
+- **Arrêt** (`SIGTERM`, `index.js`) : requêtes et enregistrements de fin de partie se terminent, puis le serveur sort (25 s au plus). Un appel à Redis expire en 10 s.
+
 ## Pièges
 
 - La plupart des handlers retrouvent le joueur par **socketId** ; après `disconnect` il vaut `null` jusqu'au `room:rejoin` du client.

@@ -19,6 +19,19 @@ function categoriesFromQuery(value) {
   return normalizeCategoryList(value.split(',').slice(0, CATEGORIES_MAX));
 }
 
+/** Réponses déjà calculées pour cette version de la banque (chaque salon les redemande) */
+const computed = new WeakMap(); // banque → Map(clé → réponse)
+const COMPUTED_MAX = 50;
+function once(data, key, compute) {
+  if (!computed.has(data)) computed.set(data, new Map());
+  const known = computed.get(data);
+  if (!known.has(key)) {
+    if (known.size >= COMPUTED_MAX) known.delete(known.keys().next().value);
+    known.set(key, compute());
+  }
+  return known.get(key);
+}
+
 /**
  * GET /api/bank/summary - nombre d'extraits jouables, par thème et par combinaison de
  * thèmes ; les liens morts (A-08) ne comptent pas
@@ -26,7 +39,7 @@ function categoriesFromQuery(value) {
 export async function getBankSummary(req, res) {
   try {
     const [data, dead] = await Promise.all([loadQuestions({ recent: true }), loadDeadKeys()]);
-    res.json(bankSummary(playableQuestions(data, dead)));
+    res.json(once(data, `résumé|${[...dead].join('|')}`, () => bankSummary(playableQuestions(data, dead))));
   } catch (error) {
     console.error('Erreur lors du résumé de la banque:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });
@@ -43,8 +56,11 @@ export async function getBankSuggestions(req, res) {
     return res.status(400).json({ error: 'Paramètre categories requis (thèmes séparés par des virgules)' });
   }
   try {
-    const questions = playableQuestions(await loadQuestions({ recent: true }));
-    res.json({ suggestions: dictionaryFor(questions, categories), artists: artistsFor(questions, categories) });
+    const data = await loadQuestions({ recent: true });
+    res.json(once(data, `mots|${[...categories].sort().join('\u0000')}`, () => {
+      const questions = playableQuestions(data);
+      return { suggestions: dictionaryFor(questions, categories), artists: artistsFor(questions, categories) };
+    }));
   } catch (error) {
     console.error('Erreur lors de la lecture des suggestions:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });

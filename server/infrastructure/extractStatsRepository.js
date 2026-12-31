@@ -14,12 +14,13 @@ export function getExtractStatsFile() {
 
 const withWriteLock = createWriteLock();
 
-export async function loadExtractStats() {
+export async function loadExtractStats({ recent = false } = {}) {
   return readJsonFile(getExtractStatsFile(), {
     empty: () => ({}),
     isValid: data => data !== null && typeof data === 'object' && !Array.isArray(data)
       && Object.values(data).every(stat => stat !== null && typeof stat === 'object'),
     label: 'Fichier des statistiques d’extraits illisible',
+    recent,
   });
 }
 

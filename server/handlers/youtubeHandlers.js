@@ -11,6 +11,7 @@ import {
 
 const BROWSER_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+const YOUTUBE_PLAYLIST_ID = /^[A-Za-z0-9_-]{2,64}$/;
 
 /** Durée, niveau sonore et année de mise en ligne, lus sur la page publique ; null si YouTube la refuse */
 async function readWatchPage(videoId) {
@@ -93,8 +94,8 @@ export async function getPlaylistVideos(req, res) {
   try {
     const { playlistId } = req.params;
 
-    if (!playlistId) {
-      return res.status(400).json({ error: 'ID de playlist requis' });
+    if (typeof playlistId !== 'string' || !YOUTUBE_PLAYLIST_ID.test(playlistId)) {
+      return res.status(400).json({ error: 'Identifiant de playlist invalide' });
     }
 
     // Solution: scraper la page HTML de la playlist (fonctionne côté serveur, pas de CORS)
@@ -105,7 +106,8 @@ export async function getPlaylistVideos(req, res) {
       const response = await fetch(playlistUrl, {
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-        }
+        },
+        signal: AbortSignal.timeout(15000)
       });
 
       if (!response.ok) {

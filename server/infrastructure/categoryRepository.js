@@ -44,8 +44,8 @@ export function withDefaultCategories(categories) {
  * Charge les catégories (fichier absent : celles par défaut, enregistrées). Illisible = erreur,
  * jamais les catégories par défaut : la prochaine écriture effacerait les personnalisées.
  */
-export async function loadCategories() {
-  const categories = await readJsonFile(categoriesFile(), { empty: () => null, isValid: Array.isArray, label: 'Fichier des catégories' });
+export async function loadCategories({ recent = false } = {}) {
+  const categories = await readJsonFile(categoriesFile(), { empty: () => null, isValid: Array.isArray, label: 'Fichier des catégories', recent });
   if (!categories) {
     await saveCategories(DEFAULT_CATEGORIES);
     return DEFAULT_CATEGORIES;

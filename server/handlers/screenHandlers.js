@@ -10,7 +10,7 @@ import { roomRepository } from '../infrastructure/roomRepository.js';
 import { broadcastRoomState, sendError } from './emit.js';
 import { screenRepository } from '../infrastructure/screenRepository.js';
 import { syncPlayerToGame, pauseGame, maybeStartQuestion } from './gameHandlers.js';
-import { withPayload, sendInvalidPayload, isValidRoomCode } from './validation.js';
+import { withPayload, safeTimerCallback, sendInvalidPayload, isValidRoomCode } from './validation.js';
 
 const SCREEN_CODE_RE = /^\d{4}$/;
 const SCREEN_TOKEN_MAX = 128;
@@ -148,7 +148,7 @@ export function setupScreenHandlers(socket, io) {
     maybeStartQuestion(io, roomCode, room);
   }));
 
-  socket.on('disconnect', () => {
+  socket.on('disconnect', safeTimerCallback('disconnect', () => {
     screenRepository.release(socket.id);
     for (const room of roomRepository.getAll()) {
       if (room.screen?.socketId !== socket.id || !room.screen.connected) continue;
@@ -159,5 +159,5 @@ export function setupScreenHandlers(socket, io) {
       if (room.gameState === 'playing' && room.game && pauseGame(io, room.code, room, 'screen-lost')) continue;
       broadcastRoomState(io, room.code, room);
     }
-  });
+  }));
 }

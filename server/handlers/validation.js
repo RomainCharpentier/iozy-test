@@ -19,7 +19,8 @@ export const LIMITS = {
   AVATAR_MAX: 16,
   ANSWER_MAX: 200,
   QUESTIONS_MAX: 500,
-  CATEGORIES_MAX: 100
+  CATEGORIES_MAX: 100,
+  CATEGORY_LENGTH_MAX: 100
 };
 
 const ROOM_CODE_REGEX = /^[A-Za-z0-9_-]+$/;
@@ -116,7 +117,8 @@ export function isValidQuestionList(questions) {
 export function isValidCategories(categories) {
   return categories === undefined
     || categories === null
-    || (Array.isArray(categories) && categories.length <= LIMITS.CATEGORIES_MAX);
+    || (Array.isArray(categories) && categories.length <= LIMITS.CATEGORIES_MAX
+      && categories.every(id => typeof id !== 'string' || id.length <= LIMITS.CATEGORY_LENGTH_MAX));
 }
 
 /**

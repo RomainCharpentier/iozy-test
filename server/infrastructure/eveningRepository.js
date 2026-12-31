@@ -27,11 +27,13 @@ function isEvening(evening) {
     && Array.isArray(evening.participants) && Array.isArray(evening.games);
 }
 
-async function readAll() {
+/** `recent` : pour afficher, jamais avant de modifier (storage.js) */
+async function readAll({ recent = false } = {}) {
   const data = await readJsonFile(getEveningsFile(), {
     empty: () => ({ evenings: [] }),
     isValid: d => d !== null && typeof d === 'object' && Array.isArray(d.evenings) && d.evenings.every(isEvening),
     label: 'Fichier des soirées illisible',
+    recent,
   });
   return data.evenings;
 }
@@ -47,7 +49,7 @@ async function writeAll(evenings) {
 
 /** Les soirées encore conservées */
 export async function loadEvenings() {
-  return fresh(await readAll());
+  return fresh(await readAll({ recent: true }));
 }
 
 export async function findEvening(id) {

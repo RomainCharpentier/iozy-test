@@ -13,6 +13,8 @@ import path from 'path';
 import { DATA_DIR } from './dataFile.js';
 
 const KEY_PREFIX = 'iozytest:';
+/** Redis muet : la file des écritures n'attend pas indéfiniment */
+const TIMEOUT_MS = 10_000;
 /** `readRecent` : au-delà, relire Redis (un autre serveur peut écrire pendant un déploiement) */
 const RECENT_MS = 60_000;
 
@@ -77,6 +79,7 @@ export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(args),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     const body = await response.json().catch(() => ({}));
     if (!response.ok || body.error) {

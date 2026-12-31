@@ -22,7 +22,8 @@ export function createSkinRepository({ dir = dataFilePath('IOZYTEST_SKINS_DIR', 
   const withLock = createWriteLock();
   const revDir = (avatar, outfit, rev) => path.join(dir, avatar, outfit, rev);
 
-  const read = () => readJsonFile(file, { empty, isValid, label: LABEL });
+  /** `recent` : pour afficher, jamais avant de modifier (storage.js) */
+  const read = ({ recent = false } = {}) => readJsonFile(file, { empty, isValid, label: LABEL, recent });
 
   /**
    * Enregistre un skin : ses images dans une nouvelle révision, puis le registre (le même

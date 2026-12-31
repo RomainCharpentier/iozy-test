@@ -46,7 +46,7 @@ async function cacheFirst(request) {
   }
 }
 
-// Stratégie de cache : Network First pour les API calls
+// Stratégie de cache : réseau d'abord, le cache s'il ne répond pas
 async function networkFirst(request) {
   const cache = await caches.open(RUNTIME_CACHE)
 
@@ -92,6 +92,15 @@ self.addEventListener('activate', (event) => {
             return caches.delete(cacheName)
           }
         })
+      )
+    }).then(async () => {
+      // Réponses de l'API gardées par les versions d'avant
+      const runtime = await caches.open(RUNTIME_CACHE)
+      const kept = await runtime.keys()
+      await Promise.all(
+        kept
+          .filter((request) => new URL(request.url).pathname.startsWith(BASE + 'api/'))
+          .map((request) => runtime.delete(request))
       )
     })
   )
@@ -184,6 +193,11 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
+  // L'API ne se garde jamais : hors ligne, un compte déconnecté réapparaîtrait
+  if (url.origin === self.location.origin && url.pathname.startsWith(BASE + 'api/')) {
+    return
+  }
+
   // Laisser passer les requêtes YouTube normales (embed, vidéo, etc.)
   // mais bloquer les publicités via isAdRequest() ci-dessus
 
@@ -212,16 +226,6 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith(BASE + 'src/')
   ) {
     event.respondWith(cacheFirst(request))
-    return
-  }
-
-  // Network First pour les API calls
-  if (
-    url.pathname.startsWith(BASE + 'api/') ||
-    url.pathname.startsWith(BASE + 'questions') ||
-    url.pathname.startsWith(BASE + 'categories')
-  ) {
-    event.respondWith(networkFirst(request))
     return
   }
 

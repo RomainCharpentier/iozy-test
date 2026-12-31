@@ -197,8 +197,15 @@ function withWriteLock(task) {
  */
 export async function loadQuestions({ recent = false } = {}) {
   const file = getQuestionsFile();
-  return parseQuestions(await (recent ? store.readRecent(file) : store.read(file)));
+  if (!recent) return parseQuestions(await store.read(file));
+  const raw = await store.readRecent(file);
+  if (raw === null) return {};
+  if (!lastPlayed?.raw.equals(raw)) lastPlayed = { raw, data: parseQuestions(raw) };
+  return lastPlayed.data;
 }
+
+/** La banque lue pour jouer : analysée une fois par version (près d'1 Mo), jamais modifiée */
+let lastPlayed = null;
 
 function parseQuestions(raw) {
   // Fichier absent : structure vide

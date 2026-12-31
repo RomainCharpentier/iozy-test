@@ -203,7 +203,7 @@ function resolveQuestionPool(questions, categories, timeLimit, rules) {
  */
 function resolveDifficultyRanks(difficulty) {
   if (difficulty !== 'easy' && difficulty !== 'expert') return null;
-  return loadExtractStats().then(
+  return loadExtractStats({ recent: true }).then(
     stats => difficultyRanks(stats, difficulty),
     error => {
       console.error('[game:start] Statistiques d’extraits illisibles : tirage habituel', error);
@@ -573,7 +573,9 @@ export function resumeGame(io, roomCode, room) {
 }
 
 export function setupGameHandlers(socket, io) {
-  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions, defaultTimeLimit, questionCount, categories, rules, difficulty }) => {
+  socket.on('game:start', withPayload(socket, 'game:start', async ({ roomCode, questions: sent, defaultTimeLimit, questionCount, categories, rules, difficulty }) => {
+    // En ligne, seule la banque du serveur : un hôte ferait sinon ouvrir n'importe quelle adresse aux autres
+    const questions = process.env.NODE_ENV === 'production' ? null : sent;
     if (!isValidRoomCode(roomCode) || (questions != null && !isValidQuestionList(questions)) || !isValidCategories(categories) || (rules != null && normalizeRules(rules) === null) || (difficulty !== undefined && !isValidDifficulty(difficulty))) {
       sendInvalidPayload(socket);
       return;

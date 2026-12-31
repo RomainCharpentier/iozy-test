@@ -7,10 +7,12 @@
 import { randomUUID } from 'node:crypto';
 import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
 import { dataFilePath } from './dataFile.js';
-import { SESSION_DAYS, isBanned, newSessionToken, pseudoKeyOf, sessionTokenHash } from '../domain/account.js';
+import { SESSION_DAYS, adminPseudoKeys, isAdmin, isBanned, newSessionToken, pseudoKeyOf, sessionTokenHash } from '../domain/account.js';
 import { applyGame } from '../domain/progress.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+/** Appareils connectés en même temps à un compte */
+const SESSIONS_MAX = 20;
 
 export function getAccountsFile() {
   return dataFilePath('ACCOUNTS_FILE', 'accounts.json');
@@ -24,6 +26,16 @@ export class PseudoTakenError extends Error {
 }
 
 const withWriteLock = createWriteLock();
+
+/**
+ * Le pseudo est à un autre, ou c'est celui d'un admin d'office (`IOZYTEST_ADMINS`) alors qu'il y a
+ * déjà un admin : libéré par un changement de nom, il ferait un admin du premier qui le prend.
+ */
+function isPseudoTaken(accounts, pseudoKey, id) {
+  const others = accounts.filter(a => a.id !== id);
+  return others.some(a => a.pseudoKey === pseudoKey)
+    || (adminPseudoKeys().includes(pseudoKey) && others.some(a => isAdmin(a)));
+}
 
 function isData(d) {
   return d !== null && typeof d === 'object' && Array.isArray(d.accounts) && Array.isArray(d.sessions);
@@ -50,8 +62,9 @@ export async function findAccountByPseudo(pseudo) {
   return (await readAll()).accounts.find(a => a.pseudoKey === key) ?? null;
 }
 
+/** Pour afficher une carte de joueur (lecture récente) */
 export async function findAccountById(id) {
-  return (await readAll()).accounts.find(a => a.id === id) ?? null;
+  return (await readAll({ recent: true })).accounts.find(a => a.id === id) ?? null;
 }
 
 /** Crée un compte ; PseudoTakenError si le pseudo (à la casse et aux accents près) existe */
@@ -59,7 +72,7 @@ export function createAccount({ pseudo, passwordHash, avatar }, now = Date.now()
   return withWriteLock(async () => {
     const data = await readAll();
     const pseudoKey = pseudoKeyOf(pseudo);
-    if (data.accounts.some(a => a.pseudoKey === pseudoKey)) throw new PseudoTakenError();
+    if (isPseudoTaken(data.accounts, pseudoKey)) throw new PseudoTakenError();
     const at = new Date(now).toISOString();
     const account = { id: randomUUID(), pseudo, pseudoKey, passwordHash, avatar, createdAt: at, updatedAt: at };
     await writeAll({ ...data, accounts: [...data.accounts, account] }, now);
@@ -86,7 +99,7 @@ export function updateAccount(id, { pseudo, avatar, look, role, passwordHash, fr
     const next = { ...data.accounts[index], updatedAt: new Date(now).toISOString() };
     if (pseudo !== undefined) {
       const pseudoKey = pseudoKeyOf(pseudo);
-      if (data.accounts.some(a => a.id !== id && a.pseudoKey === pseudoKey)) throw new PseudoTakenError();
+      if (pseudoKey !== next.pseudoKey && isPseudoTaken(data.accounts, pseudoKey, id)) throw new PseudoTakenError();
       next.pseudo = pseudo;
       next.pseudoKey = pseudoKey;
     }
@@ -151,7 +164,10 @@ export function createSession(accountId, now = Date.now()) {
     const data = await readAll();
     const token = newSessionToken();
     const expiresAt = now + SESSION_DAYS * DAY_MS;
-    await writeAll({ ...data, sessions: [...data.sessions, { tokenHash: sessionTokenHash(token), accountId, expiresAt }] }, now);
+    // Les plus anciennes sessions d'un compte cèdent la place
+    const extra = data.sessions.filter(s => s.accountId === accountId).slice(0, 1 - SESSIONS_MAX);
+    const kept = data.sessions.filter(s => !extra.includes(s));
+    await writeAll({ ...data, sessions: [...kept, { tokenHash: sessionTokenHash(token), accountId, expiresAt }] }, now);
     return { token, expiresAt };
   });
 }
@@ -196,6 +212,7 @@ export function deleteSession(token, now = Date.now()) {
   return withWriteLock(async () => {
     const data = await readAll();
     const tokenHash = sessionTokenHash(token);
+    if (!data.sessions.some(s => s.tokenHash === tokenHash)) return;
     await writeAll({ ...data, sessions: data.sessions.filter(s => s.tokenHash !== tokenHash) }, now);
   });
 }

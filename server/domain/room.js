@@ -486,6 +486,9 @@ export function isValidMaxPlayers(value) {
   return value === null || MAX_PLAYER_CHOICES.includes(value);
 }
 
+/** Même « sans limite » : au-delà, chaque message du salon coûte trop cher au serveur */
+export const ROOM_PLAYERS_MAX = 50;
+
 /** Le plafond du salon : celui de l'hôte, sinon 12 en public, sinon aucun */
 export function maxPlayersOf(room) {
   if (!room) return null;
@@ -495,8 +498,7 @@ export function maxPlayersOf(room) {
 
 /** Plus de place pour un nouveau joueur */
 export function isRoomFull(room) {
-  const max = maxPlayersOf(room);
-  return max !== null && room.players.length >= max;
+  return room.players.length >= (maxPlayersOf(room) ?? ROOM_PLAYERS_MAX);
 }
 
 /**

@@ -11,6 +11,10 @@ import { setupScreenHandlers } from './handlers/screenHandlers.js';
 import { startLinkChecks } from './infrastructure/linkCheckRunner.js';
 import { loadVersion } from './config/version.js';
 import { syncShippedQuestions } from './infrastructure/questionRepository.js';
+import { flushMemoryWrites } from './handlers/eveningRecorder.js';
+
+// Une promesse oubliée ne doit pas couper toutes les parties en cours
+process.on('unhandledRejection', error => console.error('[serveur] Promesse rejetée', error));
 
 /** '' pour la racine ; sinon un seul `/` devant, aucun derrière : `test`, `/test/` et `/test` valent `/test`. */
 function normaliserPrefixe(valeur) {
@@ -55,3 +59,14 @@ httpServer.listen(PORT, () => {
 
 // Contrôle des liens YouTube (A-08) : LINK_CHECK_INTERVAL_HOURS (24 ; 0 = coupé)
 startLinkChecks();
+
+// Mise en ligne ou redémarrage : l'hébergeur prévient, puis tue 30 s après. Les requêtes en cours
+// finissent, et les parties qui viennent de se terminer s'enregistrent.
+async function stop() {
+    setTimeout(() => process.exit(1), 25_000).unref();
+    await io.close();
+    await flushMemoryWrites();
+    process.exit(0);
+}
+process.once('SIGTERM', stop);
+process.once('SIGINT', stop);

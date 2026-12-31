@@ -30,6 +30,7 @@ import {
   normalizeRoomCodeInput
 } from '../domain/room.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
+import { createCounter } from '../config/rateLimit.js';
 import { broadcastRoomState, sendError } from './emit.js';
 import { maybeStartQuestion, maybeEndGuessPhase, syncPlayerToGame } from './gameHandlers.js';
 import { releaseScreenOfClosedRoom } from './screenHandlers.js';
@@ -160,6 +161,10 @@ function putOut(io, room, player, message) {
   io.sockets.sockets.get(player.socketId)?.leave(room.code);
 }
 
+// Salons ouverts par adresse (chaque partie en solo en est un) ; sans adresse, un test
+const ROOMS_MAX = 60;
+const openedRooms = createCounter({ windowMs: 10 * 60_000 });
+
 const BANNED_MESSAGE = 'Ce compte est banni.';
 
 // Les identités des connexions ouvertes : un compte banni n'attend pas la suivante
@@ -285,6 +290,12 @@ export function setupRoomHandlers(socket, io) {
     const finalPlayerName = normalizePlayerName(playerName, 'Hôte');
     if (!isValidPlayerId(playerId) || finalPlayerName === null || !isValidCategories(categories) || !isOptionalDeviceSecret(deviceSecret)) {
       sendInvalidPayload(socket);
+      return;
+    }
+
+    const ip = socket.data?.ip;
+    if (ip && openedRooms.hit(ip) > ROOMS_MAX) {
+      sendError(socket, 'TOO_MANY_ROOMS', 'Trop de salons ouverts d’ici. Réessaie dans quelques minutes.');
       return;
     }
 
@@ -653,7 +664,7 @@ export function setupRoomHandlers(socket, io) {
   }));
 
   // Gestion améliorée des déconnexions
-  socket.on('disconnect', (reason) => {
+  socket.on('disconnect', safeTimerCallback('disconnect', () => {
     openIdentities.delete(identity);
     // Trouver toutes les rooms où ce socket est présent
     const allRooms = roomRepository.getAll();
@@ -677,6 +688,6 @@ export function setupRoomHandlers(socket, io) {
       maybeStartQuestion(io, roomCode, room);
       maybeEndGuessPhase(io, roomCode, room);
     });
-  });
+  }));
 }
 
