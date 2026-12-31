@@ -89,6 +89,12 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     [enter]
   )
 
+  // Stable : la fin de partie relit le compte dans un effet, qui se relancerait sinon sans fin
+  const refresh = useCallback(async () => {
+    const lookup = await accountService.lookupAccount()
+    if (lookup.status === 'account') enter(lookup.account)
+  }, [enter])
+
   const value = useMemo<AccountContextValue>(
     () => ({
       account: account ?? null,
@@ -102,12 +108,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         setAccount(null)
       },
       update: async (change) => enter(await accountService.updateAccount(change)),
-      refresh: async () => {
-        const lookup = await accountService.lookupAccount()
-        if (lookup.status === 'account') enter(lookup.account)
-      },
+      refresh,
     }),
-    [account, enter, signIn]
+    [account, enter, signIn, refresh]
   )
 
   if (account === undefined) return null
