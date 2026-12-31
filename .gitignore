@@ -48,6 +48,9 @@ data/extract-stats.json
 data/accounts.json
 # Skins de l’atelier (/atelier-skins) : images et registre propres à chaque installation
 data/skins/
+# Sauvegardes des données en ligne (tools/backup.mjs) : elles vivent hors du dépôt, ceci au cas où
+iozytest-sauvegarde-*
+upstash.env
 
 # Cache de session du détecteur Impeccable (chemins locaux)
 .impeccable/hook.cache.json

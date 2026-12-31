@@ -17,3 +17,34 @@ Refaite le 2026-12-22 : la revue d'octobre 2026 était presque entièrement corr
 ## Doublons et restes
 
 - `data/profiles.json` n'est plus lu par rien (routes `/api/profile*` retirées le 2026-12-22).
+
+## Sauvegarde
+
+Les données en ligne (comptes, soirées, statistiques, skins, banque modifiée) ne vivent que dans Upstash. `tools/backup.mjs` en fait une copie datée dans `~/IozyTest-sauvegardes`, hors du dépôt : elle porte des empreintes de mots de passe et de sessions, ne jamais la partager ni la mettre dans git.
+
+**Une fois** : créer `~/IozyTest-sauvegardes/upstash.env` avec les deux variables de Render, `UPSTASH_REDIS_REST_URL=…` et `UPSTASH_REDIS_REST_TOKEN=…`. Ni dans le `.env` du dépôt, ni dans les variables de Windows : le serveur de développement écrirait dans la vraie base.
+
+**Sauvegarder**, depuis la racine du dépôt (une lecture par clé, sans aucune écriture en ligne) :
+
+```powershell
+node tools/backup.mjs
+```
+
+**Restaurer** : suspendre d'abord le service dans Render, sinon il peut réécrire par-dessus, puis le relancer après.
+
+```powershell
+node tools/backup.mjs restore "$HOME\IozyTest-sauvegardes\iozytest-sauvegarde-….json"
+```
+
+La commande liste les clés à écrire et à effacer, attend le mot `RESTAURER`, sauvegarde l'état qu'elle écrase, puis remet exactement les clés de la copie. Si elle s'arrête en route, la relancer.
+
+**Tous les jours à midi** (tâche planifiée Windows, rattrapée si le PC était éteint), à lancer une fois depuis la racine du dépôt :
+
+```powershell
+Register-ScheduledTask -TaskName 'IozyTest sauvegarde' `
+  -Trigger (New-ScheduledTaskTrigger -Daily -At 12:00) `
+  -Action (New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c node tools\backup.mjs || pause' -WorkingDirectory (Get-Location).Path) `
+  -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries)
+```
+
+Une fenêtre passe un instant ; si la sauvegarde échoue, elle reste ouverte avec l'erreur. Les vieilles copies ne s'effacent pas seules.

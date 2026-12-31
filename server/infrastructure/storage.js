@@ -85,6 +85,18 @@ export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA
     return body.result;
   }
 
+  /** Les clés qui répondent à ce motif */
+  async function scan(pattern) {
+    const keys = [];
+    let cursor = '0';
+    do {
+      const [next, found] = await command('SCAN', cursor, 'MATCH', pattern, 'COUNT', 200);
+      keys.push(...found);
+      cursor = String(next);
+    } while (cursor !== '0');
+    return keys;
+  }
+
   /** Ce qui a été écrit dans Redis, sans repli sur le jeu de données livré */
   async function readSaved(file) {
     const value = await command('GET', keyOf(file, dataDir));
@@ -99,6 +111,9 @@ export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA
   }
 
   return {
+    /** Pour la sauvegarde (tools/backup.mjs) : les valeurs brutes, telles que Redis les garde */
+    command,
+    keys: () => scan(`${KEY_PREFIX}*`),
     readSaved,
     readShipped: readDisk,
     read,
@@ -133,14 +148,8 @@ export function createRedisStore({ url, token, fetchImpl = fetch, dataDir = DATA
     async remove(target) {
       const key = keyOf(target, dataDir);
       recent.clear();
-      const keys = [key];
-      let cursor = '0';
-      do {
-        const [next, found] = await command('SCAN', cursor, 'MATCH', `${key.replace(/[*?[\]\\]/g, '\\$&')}/*`, 'COUNT', 200);
-        keys.push(...found);
-        cursor = String(next);
-      } while (cursor !== '0');
-      await command('DEL', ...keys);
+      const keys = await scan(`${key.replace(/[*?[\]\\]/g, '\\$&')}/*`);
+      await command('DEL', key, ...keys);
     },
   };
 }
