@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import QuestionFieldsEditor from '@/components/editor/QuestionFieldsEditor'
@@ -28,19 +29,25 @@ describe('QuestionFieldsEditor', () => {
 
   it('suggère les valeurs connues avec leur nombre de questions', () => {
     const onChange = vi.fn()
-    render(
-      <QuestionFieldsEditor
-        kind="song"
-        fields={{ artist: 'Lui' }}
-        onChange={onChange}
-        known={{ artist: [{ value: 'Luis Fonsi', count: 3 }] }}
-      />
-    )
+    function Form() {
+      const [fields, setFields] = useState<Record<string, string>>({})
+      onChange.mockImplementation(setFields)
+      return (
+        <QuestionFieldsEditor
+          kind="song"
+          fields={fields}
+          onChange={onChange}
+          known={{ artist: [{ value: 'Luis Fonsi', count: 3 }] }}
+        />
+      )
+    }
+    render(<Form />)
     const input = screen.getByLabelText('Artiste')
     fireEvent.focus(input)
+    fireEvent.change(input, { target: { value: 'lui' } })
     const option = screen.getByRole('option', { name: /Luis Fonsi/ })
     expect(option.textContent).toContain('3 questions')
     fireEvent.mouseDown(option)
-    expect(onChange).toHaveBeenCalledWith({ artist: 'Luis Fonsi' })
+    expect(onChange).toHaveBeenLastCalledWith({ artist: 'Luis Fonsi' })
   })
 })

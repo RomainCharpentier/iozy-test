@@ -5,6 +5,7 @@
 import type { AnswerSuggestion } from '@/services/suggestionService'
 import {
   FIELD_DEFS,
+  artistNames,
   PUBLIC_FIELD_KEYS,
   cleanFields,
   composeHint,
@@ -86,7 +87,11 @@ export function fieldDefsFor(ids: Category[], kind: FieldKind): FieldDef[] {
 
 /** Ce qui se lit sous la réponse : le morceau et l'artiste, sinon l'indice */
 export const subtitleOf = (extract: { fields?: Record<string, string>; hint?: string }) =>
-  [extract.fields?.song, extract.fields?.artist].filter(Boolean).join(' · ') || extract.hint || ''
+  [extract.fields?.song, artistNames(extract.fields?.artist ?? '').join(' × ')]
+    .filter(Boolean)
+    .join(' · ') ||
+  extract.hint ||
+  ''
 
 /** Il manque l'indice, l'époque, ou l'artiste / le morceau des thèmes qui en ont un */
 export function isIncomplete(question: Question, infos: CategoryInfo[]): boolean {

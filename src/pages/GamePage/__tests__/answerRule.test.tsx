@@ -1147,7 +1147,7 @@ describe('Jeu « Artistes »', () => {
     expect(fieldsSent().at(-1)).toEqual({ artist: 'Lady Gaga' })
   })
 
-  it('un duo : le champ dit « 2 artistes » et propose aussi le second ; un seul vaut un demi-point', () => {
+  it('un duo : une case par artiste, envoyées ensemble ; un seul de juste vaut un demi-point', () => {
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
       wrapper: MemoryRouter,
     })
@@ -1163,16 +1163,21 @@ describe('Jeu « Artistes »', () => {
     })
     advance(150)
 
-    const field = screen.getByRole('combobox', { name: '2 artistes' }) as HTMLInputElement
-    fireEvent.change(field, { target: { value: 'Lady Gaga, brun' } })
+    const box = (n: number) =>
+      screen.getByRole('combobox', { name: `Artiste ${n}` }) as HTMLInputElement
+    fireEvent.change(box(1), { target: { value: 'brun' } })
     expect(screen.getAllByRole('option').map((o) => o.getAttribute('aria-label'))).toEqual([
       'Bruno Mars',
     ])
-    fireEvent.keyDown(field, { key: 'Enter' })
-    expect(field.value).toBe('Lady Gaga × Bruno Mars')
-    fireEvent.change(field, { target: { value: 'Lady Gaga et brun' } })
-    expect(screen.getAllByRole('option')).toHaveLength(1)
-    fireEvent.change(field, { target: { value: 'Lady Gaga' } })
+    fireEvent.keyDown(box(1), { key: 'Enter' })
+    fireEvent.keyDown(box(1), { key: 'Enter' })
+    expect(box(1).value).toBe('Bruno Mars')
+    expect(fieldsSent().at(-1)).toEqual({ artist: 'Bruno Mars' })
+    // Le nom envoyé, on passe à l'autre artiste
+    expect(document.activeElement).toBe(box(2))
+    fireEvent.change(box(2), { target: { value: 'Adele' } })
+    advance(AUTO_SEND_DELAY_MS)
+    expect(fieldsSent().at(-1)).toEqual({ artist: 'Bruno Mars × Adele' })
 
     advance(DURATION_MS)
     server('game:answers-validated', {
@@ -1188,5 +1193,7 @@ describe('Jeu « Artistes »', () => {
     server('game:reveal', { questionIndex: 0, correctAnswer: 'Naruto' })
     expect(screen.getByTestId('reveal-rows').textContent).toContain('+0,5')
     expect(screen.getByTestId('reveal-total').textContent).toBe('+0,5 point')
+    expect(box(1).className).toContain('inputCorrect')
+    expect(box(2).className).toContain('inputIncorrect')
   })
 })

@@ -121,6 +121,16 @@ export function composeHint(fields: Record<string, string>, defs: FieldDef[]): s
     .join(' · ')
 }
 
+// Comme `server/domain/questionFields.js`, qui a le dernier mot à l'enregistrement
+const BETWEEN_ARTISTS = /\s*,(?!\s*and\b|\d)\s*|\s+(?:×|x(?!\s+(?:×|feat|ft))|[Ff](?:ea)?t\.?)\s+/
+
+/** « Lady Gaga × Bruno Mars », « X feat. Y » : les artistes d'un morceau, un par un */
+export const artistNames = (artist: string): string[] =>
+  artist
+    .split(BETWEEN_ARTISTS)
+    .map((name) => name.trim())
+    .filter(Boolean)
+
 /** Les champs de la question à deviner en partie : { clé, libellé } dans l'ordre de `guess` */
 export function guessFieldsOf(
   question: Pick<Question, 'guess' | 'artists'>

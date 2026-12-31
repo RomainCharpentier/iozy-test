@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { ArrowLeft, Check, CircleX, Clock, Library, Send, X } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
+import ArtistInput from '@/components/editor/ArtistInput'
 import ExtractPreview from '@/components/editor/ExtractPreview'
 import { ThemeChips } from '@/components/editor/ExtractForm'
 import { emptyDraft, videoIdOf } from '@/components/editor/extractDraft'
@@ -169,12 +170,11 @@ function Propose() {
           {isSong && (
             <Field label="Artiste">
               {(field) => (
-                <input
-                  {...field}
-                  type="text"
-                  maxLength={120}
+                <ArtistInput
+                  id={field.id}
+                  label="Artiste"
                   value={form.artist}
-                  onChange={(e) => change({ artist: e.target.value })}
+                  onChange={(artist) => change({ artist })}
                 />
               )}
             </Field>

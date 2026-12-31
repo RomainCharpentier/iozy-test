@@ -145,9 +145,16 @@ html .input {
   gap: 0.35rem;
   padding: 0.35rem 0.5rem;
 
-  /* `input[type]` : les champs de base de l'app ont un cadre */
-  > input[type='text'] {
+  /* Le champ des artistes a sa liste de suggestions */
+  > div {
     flex: 1;
+    min-width: 5rem;
+  }
+
+  /* `input[type]` : les champs de base de l'app ont un cadre */
+  input[type='text'] {
+    flex: 1;
+    width: 100%;
     min-width: 5rem;
     height: 2.25rem;
     min-height: 0;
@@ -192,6 +199,23 @@ html .input {
     &:hover {
       color: var(--iozy-text);
     }
+  }
+
+  &:has(.aliasName) {
+    padding-left: 0;
+  }
+
+  .aliasName {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 2.25rem;
+    padding: 0 0 0 0.75rem;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: text;
   }
 }
 

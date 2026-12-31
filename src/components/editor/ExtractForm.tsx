@@ -3,9 +3,8 @@ import { toast } from 'sonner'
 import { RotateCcw } from 'lucide-react'
 import styles from '@/components/editor/Editor.module.scss'
 import AliasInput from '@/components/editor/AliasInput'
-import QuestionFieldsEditor, {
-  type KnownFieldValues,
-} from '@/components/editor/QuestionFieldsEditor'
+import type { KnownFieldValues } from '@/components/editor/FieldInput'
+import QuestionFieldsEditor from '@/components/editor/QuestionFieldsEditor'
 import {
   EPOCHS,
   categoriesOf,
@@ -17,6 +16,7 @@ import {
   stylesOf,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
+import { artistNames } from '@/lib/questionFields'
 import { extractGain } from '@/hooks/useMediaVolume'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 import { canMeasureLoudness, measureLoudness } from '@/lib/media/measureLoudness'
@@ -44,7 +44,9 @@ function knownValuesOf(bank: Question[]): KnownFieldValues {
   for (const q of bank) {
     for (const [key, value] of Object.entries(q.fields ?? {})) {
       const map = (counts[key] ??= new Map())
-      map.set(value, (map.get(value) ?? 0) + 1)
+      for (const one of key === 'artist' ? artistNames(value) : [value]) {
+        map.set(one, (map.get(one) ?? 0) + 1)
+      }
     }
   }
   return Object.fromEntries(

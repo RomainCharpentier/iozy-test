@@ -1,9 +1,11 @@
 import styles from '@/pages/GamePage/question/AnswerInput.module.scss'
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { useAnswerAutoSend } from '@/pages/GamePage/question/useAnswerAutoSend'
 import SuggestionList, { useSuggestionList } from '@/pages/GamePage/question/SuggestionList'
 import AttemptsBadge from '@/pages/GamePage/question/AttemptsBadge'
 import { normalizeAnswer } from '@/utils/answerNormalization'
+import type { FieldVerdict } from '@/types'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
 interface ExtraAnswerFieldProps {
@@ -11,8 +13,8 @@ interface ExtraAnswerFieldProps {
   label: string
   /** Ce que la frappe propose (les artistes des thèmes joués) */
   suggestionPool: string[]
-  /** Plusieurs artistes à trouver : la frappe propose aussi le suivant */
-  several?: boolean
+  /** Combien de cases : une par artiste d'un duo */
+  count?: number
   /** Valeur rendue par le serveur après un rechargement en devinette */
   restored?: string
   /** Phase de devinette en cours : en dehors, le champ est figé et plus rien n'est envoyé */
@@ -23,8 +25,9 @@ interface ExtraAnswerFieldProps {
   send: (key: string, value: string) => void
   /** Donne à la carte de quoi envoyer la saisie en attente avant un vote « Passer » */
   registerFlush: (key: string, flush: (() => void) | null) => void
-  /** Au reveal : la réponse a-t-elle été jugée juste (undefined : pas de réponse) */
-  isCorrect?: boolean
+  /** Au reveal : ce que le serveur en dit (0.5 : un artiste sur les deux), et la bonne réponse */
+  verdict?: FieldVerdict
+  correct?: string
   /** Accusé du serveur en attente (voir QuestionCard) */
   ackPending?: boolean
   /** Règle « rapidité » (A-01) : Entrée envoie un essai jugé, plus d'envoi automatique */
@@ -38,39 +41,79 @@ interface ExtraAnswerFieldProps {
   }
 }
 
-/** « Lady Gaga, bru » : ce qui est déjà écrit, et le nom qu'on cherche. « Simon & gar » est un seul nom */
-function splitNames(value: string, artists: string[]): [string, string] {
-  const sure = value.match(/^(.*\S)\s*(?:,|×|\s(?:feat|ft)\.?\s)\s*(.*)$/i)
-  if (sure) return [sure[1], sure[2]]
-  const maybe = value.match(/^(.*\S)\s+(?:&|et|x)\s+(.*)$/i)
-  const name = maybe && normalizeAnswer(maybe[1])
-  return maybe && artists.some((artist) => normalizeAnswer(artist) === name)
-    ? [maybe[1], maybe[2]]
-    : ['', value]
+/** Une case : son texte, ses suggestions. Un duo en a une par artiste */
+function FieldBox({
+  label,
+  value,
+  pool,
+  locked,
+  className,
+  inputClassName,
+  placeholder,
+  onChange,
+  onSubmit,
+  children,
+}: {
+  label: string
+  value: string
+  pool: string[]
+  locked: boolean
+  className: string
+  inputClassName: string
+  placeholder: string
+  onChange: (value: string) => void
+  onSubmit: (value?: string) => void
+  children: ReactNode
+}) {
+  const list = useSuggestionList({ value, pool, disabled: locked, onChange, onSubmit })
+  return (
+    <div className={`${styles.inputWrapper} ${styles.inputWrapperExtra} ${className}`}>
+      <span className={styles.fieldLabel}>{label}</span>
+      <input
+        type="text"
+        className={`${styles.input} ${styles.inputLabelled} ${inputClassName}`}
+        value={value}
+        maxLength={200}
+        placeholder={placeholder}
+        aria-label={label}
+        {...list.inputProps}
+        readOnly={locked}
+        aria-disabled={locked || undefined}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {children}
+      <SuggestionList list={list} />
+    </div>
+  )
 }
+
+const SEPARATOR = ' × '
 
 /**
  * Un champ supplémentaire de la barre de réponse (artiste, chanson…) : mêmes règles que le
  * champ principal (envoi automatique, modifiable jusqu'au reveal, aucun retour avant le
- * reveal), avec son propre envoi. Une question à deviner = un composant, remonté à chaque
+ * reveal), avec son propre envoi. Les artistes d'un duo ont chacun leur case, dans n'importe
+ * quel ordre, et partent ensemble. Une question à deviner = un composant, remonté à chaque
  * question avec la carte.
  */
 export default function ExtraAnswerField({
   fieldKey,
   label,
   suggestionPool,
+  count = 1,
   restored,
   active,
   isReveal,
   delayMs,
   send,
   registerFlush,
-  several = false,
-  isCorrect,
+  verdict,
+  correct,
   ackPending = false,
   guess,
 }: ExtraAnswerFieldProps) {
-  const [value, setValue] = useState('')
+  const [values, setValues] = useState<string[]>(() => Array(count).fill(''))
+  const rootRef = useRef<HTMLDivElement>(null)
   const autoSend = useAnswerAutoSend({
     active: active && !guess,
     delayMs,
@@ -80,9 +123,10 @@ export default function ExtraAnswerField({
   const { submit } = autoSend
   useEffect(() => {
     if (!restored) return
-    setValue(restored)
+    const names = count > 1 ? restored.split(SEPARATOR) : [restored]
+    setValues(Array.from({ length: count }, (_, i) => names[i] ?? ''))
     submit(restored)
-  }, [restored, submit])
+  }, [restored, submit, count])
 
   const flushRef = useRef(autoSend.flush)
   flushRef.current = autoSend.flush
@@ -91,38 +135,45 @@ export default function ExtraAnswerField({
     return () => registerFlush(fieldKey, null)
   }, [fieldKey, registerFlush])
 
-  const trimmed = value.trim()
-  const status =
-    trimmed === ''
-      ? 'empty'
-      : autoSend.hasPending || autoSend.lastSent !== trimmed || ackPending
-        ? 'pending'
-        : 'saved'
-  const hasAnswer = trimmed.length > 0
-  const result =
-    !isReveal || !hasAnswer ? '' : isCorrect ? styles.inputCorrect : styles.inputIncorrect
+  const join = (all: string[]) =>
+    count > 1
+      ? all
+          .map((value) => value.trim())
+          .filter(Boolean)
+          .join(SEPARATOR)
+      : all[0]
+  const answer = join(values).trim()
+  const saved = !autoSend.hasPending && autoSend.lastSent === answer && !ackPending
   // Règle « rapidité » : figé une fois trouvé ou sans essai
   const locked = isReveal || (!!guess && (guess.target.found || guess.target.attemptsLeft <= 0))
 
-  const change = (next: string) => {
+  const withValue = (index: number, value: string) =>
+    values.map((v, i) => (i === index ? value : v))
+  const change = (index: number, value: string) => {
     if (locked) return
-    setValue(next)
-    guess?.onDraft?.(fieldKey, next)
-    if (!guess) autoSend.update(next)
+    const next = withValue(index, value)
+    setValues(next)
+    guess?.onDraft?.(fieldKey, join(next))
+    if (!guess) autoSend.update(join(next))
   }
-  const [first, typed] = several ? splitNames(value, suggestionPool) : ['', value]
-  const withFirst = (name: string) => (first ? `${first} × ${name}` : name)
-  const list = useSuggestionList({
-    value: typed,
-    pool: suggestionPool,
-    disabled: locked,
-    onChange: (name) => change(withFirst(name)),
-    onSubmit: (picked) => {
-      const answer = picked === undefined ? value : withFirst(picked)
-      if (guess) guess.submit(fieldKey, answer)
-      else autoSend.submit(answer)
-    },
-  })
+  const submitBox = (index: number, picked = values[index]) => {
+    const next = join(withValue(index, picked))
+    if (guess) guess.submit(fieldKey, next)
+    else autoSend.submit(next)
+    // Entrée passe à l'artiste qui manque
+    const empty = values.findIndex((value, i) => i !== index && !value.trim())
+    if (empty >= 0) rootRef.current?.querySelectorAll('input')[empty]?.focus()
+  }
+
+  /** Un seul de juste : c'est le seul écrit, ou celui qui est mot pour mot dans la réponse */
+  const resultOf = (value: string) => {
+    if (!isReveal || !value.trim()) return ''
+    if (verdict !== 0.5) return verdict ? styles.inputCorrect : styles.inputIncorrect
+    const names = (correct ?? '').split(SEPARATOR).map(normalizeAnswer)
+    const right = (text: string) => names.includes(normalizeAnswer(text))
+    if (values.filter((v) => v.trim()).length === 1 || right(value)) return styles.inputCorrect
+    return values.some(right) ? styles.inputIncorrect : ''
+  }
 
   const [shaking, setShaking] = useState(false)
   const shakeKey = guess?.shakeKey
@@ -134,36 +185,38 @@ export default function ExtraAnswerField({
   }, [shakeKey])
 
   return (
-    <div className={`${styles.inputWrapper} ${styles.inputWrapperExtra}`}>
-      <span className={styles.fieldLabel}>{label}</span>
-      <input
-        type="text"
-        className={`${styles.input} ${styles.inputLabelled} ${locked ? styles.inputDisabled : ''} ${result} ${!isReveal && !guess && status !== 'empty' ? styles.inputWithStatus : ''} ${!isReveal && guess ? styles.inputWithAttempts : ''} ${!isReveal && guess?.target.found ? styles.inputFound : ''} ${shaking ? styles.inputShake : ''}`}
-        value={value}
-        maxLength={200}
-        placeholder={isReveal ? 'Pas de réponse' : label}
-        aria-label={label}
-        {...list.inputProps}
-        readOnly={locked}
-        aria-disabled={locked || undefined}
-        onChange={(e) => change(e.target.value)}
-      />
-      {!isReveal && guess && <AttemptsBadge target={guess.target} pending={guess.pending} />}
-      {!isReveal && !guess && status === 'saved' && (
-        <span className={styles.checkIcon} aria-hidden="true" title="Réponse enregistrée">
-          ✓
-        </span>
-      )}
-      {!isReveal && !guess && status === 'pending' && (
-        <span
-          className={`${styles.checkIcon} ${styles.checkIconPending}`}
-          aria-hidden="true"
-          title="Enregistrement de la réponse…"
-        >
-          …
-        </span>
-      )}
-      <SuggestionList list={list} />
+    <div className={styles.extra} ref={rootRef}>
+      {values.map((value, index) => {
+        const name = count > 1 ? `${label} ${index + 1}` : label
+        const written = value.trim() !== ''
+        return (
+          <FieldBox
+            key={index}
+            label={name}
+            value={value}
+            pool={suggestionPool}
+            locked={locked}
+            className={count > 1 ? styles.inputWrapperHalf : ''}
+            inputClassName={`${locked ? styles.inputDisabled : ''} ${resultOf(value)} ${!isReveal && !guess && written ? styles.inputWithStatus : ''} ${!isReveal && guess ? styles.inputWithAttempts : ''} ${!isReveal && guess?.target.found ? styles.inputFound : ''} ${shaking ? styles.inputShake : ''}`}
+            placeholder={isReveal ? 'Pas de réponse' : name}
+            onChange={(next) => change(index, next)}
+            onSubmit={(picked) => submitBox(index, picked)}
+          >
+            {!isReveal && guess && index === count - 1 && (
+              <AttemptsBadge target={guess.target} pending={guess.pending} />
+            )}
+            {!isReveal && !guess && written && (
+              <span
+                className={`${styles.checkIcon} ${saved ? '' : styles.checkIconPending}`}
+                aria-hidden="true"
+                title={saved ? 'Réponse enregistrée' : 'Enregistrement de la réponse…'}
+              >
+                {saved ? '✓' : '…'}
+              </span>
+            )}
+          </FieldBox>
+        )
+      })}
     </div>
   )
 }

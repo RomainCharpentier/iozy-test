@@ -755,11 +755,11 @@ export default function QuestionCard({
             placeholder={kindPlaceholder ?? (extraFields.length > 0 ? 'Titre' : undefined)}
             extra={
               extraFields.length > 0
-                ? extraFields.map(({ key, label }) => (
+                ? extraFields.map(({ key }) => (
                     <ExtraAnswerField
                       key={key}
                       fieldKey={key}
-                      label={label}
+                      label={fieldLabel(key)}
                       suggestionPool={
                         rules.typingHelp && key === 'artist' ? artistSuggestions : NO_SUGGESTIONS
                       }
@@ -772,8 +772,9 @@ export default function QuestionCard({
                         onFieldAnswer?.(fieldKey, value)
                       }}
                       registerFlush={registerFieldFlush}
-                      several={key === 'artist' && !!question.artists}
-                      isCorrect={!!fieldsReveal?.validated?.[key]}
+                      count={key === 'artist' ? question.artists : undefined}
+                      verdict={fieldsReveal?.validated?.[key]}
+                      correct={correctFields?.[key]}
                       ackPending={answerAckPending}
                       guess={
                         speedOn

@@ -1,19 +1,16 @@
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/components/editor/QuestionFieldsEditor.module.scss'
-import { useId, useState } from 'react'
+import { useId } from 'react'
+import ArtistInput from '@/components/editor/ArtistInput'
+import FieldInput, { type KnownFieldValues } from '@/components/editor/FieldInput'
 import {
   FIELD_DEFS,
-  FIELD_VALUE_MAX,
   NUMBER_KEY,
   SONG_TYPES,
   TYPE_KEY,
   type FieldDef,
   type FieldKind,
 } from '@/lib/questionFields'
-import { normalizeAnswer } from '@/utils/answerNormalization'
-
-/** Valeurs déjà présentes dans la banque pour une clé, avec leur nombre de questions */
-export type KnownFieldValues = Record<string, Array<{ value: string; count: number }>>
 
 interface QuestionFieldsEditorProps {
   kind: FieldKind
@@ -22,114 +19,6 @@ interface QuestionFieldsEditorProps {
   fields: Record<string, string>
   onChange: (fields: Record<string, string>) => void
   known?: KnownFieldValues
-}
-
-interface FieldInputProps {
-  def: FieldDef
-  id: string
-  value: string
-  known: KnownFieldValues[string]
-  onChange: (value: string) => void
-}
-
-/** Champ texte avec les valeurs déjà connues de la banque en suggestions */
-function FieldInput({ def, id, value, known, onChange }: FieldInputProps) {
-  const listId = useId()
-  const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(-1)
-
-  const term = normalizeAnswer(value)
-  const matches = term
-    ? known.filter((k) => normalizeAnswer(k.value).includes(term) && k.value !== value).slice(0, 5)
-    : []
-  const showNew = term !== '' && !known.some((k) => k.value === value)
-  const visible = open && (matches.length > 0 || showNew)
-
-  const pick = (picked: string) => {
-    onChange(picked)
-    setOpen(false)
-    setActive(-1)
-  }
-
-  return (
-    <div>
-      <input
-        id={id}
-        type="text"
-        role="combobox"
-        aria-expanded={visible}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        aria-activedescendant={visible && active >= 0 ? `${listId}-${active}` : undefined}
-        className={editor.input}
-        value={value}
-        maxLength={FIELD_VALUE_MAX}
-        placeholder={def.placeholder}
-        autoComplete="off"
-        onChange={(e) => {
-          onChange(e.target.value)
-          setOpen(true)
-          setActive(-1)
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onKeyDown={(e) => {
-          if (!visible) return
-          if (e.key === 'ArrowDown') {
-            e.preventDefault()
-            setActive((i) => (i + 1) % Math.max(matches.length, 1))
-          } else if (e.key === 'ArrowUp') {
-            e.preventDefault()
-            setActive((i) => (i <= 0 ? matches.length - 1 : i - 1))
-          } else if (e.key === 'Enter' && active >= 0 && matches[active]) {
-            e.preventDefault()
-            pick(matches[active].value)
-          } else if (e.key === 'Escape') {
-            setOpen(false)
-          }
-        }}
-      />
-      {visible && (
-        <ul className={styles.list} role="listbox" id={listId} aria-label={`${def.label} connus`}>
-          {matches.map((match, index) => (
-            <li key={match.value} role="presentation">
-              <button
-                type="button"
-                id={`${listId}-${index}`}
-                role="option"
-                aria-selected={index === active}
-                className={`${styles.option} ${index === active ? styles.optionActive : ''}`}
-                // mousedown : le clic arrive avant que le champ perde le focus
-                onMouseDown={(e) => {
-                  e.preventDefault()
-                  pick(match.value)
-                }}
-              >
-                <span>{match.value}</span>
-                <span className={styles.optionCount}>
-                  {match.count} question{match.count > 1 ? 's' : ''}
-                </span>
-              </button>
-            </li>
-          ))}
-          {showNew && (
-            <li role="presentation">
-              <button
-                type="button"
-                className={`${styles.option} ${styles.optionNew}`}
-                onMouseDown={(e) => {
-                  e.preventDefault()
-                  setOpen(false)
-                }}
-              >
-                + Nouveau : « {value.trim()} »
-              </button>
-            </li>
-          )}
-        </ul>
-      )}
-    </div>
-  )
 }
 
 /** Les champs d'une question selon son genre, puis le type de morceau (animés). */
@@ -145,22 +34,26 @@ export default function QuestionFieldsEditor({
 
   return (
     <div className={styles.root} data-testid="question-fields">
-      {defs.map((def) => (
-        <div className={`${editor.field} ${styles.row}`} data-key={def.key} key={def.key}>
-          <label htmlFor={`${id}-${def.key}`} className={editor.label}>
-            {def.label}
-          </label>
-          <div className={styles.control}>
-            <FieldInput
-              def={def}
-              id={`${id}-${def.key}`}
-              value={fields[def.key] ?? ''}
-              known={known[def.key] ?? []}
-              onChange={(value) => onChange({ ...fields, [def.key]: value })}
-            />
+      {defs.map((def) => {
+        const Input = def.key === 'artist' ? ArtistInput : FieldInput
+        return (
+          <div className={`${editor.field} ${styles.row}`} data-key={def.key} key={def.key}>
+            <label htmlFor={`${id}-${def.key}`} className={editor.label}>
+              {def.label}
+            </label>
+            <div className={styles.control}>
+              <Input
+                id={`${id}-${def.key}`}
+                label={def.label}
+                placeholder={def.placeholder}
+                value={fields[def.key] ?? ''}
+                known={known[def.key] ?? []}
+                onChange={(value) => onChange({ ...fields, [def.key]: value })}
+              />
+            </div>
           </div>
-        </div>
-      ))}
+        )
+      })}
 
       {kind === 'anime' && (
         <div

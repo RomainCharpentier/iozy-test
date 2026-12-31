@@ -450,6 +450,11 @@
   border-left: 1px solid var(--iozy-line-strong);
 }
 
+/* Les cases d'un champ se rangent dans la barre, à la suite du titre */
+.extra {
+  display: contents;
+}
+
 @media (max-width: #{bp.$bp-sm - 1px}) {
   /* Petit écran : les champs s'empilent, « Proposer » et « Passer » partagent la rangée du
      dessous ; quand « Proposer » s'en va, la hauteur reste la même */
@@ -469,6 +474,15 @@
   .answerActionsMulti .inputWrapperExtra {
     border-left: 0;
     border-top: 1px solid var(--iozy-line-strong);
+  }
+
+  /* Les deux artistes d'un duo côte à côte : la barre ne pousse pas la scène */
+  .answerActionsMulti .inputWrapperHalf {
+    flex: 1 0 45%;
+
+    + .inputWrapperHalf {
+      border-left: 1px solid var(--iozy-line-strong);
+    }
   }
 
   .answerActionsMulti .skipBtn {
