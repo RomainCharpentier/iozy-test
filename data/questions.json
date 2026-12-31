@@ -18650,6 +18650,1395 @@
         "Années 2010"
       ],
       "loudness": -2.3
+    },
+    {
+      "id": "f4175bff-e207-4ed8-b8d4-6199a7cd518f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GBE1VkrL8b0",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "GO!!!",
+        "artist": "FLOW",
+        "year": "2003"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.3
+    },
+    {
+      "id": "3754417b-0c31-4c12-9013-2828789277c0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2upuBiEiXDk",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "Blue Bird",
+        "artist": "Ikimono-gakari",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -1
+    },
+    {
+      "id": "0b23f9fb-0092-460f-8085-cdbd209aa5df",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=97dkzVU4p-M",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "6",
+        "song": "Sign",
+        "artist": "FLOW",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.6
+    },
+    {
+      "id": "26407b03-607c-42c9-bb59-ecaebab9b9cc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=X_tmHq4yhuY",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "18",
+        "song": "LINE",
+        "artist": "Sukima Switch",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -9.8
+    },
+    {
+      "id": "e32884ee-e463-4d29-ad0c-a3f8ee01b942",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FBX11V6yObw",
+      "answer": "Boruto",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "hint": "Le fils du Hokage",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "It's all in the game",
+        "artist": "Qyoto",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8.5
+    },
+    {
+      "id": "54b1f4b1-735a-4533-be8b-5ab2673cc5c9",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=P4Z2EcYGYUI",
+      "answer": "Boruto",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "hint": "Le fils du Hokage",
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "Lonely Go!",
+        "artist": "Brian the Sun",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8.4
+    },
+    {
+      "id": "590a4ca6-9b5a-4ae1-80aa-c92f646584a3",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zxLtVpAAm4w",
+      "answer": "Boruto",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "hint": "Le fils du Hokage",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "5",
+        "song": "Golden Time",
+        "artist": "Fujifabric",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -10.2
+    },
+    {
+      "id": "34c8b507-d06c-4223-a365-a2d1e2a3487f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=d3ze_mYwhR0",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "11",
+        "song": "Anima Rossa",
+        "artist": "Porno Graffitti",
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.6
+    },
+    {
+      "id": "47807660-a22c-42d4-9c9b-e79ae7eb9c66",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lTkCqZA4i3U",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Opening",
+        "number": "14",
+        "song": "BLUE",
+        "artist": "ViViD",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6
+    },
+    {
+      "id": "f897119e-efb0-4964-bdbe-a68c3f486e6f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TGTYrh-kFbA",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "STARS",
+        "artist": "w.o.d.",
+        "year": "2023"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.4
+    },
+    {
+      "id": "4f3440a5-b15c-426f-9b11-d02a363773e1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RUZCdggY34c",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 284,
+      "fields": {
+        "type": "Opening",
+        "number": "5",
+        "song": "Kokoro no Chizu",
+        "artist": "BOYSTYLE",
+        "year": "2004"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -5.7
+    },
+    {
+      "id": "620ac937-fe27-4ec2-9631-7fea6e8cf95e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_ULPAtFBkxc",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "still": true,
+      "duration": 258,
+      "fields": {
+        "type": "Opening",
+        "number": "6",
+        "song": "BRAND NEW WORLD",
+        "artist": "D-51",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 6.8
+    },
+    {
+      "id": "4eb52467-e2df-4b10-a7f5-1b5aabd92155",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HvuulFhngow",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 252,
+      "fields": {
+        "type": "Opening",
+        "number": "12",
+        "song": "Kaze wo Sagashite",
+        "artist": "Mari Yaguchi",
+        "year": "2009"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 4.8
+    },
+    {
+      "id": "026bc4b3-e98f-4d07-b0c0-62074a6f2c53",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IgEuCx2hYso",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "still": true,
+      "duration": 248,
+      "fields": {
+        "type": "Opening",
+        "number": "15",
+        "song": "We Go!",
+        "artist": "Hiroshi Kitadani",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 8.3
+    },
+    {
+      "id": "d5b33c79-e8ce-4059-9671-012c66b43530",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=uoDF-L-25SM",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 264,
+      "fields": {
+        "type": "Opening",
+        "number": "19",
+        "song": "We Can!",
+        "artist": "Hiroshi Kitadani & Kishidan",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 8
+    },
+    {
+      "id": "818cf3c1-49f7-4734-998f-7bf9542411cd",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yu-0eh9jdZg",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Saikou Toutatsuten",
+        "artist": "SEKAI NO OWARI",
+        "year": "2023"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -10
+    },
+    {
+      "id": "dff10fae-c0e8-4706-92e5-6cf5258c4344",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YFbno_aPm0w",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "UUUUUS!",
+        "artist": "Hiroshi Kitadani",
+        "year": "2024"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -10
+    },
+    {
+      "id": "f7f0a70d-508b-48b7-8152-c29b61377a45",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HxtMh-MpRog",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "still": true,
+      "duration": 212,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "ft.",
+        "artist": "FUNKIST",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 8.2
+    },
+    {
+      "id": "74d801c8-5308-4fc1-a387-dc0f74421ba0",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hqE2fOyHYl8",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "still": true,
+      "duration": 237,
+      "fields": {
+        "type": "Opening",
+        "number": "6",
+        "song": "Fiesta",
+        "artist": "+Plus",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 7.6
+    },
+    {
+      "id": "8375d51c-54ea-4f13-bab6-be42b96447a1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4H_9itcwwFM",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 293,
+      "fields": {
+        "type": "Opening",
+        "number": "7",
+        "song": "Evidence",
+        "artist": "Daisy x Daisy",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.6
+    },
+    {
+      "id": "c5f47bdf-c511-4d50-ad6f-f7cae13944c3",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=v5xs1xIk1i0",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 218,
+      "fields": {
+        "type": "Opening",
+        "number": "9",
+        "song": "Towa no Kizuna",
+        "artist": "Daisy x Daisy",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 1.4
+    },
+    {
+      "id": "22a88a7e-f79d-4103-a278-af031c093cef",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nk_4c5SQ2KA",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "still": true,
+      "duration": 237,
+      "fields": {
+        "type": "Opening",
+        "number": "11",
+        "song": "Hajimari no Sora",
+        "artist": "+Plus",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "6e65eee9-89c5-4a97-b015-ed558a96fd74",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fFd1VkGc-SI",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "7",
+        "song": "JUSTadICE",
+        "artist": "Seiko Oomori",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -7.7
+    },
+    {
+      "id": "d754a42d-d05b-491b-a182-9d0c46550dfb",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ShkJLkDtWZA",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "9",
+        "song": "RiGHT NOW",
+        "artist": "EMPiRE",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.4
+    },
+    {
+      "id": "5bb69b59-066f-4958-8d0c-d6b99dbd33d7",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IM4amhrJTvE",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "11",
+        "song": "Stories",
+        "artist": "Snow Man",
+        "year": "2020"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.1
+    },
+    {
+      "id": "19012507-c4da-4c9b-a757-7d3ec826067c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=KI17EkQBEc0",
+      "answer": "My Hero Academia",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "hint": "Super-héros",
+      "duration": 93,
+      "fields": {
+        "type": "Opening",
+        "song": "Merry-Go-Round",
+        "artist": "MAN WITH A MISSION",
+        "year": "2021"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.9
+    },
+    {
+      "id": "3c13ecf7-1c31-4ca0-8fda-f224389e983f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6BrHcmH3Gyk",
+      "answer": "My Hero Academia",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "hint": "Super-héros",
+      "duration": 97,
+      "fields": {
+        "type": "Opening",
+        "song": "Hitamuki",
+        "artist": "SUPER BEAVER",
+        "year": "2022"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.8
+    },
+    {
+      "id": "26bc5633-c1e5-48cc-82e0-77002bc9e36d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bzNXDsfqfVs",
+      "answer": "My Hero Academia",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "hint": "Super-héros",
+      "duration": 93,
+      "fields": {
+        "type": "Opening",
+        "song": "Bokura no",
+        "artist": "Eve",
+        "year": "2023"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.2
+    },
+    {
+      "id": "f58ac92b-ec5b-45c5-9bca-2daf32e89728",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YEKboKtPx-w",
+      "answer": "My Hero Academia",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "hint": "Super-héros",
+      "duration": 94,
+      "fields": {
+        "type": "Opening",
+        "song": "TAGATAME",
+        "artist": "TK from Ling tosite sigure",
+        "year": "2024"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -3.8
+    },
+    {
+      "id": "981bd4f1-4f81-406e-95a7-ee272d0cbcdd",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=b3f6Shks9g4",
+      "answer": "My Hero Academia",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "hint": "Super-héros",
+      "duration": 96,
+      "fields": {
+        "type": "Opening",
+        "song": "Curtain Call",
+        "artist": "Yuuri",
+        "year": "2024"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.1
+    },
+    {
+      "id": "9276c7bc-9056-483d-84bb-95519218ab94",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TyYG_qOFx0k",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 107,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Tooi Nioi",
+        "artist": "YO-KING",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.7
+    },
+    {
+      "id": "5e22acd9-cfa5-4dcf-ac3f-b5cf7e973c2f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-kzxu8aNtDE",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 101,
+      "fields": {
+        "type": "Opening",
+        "number": "7",
+        "song": "Stairway Generation",
+        "artist": "Base Ball Bear",
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.8
+    },
+    {
+      "id": "d3e92a55-7c69-4d60-83e5-ceb3e273568d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vIbjgaWHo9g",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 101,
+      "fields": {
+        "type": "Opening",
+        "number": "9",
+        "song": "Tougenkyou Alien",
+        "artist": "Serial TV Drama",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -2.9
+    },
+    {
+      "id": "959679f2-d365-4769-95f3-51048c65358f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZyZU7XWjhwo",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "14",
+        "song": "DAY×DAY",
+        "artist": "BLUE ENCOUNT",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -8.1
+    },
+    {
+      "id": "ba46b28a-f3e7-48d9-844b-33fba70e81cc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jc2OPkWdY0c",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "15",
+        "song": "Pride Kakumei",
+        "artist": "CHiCO with HoneyWorks",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.8
+    },
+    {
+      "id": "c2885687-83ce-4850-937d-73665e3e2317",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eD23NXxmdN4",
+      "answer": "D.Gray-man",
+      "hint": "Exorcistes et Akuma",
+      "duration": 244,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Brightdown",
+        "artist": "Nami Tamaki",
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4
+    },
+    {
+      "id": "82b24c1e-cfb3-4e0d-a6dc-e4872f792698",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5BuDHbIe4pg",
+      "answer": "D.Gray-man",
+      "hint": "Exorcistes et Akuma",
+      "duration": 349,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "Gekidou",
+        "artist": "UVERworld",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.9
+    },
+    {
+      "id": "4ba1efbc-8e85-4204-8081-e9a547ff84d2",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RhAsERGnMy8",
+      "answer": "Katekyo Hitman Reborn!",
+      "aliases": [
+        "Reborn",
+        "Hitman Reborn"
+      ],
+      "hint": "Bébé tueur à gages",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Drawing days",
+        "artist": "SPLAY",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6
+    },
+    {
+      "id": "b17b5287-abda-42c4-813b-fd6465e413ad",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iKBDC9KSTpU",
+      "answer": "Katekyo Hitman Reborn!",
+      "aliases": [
+        "Reborn",
+        "Hitman Reborn"
+      ],
+      "hint": "Bébé tueur à gages",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "88",
+        "artist": "LM.C",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.8
+    },
+    {
+      "id": "52851735-ee1d-4d7d-8d62-10035728604a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AT2tulhSprE",
+      "answer": "Haikyu!!",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "hint": "Volley",
+      "duration": 260,
+      "fields": {
+        "type": "Opening",
+        "song": "Toppakou",
+        "artist": "SUPER BEAVER",
+        "year": "2020"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 9.2
+    },
+    {
+      "id": "97f253a9-a73e-4bd2-8185-ff9a587d4bd1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DXo_xX_Hqro",
+      "answer": "Fullmetal Alchemist",
+      "aliases": [
+        "Hagane no Renkinjutsushi",
+        "FMA"
+      ],
+      "hint": "Alchimie (2003)",
+      "duration": 293,
+      "fields": {
+        "type": "Opening",
+        "number": "1",
+        "song": "Melissa",
+        "artist": "Porno Graffitti",
+        "year": "2003"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 7.1
+    },
+    {
+      "id": "2fbc6bba-6d12-458e-b5b5-4d2268af8f48",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=0iAF8TJAqp4",
+      "answer": "Fullmetal Alchemist: Brotherhood",
+      "aliases": [
+        "Fullmetal Alchemist",
+        "FMA"
+      ],
+      "hint": "Alchimie",
+      "duration": 343,
+      "fields": {
+        "type": "Opening",
+        "number": "3",
+        "song": "Golden Time Lover",
+        "artist": "Sukima Switch",
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.4
+    },
+    {
+      "id": "c3eba0de-a804-456b-b0c7-24e0e202a9bc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=GB3DN7B4mx4",
+      "answer": "Fullmetal Alchemist: Brotherhood",
+      "aliases": [
+        "Fullmetal Alchemist",
+        "FMA"
+      ],
+      "hint": "Alchimie",
+      "duration": 260,
+      "fields": {
+        "type": "Opening",
+        "number": "5",
+        "song": "Rain",
+        "artist": "SID",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.8
+    },
+    {
+      "id": "b44f5d28-a0de-4679-9cda-574eed3e2a4c",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=S7QsHpLU1Sw",
+      "answer": "Dragon Ball Super",
+      "hint": "Saiyans, la suite",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Limit-Break x Survivor",
+        "artist": "Kiyoshi Hikawa",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -7.8
+    },
+    {
+      "id": "758d6f04-085a-4bea-8b56-469ff36b5532",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rh517TMtVbo",
+      "answer": "Seven Deadly Sins",
+      "aliases": [
+        "Nanatsu no Taizai"
+      ],
+      "hint": "Péchés capitaux",
+      "duration": 255,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "Seven Deadly Sins",
+        "artist": "MAN WITH A MISSION",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 3.3
+    },
+    {
+      "id": "89b49ce0-bd6a-4cde-8c59-cb120eab9fa1",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=sHaZqEJNSg8",
+      "answer": "Seven Deadly Sins",
+      "aliases": [
+        "Nanatsu no Taizai"
+      ],
+      "hint": "Péchés capitaux",
+      "duration": 281,
+      "fields": {
+        "type": "Opening",
+        "song": "Howling",
+        "artist": "FLOW x GRANRODEO",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 9.1
+    },
+    {
+      "id": "10c2330b-4ace-403b-afa1-abbe8c898563",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=j-5F1QjPAkI",
+      "answer": "Blue Exorcist",
+      "aliases": [
+        "Ao no Exorcist"
+      ],
+      "hint": "Fils de Satan exorciste",
+      "still": true,
+      "duration": 207,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "IN MY WORLD",
+        "artist": "ROOKiEZ is PUNK'D",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 8.4
+    },
+    {
+      "id": "49bea0c8-870c-402f-9f58-b82a59bf49ae",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7wKjv4eLQ7s",
+      "answer": "Blue Exorcist",
+      "aliases": [
+        "Ao no Exorcist"
+      ],
+      "hint": "Fils de Satan exorciste",
+      "duration": 327,
+      "fields": {
+        "type": "Opening",
+        "song": "Itteki no Eikyou",
+        "artist": "UVERworld",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.2
+    },
+    {
+      "id": "ccb3729f-ff35-4f0b-a79c-5d8a824ec997",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=muoWDA6zmsY",
+      "answer": "Death Note",
+      "hint": "Un cahier qui tue",
+      "still": true,
+      "duration": 250,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "What's up, people?!",
+        "artist": "Maximum the Hormone",
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 9.7
+    },
+    {
+      "id": "6bf06d2d-de8b-4065-bac8-e6c4ddf3586f",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tLQLa6lM3Us",
+      "answer": "Demon Slayer",
+      "aliases": [
+        "Kimetsu no Yaiba"
+      ],
+      "hint": "Pourfendeurs de démons",
+      "duration": 181,
+      "fields": {
+        "type": "Opening",
+        "song": "Zankyou Sanka",
+        "artist": "Aimer",
+        "year": "2021"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.5
+    },
+    {
+      "id": "ba142eca-4a62-451b-9caf-492e6812c664",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yGcm81aaTHg",
+      "answer": "Demon Slayer",
+      "aliases": [
+        "Kimetsu no Yaiba"
+      ],
+      "hint": "Pourfendeurs de démons",
+      "duration": 273,
+      "fields": {
+        "type": "Opening",
+        "song": "Akeboshi",
+        "artist": "LiSA",
+        "year": "2021"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.3
+    },
+    {
+      "id": "67939bcd-b9d0-42e9-8592-d5c635d30c7d",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=iSkc5htmmho",
+      "answer": "L'Attaque des Titans",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "hint": "Murs et géants",
+      "duration": 104,
+      "fields": {
+        "type": "Opening",
+        "song": "Red Swan",
+        "artist": "YOSHIKI feat. HYDE",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.7
+    },
+    {
+      "id": "d41b4b80-d7c2-4acf-bcb7-69b4e549394a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=pFXBdRXNRXE",
+      "answer": "L'Attaque des Titans",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "hint": "Murs et géants",
+      "still": true,
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Shoukei to Shikabane no Michi",
+        "artist": "Linked Horizon",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.6
+    },
+    {
+      "id": "e9aba3a5-c61f-44de-b3a0-6378fc4aee8a",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gcgKUcJKxIs",
+      "answer": "Jujutsu Kaisen",
+      "aliases": [
+        "JJK"
+      ],
+      "hint": "Exorcistes",
+      "duration": 90,
+      "fields": {
+        "type": "Opening",
+        "song": "Ao no Sumika",
+        "artist": "Tatsuya Kitani",
+        "year": "2023"
+      },
+      "tags": [
+        "Années 2020"
+      ],
+      "loudness": 6.1
+    },
+    {
+      "id": "fa62c504-1484-4d00-adce-e55f4efe3efe",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZW5KZV0ALIM",
+      "answer": "Inuyasha",
+      "hint": "Demi-démon",
+      "still": true,
+      "duration": 285,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "I am",
+        "artist": "hitomi",
+        "year": "2001"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 9.1
+    },
+    {
+      "id": "f57c2262-20c5-48a2-ba00-a354dee4d7a8",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qjjy0w_m0DU",
+      "answer": "Inuyasha",
+      "hint": "Demi-démon",
+      "duration": 298,
+      "fields": {
+        "type": "Opening",
+        "number": "4",
+        "song": "Grip!",
+        "artist": "Every Little Thing",
+        "year": "2003"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.5
+    },
+    {
+      "id": "6bc35c70-30cc-43a2-ba80-111fac9712d4",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Fdjzl8hJg_s",
+      "answer": "Détective Conan",
+      "hint": "Shinichi",
+      "still": true,
+      "duration": 336,
+      "fields": {
+        "type": "Opening",
+        "number": "5",
+        "song": "TRUTH ~A Great Detective of Love~",
+        "artist": "TWO-MIX",
+        "year": "1998"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 7.9
+    },
+    {
+      "id": "de831278-a547-4662-a1e3-ed7c8e3a4c13",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZYZSwzmgCTU",
+      "answer": "Kuroko's Basket",
+      "aliases": [
+        "Kuroko no Basket"
+      ],
+      "hint": "Joueur fantôme",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "2",
+        "song": "RIMFIRE",
+        "artist": "GRANRODEO",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.3
+    },
+    {
+      "id": "2c094d11-07d5-4db3-873c-0ce1217b13cc",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qLN6W7Id3Z8",
+      "answer": "Kuroko's Basket",
+      "aliases": [
+        "Kuroko no Basket"
+      ],
+      "hint": "Joueur fantôme",
+      "duration": 272,
+      "fields": {
+        "type": "Opening",
+        "song": "Punky Funky Love",
+        "artist": "GRANRODEO",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -6.3
+    },
+    {
+      "id": "64733cbf-f42c-423d-906d-2d9738947f9e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BoGkY5DeAvU",
+      "answer": "Boruto",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "hint": "Le fils du Hokage",
+      "duration": 99,
+      "fields": {
+        "type": "Opening",
+        "number": "7",
+        "song": "Hajimatteiku Takamatteiku",
+        "artist": "Sambomaster",
+        "year": "2020"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -12
+    },
+    {
+      "id": "0ab22fc4-e95a-44fb-bf79-259c80047d7e",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-ug5SXhaodc",
+      "answer": "Boruto",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "hint": "Le fils du Hokage",
+      "duration": 100,
+      "fields": {
+        "type": "Opening",
+        "number": "8",
+        "song": "BAKU",
+        "artist": "Ikimono-gakari",
+        "year": "2021"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -12.6
+    },
+    {
+      "id": "329e5530-268a-4ea0-a3ab-4091da2fd8d6",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hA5P15f8i9I",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 105,
+      "fields": {
+        "type": "Opening",
+        "song": "Power of the Dream",
+        "artist": "lol",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.1
+    },
+    {
+      "id": "a83c0505-1ee5-4624-a663-dfdbe6d9e5d9",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=o5pBXJLwz6U",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 98,
+      "fields": {
+        "type": "Opening",
+        "number": "21",
+        "song": "Believe in Myself",
+        "artist": "EDGE of LIFE",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.5
+    },
+    {
+      "id": "d10f25ca-6ed1-4de6-9358-86b2b3ac79aa",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=veuBA4Cj5ew",
+      "answer": "Détective Conan",
+      "hint": "Shinichi",
+      "duration": 115,
+      "fields": {
+        "type": "Opening",
+        "song": "Kaze no Lalala",
+        "artist": "Mai Kuraki",
+        "year": "2003"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -1.4
+    },
+    {
+      "id": "9ec569a6-dbca-49e1-ac3e-58412bf5ba09",
+      "category": "animes-openings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LgJJuj38ue0",
+      "answer": "Détective Conan",
+      "hint": "Shinichi",
+      "duration": 115,
+      "fields": {
+        "type": "Opening",
+        "song": "Growing of my heart",
+        "artist": "Mai Kuraki",
+        "year": "2005"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -1.3
     }
   ],
   "animes-endings": [
