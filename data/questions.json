@@ -31808,6 +31808,956 @@
       "fields": {
         "year": "2005"
       }
+    },
+    {
+      "id": "6f96061e-91ff-46f1-8e0c-c2040cc63bbd",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TEe0YW-Sric",
+      "answer": "Kuzco, un empereur à l'école",
+      "aliases": [
+        "Kuzco",
+        "Kuzco à l'école"
+      ],
+      "hint": "Il doit avoir son diplôme pour régner",
+      "duration": 59,
+      "fields": {
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.7
+    },
+    {
+      "id": "b9e98e0c-e122-4c37-a63b-3184585608df",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=G_vGxXpocZE",
+      "answer": "Les Remplaçants",
+      "aliases": [
+        "The Replacements"
+      ],
+      "hint": "Todd et Riley commandent leurs parents",
+      "duration": 60,
+      "fields": {
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -8.5
+    },
+    {
+      "id": "96540ea5-fa2b-4c53-9c2e-326d784fe96f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YaIkFieqLBM",
+      "answer": "Cool Attitude",
+      "aliases": [
+        "The Proud Family",
+        "La Famille Proud"
+      ],
+      "hint": "Penny et sa grand-mère Suga Mama",
+      "duration": 49,
+      "fields": {
+        "year": "2001"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -9.1
+    },
+    {
+      "id": "02ab2eae-c4be-41c4-8e5f-9a47b1b84122",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vmKYlx4Whbo",
+      "answer": "La Légende de Tarzan",
+      "aliases": [
+        "Tarzan"
+      ],
+      "hint": "L'homme-singe et Jane après le film",
+      "duration": 58,
+      "fields": {
+        "year": "2001"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 1.1
+    },
+    {
+      "id": "e0b520d3-6919-4ee5-937b-8bea796b0c8b",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4qEF-N8_iHw",
+      "answer": "Buzz l'Éclair",
+      "aliases": [
+        "Les Aventures de Buzz l'Éclair",
+        "Buzz Lightyear"
+      ],
+      "hint": "Le ranger de l'espace contre Zurg",
+      "duration": 54,
+      "fields": {
+        "year": "2000"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 2.3
+    },
+    {
+      "id": "5e78faed-7420-4ae7-9a17-40b602818bfa",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JKOiTyVtSS8",
+      "answer": "Camp Lazlo",
+      "hint": "Un singe chez les scouts haricots",
+      "duration": 35,
+      "fields": {
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -8.6
+    },
+    {
+      "id": "752eda92-595b-42e3-9b53-e02ab2767c13",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=hm97RUEQ_Ng",
+      "answer": "Mon copain de classe est un singe",
+      "aliases": [
+        "My Gym Partner's a Monkey"
+      ],
+      "hint": "Adam Lyon dans une école d'animaux",
+      "duration": 28,
+      "fields": {
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 1
+    },
+    {
+      "id": "48fcbc43-1844-4a94-bc06-c8e71438932e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FDRjD4W_wuo",
+      "answer": "Chowder",
+      "hint": "Un apprenti cuisinier violet",
+      "duration": 29,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.7
+    },
+    {
+      "id": "a0713327-750c-4842-8f81-54f7ab50b57a",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UWefCgX0irQ",
+      "answer": "Samurai Jack",
+      "aliases": [
+        "Samouraï Jack"
+      ],
+      "hint": "Un guerrier projeté dans le futur d'Aku",
+      "duration": 83,
+      "fields": {
+        "year": "2001"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -1.4
+    },
+    {
+      "id": "8793565b-db68-40ef-bad0-dd1881cda200",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lyNoFpUsJCU",
+      "answer": "Static Choc",
+      "aliases": [
+        "Static Shock"
+      ],
+      "hint": "Virgil, héros électrique de Dakota",
+      "duration": 61,
+      "fields": {
+        "year": "2000"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -1.6
+    },
+    {
+      "id": "b3f7357c-4263-4086-8979-76addc4a196e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aUTYqndP_x0",
+      "answer": "The Batman",
+      "aliases": [
+        "Batman"
+      ],
+      "hint": "L'homme chauve-souris, version années 2000",
+      "duration": 57,
+      "fields": {
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 8.2
+    },
+    {
+      "id": "f6231b7c-2537-4ca0-962e-0a3624b7e4fa",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=tFavwDfaPdI",
+      "answer": "Storm Hawks",
+      "aliases": [
+        "Les Chasseurs de tempête"
+      ],
+      "hint": "Des ados pilotes d'Atmos",
+      "duration": 60,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -0.7
+    },
+    {
+      "id": "4025ddf9-2eb2-41e8-b460-a7395197d8dd",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Z8scBJz-QdE",
+      "answer": "L'Île des défis extrêmes",
+      "aliases": [
+        "Défis extrêmes",
+        "Total Drama Island",
+        "Total Drama"
+      ],
+      "hint": "Une fausse télé-réalité présentée par Chris",
+      "duration": 60,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -10.3
+    },
+    {
+      "id": "d8428544-9e21-4019-a279-fb39e337c4bd",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=aOtg5exsDtU",
+      "answer": "6teen",
+      "hint": "Six ados et leurs petits boulots au centre commercial",
+      "duration": 58,
+      "fields": {
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.6
+    },
+    {
+      "id": "df87d177-b88b-45ef-88f6-94016a9d320f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oWSOD-cgDNY",
+      "answer": "Ginger",
+      "aliases": [
+        "As Told by Ginger"
+      ],
+      "hint": "Une collégienne rousse et son journal",
+      "duration": 42,
+      "fields": {
+        "year": "2000"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.2
+    },
+    {
+      "id": "f8b801b7-3a07-43ae-99ee-a2aa86d79754",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CPKaIw1DUPU",
+      "answer": "Jenny Robot",
+      "aliases": [
+        "My Life as a Teenage Robot"
+      ],
+      "hint": "XJ-9, une ado de métal",
+      "duration": 34,
+      "fields": {
+        "year": "2003"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.2
+    },
+    {
+      "id": "dc4451ca-0743-4e4d-8a7d-54a2fdebd68a",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=8QZVr_Kd21A",
+      "answer": "Le Petit Nicolas",
+      "hint": "Alceste, Agnan et la maîtresse",
+      "duration": 48,
+      "fields": {
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.7
+    },
+    {
+      "id": "c001f919-b0f0-4026-a910-f3b8054a5eba",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c6wuuaPFm9Q",
+      "answer": "Garfield et Cie",
+      "aliases": [
+        "Garfield",
+        "The Garfield Show"
+      ],
+      "hint": "Jon, Odie et des lasagnes",
+      "duration": 26,
+      "fields": {
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -1.9
+    },
+    {
+      "id": "9e499c53-026c-466f-95e3-96861eb59645",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QJmYXKIHN4A",
+      "answer": "Shuriken School",
+      "aliases": [
+        "L'École des ninjas"
+      ],
+      "hint": "Eizan, Jimmy B et Okuni apprennent le combat",
+      "duration": 46,
+      "fields": {
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.8
+    },
+    {
+      "id": "d325fdcc-e68b-4eba-83cd-55ca7648de51",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1hk2O1tBAvc",
+      "answer": "Ōban Star-Racers",
+      "aliases": [
+        "Oban Star-Racers",
+        "Oban"
+      ],
+      "hint": "Molly pilote une course intergalactique",
+      "duration": 45,
+      "fields": {
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.6
+    },
+    {
+      "id": "00616b61-56d3-4dfd-919b-ed6cc0e827a7",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2roCFmmQX58",
+      "answer": "Blue Dragon",
+      "hint": "Shu et son ombre géante",
+      "duration": 58,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 7.3
+    },
+    {
+      "id": "7a98f437-7d04-468c-8d8e-9834f02bae20",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Wvsic9gTEHE",
+      "answer": "Kirby",
+      "aliases": [
+        "Kirby: Right Back at Ya!"
+      ],
+      "hint": "Une boule rose à Dream Land",
+      "duration": 60,
+      "fields": {
+        "year": "2001"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -1.4
+    },
+    {
+      "id": "66c25be4-1c31-498c-9a49-985d11afe49c",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=I46-h-RPH3k",
+      "answer": "Peppa Pig",
+      "hint": "Une petite cochonne et son frère George",
+      "duration": 21,
+      "fields": {
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.4
+    },
+    {
+      "id": "a0d12c34-604c-4a9e-9586-6d472d2756c9",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=wOZPMjY8z1o",
+      "answer": "Go Diego !",
+      "aliases": [
+        "Go Diego Go",
+        "Diego"
+      ],
+      "hint": "Le cousin de Dora sauve les animaux",
+      "duration": 54,
+      "fields": {
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.1
+    },
+    {
+      "id": "ae6948d6-6237-494f-b041-2926e3fdcc3c",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=RHreepf9BhY",
+      "answer": "Wonder Choux",
+      "aliases": [
+        "Les Wonder Pets",
+        "Wonder Pets"
+      ],
+      "hint": "Un cochon d'Inde, une tortue et un caneton",
+      "duration": 28,
+      "fields": {
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.5
+    },
+    {
+      "id": "ee2a8fcd-e050-46a9-8078-d5e678f2df7f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ci3bltm_8fU",
+      "answer": "Les Mélodilous",
+      "aliases": [
+        "The Backyardigans"
+      ],
+      "hint": "Pablo, Tyrone, Uniqua et le jardin",
+      "duration": 54,
+      "fields": {
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.4
+    },
+    {
+      "id": "a7693159-f732-4329-9141-85d2b020d133",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=bu_gKL8XlGA",
+      "answer": "Manny et ses outils",
+      "aliases": [
+        "Handy Manny"
+      ],
+      "hint": "Un bricoleur et sa caisse qui parle",
+      "duration": 63,
+      "fields": {
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "cbcad59e-436f-48ca-9846-88b04f12598d",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=LZAOMw4mWMA",
+      "answer": "Les Petits Einstein",
+      "aliases": [
+        "Little Einsteins"
+      ],
+      "hint": "Léo, Annie, Quincy, June et leur fusée",
+      "duration": 57,
+      "fields": {
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 5.3
+    },
+    {
+      "id": "7ec80bf1-87f8-4a8a-840d-50200db6e982",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=5svqdrPFCKs",
+      "answer": "Mes amis Tigrou et Winnie",
+      "aliases": [
+        "My Friends Tigger & Pooh"
+      ],
+      "hint": "Darby et les super détectives",
+      "duration": 58,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.9
+    },
+    {
+      "id": "b692fa17-8bb5-4560-b474-d7ba19e9b6d0",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=6spx81ij-rU",
+      "answer": "Charlotte aux fraises",
+      "aliases": [
+        "Strawberry Shortcake"
+      ],
+      "hint": "Une fillette au pays des desserts",
+      "duration": 59,
+      "fields": {
+        "year": "2003"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.7
+    },
+    {
+      "id": "bb019c17-c7a1-4ca9-bcbe-35e73186ff01",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=xenafhfhl9Q",
+      "answer": "Clifford",
+      "aliases": [
+        "Clifford, le gros chien rouge"
+      ],
+      "hint": "Émilie et son animal plus grand qu'une maison",
+      "duration": 60,
+      "fields": {
+        "year": "2000"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.4
+    },
+    {
+      "id": "fd6e29cb-080b-4e43-ade6-ebb41c751317",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_cWtqkGHHdA",
+      "answer": "Max et Ruby",
+      "aliases": [
+        "Max & Ruby"
+      ],
+      "hint": "Un petit lapin et sa grande sœur",
+      "duration": 33,
+      "fields": {
+        "year": "2002"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.5
+    },
+    {
+      "id": "a394a766-1350-475a-a205-ff2d72f0920e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QLPYJhKmHWM",
+      "answer": "Timothée va à l'école",
+      "aliases": [
+        "Timothy Goes to School"
+      ],
+      "hint": "Un raton laveur en maternelle",
+      "duration": 58,
+      "fields": {
+        "year": "2000"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -0.1
+    },
+    {
+      "id": "436bd6d0-f668-4505-bef2-e656eef5c020",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=C6Iu71d2Uv0",
+      "answer": "Eliot Kid",
+      "hint": "Un garçon à l'imagination débordante",
+      "still": true,
+      "duration": 30,
+      "fields": {
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.2
+    },
+    {
+      "id": "8b6165f9-a5ab-46ba-ad6a-fc66e25fd54a",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QUsX9ugSbco",
+      "answer": "Sally Bollywood",
+      "hint": "Une détective en herbe et son copain Doowee",
+      "duration": 100,
+      "fields": {
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.3
+    },
+    {
+      "id": "4dff7e35-ec47-442f-a47f-ce16743b3617",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fvY4xqGdV3Y",
+      "answer": "Yin Yang Yo !",
+      "aliases": [
+        "Yin Yang Yo"
+      ],
+      "hint": "Deux lapins apprennent le Woo Foo",
+      "duration": 53,
+      "fields": {
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.1
+    },
+    {
+      "id": "5e232b4c-e5ab-4a5b-bd19-19a5f775ab1e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T_l2Rzoz9mg",
+      "answer": "Baby Looney Tunes",
+      "hint": "Bugs, Titi et Taz en couches",
+      "duration": 30,
+      "fields": {
+        "year": "2002"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.1
+    },
+    {
+      "id": "682b17d8-c053-41b1-b815-f27e8bed3ee7",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=-W1cuRv6GRw",
+      "answer": "Valérian et Laureline",
+      "hint": "Deux agents spatio-temporels",
+      "duration": 35,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -0.9
+    },
+    {
+      "id": "33846d06-9519-4956-a7a1-f46f77ad67bf",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2ewFnTNPlxY",
+      "answer": "Gaston Lagaffe",
+      "aliases": [
+        "Gaston"
+      ],
+      "hint": "Le roi de la sieste au bureau",
+      "duration": 28,
+      "fields": {
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 0
+    },
+    {
+      "id": "611e3cba-bf66-4799-99e4-d66edf8a7ad0",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JKKJpYDilUw",
+      "answer": "Patates et Dragons",
+      "aliases": [
+        "Potatoes and Dragons"
+      ],
+      "hint": "Le roi Hugo veut chasser le monstre",
+      "duration": 29,
+      "fields": {
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -2.5
+    },
+    {
+      "id": "cb684c29-b281-4127-b390-e38f39fd415a",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Z39qBWxL3Yc",
+      "answer": "L'Odyssée",
+      "aliases": [
+        "Mission Odyssey"
+      ],
+      "hint": "Ulysse et ses compagnons rentrent à Ithaque",
+      "duration": 45,
+      "fields": {
+        "year": "2002"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.1
+    },
+    {
+      "id": "44ab7c41-15a2-49f7-b41d-5702c1b00abc",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1mZoBNDKoRs",
+      "answer": "Gawayn",
+      "hint": "Un petit écuyer et une princesse rapetissée",
+      "duration": 45,
+      "fields": {
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6
+    },
+    {
+      "id": "06358eb8-5f26-49d4-8040-bf161d34c387",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yT1chbRVeIg",
+      "answer": "Trollz",
+      "hint": "Des filles aux cheveux dressés et leurs pierres",
+      "duration": 63,
+      "fields": {
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.9
+    },
+    {
+      "id": "1c3d759f-14e9-4775-98cb-f07c15eed02d",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gQesvHMTES4",
+      "answer": "Grabouillon",
+      "hint": "Un chien et ses copains du chenil",
+      "duration": 40,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 7.4
+    },
+    {
+      "id": "d2772a61-59d0-4661-bee6-a68de98bcb35",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_rL6QjtCqAs",
+      "answer": "Cartouche",
+      "aliases": [
+        "Cartouche, prince des faubourgs"
+      ],
+      "hint": "Un voleur au grand cœur dans le vieux Paris",
+      "duration": 44,
+      "fields": {
+        "year": "2001"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.3
+    },
+    {
+      "id": "0e702a5d-230e-403d-a491-c45ecb78ca64",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=V3zxOGxDHno",
+      "answer": "Duel Masters",
+      "hint": "Shobu et ses cartes de créatures",
+      "duration": 35,
+      "fields": {
+        "year": "2002"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.9
+    },
+    {
+      "id": "db4b4703-6cc9-4146-ab7a-8a159da9631e",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=z_s81YG7CEM",
+      "answer": "Dinosaur King",
+      "hint": "Max, Rex et Zoé contre le gang Alpha",
+      "duration": 60,
+      "fields": {
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6
+    },
+    {
+      "id": "00bde6f8-4826-4258-b855-ec315cbdcc79",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=sirrTvLTL24",
+      "answer": "Huntik",
+      "aliases": [
+        "Huntik : À la recherche des Titans"
+      ],
+      "hint": "Lok Lambert et ses créatures invoquées",
+      "duration": 87,
+      "fields": {
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 3.1
+    },
+    {
+      "id": "dc71ca36-370f-4562-9100-c803e8232979",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eWDFnhaz8-Q",
+      "answer": "Tracteur Tom",
+      "aliases": [
+        "Tractor Tom"
+      ],
+      "hint": "Emma, Matt et les machines de la ferme",
+      "duration": 32,
+      "fields": {
+        "year": "2003"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 3.1
+    },
+    {
+      "id": "e0733228-6364-493c-997d-ce5d62962d6f",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nkP3IG2M7SQ",
+      "answer": "Monster Buster Club",
+      "aliases": [
+        "MBC"
+      ],
+      "hint": "Des enfants chassent les aliens à Single Town",
+      "duration": 39,
+      "fields": {
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4
+    },
+    {
+      "id": "8181fcde-c32a-45bf-bd3d-fdb1ceffeed0",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=E_ojzMQGZik",
+      "answer": "Marcelino",
+      "aliases": [
+        "Marcelino pan y vino"
+      ],
+      "hint": "Un orphelin élevé par des moines",
+      "duration": 66,
+      "fields": {
+        "year": "2000"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 0.5
+    },
+    {
+      "id": "953f34fd-14ca-4f7b-af26-2b7272ed3252",
+      "category": "dessins-animes",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Kz8bTvWpHz8",
+      "answer": "Dragon Booster",
+      "hint": "Artha et sa monture Beau",
+      "duration": 60,
+      "fields": {
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -9.1
     }
   ],
   "youtubeurs": [
