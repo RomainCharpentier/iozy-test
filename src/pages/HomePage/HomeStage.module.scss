@@ -55,20 +55,7 @@
   color: var(--iozy-text);
   font: inherit;
   font-weight: 700;
-  cursor: pointer;
-}
-
-.badge {
-  display: grid;
-  place-items: center;
-  min-width: 1.4rem;
-  height: 1.4rem;
-  padding: 0 0.3rem;
-  box-sizing: border-box;
-  border-radius: var(--iozy-radius-pill);
-  background: var(--iozy-text);
-  color: var(--iozy-bg);
-  font-size: 0.8125rem;
+  text-decoration: none;
 }
 
 .tag {
@@ -89,16 +76,12 @@
 
 .friend {
   max-width: 9rem;
-  min-height: 2.5rem;
-  padding: 0;
   overflow: hidden;
-  border: 0;
-  background: none;
   color: inherit;
-  font: inherit;
+  line-height: 2.5rem;
+  text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
-  cursor: pointer;
 }
 
 .dock {

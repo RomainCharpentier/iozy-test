@@ -101,9 +101,7 @@ describe('Profil', () => {
     })
     await renderProfile()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Créer un compte')
-    expect(screen.getByRole('link', { name: 'Mes soirées' }).getAttribute('href')).toBe(
-      '/profil?onglet=parties'
-    )
+    expect(screen.getByRole('link', { name: 'Nos soirées' }).getAttribute('href')).toBe('/soirees')
     // L'œil montre le mot de passe
     const password = screen.getByLabelText('Mot de passe') as HTMLInputElement
     expect(password.type).toBe('password')

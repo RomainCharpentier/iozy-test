@@ -87,8 +87,21 @@ describe('Amis', () => {
 
     view = (await lea('DELETE', '/account/friends/Tom')).body
     assert.strictEqual(view.friends.length, 0)
-    assert.deepStrictEqual(view.requests.map(r => r.pseudo), ['Tom'])
+    assert.strictEqual(view.requests.length, 0, 'retiré, il ne revient pas en demande')
+    assert.strictEqual((await tom('GET', '/account/friends')).body.friends.length, 0)
     assert.strictEqual((await client(app.url + '/api')('GET', '/account/friends')).status, 401)
+  })
+
+  test('refuser une demande la retire des deux côtés ; elle peut être refaite', async () => {
+    const lea = client(app.url + '/api')
+    const tom = client(app.url + '/api')
+    await lea('POST', '/account/signup', { pseudo: 'Léa', password: 'motdepasse1' })
+    await tom('POST', '/account/signup', { pseudo: 'Tom', password: 'motdepasse1' })
+    await lea('POST', '/account/friends', { pseudo: 'Tom' })
+    assert.deepStrictEqual((await tom('DELETE', '/account/friends/Léa')).body, { friends: [], requests: [] })
+    assert.strictEqual((await lea('GET', '/account/friends')).body.friends.length, 0)
+    const again = (await lea('POST', '/account/friends', { pseudo: 'Tom' })).body
+    assert.deepStrictEqual(again.friends.map(f => f.mutual), [false])
   })
 
   test('inviter : l’ami le voit quand l’invitant est dans un salon ; réservé aux amis réciproques', async () => {

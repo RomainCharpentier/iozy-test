@@ -17,6 +17,7 @@ import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
 import { AccountProvider } from '@/lib/account/GameAccount'
+import { FriendsProvider } from '@/lib/account/Friends'
 import { soundManager } from '@/utils/sounds'
 import { useIsLightTheme } from '@/hooks/useIsLightTheme'
 import LostScene from '@/components/common/LostScene'
@@ -30,6 +31,11 @@ const VideoImportPage = lazy(() => import('@/pages/EditorPage/VideoImportPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage/SettingsPage'))
 const ScreenPage = lazy(() => import('@/pages/ScreenPage/ScreenPage'))
 const ProfilePage = lazy(() => import('@/pages/ProfilePage/ProfilePage'))
+const LibraryPage = lazy(() => import('@/pages/LibraryPage/LibraryPage'))
+const ProposePage = lazy(() => import('@/pages/LibraryPage/ProposePage'))
+const ProposalsPage = lazy(() => import('@/pages/EditorPage/ProposalsPage'))
+const FriendsPage = lazy(() => import('@/pages/FriendsPage/FriendsPage'))
+const EveningsPage = lazy(() => import('@/pages/EveningsPage/EveningsPage'))
 const EveningPage = lazy(() => import('@/pages/EveningsPage/EveningPage'))
 const UsersPage = lazy(() => import('@/pages/UsersPage/UsersPage'))
 const AvatarLabPage = lazy(() => import('@/pages/AvatarLabPage/AvatarLabPage'))
@@ -101,61 +107,67 @@ function App() {
         {/* Qui est connecté (le compte du jeu), demandé une fois avant tout : son
             pseudo est le nom de joueur, son avatar celui des parties. */}
         <AccountProvider>
-          {/* La coquille (en-tête, grille, barre au pouce) habille tout, sauf la télé. */}
-          <AppShell>
-            <ErrorBoundary>
-              <Suspense
-                fallback={
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      minHeight: '100vh',
-                      color: 'var(--text-color)',
-                    }}
-                  >
-                    <div style={{ textAlign: 'center' }}>
-                      <div className={styles.spinner} style={{ margin: '0 auto 1rem' }} />
-                      <p>Chargement...</p>
+          <FriendsProvider>
+            {/* La coquille (en-tête, grille, barre au pouce) habille tout, sauf la télé. */}
+            <AppShell>
+              <ErrorBoundary>
+                <Suspense
+                  fallback={
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        minHeight: '100vh',
+                        color: 'var(--text-color)',
+                      }}
+                    >
+                      <div style={{ textAlign: 'center' }}>
+                        <div className={styles.spinner} style={{ margin: '0 auto 1rem' }} />
+                        <p>Chargement...</p>
+                      </div>
                     </div>
-                  </div>
-                }
-              >
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/rejoindre/:code" element={<InvitePage />} />
-                  <Route path="/salon/:code" element={<SalonPage />} />
-                  <Route path="/editeur" element={<EditorPage />} />
-                  <Route path="/editeur/importer" element={<VideoImportPage />} />
-                  <Route path="/utilisateurs" element={<UsersPage />} />
-                  <Route path="/atelier-avatars" element={<AvatarLabPage />} />
-                  <Route path="/atelier-skins" element={<SkinWorkshopPage />} />
-                  <Route path="/reglages" element={<SettingsPage />} />
-                  <Route path="/ecran" element={<ScreenPage />} />
-                  <Route path="/profil" element={<ProfilePage />} />
-                  <Route
-                    path="/soirees"
-                    element={<Navigate to="/profil?onglet=parties" replace />}
-                  />
-                  <Route path="/soirees/:id" element={<EveningPage />} />
-                  {/* Anciennes adresses */}
-                  <Route path="/username" element={<Navigate to="/" replace />} />
-                  <Route path="/categories" element={<Navigate to="/" replace />} />
-                  <Route path="/room/create" element={<Navigate to="/" replace />} />
-                  <Route path="/room/join" element={<LegacyJoinRedirect />} />
-                  <Route path="/game" element={<LegacyGameRedirect />} />
-                  <Route path="/editor" element={<Navigate to="/editeur" replace />} />
-                  <Route path="/packs/importer" element={<LegacyEditorImportRedirect />} />
-                  <Route path="/packs/joueurs" element={<Navigate to="/utilisateurs" replace />} />
-                  <Route path="/packs/*" element={<Navigate to="/editeur" replace />} />
-                  <Route path="/editor/import-video" element={<LegacyEditorImportRedirect />} />
-                  <Route path="/settings" element={<Navigate to="/reglages" replace />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </Suspense>
-            </ErrorBoundary>
-          </AppShell>
+                  }
+                >
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/rejoindre/:code" element={<InvitePage />} />
+                    <Route path="/salon/:code" element={<SalonPage />} />
+                    <Route path="/editeur" element={<EditorPage />} />
+                    <Route path="/editeur/importer" element={<VideoImportPage />} />
+                    <Route path="/editeur/propositions" element={<ProposalsPage />} />
+                    <Route path="/utilisateurs" element={<UsersPage />} />
+                    <Route path="/atelier-avatars" element={<AvatarLabPage />} />
+                    <Route path="/atelier-skins" element={<SkinWorkshopPage />} />
+                    <Route path="/reglages" element={<SettingsPage />} />
+                    <Route path="/ecran" element={<ScreenPage />} />
+                    <Route path="/profil" element={<ProfilePage />} />
+                    <Route path="/bibliotheque" element={<LibraryPage />} />
+                    <Route path="/bibliotheque/proposer" element={<ProposePage />} />
+                    <Route path="/amis" element={<FriendsPage />} />
+                    <Route path="/soirees" element={<EveningsPage />} />
+                    <Route path="/soirees/:id" element={<EveningPage />} />
+                    {/* Anciennes adresses */}
+                    <Route path="/username" element={<Navigate to="/" replace />} />
+                    <Route path="/categories" element={<Navigate to="/" replace />} />
+                    <Route path="/room/create" element={<Navigate to="/" replace />} />
+                    <Route path="/room/join" element={<LegacyJoinRedirect />} />
+                    <Route path="/game" element={<LegacyGameRedirect />} />
+                    <Route path="/editor" element={<Navigate to="/editeur" replace />} />
+                    <Route path="/packs/importer" element={<LegacyEditorImportRedirect />} />
+                    <Route
+                      path="/packs/joueurs"
+                      element={<Navigate to="/utilisateurs" replace />}
+                    />
+                    <Route path="/packs/*" element={<Navigate to="/editeur" replace />} />
+                    <Route path="/editor/import-video" element={<LegacyEditorImportRedirect />} />
+                    <Route path="/settings" element={<Navigate to="/reglages" replace />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+              </ErrorBoundary>
+            </AppShell>
+          </FriendsProvider>
         </AccountProvider>
       </BrowserRouter>
     </GameProvider>

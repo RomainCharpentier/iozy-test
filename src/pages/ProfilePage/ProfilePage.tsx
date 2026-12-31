@@ -1,13 +1,12 @@
 import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { CloudOff, Gem, Package, Pencil, Undo2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { soundManager } from '@/utils/sounds'
 import Arrival from '@/components/account/Arrival'
 import EmptyState from '@/components/common/EmptyState'
-import EveningsPage from '@/pages/EveningsPage/EveningsPage'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
 import { gameToResume, type ProfileLinkState } from '@/lib/account/profileLink'
 import {
@@ -26,8 +25,8 @@ import PlayerCard from '@/pages/ProfilePage/ui/PlayerCard'
 import PackOpening from '@/pages/ProfilePage/ui/PackOpening'
 import Wardrobe, { type Trial } from '@/pages/ProfilePage/ui/Wardrobe'
 
-/** Ce que montre la droite du Profil (`?onglet=`) : la carte par défaut, l'inventaire, toutes les parties */
-type View = 'carte' | 'cabine' | 'parties'
+/** Ce que montre la droite du Profil (`?onglet=`) : la carte par défaut, l'inventaire */
+type View = 'carte' | 'cabine'
 
 /** Ce qui n'est pas encore à soi dans un chibi : le personnage (sa première palette), son skin, son chroma */
 const missingOf = (progress: AccountProgress, { avatar, palette, chroma }: ChibiChoice) =>
@@ -50,7 +49,7 @@ function trialInfo(progress: AccountProgress, trial: Trial) {
 
 /**
  * `/profil` (maquettes du 2026-12-29) : la carte du joueur à gauche ; à droite ses chiffres,
- * univers, succès et dernières soirées, ou toutes ses soirées (`?onglet=parties`).
+ * univers et succès.
  * « Personnaliser » (`?onglet=cabine`) prend toute la page. Sans compte, la carte pour en créer un ;
  * sitôt créé, le choix du personnage, puis jouer (ou retourner au salon d'où l'on vient).
  */
@@ -195,10 +194,10 @@ export default function ProfilePage() {
     }
   }
 
-  // La vue vit dans l'URL (`?onglet=cabine`, `?onglet=parties`) : un lien y mène, le retour y revient
+  // La vue vit dans l'URL (`?onglet=cabine`) : un lien y mène, le retour y revient
   const [params, setParams] = useSearchParams()
   const asked = params.get('onglet')
-  const view: View = asked === 'parties' || (asked === 'cabine' && account) ? asked : 'carte'
+  const view: View = asked === 'cabine' && account ? asked : 'carte'
   const showView = (next: View) => {
     setTrial(null)
     setParams(next === 'carte' ? {} : { onglet: next }, { replace: true })
@@ -206,7 +205,10 @@ export default function ProfilePage() {
 
   const packs = progress?.packs.available ?? 0
 
-  if (!account && view === 'carte') {
+  // Ancienne adresse des soirées
+  if (asked === 'parties') return <Navigate to="/soirees" replace />
+
+  if (!account) {
     const login = linkState?.login === true
     return (
       <AccountForm
@@ -218,7 +220,7 @@ export default function ProfilePage() {
     )
   }
 
-  if (account && arriving) {
+  if (arriving) {
     return <Arrival account={account} onPlay={() => navigate(game ?? '/')} />
   }
 
@@ -247,7 +249,7 @@ export default function ProfilePage() {
           onDone={() => showView('carte')}
         />
       ) : (
-        <div className={`${page.page} ${view === 'parties' ? page.fit : ''}`}>
+        <div className={page.page}>
           <PlayerCard
             name={playerNameOf(account)}
             look={{ bg: worn.bg, effect: worn.effect, title: titleLabel, chibi: worn.chibi }}
@@ -275,9 +277,7 @@ export default function ProfilePage() {
             }
           />
           <div className={page.main}>
-            {view === 'parties' ? (
-              <EveningsPage />
-            ) : failed ? (
+            {failed ? (
               <EmptyState
                 icon={CloudOff}
                 title="Ta progression ne répond pas"

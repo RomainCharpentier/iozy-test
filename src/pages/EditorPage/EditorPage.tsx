@@ -5,10 +5,8 @@ import { QuestionService } from '@/services/questionService'
 import { canEditBank } from '@/services/bankService'
 import type { Question } from '@/types'
 import QuestionEditor from '@/pages/EditorPage/QuestionEditor'
+import EditorReserved from '@/pages/EditorPage/EditorReserved'
 import CategoryManager from '@/pages/EditorPage/CategoryManager'
-import BackLink from '@/components/common/BackLink'
-import { Lock } from 'lucide-react'
-import EmptyState from '@/components/common/EmptyState'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 
 export default function EditorPage() {
@@ -55,26 +53,7 @@ export default function EditorPage() {
     }
   }
 
-  if (isReserved) {
-    // Servie sous /test à côté d'IozyCore, la connexion se fait à la racine du site
-    const canSignIn = import.meta.env.BASE_URL !== '/'
-    return (
-      <>
-        <BackLink to="/" label="Jouer" />
-        <EmptyState
-          icon={Lock}
-          title="Réservé à l’éditeur de la banque"
-          action={
-            canSignIn ? (
-              <a className={`${ds.btn} ${ds.btnPrimary}`} href="/">
-                Se connecter
-              </a>
-            ) : undefined
-          }
-        />
-      </>
-    )
-  }
+  if (isReserved) return <EditorReserved />
 
   if (showCategories) {
     return (

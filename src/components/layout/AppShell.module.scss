@@ -128,6 +128,22 @@
 /* La capsule de verre d'IozyKit (`.iozy-onglets`) ; ici, la bascule seule. */
 .tabBar {
   z-index: var(--z-sticky);
+
+  // Chaque onglet à la largeur de son nom : les six d'un admin se lisent en entier
+  a {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 0.2rem;
+  }
+}
+
+/* Au coin de l'icône */
+.tabBadge {
+  position: absolute;
+  top: 0.15rem;
+  left: 50%;
+  margin-left: 0.35rem;
 }
 
 @media (min-width: 1024px) {

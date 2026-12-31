@@ -184,12 +184,7 @@ export default function EveningPage() {
 
 function BackToList() {
   return (
-    <Link
-      to="/profil?onglet=parties"
-      className={page.iconBtn}
-      aria-label="Mes soirées"
-      title="Mes soirées"
-    >
+    <Link to="/soirees" className={page.iconBtn} aria-label="Nos soirées" title="Nos soirées">
       <ArrowLeft size={20} aria-hidden="true" />
     </Link>
   )

@@ -315,14 +315,14 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     res.json(friendsView(next, accounts, roomRepository.getAll()));
   }
 
-  /** Retire un ami (ou refuse une demande : rien à faire, elle reste chez l'autre) */
+  /** Coupe le lien des deux côtés : retirer un ami, annuler sa demande ou en refuser une */
   async function removeFriend(req, res) {
     const { account } = await currentAccount(req);
     if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
     const target = await findAccountByPseudo(String(req.params.pseudo ?? ''));
-    const next = target
-      ? await updateAccount(account.id, { friends: (account.friends ?? []).filter(id => id !== target.id) }, now())
-      : account;
+    const without = id => ({ friends: list => list.filter(other => other !== id) });
+    if (target?.friends?.includes(account.id)) await updateAccount(target.id, without(account.id), now());
+    const next = target ? await updateAccount(account.id, without(target.id), now()) : account;
     const accounts = (await listAccounts(now())).map(entry => entry.account);
     res.json(friendsView(next, accounts, roomRepository.getAll()));
   }

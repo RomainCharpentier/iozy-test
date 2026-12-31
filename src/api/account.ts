@@ -13,6 +13,8 @@ export interface GameAccount {
   avatar: string
   createdAt: string
   level: number
+  /** Le chemin parcouru dans le niveau, de 0 à 100 */
+  levelPercent?: number
   look: PlayerLook | null
 }
 

@@ -1,5 +1,72 @@
-// La tête du chibi remplit le rond du lien (52 px, liseré compris) : à sa taille propre, elle y flottait petite.
+// L'avatar, puis le pseudo et le niveau en bureau ; au téléphone, l'avatar seul
+.player {
+  display: flex;
+  align-items: center;
+  border-radius: var(--iozy-radius-pill);
+  color: var(--iozy-text);
+  text-decoration: none;
+
+  &:hover,
+  &[aria-current='page'] {
+    background: var(--iozy-surface2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 1px;
+  }
+}
+
+// La tête du chibi remplit le rond (liseré compris) : à sa taille propre, elle y flottait petite.
 .avatar {
   width: 100%;
   height: 100%;
+}
+
+.who {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 5.5rem;
+  max-width: 9rem;
+  padding: 0 1rem 0 0.65rem;
+  line-height: 1;
+
+  b {
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1099px) {
+    display: none;
+  }
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--iozy-text-dim);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.track {
+  flex: 1;
+  height: 0.3rem;
+  min-width: 2rem;
+  overflow: hidden;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-line-strong);
+
+  i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--iozy-text);
+  }
 }

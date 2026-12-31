@@ -1,6 +1,7 @@
 /**
  * Routes publiques de la banque (F-02) : ce que l'accueil, le salon et la
- * partie ont besoin de savoir, sans une seule réponse liée à son extrait.
+ * partie ont besoin de savoir, sans une seule réponse liée à son extrait. La bibliothèque, elle,
+ * montre les titres et leurs vidéos (choix du 2026-12-31), jamais pendant qu'une manche les cache.
  * La banque entière (`GET /api/questions`) est réservée à qui peut l'éditer.
  */
 import { loadQuestions } from '../infrastructure/questionRepository.js';
@@ -8,6 +9,7 @@ import { loadDeadKeys } from '../infrastructure/linkCheckRepository.js';
 import { bankSummary, normalizeCategoryList, playableQuestions, questionKey } from '../domain/bank.js';
 import { dictionaryFor } from '../domain/answerDictionary.js';
 import { artistsFor } from '../domain/artists.js';
+import { libraryOf } from '../domain/library.js';
 import { difficultyOf } from '../domain/difficulty.js';
 import { loadExtractStats } from '../infrastructure/extractStatsRepository.js';
 
@@ -42,6 +44,17 @@ export async function getBankSummary(req, res) {
     res.json(once(data, `résumé|${[...dead].join('|')}`, () => bankSummary(playableQuestions(data, dead))));
   } catch (error) {
     console.error('Erreur lors du résumé de la banque:', error);
+    res.status(500).json({ error: 'Banque de questions illisible' });
+  }
+}
+
+/** GET /api/library - les sons du jeu par œuvre ; les liens morts n'y sont pas */
+export async function getLibrary(req, res) {
+  try {
+    const [data, dead] = await Promise.all([loadQuestions({ recent: true }), loadDeadKeys()]);
+    res.json(once(data, `œuvres|${[...dead].join('|')}`, () => libraryOf(data, dead)));
+  } catch (error) {
+    console.error('Erreur lors de la lecture de la bibliothèque:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });
   }
 }

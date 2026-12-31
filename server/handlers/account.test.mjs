@@ -78,7 +78,7 @@ describe('Comptes du jeu', () => {
     const created = await me.call('POST', '/test/api/account/signup', { pseudo: 'Léa', password: 'motdepasse1', avatar: '🎸' })
     assert.strictEqual(created.status, 201)
     const { look: newLook, ...publicAccount } = created.body.account
-    assert.deepStrictEqual({ ...publicAccount, createdAt: 'x' }, { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 1 })
+    assert.deepStrictEqual({ ...publicAccount, createdAt: 'x' }, { pseudo: 'Léa', avatar: '🎸', createdAt: 'x', level: 1, levelPercent: 0 })
     // Un nouveau compte a déjà un chibi (tiré de son id), sans fond ni cadre
     assert.deepStrictEqual([newLook.bg, newLook.frame, typeof newLook.chibi.avatar], ['aucun', 'aucun', 'string'])
     assert.match(created.setCookie, /^iozytest_session=[\w-]{43}; Max-Age=2592000; Path=\/test; HttpOnly; SameSite=Lax$/)

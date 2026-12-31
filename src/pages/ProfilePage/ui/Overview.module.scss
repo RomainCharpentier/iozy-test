@@ -138,29 +138,3 @@
     }
   }
 }
-
-.recent {
-  flex: 1 0 auto;
-}
-
-.all {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  margin: -0.5rem 0 -0.5rem auto;
-  color: var(--iozy-text-dim);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-decoration: none;
-
-  &:hover {
-    color: var(--iozy-text);
-  }
-
-  &:focus-visible {
-    border-radius: 4px;
-    outline: 2px solid var(--iozy-accent);
-    outline-offset: 2px;
-  }
-}

@@ -11,7 +11,7 @@ import { getPlaylistVideos, getVideoDuration } from '../handlers/youtubeHandlers
 import { createWriteGuard } from './writeGuard.js';
 import { clientIp, createCounter } from './rateLimit.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
-import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
+import { getBankSummary, getBankSuggestions, getBankDifficulty, getLibrary } from '../handlers/bankHandlers.js';
 import { refreshRoomAccount } from '../handlers/roomHandlers.js';
 import { createEveningHandlers } from '../handlers/eveningHandlers.js';
 import { accountOfRequest, createAccountHandlers } from '../handlers/accountHandlers.js';
@@ -20,6 +20,9 @@ import { loadEvenings } from '../infrastructure/eveningRepository.js';
 import { toPlayerCard, versusOf } from '../domain/playerCard.js';
 import { createAdminHandlers } from '../handlers/adminHandlers.js';
 import { getTrash, restoreTrashItem, deleteTrashItem } from '../handlers/trashHandlers.js';
+import {
+  acceptProposal, createProposal, getMyProposals, getProposals, refuseProposal, removeMyProposal,
+} from '../handlers/proposalHandlers.js';
 import { createLinkHandlers } from '../handlers/linkHandlers.js';
 import { createSkinHandlers } from '../handlers/skinHandlers.js';
 import { appVersion } from './version.js';
@@ -134,8 +137,17 @@ export function createExpressApp({
   // Ce que le jeu peut lire sans voir une réponse
   api.get('/bank/summary', getBankSummary);
   api.get('/bank/suggestions', getBankSuggestions);
+  api.get('/library', getLibrary);
   // Difficulté des extraits (D-02) : pour l'éditeur
   api.get('/bank/difficulty', writeGuard, getBankDifficulty);
+
+  // Sons proposés par les joueurs : `mine` pour un compte, le reste pour l'éditeur
+  api.get('/proposals/mine', getMyProposals);
+  api.post('/proposals/mine', createProposal);
+  api.delete('/proposals/mine/:id', removeMyProposal);
+  api.get('/proposals', writeGuard, getProposals);
+  api.post('/proposals/:id/accept', writeGuard, acceptProposal);
+  api.post('/proposals/:id/refuse', writeGuard, refuseProposal);
 
   // Comptes du jeu : un compte par app, session dans un cookie HttpOnly
   api.post('/account/signup', accountHandlers.signup);

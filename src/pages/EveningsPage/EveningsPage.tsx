@@ -7,6 +7,7 @@ import { ArrowLeft, CalendarHeart, ChevronRight } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import { Faces, Rank } from '@/pages/EveningsPage/ui/bits'
+import MyCard from '@/pages/ProfilePage/ui/MyCard'
 import {
   describeEveningSize,
   formatEveningDate,
@@ -14,12 +15,27 @@ import {
   type EveningSummary,
 } from '@/services/eveningService'
 
+/** `/soirees` : la carte du joueur, et toutes ses soirées */
+export default function EveningsPage() {
+  useEffect(() => {
+    document.title = 'Nos soirées · IozyTest'
+  }, [])
+  return (
+    <div className={`${page.page} ${page.fit}`}>
+      <MyCard />
+      <div className={page.main}>
+        <Evenings />
+      </div>
+    </div>
+  )
+}
+
 /**
- * « Mes soirées » (N-02), dans le Profil : celles jouées sur cet appareil (et, connecté, sur le
- * compte), la plus récente d'abord, gardées un an. `limit` : les dernières seulement, sans titre
- * ni filtre. « Effacer mon nom » (Q-09) est dans les Réglages.
+ * Les soirées (N-02) jouées sur cet appareil (et, connecté, sur le compte), la plus récente
+ * d'abord, gardées un an. `limit` : les dernières seulement, sans titre ni filtre (page Amis).
+ * « Effacer mon nom » (Q-09) est dans les Réglages.
  */
-export default function EveningsPage({ limit }: { limit?: number }) {
+export function Evenings({ limit }: { limit?: number }) {
   const [evenings, setEvenings] = useState<EveningSummary[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [wonOnly, setWonOnly] = useState(false)
@@ -63,7 +79,7 @@ export default function EveningsPage({ limit }: { limit?: number }) {
         icon={CalendarHeart}
         title="Pas encore de partie"
         action={
-          <Link to="/" className={`${ds.btn} ${ds.btnPrimary}`}>
+          <Link to="/" className={`${ds.btn} ${limit ? ds.btnSecondary : ds.btnPrimary}`}>
             Jouer
           </Link>
         }
@@ -93,11 +109,11 @@ export default function EveningsPage({ limit }: { limit?: number }) {
   return (
     <section className={`${page.panel} ${page.grow}`} aria-labelledby="my-evenings">
       <div className={page.head}>
-        <Link to="/profil" className={page.iconBtn} aria-label="Profil" title="Profil">
+        <Link to="/amis" className={page.iconBtn} aria-label="Amis" title="Amis">
           <ArrowLeft size={20} aria-hidden="true" />
         </Link>
         <h2 id="my-evenings" className={page.title}>
-          Mes soirées
+          Nos soirées
         </h2>
         {evenings && evenings.length > 0 && (
           <div

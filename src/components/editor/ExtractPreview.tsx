@@ -5,6 +5,7 @@ import ThemeIcon from '@/components/common/ThemeIcon'
 import { getYouTubeThumbnailUrl, hideCaptions } from '@/utils/youtube'
 import { endOf, type ExtractDraft } from '@/components/editor/extractDraft'
 import { parseTimecode } from '@/utils/timecode'
+import { useMediaMuted } from '@/hooks/useMediaMuted'
 import { extractGain, useMediaVolume } from '@/hooks/useMediaVolume'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 
@@ -42,10 +43,17 @@ export default function ExtractPreview({
 }
 
 /** L'extrait au volume de la partie : le curseur de la fiche s'entend en direct */
-function ExtractPlayer({ videoId, draft }: { videoId: string; draft: ExtractDraft }) {
+export function ExtractPlayer({
+  videoId,
+  draft,
+}: {
+  videoId: string
+  draft: Pick<ExtractDraft, 'startText' | 'endText' | 'loudness' | 'volume'>
+}) {
   const { isReady: apiReady, error } = useYouTubeAPI()
   const containerRef = useRef<HTMLDivElement>(null)
   const [player, setPlayer] = useState<YT.Player | null>(null)
+  const muted = useMediaMuted()
   const volume = Math.round(useMediaVolume() * extractGain(draft))
   // La plage du clic : la changer ensuite ne relance pas la lecture
   const [range] = useState({
@@ -78,6 +86,11 @@ function ExtractPlayer({ videoId, draft }: { videoId: string; draft: ExtractDraf
   useEffect(() => {
     player?.setVolume(volume)
   }, [player, volume])
+
+  useEffect(() => {
+    if (muted) player?.mute()
+    else player?.unMute()
+  }, [player, muted])
 
   return (
     <div className={styles.preview}>

@@ -1,0 +1,145 @@
+@use '../../styles/breakpoints' as bp;
+
+.add {
+  display: flex;
+  gap: 0.75rem;
+
+  input {
+    width: 18rem;
+    min-width: 0;
+  }
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    width: 100%;
+
+    input {
+      flex: 1;
+      width: 0;
+    }
+  }
+}
+
+.columns {
+  display: grid;
+  align-items: start;
+  gap: var(--page-gap);
+
+  @media (min-width: #{bp.$bp-lg}) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  & + & {
+    border-top: 1px solid var(--iozy-line);
+  }
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    gap: 0.7rem;
+  }
+}
+
+.face {
+  flex: none;
+  width: 3.75rem;
+  height: 3.75rem;
+
+  @media (max-width: #{bp.$bp-sm - 1px}) {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+.who {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+
+  b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  small {
+    color: var(--iozy-text-dim);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}
+
+// Il joue : ça se lit d'un coup d'œil
+.friend[data-playing] small {
+  color: var(--iozy-text);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--iozy-radius-pill);
+  background: transparent;
+  color: var(--iozy-text-dim);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+    color: var(--iozy-text);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+.skeleton {
+  height: 3.75rem;
+  border-radius: var(--iozy-radius-card);
+}
+
+.all {
+  margin-left: auto;
+  padding: 0.5rem 0;
+  color: var(--iozy-text-dim);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--iozy-text);
+  }
+
+  &:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 2px;
+  }
+}

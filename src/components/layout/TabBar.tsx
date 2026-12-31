@@ -3,6 +3,8 @@ import { visibleNavItems } from '@/components/layout/navItems'
 import { useAccount } from '@/lib/account/GameAccount'
 import { useProfileLink } from '@/lib/account/profileLink'
 import { useCanEdit } from '@/hooks/useCanEdit'
+import { useNavBadges } from '@/components/layout/useNavBadges'
+import header from '@/components/layout/Header.module.scss'
 import styles from '@/components/layout/AppShell.module.scss'
 
 /** Barre au pouce (< 1024 px) : la capsule de verre d'IozyKit
@@ -12,6 +14,7 @@ export default function TabBar() {
   const { pathname } = useLocation()
   const linkState = useProfileLink()
   const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
+  const badges = useNavBadges()
   return (
     <nav
       className={`iozy-verre iozy-verre--fort iozy-onglets ${styles.tabBar}`}
@@ -29,6 +32,9 @@ export default function TabBar() {
           >
             <Icone size={20} strokeWidth={actif ? 2.15 : 1.75} aria-hidden="true" />
             <span>{label}</span>
+            {badges[to] > 0 && (
+              <span className={`${header.badge} ${styles.tabBadge}`}>{badges[to]}</span>
+            )}
           </Link>
         )
       })}

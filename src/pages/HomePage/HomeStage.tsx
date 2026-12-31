@@ -1,10 +1,10 @@
 import styles from '@/pages/HomePage/HomeStage.module.scss'
 import { useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Play, Plus, Users } from 'lucide-react'
 import Scene, { type SceneFigure } from '@/components/common/Scene'
-import Friends, { FriendAction } from '@/pages/HomePage/Friends'
-import { useFriends } from '@/pages/HomePage/useFriends'
+import FriendAction from '@/components/account/FriendAction'
+import { useFriends } from '@/lib/account/Friends'
 import { useAccount } from '@/lib/account/GameAccount'
 import { chibiOf } from '@/lib/avatar/player'
 import { normalizeRoomCode } from '@/services/roomService'
@@ -47,7 +47,6 @@ export default function HomeStage({
   const navigate = useNavigate()
   const account = useAccount()
   const friends = useFriends()
-  const [listOpen, setListOpen] = useState(false)
   const [roomCode, setRoomCode] = useState('')
   const code = normalizeRoomCode(roomCode)
   // Le bouton attend un code complet (UX-22) : 2 lettres menaient à la page d'erreur
@@ -77,9 +76,9 @@ export default function HomeStage({
         scale: CAST[place].scale,
         tag: (
           <span className={styles.tag}>
-            <button type="button" className={styles.friend} onClick={() => setListOpen(true)}>
+            <Link to="/amis" className={styles.friend}>
               {friend.pseudo}
-            </button>
+            </Link>
             <FriendAction friend={friend} {...actions} />
           </span>
         ),
@@ -91,7 +90,6 @@ export default function HomeStage({
     soundManager.play('enter')
     action()
   }
-  const requests = friends.view?.requests.length ?? 0
 
   return (
     <Scene
@@ -104,18 +102,10 @@ export default function HomeStage({
         On joue ?
       </h1>
       {account && (
-        <button type="button" className={styles.friends} onClick={() => setListOpen(true)}>
+        <Link to="/amis" className={styles.friends}>
           <Users size={18} aria-hidden="true" />
           Amis
-          {requests > 0 && (
-            <span
-              className={styles.badge}
-              aria-label={`${requests} demande${requests > 1 ? 's' : ''}`}
-            >
-              {requests}
-            </span>
-          )}
-        </button>
+        </Link>
       )}
       <div className={styles.dock}>
         {status && (
@@ -174,7 +164,6 @@ export default function HomeStage({
           Jouer en solo
         </button>
       </div>
-      {listOpen && <Friends {...friends} {...actions} onClose={() => setListOpen(false)} />}
     </Scene>
   )
 }

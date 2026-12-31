@@ -20,10 +20,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import ThemeIcon from '@/components/common/ThemeIcon'
 import { themeLookOf } from '@/lib/game/themeLook'
-import EveningsPage from '@/pages/EveningsPage/EveningsPage'
 import { loadCategories } from '@/services/categoryService'
 import type { AccountProgress } from '@/services/accountService'
 import type { CategoryInfo } from '@/types'
@@ -59,7 +57,7 @@ const MEDAL_ICONS: Record<string, LucideIcon> = {
 const seconds = (ms: number) =>
   `${(ms / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} s`
 
-/** La droite du Profil connecté : chiffres, univers, succès, dernières soirées */
+/** La droite du Profil connecté : chiffres, univers, succès */
 export default function Overview({ progress }: { progress: AccountProgress }) {
   const { stats } = progress
   return (
@@ -88,15 +86,6 @@ export default function Overview({ progress }: { progress: AccountProgress }) {
         <Universes byTheme={stats.byTheme ?? {}} />
         <Medals progress={progress} />
       </div>
-      <section className={`${page.panel} ${styles.recent}`} aria-labelledby="profile-games">
-        <h2 id="profile-games" className={page.subtitle}>
-          Dernières soirées
-          <Link to="/profil?onglet=parties" className={styles.all}>
-            Tout voir
-          </Link>
-        </h2>
-        <EveningsPage limit={5} />
-      </section>
     </>
   )
 }

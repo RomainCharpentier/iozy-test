@@ -36,8 +36,8 @@ export default function AccountForm({
             onMode={setMode}
           />
           {/* Sans compte, les parties jouées sur cet appareil restent à portée */}
-          <Link to="/profil?onglet=parties" className={styles.link}>
-            Mes soirées
+          <Link to="/soirees" className={styles.link}>
+            Nos soirées
           </Link>
         </section>
       </div>

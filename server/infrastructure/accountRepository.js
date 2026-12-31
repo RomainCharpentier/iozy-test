@@ -110,7 +110,7 @@ export function updateAccount(id, { pseudo, avatar, look, role, passwordHash, fr
     if (role === 'admin' || role === 'editeur') next.role = role;
     else if (role !== undefined) delete next.role;
     if (passwordHash !== undefined) next.passwordHash = passwordHash;
-    if (friends !== undefined) next.friends = friends;
+    if (friends !== undefined) next.friends = typeof friends === 'function' ? friends(next.friends ?? []) : friends;
     if (prefs !== undefined) next.prefs = prefs;
     if (ban) next.ban = ban;
     else if (ban === null) delete next.ban;

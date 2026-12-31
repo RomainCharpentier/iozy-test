@@ -6,10 +6,11 @@ import { NAV_ITEMS, destinationLabelFor, visibleNavItems } from '@/components/la
  * ses destinations, jamais celles de la collection, qu'on rejoint par la marque.
  */
 describe('les destinations de l’app', () => {
-  it('ne sont que les siennes : jouer, le profil, l’éditeur, les skins et les utilisateurs', () => {
+  it('ne sont que les siennes : jouer, la bibliothèque, les amis, l’éditeur, les skins et les utilisateurs', () => {
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
       'Jouer',
-      'Profil',
+      'Bibliothèque',
+      'Amis',
       'Éditeur',
       'Skins',
       'Utilisateurs',
@@ -26,19 +27,21 @@ describe('les destinations de l’app', () => {
   it('nomment la destination d’un lien retour', () => {
     expect(destinationLabelFor('/editeur/importer')).toEqual({ to: '/editeur', label: 'Éditeur' })
     expect(destinationLabelFor('/reglages')).toEqual({ to: '/reglages', label: 'Réglages' })
-    expect(destinationLabelFor('/soirees/abc')).toEqual({ to: '/profil', label: 'Profil' })
+    expect(destinationLabelFor('/soirees/abc')).toEqual({ to: '/amis', label: 'Amis' })
+    // Hors du menu, le Profil se nomme quand même
+    expect(destinationLabelFor('/profil')).toEqual({ to: '/profil', label: 'Profil' })
   })
 })
 
 /** A-12 : l'entrée « Éditeur » n'apparaît que pour qui peut éditer la banque. */
 describe('visibleNavItems', () => {
-  it('montre Jouer et Profil à tous, l’éditeur à qui gère la banque, les utilisateurs à l’admin', () => {
-    expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(['Jouer', 'Profil'])
-    expect(visibleNavItems(false).map((i) => i.label)).toEqual(['Jouer', 'Profil'])
-    expect(visibleNavItems(true).map((i) => i.label)).toEqual(['Jouer', 'Profil', 'Éditeur'])
+  it('montre Jouer, Bibliothèque et Amis à tous, l’éditeur à qui gère la banque, les utilisateurs à l’admin', () => {
+    const everyone = ['Jouer', 'Bibliothèque', 'Amis']
+    expect(visibleNavItems(undefined).map((i) => i.label)).toEqual(everyone)
+    expect(visibleNavItems(false).map((i) => i.label)).toEqual(everyone)
+    expect(visibleNavItems(true).map((i) => i.label)).toEqual([...everyone, 'Éditeur'])
     expect(visibleNavItems(true, true).map((i) => i.label)).toEqual([
-      'Jouer',
-      'Profil',
+      ...everyone,
       'Éditeur',
       'Skins',
       'Utilisateurs',

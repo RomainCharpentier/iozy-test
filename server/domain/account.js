@@ -16,7 +16,7 @@
  */
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { levelOf, normalizeProgress, toPublicLook } from './progress.js';
+import { levelProgress, normalizeProgress, toPublicLook } from './progress.js';
 
 const scryptAsync = promisify(scrypt);
 
@@ -132,13 +132,16 @@ export function isBanned(account, now = Date.now()) {
 
 /** Ce que le client voit d'un compte : jamais l'id, l'empreinte ni la clé */
 export function toPublicAccount(account) {
+  const { level, xp, from, to } = levelProgress(normalizeProgress(account.progress).xp);
   return {
     ...(isAdmin(account) ? { admin: true } : {}),
     ...(isEditor(account) ? { editor: true } : {}),
     pseudo: account.pseudo,
     avatar: account.avatar,
     createdAt: account.createdAt,
-    level: levelOf(normalizeProgress(account.progress).xp),
+    level,
+    // Le chemin parcouru dans le niveau : la barre de l'en-tête
+    levelPercent: Math.floor((100 * (xp - from)) / (to - from)),
     look: toPublicLook(account.look, { seed: account.id }),
   };
 }

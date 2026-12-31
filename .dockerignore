@@ -12,6 +12,7 @@ data/evenings.json
 data/extract-stats.json
 data/link-checks.json
 data/trash.json
+data/proposals.json
 data/contests.json
 data/profiles.json
 data/skins

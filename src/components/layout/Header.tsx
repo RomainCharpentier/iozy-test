@@ -1,9 +1,11 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Volume2, VolumeX } from 'lucide-react'
 import { visibleNavItems } from '@/components/layout/navItems'
+import { useNavBadges } from '@/components/layout/useNavBadges'
 import { useAccount } from '@/lib/account/GameAccount'
 import { useProfileLink } from '@/lib/account/profileLink'
 import { useCanEdit } from '@/hooks/useCanEdit'
+import { useWatchProposals } from '@/lib/bank/proposalCount'
 import { toggleMediaMuted, useMediaMuted } from '@/hooks/useMediaMuted'
 import AccountLink from '@/components/layout/AccountLink'
 import CastButton from '@/components/layout/CastButton'
@@ -19,13 +21,18 @@ import styles from '@/components/layout/Header.module.scss'
 export default function Header() {
   const { pathname } = useLocation()
   const linkState = useProfileLink()
-  const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
+  const canEdit = useCanEdit()
+  const navItems = visibleNavItems(canEdit, useAccount()?.admin === true)
+  useWatchProposals(canEdit === true)
+  const badges = useNavBadges()
   const muted = useMediaMuted()
   const sound = muted ? 'Rétablir le son' : 'Couper le son'
   return (
     <header className={styles.header}>
       <div className={`${styles.capsule} ${styles.site}`}>
         <AppSwitcher />
+      </div>
+      <div className={`${styles.capsule} ${styles.center}`}>
         <nav className={styles.nav} aria-label="Navigation principale">
           {navItems.map((item) => (
             <Link
@@ -36,6 +43,7 @@ export default function Header() {
               className={styles.link}
             >
               {item.label}
+              {badges[item.to] > 0 && <span className={styles.badge}>{badges[item.to]}</span>}
             </Link>
           ))}
         </nav>

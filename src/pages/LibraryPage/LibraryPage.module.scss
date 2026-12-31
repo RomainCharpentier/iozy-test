@@ -1,0 +1,303 @@
+@use '../../styles/breakpoints' as bp;
+
+.tools {
+  display: grid;
+  gap: 0.75rem;
+
+  @media (min-width: #{bp.$bp-lg}) {
+    grid-template-columns: minmax(14rem, 1fr) auto;
+  }
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.1rem;
+  padding: 0 0.4rem 0 1.1rem;
+  box-sizing: border-box;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 1rem;
+  background: var(--iozy-surface);
+  color: var(--iozy-text-dim);
+
+  &:focus-within {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 1px;
+  }
+
+  // `input[type]` : les champs de base de l'app ont un cadre
+  input[type='text'] {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    box-shadow: none;
+    color: var(--iozy-text);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: var(--iozy-radius-pill);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--iozy-text);
+    }
+  }
+}
+
+.works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: #{bp.$bp-md}) {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.5rem 1.25rem;
+  }
+
+  // Hors de l'écran, une carte ne se dessine pas : la banque tient en une liste
+  li {
+    min-width: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 13rem;
+  }
+}
+
+.work {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 1.2rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  b,
+  small {
+    overflow: hidden;
+    padding: 0 0.2rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    margin-top: 0.45rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  small {
+    color: var(--iozy-text-dim);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  &:hover .thumb i {
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: -1px;
+  }
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  background: var(--iozy-surface2);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  i {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--iozy-bg) 85%, transparent);
+    color: var(--iozy-text);
+  }
+}
+
+.skeleton {
+  aspect-ratio: 16 / 9;
+  margin: 4px;
+  border-radius: 1rem;
+}
+
+/* ---- Une œuvre ouverte ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-backdrop);
+  background: var(--iozy-scrim);
+  backdrop-filter: blur(4px);
+}
+
+.sheet {
+  position: fixed;
+  z-index: var(--z-modal);
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(44rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  box-sizing: border-box;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-sheet);
+  background: var(--iozy-surface);
+  color: var(--iozy-text);
+  box-shadow: var(--iozy-shadow-lg);
+  transform: translate(-50%, -50%);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    display: block;
+    color: var(--iozy-text-dim);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-start;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--iozy-radius-pill);
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+.sounds {
+  display: grid;
+  flex: 0 1 auto;
+  gap: 0.25rem;
+  min-height: 5rem;
+  margin: 0 -0.4rem;
+  padding: 0 0.4rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.35rem 0.8rem;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--iozy-radius-control);
+  background: none;
+  color: var(--iozy-text-dim);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  svg {
+    flex: none;
+  }
+
+  span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  b {
+    color: var(--iozy-text);
+    font-weight: 700;
+  }
+
+  small {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+  }
+
+  &[aria-current] {
+    background: var(--iozy-surface2);
+    color: var(--iozy-text);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: -3px;
+  }
+}

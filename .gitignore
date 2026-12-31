@@ -39,6 +39,8 @@ dist-ssr
 # « À vérifier » (A-02) : propositions acceptées en soirée, propres à chaque installation
 data/contests.json
 data/trash.json
+# Sons proposés par les joueurs, en attente d'un éditeur
+data/proposals.json
 data/link-checks.json
 
 # Phase 7 « La mémoire » : soirées des joueurs et difficulté des extraits, propres à chaque installation

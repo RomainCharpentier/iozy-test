@@ -26,6 +26,7 @@ import ExtractForm from '@/components/editor/ExtractForm'
 import ExtractPreview from '@/components/editor/ExtractPreview'
 import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
 import { useHasAi } from '@/components/editor/useHasAi'
+import EditorTabs from '@/pages/EditorPage/EditorTabs'
 import { useUnsavedGuard } from '@/components/editor/useUnsavedGuard'
 import {
   categoriesOf,
@@ -389,6 +390,8 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
               Importer
             </button>
           </div>
+
+          <EditorTabs current="/editeur" onGo={(to) => guard(() => navigate(to))} />
 
           <div className={styles.search}>
             <Search size={18} aria-hidden="true" />

@@ -53,7 +53,7 @@ export async function getAllQuestions(req, res) {
  * Valide le corps d'une question (création ou modification).
  * Retourne la liste des erreurs, vide si la question est valide.
  */
-function validateQuestion(question) {
+export function validateQuestion(question) {
   const errors = [];
 
   if (!question || typeof question !== 'object' || Array.isArray(question)) {
@@ -101,6 +101,15 @@ function validateQuestion(question) {
   return errors;
 }
 
+/** Un ajout refusé ou raté : 409 si la vidéo est déjà dans la banque */
+export function sendCreateError(res, error) {
+  if (error instanceof DuplicateQuestionError) {
+    return res.status(409).json({ error: error.message, duplicate: true });
+  }
+  console.error('Erreur lors de l\'ajout de la question:', error);
+  return sendRepositoryError(res, error, 'Erreur serveur lors de l\'ajout de la question');
+}
+
 /**
  * POST /api/questions - Ajoute une nouvelle question
  */
@@ -118,11 +127,7 @@ export async function createQuestion(req, res) {
     const savedQuestion = await addQuestion(question);
     res.status(201).json(savedQuestion);
   } catch (error) {
-    if (error instanceof DuplicateQuestionError) {
-      return res.status(409).json({ error: error.message, duplicate: true });
-    }
-    console.error('Erreur lors de l\'ajout de la question:', error);
-    sendRepositoryError(res, error, 'Erreur serveur lors de l\'ajout de la question');
+    sendCreateError(res, error);
   }
 }
 

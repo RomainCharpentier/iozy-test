@@ -1,4 +1,4 @@
-import { CircleUserRound, ListMusic, Play, Shirt, Users, type LucideIcon } from 'lucide-react'
+import { Library, ListMusic, Play, Shirt, UserCog, Users, type LucideIcon } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -19,10 +19,9 @@ export interface NavItem {
  * bureau et par la barre d'onglets mobile (même principe qu'IozyCore : deux
  * copies « tenues à jour à la main » finissent toujours par diverger).
  *
- * Deux entrées pour tout le monde : jouer, et qui tu es (Profil : personnage,
- * compte, mes parties). « Éditeur » (tous les extraits) pour qui gère la banque de sons,
- * « Skins » (l'atelier des skins) et « Utilisateurs » pour un admin. Les réglages et le thème sont des
- * raccourcis de l'en-tête.
+ * Trois entrées pour tout le monde : jouer, les sons du jeu, ses amis. « Éditeur » pour qui gère
+ * la banque de sons, « Skins » (l'atelier des skins) et « Utilisateurs » pour un admin. Le Profil
+ * s'ouvre par l'avatar, les réglages et le thème par l'en-tête.
  */
 export const NAV_ITEMS: NavItem[] = [
   {
@@ -32,10 +31,16 @@ export const NAV_ITEMS: NavItem[] = [
     activeWhen: (p) => p === '/' || p.startsWith('/salon') || p.startsWith('/rejoindre'),
   },
   {
-    to: '/profil',
-    label: 'Profil',
-    icon: CircleUserRound,
-    activeWhen: (p) => p.startsWith('/profil') || p.startsWith('/soirees'),
+    to: '/bibliotheque',
+    label: 'Bibliothèque',
+    icon: Library,
+    activeWhen: (p) => p.startsWith('/bibliotheque'),
+  },
+  {
+    to: '/amis',
+    label: 'Amis',
+    icon: Users,
+    activeWhen: (p) => p.startsWith('/amis') || p.startsWith('/soirees'),
   },
   {
     to: '/editeur',
@@ -54,7 +59,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     to: '/utilisateurs',
     label: 'Utilisateurs',
-    icon: Users,
+    icon: UserCog,
     activeWhen: (p) => p.startsWith('/utilisateurs'),
     adminOnly: true,
   },
@@ -71,6 +76,7 @@ export function visibleNavItems(canEdit: boolean | undefined, isAdmin = false): 
  *  qui NOMME où il mène, jamais « Retour » tout court. */
 export function destinationLabelFor(pathname: string | undefined): { to: string; label: string } {
   if (pathname?.startsWith('/reglages')) return { to: '/reglages', label: 'Réglages' }
+  if (pathname?.startsWith('/profil')) return { to: '/profil', label: 'Profil' }
   const item = pathname ? NAV_ITEMS.find((i) => i.activeWhen(pathname)) : undefined
   return item ? { to: item.to, label: item.label } : { to: '/', label: 'Jouer' }
 }
