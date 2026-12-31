@@ -174,7 +174,8 @@ export function checkChromaRequest(body) {
  * id ne change jamais : qui l'a la garde, masquée comprise. Renvoie `{ change }` ou `{ error }`.
  */
 export function checkPaletteChange(avatarId, paletteId, body) {
-  if (!RARITY[`palette:${avatarId}:${paletteId}`]) return { error: 'Ce skin ne se modifie pas.' };
+  // La tenue dessinée est le personnage lui-même, pas un skin
+  if (!RARITY[`palette:${avatarId}:${paletteId}`] || findAvatar(avatarId)?.palettes[0][0] === paletteId) return { error: 'Ce skin ne se modifie pas.' };
   const change = {};
   if (body?.name !== undefined) {
     change.name = checkName(body.name);

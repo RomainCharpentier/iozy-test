@@ -105,8 +105,13 @@
 
 .link {
   padding: 0.6rem 0;
+  border: 0;
+  background: none;
   color: var(--iozy-text-dim);
+  font: inherit;
   font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
   text-underline-offset: 0.2em;
 
   &:hover {
@@ -114,8 +119,11 @@
   }
 }
 
-.account {
-  align-self: center;
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.2rem;
 }
 
 .codeRow {

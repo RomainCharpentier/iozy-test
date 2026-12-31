@@ -2,7 +2,7 @@
  * L'invitation (UX-01) : qui invite, avec qui, à quoi ; le nom au même endroit ; un
  * code inconnu garde la saisie et propose de réessayer.
  */
-import { vi, beforeEach } from 'vitest'
+import { vi, afterEach, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
@@ -15,11 +15,13 @@ vi.mock('@/services/roomService', async (importOriginal) => {
 vi.mock('@/services/categoryService', () => ({
   loadCategories: () => Promise.resolve([{ id: 'animes', name: 'Animes' }]),
 }))
+vi.mock('@/api/bank', () => ({ bankApi: { summary: () => Promise.resolve(null) } }))
 vi.mock('@/utils/sounds', () => ({
   soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
 
 import InvitePage from '@/pages/InvitePage/InvitePage'
+import { AccountProvider } from '@/lib/account/GameAccount'
 import { GameProvider, useGameState } from '@/lib/game/GameContext'
 import { settingsService } from '@/services/settingsService'
 
@@ -106,6 +108,48 @@ describe('Invitation', () => {
     expect((await screen.findByTestId('where')).textContent).toBe('/salon/K7QF2M')
     expect(lastState?.role).toBe('guest')
     expect(lastState?.playerName).toBe('Zoé')
+  })
+
+  describe('avec un compte créé sur place', () => {
+    afterEach(() => vi.restoreAllMocks())
+
+    it('nom repris, personnage choisi, puis le salon sans repasser par l’invitation', async () => {
+      loadRoomPreview.mockResolvedValue(preview())
+      const look = {
+        bg: 'aucun',
+        frame: 'aucun',
+        title: null,
+        chibi: { avatar: 'pulsar', palette: 'origin' },
+      }
+      vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+        const signed = String(input).endsWith('/signup')
+        const account = signed ? { pseudo: 'Zoé', avatar: '🎸', createdAt: 'x', look } : null
+        return new Response(JSON.stringify({ account }), { status: signed ? 201 : 200 })
+      })
+      render(
+        <AccountProvider>
+          <GameProvider>
+            <MemoryRouter initialEntries={['/rejoindre/K7QF2M']}>
+              <Routes>
+                <Route path="/rejoindre/:code" element={<InvitePage />} />
+                <Route path="/salon/:code" element={<Salon />} />
+              </Routes>
+            </MemoryRouter>
+          </GameProvider>
+        </AccountProvider>
+      )
+      fireEvent.change(await screen.findByLabelText('Ton nom de joueur'), {
+        target: { value: 'Zoé' },
+      })
+      fireEvent.click(screen.getByRole('button', { name: 'Créer un compte' }))
+      expect((screen.getByLabelText('Pseudo') as HTMLInputElement).value).toBe('Zoé')
+      fireEvent.change(screen.getByLabelText('Mot de passe'), { target: { value: 'motdepasse1' } })
+      fireEvent.submit(screen.getByTestId('account-form'))
+      await screen.findByTestId('arrival')
+      fireEvent.click(screen.getByRole('button', { name: 'Jouer' }))
+      expect((await screen.findByTestId('where')).textContent).toBe('/salon/K7QF2M')
+      expect(lastState?.playerName).toBe('Zoé')
+    })
   })
 
   it('« Retour » du navigateur ne sort pas du salon où l’on joue', async () => {

@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
 import { dataFilePath } from './dataFile.js';
 import { SESSION_DAYS, adminPseudoKeys, isAdmin, isBanned, newSessionToken, pseudoKeyOf, sessionTokenHash } from '../domain/account.js';
-import { applyGame } from '../domain/progress.js';
+import { applyGame, emptyProgress } from '../domain/progress.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Appareils connectés en même temps à un compte */
@@ -74,7 +74,7 @@ export function createAccount({ pseudo, passwordHash, avatar }, now = Date.now()
     const pseudoKey = pseudoKeyOf(pseudo);
     if (isPseudoTaken(data.accounts, pseudoKey)) throw new PseudoTakenError();
     const at = new Date(now).toISOString();
-    const account = { id: randomUUID(), pseudo, pseudoKey, passwordHash, avatar, createdAt: at, updatedAt: at };
+    const account = { id: randomUUID(), pseudo, pseudoKey, passwordHash, avatar, progress: emptyProgress(), createdAt: at, updatedAt: at };
     await writeAll({ ...data, accounts: [...data.accounts, account] }, now);
     return account;
   });
@@ -187,11 +187,12 @@ export async function readSession(token, now = Date.now()) {
   return { account: account && !isBanned(account, now) ? account : null, accounts: data.accounts };
 }
 
-/** Ferme toutes les sessions d'un compte (déconnecté partout) */
-export function deleteSessionsOf(accountId, now = Date.now()) {
+/** Ferme toutes les sessions d'un compte (déconnecté partout), sauf celle de `keepToken` */
+export function deleteSessionsOf(accountId, now = Date.now(), keepToken = null) {
+  const kept = keepToken && sessionTokenHash(keepToken);
   return withWriteLock(async () => {
     const data = await readAll();
-    await writeAll({ ...data, sessions: data.sessions.filter(s => s.accountId !== accountId) }, now);
+    await writeAll({ ...data, sessions: data.sessions.filter(s => s.accountId !== accountId || s.tokenHash === kept) }, now);
   });
 }
 

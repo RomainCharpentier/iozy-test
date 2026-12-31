@@ -134,6 +134,51 @@ describe('Comptes du jeu', () => {
     assert.deepStrictEqual([blocked.status, blocked.body.error], [429, 'Trop d’essais. Réessaie dans quelques minutes.'])
   })
 
+  test('essais répartis sur beaucoup d’adresses : freinés par pseudo, inconnu ou non', async () => {
+    const me = client(app.url)
+    await me.call('POST', '/test/api/account/signup', { pseudo: 'Zoé', password: 'motdepasse1' })
+    const login = (pseudo, password, ip) => fetch(`${app.url}/test/api/account/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
+      body: JSON.stringify({ pseudo, password }),
+    }).then(r => r.status)
+    // Des connexions réussies n'usent pas le frein
+    for (let i = 0; i < 3; i++) assert.strictEqual(await login('Zoé', 'motdepasse1', '9.9.9.9'), 200)
+    for (const pseudo of ['ZOE', 'Personne']) {
+      const statuses = await Promise.all(Array.from({ length: 40 }, (_, i) => login(pseudo, 'mauvais12', `5.5.${i}.1`)))
+      assert.deepStrictEqual([401, 429].map(s => statuses.filter(x => x === s).length), [30, 10])
+    }
+    assert.strictEqual(await login('Zoé', 'motdepasse1', '9.9.9.9'), 429)
+    // Le propriétaire, déjà connecté, peut toujours changer son mot de passe
+    assert.strictEqual((await me.call('POST', '/test/api/account/password', { current: 'motdepasse1', password: 'motdepasse2' })).status, 204)
+  })
+
+  test('changer son mot de passe : l’actuel est exigé, les autres sessions se ferment', async () => {
+    const route = '/test/api/account/password'
+    const [me, phone, other] = [client(app.url), client(app.url), client(app.url)]
+    assert.strictEqual((await me.call('POST', route, { current: 'motdepasse1', password: 'motdepasse2' })).status, 401)
+    await me.call('POST', '/test/api/account/signup', { pseudo: 'Nina', password: 'motdepasse1' })
+    await phone.call('POST', '/test/api/account/login', { pseudo: 'Nina', password: 'motdepasse1' })
+    await other.call('POST', '/test/api/account/signup', { pseudo: 'Omar', password: 'motdepasse1' })
+    const pseudoOf = async who => (await who.call('GET', '/test/api/account/me')).body.account?.pseudo
+
+    assert.strictEqual((await me.call('POST', route, { current: 'motdepasse1', password: 'court' })).body.field, 'password')
+    for (const current of ['mauvais12', undefined, { a: 1 }]) {
+      const wrong = await me.call('POST', route, { current, password: 'motdepasse2' })
+      assert.deepStrictEqual([wrong.status, wrong.body.field], [400, 'current'])
+    }
+    assert.strictEqual(await pseudoOf(phone), 'Nina')
+
+    assert.strictEqual((await me.call('POST', route, { current: 'motdepasse1', password: 'motdepasse2' })).status, 204)
+    assert.deepStrictEqual([await pseudoOf(me), await pseudoOf(phone), await pseudoOf(other)], ['Nina', undefined, 'Omar'])
+    assert.strictEqual((await phone.call('POST', '/test/api/account/login', { pseudo: 'Nina', password: 'motdepasse1' })).status, 401)
+    assert.strictEqual((await phone.call('POST', '/test/api/account/login', { pseudo: 'Nina', password: 'motdepasse2' })).status, 200)
+
+    // Une session volée ne sert pas à deviner le mot de passe
+    for (let i = 0; i < 7; i++) await me.call('POST', route, { current: 'mauvais12', password: 'motdepasse3' })
+    assert.strictEqual((await me.call('POST', route, { current: 'motdepasse2', password: 'motdepasse3' })).status, 429)
+  })
+
   test('cookie inconnu : pas de compte, et il est retiré', async () => {
     const response = await fetch(`${app.url}/test/api/account/me`, { headers: { cookie: `iozytest_session=${'A'.repeat(43)}` } })
     assert.deepStrictEqual(await response.json(), { account: null })

@@ -4,8 +4,8 @@
  */
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
-import { ODDS, PACK_SIZE, PRICES, RARITY, SHARDS, buyPiece, normalizeOwned, openPack, owns, packsOf } from './packs.js'
-import { CHIBI_AVATARS } from './chibi.js'
+import { CHARACTERS, ODDS, PACK_SIZE, PRICES, RARITY, SHARDS, buyPiece, normalizeOwned, openPack, owns, packsOf } from './packs.js'
+import { CHIBI_AVATARS, STARTER_AVATARS } from './chibi.js'
 import { emptyProgress, normalizeProgress, openPackFor, buyPieceFor, xpForLevel } from './progress.js'
 
 /** Un tirage fixé : renvoie les valeurs dans l'ordre, en boucle */
@@ -90,9 +90,38 @@ describe('Paquets', () => {
     assert.ok(!owns(emptyProgress(), 'palette:pulsar:neon'))
   })
 
+  test('trois personnages au départ ; les autres se gagnent, leurs tenues ensuite', () => {
+    const fresh = { ...emptyProgress(), gifts: 200, shards: 10000 }
+    assert.strictEqual(CHARACTERS.length, CHIBI_AVATARS.length - STARTER_AVATARS.length)
+    assert.ok(owns(fresh, 'palette:groove:origin') && !owns(fresh, 'palette:miso:origin'))
+    // 200 paquets : jamais une tenue d'un personnage qu'on n'avait pas en ouvrant
+    let progress = fresh
+    for (let i = 0; i < 200; i += 1) {
+      const before = progress
+      const opened = openPack(progress, 1)
+      for (const { key } of opened.pieces) {
+        const [slot, avatar, palette] = key.split(':')
+        if (slot === 'palette' && palette !== 'origin') assert.ok(owns(before, `palette:${avatar}:origin`), key)
+      }
+      progress = opened.progress
+    }
+    assert.match(buyPiece(fresh, 'palette:miso:peche').error, /d’abord Miso/)
+    const { progress: withMiso } = buyPiece(fresh, 'palette:miso:origin')
+    assert.ok(buyPiece(withMiso, 'palette:miso:peche').progress)
+  })
+
+  test('un compte d’avant garde tous les personnages, un nouveau non', () => {
+    for (const old of [null, { xp: 0 }, { xp: 500, owned: ['bg:cyan'] }]) {
+      const p = normalizeProgress(old)
+      assert.ok(CHARACTERS.every(key => owns(p, key)))
+      assert.deepStrictEqual(normalizeProgress(p), p, 'et les garde une fois enregistré')
+    }
+    assert.deepStrictEqual(normalizeProgress(emptyProgress()).owned, [])
+  })
+
   test('une progression d’avant les paquets garde ce que ses paliers donnaient', () => {
     const legacy = normalizeProgress({ xp: xpForLevel(4), achievements: { 'premiere-victoire': 'T' } })
-    assert.deepStrictEqual(legacy.owned.sort(), ['bg:ambre', 'bg:cyan', 'bg:violet', 'frame:neon', 'frame:or'])
+    assert.deepStrictEqual(legacy.owned.filter(key => !CHARACTERS.includes(key)).sort(), ['bg:ambre', 'bg:cyan', 'bg:violet', 'frame:neon', 'frame:or'])
     // une fois enregistrée, la liste ne grandit plus avec le niveau
     assert.deepStrictEqual(normalizeOwned([], { level: 20, achievements: {} }), [])
     assert.deepStrictEqual(normalizeOwned(['bg:cyan', 'bg:cyan', 'bidon'], { level: 1 }), ['bg:cyan'])

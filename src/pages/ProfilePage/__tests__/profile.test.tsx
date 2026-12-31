@@ -5,7 +5,7 @@
  */
 import { vi, afterEach, beforeEach } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 
 vi.mock('@/utils/sounds', () => ({
   soundManager: {
@@ -41,11 +41,14 @@ function mockServer(route: Route) {
   })
 }
 
-async function renderProfile() {
+const Where = () => <p data-testid="where">{useLocation().pathname}</p>
+
+async function renderProfile(entry: string | { pathname: string; state: object } = '/') {
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[entry]}>
       <AccountProvider>
         <ProfilePage />
+        <Where />
       </AccountProvider>
     </MemoryRouter>
   )
@@ -148,6 +151,14 @@ describe('Profil', () => {
     expect(settingsService.getSetting('username')).toBe('Léa')
     expect(settingsService.getSetting('usernameFromAccount')).toBe(true)
     expect(screen.queryByTestId('account-form')).toBeNull()
+  })
+
+  it('« Connexion » ouvre l’onglet de qui a déjà un compte', async () => {
+    mockServer((url) => {
+      if (url.endsWith('/api/account/me')) return reply(200, { account: null })
+    })
+    await renderProfile({ pathname: '/profil', state: { login: true } })
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Se connecter')
   })
 
   it('pseudo pris : l’erreur sous le pseudo, le mot de passe gardé', async () => {
@@ -315,6 +326,35 @@ describe('Profil : la cabine', () => {
     settingsService.resetSettings()
   })
 
+  it('inscrit depuis une invitation : choisit son personnage, puis « Jouer » y ramène', async () => {
+    const fetchMock = serve(PROGRESS, (url, init) => {
+      if (url.endsWith('/api/account/me') && init?.method !== 'PATCH')
+        return reply(200, { account: null })
+      if (url.endsWith('/api/account/signup')) return reply(201, { account: ACCOUNT })
+    })
+    await renderProfile({ pathname: '/profil', state: { from: '/rejoindre/K7QF2M' } })
+    const form = screen.getByTestId('account-form')
+    fireEvent.change(pseudoInput(form), { target: { value: 'Léa' } })
+    fireEvent.change(passwordInput(form), { target: { value: 'motdepasse1' } })
+    await act(async () => {
+      fireEvent.submit(form)
+    })
+    await screen.findByTestId('arrival')
+    expect(document.activeElement?.textContent).toBe('Bienvenue Léa !')
+    // Le trio de départ, pas les autres
+    const names = screen.getAllByRole('button', { pressed: false }).map((x) => x.textContent)
+    expect(names).toEqual(['Groove', 'Orbit-7'])
+    fireEvent.click(screen.getByRole('button', { name: 'Groove' }))
+    expect(patches(fetchMock)).toEqual([])
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Jouer' }))
+    })
+    expect(patches(fetchMock)).toEqual([
+      { look: { chibi: { avatar: 'groove', palette: 'origin' } } },
+    ])
+    expect(screen.getByTestId('where').textContent).toBe('/rejoindre/K7QF2M')
+  })
+
   it('la carte, ses chiffres ; un fond pas tiré s’essaie, un fond à soi se porte d’un clic', async () => {
     const fetchMock = serve(PROGRESS)
     await renderProfile()
@@ -390,6 +430,34 @@ describe('Profil : la cabine', () => {
 
     // Plus de case « Accessoire » : les lunettes viennent avec des palettes (skins)
     expect(within(cats).queryByRole('button', { name: /^Accessoire/ })).toBeNull()
+  })
+
+  it('personnage pas encore gagné : s’essaie ; sa tenue se prend avec lui', async () => {
+    const [pulsar, groove] = CHIBI_CATALOG
+    const locked = {
+      ...groove,
+      palettes: [palette('origin', 'Origine', false, 'rare'), ...groove.palettes.slice(1)],
+    }
+    const rich = { ...PROGRESS, shards: 500, chibi: [pulsar, locked] }
+    const bought: string[] = []
+    const fetchMock = serve(rich, (url, init) => {
+      if (!url.endsWith('/api/account/pieces/buy')) return
+      bought.push(JSON.parse(String(init?.body)).id)
+      return reply(200, { progress: rich })
+    })
+    await renderProfile()
+    await toCabine()
+    const heads = await screen.findByRole('group', { name: 'Personnage' })
+    fireEvent.click(within(heads).getByRole('button', { name: /^Groove, rare/ }))
+    expect(screen.getByText('Essai : Groove')).toBeTruthy()
+    expect(patches(fetchMock)).toEqual([])
+    const skins = await screen.findByRole('group', { name: 'Skins' })
+    fireEvent.click(await within(skins).findByRole('button', { name: /^Lagon/ }))
+    expect(screen.getByText('Essai : Groove, Lagon')).toBeTruthy()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^L’avoir pour/ }))
+    })
+    expect(bought).toEqual(['groove:origin', 'groove:lagon'])
   })
 
   it('chibi : un autre avatar se porte ; une palette pas tirée s’échange contre des éclats', async () => {

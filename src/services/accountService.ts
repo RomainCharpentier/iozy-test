@@ -4,7 +4,7 @@
  */
 import { ApiError } from '@/api/client'
 import { accountApi } from '@/api/account'
-import type { AccountChange, FriendsView, GameAccount, Rarity } from '@/api/account'
+import type { AccountChange, FriendsView, GameAccount, PackPiece, Rarity } from '@/api/account'
 
 export type {
   AccountChange,
@@ -46,7 +46,7 @@ export async function lookupAccount(): Promise<AccountLookup> {
 /** Une erreur d'API lisible, et le champ qu'elle concerne s'il y en a un */
 export interface AccountError {
   message: string
-  field?: 'pseudo' | 'password' | 'avatar'
+  field?: 'pseudo' | 'password' | 'current' | 'avatar'
 }
 
 export function accountErrorOf(error: unknown): AccountError {
@@ -54,7 +54,9 @@ export function accountErrorOf(error: unknown): AccountError {
     const field = (error.response as { field?: unknown } | undefined)?.field
     return {
       message: error.message,
-      ...(field === 'pseudo' || field === 'password' || field === 'avatar' ? { field } : {}),
+      ...(field === 'pseudo' || field === 'password' || field === 'current' || field === 'avatar'
+        ? { field }
+        : {}),
     }
   }
   return { message: 'Le serveur ne répond pas. Réessaie dans un instant.' }
@@ -87,11 +89,23 @@ export function logout(): Promise<void> {
   return accountApi.logout()
 }
 
+/** Les autres sessions du compte se ferment, celle-ci reste */
+export function changePassword(current: string, password: string): Promise<void> {
+  return accountApi.changePassword(current, password)
+}
+
 export async function updateAccount(change: AccountChange) {
   return (await accountApi.update(change)).account
 }
 
 /** Niveau, succès et catalogue de l'avatar du compte connecté */
+/** Porter une pièce sortie d'un paquet : le changement de look à envoyer */
+export function lookOfPiece(piece: PackPiece): NonNullable<AccountChange['look']> {
+  if (piece.slot !== 'palette') return { [piece.slot]: piece.id }
+  const [avatar, palette] = piece.id.split(':')
+  return { chibi: { avatar, palette } }
+}
+
 export function loadProgress() {
   return accountApi.progress()
 }

@@ -116,10 +116,14 @@ export default function Wardrobe({
   const isTried = (slot: LookSlot, id: string) => trial?.slot === slot && trial.id === id
 
   /** En haut à droite : la pièce montrée de la case ouverte, sinon le skin */
-  const skinPiece = {
-    label: shownSkin?.name ?? manifest?.outfits[0].name.fr ?? avatar.name,
-    rarity: shownSkin?.rarity ?? null,
-  }
+  const drawn = avatar.palettes[0]
+  const skinPiece = drawn.unlocked
+    ? {
+        label: shownSkin?.name ?? manifest?.outfits[0].name.fr ?? avatar.name,
+        rarity: shownSkin?.rarity ?? null,
+      }
+    : // pas encore à soi : c'est le personnage qu'on essaie
+      { label: avatar.name, rarity: drawn.rarity }
   const slotPiece =
     category === 'skin' || shown[category] === 'aucun'
       ? undefined
@@ -178,7 +182,15 @@ export default function Wardrobe({
               type="button"
               className={styles.headBtn}
               aria-pressed={a.id === avatar.id}
-              aria-label={a.name}
+              aria-label={
+                a.palettes[0].unlocked
+                  ? a.name
+                  : pieceLabel(a.name, a.palettes[0], {
+                      owned: false,
+                      worn: false,
+                      tried: trial?.slot === 'chibi' && a.id === avatar.id,
+                    })
+              }
               title={a.name}
               onClick={() =>
                 pickChibi(
@@ -192,6 +204,11 @@ export default function Wardrobe({
                 label=""
                 className={styles.head}
               />
+              {!a.palettes[0].unlocked && (
+                <span className={styles.headLock} aria-hidden="true">
+                  <Lock size={12} strokeWidth={3} />
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -404,7 +421,14 @@ function trialName(progress: AccountProgress, trial: Trial): string {
     return progress.catalog[trial.slot].find((i) => i.id === trial.id)?.label ?? trial.id
   const avatar = progress.chibi.find((a) => a.id === trial.chibi.avatar)
   const nameOf = (id?: string) => avatar?.palettes.find((p) => p.id === id)?.name
-  return [nameOf(trial.chibi.palette), nameOf(trial.chibi.chroma)].filter(Boolean).join(', ')
+  const names = [nameOf(trial.chibi.palette), nameOf(trial.chibi.chroma)]
+  // Un personnage pas encore à soi : son nom d'abord, sa tenue ensuite s'il en essaie une
+  const drawn = avatar?.palettes[0]
+  if (drawn && !drawn.unlocked) {
+    names[0] = trial.chibi.palette === drawn.id ? undefined : names[0]
+    names.unshift(avatar.name)
+  }
+  return names.filter(Boolean).join(', ')
 }
 
 interface PieceState {

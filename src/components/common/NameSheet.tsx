@@ -74,7 +74,12 @@ export default function NameSheet({ open, onSubmit, onCancel, returnFocusRef }: 
             </Dialog.Close>
           </div>
           <Dialog.Description className={styles.description}>
-            <Link to="/profil" className={styles.accountLink} onClick={onCancel}>
+            <Link
+              to="/profil"
+              state={{ login: true }}
+              className={styles.accountLink}
+              onClick={onCancel}
+            >
               J’ai un compte
             </Link>
           </Dialog.Description>

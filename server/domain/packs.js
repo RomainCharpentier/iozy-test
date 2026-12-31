@@ -7,13 +7,15 @@
  * - Chaque pièce d'un paquet : une rareté tirée (`ODDS`), puis une pièce de cette rareté.
  * - Une pièce déjà à soi devient des éclats (`SHARDS`) ; des éclats achètent la pièce de son
  *   choix (`PRICES`) : le hasard ne bloque jamais.
- * - Les titres restent liés à leur succès, les avatars sont libres. Jamais d'argent réel.
+ * - Les titres restent liés à leur succès. Jamais d'argent réel.
+ * - Trois personnages au départ (`STARTER_AVATARS`), les autres sont des pièces rares : leur
+ *   palette dessinée (2026-12-31). Les palettes d'un personnage ne sortent qu'une fois qu'on l'a.
  *
  * Dans la progression : `owned` (clés `bg:cyan`, `frame:or`, `effect:halo`, `palette:pulsar:aurore`),
  * `shards`, `packsOpened`, `gifts`. Les pièces de départ (`STARTERS`) ne sont pas enregistrées.
  * Une progression d'avant les paquets (sans `owned`) garde ce que ses paliers lui donnaient.
  */
-import { CHIBI_AVATARS } from './chibi.js';
+import { CHIBI_AVATARS, STARTER_AVATARS } from './chibi.js';
 
 export const RARITIES = ['commune', 'rare', 'legendaire', 'mythique'];
 /** Chances d'une rareté, en % (affichées dans le Profil) */
@@ -173,10 +175,16 @@ export const RARITY = {
   'palette:roc:geode': 'mythique',
   'palette:roc:platine': 'legendaire',
 };
-/** À tout le monde dès le départ : « aucun », le Club et la palette dessinée de chaque avatar */
+/** La clé d'un personnage : sa palette dessinée */
+const characterKey = avatar => `palette:${avatar.id}:${avatar.palettes[0][0]}`;
+/** Les personnages à gagner */
+export const CHARACTERS = CHIBI_AVATARS.filter(a => !STARTER_AVATARS.includes(a)).map(characterKey);
+for (const key of CHARACTERS) RARITY[key] = 'rare';
+
+/** À tout le monde dès le départ : « aucun », le Club et le trio de départ */
 export const STARTERS = new Set([
   'bg:aucun', 'bg:rose', 'frame:aucun', 'effect:aucun',
-  ...CHIBI_AVATARS.map(a => `palette:${a.id}:${a.palettes[0][0]}`),
+  ...STARTER_AVATARS.map(characterKey),
 ]);
 
 /** Les paliers d'avant les paquets : ce qu'une ancienne progression avait déjà */
@@ -211,6 +219,14 @@ export function owns(progress, key) {
   return Boolean(progress?.allUnlocked) || (progress?.owned ?? []).includes(key);
 }
 
+/** Le personnage qu'il faut d'abord avoir pour cette pièce, ou null */
+function missingCharacter(progress, key) {
+  const [slot, avatarId] = key.split(':');
+  const avatar = slot === 'palette' && CHIBI_AVATARS.find(a => a.id === avatarId);
+  if (!avatar || key === characterKey(avatar) || owns(progress, characterKey(avatar))) return null;
+  return avatar;
+}
+
 /** Paquets gagnés, ouverts, à ouvrir */
 export function packsOf(progress, level) {
   const earned = Math.max(0, level - 1) + Object.keys(progress?.achievements ?? {}).length + (progress?.gifts ?? 0);
@@ -225,7 +241,9 @@ export function describePiece(key, labelOf) {
     const [avatarId, paletteId] = rest;
     const avatar = CHIBI_AVATARS.find(a => a.id === avatarId);
     const palette = avatar?.palettes.find(([id]) => id === paletteId);
-    return { slot, id: `${avatarId}:${paletteId}`, label: palette?.[1] ?? paletteId, avatar: avatarId, avatarName: avatar?.name ?? avatarId };
+    const id = `${avatarId}:${paletteId}`;
+    if (avatar && key === characterKey(avatar)) return { slot, id, label: avatar.name, avatar: avatarId, character: true };
+    return { slot, id, label: palette?.[1] ?? paletteId, avatar: avatarId, avatarName: avatar?.name ?? avatarId };
   }
   const id = rest.join(':');
   return { slot, id, label: labelOf(slot, id) ?? id };
@@ -241,7 +259,7 @@ export function openPack(progress, level, rng = Math.random) {
   const drawn = [];
   for (let i = 0; i < PACK_SIZE; i += 1) {
     const rarity = rollRarity(rng);
-    const left = key => !drawn.includes(key) && !HIDDEN.has(key);
+    const left = key => !drawn.includes(key) && !HIDDEN.has(key) && !missingCharacter(progress, key);
     // une rareté épuisée dans ce paquet (deux mythiques) : n'importe quelle autre pièce
     const pool = Object.keys(RARITY).filter(key => RARITY[key] === rarity && left(key));
     const fallback = Object.keys(RARITY).filter(left);
@@ -277,6 +295,8 @@ export function buyPiece(progress, key) {
   if (!rarity) return { error: 'Pièce inconnue.' };
   if (owns(progress, key)) return { error: 'Cette pièce est déjà à toi.' };
   if (HIDDEN.has(key)) return { error: 'Cette pièce n’est plus proposée.' };
+  const missing = missingCharacter(progress, key);
+  if (missing) return { error: `Il te faut d’abord ${missing.name}.` };
   const shards = progress.shards ?? 0;
   if (shards < PRICES[rarity]) return { error: `Il te manque ${PRICES[rarity] - shards} éclats.` };
   return { progress: { ...progress, owned: [...(progress.owned ?? []), key], shards: shards - PRICES[rarity] } };

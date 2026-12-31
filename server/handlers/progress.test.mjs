@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { startServer, sleep, SPEED, QUESTIONS } from './socketTestKit.mjs'
 import { flushMemoryWrites } from './eveningRecorder.js'
-import { ejectAccount, setAccountChat, setAccountLookup } from './roomHandlers.js'
+import { ejectAccount, refreshRoomAccount, setAccountChat, setAccountLookup } from './roomHandlers.js'
 import { createAccount, createSession, findAccountById, updateAccount } from '../infrastructure/accountRepository.js'
 import { SESSION_COOKIE } from '../domain/account.js'
 
@@ -65,6 +65,11 @@ describe('Progression en fin de partie', () => {
     assert.strictEqual(leaPublic.avatar, '🦊')
     assert.ok(Number.isInteger(leaPublic.level) && leaPublic.level >= 1, 'le niveau du compte, pour la mini-carte')
     assert.ok(!JSON.stringify(host.log).includes(account.id), 'jamais l’id du compte')
+
+    // Porté sans quitter le salon (paquet ouvert sur l'écran de fin) : les autres le voient
+    await updateAccount(account.id, { look: { bg: 'rose', chibi: { avatar: 'pulsar', palette: 'origin' } } })
+    refreshRoomAccount(account.id)
+    await host.waitFor('room:state', s => s.players.some(p => p.look?.chibi?.avatar === 'pulsar'))
 
     const clients = Object.assign([host, lea], { roomCode })
     host.emit('game:start', { roomCode, questions: QUESTIONS, defaultTimeLimit: 10, rules: SPEED })

@@ -14,7 +14,7 @@
  * portent sur chaque skin (`chroma` d'un look). Leurs ids datent d'avant (`pulsar:aurore` = Cerise) : ce sont
  * les pièces déjà gagnées par les joueurs, ne pas les renommer.
  */
-/** Les avatars de départ, chacun avec ses palettes (la première est celle dessinée ; un skin = une palette qui pose aussi des lunettes ou une autre tenue, voir les manifestes) */
+/** Les avatars, chacun avec ses palettes (la première est celle dessinée ; un skin = une palette qui pose aussi des lunettes ou une autre tenue, voir les manifestes) */
 export const CHIBI_AVATARS = [
   { id: 'pulsar', name: 'Pulsar', palettes: [['origin', 'Origine'], ['corail', 'Corail'], ['aurore', 'Cerise'], ['neon', 'Menthe'], ['minuit', 'Minuit'], ['lecture', 'Lecture'], ['electro', 'Électro'], ['hiver', 'Hiver'], ['rock', 'Rock'], ['or', 'Or'], ['samourai', 'Samouraï'], ['ninja', 'Ninja'], ['astronaute', 'Astronaute'], ['platine', 'Platine']] },
   { id: 'groove', name: 'Groove', palettes: [['origin', 'Origine'], ['lagon', 'Corail'], ['cerise', 'Cerise'], ['menthe', 'Menthe'], ['ocean', 'Minuit'], ['capuche', 'Capuche'], ['plage', 'Plage'], ['or', 'Or'], ['smoking', 'Smoking'], ['pirate', 'Pirate'], ['chevalier', 'Chevalier'], ['platine', 'Platine']] },
@@ -29,8 +29,8 @@ export const CHIBI_AVATARS = [
   { id: 'roc', name: 'Roc', palettes: [['origin', 'Origine'], ['corail', 'Corail'], ['cerise', 'Cerise'], ['menthe', 'Menthe'], ['minuit', 'Minuit'], ['jardin', 'Jardin'], ['hiver', 'Hiver'], ['or', 'Or'], ['gladiateur', 'Gladiateur'], ['geode', 'Géode'], ['platine', 'Platine']] },
 ];
 
-/** Les avatars tirés pour un compte sans choix : le trio d'origine, pour que l'arrivée de Bobine, Kazoo et Miso (2026-12-08) ne change pas l'image des comptes existants */
-const SEEDED = CHIBI_AVATARS.slice(0, 3);
+/** Les personnages de départ, à tout le monde : le trio d'origine. Un compte sans choix en a un, tiré de son id ; les autres sortent des paquets (`packs.js`) */
+export const STARTER_AVATARS = CHIBI_AVATARS.slice(0, 3);
 
 const find = id => CHIBI_AVATARS.find(a => a.id === id);
 
@@ -67,7 +67,7 @@ export function checkChibi(requested) {
 export function seededChibi(seed) {
   let h = 2166136261;
   for (const ch of String(seed || 'compte')) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
-  const avatar = SEEDED[h % SEEDED.length];
+  const avatar = STARTER_AVATARS[h % STARTER_AVATARS.length];
   return { avatar: avatar.id, palette: avatar.palettes[0][0] };
 }
 

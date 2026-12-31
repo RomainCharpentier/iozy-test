@@ -665,7 +665,11 @@ export default function Game({
         setGamePlayers((prev) => {
           const ranked = final?.length ? final : frozen ? prev : []
           return ranked.length
-            ? ranked.map((p) => ({ ...p, isHost: current.some((c) => c.id === p.id && c.isHost) }))
+            ? ranked.map((p) => {
+                // Le score reste ; l'apparence suit (une pièce gagnée se porte ici même)
+                const now = current.find((c) => c.id === p.id)
+                return { ...p, isHost: !!now?.isHost, look: now ? now.look : p.look }
+              })
             : current
         })
         const myPlayer = state.players.find((p: Player) => p.id === playerId)

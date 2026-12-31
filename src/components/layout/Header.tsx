@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Volume2, VolumeX } from 'lucide-react'
 import { visibleNavItems } from '@/components/layout/navItems'
 import { useAccount } from '@/lib/account/GameAccount'
+import { useProfileLink } from '@/lib/account/profileLink'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import { toggleMediaMuted, useMediaMuted } from '@/hooks/useMediaMuted'
 import AccountLink from '@/components/layout/AccountLink'
@@ -17,6 +18,7 @@ import styles from '@/components/layout/Header.module.scss'
  */
 export default function Header() {
   const { pathname } = useLocation()
+  const linkState = useProfileLink()
   const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
   const muted = useMediaMuted()
   const sound = muted ? 'Rétablir le son' : 'Couper le son'
@@ -29,6 +31,7 @@ export default function Header() {
             <Link
               key={item.to}
               to={item.to}
+              state={linkState}
               aria-current={item.activeWhen(pathname) ? 'page' : undefined}
               className={styles.link}
             >

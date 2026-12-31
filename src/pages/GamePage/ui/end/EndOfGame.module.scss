@@ -155,11 +155,13 @@
 .open {
   margin-left: auto;
   padding: 0.6rem 1rem;
+  border: 0;
   border-radius: var(--iozy-radius-pill);
   background: var(--iozy-text);
   color: var(--iozy-bg);
+  font: inherit;
   font-weight: 700;
-  text-decoration: none;
+  cursor: pointer;
 
   &:focus-visible {
     outline: 2px solid var(--iozy-accent);

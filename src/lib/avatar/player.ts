@@ -6,6 +6,13 @@ import type { AvatarLook } from '@/lib/avatar/manifest'
 /** Orbit-7 en palette `invite` : hors catalogue, le serveur la refuse dans un look */
 export const GUEST_CHIBI: AvatarLook = { avatar: 'orbit-7', palette: 'invite' }
 
+/** Les personnages de départ (`STARTER_AVATARS` du serveur) ; les autres se gagnent */
+export const STARTER_CHIBIS = [
+  { id: 'pulsar', name: 'Pulsar' },
+  { id: 'groove', name: 'Groove' },
+  { id: 'orbit-7', name: 'Orbit-7' },
+]
+
 /** Le chibi d'un look : celui du compte, sinon l'« Invité » */
 export function chibiOf(look?: Pick<PlayerLook, 'chibi'> | null): AvatarLook {
   return look?.chibi ?? GUEST_CHIBI

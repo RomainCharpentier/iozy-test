@@ -4,13 +4,23 @@ import styles from '@/pages/SettingsPage/SettingsMenu.module.scss'
 import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
 import { useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowLeft, CircleUserRound, LogOut, Play, RotateCcw, UserX, Volume2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  CircleUserRound,
+  KeyRound,
+  LogOut,
+  Play,
+  RotateCcw,
+  UserX,
+  Volume2,
+} from 'lucide-react'
 import { toast } from 'sonner'
 import { settingsService, UserSettings } from '@/services/settingsService'
 import { soundManager } from '@/utils/sounds'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { destinationLabelFor } from '@/components/layout/navItems'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
+import PasswordForm from '@/pages/SettingsPage/PasswordForm'
 import MyCard from '@/pages/ProfilePage/ui/MyCard'
 import { ERASED_NAME, eraseMyName } from '@/services/eveningService'
 
@@ -23,6 +33,7 @@ export default function SettingsMenu() {
   const [settings, setSettings] = useState<UserSettings>(settingsService.getSettings())
   const [showResetDialog, setShowResetDialog] = useState(false)
   const [confirmErase, setConfirmErase] = useState(false)
+  const [editPassword, setEditPassword] = useState(false)
   const account = useAccount()
   const { logout } = useAccountActions()
 
@@ -76,7 +87,7 @@ export default function SettingsMenu() {
   }
 
   return (
-    <div className={`${page.page} ${page.fit}`}>
+    <div className={page.page}>
       <MyCard />
       <div className={page.main}>
         <section className={`${page.panel} ${styles.panel}`} aria-labelledby="settings-title">
@@ -170,6 +181,24 @@ export default function SettingsMenu() {
                   Se déconnecter
                 </button>
               </div>
+            )}
+            {account && (
+              <div className={styles.row}>
+                <span>Mot de passe</span>
+                <button
+                  type="button"
+                  className={`${ds.btn} ${ds.btnSecondary}`}
+                  aria-label="Changer mon mot de passe"
+                  aria-expanded={editPassword}
+                  onClick={() => setEditPassword(!editPassword)}
+                >
+                  <KeyRound size={16} aria-hidden="true" />
+                  Changer
+                </button>
+              </div>
+            )}
+            {account && editPassword && (
+              <PasswordForm pseudo={account.pseudo} onDone={() => setEditPassword(false)} />
             )}
             <div className={styles.row}>
               <span>Mon nom dans les parties</span>

@@ -191,7 +191,7 @@ function Opening({
             onClick={() => onWear(firstNew)}
           >
             <Check size={16} aria-hidden="true" />
-            Porter {firstNew.label}
+            {firstNew.character ? 'Choisir' : 'Porter'} {firstNew.label}
           </button>
         )}
         {done && remaining > 0 && (
@@ -264,7 +264,7 @@ function Card({
           </span>
           <span className={styles.body}>
             <span className={styles.kind}>
-              {SLOT_NAMES[piece.slot]}
+              {piece.character ? 'Personnage' : SLOT_NAMES[piece.slot]}
               {piece.avatarName ? ` ${ofName(piece.avatarName)}` : ''}
             </span>
             <span className={styles.name}>{piece.label}</span>

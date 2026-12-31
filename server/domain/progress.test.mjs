@@ -30,7 +30,8 @@ describe('Niveaux', () => {
     assert.strictEqual(p.games, 3)
     assert.deepStrictEqual(p.achievements, { y: '2026-01-01' })
     assert.deepStrictEqual(p.foundByCategory, { b: 2 })
-    assert.deepStrictEqual(normalizeProgress(null), emptyProgress())
+    // un compte d'avant qui n'a jamais joué : rien, sauf les personnages, alors libres
+    assert.deepStrictEqual({ ...normalizeProgress(null), owned: [] }, emptyProgress())
   })
 })
 

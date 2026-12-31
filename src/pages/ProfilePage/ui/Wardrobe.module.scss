@@ -134,6 +134,7 @@
 }
 
 .headBtn {
+  position: relative;
   width: clamp(2.5rem, 7cqh, 4.4rem);
   aspect-ratio: 1;
   padding: 0.1rem;
@@ -158,6 +159,19 @@
     outline: 2px solid var(--iozy-accent);
     outline-offset: 1px;
   }
+}
+
+.headLock {
+  position: absolute;
+  right: -0.1rem;
+  bottom: -0.1rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--iozy-bg);
+  color: var(--iozy-text);
 }
 
 .head {

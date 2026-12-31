@@ -1,8 +1,18 @@
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { useEffect, useState } from 'react'
 import { Package, Trophy, UserPlus } from 'lucide-react'
-import { useAccount, useAccountRefresh } from '@/lib/account/GameAccount'
-import { loadProgress, type AccountProgress, type ProgressGain } from '@/services/accountService'
+import { toast } from 'sonner'
+import { useAccount, useAccountActions, useAccountRefresh } from '@/lib/account/GameAccount'
+import PackOpening from '@/pages/ProfilePage/ui/PackOpening'
+import {
+  accountErrorOf,
+  loadProgress,
+  lookOfPiece,
+  openPack,
+  type AccountProgress,
+  type PackPiece,
+  type ProgressGain,
+} from '@/services/accountService'
 
 // Un nouvel onglet : le salon reste ouvert pour la partie suivante
 const PROFILE_URL = `${import.meta.env.BASE_URL}profil`
@@ -88,29 +98,81 @@ export default function ProgressPanel({ gain }: { gain: ProgressGain | null }) {
               </span>
             </li>
           ))}
-          {gain.packs > 0 && (
-            <li className={styles.moment} data-kind="pack" data-testid="progress-packs">
-              <span className={styles.momentIcon} aria-hidden="true">
-                <Package size={18} />
-              </span>
-              <span className={styles.momentText}>
-                <strong>
-                  {gain.packs} paquet{gain.packs > 1 ? 's' : ''} à ouvrir
-                </strong>
-              </span>
-              <a
-                href={PROFILE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.open}
-                aria-label="Ouvrir mes paquets"
-              >
-                Ouvrir
-              </a>
-            </li>
-          )}
+          <Packs won={gain.packs} progress={progress} onProgress={setProgress} />
         </ul>
       )}
     </section>
+  )
+}
+
+/** Les paquets s'ouvrent ici même, sans quitter le salon */
+function Packs({
+  won,
+  progress,
+  onProgress,
+}: {
+  won: number
+  progress: AccountProgress | null
+  onProgress: (progress: AccountProgress) => void
+}) {
+  const account = useAccount()
+  const { update } = useAccountActions()
+  const [pieces, setPieces] = useState<PackPiece[] | null>(null)
+  const [busy, setBusy] = useState(false)
+  const left = progress?.packs?.available ?? won
+
+  const open = async () => {
+    setBusy(true)
+    try {
+      const opened = await openPack()
+      onProgress(opened.progress)
+      setPieces(opened.pieces)
+    } catch (caught) {
+      toast.error(accountErrorOf(caught).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const wear = (piece: PackPiece) => {
+    setPieces(null)
+    update({ look: lookOfPiece(piece) }).catch((caught) =>
+      toast.error(accountErrorOf(caught).message)
+    )
+  }
+
+  return (
+    <>
+      {left > 0 && (
+        <li className={styles.moment} data-kind="pack" data-testid="progress-packs">
+          <span className={styles.momentIcon} aria-hidden="true">
+            <Package size={18} />
+          </span>
+          <span className={styles.momentText}>
+            <strong>
+              {left} paquet{left > 1 ? 's' : ''} à ouvrir
+            </strong>
+          </span>
+          <button
+            type="button"
+            className={styles.open}
+            aria-label="Ouvrir un paquet"
+            disabled={busy}
+            onClick={() => void open()}
+          >
+            Ouvrir
+          </button>
+        </li>
+      )}
+      <PackOpening
+        pieces={pieces}
+        chibi={account?.look?.chibi ?? { avatar: 'orbit-7', palette: 'origin' }}
+        remaining={left}
+        opening={busy}
+        onOpenNext={() => void open()}
+        onWear={wear}
+        onClose={() => setPieces(null)}
+      />
+    </>
   )
 }

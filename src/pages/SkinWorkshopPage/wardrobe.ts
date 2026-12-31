@@ -42,7 +42,8 @@ export function wardrobeOf(
   const chromasOf = (outfit: string | null) =>
     rest.filter((r) => r.id !== outfit && (outfitOf.get(r.id) ?? null) === outfit)
   return [
-    { ...drawn, name: m.outfits[0].name.fr, chromas: chromasOf(null) },
+    // Sa rareté est celle du personnage, pas d'un skin à régler
+    { ...drawn, rarity: null, name: m.outfits[0].name.fr, chromas: chromasOf(null) },
     ...rest
       .filter((r) => outfitOf.get(r.id) === r.id)
       .sort(byRarity)

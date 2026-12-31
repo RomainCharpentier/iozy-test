@@ -1,12 +1,14 @@
 import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { CloudOff, Gem, Package, Pencil, Undo2 } from 'lucide-react'
 import { toast } from 'sonner'
+import Arrival from '@/components/account/Arrival'
 import EmptyState from '@/components/common/EmptyState'
 import EveningsPage from '@/pages/EveningsPage/EveningsPage'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
+import { gameToResume, type ProfileLinkState } from '@/lib/account/profileLink'
 import {
   accountErrorOf,
   buyPiece,
@@ -26,10 +28,10 @@ import Wardrobe, { type Trial } from '@/pages/ProfilePage/ui/Wardrobe'
 /** Ce que montre la droite du Profil (`?onglet=`) : la carte par défaut, l'inventaire, toutes les parties */
 type View = 'carte' | 'cabine' | 'parties'
 
-/** Ce qui n'est pas encore à soi dans un chibi : son skin, son chroma */
+/** Ce qui n'est pas encore à soi dans un chibi : le personnage (sa première palette), son skin, son chroma */
 const missingOf = (progress: AccountProgress, { avatar, palette, chroma }: ChibiChoice) =>
   (progress.chibi.find((a) => a.id === avatar)?.palettes ?? []).filter(
-    (p) => (p.id === palette || p.id === chroma) && !p.unlocked
+    (p, i) => (i === 0 || p.id === palette || p.id === chroma) && !p.unlocked
   )
 
 /** Ce que la pièce à l'essai coûte : à soi (prix null), ou son prix en éclats */
@@ -48,7 +50,8 @@ function trialInfo(progress: AccountProgress, trial: Trial) {
 /**
  * `/profil` (maquettes du 2026-12-29) : la carte du joueur à gauche ; à droite ses chiffres,
  * univers, succès et dernières soirées, ou toutes ses soirées (`?onglet=parties`).
- * « Personnaliser » (`?onglet=cabine`) prend toute la page. Sans compte, la carte pour en créer un.
+ * « Personnaliser » (`?onglet=cabine`) prend toute la page. Sans compte, la carte pour en créer un ;
+ * sitôt créé, le choix du personnage, puis jouer (ou retourner au salon d'où l'on vient).
  */
 export default function ProfilePage() {
   const account = useAccount()
@@ -59,6 +62,10 @@ export default function ProfilePage() {
   const [trial, setTrial] = useState<Trial | null>(null)
   const [pack, setPack] = useState<PackPiece[] | null>(null)
   const [busy, setBusy] = useState(false)
+  const [arriving, setArriving] = useState(false)
+  const navigate = useNavigate()
+  const linkState = useLocation().state as ProfileLinkState | null
+  const game = gameToResume(linkState)
 
   // La progression du compte : relue à chaque changement du compte (look, partie)
   useEffect(() => {
@@ -196,7 +203,21 @@ export default function ProfilePage() {
 
   const packs = progress?.packs.available ?? 0
 
-  if (!account && view === 'carte') return <AccountForm />
+  if (!account && view === 'carte') {
+    const login = linkState?.login === true
+    return (
+      <AccountForm
+        key={String(login)}
+        startWithLogin={login}
+        onSignup={() => setArriving(true)}
+        onLogin={() => game && navigate(game)}
+      />
+    )
+  }
+
+  if (account && arriving) {
+    return <Arrival account={account} onPlay={() => navigate(game ?? '/')} />
+  }
 
   return (
     <>

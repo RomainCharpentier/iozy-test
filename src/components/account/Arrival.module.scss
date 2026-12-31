@@ -1,0 +1,99 @@
+@use '../../styles/breakpoints' as bp;
+
+.arrival {
+  --floor: 10.5rem;
+  --figure: min(60cqh, 42rem);
+  --gather: 13cqw;
+  --drop: 5cqmax;
+  height: max(36rem, var(--screen-h));
+
+  // Le bas s'assombrit sous les noms
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--iozy-bg) 82%, transparent),
+      transparent 30%
+    );
+  }
+
+  // Le trio se resserre ; « Jouer » reste au-dessus de la barre du pouce
+  @media (max-width: #{bp.$bp-md - 1px}) {
+    --floor: 9.5rem;
+    --gather: 0px;
+    --figure: min(50cqh, 68cqw);
+    height: max(30rem, calc(100dvh - 11rem));
+
+    [data-figure] {
+      margin-inline: -6cqw;
+    }
+  }
+}
+
+.title {
+  position: absolute;
+  inset: 6cqh 1rem auto;
+  margin: 0;
+  outline: none;
+  font-family: var(--iozy-font-display);
+  font-size: clamp(2.2rem, 5cqw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 0.06em 0 color-mix(in srgb, var(--iozy-bg) 45%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.pick {
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: var(--iozy-radius-pill);
+  background: color-mix(in srgb, var(--iozy-bg) 88%, transparent);
+  color: var(--iozy-text);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  // Le personnage entier se clique, pas seulement son nom
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: calc(var(--figure) * var(--scale) * 0.55);
+    height: calc(100% + var(--figure) * var(--scale));
+    transform: translateX(-50%);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: #{bp.$bp-md - 1px}) {
+    padding: 0 0.8rem;
+    font-size: 0.95rem;
+  }
+}
+
+.play {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  min-width: 14rem;
+  min-height: 3.6rem;
+  border-radius: var(--radius-full);
+  font-size: 1.12rem;
+  translate: -50% 0;
+}

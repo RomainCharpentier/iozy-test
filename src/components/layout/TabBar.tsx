@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { visibleNavItems } from '@/components/layout/navItems'
 import { useAccount } from '@/lib/account/GameAccount'
+import { useProfileLink } from '@/lib/account/profileLink'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import styles from '@/components/layout/AppShell.module.scss'
 
@@ -9,6 +10,7 @@ import styles from '@/components/layout/AppShell.module.scss'
  *  haut. Les autres apps Iozy s'ouvrent par la marque, en haut de l'écran. */
 export default function TabBar() {
   const { pathname } = useLocation()
+  const linkState = useProfileLink()
   const navItems = visibleNavItems(useCanEdit(), useAccount()?.admin === true)
   return (
     <nav
@@ -21,6 +23,7 @@ export default function TabBar() {
           <Link
             key={to}
             to={to}
+            state={linkState}
             aria-current={actif ? 'page' : undefined}
             className="iozy-onglets__onglet"
           >

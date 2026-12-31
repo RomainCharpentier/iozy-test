@@ -196,6 +196,11 @@ export function setAccountChat(accountId, on) {
   }
 }
 
+/** Un compte vient de changer d'apparence : les salons où il est déjà le voient */
+export function refreshRoomAccount(accountId) {
+  for (const identity of openIdentities.keys()) if (identity.account?.id === accountId) identity.refresh();
+}
+
 // Résolution du compte du jeu d'un cookie de session ; remplaçable en test
 let accountLookup = lookupAccount;
 export function setAccountLookup(fn) {
@@ -263,6 +268,7 @@ export function setupRoomHandlers(socket, io) {
       })
       .catch(error => console.error('[compte] Résolution impossible', error));
   }
+  identity.refresh = refreshAccount;
   refreshAccount();
 
   function refusedAsBanned() {

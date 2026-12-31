@@ -12,6 +12,7 @@ import { createWriteGuard } from './writeGuard.js';
 import { clientIp, createCounter } from './rateLimit.js';
 import { createSuggestHandlers } from '../handlers/suggestHandlers.js';
 import { getBankSummary, getBankSuggestions, getBankDifficulty } from '../handlers/bankHandlers.js';
+import { refreshRoomAccount } from '../handlers/roomHandlers.js';
 import { createEveningHandlers } from '../handlers/eveningHandlers.js';
 import { accountOfRequest, createAccountHandlers } from '../handlers/accountHandlers.js';
 import { findAccountById } from '../infrastructure/accountRepository.js';
@@ -60,7 +61,7 @@ export function createExpressApp({
   suggestHandlers = createSuggestHandlers(),
   linkHandlers = createLinkHandlers(),
   eveningHandlers = createEveningHandlers(),
-  accountHandlers = createAccountHandlers({ basePath }),
+  accountHandlers = createAccountHandlers({ basePath, onLook: refreshRoomAccount }),
   adminHandlers = createAdminHandlers(),
   skinHandlers = createSkinHandlers(),
 } = {}) {
@@ -140,6 +141,7 @@ export function createExpressApp({
   api.post('/account/signup', accountHandlers.signup);
   api.post('/account/login', accountHandlers.login);
   api.post('/account/logout', accountHandlers.logout);
+  api.post('/account/password', accountHandlers.changePassword);
   api.get('/account/me', accountHandlers.me);
   api.patch('/account/me', accountHandlers.update);
   api.get('/account/progress', accountHandlers.progress);

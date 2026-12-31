@@ -14,7 +14,7 @@
 
 import { checkChibi, chibiCatalogue, normalizeChibi, seededChibi } from './chibi.js';
 import {
-  HIDDEN, ODDS, PRICES, SHARDS, buyPiece, describePiece, normalizeOwned, openPack, owns, packsOf, pieceKey,
+  CHARACTERS, HIDDEN, ODDS, PRICES, SHARDS, buyPiece, describePiece, normalizeOwned, openPack, owns, packsOf, pieceKey,
   rarityOf,
 } from './packs.js';
 
@@ -53,13 +53,15 @@ export function emptyProgress() {
   return {
     xp: 0, games: 0, wins: 0, podiums: 0, found: 0, fastFinds: 0, perfectGames: 0,
     teamWins: 0, bestMs: null, foundByCategory: {}, achievements: {}, owned: [], shards: 0, packsOpened: 0, gifts: 0,
+    // Personnages à gagner : absent d'une progression d'avant le 2026-12-31, qui les a tous
+    roster: true,
   };
 }
 
 /** Une progression lue sur disque, complétée et nettoyée */
 export function normalizeProgress(progress) {
   const base = emptyProgress();
-  if (!progress || typeof progress !== 'object') return base;
+  if (!progress || typeof progress !== 'object') return { ...base, owned: [...CHARACTERS] };
   const out = { ...base };
   for (const key of ['xp', 'games', 'wins', 'podiums', 'found', 'fastFinds', 'perfectGames', 'teamWins']) {
     if (Number.isFinite(progress[key]) && progress[key] >= 0) out[key] = Math.floor(progress[key]);
@@ -75,6 +77,7 @@ export function normalizeProgress(progress) {
     if (Number.isFinite(progress[key]) && progress[key] >= 0) out[key] = Math.floor(progress[key]);
   }
   out.owned = normalizeOwned(progress.owned, { level: levelOf(out.xp), achievements: out.achievements });
+  if (progress.roster !== true) out.owned = [...new Set([...out.owned, ...CHARACTERS])];
   return out;
 }
 

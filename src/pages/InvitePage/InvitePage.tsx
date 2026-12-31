@@ -11,6 +11,8 @@ import { readRules, rulesWithTeams } from '@/lib/game/rules'
 import { modeOf } from '@/lib/game/modes'
 import { chibiOf } from '@/lib/avatar/player'
 import { soundManager } from '@/utils/sounds'
+import Arrival from '@/components/account/Arrival'
+import CredentialsForm from '@/components/account/CredentialsForm'
 import Scene from '@/components/common/Scene'
 import LostScene from '@/components/common/LostScene'
 import GameFacts from '@/components/common/GameFacts'
@@ -32,6 +34,9 @@ export default function InvitePage() {
   const { gameState, setGameState } = useGameState()
   const account = useAccount()
   const rename = useAccountRename()
+  // Son compte se crée ou se retrouve ici même, puis on entre
+  const [door, setDoor] = useState<'name' | 'signup' | 'login'>('name')
+  const [arriving, setArriving] = useState(false)
   const [result, setResult] = useState<PreviewResult | null>(null)
   const [name, setName] = useState(() => knownPlayerName(account?.pseudo))
   const [nameError, setNameError] = useState<string | null>(null)
@@ -71,13 +76,17 @@ export default function InvitePage() {
       return
     }
     if (!account) settingsService.updateSetting('username', name.trim())
+    join(name.trim())
+  }
+
+  const join = (playerName: string) => {
     soundManager.playClick()
     setGameState({
       categories: [],
       questions: [],
       gameMode: 'online',
       players: [],
-      playerName: name.trim(),
+      playerName,
       roomCode: code,
       role: 'guest',
       stage: 'lobby',
@@ -149,6 +158,7 @@ export default function InvitePage() {
   const playing = preview.phase === 'playing'
   // L'hôte a fermé les arrivées en pleine partie
   const lateClosed = playing && preview.settings.lateJoin === false
+  const closed = preview.full === true || lateClosed
   const state = preview.full
     ? 'Le salon est complet'
     : lateClosed
@@ -162,6 +172,15 @@ export default function InvitePage() {
         : preview.phase === 'finished'
           ? 'La partie vient de finir'
           : null
+
+  if (account && arriving) {
+    return (
+      <Arrival
+        account={account}
+        onPlay={() => (closed ? setArriving(false) : join(account.pseudo))}
+      />
+    )
+  }
 
   return (
     <div className={styles.page} style={{ '--n': cast.length } as CSSProperties}>
@@ -203,49 +222,72 @@ export default function InvitePage() {
             {state}
           </p>
         )}
-        <form
-          className={styles.nameForm}
-          onSubmit={(e) => {
-            e.preventDefault()
-            void enter()
-          }}
-        >
-          <label className={styles.label} htmlFor="invite-name">
-            {account ? 'Ton pseudo' : 'Ton nom de joueur'}
-          </label>
-          <input
-            id="invite-name"
-            className={`iozy-field ${styles.nameInput}`}
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value)
-              setNameError(null)
-            }}
-            placeholder="Ton nom"
-            maxLength={NAME_MAX}
-            autoFocus={!name}
-            autoComplete="nickname"
-            aria-invalid={!!nameError}
-            aria-describedby={nameError ? 'invite-name-error' : undefined}
-          />
-          {nameError && (
-            <p id="invite-name-error" className={styles.error} role="alert">
-              {nameError}
-            </p>
-          )}
-          <button
-            type="submit"
-            className={`iozy-btn iozy-btn--primary ${styles.enter}`}
-            disabled={preview.full === true || lateClosed}
-          >
-            <ArrowRight size={20} aria-hidden="true" />
-            {playing ? 'Entrer dans la partie' : 'Entrer dans le salon'}
-          </button>
-        </form>
-        {!account && (
-          <Link to="/profil" className={`${styles.link} ${styles.account}`}>
-            J’ai déjà un compte
-          </Link>
+        {!account && door !== 'name' ? (
+          <>
+            <CredentialsForm
+              name={name.trim()}
+              startWithLogin={door === 'login'}
+              tabs={false}
+              autoFocus
+              onSignup={() => setArriving(true)}
+              onLogin={(pseudo) => !closed && join(pseudo)}
+            />
+            <button type="button" className={styles.link} onClick={() => setDoor('name')}>
+              Jouer sans compte
+            </button>
+          </>
+        ) : (
+          <>
+            <form
+              className={styles.nameForm}
+              onSubmit={(e) => {
+                e.preventDefault()
+                void enter()
+              }}
+            >
+              <label className={styles.label} htmlFor="invite-name">
+                {account ? 'Ton pseudo' : 'Ton nom de joueur'}
+              </label>
+              <input
+                id="invite-name"
+                className={`iozy-field ${styles.nameInput}`}
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value)
+                  setNameError(null)
+                }}
+                placeholder="Ton nom"
+                maxLength={NAME_MAX}
+                autoFocus={!name}
+                autoComplete="nickname"
+                aria-invalid={!!nameError}
+                aria-describedby={nameError ? 'invite-name-error' : undefined}
+              />
+              {nameError && (
+                <p id="invite-name-error" className={styles.error} role="alert">
+                  {nameError}
+                </p>
+              )}
+              <button
+                type="submit"
+                className={`iozy-btn iozy-btn--primary ${styles.enter}`}
+                disabled={closed}
+              >
+                <ArrowRight size={20} aria-hidden="true" />
+                {playing ? 'Entrer dans la partie' : 'Entrer dans le salon'}
+              </button>
+            </form>
+            {!account && (
+              <div className={styles.doors}>
+                <button type="button" className={styles.link} onClick={() => setDoor('signup')}>
+                  Créer un compte
+                </button>
+                <button type="button" className={styles.link} onClick={() => setDoor('login')}>
+                  J’ai déjà un compte
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>

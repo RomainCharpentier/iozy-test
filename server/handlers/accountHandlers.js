@@ -11,6 +11,7 @@
  *   POST  /api/account/pieces/buy { slot, id }               → { progress } (400 : éclats, déjà à soi)
  *   GET   /api/account/prefs                                 → { favoriteThemes, gameTypes }
  *   PUT   /api/account/prefs  { favoriteThemes, gameTypes } → les mêmes, nettoyées
+ *   POST  /api/account/password { current, password }        → 204, autres sessions fermées
  *
  * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
  * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
@@ -19,10 +20,10 @@
 import {
   SESSION_COOKIE, SESSION_DAYS, hashPassword, isValidPassword, normalizePseudo,
   sessionTokenFromCookie, toPublicAccount, verifyPassword, PASSWORD_MIN, PSEUDO_MIN, PSEUDO_MAX,
-  isAdmin, isAdminByEnv, isBanned, isEditor,
+  isAdmin, isAdminByEnv, isBanned, isEditor, pseudoKeyOf,
 } from '../domain/account.js';
 import {
-  PseudoTakenError, changeProgressOf, createAccount, createSession, deleteSession, findAccountByPseudo,
+  PseudoTakenError, changeProgressOf, createAccount, createSession, deleteSession, deleteSessionsOf, findAccountByPseudo,
   findSessionAccount, readSession, listAccounts, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
@@ -38,6 +39,8 @@ import { roomRepository } from '../infrastructure/roomRepository.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 10;
+/** Par pseudo, toutes adresses confondues : au-dessus de ce qu'une seule adresse peut user */
+const PSEUDO_MAX_FAILURES = 30;
 /** Comptes créés par adresse et par heure : une soirée entière derrière la même box */
 const SIGNUP_WINDOW_MS = 60 * 60 * 1000;
 const SIGNUP_MAX = 30;
@@ -46,6 +49,7 @@ const MESSAGES = {
   password: `Mot de passe d’au moins ${PASSWORD_MIN} caractères.`,
   taken: 'Ce pseudo est déjà pris.',
   wrong: 'Pseudo ou mot de passe incorrect.',
+  current: 'Ce n’est pas ton mot de passe actuel.',
   throttled: 'Trop d’essais. Réessaie dans quelques minutes.',
   signedOut: 'Tu n’es pas connecté.',
   json: 'Le corps de la requête doit être du JSON.',
@@ -90,9 +94,10 @@ export async function isEditorRequest(req) {
 /**
  * @param basePath le préfixe du site (chemin du cookie)
  * @param now      horloge injectable (tests)
+ * @param onLook   un compte a changé d'apparence (id) : ses salons à prévenir
  * @param rng      tirage des paquets, `() => [0, 1)` (tests)
  */
-export function createAccountHandlers({ basePath = '', now = Date.now, rng = Math.random } = {}) {
+export function createAccountHandlers({ basePath = '', now = Date.now, rng = Math.random, onLook = () => {} } = {}) {
   const attempts = createCounter({ windowMs: LOGIN_WINDOW_MS, now });
   const signups = createCounter({ windowMs: SIGNUP_WINDOW_MS, now });
 
@@ -154,6 +159,9 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     // Compté avant de vérifier : cent essais lancés ensemble ne passent pas tous
     if (attempts.hit(ip) > LOGIN_MAX_FAILURES) return res.status(429).json({ error: MESSAGES.throttled });
     const pseudo = normalizePseudo(body.pseudo);
+    // Compté aussi pour un pseudo inconnu : le frein ne dit pas qui existe
+    const pseudoKey = pseudo && `pseudo:${pseudoKeyOf(pseudo)}`;
+    if (pseudoKey && attempts.hit(pseudoKey) > PSEUDO_MAX_FAILURES) return res.status(429).json({ error: MESSAGES.throttled });
     const account = pseudo ? await findAccountByPseudo(pseudo) : null;
     // Même travail et même réponse que le pseudo existe ou non
     const ok = await verifyPassword(
@@ -163,6 +171,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     if (!account || !ok) return res.status(401).json({ error: MESSAGES.wrong });
     // Seul cet essai est oublié : se connecter chez soi ne rend pas d'essais contre les autres
     attempts.undo(ip);
+    attempts.undo(pseudoKey);
     // Dit seulement à qui connaît le mot de passe
     if (isBanned(account, now())) return res.status(403).json({ error: banMessage(account.ban) });
     const { token } = await createSession(account.id, now());
@@ -174,6 +183,25 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     const token = sessionTokenFromCookie(req.get('cookie'));
     if (token) await deleteSession(token, now());
     clearSessionCookie(req, res);
+    res.status(204).end();
+  }
+
+  /** Change le mot de passe du compte connecté et ferme ses autres sessions */
+  async function changePassword(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const { token, account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    if (!isValidPassword(body.password)) return res.status(400).json({ error: MESSAGES.password, field: 'password' });
+    // Un compteur à part : qui s'acharne sur la connexion n'empêche pas de changer de mot de passe
+    const key = `change:${account.id}`;
+    if (attempts.hit(key) > LOGIN_MAX_FAILURES) return res.status(429).json({ error: MESSAGES.throttled });
+    if (!(await verifyPassword(body.current, account.passwordHash))) {
+      return res.status(400).json({ error: MESSAGES.current, field: 'current' });
+    }
+    attempts.undo(key);
+    await updateAccount(account.id, { passwordHash: await hashPassword(body.password) }, now());
+    await deleteSessionsOf(account.id, now(), token);
     res.status(204).end();
   }
 
@@ -213,6 +241,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     }
     try {
       const next = await updateAccount(account.id, change, now());
+      if (change.look) onLook(account.id);
       res.json({ account: toPublicAccount(next) });
     } catch (error) {
       if (error instanceof PseudoTakenError) return res.status(409).json({ error: MESSAGES.taken, field: 'pseudo' });
@@ -336,7 +365,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
   });
 
   return {
-    signup: safe(signup), login: safe(login), logout: safe(logout), me: safe(me), update: safe(update),
+    signup: safe(signup), login: safe(login), logout: safe(logout), changePassword: safe(changePassword), me: safe(me), update: safe(update),
     progress: safe(progress), openPack: safe(openPack), buyPiece: safe(buyPiece),
     friends: safe(friends), addFriend: safe(addFriend), removeFriend: safe(removeFriend), inviteFriend: safe(inviteFriend),
     prefs: safe(prefs), savePrefs: safe(savePrefs),

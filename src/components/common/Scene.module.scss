@@ -21,7 +21,7 @@
 
 .troupe {
   position: absolute;
-  inset: auto 0 var(--floor, 14cqmax);
+  inset: auto var(--gather, 0) var(--floor, 14cqmax);
   z-index: -1;
   display: flex;
   justify-content: space-evenly;

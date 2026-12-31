@@ -27,7 +27,8 @@ interface SceneProps {
 /**
  * La scène (maquettes du 2026-12-29) : le décor posé sur son sol, les personnages debout dessus,
  * chacun avec son ombre. Sa hauteur vient de `className` ; `--floor` (distance des pieds au bas),
- * `--figure` (hauteur d'un personnage) et `--drop` (décor descendu) s'y règlent.
+ * `--figure` (hauteur d'un personnage), `--gather` (troupe resserrée) et `--drop` (décor descendu)
+ * s'y règlent.
  * Toujours sombre, en thème clair aussi : c'est un décor.
  */
 export default function Scene({

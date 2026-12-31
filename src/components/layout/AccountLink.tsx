@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAccount } from '@/lib/account/GameAccount'
+import { useProfileLink } from '@/lib/account/profileLink'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import styles from '@/components/layout/AccountLink.module.scss'
 
@@ -9,6 +10,7 @@ import styles from '@/components/layout/AccountLink.module.scss'
  */
 export default function AccountLink() {
   const account = useAccount()
+  const state = useProfileLink(true)
   const here = useLocation().pathname.startsWith('/profil')
   return account ? (
     <Link
@@ -22,7 +24,7 @@ export default function AccountLink() {
       <PlayerAvatar look={account.look} className={styles.avatar} />
     </Link>
   ) : (
-    <Link to="/profil" className="iozy-compte" data-testid="account-link">
+    <Link to="/profil" state={state} className="iozy-compte" data-testid="account-link">
       Connexion
     </Link>
   )

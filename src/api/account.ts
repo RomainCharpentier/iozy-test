@@ -96,6 +96,8 @@ export interface PackPiece {
   shards: number
   avatar?: string
   avatarName?: string
+  /** Un personnage entier, pas une de ses tenues */
+  character?: boolean
 }
 
 export interface ChibiChoice {
@@ -196,6 +198,8 @@ export const accountApi = {
   login: (pseudo: string, password: string): Promise<AccountReply> =>
     apiRequest('/api/account/login', post({ pseudo, password })),
   logout: (): Promise<void> => apiRequest('/api/account/logout', post({})),
+  changePassword: (current: string, password: string): Promise<void> =>
+    apiRequest('/api/account/password', post({ current, password })),
   update: (change: AccountChange): Promise<AccountReply> =>
     apiRequest('/api/account/me', { method: 'PATCH', body: JSON.stringify(change) }),
   progress: (): Promise<AccountProgress> => apiRequest('/api/account/progress'),
