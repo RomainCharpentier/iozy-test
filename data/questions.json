@@ -22964,6 +22964,1737 @@
         "Années 2000"
       ],
       "loudness": 5.1
+    },
+    {
+      "id": "fc339fce-16a8-4387-ad3b-4b2882e624e6",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=kGGgOb61LP0",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 108,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "Alive",
+        "artist": "Raiko",
+        "year": "2003"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.2
+    },
+    {
+      "id": "7770b65a-d52f-41e0-875f-46fd54fa1d42",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=br7I0H1WJCE",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "8",
+        "song": "Hajimete Kimi to Shabetta",
+        "artist": "GAGAGA SP",
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.9
+    },
+    {
+      "id": "1066a5ca-d72a-42b2-85be-969a74dc4726",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7PG4N8tL6Pw",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "9",
+        "song": "Nakushita Kotoba",
+        "artist": "No Regret Life",
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.8
+    },
+    {
+      "id": "0b4dbc0d-f122-4d63-bc09-4eadce2dd06b",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=rwPAN_wnGd8",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "10",
+        "song": "Speed",
+        "artist": "Analog Fish",
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3
+    },
+    {
+      "id": "ca138e1b-ed53-469a-9d77-c41264b98991",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qrgv-OWilk4",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "12",
+        "song": "Parade",
+        "artist": "CHABA",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.3
+    },
+    {
+      "id": "9313abd6-a023-4c7d-bf21-41bd20a9e605",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WZBRtYQjpp4",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "13",
+        "song": "Yellow Moon",
+        "artist": "Akeboshi",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "a8578869-b5a4-4b26-92ac-5e1ae85404c5",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=2i0a9nPQLW8",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "14",
+        "song": "Pinocchio",
+        "artist": "ORESKABAND",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.8
+    },
+    {
+      "id": "b11acc3d-9991-43b8-9681-c0f064c66ef7",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4LBF4B_c89U",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "3",
+        "song": "Kimi Monogatari",
+        "artist": "little by little",
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -1.5
+    },
+    {
+      "id": "156f3f24-7a69-4096-835d-e23ce367ccf7",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=HdqlpZO-Mlg",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "5",
+        "song": "Sunao na Niji",
+        "artist": "surface",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -2.6
+    },
+    {
+      "id": "f05bf59f-cd0a-4c0d-bad2-dc96a591ed1f",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ScQKD9vS5ag",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 99,
+      "fields": {
+        "type": "Ending",
+        "number": "8",
+        "song": "Bacchikoi!!!",
+        "artist": "DEV PARADE",
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.1
+    },
+    {
+      "id": "9ce38d9a-5eac-4688-bca9-48d83e9816c4",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=zCjW8qc1aGo",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 99,
+      "fields": {
+        "type": "Ending",
+        "number": "12",
+        "song": "For You",
+        "artist": "AZU",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.1
+    },
+    {
+      "id": "74249791-b055-4b3f-aee5-882ba292b1d1",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c5BMGIu6Uqw",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "14",
+        "song": "Utakata Hanabi",
+        "artist": "supercell",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.7
+    },
+    {
+      "id": "0cc9d1a6-cbf5-4c24-b73e-5e6a4e16416a",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=We-Lea2MLJc",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "16",
+        "song": "Mayonaka no Orchestra",
+        "artist": "Aqua Timez",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.6
+    },
+    {
+      "id": "dbf903e5-e248-4d10-aabe-3736ae503470",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oN5dOuUGFoo",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "17",
+        "song": "FREEDOM",
+        "artist": "HOME MADE KAZOKU",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.2
+    },
+    {
+      "id": "99df2b68-ca6a-4c32-b754-f62e524345e8",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=_6NEXNPZHt8",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "20",
+        "song": "By My Side",
+        "artist": "Hemenway",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6
+    },
+    {
+      "id": "427be6a3-def6-4c0a-b868-c1ae2bdf45cf",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=S0CY5wrFe7g",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "23",
+        "song": "MOTHER",
+        "artist": "MUCC",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -10.2
+    },
+    {
+      "id": "4dc33d1b-2974-455f-a12b-a3d2a955c8b2",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fjR48Lxp_O0",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "24",
+        "song": "Sayonara Memory",
+        "artist": "7!!",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -10.3
+    },
+    {
+      "id": "89e42ccd-83c0-4766-ad5f-f18bf67ef7ac",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=oUeIrEEBReE",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "27",
+        "song": "Black Night Town",
+        "artist": "Akihisa Kondo",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -10.4
+    },
+    {
+      "id": "224b3ff7-4de8-42cb-838b-8d7fcd881bce",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=p3zsRbVo1T8",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "28",
+        "song": "Niji",
+        "artist": "Shinkuu Horou",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -10.1
+    },
+    {
+      "id": "daacee28-3bd6-485c-8b16-3d99ad3c38c8",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=c_UbPcln5ac",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "29",
+        "song": "FLAME",
+        "artist": "DISH//",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -10.3
+    },
+    {
+      "id": "016710b9-426c-46cc-8ed6-69d269265b46",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MRUzsjdYPNE",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "34",
+        "song": "Niji no Sora",
+        "artist": "FLOW",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -9.9
+    },
+    {
+      "id": "9952c86a-93ee-49db-9cd1-4d2ea88d89d3",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=sZVt5kNbFBQ",
+      "answer": "Boruto",
+      "aliases": [
+        "Boruto: Naruto Next Generations"
+      ],
+      "hint": "Le fils du Hokage",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Dreamy Journey",
+        "artist": "the peggies",
+        "year": "2017"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -11.3
+    },
+    {
+      "id": "28d7b515-cf6e-4223-8f07-a78410a618ed",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ca11p-P3P-A",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 70,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "happypeople",
+        "artist": "Skoop On Somebody",
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.5
+    },
+    {
+      "id": "57890968-150f-4358-896f-eb4382b3b597",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=CYbKRePEKOw",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Ending",
+        "number": "5",
+        "song": "LIFE",
+        "artist": "YUI",
+        "year": "2005"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.6
+    },
+    {
+      "id": "9e2fac0d-fb55-4120-ba36-7361d95dbdca",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=W_M7D_qxOUk",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Ending",
+        "number": "6",
+        "song": "My Pace",
+        "artist": "SunSet Swish",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4
+    },
+    {
+      "id": "dafa3faa-3ed4-4c13-add4-777947c026ac",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=gxWdDTYKtGA",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 94,
+      "fields": {
+        "type": "Ending",
+        "number": "8",
+        "song": "MOVIN!!",
+        "artist": "Takacha",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.7
+    },
+    {
+      "id": "d48df11c-990f-486c-afd0-ae30c6d96adb",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fGO-jmLujyg",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Ending",
+        "number": "10",
+        "song": "Sakura Biyori",
+        "artist": "Mai Hoshimura",
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.3
+    },
+    {
+      "id": "c9f9ebde-e86c-48da-a48f-c169cf1d923b",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=NNwnH6Q-YMs",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 96,
+      "fields": {
+        "type": "Ending",
+        "number": "12",
+        "song": "Daidai",
+        "artist": "Chatmonchy",
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -2.9
+    },
+    {
+      "id": "9724a259-5c91-473e-98b2-f36d17f34117",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=F4DXogJ7qpM",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 95,
+      "fields": {
+        "type": "Ending",
+        "number": "15",
+        "song": "Orange",
+        "artist": "Lil'B",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.5
+    },
+    {
+      "id": "ab3bc961-92fd-4d14-b702-3258fffd7587",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=vYV-XJdzupY",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 223,
+      "fields": {
+        "type": "Ending",
+        "number": "17",
+        "song": "Hitohira no Hanabira",
+        "artist": "Stereopony",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 5.6
+    },
+    {
+      "id": "379c4cef-40ba-46a3-a795-710847048da9",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dWRvMKdFkjk",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 206,
+      "fields": {
+        "type": "Ending",
+        "number": "20",
+        "song": "Mad Surfer",
+        "artist": "Kenichi Asai",
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4
+    },
+    {
+      "id": "2ebf7938-12b5-456f-a1b0-f4c81961647d",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=jOjkIZfXJDw",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 210,
+      "fields": {
+        "type": "Ending",
+        "number": "25",
+        "song": "Last Moment",
+        "artist": "SPYAIR",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.3
+    },
+    {
+      "id": "2bec14a5-28d6-432a-b5f2-5ecbfa39fe24",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=nt58j1QGXhQ",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 311,
+      "fields": {
+        "type": "Ending",
+        "number": "29",
+        "song": "Re:pray",
+        "artist": "Aimer",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.9
+    },
+    {
+      "id": "25827fdf-175c-4242-af4a-a60b986b5e4f",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=W9iHsOqVrho",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 295,
+      "fields": {
+        "type": "Ending",
+        "number": "30",
+        "song": "MASK",
+        "artist": "Aqua Timez",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 7.1
+    },
+    {
+      "id": "55a26a4b-8010-4d9e-ac7b-fcc34f53cb71",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=TnZGnPodVDU",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 71,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "Shouchi no Suke",
+        "artist": "Suitei Shoujo",
+        "year": "2000"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -5.4
+    },
+    {
+      "id": "f119cc6f-2768-4aac-8f90-369cc4d7e15a",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=PiCl2FvMvLE",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 71,
+      "fields": {
+        "type": "Ending",
+        "number": "5",
+        "song": "BEFORE DAWN",
+        "artist": "AI-SACHI",
+        "year": "2001"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -5.5
+    },
+    {
+      "id": "5cc53bc3-a2f2-4413-919c-90b3ba9f277d",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Y9AFH7iqxgg",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 71,
+      "fields": {
+        "type": "Ending",
+        "number": "6",
+        "song": "fish",
+        "artist": "The Kaleidoscope",
+        "year": "2002"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -3.2
+    },
+    {
+      "id": "516dc684-916d-40eb-b1e1-631799d94d05",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=FhwqFY1FykI",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 71,
+      "fields": {
+        "type": "Ending",
+        "number": "7",
+        "song": "GLORY -Kimi ga Iru kara-",
+        "artist": "Takako Uehara",
+        "year": "2002"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "60223880-7fdb-4e9e-ade1-e38dac64883e",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=dkMSqw-h7_Q",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 71,
+      "fields": {
+        "type": "Ending",
+        "number": "9",
+        "song": "Free Will",
+        "artist": "Ruppina",
+        "year": "2003"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -5.3
+    },
+    {
+      "id": "c2456e91-19cd-41b6-831e-2269dc7d0efd",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=qMp6NlCRgbo",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 315,
+      "fields": {
+        "type": "Ending",
+        "number": "15",
+        "song": "Eternal Pose",
+        "artist": "Asia Engineer",
+        "year": "2005"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.6
+    },
+    {
+      "id": "a130576e-def2-4018-ac2c-8ef8fe1d03f6",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=T3XMflSkSd8",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 283,
+      "fields": {
+        "type": "Ending",
+        "number": "16",
+        "song": "Dear Friends",
+        "artist": "TRIPLANE",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 1.4
+    },
+    {
+      "id": "f6a2d48f-8eef-410f-bbe4-4cc437c86d79",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OOzxSQv2MDc",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "still": true,
+      "duration": 278,
+      "fields": {
+        "type": "Ending",
+        "number": "5",
+        "song": "HOLY SHINE",
+        "artist": "Daisy x Daisy",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 8.6
+    },
+    {
+      "id": "771ecd4e-774a-4c1e-a6a3-67cd7168bcc5",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=WLzJkfb-0ko",
+      "answer": "Fairy Tail",
+      "hint": "Guilde de mages",
+      "duration": 280,
+      "fields": {
+        "type": "Ending",
+        "number": "6",
+        "song": "Be As One",
+        "artist": "w-inds.",
+        "year": "2011"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "91eaa0ef-132d-421e-9268-50b5b5609d2a",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=P4aGgehT35A",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 102,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "Amazing Dreams",
+        "artist": "SWANKY DANK",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -7.7
+    },
+    {
+      "id": "457a4eb5-eb5b-400c-9d53-263503c9cd8f",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=VnpsJHvLdIY",
+      "answer": "Black Clover",
+      "hint": "Grimoire",
+      "duration": 105,
+      "fields": {
+        "type": "Ending",
+        "number": "5",
+        "song": "Tenjou Tenge",
+        "artist": "Miyuna",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -12.2
+    },
+    {
+      "id": "2ec1782f-8427-4940-8646-9018d05bd08a",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1NfF9Bo8vhM",
+      "answer": "My Hero Academia",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "hint": "Super-héros",
+      "duration": 99,
+      "fields": {
+        "type": "Ending",
+        "song": "Koukai no Uta",
+        "artist": "Sayuri",
+        "year": "2019"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -3.1
+    },
+    {
+      "id": "bbbbf2a2-4411-4d54-94f4-22d648fbd97e",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ljG4KZ0oP1o",
+      "answer": "My Hero Academia",
+      "aliases": [
+        "Boku no Hero Academia"
+      ],
+      "hint": "Super-héros",
+      "duration": 95,
+      "fields": {
+        "type": "Ending",
+        "song": "Update",
+        "artist": "miwa",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -4.1
+    },
+    {
+      "id": "82c5073a-2d6d-41e9-819e-cff4a401e3bd",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=cyq5bUXpnYI",
+      "answer": "Hunter x Hunter",
+      "hint": "Chasseurs",
+      "duration": 305,
+      "fields": {
+        "type": "Ending",
+        "number": "3",
+        "song": "REASON",
+        "artist": "Yuzu",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.4
+    },
+    {
+      "id": "86f09524-af5d-4be5-9a3a-247db3977891",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=YFyKUQVEmfg",
+      "answer": "Hunter x Hunter",
+      "hint": "Chasseurs",
+      "still": true,
+      "duration": 302,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "Nagareboshi Kirari",
+        "artist": "Yuzu",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.1
+    },
+    {
+      "id": "325ae98f-9e82-4d81-a154-bc058055bb30",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=eKoD2CRr_KA",
+      "answer": "Hunter x Hunter",
+      "hint": "Chasseurs",
+      "duration": 346,
+      "fields": {
+        "type": "Ending",
+        "number": "5",
+        "song": "Hyouri Ittai",
+        "artist": "Yuzu",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 4.1
+    },
+    {
+      "id": "49b68043-e354-499f-834f-8b72486a95d1",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=JaeRo0ecqVw",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Fuusen Gum",
+        "artist": "Captain Straydum",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -8.1
+    },
+    {
+      "id": "1445cfed-7785-452b-80a1-f02c4b59f251",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=IxDrKYEe8Y4",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 97,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "MR.RAINDROP",
+        "artist": "amplified",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.6
+    },
+    {
+      "id": "8bc355cd-5c93-4de9-a7e8-0143bd8fd802",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BKhvTZIft8k",
+      "answer": "Gintama",
+      "hint": "Samouraïs et extraterrestres",
+      "duration": 101,
+      "fields": {
+        "type": "Ending",
+        "number": "5",
+        "song": "Shura",
+        "artist": "DOES",
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4
+    },
+    {
+      "id": "1675eac9-bfed-4499-b0e7-d743d117d08a",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OTnYN_xvCeo",
+      "answer": "D.Gray-man",
+      "hint": "Exorcistes et Akuma",
+      "still": true,
+      "duration": 257,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "SNOW KISS",
+        "artist": "NIRGILIS",
+        "year": "2006"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.3
+    },
+    {
+      "id": "dc36b614-9ac7-4b7e-9658-ca687e14ac98",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ySpmK3XWZPw",
+      "answer": "D.Gray-man",
+      "hint": "Exorcistes et Akuma",
+      "still": true,
+      "duration": 257,
+      "fields": {
+        "type": "Ending",
+        "number": "6",
+        "song": "Antoinette Blue",
+        "artist": "Nana Kitade",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 6.3
+    },
+    {
+      "id": "1ed0d142-7df1-48a4-8e2c-1d2e01043122",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=X0Njn4USIfs",
+      "answer": "Haikyu!!",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "hint": "Volley",
+      "duration": 257,
+      "fields": {
+        "type": "Ending",
+        "song": "LEO",
+        "artist": "tacica",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 2.6
+    },
+    {
+      "id": "290dc249-a094-4e54-bb74-f313969922cb",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MxYdEpvMdmk",
+      "answer": "Haikyu!!",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "hint": "Volley",
+      "still": true,
+      "duration": 248,
+      "fields": {
+        "type": "Ending",
+        "song": "Mashi Mashi",
+        "artist": "NICO Touches the Walls",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7.2
+    },
+    {
+      "id": "0df4be6c-2c1b-4e34-9ad2-cc68bf02d321",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ErqUUYWfOBo",
+      "answer": "Haikyu!!",
+      "aliases": [
+        "Haikyuu"
+      ],
+      "hint": "Volley",
+      "duration": 272,
+      "fields": {
+        "type": "Ending",
+        "song": "Kessen Spirit",
+        "artist": "CHiCO with HoneyWorks",
+        "year": "2020"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 8.8
+    },
+    {
+      "id": "74ba8a12-9547-4aa2-8067-25b247f4e9fc",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ql0clwvCQ1c",
+      "answer": "Fullmetal Alchemist",
+      "aliases": [
+        "Hagane no Renkinjutsushi",
+        "FMA"
+      ],
+      "hint": "Alchimie (2003)",
+      "duration": 254,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "I Will",
+        "artist": "Sowelu",
+        "year": "2004"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 1.8
+    },
+    {
+      "id": "0dd98fb7-b996-4aa8-81d4-c8810432f4bc",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=38bhs0MnvxI",
+      "answer": "Fullmetal Alchemist: Brotherhood",
+      "aliases": [
+        "Fullmetal Alchemist",
+        "FMA"
+      ],
+      "hint": "Alchimie",
+      "duration": 248,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "Shunkan Sentimental",
+        "artist": "SCANDAL",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 4.2
+    },
+    {
+      "id": "03a429b7-f338-47bb-beb1-ed994020e243",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=AefEZWOWMeY",
+      "answer": "Soul Eater",
+      "hint": "Faucheuse",
+      "duration": 89,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "STYLE",
+        "artist": "Namie Amuro",
+        "year": "2008"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -7.8
+    },
+    {
+      "id": "4107f5c4-647a-4aaa-9ee1-ff6b0ba37716",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ue4_x0QBdok",
+      "answer": "Soul Eater",
+      "hint": "Faucheuse",
+      "duration": 89,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "STRENGTH.",
+        "artist": "abingdon boys school",
+        "year": "2009"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -4.7
+    },
+    {
+      "id": "39b4b899-a0fc-4a52-8227-111a5bba8116",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=Yvy47jU6DXc",
+      "answer": "Dragon Ball Super",
+      "hint": "Saiyans, la suite",
+      "duration": 240,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Hello Hello Hello",
+        "artist": "Good Morning America",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 7
+    },
+    {
+      "id": "7d2b7287-40ff-48ae-bb7b-a7a6cdf13066",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=OHEnfe3xrRs",
+      "answer": "Dragon Ball Super",
+      "hint": "Saiyans, la suite",
+      "still": true,
+      "duration": 263,
+      "fields": {
+        "type": "Ending",
+        "number": "3",
+        "song": "Usubeni",
+        "artist": "LACCO TOWER",
+        "year": "2016"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 8.4
+    },
+    {
+      "id": "1d4c50dd-113d-4ec5-a00c-f6e43eb0ac25",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=QORbTrXHpsA",
+      "answer": "Demon Slayer",
+      "aliases": [
+        "Kimetsu no Yaiba"
+      ],
+      "hint": "Pourfendeurs de démons",
+      "duration": 291,
+      "fields": {
+        "type": "Ending",
+        "song": "Asa ga Kuru",
+        "artist": "Aimer",
+        "year": "2021"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 4.9
+    },
+    {
+      "id": "e074d38b-91b2-4aa6-999d-925a47744444",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=BbTR1i2UrqM",
+      "answer": "L'Attaque des Titans",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "hint": "Murs et géants",
+      "still": true,
+      "duration": 297,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Utsukushiki Zankoku na Sekai",
+        "artist": "Yoko Hikasa",
+        "year": "2013"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 5.2
+    },
+    {
+      "id": "0cb097e5-1433-4a7c-8a26-04b37f9c0047",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=UAuwzw_5JU4",
+      "answer": "L'Attaque des Titans",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "hint": "Murs et géants",
+      "duration": 185,
+      "fields": {
+        "type": "Ending",
+        "song": "Shougeki",
+        "artist": "Yuko Ando",
+        "year": "2021"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 6.7
+    },
+    {
+      "id": "8cf0279f-ce63-415e-abfb-0b4dd0e69ffa",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=MAw59zSbGqs",
+      "answer": "Tokyo Ghoul",
+      "hint": "Goules",
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "Kisetsu wa Tsugitsugi Shindeiku",
+        "artist": "amazarashi",
+        "year": "2015"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -8
+    },
+    {
+      "id": "98761726-f526-4848-ba14-3ed2f50ae9bc",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=a4RRHEeunjg",
+      "answer": "Tokyo Ghoul",
+      "hint": "Goules",
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "HALF",
+        "artist": "Queen Bee",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": -5.3
+    },
+    {
+      "id": "04967f8f-f6b0-456a-a423-9ae88fa06ad6",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=7UvdKt3hLNM",
+      "answer": "Inuyasha",
+      "hint": "Demi-démon",
+      "duration": 256,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "Shinjitsu no Uta",
+        "artist": "Do As Infinity",
+        "year": "2002"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -1.3
+    },
+    {
+      "id": "53c45fb5-b6eb-4b3f-a8ed-560106a84967",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=DZvDz6YdnP4",
+      "answer": "Détective Conan",
+      "hint": "Shinichi",
+      "duration": 85,
+      "fields": {
+        "type": "Ending",
+        "number": "9",
+        "song": "Secret of my heart",
+        "artist": "Mai Kuraki",
+        "year": "2000"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": 2
+    },
+    {
+      "id": "1bbfd7f5-5062-45d2-af3f-0e74d551f024",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=yw74taLtGRw",
+      "answer": "Yu Yu Hakusho",
+      "hint": "Détective de l'au-delà",
+      "duration": 94,
+      "fields": {
+        "type": "Ending",
+        "number": "2",
+        "song": "Sayonara Bye Bye",
+        "artist": "Matsuko Mawatari",
+        "year": "1993"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -7.9
+    },
+    {
+      "id": "00ec7be1-02e4-4bc8-bbb2-caad4f38e9a9",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=m1LkK118spc",
+      "answer": "Yu Yu Hakusho",
+      "hint": "Détective de l'au-delà",
+      "duration": 96,
+      "fields": {
+        "type": "Ending",
+        "number": "4",
+        "song": "Taiyou ga Mata Kagayaku Toki",
+        "artist": "Hiro Takahashi",
+        "year": "1994"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -7.7
+    },
+    {
+      "id": "7a5784ac-d8bf-4d0a-9d11-a2c7363421c9",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=SMb6K28LyiI",
+      "answer": "Shaman King",
+      "hint": "Chamans",
+      "still": true,
+      "duration": 224,
+      "fields": {
+        "type": "Ending",
+        "number": "1",
+        "song": "Omokage",
+        "artist": "Megumi Hayashibara",
+        "year": "2001"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": 5
+    },
+    {
+      "id": "75381ca9-7eab-491b-af35-65022f2dd01c",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=s-zj8NdXQ6s",
+      "answer": "Naruto",
+      "hint": "Ninja",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "15",
+        "song": "Scenario",
+        "artist": "SABOTEN",
+        "year": "2007"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.1
+    },
+    {
+      "id": "bb9f5076-7845-4ccc-8b28-e038a1a5e242",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=fU4zb23tKLM",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "15",
+        "song": "U can do it!",
+        "artist": "DOMINO",
+        "year": "2010"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -5.1
+    },
+    {
+      "id": "363c5033-f385-4963-ae29-f491a0d19ebe",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=ocBWoIJul5M",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "21",
+        "song": "Cascade",
+        "artist": "UNLIMITS",
+        "year": "2012"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.8
+    },
+    {
+      "id": "d6bf01d0-3c6c-4746-bfce-20064d9471a3",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=4RLl6FS6PaA",
+      "answer": "Naruto Shippuden",
+      "aliases": [
+        "Naruto Shippuuden"
+      ],
+      "hint": "Ninja, la suite",
+      "duration": 100,
+      "fields": {
+        "type": "Ending",
+        "number": "30",
+        "song": "Never Change",
+        "artist": "SHUN",
+        "year": "2014"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -9.8
+    },
+    {
+      "id": "6083a0a9-4d56-465f-badd-427a0eb709ad",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=y7Ko9UrIOB4",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "Saihate",
+        "artist": "SennaRin",
+        "year": "2022"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -6.6
+    },
+    {
+      "id": "fd72a4c5-3e09-4741-b879-eef953f3dcf6",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=lYKPh-WUCJ0",
+      "answer": "Bleach",
+      "hint": "Shinigami",
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "Endroll",
+        "artist": "Yoh Kamiyama",
+        "year": "2023"
+      },
+      "tags": [
+        "Années 2000"
+      ],
+      "loudness": -3.9
+    },
+    {
+      "id": "54804b30-4a5b-40eb-ac35-d261b1ba43c4",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=1yRn2N9BwRY",
+      "answer": "One Piece",
+      "hint": "Pirates",
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "Dear Sunrise",
+        "artist": "Maki Otsuki",
+        "year": "2024"
+      },
+      "tags": [
+        "Années 90"
+      ],
+      "loudness": -10
+    },
+    {
+      "id": "e6ceea42-b9c4-4072-b81d-b9fdfb86cc51",
+      "category": "animes-endings",
+      "type": "video",
+      "mediaUrl": "https://www.youtube.com/watch?v=9UAw0bu1X_4",
+      "answer": "L'Attaque des Titans",
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ],
+      "hint": "Murs et géants",
+      "still": true,
+      "duration": 90,
+      "fields": {
+        "type": "Ending",
+        "song": "Akatsuki no Requiem",
+        "artist": "Linked Horizon",
+        "year": "2018"
+      },
+      "tags": [
+        "Années 2010"
+      ],
+      "loudness": 1.2
     }
   ],
   "films": [
