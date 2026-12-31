@@ -26,7 +26,7 @@ Le CPU d'une partie n'a pas baissé : 40 salons prennent environ 15 % d'un cœur
 
 ## Avant d'ouvrir
 
-- [ ] Sauvegarder Upstash : aucune copie des comptes, des soirées ni de la banque modifiée en ligne n'existe ailleurs.
+- [ ] Sauvegarder Upstash : créer `~/IozyTest-sauvegardes/upstash.env`, puis lancer `node tools/backup.mjs` (mode d'emploi : [REVIEW.md](REVIEW.md#sauvegarde)). Rien n'est automatique : relancer avant chaque mise en ligne.
 - [ ] Dans Render : `IOZYTEST_ADMINS` réglé, et le compte de ce pseudo **déjà créé** (sinon le premier inconnu qui le prend devient admin).
 - [ ] Contrôles verts sur `main` (GitHub Actions).
 - [ ] Mettre en ligne hors d'une soirée : un déploiement coupe les parties en cours.
