@@ -1,5 +1,6 @@
 import { test, describe } from 'node:test'
 import assert from 'node:assert'
+import fs from 'node:fs'
 import { libraryOf } from './library.js'
 
 const q = (id, category, answer, fields = {}, extra = {}) => ({
@@ -38,6 +39,12 @@ describe('Bibliothèque', () => {
 
   test('ni indice, ni réponse acceptée, ni identifiant d’extrait', () => {
     assert.doesNotMatch(JSON.stringify(works), /Un ninja|ナルト|"id":"n2"|hint|aliases/)
+  })
+
+  test('la banque livrée : dans une œuvre à plusieurs sons, chacun a son morceau', () => {
+    const bank = JSON.parse(fs.readFileSync(new URL('../../data/questions.json', import.meta.url), 'utf8'))
+    const unnamed = libraryOf(bank, new Set()).filter(w => w.sounds.length > 1 && w.sounds.some(s => !s.song))
+    assert.deepStrictEqual(unnamed.map(w => w.title), [])
   })
 
   test('une banque vide donne une bibliothèque vide', () => assert.deepStrictEqual(libraryOf({}, new Set()), []))

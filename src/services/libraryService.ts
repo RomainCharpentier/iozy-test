@@ -1,6 +1,5 @@
 /** La bibliothèque : les sons du jeu par œuvre, et ce qu'on en cherche. */
 import type { Sound, Work } from '@/api/library'
-import { formatSongType } from '@/lib/questionFields'
 import type { Category, CategoryInfo } from '@/types'
 import { normalizeAnswer } from '@/utils/answerNormalization'
 
@@ -51,16 +50,17 @@ export function describeWork(work: Work, infos: CategoryInfo[]): string {
   return [oneOf(work.categories[0], infos), work.year].filter(Boolean).join(' · ')
 }
 
-/** « Opening 2 », « Haruka Kanata · Asian Kung-Fu Generation » ; `null` sans rien à en dire */
-export function describeSound(sound: Sound): { name: string; detail: string } | null {
-  const type = formatSongType(
-    Object.fromEntries(
-      Object.entries({ type: sound.type, number: sound.number }).filter(([, v]) => v)
-    ) as Record<string, string>
-  )
-  const song = [sound.song, sound.artist].filter(Boolean).join(' · ')
-  if (!type && !song) return null
-  return type
-    ? { name: type, detail: song }
-    : { name: sound.song ?? song, detail: sound.song ? (sound.artist ?? '') : '' }
+const SHORT: Record<string, string> = { Opening: 'OP', Ending: 'ED' }
+
+/** « Haruka Kanata - OP2 » et son artiste ; sans morceau, « Opening 2 », sinon `null` */
+export function describeSound({
+  song,
+  artist = '',
+  type,
+  number = '',
+}: Sound): { name: string; detail: string } | null {
+  if (song) {
+    return { name: type ? `${song} - ${SHORT[type] ?? type}${number}` : song, detail: artist }
+  }
+  return type ? { name: `${type} ${number}`.trim(), detail: artist } : null
 }

@@ -26,7 +26,7 @@ const collator = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' })
 /** Opening 1, Opening 2, ceux sans numéro… puis les endings, puis le reste */
 const TYPES = ['Opening', 'Ending', 'OST'];
 const typeRank = sound => (TYPES.indexOf(sound.type) + TYPES.length + 1) % (TYPES.length + 1);
-const bySong = (a, b) => typeRank(a) - typeRank(b)
+const bySong = (a, b) => typeRank(a) - typeRank(b) || (!a.type && !a.song) - (!b.type && !b.song)
   || !a.number - !b.number || collator.compare(a.number ?? '', b.number ?? '') || collator.compare(a.song ?? '', b.song ?? '');
 
 /**
