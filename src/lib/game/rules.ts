@@ -200,3 +200,9 @@ export function formatFoundAt(atMs: number): string {
   if (atMs < 100) return 'moins de 0,1 s'
   return `${(atMs / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })} s`
 }
+
+/** « 1,5 » : un artiste sur les deux d'un duo vaut un demi-point */
+export const formatScore = (n: number) => String(n).replace('.', ',')
+
+/** « 1,5 point », « 2 points » */
+export const formatPoints = (n: number) => `${formatScore(n)} point${n >= 2 ? 's' : ''}`

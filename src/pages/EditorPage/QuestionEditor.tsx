@@ -46,7 +46,7 @@ import {
   withVideoYear,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
-import { normalizeAnswer } from '@/utils/answerNormalization'
+import { hasAllWords, normalizeAnswer } from '@/utils/answerNormalization'
 import { getYouTubeInfo, getYouTubeMetadata, isYouTubeUrl, looksStill } from '@/utils/youtube'
 import { themeLookOf } from '@/lib/game/themeLook'
 import { QuestionService } from '@/services/questionService'
@@ -161,7 +161,9 @@ export default function QuestionEditor({ questions, onOpenCategories }: Question
           (text) =>
             text.toLowerCase().includes(query) ||
             (plain !== '' && normalizeAnswer(text).includes(plain))
-        )
+        ) ||
+        // Un duo, par ses deux artistes
+        hasAllWords(q.fields?.artist ?? '', query)
       )
     })
   }, [inTheme, todo, linkIssues, filter, search, categories])

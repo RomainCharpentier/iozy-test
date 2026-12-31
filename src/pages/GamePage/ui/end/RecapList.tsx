@@ -8,7 +8,7 @@ import {
   type GameRecap,
   type RecapRound,
 } from '@/lib/game/recap'
-import { formatFoundAt } from '@/lib/game/rules'
+import { formatFoundAt, formatScore } from '@/lib/game/rules'
 import type { PlayerLook } from '@/lib/game/types'
 import ThemeIcon from '@/components/common/ThemeIcon'
 import { themeLookOf } from '@/lib/game/themeLook'
@@ -130,7 +130,7 @@ export default function RecapList({
                       )}
                       {speed && self.kind === 'found' && typeof self.atMs === 'number' && (
                         <span className={styles.details}>
-                          Toi : {formatFoundAt(self.atMs)} · +{self.points ?? 0}
+                          Toi : {formatFoundAt(self.atMs)} · +{formatScore(self.points ?? 0)}
                         </span>
                       )}
                       {self.kind === 'missed' && (

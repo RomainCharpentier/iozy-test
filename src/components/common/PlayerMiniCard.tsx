@@ -1,3 +1,4 @@
+import { formatPoints } from '@/lib/game/rules'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import * as Popover from '@radix-ui/react-popover'
 import { Crown, Flame, Trophy } from 'lucide-react'
@@ -194,7 +195,7 @@ export default function PlayerMiniCard({
                   {typeof player.lives === 'number' ? (
                     <Lives lives={player.lives} size={13} />
                   ) : (
-                    `${player.score} ${player.score > 1 ? 'points' : 'point'}`
+                    formatPoints(player.score)
                   )}
                 </li>
               )}

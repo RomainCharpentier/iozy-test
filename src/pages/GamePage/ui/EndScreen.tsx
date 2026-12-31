@@ -6,7 +6,7 @@ import { getPlayerId } from '@/utils/playerId'
 import type { TeamStanding } from '@/lib/game/teams'
 
 interface EndScreenProps {
-  /** Règle « rapidité » : le score est en points, pas « N / extraits » */
+  /** « Rapidité », « Artistes » : le score est en points, pas « N / extraits » */
   pointsMode?: boolean
   /** Le salon : la carte d'un joueur du podium se lit par lui */
   roomCode?: string | null

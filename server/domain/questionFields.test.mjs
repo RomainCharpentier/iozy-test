@@ -1,7 +1,10 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
+import fs from 'node:fs';
 import {
   cleanFields,
+  formatArtists,
+  foundParts,
   guessKeys,
   sanitizeQuestionFields,
   normalizeFieldAnswers,
@@ -110,5 +113,40 @@ describe('score par champ', () => {
     validateAnswers(room);
     validateAnswers(room);
     assert.strictEqual(room.players[0].score, 2);
+  });
+});
+
+describe('Feat et duos', () => {
+  test('une seule écriture, sans couper un nom de groupe', () => {
+    for (const [typed, shown] of [
+      ['Lady Gaga, Bruno Mars', 'Lady Gaga × Bruno Mars'],
+      ['Lady Gaga,Bruno Mars', 'Lady Gaga × Bruno Mars'],
+      ['ALI feat. AKLO', 'ALI × AKLO'],
+      ['Jul Ft SCH, Naps', 'Jul × SCH × Naps'],
+      ['MAN WITH A MISSION x milet', 'MAN WITH A MISSION × milet'],
+      ['Lil Nas X × Billy Ray Cyrus', 'Lil Nas X × Billy Ray Cyrus'],
+      ['Lil Nas X feat. Billy Ray Cyrus', 'Lil Nas X × Billy Ray Cyrus'],
+      ['Bigflo & Oli, Julien Doré', 'Bigflo & Oli × Julien Doré'],
+      ['McFly et Carlito', 'McFly et Carlito'],
+      ['Earth Wind & Fire', 'Earth Wind & Fire'],
+      ['Fear, and Loathing in Las Vegas', 'Fear, and Loathing in Las Vegas'],
+      ['TOMORROW X TOGETHER', 'TOMORROW X TOGETHER'],
+    ]) {
+      assert.strictEqual(cleanFields({ artist: typed }).artist, shown);
+      assert.strictEqual(cleanFields({ artist: shown }).artist, shown);
+    }
+  });
+
+  test('en partie : les noms se tapent avec n\'importe quel séparateur', () => {
+    for (const answer of ['lil nas x feat billy ray cyrus', 'lil nas x et billy ray cyrus', 'billy ray cyrus & lil nas x', 'Billy Ray Cyrus × Lil Nas X']) {
+      assert.strictEqual(foundParts('artist', answer, 'Lil Nas X × Billy Ray Cyrus').length, 2, answer);
+    }
+    assert.deepStrictEqual(foundParts('artist', 'lil nas x', 'Lil Nas X × Billy Ray Cyrus'), ['Lil Nas X']);
+  });
+
+  test('la banque livrée est déjà écrite ainsi', () => {
+    const bank = JSON.parse(fs.readFileSync(new URL('../../data/questions.json', import.meta.url), 'utf8'));
+    const others = Object.values(bank).flat().map(q => q.fields?.artist).filter(a => a && formatArtists(a) !== a);
+    assert.deepStrictEqual([...new Set(others)], []);
   });
 });

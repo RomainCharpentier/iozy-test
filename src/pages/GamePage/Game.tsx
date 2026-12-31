@@ -27,7 +27,7 @@ import { ThemePickChoice } from '@/pages/GamePage/ui/ThemePick'
 import AnimatorPanel from '@/pages/GamePage/ui/AnimatorPanel'
 import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
-import type { Question } from '@/types'
+import type { FieldVerdict, Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import {
   leaveRoom as leaveRoomOnServer,
@@ -223,13 +223,13 @@ export default function Game({
   const [revealFields, setRevealFields] = useState<{
     questionIndex: number
     correct?: Record<string, string>
-    validated?: Record<string, Record<string, boolean>>
+    validated?: Record<string, Record<string, FieldVerdict>>
   } | null>(null)
   const mergeRevealFields = (
     questionIndex: number | undefined,
     patch: {
       correct?: Record<string, string>
-      validated?: Record<string, Record<string, boolean>>
+      validated?: Record<string, Record<string, FieldVerdict>>
     }
   ) => {
     if (questionIndex === undefined) return
@@ -657,7 +657,7 @@ export default function Game({
         correctAnswer?: string
         acceptedAnswers?: string[]
         correctFields?: Record<string, string>
-        validatedFields?: Record<string, Record<string, boolean>>
+        validatedFields?: Record<string, Record<string, FieldVerdict>>
         validatedAnswers?: Record<string, boolean>
         playerAnswers?: Record<string, string>
         durationMs?: number
@@ -1198,7 +1198,7 @@ export default function Game({
       correctPlayers: string[]
       players: Player[]
       playerAnswers?: Record<string, string> // Réponses des joueurs
-      validatedFields?: Record<string, Record<string, boolean>> // Juste/faux par champ et par joueur
+      validatedFields?: Record<string, Record<string, FieldVerdict>> // Juste/faux par champ et par joueur
       correctFields?: Record<string, string> // Champs de la question, révélés avec la réponse
       questionIndex?: number
       correctAnswer?: string // Bonne réponse, envoyée seulement à la fin du guess
@@ -1612,7 +1612,7 @@ export default function Game({
               <EndScreen
                 chat={chatButton}
                 chatStrip={chatFolded && <ChatButton {...chatToggle} strip />}
-                pointsMode={speed.isSpeed}
+                pointsMode={speed.isSpeed || speed.rules.artists}
                 roomCode={roomCode ?? null}
                 end={endOfGame}
                 defaultTimeLimit={getCurrentTimeLimit()}

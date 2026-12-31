@@ -58,6 +58,11 @@ export interface Question {
   guess?: string[]
   /** Reçu en partie : les champs montrés dès la devinette (type et numéro d'un opening) */
   publicFields?: Record<string, string>
+  /** Reçu en partie : combien d'artistes trouver, quand il y en a plusieurs */
+  artists?: number
 }
+
+/** Verdict du serveur sur un champ ; 0.5 : un artiste sur les deux, un demi-point */
+export type FieldVerdict = boolean | number
 
 export type QuestionsData = Record<Category, Question[]>

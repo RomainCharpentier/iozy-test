@@ -3,7 +3,7 @@ import { themeLookOf } from '@/lib/game/themeLook'
 import { categoryLabel } from '@/lib/game/categoryLabel'
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useState, useEffect, useRef, useCallback, type CSSProperties, type ReactNode } from 'react'
-import type { Question } from '@/types'
+import type { FieldVerdict, Question } from '@/types'
 import type { Player } from '@/lib/game/types'
 import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
@@ -118,7 +118,7 @@ export interface RestoredAnswer {
 /** Ce que le serveur révèle des champs d'une question, et le résultat du joueur local */
 export interface FieldsReveal {
   correct?: Record<string, string>
-  validated?: Record<string, boolean>
+  validated?: Record<string, FieldVerdict>
 }
 
 export default function QuestionCard({
@@ -495,10 +495,11 @@ export default function QuestionCard({
     speed?.roundPoints && selfId
       ? { points: speed.roundPoints.points[selfId] ?? 0, atMs: speed.roundPoints.foundAt[selfId] }
       : undefined
-  // En classique : le titre vaut ce que les champs (1 point chacun) n'expliquent pas
+  // En classique : le titre vaut ce que les champs (1 point chacun, ou un demi) n'expliquent pas
   const titlePoints =
     roundTotal &&
-    roundTotal.points - extraFields.filter(({ key }) => fieldsReveal?.validated?.[key]).length
+    roundTotal.points -
+      extraFields.reduce((sum, { key }) => sum + Number(fieldsReveal?.validated?.[key] ?? 0), 0)
   const revealRows: RevealRow[] | undefined =
     isRevealPhase && revealedAnswer && (extraFields.length > 0 || shownKeys.length > 0)
       ? [
@@ -515,8 +516,11 @@ export default function QuestionCard({
             label,
             correct: correctFields?.[key] ?? '',
             mine: fieldValuesRef.current[key],
-            ok: fieldsReveal?.validated?.[key] === true,
-            ...(speedOn ? { points: speed!.fieldTarget(key).points ?? 0 } : {}),
+            ok: !!fieldsReveal?.validated?.[key],
+            half: fieldsReveal?.validated?.[key] === 0.5,
+            points: speedOn
+              ? (speed!.fieldTarget(key).points ?? 0)
+              : Number(fieldsReveal?.validated?.[key] ?? 0),
           })),
           ...shownKeys.map((key) => ({
             key,
@@ -768,7 +772,8 @@ export default function QuestionCard({
                         onFieldAnswer?.(fieldKey, value)
                       }}
                       registerFlush={registerFieldFlush}
-                      isCorrect={fieldsReveal?.validated?.[key]}
+                      several={key === 'artist' && !!question.artists}
+                      isCorrect={!!fieldsReveal?.validated?.[key]}
                       ackPending={answerAckPending}
                       guess={
                         speedOn

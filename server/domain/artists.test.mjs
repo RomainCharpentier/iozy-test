@@ -1,10 +1,10 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert';
 import { artistsFor, isSongWithArtist, withArtists } from './artists.js';
-import { matchesField } from './questionFields.js';
+import { validateFieldAnswers } from './questionFields.js';
 import { createRoom, toPublicQuestion } from './room.js';
-import { startGame } from './game.js';
-import { normalizeRules } from './round.js';
+import { startGame, storeAnswer, validateAnswers } from './game.js';
+import { normalizeRules, submitGuess } from './round.js';
 
 const song = (id, artist, extra = {}) => ({ id, answer: `Titre ${id}`, category: 'chansons', mediaUrl: id, ...(artist ? { fields: { artist } } : {}), ...extra });
 const BANK = [
@@ -50,19 +50,72 @@ describe('Artistes : ce qui se joue', () => {
 
 describe('Artistes : ce qui est juste', () => {
   const duo = 'Lady Gaga, Bruno Mars';
-  test('un des deux suffit, les deux aussi, dans n\'importe quel ordre', () => {
-    for (const text of ['bruno mars', 'Lady Gaga', 'Lady Gaga & Bruno Mars', 'Bruno Mars et Lady Gaga', 'lady gaga feat. bruno mars', duo]) {
-      assert.ok(matchesField('artist', text, duo), text);
+  const verdict = (text, expected = duo) => validateFieldAnswers({ fields: { artist: expected }, guess: ['artist'] }, { artist: text }).artist;
+
+  test('les deux : le point, dans n\'importe quel ordre', () => {
+    for (const text of ['Lady Gaga & Bruno Mars', 'Bruno Mars et Lady Gaga', 'lady gaga feat. bruno mars', 'bruno mars x lady gaga', duo]) {
+      assert.strictEqual(verdict(text), true, text);
     }
   });
 
-  test('un nom faux à côté du bon, rien ou la moitié d\'un groupe : refusé', () => {
-    for (const text of ['Lady Gaga, Adele', 'Adele', '', undefined]) assert.ok(!matchesField('artist', text, duo), String(text));
-    assert.ok(!matchesField('artist', 'Bigflo', 'Bigflo & Oli'));
-    assert.ok(matchesField('artist', 'bigflo et oli', 'Bigflo & Oli'));
+  test('un seul : un demi-point, même avec un nom faux à côté', () => {
+    for (const text of ['bruno mars', 'Lady Gaga', 'Lady Gaga, Adele', 'Lady Gaga, Lady Gaga']) assert.strictEqual(verdict(text), 0.5, text);
+  });
+
+  test('aucun, ou plus de noms que d\'artistes : rien', () => {
+    for (const text of ['Adele', '', undefined, 'Lady Gaga, Bruno Mars, Adele']) assert.strictEqual(verdict(text), false, String(text));
+    assert.strictEqual(verdict('Zaz, Adele', 'Zaz'), false);
+  });
+
+  test('un groupe est un seul nom', () => {
+    assert.strictEqual(verdict('Bigflo', 'Bigflo & Oli'), false);
+    assert.strictEqual(verdict('bigflo et oli', 'Bigflo & Oli'), true);
+    assert.strictEqual(verdict('bigflo et oli', 'Bigflo & Oli × Julien Doré'), 0.5);
+    assert.strictEqual(verdict('bigflo et oli x julien dore', 'Bigflo & Oli × Julien Doré'), true);
   });
 
   test('les autres champs gardent leur virgule', () => {
-    assert.ok(!matchesField('song', 'Hello', 'Hello, Goodbye'));
+    assert.deepStrictEqual(validateFieldAnswers({ fields: { song: 'Hello, Goodbye' }, guess: ['song'] }, { song: 'Hello' }), { song: false });
+  });
+});
+
+describe('Artistes : le demi-point en partie', () => {
+  const play = rules => {
+    const room = createRoom('ABCDEF', 'p1', 's1', 'Hugo', ['chansons'], 20);
+    room.rules = normalizeRules({ artists: true, ...rules });
+    startGame(room, [BANK[0]], 20);
+    room.game.startedAt = Date.now();
+    return room;
+  };
+
+  test('le salon sait combien d\'artistes trouver, seulement pour un duo', () => {
+    assert.strictEqual(toPublicQuestion({ ...BANK[0], guess: ['artist'] }).artists, 2);
+    assert.ok(!('artists' in toPublicQuestion({ ...BANK[1], guess: ['artist'] })));
+    assert.ok(!('artists' in toPublicQuestion(BANK[0])));
+  });
+
+  test('classique : le titre et un artiste sur deux font 1,5', () => {
+    const room = play({});
+    storeAnswer(room, 's1', 'Titre a', { artist: 'Bruno Mars' });
+    assert.deepStrictEqual(validateAnswers(room).roundPoints, { p1: 1.5 });
+    assert.strictEqual(room.players[0].score, 1.5);
+  });
+
+  test('rapidité : 15 points pour le premier nom, sans perdre d\'essai, 30 avec le second', () => {
+    const room = play({ mode: 'speed', attempts: 1 });
+    const first = submitGuess(room, 'p1', 'bruno mars', 'artist');
+    assert.deepStrictEqual([first.correct, first.found, first.points, first.attemptsLeft], [true, false, 15, 1]);
+    const second = submitGuess(room, 'p1', 'lady gaga', 'artist');
+    assert.deepStrictEqual([second.correct, second.found, second.points], [true, true, 30]);
+    assert.deepStrictEqual(validateAnswers(room).roundPoints, { p1: 30 });
+  });
+
+  test('rapidité : le même nom redonné est un essai perdu, le demi-point reste', () => {
+    const room = play({ mode: 'speed', attempts: 1 });
+    submitGuess(room, 'p1', 'bruno mars', 'artist');
+    const again = submitGuess(room, 'p1', 'bruno mars', 'artist');
+    assert.deepStrictEqual([again.correct, again.attemptsLeft, again.points], [false, 0, 15]);
+    const result = validateAnswers(room);
+    assert.deepStrictEqual([result.roundPoints.p1, result.validatedFields.p1.artist], [15, 0.5]);
   });
 });

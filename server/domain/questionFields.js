@@ -3,7 +3,7 @@
  *
  * Une question garde `answer` comme champ principal (le titre). `fields` porte les autres
  * valeurs { clé: texte } ; `guess` liste les clés que les joueurs doivent aussi trouver en
- * partie (+1 point par champ juste). Les autres champs ne servent qu'à l'éditeur et au reveal.
+ * partie (+1 point par champ juste, un demi pour un seul artiste d'un duo). Les autres champs ne servent qu'à l'éditeur et au reveal.
  */
 
 import { compareAnswers } from './answerUtils.js';
@@ -16,13 +16,25 @@ export const PUBLIC_FIELD_KEYS = ['type', 'number'];
 export const SHOWN_FIELD_KEYS = ['type'];
 export const FIELD_VALUE_MAX = 120;
 
+// « x » en minuscule seulement, et jamais devant un autre séparateur : « Lil Nas X × … » reste entier.
+// La virgule de « Fear, and Loathing in Las Vegas » est dans le nom.
+const BETWEEN_ARTISTS = /\s*,(?!\s*and\b|\d)\s*|\s+(?:×|x(?!\s+(?:×|feat|ft))|[Ff](?:ea)?t\.?)\s+/;
+
+/** « Lady Gaga, Bruno Mars », « X feat. Y », « X x Y » : les artistes d'un morceau, un par un */
+export function artistNames(artist) {
+  return artist.split(BETWEEN_ARTISTS).map(name => name.trim()).filter(Boolean);
+}
+
+/** Feat ou duo, une seule écriture dans toute l'app : « Lady Gaga × Bruno Mars », le principal d'abord */
+export const formatArtists = artist => artistNames(artist).join(' × ');
+
 function isPlainObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 /**
  * Champs valides d'une question : clés conformes, valeurs texte non vides tronquées, au plus
- * FIELDS_MAX. Tout le reste est écarté en silence.
+ * FIELDS_MAX. Tout le reste est écarté en silence. Un feat ou un duo prend son écriture commune.
  */
 export function cleanFields(fields) {
   if (!isPlainObject(fields)) return {};
@@ -30,7 +42,7 @@ export function cleanFields(fields) {
   for (const [key, value] of Object.entries(fields)) {
     if (Object.keys(clean).length >= FIELDS_MAX) break;
     if (!FIELD_KEY_RE.test(key) || typeof value !== 'string') continue;
-    const text = value.trim().slice(0, FIELD_VALUE_MAX);
+    const text = (key === 'artist' ? formatArtists(value) : value.trim()).slice(0, FIELD_VALUE_MAX);
     if (text) clean[key] = text;
   }
   return clean;
@@ -79,27 +91,37 @@ export function normalizeFieldAnswers(fieldAnswers, answerMax = 200) {
   return clean;
 }
 
-/** « Lady Gaga, Bruno Mars » : les artistes d'une chanson, un par un */
-export function artistNames(artist) {
-  return artist.split(',').map(name => name.trim()).filter(Boolean);
+/** Ce qu'il y a à trouver dans un champ : chaque artiste d'un duo, sinon la valeur entière */
+export const partsOf = (key, expected) => (key === 'artist' ? artistNames(expected) : [expected]);
+
+/**
+ * Les parties trouvées par une réponse. Un nom faux à côté du bon ne l'annule pas, mais plus de
+ * noms que d'artistes ne donne rien : sinon il suffirait d'en réciter une liste.
+ */
+export function foundParts(key, answer, expected) {
+  const parts = partsOf(key, expected);
+  if (compareAnswers(answer, expected)) return parts;
+  if (key !== 'artist' || typeof answer !== 'string') return [];
+  const isOne = text => parts.some(name => compareAnswers(text, name));
+  // Tapé en minuscules, « lil nas x feat … » : ce x-là n'est pas un séparateur
+  const typed = answer.split(/,|\s(?:feat\.?|ft\.?|×|x(?!\s+(?:×|&|et\s|and\s|feat|ft)))\s/i)
+    // « Bigflo et Oli » est un seul nom
+    .flatMap(text => (isOne(text) ? [text] : text.split(/&|\s(?:et|and)\s/i)))
+    .map(text => text.trim()).filter(Boolean);
+  const found = typed.length > parts.length ? [] : parts.filter(name => typed.some(text => compareAnswers(text, name)));
+  // En dernier seulement : comparée entière, « Lady Gaga feat. Bruno Mars » ne vaut que le premier nom
+  return found.length > 0 || typed.length > parts.length ? found : parts.filter(name => compareAnswers(answer, name));
 }
 
-/** Un champ est-il juste ? Pour l'artiste d'un duo, un seul suffit ; aucun nom faux à côté */
-export function matchesField(key, answer, expected) {
-  if (compareAnswers(answer, expected)) return true;
-  if (key !== 'artist' || typeof answer !== 'string') return false;
-  const names = artistNames(expected);
-  const isOne = text => names.some(name => compareAnswers(text, name));
-  const typed = answer.split(/,|&|\s(?:et|and|feat\.?|ft\.?)\s/i).map(text => text.trim()).filter(Boolean);
-  return isOne(answer) || (typed.length > 1 && typed.every(isOne));
-}
+/** `true` : tout est trouvé ; `0.5` : une partie des artistes, un demi-point ; `false` */
+export const verdictOf = (found, parts) => found.length >= parts.length || (found.length > 0 && 0.5);
 
-/** Juste/faux de chaque champ à deviner pour les réponses d'un joueur */
+/** Verdict (`verdictOf`) de chaque champ à deviner pour les réponses d'un joueur */
 export function validateFieldAnswers(question, fieldAnswers) {
   const fields = cleanFields(question?.fields);
   const result = {};
   for (const key of guessKeys(question)) {
-    result[key] = matchesField(key, fieldAnswers?.[key] ?? '', fields[key]);
+    result[key] = verdictOf(foundParts(key, fieldAnswers?.[key] ?? '', fields[key]), partsOf(key, fields[key]));
   }
   return result;
 }

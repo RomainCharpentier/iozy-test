@@ -9,17 +9,19 @@ export interface Sound {
   end?: number
   song?: string
   artist?: string
+  /** Sur la carte d'un artiste : ceux qui chantent avec lui */
+  with?: string[]
   type?: string
   number?: string
   loudness?: number
   volume?: number
 }
 
-/** Une œuvre de la bibliothèque et ses sons ; une chanson porte son artiste */
+/** Une carte de la bibliothèque : une œuvre et ses sons, ou un artiste et ses chansons */
 export interface Work {
   id: string
   title: string
-  artist?: string
+  artist?: true
   year?: string
   categories: Category[]
   sounds: Sound[]

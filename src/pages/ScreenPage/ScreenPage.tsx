@@ -18,7 +18,7 @@ import { chibiOf, stageOf } from '@/lib/avatar/player'
 import Seats from '@/pages/GamePage/ui/Seats'
 import { getQuestionPlayableEnd, getQuestionStartTime, playSecondsOf } from '@/utils/timecode'
 import { TIMING } from '@/services/gameService'
-import { imageBlur, secondsUntilHint, stepState } from '@/lib/game/rules'
+import { imageBlur, secondsUntilHint, stepState, formatScore } from '@/lib/game/rules'
 import { secondsLeft, useScreenSession } from '@/pages/ScreenPage/useScreenSession'
 import { isSurvival } from '@/lib/game/survival'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
@@ -91,7 +91,7 @@ function TeamBoard({ standings }: { standings: TeamStanding[] }) {
         >
           <span className={styles.teamRank}>{s.rank}</span>
           <span className={styles.teamName}>{s.team.name}</span>
-          <span className={styles.playerScore}>{s.score}</span>
+          <span className={styles.playerScore}>{formatScore(s.score)}</span>
         </li>
       ))}
     </ol>
@@ -218,7 +218,7 @@ export default function ScreenPage() {
                     className={styles.podiumFigure}
                   />
                   <span className={styles.podiumName}>{p.name}</span>
-                  <span className={styles.playerScore}>{p.score}</span>
+                  <span className={styles.playerScore}>{formatScore(p.score)}</span>
                 </li>
               ))
             )}

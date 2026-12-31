@@ -17,19 +17,32 @@ describe('Bibliothèque', () => {
     chansons: [
       q('h1', 'chansons', 'Hello', { artist: 'Adele', year: '2015' }),
       q('h2', 'chansons', 'Hello', { artist: 'Lionel Richie' }),
+      q('d1', 'chansons', 'Shallow', { artist: 'Lady Gaga, Bradley Cooper' }),
+      q('d2', 'chansons', 'Die With A Smile', { artist: 'Lady Gaga feat. Adele' }),
+      q('d3', 'chansons', 'Poker Face', { artist: 'Lady Gaga', year: '2008' }),
       q('mort', 'chansons', 'Partie', { artist: 'X' }),
     ],
     films: [q('f1', 'films', 'Hello', { year: '1999' })],
   }, new Set(['mort']))
 
-  test('une œuvre par titre et par genre ; une chanson par artiste ; pas de lien mort', () => {
+  test('une œuvre par titre et par genre ; les chansons par artiste ; pas de lien mort', () => {
     assert.deepStrictEqual(works.map(w => [w.title, w.artist, w.year, w.sounds.length]), [
       ['Naruto', undefined, undefined, 4],
-      ['Hello', 'Adele', '2015', 1],
+      ['Lady Gaga', true, undefined, 3],
       ['Hello', undefined, '1999', 1],
-      ['Hello', 'Lionel Richie', undefined, 1],
+      ['Adele', true, undefined, 2],
+      ['Lionel Richie', true, undefined, 1],
     ])
     assert.deepStrictEqual(works[0].categories, ['animes-openings', 'animes-endings'])
+  })
+
+  test('un duo : chez l’artiste principal, et chez l’invité qui a une autre chanson ; les duos en dernier', () => {
+    const songs = title => works.find(w => w.title === title)?.sounds.map(s => [s.song, s.with]);
+    assert.deepStrictEqual(songs('Lady Gaga'), [
+      ['Poker Face', undefined], ['Die With A Smile', ['Adele']], ['Shallow', ['Bradley Cooper']],
+    ]);
+    assert.deepStrictEqual(songs('Adele'), [['Hello', undefined], ['Die With A Smile', ['Lady Gaga']]]);
+    assert.strictEqual(songs('Bradley Cooper'), undefined);
   })
 
   test('les openings dans l’ordre des numéros, puis les endings', () => {

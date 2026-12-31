@@ -1146,4 +1146,47 @@ describe('Jeu « Artistes »', () => {
     advance(AUTO_SEND_DELAY_MS)
     expect(fieldsSent().at(-1)).toEqual({ artist: 'Lady Gaga' })
   })
+
+  it('un duo : le champ dit « 2 artistes » et propose aussi le second ; un seul vaut un demi-point', () => {
+    render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
+      wrapper: MemoryRouter,
+    })
+    server('room:rejoined')
+    server('game:start', {
+      questions: publicQuestions.map((q) => ({ ...q, guess: ['artist'], artists: 2 })),
+      questionIndex: 0,
+      players,
+    })
+    server('game:go', { durationMs: DURATION_MS })
+    act(() => {
+      mediaProps.current.onMediaStart()
+    })
+    advance(150)
+
+    const field = screen.getByRole('combobox', { name: '2 artistes' }) as HTMLInputElement
+    fireEvent.change(field, { target: { value: 'Lady Gaga, brun' } })
+    expect(screen.getAllByRole('option').map((o) => o.getAttribute('aria-label'))).toEqual([
+      'Bruno Mars',
+    ])
+    fireEvent.keyDown(field, { key: 'Enter' })
+    expect(field.value).toBe('Lady Gaga × Bruno Mars')
+    fireEvent.change(field, { target: { value: 'Lady Gaga et brun' } })
+    expect(screen.getAllByRole('option')).toHaveLength(1)
+    fireEvent.change(field, { target: { value: 'Lady Gaga' } })
+
+    advance(DURATION_MS)
+    server('game:answers-validated', {
+      questionIndex: 0,
+      correctAnswer: 'Naruto',
+      validatedAnswers: { me: false },
+      validatedFields: { me: { artist: 0.5 } },
+      correctFields: { artist: 'Lady Gaga × Bruno Mars' },
+      playerAnswers: {},
+      roundPoints: { me: 0.5 },
+      players: [{ ...players[0], score: 0.5 }],
+    })
+    server('game:reveal', { questionIndex: 0, correctAnswer: 'Naruto' })
+    expect(screen.getByTestId('reveal-rows').textContent).toContain('+0,5')
+    expect(screen.getByTestId('reveal-total').textContent).toBe('+0,5 point')
+  })
 })

@@ -54,10 +54,14 @@ const WORKS: Work[] = [
   },
   {
     id: 'b',
-    title: 'Déjà vu',
-    artist: 'Beyoncé',
+    title: 'Beyoncé',
+    artist: true,
     categories: ['chansons'],
-    sounds: [{ video: 'beyonce0001', start: 10 }],
+    sounds: [
+      { video: 'beyonce0001', start: 10, song: 'Déjà vu' },
+      { video: 'beyonce0002', start: 0, song: 'Crazy in Love', with: ['Jay-Z'] },
+      { video: 'beyonce0003', start: 0, song: 'Telephone', with: ['Lady Gaga'] },
+    ],
   },
   {
     id: 's',
@@ -65,6 +69,13 @@ const WORKS: Work[] = [
     year: '2012',
     categories: ['films'],
     sounds: [{ video: 'skyfall0001', start: 0 }],
+  },
+  {
+    id: 'g',
+    title: 'Lady Gaga',
+    artist: true,
+    categories: ['chansons'],
+    sounds: [{ video: 'beyonce0003', start: 0, song: 'Telephone', with: ['Beyoncé'] }],
   },
 ]
 
@@ -120,23 +131,32 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks())
 
 describe('Bibliothèque', () => {
-  it('une carte par œuvre ; cherche sans accent ni casse, dans le titre, l’artiste et le morceau', async () => {
+  it('une carte par œuvre ou par artiste ; cherche sans accent ni casse, dans le titre et le morceau', async () => {
     mockServer({}, false)
     await open(<LibraryPage />)
-    await waitFor(() => expect(titles()).toEqual(['Naruto', 'Déjà vu', 'Skyfall']))
-    expect(screen.getByText('4 sons')).toBeTruthy()
+    await waitFor(() => expect(titles()).toEqual(['Naruto', 'Beyoncé', 'Skyfall', 'Lady Gaga']))
+    // Le duo est sur deux cartes et compte une fois
+    expect(screen.getByText('6 sons')).toBeTruthy()
+    expect(screen.getByText('Telephone · avec Beyoncé')).toBeTruthy()
     expect(screen.getByText('2 sons')).toBeTruthy()
     expect(screen.getByText('Film · 2012')).toBeTruthy()
 
     const search = screen.getByRole('textbox')
     for (const [query, found] of [
-      ['deja', 'Déjà vu'],
-      ['BEYONCE', 'Déjà vu'],
+      ['deja', 'Beyoncé'],
+      ['BEYONCE', 'Beyoncé'],
+      ['jay-z', 'Beyoncé'],
+      ['gaga', 'Lady Gaga'],
+      ['lady gaga', 'Lady Gaga'],
+      ['gaga, beyonce', 'Beyoncé'],
       ['wind', 'Naruto'],
     ]) {
       fireEvent.change(search, { target: { value: query } })
       await waitFor(() => expect(titles()).toEqual([found]))
     }
+    // Une chanson cherchée se montre elle-même, pas toutes celles de l'artiste
+    fireEvent.change(search, { target: { value: 'crazy' } })
+    expect(await screen.findByText('Crazy in Love · avec Jay-Z')).toBeTruthy()
     fireEvent.change(search, { target: { value: 'zzz' } })
     expect(await screen.findByText('Aucun son trouvé')).toBeTruthy()
   })
@@ -144,7 +164,7 @@ describe('Bibliothèque', () => {
   it('filtre par univers, et dit quand le serveur ne répond pas', async () => {
     mockServer()
     await open(<LibraryPage />)
-    await waitFor(() => expect(titles()).toHaveLength(3))
+    await waitFor(() => expect(titles()).toHaveLength(4))
     fireEvent.click(screen.getByRole('radio', { name: 'Animes' }))
     expect(titles()).toEqual(['Naruto'])
   })
@@ -180,8 +200,8 @@ describe('Bibliothèque', () => {
     expect(href('Modifier « Wind - ED1 »')).toBe('/editeur?video=naruto00002&debut=0')
     fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
     // Un seul son : le crayon est à côté de « Fermer »
-    fireEvent.click(screen.getByRole('button', { name: /Déjà vu/ }))
-    expect(href('Modifier « Déjà vu »')).toBe('/editeur?video=beyonce0001&debut=10')
+    fireEvent.click(screen.getByRole('button', { name: /Skyfall/ }))
+    expect(href('Modifier « Skyfall »')).toBe('/editeur?video=skyfall0001&debut=0')
   })
 
   it('un joueur propose un son, sans aucun outil d’éditeur', async () => {

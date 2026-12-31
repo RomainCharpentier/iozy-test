@@ -2,7 +2,7 @@ import styles from '@/pages/GamePage/question/RevealResult.module.scss'
 import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { Check, Timer, X } from 'lucide-react'
-import { formatFoundAt } from '@/lib/game/rules'
+import { formatFoundAt, formatScore } from '@/lib/game/rules'
 
 type Result = 'correct' | 'incorrect' | 'none'
 
@@ -14,8 +14,10 @@ export interface RevealRow {
   correct: string
   /** Ce que le joueur avait répondu (vide : rien) */
   mine?: string
-  /** Juste ou faux ; null : champ affiché seulement, sans point */
+  /** Juste (même à moitié : `half`) ou faux ; null : champ affiché seulement, sans point */
   ok: boolean | null
+  /** Un artiste sur les deux d'un duo */
+  half?: boolean
   /** Règle « rapidité » : points gagnés sur cette ligne (sinon 1 par ligne juste) */
   points?: number
 }
@@ -51,7 +53,11 @@ function summaryOf(rows: RevealRow[]) {
   const withPoints = scored.some((row) => typeof row.points === 'number')
   const total = scored.reduce((sum, row) => sum + (row.ok ? (row.points ?? 1) : 0), 0)
   const title =
-    won === scored.length ? 'Bien joué !' : won === 0 ? 'Raté !' : `${won} sur ${scored.length}`
+    won === scored.length && !scored.some((row) => row.half)
+      ? 'Bien joué !'
+      : won === 0
+        ? 'Raté !'
+        : `${won} sur ${scored.length}`
   return { title, total: withPoints ? total : won }
 }
 
@@ -103,8 +109,13 @@ export default function RevealResult({
                     <span className={`${styles.points} ${row.ok ? styles.ok : styles.ko}`}>
                       {row.ok ? (
                         <>
-                          <Check size={14} strokeWidth={3} role="img" aria-label="Juste" />
-                          {!survival && `+${row.points ?? 1}`}
+                          <Check
+                            size={14}
+                            strokeWidth={3}
+                            role="img"
+                            aria-label={row.half ? 'À moitié' : 'Juste'}
+                          />
+                          {!survival && `+${formatScore(row.points ?? 1)}`}
                         </>
                       ) : (
                         <X size={14} strokeWidth={3} role="img" aria-label="Faux" />
@@ -147,7 +158,7 @@ export default function RevealResult({
         </span>
         {gained > 0 && (
           <span className={styles.total} data-testid={summary ? 'reveal-total' : 'reveal-points'}>
-            <b>+{gained}</b> point{gained > 1 ? 's' : ''}
+            <b>+{formatScore(gained)}</b> point{gained >= 2 ? 's' : ''}
             {!summary && typeof points?.atMs === 'number'
               ? ` en ${formatFoundAt(points.atMs)}`
               : ''}

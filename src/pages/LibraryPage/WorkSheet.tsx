@@ -27,9 +27,8 @@ export default function WorkSheet({
   const sound = work.sounds[playing]
   const only = work.sounds.length === 1 ? describeSound(sound) : null
   const subtitle =
-    work.artist ??
-    ((only && [only.name, only.detail].filter(Boolean).join(' · ')) ||
-      [oneOf(work.categories[0], infos), work.year].filter(Boolean).join(' · '))
+    (only && [only.name, only.detail].filter(Boolean).join(' · ')) ||
+    [oneOf(work.categories[0], infos), work.year].filter(Boolean).join(' · ')
 
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>

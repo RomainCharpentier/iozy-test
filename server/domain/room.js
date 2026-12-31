@@ -5,7 +5,7 @@
 
 import { randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { otherAcceptedAnswers } from './answerUtils.js';
-import { cleanFields, SHOWN_FIELD_KEYS } from './questionFields.js';
+import { artistNames, cleanFields, guessKeys, SHOWN_FIELD_KEYS } from './questionFields.js';
 import { getPublicEvening } from './recap.js';
 import { isSurvival, joinSurvival } from './survival.js';
 import { assignTeams, publicTeamScores } from './teams.js';
@@ -270,6 +270,11 @@ export function toPublicQuestion(question) {
     if (typeof fields?.[key] === 'string' && fields[key]) shown[key] = fields[key];
   }
   if (Object.keys(shown).length > 0) publicQuestion.publicFields = shown;
+  // Un duo à trouver : combien d'artistes, jamais lesquels
+  if (guessKeys(question).includes('artist')) {
+    const count = artistNames(fields.artist).length;
+    if (count > 1) publicQuestion.artists = count;
+  }
   return publicQuestion;
 }
 

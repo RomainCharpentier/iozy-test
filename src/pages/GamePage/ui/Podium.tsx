@@ -1,3 +1,4 @@
+import { formatScore, formatPoints } from '@/lib/game/rules'
 import styles from '@/pages/GamePage/ui/Podium.module.scss'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { DoorOpen, LogOut, RotateCcw } from 'lucide-react'
@@ -43,8 +44,6 @@ interface PodiumProps {
 
 /** Au-delà, la scène déborde */
 const CAST_MAX = 5
-
-const points = (n: number) => `${n} point${n > 1 ? 's' : ''}`
 
 /**
  * Fin de partie (maquette GA-Podium) : le premier au centre, sur la plus haute
@@ -102,7 +101,7 @@ export default function Podium({
       // Place prise par la marche : un ex æquo de plus compte pour un peu plus d'une demie
       style={{ '--places': 1 + (step.players.length - 1) * 0.6 } as React.CSSProperties}
       data-rank={Math.min(step.rank, 3)}
-      aria-label={`${rankLabel(step.rank)} : ${step.players.map(spokenName).join(', ')}, ${points(step.score)}`}
+      aria-label={`${rankLabel(step.rank)} : ${step.players.map(spokenName).join(', ')}, ${formatPoints(step.score)}`}
     >
       <div className={styles.stepPlayers}>
         {step.players.map((player) => (
@@ -132,8 +131,8 @@ export default function Podium({
       </div>
       <div className={styles.block} aria-hidden="true">
         <span className={styles.rank}>{rankLabel(step.rank)}</span>
-        <span className={styles.score}>{step.score}</span>
-        <span className={styles.unit}>point{step.score > 1 ? 's' : ''}</span>
+        <span className={styles.score}>{formatScore(step.score)}</span>
+        <span className={styles.unit}>point{step.score >= 2 ? 's' : ''}</span>
       </div>
     </li>
   )
@@ -253,13 +252,13 @@ export default function Podium({
                         </button>
                       </PlayerMiniCard>
                       <span className={styles.restScore}>
-                        {player.score}
+                        {formatScore(player.score)}
                         {showTotal && totalQuestions > 0 ? (
                           <span className={styles.restTotal}> / {totalQuestions}</span>
                         ) : (
                           <span className={styles.restTotal}>
                             {' '}
-                            point{player.score > 1 ? 's' : ''}
+                            point{player.score >= 2 ? 's' : ''}
                           </span>
                         )}
                       </span>

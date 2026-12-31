@@ -18,7 +18,7 @@ import PlayerMiniCard from '@/components/common/PlayerMiniCard'
 import type { Pose } from '@/lib/avatar/manifest'
 import { chibiOf } from '@/lib/avatar/player'
 import { isOnFire } from '@/lib/game/liveFeel'
-import { formatFoundAt } from '@/lib/game/rules'
+import { formatFoundAt, formatScore } from '@/lib/game/rules'
 import { isOut } from '@/lib/game/survival'
 import { teamById } from '@/lib/game/teams'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
@@ -86,7 +86,7 @@ export function seatStateOf(playerId: string, round: SeatRound): SeatState {
   if (verdict === true) {
     // La bonne réponse est déjà écrite en grand : sa place dit ce qu'elle rapporte
     const found = typeof at === 'number' ? formatFoundAt(at) : 'Trouvé'
-    return { pose: 'happy', label: points ? `+${points}` : found, tone: 'ok', points }
+    return { pose: 'happy', label: points ? `+${formatScore(points)}` : found, tone: 'ok', points }
   }
   return {
     pose: 'sad',
@@ -328,13 +328,13 @@ export default function Seats({
                     <Lives lives={player.lives} size="1em" short={compact} />
                   ) : (
                     <>
-                      <span>{player.score}</span>
-                      <span className={styles.unit}>{player.score > 1 ? 'pts' : 'pt'}</span>
+                      <span>{formatScore(player.score)}</span>
+                      <span className={styles.unit}>{player.score >= 2 ? 'pts' : 'pt'}</span>
                     </>
                   )}
                   {gained && (
                     <span className={styles.points} aria-hidden={won || undefined}>
-                      +{base.points}
+                      +{formatScore(base.points ?? 0)}
                     </span>
                   )}
                   {onFire && (

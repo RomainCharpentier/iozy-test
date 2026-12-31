@@ -1,3 +1,4 @@
+import { formatScore, formatPoints } from '@/lib/game/rules'
 import gameStyles from '@/pages/GamePage/Game.module.scss'
 import { useEffect, useRef, useState } from 'react'
 import { rankLabel } from '@/lib/game/podium'
@@ -81,13 +82,13 @@ export default function GameAnnouncer({
     if (isGameEnded || !isReveal || !correctAnswer) return
     announce(
       `reveal-${questionKey}`,
-      `Temps écoulé. La bonne réponse était : ${correctAnswer}.${score === undefined ? '' : ` ${RESULT_TEXT[result]} ${lives === undefined ? `Score : ${score}.` : `Vies : ${lives}.`}`}`
+      `Temps écoulé. La bonne réponse était : ${correctAnswer}.${score === undefined ? '' : ` ${RESULT_TEXT[result]} ${lives === undefined ? `Score : ${formatScore(score)}.` : `Vies : ${lives}.`}`}`
     )
   }, [questionKey, isReveal, correctAnswer, result, score, lives, isGameEnded])
 
   useEffect(() => {
     if (!isGameEnded) return
-    const pts = `${score ?? 0} point${(score ?? 0) > 1 ? 's' : ''}`
+    const pts = formatPoints(score ?? 0)
     announce(
       `end-${questionKey}`,
       rank ? `Partie terminée. Tu finis ${rankLabel(rank)} avec ${pts}.` : 'Partie terminée.'

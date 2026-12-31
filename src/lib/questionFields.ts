@@ -123,9 +123,13 @@ export function composeHint(fields: Record<string, string>, defs: FieldDef[]): s
 
 /** Les champs de la question à deviner en partie : { clé, libellé } dans l'ordre de `guess` */
 export function guessFieldsOf(
-  question: Pick<Question, 'guess'>
+  question: Pick<Question, 'guess' | 'artists'>
 ): Array<{ key: string; label: string }> {
   return (question.guess ?? [])
     .filter((key) => !PUBLIC_FIELD_KEYS.includes(key))
-    .map((key) => ({ key, label: fieldLabel(key) }))
+    .map((key) => ({
+      key,
+      label:
+        key === 'artist' && question.artists ? `${question.artists} artistes` : fieldLabel(key),
+    }))
 }

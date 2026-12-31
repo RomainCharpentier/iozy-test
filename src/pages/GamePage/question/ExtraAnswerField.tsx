@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAnswerAutoSend } from '@/pages/GamePage/question/useAnswerAutoSend'
 import SuggestionList, { useSuggestionList } from '@/pages/GamePage/question/SuggestionList'
 import AttemptsBadge from '@/pages/GamePage/question/AttemptsBadge'
+import { normalizeAnswer } from '@/utils/answerNormalization'
 import type { TargetState } from '@/pages/GamePage/useSpeedRound'
 
 interface ExtraAnswerFieldProps {
@@ -10,6 +11,8 @@ interface ExtraAnswerFieldProps {
   label: string
   /** Ce que la frappe propose (les artistes des thèmes joués) */
   suggestionPool: string[]
+  /** Plusieurs artistes à trouver : la frappe propose aussi le suivant */
+  several?: boolean
   /** Valeur rendue par le serveur après un rechargement en devinette */
   restored?: string
   /** Phase de devinette en cours : en dehors, le champ est figé et plus rien n'est envoyé */
@@ -35,6 +38,17 @@ interface ExtraAnswerFieldProps {
   }
 }
 
+/** « Lady Gaga, bru » : ce qui est déjà écrit, et le nom qu'on cherche. « Simon & gar » est un seul nom */
+function splitNames(value: string, artists: string[]): [string, string] {
+  const sure = value.match(/^(.*\S)\s*(?:,|×|\s(?:feat|ft)\.?\s)\s*(.*)$/i)
+  if (sure) return [sure[1], sure[2]]
+  const maybe = value.match(/^(.*\S)\s+(?:&|et|x)\s+(.*)$/i)
+  const name = maybe && normalizeAnswer(maybe[1])
+  return maybe && artists.some((artist) => normalizeAnswer(artist) === name)
+    ? [maybe[1], maybe[2]]
+    : ['', value]
+}
+
 /**
  * Un champ supplémentaire de la barre de réponse (artiste, chanson…) : mêmes règles que le
  * champ principal (envoi automatique, modifiable jusqu'au reveal, aucun retour avant le
@@ -51,6 +65,7 @@ export default function ExtraAnswerField({
   delayMs,
   send,
   registerFlush,
+  several = false,
   isCorrect,
   ackPending = false,
   guess,
@@ -95,13 +110,18 @@ export default function ExtraAnswerField({
     guess?.onDraft?.(fieldKey, next)
     if (!guess) autoSend.update(next)
   }
+  const [first, typed] = several ? splitNames(value, suggestionPool) : ['', value]
+  const withFirst = (name: string) => (first ? `${first} × ${name}` : name)
   const list = useSuggestionList({
-    value,
+    value: typed,
     pool: suggestionPool,
     disabled: locked,
-    onChange: change,
-    onSubmit: (picked = value) =>
-      guess ? guess.submit(fieldKey, picked) : autoSend.submit(picked),
+    onChange: (name) => change(withFirst(name)),
+    onSubmit: (picked) => {
+      const answer = picked === undefined ? value : withFirst(picked)
+      if (guess) guess.submit(fieldKey, answer)
+      else autoSend.submit(answer)
+    },
   })
 
   const [shaking, setShaking] = useState(false)

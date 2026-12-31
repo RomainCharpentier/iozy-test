@@ -1,5 +1,16 @@
 /** La validation est au serveur (`answerUtils.js`) ; ici, de quoi chercher et suggérer */
 
+const BETWEEN_NAMES = ['&', '×', 'x', 'et', 'feat', 'ft', 'avec']
+
+/** « bruno mars, lady gaga » trouve « Lady Gaga × Bruno Mars » : tous les mots, dans n'importe quel ordre */
+export function hasAllWords(text: string, query: string): boolean {
+  const words = normalizeAnswer(query.replace(/,/g, ' '))
+    .split(' ')
+    .filter((word) => word && !BETWEEN_NAMES.includes(word))
+  const plain = normalizeAnswer(text)
+  return words.length > 1 && words.every((word) => plain.includes(word))
+}
+
 /**
  * Normalise une chaîne de caractères pour la comparaison :
  * - Supprime les accents

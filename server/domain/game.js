@@ -268,14 +268,14 @@ export function validateAnswers(room) {
 
         validatedAnswers[playerId] = isCorrect;
 
-        // +1 point par champ juste ; le titre vaut plus dans une manche spéciale
+        // +1 point par champ juste, 0,5 pour un artiste sur deux ; le titre vaut plus dans une manche spéciale
         const fieldResults = validateFieldAnswers(currentQuestion, fieldAnswers[playerId]);
         if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
         const mainPoints = classicPoints(currentQuestion, room.game.answeredAt?.[playerId], room.game.durationMs);
         const player = room.players.find(p => p.id === playerId);
         const gained = isSurvival(room)
             ? survivalPoints(player, isCorrect)
-            : (isCorrect ? mainPoints : 0) + Object.values(fieldResults).filter(Boolean).length;
+            : (isCorrect ? mainPoints : 0) + Object.values(fieldResults).reduce((sum, verdict) => sum + Number(verdict), 0);
         roundPoints[playerId] = gained;
 
         if (player) {

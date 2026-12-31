@@ -5,7 +5,7 @@
  */
 import { kindOfCategory } from './answerDictionary.js';
 import { extractYouTubeId } from './linkCheck.js';
-import { FIELD_VALUE_MAX } from './questionFields.js';
+import { FIELD_VALUE_MAX, formatArtists } from './questionFields.js';
 
 export const PENDING_MAX = 10;
 export const HANDLED_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
@@ -20,7 +20,7 @@ export function readProposal(body, categoryIds) {
   const answer = textOf(body.answer);
   if (!answer || answer.length > ANSWER_MAX) return { error: 'Le titre est obligatoire.', field: 'answer' };
   if (!categoryIds.includes(body.category)) return { error: 'Choisis un thème.', field: 'category' };
-  const artist = kindOfCategory(body.category) === 'song' ? textOf(body.artist).slice(0, FIELD_VALUE_MAX) : null;
+  const artist = kindOfCategory(body.category) === 'song' ? formatArtists(textOf(body.artist)).slice(0, FIELD_VALUE_MAX) : null;
   if (artist === '') return { error: 'L’artiste est obligatoire.', field: 'artist' };
   return {
     proposal: {

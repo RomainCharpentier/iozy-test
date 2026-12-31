@@ -21,7 +21,7 @@ import EmptyState from '@/components/common/EmptyState'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ThemeIcon from '@/components/common/ThemeIcon'
 import { modeOf, type GameModeId } from '@/lib/game/modes'
-import { readRules } from '@/lib/game/rules'
+import { readRules, formatScore } from '@/lib/game/rules'
 import { teamById } from '@/lib/game/teams'
 import { themeLookOf } from '@/lib/game/themeLook'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
@@ -57,7 +57,7 @@ const MODE_ICONS: Record<GameModeId, typeof Zap> = {
 
 const modeOfGame = (game: EveningGame) => modeOf(readRules({ mode: game.mode, ...game.rules }))
 
-const points = (n: number) => `${n} pt${n > 1 ? 's' : ''}`
+const points = (n: number) => `${formatScore(n)} pt${n >= 2 ? 's' : ''}`
 
 /**
  * La fiche d'une soirée (N-02) : son nom (modifiable par qui y était), le classement cumulé avec
@@ -159,13 +159,13 @@ export default function EveningPage() {
                             data-won={line?.rank === 1 && line.score > 0 ? 'true' : undefined}
                             title={`Partie ${i + 1}`}
                           >
-                            {line?.score ?? '—'}
+                            {line ? formatScore(line.score) : '—'}
                           </span>
                         )
                       })}
                     </span>
                     <strong className={styles.total}>
-                      {s.points}
+                      {formatScore(s.points)}
                       <span className="iozy-sr-only"> points</span>
                     </strong>
                   </li>
@@ -338,7 +338,7 @@ function Games({
             const def = teamById(t.id)
             return (
               <li key={t.id} style={{ '--team-tone': def?.tone } as CSSProperties}>
-                <strong>{t.rank}</strong> {def?.name ?? t.id} · {t.score}
+                <strong>{t.rank}</strong> {def?.name ?? t.id} · {formatScore(t.score)}
                 <span className={styles.meta}>{t.members.map(nameOf).join(', ')}</span>
               </li>
             )

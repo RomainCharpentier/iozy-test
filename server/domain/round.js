@@ -14,7 +14,7 @@
  */
 
 import { matchesAnswer } from './answerUtils.js';
-import { cleanFields, guessKeys, matchesField } from './questionFields.js';
+import { cleanFields, foundParts, guessKeys, partsOf } from './questionFields.js';
 import { isOut, isSurvival, survivalPoints } from './survival.js';
 
 export const MAX_ATTEMPTS = 3;
@@ -183,6 +183,8 @@ function targetView(target, max = MAX_ATTEMPTS) {
     attemptsLeft: Math.max(0, max - target.attempts),
     found: target.found,
     ...(target.found ? { atMs: target.atMs, points: target.points } : {}),
+    // Un artiste sur les deux : ses points sont acquis, l'autre se cherche encore
+    ...(!target.found && target.parts ? { points: target.points } : {}),
     ...(target.first ? { first: true } : {}),
   };
 }
@@ -250,8 +252,16 @@ export function submitGuess(room, playerId, text, field = null, now = Date.now()
     game.answers[playerId] = trimmed;
   }
 
-  const correct = field ? matchesField(field, trimmed, expected) : matchesAnswer(trimmed, question);
-  if (correct) {
+  const fresh = field
+    ? foundParts(field, trimmed, expected).filter(part => !target.parts?.includes(part))
+    : [];
+  const correct = field ? fresh.length > 0 : matchesAnswer(trimmed, question);
+  if (field && correct) target.parts = [...(target.parts ?? []), ...fresh];
+  if (field && correct && target.parts.length < partsOf(field, expected).length) {
+    target.points = FIELD_POINTS / 2;
+    // Un nom juste ne coûte pas d'essai : même avec un seul, l'autre artiste reste à trouver
+    target.attempts -= 1;
+  } else if (correct) {
     const atMs = Math.max(0, Math.min(now - game.startedAt, game.durationMs));
     target.found = true;
     target.atMs = atMs;
@@ -306,11 +316,11 @@ export function totalizeSpeedRound(room) {
   for (const [playerId, g] of Object.entries(game.guesses || {})) {
     validatedAnswers[playerId] = g.main.found;
     const fieldResults = {};
-    for (const [key, target] of Object.entries(g.fields)) fieldResults[key] = target.found;
+    for (const [key, target] of Object.entries(g.fields)) fieldResults[key] = target.found || (target.parts ? 0.5 : false);
     if (Object.keys(fieldResults).length > 0) validatedFields[playerId] = fieldResults;
     const player = room.players.find(p => p.id === playerId);
     const gained = isSurvival(room) ? survivalPoints(player, g.main.found) : (g.main.found ? g.main.points : 0)
-      + Object.values(g.fields).reduce((sum, t) => sum + (t.found ? t.points : 0), 0);
+      + Object.values(g.fields).reduce((sum, t) => sum + (t.points ?? 0), 0);
     roundPoints[playerId] = gained;
     if (g.main.found) foundAt[playerId] = g.main.atMs;
     if (player) {

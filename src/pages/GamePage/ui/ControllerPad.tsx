@@ -1,3 +1,4 @@
+import { formatScore } from '@/lib/game/rules'
 import { Check, X } from 'lucide-react'
 import styles from '@/pages/GamePage/ui/ControllerPad.module.scss'
 import DancingChibi, { DanceButton } from '@/components/avatar/DancingChibi'
@@ -44,7 +45,7 @@ export default function ControllerPad({
             ) : (
               <X size="1em" strokeWidth={3} />
             )}
-            {points ? `+${points}` : verdict}
+            {points ? `+${formatScore(points)}` : verdict}
           </span>
         )}
         <span className={styles.name}>{player.name}</span>
@@ -53,8 +54,8 @@ export default function ControllerPad({
             <Lives lives={player.lives} size="0.7em" />
           ) : (
             <>
-              {player.score}
-              <small>{player.score > 1 ? 'pts' : 'pt'}</small>
+              {formatScore(player.score)}
+              <small>{player.score >= 2 ? 'pts' : 'pt'}</small>
             </>
           )}
         </span>

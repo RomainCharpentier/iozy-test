@@ -1,3 +1,4 @@
+import { formatPoints } from '@/lib/game/rules'
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { Crown } from 'lucide-react'
 import type { Evening } from '@/lib/game/recap'
@@ -37,7 +38,7 @@ export default function EveningPanel({
           <li
             key={entry.id}
             className={`${styles.eveningRow} ${entry.present ? '' : styles.absent}`}
-            aria-label={`${entry.name}${entry.id === selfId ? ' (toi)' : ''} : ${entry.points} points${
+            aria-label={`${entry.name}${entry.id === selfId ? ' (toi)' : ''} : ${formatPoints(entry.points)}${
               entry.wins > 0 ? `, ${entry.wins} victoire${entry.wins > 1 ? 's' : ''}` : ''
             }${entry.present ? '' : ', parti'}`}
           >
