@@ -80,6 +80,9 @@ vi.mock('@/utils/sounds', () => ({
   soundManager: new Proxy({}, { get: (_target, name: string) => (soundSpies[name] ??= vi.fn()) }),
 }))
 
+/** Combien de fois le départ du chrono a sonné */
+const goCount = () => (soundSpies.play?.mock.calls ?? []).filter(([name]) => name === 'go').length
+
 vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
 }))
@@ -303,7 +306,7 @@ describe('Minuteurs annulés quand la partie s’arrête', () => {
     // onMediaStart n'arrive jamais (lecture bloquée), le joueur part avant le repli de 3 s
     unmount()
     advance(5000)
-    expect(soundSpies.playStart).not.toHaveBeenCalled()
+    expect(goCount()).toBe(0)
   })
 
   it('le repli du « go » ne lance pas de chrono après game:end', () => {
@@ -312,7 +315,7 @@ describe('Minuteurs annulés quand la partie s’arrête', () => {
     server('game:go', { durationMs: DURATION_MS })
     server('game:end', { players })
     advance(5000)
-    expect(soundSpies.playStart).not.toHaveBeenCalled()
+    expect(goCount()).toBe(0)
   })
 
   it('sans onMediaStart, le repli lance toujours le chrono de la question', () => {
@@ -320,7 +323,7 @@ describe('Minuteurs annulés quand la partie s’arrête', () => {
     mediaReady()
     server('game:go', { durationMs: DURATION_MS })
     advance(3100)
-    expect(soundSpies.playStart).toHaveBeenCalledTimes(1)
+    expect(goCount()).toBe(1)
   })
 })
 

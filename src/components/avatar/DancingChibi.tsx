@@ -54,7 +54,13 @@ export default function DancingChibi({
 
 export function DanceButton({ onDance, className }: { onDance: () => void; className?: string }) {
   return (
-    <button type="button" className={className} onClick={onDance} data-testid="dance">
+    <button
+      type="button"
+      className={className}
+      onClick={onDance}
+      data-sound="dance"
+      data-testid="dance"
+    >
       <PartyPopper size={18} aria-hidden="true" />
       Danser
     </button>

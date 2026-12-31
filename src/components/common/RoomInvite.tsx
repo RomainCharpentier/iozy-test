@@ -29,7 +29,7 @@ export default function RoomInvite({
       }
       await navigator.clipboard.writeText(shareLink)
       setCopied(true)
-      soundManager.playClick()
+      soundManager.play('copied')
       setTimeout(() => setCopied(false), 2000)
     } catch (err) {
       console.error('Erreur lors de la copie:', err)

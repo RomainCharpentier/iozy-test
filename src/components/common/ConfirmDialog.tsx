@@ -17,6 +17,9 @@ interface ConfirmDialogProps {
   variant?: 'danger' | 'warning' | 'info'
 }
 
+/** Sortir, effacer, ou simplement accepter */
+const CONFIRM_SOUND = { danger: 'delete', warning: 'leave', info: 'confirm' }
+
 export default function ConfirmDialog({
   isOpen,
   title,
@@ -59,6 +62,7 @@ export default function ConfirmDialog({
               <button
                 type="button"
                 className={`${styles.button} ${styles.buttonCancel}`}
+                data-sound="close"
                 onClick={onCancel}
               >
                 {cancelText}
@@ -68,6 +72,7 @@ export default function ConfirmDialog({
               <button
                 type="button"
                 className={`${styles.button} ${styles[`button${tone}`]}`}
+                data-sound={CONFIRM_SOUND[variant]}
                 onClick={onConfirm}
               >
                 {confirmText}

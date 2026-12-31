@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useState } from 'react'
 import { getSocket } from '@/utils/socket'
+import { soundManager } from '@/utils/sounds'
 
 export type PauseReason = 'host' | 'screen-lost'
 
@@ -85,10 +86,15 @@ export function useRoomControl({
       // reprend la main en cours de partie reste joueur, même si « J'anime » était réglé
       if (me) setIsAnimator(me.isAnimator === true)
     }
-    const handlePaused = ({ reason }: { reason: PauseReason }) =>
+    const handlePaused = ({ reason }: { reason: PauseReason }) => {
+      soundManager.play('pause')
       setPause({ reason, since: Date.now() })
+    }
     const clearPick = () => setThemePick(null)
-    const handleResumed = () => setPause(null)
+    const handleResumed = () => {
+      soundManager.play('resume')
+      setPause(null)
+    }
     const handleAnimatorAnswer = (payload: AnimatorAnswer) => setAnimatorAnswer(payload)
     // Le cumul des équipes suit chaque validation et la fin de partie
     const handleTeamScores = (payload: { teamScores?: Record<string, number> | null }) => {
@@ -121,6 +127,12 @@ export function useRoomControl({
       socket.off('game:animator-answer', handleAnimatorAnswer)
     }
   }, [roomCode, playerId])
+
+  // « Le dernier choisit » : c'est à lui de jouer, on l'appelle
+  const myPick = themePick !== null && themePick.playerId === playerId
+  useEffect(() => {
+    if (myPick) soundManager.play('turn')
+  }, [myPick])
 
   const emit = useCallback(
     (event: string) => {

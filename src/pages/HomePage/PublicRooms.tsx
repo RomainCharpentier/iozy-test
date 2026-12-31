@@ -132,7 +132,7 @@ export default function PublicRooms({
                       className={styles.pill}
                       disabled={room.full}
                       onClick={() => {
-                        soundManager.playClick()
+                        soundManager.play('enter')
                         navigate(`/rejoindre/${room.code}`)
                       }}
                       aria-label={

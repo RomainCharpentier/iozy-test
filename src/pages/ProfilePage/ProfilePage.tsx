@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { CloudOff, Gem, Package, Pencil, Undo2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { soundManager } from '@/utils/sounds'
 import Arrival from '@/components/account/Arrival'
 import EmptyState from '@/components/common/EmptyState'
 import EveningsPage from '@/pages/EveningsPage/EveningsPage'
@@ -119,6 +120,7 @@ export default function ProfilePage() {
    * serveur ; en cas de refus, la progression est relue.
    */
   const wear = async (next: Trial) => {
+    soundManager.playIfQuiet('wear')
     setTrial(null)
     setProgress((p) =>
       p
@@ -158,6 +160,7 @@ export default function ProfilePage() {
         for (const p of missingOf(progress, next.chibi))
           setProgress(await buyPiece('palette', `${next.chibi.avatar}:${p.id}`))
       else setProgress(await buyPiece(next.slot, next.id))
+      soundManager.play('buy')
       toast.success('Elle est à toi.')
     } catch (caught) {
       toast.error(accountErrorOf(caught).message)

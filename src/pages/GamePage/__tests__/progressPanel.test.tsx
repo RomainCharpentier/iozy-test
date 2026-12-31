@@ -6,10 +6,10 @@ import { vi, afterEach } from 'vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 vi.mock('@/utils/sounds', () => ({
   soundManager: {
+    play: vi.fn(),
+    playIfQuiet: vi.fn(),
     setEnabled: vi.fn(),
     setVolume: vi.fn(),
-    playClick: vi.fn(),
-    playSuccess: vi.fn(),
   },
 }))
 

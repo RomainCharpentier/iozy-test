@@ -15,6 +15,7 @@ import {
 import DancingChibi, { DanceButton } from '@/components/avatar/DancingChibi'
 import Scene from '@/components/common/Scene'
 import { useRoomDances } from '@/hooks/useRoomDances'
+import { useLobbySounds } from '@/hooks/useRoomSounds'
 import { chibiOf } from '@/lib/avatar/player'
 import { teamById } from '@/lib/game/teams'
 import type { GameModeId, GameModeInfo } from '@/lib/game/modes'
@@ -57,6 +58,7 @@ export default function LobbyStage({
   bar: ReactNode
 }) {
   const { dances, dance } = useRoomDances(roomCode)
+  useLobbySounds(players, dances)
   return (
     <Scene
       bg={mode.decor}

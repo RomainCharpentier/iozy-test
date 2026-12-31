@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Package, Trophy, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAccount, useAccountActions, useAccountRefresh } from '@/lib/account/GameAccount'
+import { soundManager } from '@/utils/sounds'
 import PackOpening from '@/pages/ProfilePage/ui/PackOpening'
 import {
   accountErrorOf,
@@ -33,6 +34,13 @@ export default function ProgressPanel({ gain }: { gain: ProgressGain | null }) {
     // Sans réponse, la barre reste vide : le niveau et les points gagnés sont déjà écrits
     loadProgress().then(setProgress, () => {})
   }, [gain, refresh])
+
+  // Après la fanfare du podium, pas dessus
+  useEffect(() => {
+    if (!gain) return
+    if (gain.level > gain.levelBefore) soundManager.play('level', 1.8)
+    else if (gain.achievements.length > 0) soundManager.play('achievement', 1.8)
+  }, [gain])
 
   if (!account) {
     return (
@@ -135,6 +143,7 @@ function Packs({
   }
 
   const wear = (piece: PackPiece) => {
+    soundManager.play('wear')
     setPieces(null)
     update({ look: lookOfPiece(piece) }).catch((caught) =>
       toast.error(accountErrorOf(caught).message)

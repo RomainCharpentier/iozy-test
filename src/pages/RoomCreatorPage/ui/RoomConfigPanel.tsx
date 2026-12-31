@@ -214,7 +214,6 @@ export default function RoomConfigPanel({
 
   const toggleTheme = (id: Category) => {
     if (!onCategoriesChange) return
-    soundManager.playClick()
     // Cocher ou décocher un thème entier efface ses sous-thèmes
     const others = selectedCategories.filter((c) => !isSubTheme(c) || parentOf(c) !== id)
     onCategoriesChange(
@@ -228,7 +227,6 @@ export default function RoomConfigPanel({
   // Un sous-thème d'un thème entier coché le remplace : la partie se restreint à lui
   const toggleSubTheme = (sub: Category) => {
     if (!onCategoriesChange) return
-    soundManager.playClick()
     const parent = parentOf(sub)
     onCategoriesChange(
       selectedCategories.includes(parent)
@@ -242,7 +240,6 @@ export default function RoomConfigPanel({
   /** L'univers entier : le cocher complète ses thèmes, le décocher les retire tous */
   const toggleUniverse = ({ categories }: Universe) => {
     if (!onCategoriesChange) return
-    soundManager.playClick()
     const others = selectedCategories.filter((c) => !categories.includes(parentOf(c)))
     onCategoriesChange(
       categories.every((id) => selectedCategories.includes(id))
@@ -256,7 +253,6 @@ export default function RoomConfigPanel({
 
   const toggleAll = () => {
     if (!onCategoriesChange) return
-    soundManager.playClick()
     onCategoriesChange(allSelected ? [] : playableIds)
   }
 
@@ -264,7 +260,7 @@ export default function RoomConfigPanel({
     const val = Math.round(Number(newValue))
     if (!isNaN(val) && isFinite(val) && val >= MIN_COUNT && val <= maxCount) {
       onQuestionCountChange(val)
-      soundManager.playClick()
+      soundManager.playIfQuiet('notch')
     }
   }
 
@@ -368,7 +364,6 @@ export default function RoomConfigPanel({
                 data-testid={`mode-${m.id}`}
                 onClick={() => {
                   if (m.id === mode.id) return
-                  soundManager.playClick()
                   onRulesChange(withMode(rules, m.id))
                   // Aucune chanson cochée : toutes, plutôt qu'une partie vide
                   if (m.id === 'artists' && !selectedCategories.some(isSongTheme)) {
@@ -628,7 +623,6 @@ export default function RoomConfigPanel({
                           title={VARIANT_INFO[variant].rule}
                           data-testid={`variant-${variant}`}
                           onClick={() => {
-                            soundManager.playClick()
                             setRules({
                               variants: selected
                                 ? rules.variants.filter((v) => v !== variant)
@@ -675,7 +669,6 @@ export default function RoomConfigPanel({
                   type="checkbox"
                   checked={rules.lastPicks}
                   onChange={(e) => {
-                    soundManager.playClick()
                     setRules({ lastPicks: e.target.checked })
                   }}
                   data-testid="room-last-picks"
@@ -688,7 +681,6 @@ export default function RoomConfigPanel({
                     type="checkbox"
                     checked={rules.typingHelp}
                     onChange={(e) => {
-                      soundManager.playClick()
                       setRules({ typingHelp: e.target.checked })
                     }}
                   />
@@ -730,7 +722,7 @@ export default function RoomConfigPanel({
                     className={`${ds.input} ${styles.select}`}
                     value={maxPlayers ?? ''}
                     onChange={(e) => {
-                      soundManager.playClick()
+                      soundManager.play('pick')
                       onMaxPlayersChange(e.target.value === '' ? null : Number(e.target.value))
                     }}
                     data-testid="room-places"
@@ -758,7 +750,6 @@ export default function RoomConfigPanel({
                     type="checkbox"
                     checked={lateJoin}
                     onChange={(e) => {
-                      soundManager.playClick()
                       onLateJoinChange(e.target.checked)
                     }}
                     data-testid="room-late-join"
@@ -845,7 +836,6 @@ export default function RoomConfigPanel({
               shown={`${timeLimit} s`}
               onChange={(value) => {
                 onTimeLimitChange(value)
-                soundManager.playClick()
               }}
             />
             {!survival && (
@@ -997,7 +987,6 @@ function Segmented<T extends string | number | boolean>({
               className={`${styles.segment} ${checked ? styles.segmentSelected : ''}`}
               onClick={() => {
                 if (checked) return
-                soundManager.playClick()
                 onChange(option.value)
               }}
               title={option.hint}

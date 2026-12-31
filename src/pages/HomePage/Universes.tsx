@@ -27,7 +27,7 @@ export default function Universes({ summary, infos, disabled, onPlay }: Universe
               style={{ '--tone': tone } as CSSProperties}
               disabled={disabled}
               onClick={() => {
-                soundManager.playStart()
+                soundManager.play('enter')
                 onPlay(categories)
               }}
               aria-label={`Jouer : ${name}`}

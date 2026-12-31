@@ -3,7 +3,6 @@ import { Check } from 'lucide-react'
 import { getSocket } from '@/utils/socket'
 import { activeTeams, membersByTeam } from '@/lib/game/teams'
 import type { Player } from '@/lib/game/types'
-import { soundManager } from '@/utils/sounds'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 
@@ -29,7 +28,6 @@ export default function TeamPicker({
 
   const choose = (team: string) => {
     if (me?.team === team) return
-    soundManager.playClick()
     getSocket()?.emit('room:team', { roomCode, team })
   }
 

@@ -9,10 +9,10 @@ import { MemoryRouter } from 'react-router-dom'
 // Pas d'AudioContext dans jsdom
 vi.mock('@/utils/sounds', () => ({
   soundManager: {
+    play: vi.fn(),
+    playIfQuiet: vi.fn(),
     setEnabled: vi.fn(),
     setVolume: vi.fn(),
-    playClick: vi.fn(),
-    playSuccess: vi.fn(),
   },
 }))
 

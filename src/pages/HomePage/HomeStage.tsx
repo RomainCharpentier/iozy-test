@@ -88,7 +88,7 @@ export default function HomeStage({
   }
 
   const start = (action: () => void) => () => {
-    soundManager.playStart()
+    soundManager.play('enter')
     action()
   }
   const requests = friends.view?.requests.length ?? 0
@@ -138,7 +138,7 @@ export default function HomeStage({
           onSubmit={(e) => {
             e.preventDefault()
             if (missing > 0) return
-            soundManager.playClick()
+            soundManager.play('enter')
             navigate(`/rejoindre/${code}`)
           }}
         >

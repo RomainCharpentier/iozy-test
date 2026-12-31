@@ -48,6 +48,7 @@ export default function Header() {
           aria-label={sound}
           title={sound}
           aria-pressed={muted}
+          data-sound={muted ? 'off' : 'on'}
           onClick={toggleMediaMuted}
           data-testid="mute-button"
         >

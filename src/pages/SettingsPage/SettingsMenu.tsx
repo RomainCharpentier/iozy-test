@@ -64,15 +64,7 @@ export default function SettingsMenu() {
     settingsService.updateSetting(key, value)
 
     // settingsService applique déjà le son ; on ne fait qu'entendre le changement.
-    if (key === 'soundEnabled') {
-      if (value) {
-        soundManager.playClick()
-      }
-    } else if (key === 'soundVolume') {
-      if (settings.soundEnabled) {
-        soundManager.playClick()
-      }
-    }
+    if (key === 'soundVolume') soundManager.playIfQuiet('notch')
   }
 
   const mediaVolume = useMediaVolume()
@@ -82,7 +74,6 @@ export default function SettingsMenu() {
     const defaultSettings = settingsService.getSettings()
     setSettings(defaultSettings)
     setMediaVolume(defaultSettings.mediaVolume)
-    soundManager.playClick()
     setShowResetDialog(false)
   }
 
@@ -156,7 +147,7 @@ export default function SettingsMenu() {
           <button
             type="button"
             className={`${ds.btn} ${ds.btnSecondary} ${styles.test}`}
-            onClick={() => soundManager.playSuccess()}
+            onClick={() => soundManager.play('right')}
             disabled={!settings.soundEnabled}
           >
             <Play size={16} fill="currentColor" aria-hidden="true" />

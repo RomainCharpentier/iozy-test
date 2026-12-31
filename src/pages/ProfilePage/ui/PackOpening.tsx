@@ -16,6 +16,7 @@ import ChibiView from '@/components/avatar/ChibiView'
 import { LogoMark } from '@/components/common/Logo'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
+import { soundManager } from '@/utils/sounds'
 import { sceneOf, STARTER_CHIBIS } from '@/lib/avatar/player'
 import {
   RARITY_NAMES,
@@ -138,6 +139,10 @@ function Opening({
   const timer = useRef<number | undefined>(undefined)
   const allRef = useRef<HTMLUListElement>(null)
   useEffect(() => () => window.clearTimeout(timer.current), [])
+  // Sous mouvement réduit, le paquet arrive ouvert
+  useEffect(() => {
+    if (calm) soundManager.play(`flip-${best}`)
+  }, [])
   // Le bouton de la carte a disparu : le focus suit
   useEffect(() => {
     if (phase === 'all') allRef.current?.focus()
@@ -159,9 +164,13 @@ function Opening({
   }
   const revealAll = () => {
     window.clearTimeout(timer.current)
+    // La dernière carte retournée, tout a déjà été entendu
+    if (phase !== 'reveal' || side !== 'front' || index < pieces.length - 1)
+      soundManager.play(`flip-${best}`)
     setPhase('all')
   }
   const next = () => {
+    soundManager.play('next')
     if (index === pieces.length - 1) return revealAll()
     setIndex(index + 1)
     setSide('back')
@@ -170,11 +179,17 @@ function Opening({
   const touch = () => {
     if (phase === 'sealed') {
       setPhase('tear')
+      soundManager.play('tear')
       later(TEAR_MS, () => setPhase('reveal'))
     } else if (phase === 'reveal' && side === 'front') next()
     else if (phase === 'reveal' && side === 'back') {
       setSide('charge')
-      later(CHARGE_MS[piece.rarity], () => setSide('front'))
+      if (piece.rarity !== 'commune') soundManager.play(`charge-${piece.rarity}`)
+      later(CHARGE_MS[piece.rarity], () => {
+        setSide('front')
+        soundManager.play(`flip-${piece.rarity}`)
+        if (piece.shards > 0) soundManager.play('shards', 0.4)
+      })
     }
   }
   // Fermer avant d'avoir tout vu : les pièces se montrent d'abord (elles sont déjà à toi)
@@ -244,6 +259,7 @@ function Opening({
             <button
               type="button"
               className={styles.hit}
+              data-ui-silent=""
               onClick={touch}
               aria-label={
                 phase !== 'reveal'

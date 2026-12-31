@@ -48,7 +48,7 @@ export default function Daily({ summary, infos, disabled, onPlay }: DailyProps) 
             className={styles.play}
             disabled={disabled}
             onClick={() => {
-              soundManager.playStart()
+              soundManager.play('enter')
               onPlay([id])
             }}
             aria-label={`Jouer : ${parent} · ${subThemeLabel(id)}, thème du jour`}

@@ -3,6 +3,7 @@ import ChatPanel from '@/pages/GamePage/ui/ChatPanel'
 import ChatButton from '@/components/layout/ChatButton'
 import { useChatOpen } from '@/hooks/useChatOpen'
 import { useLiveFeel } from '@/pages/GamePage/useLiveFeel'
+import { useChatSound } from '@/hooks/useRoomSounds'
 import { getPlayerId } from '@/utils/playerId'
 import type { Player } from '@/lib/game/types'
 import styles from '@/components/common/LobbyChat.module.scss'
@@ -17,6 +18,7 @@ export function useLobbyChat(roomCode: string | null, players: Player[]) {
   const nameOf = (id: string) =>
     id === selfId ? 'Toi' : (players.find((p) => p.id === id)?.name ?? 'Quelqu’un')
   const live = useLiveFeel({ roomCode, nameOf })
+  useChatSound(live.messages)
   const last = live.messages.at(-1)
   const { docked, open, setOpen } = useChatOpen()
   const [seen, setSeen] = useState(last?.seq ?? 0)

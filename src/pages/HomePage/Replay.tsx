@@ -102,7 +102,7 @@ export default function Replay({ summary, infos, disabled, onPlay }: ReplayProps
             className={styles.pill}
             disabled={disabled}
             onClick={() => {
-              soundManager.playStart()
+              soundManager.play('enter')
               onPlay(game)
             }}
             aria-label={`Rejouer : ${[name, themes, details].filter(Boolean).join(', ')}`}

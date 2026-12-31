@@ -7,7 +7,7 @@ import ReplayPlayer from '@/pages/GamePage/ui/end/ReplayPlayer'
 import type { RecapRound } from '@/lib/game/recap'
 
 vi.mock('@/utils/sounds', () => ({
-  soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
+  soundManager: { play: vi.fn(), playIfQuiet: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
 
 const VIDEO = 'dQw4w9WgXcQ'

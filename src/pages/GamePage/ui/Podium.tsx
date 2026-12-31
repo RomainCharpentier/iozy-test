@@ -25,6 +25,8 @@ interface PodiumProps {
   roomCode?: string | null
   isHost: boolean
   shouldPlaySound: boolean
+  /** Son équipe gagne ; sans équipes, on regarde s'il est sur la première marche */
+  teamWon?: boolean
   onRestart: () => void
   onChangeThemes?: () => void
   onQuit: () => void
@@ -59,6 +61,7 @@ export default function Podium({
   roomCode,
   isHost,
   shouldPlaySound,
+  teamWon,
   onRestart,
   onChangeThemes,
   onQuit,
@@ -71,14 +74,15 @@ export default function Podium({
   const soundPlayedRef = useRef(false)
   const { steps, rest, leaders } = buildPodium(players)
 
+  const won = teamWon ?? leaders.some((p) => p.id === selfId)
   // Le son de fin, une seule fois
   useEffect(() => {
     if (shouldPlaySound && !soundPlayedRef.current) {
-      soundManager.playSuccess()
+      soundManager.play(won ? 'victory' : 'podium')
       soundPlayedRef.current = true
       onSoundPlayed?.()
     }
-  }, [shouldPlaySound, onSoundPlayed])
+  }, [shouldPlaySound, onSoundPlayed, won])
 
   const nameOf = (player: Player) => (
     <>
@@ -184,7 +188,7 @@ export default function Podium({
                 type="button"
                 className={styles.replay}
                 onClick={() => {
-                  soundManager.playStart()
+                  soundManager.play('launch')
                   onRestart()
                 }}
               >
@@ -197,7 +201,7 @@ export default function Podium({
                 type="button"
                 className={styles.secondary}
                 onClick={() => {
-                  soundManager.playClick()
+                  soundManager.play('back')
                   onChangeThemes()
                 }}
               >
@@ -214,10 +218,8 @@ export default function Podium({
             text="Quitter"
             label="Quitter le salon"
             tone="danger"
-            onClick={() => {
-              soundManager.playClick()
-              onQuit()
-            }}
+            data-sound="leave"
+            onClick={onQuit}
           />
         </div>
       </Scene>

@@ -92,8 +92,8 @@ export default function RoomJoiner({
     playerName: playerName.trim(),
     enabled: hasJoined,
     onJoined: (code) => onJoined(code, playerName.trim()),
-    onJoinedSuccess: () => soundManager.playSuccess(),
-    onGameStart: () => soundManager.playStart(),
+    onJoinedSuccess: () => soundManager.play('welcome'),
+    onGameStart: () => soundManager.play('launch'),
     onError: handleError,
   })
 

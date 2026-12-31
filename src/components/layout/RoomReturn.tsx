@@ -55,6 +55,7 @@ export default function RoomReturn() {
         aria-label="Quitter le salon"
         title="Quitter le salon"
         data-testid="quit-button"
+        data-sound="leave"
         onClick={() => {
           forget()
           clearResume()

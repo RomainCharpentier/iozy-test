@@ -11,7 +11,7 @@ import styles from '@/components/common/BackLink.module.scss'
  */
 export default function BackLink({ to, label }: { to: string; label: string }) {
   return (
-    <Link to={to} className={styles.link}>
+    <Link to={to} className={styles.link} data-sound="back">
       <ArrowLeft size={15} />
       {label}
     </Link>

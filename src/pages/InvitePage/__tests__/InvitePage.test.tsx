@@ -17,7 +17,7 @@ vi.mock('@/services/categoryService', () => ({
 }))
 vi.mock('@/api/bank', () => ({ bankApi: { summary: () => Promise.resolve(null) } }))
 vi.mock('@/utils/sounds', () => ({
-  soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
+  soundManager: { play: vi.fn(), playIfQuiet: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
 
 import InvitePage from '@/pages/InvitePage/InvitePage'

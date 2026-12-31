@@ -116,7 +116,7 @@ export default function RoomCreator({
     enabled: true,
     existingRoomCode,
     onRoomCreated: (code, room) => {
-      if (!existingRoomCode) soundManager.playSuccess()
+      if (!existingRoomCode) soundManager.play('welcome')
       const hostPlayer = room.players?.find((p: { isHost?: boolean }) => p.isHost)
       if (hostPlayer) setPlayerName(hostPlayer.name)
       // Rechargement : les réglages gardés par le serveur reviennent dans le salon
@@ -241,7 +241,7 @@ export default function RoomCreator({
     const socket = getSocket()
     if (!socket) return
     socket.emit('update-player-name', { roomCode, playerName: playerName.trim() })
-    soundManager.playClick()
+    soundManager.playIfQuiet('confirm')
   }
 
   const confirmRemove = () => {
@@ -290,7 +290,7 @@ export default function RoomCreator({
         resetStarting()
         return
       }
-      soundManager.playStart()
+      soundManager.play('launch')
       if (!socket.connected) {
         toast.error('Impossible de joindre le jeu. Vérifie ta connexion.')
         resetStarting()

@@ -161,8 +161,7 @@ export function useSpeedRound({
           correct: !!result.correct,
           seq: seqRef.current,
         })
-        if (result.correct) soundManager.playSuccess()
-        else soundManager.playError()
+        soundManager.play(!result.correct ? 'miss' : result.first ? 'first' : 'right')
       }
     }
     const handleGo = (data?: { startedAt?: number; durationMs?: number; serverTime?: number }) => {

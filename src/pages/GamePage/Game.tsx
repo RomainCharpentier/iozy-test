@@ -44,7 +44,9 @@ import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 import { getSavedUsername, pickPlayerName } from '@/utils/playerName'
 import { GameService, TIMING } from '@/services/gameService'
 import { toast } from 'sonner'
-import { soundManager } from '@/utils/sounds'
+import { soundManager, type SoundName } from '@/utils/sounds'
+import { revealSound } from '@/lib/game/revealSound'
+import { useChatSound } from '@/hooks/useRoomSounds'
 import ConnectionBanner from '@/components/common/ConnectionBanner'
 import { MotionConfig } from 'motion/react'
 
@@ -80,6 +82,10 @@ export default function Game({
     enabled: true,
     questionIndex: currentQuestionIndex,
   })
+  const isSpeedRef = useRef(speed.isSpeed)
+  isSpeedRef.current = speed.isSpeed
+  /** Ce que fera entendre la prochaine révélation, selon le verdict du serveur */
+  const revealSoundRef = useRef<SoundName>('reveal')
   // Fin de partie (phase 3) : récapitulatif et soirée
   const endOfGame = useEndOfGame({ enabled: true })
   // Phase 6 : écran du salon, pause, animateur
@@ -109,6 +115,7 @@ export default function Game({
   const nameOfPlayer = (id: string) =>
     id === getPlayerId() ? 'Toi' : (gamePlayers.find((p) => p.id === id)?.name ?? 'Quelqu’un')
   const live = useLiveFeel({ roomCode: roomCode ?? null, nameOf: nameOfPlayer })
+  useChatSound(live.messages)
   // Équipes (N-04) : le serveur calcule les scores, on ne fait que classer (calcul léger)
   const teamRanking = computeTeamStandings(gamePlayers, control.teams, control.teamScores)
   // Le chat s'ouvre par sa pastille ; ce qui s'est dit au salon est déjà lu
@@ -246,7 +253,8 @@ export default function Game({
   // la changent en route : seul `game:start` décide qu'une autre partie commence.
   const gameListRef = useRef('')
   const gameInstanceKeyRef = useRef<number>(0)
-  const countdownWarningPlayedRef = useRef<boolean>(false)
+  /** Dernière seconde comptée à voix haute (3, 2, 1) */
+  const lastTickRef = useRef<number | null>(null)
   const countdownEndPlayedRef = useRef<boolean>(false)
   // Dernier nom connu du joueur local (lu par les handlers socket : ref, pas de closure figée).
   // Priorité au nom vu dans room:state (source de vérité serveur), puis au nom du lobby.
@@ -302,7 +310,7 @@ export default function Game({
     mediaLoadedIndexRef.current = null
     setReadyPlayers(null)
     mediaStartTimeRef.current = null
-    countdownWarningPlayedRef.current = false
+    lastTickRef.current = null
     countdownEndPlayedRef.current = false
     phaseStartTimeRef.current = null
     gameDurationMsRef.current = null
@@ -448,7 +456,7 @@ export default function Game({
     }
 
     setIsRevealPhase(false)
-    countdownWarningPlayedRef.current = false
+    lastTickRef.current = null
     countdownEndPlayedRef.current = false
 
     // Initialiser le temps restant correctement AVANT de démarrer le timer
@@ -485,7 +493,7 @@ export default function Game({
 
     clearTimerInterval()
     // Signal du début de la devinette, pas pour qui revient en pleine manche
-    if (announce) soundManager.playStart()
+    if (announce) soundManager.play('go')
 
     // Réinitialiser les états au démarrage du timer
     setIsRevealPhase(false)
@@ -526,16 +534,16 @@ export default function Game({
       if (
         remaining <= TIMING.COUNTDOWN_WARNING_THRESHOLD &&
         remaining > 0.5 &&
-        !countdownWarningPlayedRef.current
+        Math.ceil(remaining) !== lastTickRef.current
       ) {
-        countdownWarningPlayedRef.current = true
-        soundManager.playClick()
+        lastTickRef.current = Math.ceil(remaining)
+        soundManager.play('tick')
       }
       // Son de fin de chrono : seul effet de bord ici (pas de transition de phase). Le
       // passage de phase lui-même reste piloté par le serveur (game:answers-validated, game:reveal).
       if (remaining <= 0.5 && !countdownEndPlayedRef.current) {
         countdownEndPlayedRef.current = true
-        soundManager.playCountdownEnd()
+        soundManager.play('timeUp')
       }
 
       setTimeRemaining(remaining)
@@ -947,6 +955,7 @@ export default function Game({
       // Le composant QuestionCard est remonté (clé = index) : saisie et envoi en attente
       // de la question précédente sont abandonnés
       resetQuestionState()
+      soundManager.play(questionsRef.current[questionIndex]?.variant ? 'special' : 'next')
     }
 
     const handleGameEnded = ({ players: finalPlayers }: { players: Player[] }) => {
@@ -1160,8 +1169,11 @@ export default function Game({
       if (correctFields) mergeRevealFields(questionIndex, { correct: correctFields })
       markQuestionValidated(questionIndex ?? currentQuestionIndexRef.current)
 
-      // Jouer le son de révélation
-      soundManager.playReveal()
+      // À la rapidité, le dernier essai révèle aussitôt : il vient de sonner, on ne le recouvre pas
+      const sound = revealSoundRef.current
+      revealSoundRef.current = 'reveal'
+      if (sound === 'reveal' || sound === 'wrong') soundManager.playIfQuiet(sound)
+      else soundManager.play(sound)
 
       // Réinitialiser les votes skip pour la phase reveal
       setSkipVotes(new Set())
@@ -1215,12 +1227,14 @@ export default function Game({
       // Réponses figées dès la validation (game:reveal suit immédiatement)
       markQuestionValidated(questionIndex ?? currentQuestionIndexRef.current)
 
-      // Son d'erreur : un seul essai en ligne (voir QuestionCard), donc ce point de
-      // validation serveur est le seul moment où la réponse du joueur devient définitive.
-      const currentPlayerId = getPlayerId()
-      if (currentPlayerId && validated[currentPlayerId] === false) {
-        soundManager.playError()
-      }
+      // Le verdict du joueur, entendu à la révélation qui suit aussitôt
+      const myId = getPlayerId() ?? ''
+      revealSoundRef.current = revealSound({
+        verdict: validatedByPlayer[myId],
+        me: players.find((p) => p.id === myId),
+        round: (questionIndex ?? currentQuestionIndexRef.current) + 1,
+        judgedLive: isSpeedRef.current,
+      })
 
       // Stocker les réponses des joueurs pour l'affichage
       if (playerAnswersData) {

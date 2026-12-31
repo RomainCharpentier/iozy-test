@@ -1,7 +1,6 @@
 import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { LogOut, type LucideIcon } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
-import { soundManager } from '@/utils/sounds'
 import styles from '@/components/layout/RoomBar.module.scss'
 
 /** Un bouton de la capsule : son symbole, et son nom quand `text` est donné (pas sur téléphone) */
@@ -69,8 +68,8 @@ export default function RoomBar({
           label={quitLabel}
           tone="danger"
           data-testid="quit-button"
+          data-sound={confirm ? 'open' : 'leave'}
           onClick={() => {
-            soundManager.playClick()
             if (confirm) setAsking(true)
             else onQuit()
           }}

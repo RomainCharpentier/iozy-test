@@ -52,7 +52,7 @@ vi.mock('@/services/suggestionService', () => ({
 }))
 
 vi.mock('@/utils/sounds', () => ({
-  soundManager: { playClick: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
+  soundManager: { play: vi.fn(), playIfQuiet: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
 
 vi.mock('sonner', () => ({

@@ -7,9 +7,8 @@ import type { Player } from '@/lib/game/types'
 
 vi.mock('@/utils/sounds', () => ({
   soundManager: {
-    playClick: vi.fn(),
-    playStart: vi.fn(),
-    playSuccess: vi.fn(),
+    play: vi.fn(),
+    playIfQuiet: vi.fn(),
     setEnabled: vi.fn(),
     setVolume: vi.fn(),
   },

@@ -80,7 +80,7 @@ export default function InvitePage() {
   }
 
   const join = (playerName: string) => {
-    soundManager.playClick()
+    soundManager.play('enter')
     setGameState({
       categories: [],
       questions: [],

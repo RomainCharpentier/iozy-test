@@ -83,6 +83,9 @@ vi.mock('@/utils/sounds', () => ({
   soundManager: new Proxy({}, { get: (_target, name: string) => (soundSpies[name] ??= vi.fn()) }),
 }))
 
+/** Combien de fois le départ du chrono a sonné */
+const goCount = () => (soundSpies.play?.mock.calls ?? []).filter(([name]) => name === 'go').length
+
 vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
 }))
@@ -322,7 +325,7 @@ describe('Réponse en ligne', () => {
     ['extrait pas encore chargé au départ', 'go'],
     ['départ aussitôt recalé par le serveur (joueur lent)', 'go puis sync'],
   ])('%s, vidéo qui ne part pas : le chrono descend quand même', (_cas, how) => {
-    soundSpies.playStart?.mockClear()
+    soundSpies.play?.mockClear()
     render(<Game players={players} roomCode={ROOM} onEndGame={() => {}} />, {
       wrapper: MemoryRouter,
     })
@@ -347,7 +350,7 @@ describe('Réponse en ligne', () => {
     advance(1000)
     expect(screen.getByTestId('round-badge').textContent).toMatch(/0:1[01]/)
     // Revenu en pleine manche, il n'y a pas de départ à annoncer
-    expect(soundSpies.playStart?.mock.calls.length ?? 0).toBe(how === 'sync' ? 0 : 1)
+    expect(goCount()).toBe(how === 'sync' ? 0 : 1)
   })
 
   it('rechargé pendant une pause : le chrono montre le temps figé, et repart de là', () => {
@@ -1047,12 +1050,12 @@ describe('Réponse en ligne', () => {
 
     server('game:go', { durationMs: DURATION_MS })
     expect(screen.queryByTestId('question-intro')).toBeNull()
-    soundSpies.playStart?.mockClear()
+    soundSpies.play?.mockClear()
     act(() => {
       mediaProps.current.onMediaStart()
     })
     // Début du chrono : signal sonore (pas de message à l'écran)
-    expect(soundSpies.playStart).toHaveBeenCalledTimes(1)
+    expect(goCount()).toBe(1)
     expect(screen.queryByText('À vous !')).toBeNull()
   })
 

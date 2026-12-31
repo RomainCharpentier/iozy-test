@@ -35,7 +35,7 @@ export function FriendAction({ friend, disabled, onJoin, onInvite }: FriendActio
       data-join
       disabled={room.full}
       onClick={() => {
-        soundManager.playClick()
+        soundManager.play('enter')
         onJoin(room.code)
       }}
       aria-label={room.full ? `Salon de ${pseudo} complet` : `Rejoindre ${pseudo}`}
@@ -48,7 +48,7 @@ export function FriendAction({ friend, disabled, onJoin, onInvite }: FriendActio
       className={styles.action}
       disabled={disabled}
       onClick={() => {
-        soundManager.playClick()
+        soundManager.play('send')
         onInvite(pseudo)
       }}
       aria-label={`Inviter ${pseudo}`}
@@ -74,7 +74,6 @@ export default function Friends({ view, busy, run, onClose, ...actions }: Friend
     event.preventDefault()
     const name = pseudo.trim()
     if (!name) return
-    soundManager.playClick()
     if (await run(() => addFriend(name))) setPseudo('')
   }
 

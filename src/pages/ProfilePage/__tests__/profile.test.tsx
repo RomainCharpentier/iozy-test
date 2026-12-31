@@ -9,10 +9,10 @@ import { MemoryRouter, useLocation } from 'react-router-dom'
 
 vi.mock('@/utils/sounds', () => ({
   soundManager: {
+    play: vi.fn(),
+    playIfQuiet: vi.fn(),
     setEnabled: vi.fn(),
     setVolume: vi.fn(),
-    playClick: vi.fn(),
-    playSuccess: vi.fn(),
   },
 }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))

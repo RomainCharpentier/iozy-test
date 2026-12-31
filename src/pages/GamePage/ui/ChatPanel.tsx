@@ -126,6 +126,7 @@ export default function ChatPanel({
         />
         <button
           type="submit"
+          data-sound="send"
           className={styles.send}
           disabled={!open || coolingDown || !draft.trim()}
           aria-label="Envoyer"

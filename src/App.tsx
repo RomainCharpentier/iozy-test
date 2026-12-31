@@ -1,5 +1,5 @@
 import styles from '@/App.module.scss'
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -9,7 +9,7 @@ import {
   useLocation,
   useSearchParams,
 } from 'react-router-dom'
-import { Toaster } from 'sonner'
+import { Toaster, useSonner } from 'sonner'
 import { House } from 'lucide-react'
 import { GameProvider } from '@/lib/game/GameContext'
 import { loadResume } from '@/lib/game/resume'
@@ -17,6 +17,7 @@ import { UpdateNotification } from '@/components/common/UpdateNotification'
 import ErrorBoundary from '@/components/common/ErrorBoundary'
 import AppShell from '@/components/layout/AppShell'
 import { AccountProvider } from '@/lib/account/GameAccount'
+import { soundManager } from '@/utils/sounds'
 import { useIsLightTheme } from '@/hooks/useIsLightTheme'
 import LostScene from '@/components/common/LostScene'
 import ds from '@/styles/shared/DesignSystem.module.scss'
@@ -70,6 +71,16 @@ function NotFoundPage() {
  *  (styles/charte.css, « Toasts »). Posés sous l'en-tête, pas sur le compte (P1-5). */
 function AppToaster() {
   const light = useIsLightTheme()
+  // Une réussite et un refus s'entendent aussi, une fois chacun
+  const { toasts } = useSonner()
+  const heard = useRef(new Set<number | string>())
+  useEffect(() => {
+    for (const { id, type } of toasts) {
+      if (heard.current.has(id) || (type !== 'success' && type !== 'error')) continue
+      heard.current.add(id)
+      soundManager.playIfQuiet(type === 'error' ? 'error' : 'saved')
+    }
+  }, [toasts])
   return (
     <Toaster
       theme={light ? 'light' : 'dark'}

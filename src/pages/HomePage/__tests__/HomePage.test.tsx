@@ -20,7 +20,7 @@ vi.mock('@/api', async () => {
 })
 vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(), { error: toastError }) }))
 vi.mock('@/utils/sounds', () => ({
-  soundManager: { playClick: vi.fn(), playStart: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
+  soundManager: { play: vi.fn(), playIfQuiet: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
 
 import HomePage from '@/pages/HomePage/HomePage'

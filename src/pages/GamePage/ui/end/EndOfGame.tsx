@@ -74,6 +74,11 @@ export default function EndOfGame({
       <Podium
         {...podium}
         gameNumber={evening?.games}
+        teamWon={
+          teamStandings?.length
+            ? teamStandings.some((t) => t.rank === 1 && t.score > 0 && t.team.id === selfTeam)
+            : undefined
+        }
         recap={
           recap &&
           recap.rounds.length > 0 && (
