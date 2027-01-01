@@ -1,22 +1,10 @@
-import { useSyncExternalStore } from 'react'
+import { useSetting } from '@/hooks/useSetting'
 import { settingsService } from '@/services/settingsService'
 
 // Volume des extraits (0-100), propre à l'appareil : tous les lecteurs suivent la barre en direct
-const listeners = new Set<() => void>()
-
 export function setMediaVolume(volume: number): void {
   settingsService.updateSetting('mediaVolume', Math.max(0, Math.min(100, Math.round(volume))))
-  listeners.forEach((listener) => listener())
 }
-
-const subscribe = (listener: () => void) => {
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-  }
-}
-
-const read = () => settingsService.getSetting('mediaVolume')
 
 // Niveau visé (dB YouTube) : un extrait plus fort est baissé d'autant, un plus faible joue tel quel
 export const LOUDNESS_TARGET_DB = -4
@@ -36,5 +24,5 @@ export const extractGain = (extract: { loudness?: number; volume?: number }): nu
   extract.volume === undefined ? loudnessGain(extract.loudness) : extract.volume / 100
 
 export function useMediaVolume(): number {
-  return useSyncExternalStore(subscribe, read, read)
+  return useSetting('mediaVolume')
 }

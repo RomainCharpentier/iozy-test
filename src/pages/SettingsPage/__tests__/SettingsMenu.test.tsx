@@ -1,9 +1,9 @@
 /**
- * Réglages : le son, le compte (effacer son nom, se déconnecter), réinitialiser. Le nom et
- * l'avatar vivent dans le Profil, le thème dans l'en-tête.
+ * Réglages : le son, l'affichage et le compte d'un seul bloc. Chaque changement s'enregistre
+ * aussitôt ; un formulaire du compte prend la place de ses lignes.
  */
 import { vi } from 'vitest'
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
 // Pas d'AudioContext dans jsdom
@@ -18,18 +18,22 @@ vi.mock('@/utils/sounds', () => ({
 
 let account: { pseudo: string; admin?: boolean } | null = null
 const deleteAccount = vi.hoisted(() => vi.fn())
+const rename = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/account/GameAccount', () => ({
   useAccount: () => account,
   useAccountActions: () => ({ logout: vi.fn(), deleteAccount }),
+  useAccountRename: () => rename,
 }))
 
 const changePassword = vi.hoisted(() => vi.fn())
-vi.mock('@/api/account', () => ({
-  accountApi: { changePassword, progress: () => new Promise(() => {}) },
-}))
+vi.mock('@/api/account', () => ({ accountApi: { changePassword } }))
+
+const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }))
+vi.mock('sonner', () => ({ toast }))
 
 import { ApiError } from '@/api/client'
 import SettingsMenu from '@/pages/SettingsPage/SettingsMenu'
+import { settingsService } from '@/services/settingsService'
 
 const renderMenu = () =>
   render(
@@ -37,61 +41,121 @@ const renderMenu = () =>
       <SettingsMenu />
     </MemoryRouter>
   )
+const button = (name: string | RegExp) => screen.getByRole('button', { name })
+const type = (label: string, value: string) =>
+  fireEvent.change(screen.getByLabelText(label, { selector: 'input' }), { target: { value } })
 
-describe('SettingsMenu', () => {
-  it('sans compte : effacer son nom, pas de déconnexion ni de section avatar', () => {
-    account = null
+beforeEach(() => {
+  account = null
+  settingsService.resetSettings()
+  vi.clearAllMocks()
+  rename.mockResolvedValue(null)
+})
+
+describe('SettingsMenu : son et affichage', () => {
+  it('remet les réglages d’origine sans toucher au nom, et sait l’annuler', () => {
+    settingsService.updateSetting('username', 'Léa')
     renderMenu()
-    expect(screen.getByRole('button', { name: /Effacer mon nom des parties/ })).toBeTruthy()
-    expect(screen.queryByRole('button', { name: /Se déconnecter/ })).toBeNull()
-    expect(screen.queryByRole('button', { name: /mot de passe/ })).toBeNull()
-    expect(screen.queryByRole('link', { name: 'Ouvrir mon profil' })).toBeNull()
-    expect(screen.queryByRole('radiogroup', { name: 'Thème' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Réglages d’origine' })).toBeNull()
+
+    type('Volume des extraits', '20')
+    fireEvent.click(screen.getByRole('radio', { name: 'Clair' }))
+    fireEvent.click(button('Réglages d’origine'))
+    expect(settingsService.getSettings()).toMatchObject({
+      mediaVolume: 60,
+      theme: 'dark',
+      username: 'Léa',
+    })
+    expect(screen.queryByRole('button', { name: 'Réglages d’origine' })).toBeNull()
+
+    toast.success.mock.calls[0][1].action.onClick()
+    expect(settingsService.getSettings()).toMatchObject({ mediaVolume: 20, theme: 'light' })
   })
 
-  it('connecté : « Se déconnecter » est dans les réglages', () => {
-    account = { pseudo: 'Léa' }
+  it('effets à zéro : les sons qui en dépendent s’éteignent', () => {
     renderMenu()
-    expect(screen.getByRole('button', { name: /Se déconnecter/ })).toBeTruthy()
+    const chat = screen.getByRole('switch', { name: 'Son des messages' }) as HTMLInputElement
+    expect(chat.disabled).toBe(false)
+    type('Volume des effets', '0')
+    expect(chat.disabled).toBe(true)
+  })
+
+  it('les effets coupés par l’ancien interrupteur se montrent à zéro et se rallument', () => {
+    settingsService.updateSetting('soundEnabled', false)
+    renderMenu()
+    const effects = screen.getByLabelText('Volume des effets') as HTMLInputElement
+    expect(effects.value).toBe('0')
+    fireEvent.change(effects, { target: { value: '35' } })
+    expect(settingsService.getSettings()).toMatchObject({ soundEnabled: true, soundVolume: 35 })
+  })
+})
+
+describe('SettingsMenu : compte', () => {
+  it('sans compte : le pseudo de l’appareil et la connexion, rien d’autre', async () => {
+    renderMenu()
+    expect(screen.getByRole('link', { name: 'Se connecter' })).toBeTruthy()
+    for (const name of [/Se déconnecter/, /Mot de passe/, /Supprimer/]) {
+      expect(screen.queryByRole('button', { name })).toBeNull()
+    }
+
+    fireEvent.click(button(/Pseudo/))
+    type('Pseudo', 'L')
+    fireEvent.click(button('Enregistrer'))
+    await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy())
+    type('Pseudo', 'Léa')
+    fireEvent.click(button('Enregistrer'))
+    await waitFor(() => expect(button(/Pseudo/).textContent).toContain('Léa'))
+    expect(settingsService.getSetting('username')).toBe('Léa')
+  })
+
+  it('connecté : un pseudo déjà pris reste à corriger', async () => {
+    account = { pseudo: 'Léa' }
+    rename.mockResolvedValueOnce('Ce pseudo est pris.')
+    renderMenu()
+    expect(button('Se déconnecter')).toBeTruthy()
+    fireEvent.click(button(/Pseudo/))
+    type('Pseudo', 'Romy')
+    fireEvent.click(button('Enregistrer'))
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Ce pseudo est pris.'))
+    expect(toast.success).not.toHaveBeenCalled()
   })
 
   it('connecté : change son mot de passe, l’erreur sous son champ', async () => {
     account = { pseudo: 'Léa' }
     renderMenu()
-    fireEvent.click(screen.getByRole('button', { name: 'Changer mon mot de passe' }))
-    const current = screen.getByLabelText('Mot de passe actuel')
-    const next = screen.getByLabelText('Nouveau mot de passe')
-    const save = screen.getByRole('button', { name: 'Enregistrer' })
+    fireEvent.click(button('Mot de passe'))
 
-    fireEvent.change(current, { target: { value: 'faux' } })
-    fireEvent.change(next, { target: { value: 'court' } })
-    fireEvent.click(save)
+    type('Actuel', 'faux')
+    type('Nouveau', 'court')
+    fireEvent.click(button('Enregistrer'))
     expect(screen.getByRole('alert').id).toBe('settings-password-error')
     expect(changePassword).not.toHaveBeenCalled()
 
     changePassword.mockRejectedValueOnce(new ApiError('Refusé', 400, { field: 'current' }))
-    fireEvent.change(next, { target: { value: 'motdepasse2' } })
-    fireEvent.click(save)
+    type('Nouveau', 'motdepasse2')
+    fireEvent.click(button('Enregistrer'))
     await waitFor(() => expect(screen.getByRole('alert').id).toBe('settings-current-error'))
 
     changePassword.mockResolvedValueOnce(undefined)
-    fireEvent.change(current, { target: { value: 'motdepasse1' } })
-    fireEvent.click(save)
+    type('Actuel', 'motdepasse1')
+    fireEvent.click(button('Enregistrer'))
     await waitFor(() => expect(screen.queryByTestId('password-form')).toBeNull())
     expect(changePassword).toHaveBeenLastCalledWith('motdepasse1', 'motdepasse2')
   })
 
-  it('connecté : supprime son compte, mot de passe puis confirmation', async () => {
+  it('connecté : ne supprime son compte qu’avec le mot de passe', async () => {
     account = { pseudo: 'Léa' }
     renderMenu()
-    fireEvent.click(screen.getByRole('button', { name: 'Supprimer mon compte' }))
-    fireEvent.change(screen.getByLabelText('Mot de passe'), { target: { value: 'motdepasse1' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Continuer' }))
-    expect(deleteAccount).not.toHaveBeenCalled()
+    fireEvent.click(button('Supprimer mon compte'))
+    expect((button('Supprimer') as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.click(button('Garder'))
+    fireEvent.click(button('Supprimer mon compte'))
 
     deleteAccount.mockRejectedValueOnce(new ApiError('Refusé', 400, { field: 'current' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByText('Supprimer mon compte'))
+    type('Mot de passe', 'motdepasse1')
+    fireEvent.click(button('Supprimer'))
     await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Refusé'))
+    expect(deleteAccount).toHaveBeenCalledTimes(1)
     expect(deleteAccount).toHaveBeenCalledWith('motdepasse1')
   })
 

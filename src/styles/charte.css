@@ -38,6 +38,16 @@
   --duration-eq: 1.6s;
 }
 
+/* « Animations » coupé dans les Réglages : la même règle, à la demande du joueur */
+.still *,
+.still *::before,
+.still *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* ---- Mode clair : une pénombre lavande, pas du blanc (2026-12-21 : le blanc fatiguait les
    yeux et jurait avec le néon). Contrastes AA vérifiés sur fond, surface et surface 2. ---- */
 :root,

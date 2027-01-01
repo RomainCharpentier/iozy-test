@@ -14,6 +14,7 @@ import GameAnnouncer from '@/pages/GamePage/ui/GameAnnouncer'
 import type { PlayerResult } from '@/pages/GamePage/ui/GameAnnouncer'
 import { useChatOpen } from '@/hooks/useChatOpen'
 import { useMediaMuted } from '@/hooks/useMediaMuted'
+import { useSetting } from '@/hooks/useSetting'
 import { inviteLinkOf } from '@/lib/game/invite'
 import { useAnswerSuggestions } from '@/pages/GamePage/question/useAnswerSuggestions'
 import { useSpeedRound } from '@/pages/GamePage/useSpeedRound'
@@ -43,6 +44,7 @@ import { getSessionToken, setSessionToken } from '@/utils/sessionToken'
 import { getLocalPlayerAvatar } from '@/utils/playerAvatar'
 import { getSavedUsername, pickPlayerName } from '@/utils/playerName'
 import { GameService, TIMING } from '@/services/gameService'
+import { settingsService } from '@/services/settingsService'
 import { toast } from 'sonner'
 import { soundManager, type SoundName } from '@/utils/sounds'
 import { revealSound } from '@/lib/game/revealSound'
@@ -116,6 +118,7 @@ export default function Game({
     id === getPlayerId() ? 'Toi' : (gamePlayers.find((p) => p.id === id)?.name ?? 'Quelqu’un')
   const live = useLiveFeel({ roomCode: roomCode ?? null, nameOf: nameOfPlayer })
   useChatSound(live.messages)
+  const animations = useSetting('animations')
   // Équipes (N-04) : le serveur calcule les scores, on ne fait que classer (calcul léger)
   const teamRanking = computeTeamStandings(gamePlayers, control.teams, control.teamScores)
   // Le chat s'ouvre par sa pastille ; ce qui s'est dit au salon est déjà lu
@@ -534,7 +537,7 @@ export default function Game({
         Math.ceil(remaining) !== lastTickRef.current
       ) {
         lastTickRef.current = Math.ceil(remaining)
-        soundManager.play('tick')
+        if (settingsService.getSetting('tickSound')) soundManager.play('tick')
       }
       // Son de fin de chrono : seul effet de bord ici (pas de transition de phase). Le
       // passage de phase lui-même reste piloté par le serveur (game:answers-validated, game:reveal).
@@ -1559,7 +1562,7 @@ export default function Game({
   const chatButton = chatFolded && <ChatButton {...chatToggle} />
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={animations ? 'user' : 'always'}>
       <div
         className={gameStyles.gameScreen}
         data-testid="game-screen"

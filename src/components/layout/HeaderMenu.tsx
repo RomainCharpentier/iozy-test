@@ -1,27 +1,28 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import * as Popover from '@radix-ui/react-popover'
-import { Moon, Settings, SlidersHorizontal, Sun } from 'lucide-react'
-import { useIsLightTheme } from '@/hooks/useIsLightTheme'
-import { useMediaMuted, toggleMediaMuted } from '@/hooks/useMediaMuted'
-import { setMediaVolume, useMediaVolume } from '@/hooks/useMediaVolume'
-import { settingsService } from '@/services/settingsService'
-import styles from '@/components/layout/Header.module.scss'
+import { ChevronRight, Settings } from 'lucide-react'
+import Volumes from '@/components/common/Volumes'
+import { useSetting } from '@/hooks/useSetting'
+import { radioGroupKeys } from '@/lib/radioGroupKeys'
+import { settingsService, THEMES } from '@/services/settingsService'
+import styles from '@/components/layout/HeaderMenu.module.scss'
+import header from '@/components/layout/Header.module.scss'
 
-/** Le bouton des réglages : le son et le thème sous la main, le reste sur la page Réglages. */
+/** Le bouton des réglages : le son et le thème sous la main, le reste sur la page Réglages.
+ *  Sur téléphone, une feuille en bas de l'écran. */
 export default function HeaderMenu() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const light = useIsLightTheme()
-  const muted = useMediaMuted()
-  const volume = useMediaVolume()
-  const close = () => setOpen(false)
+  const theme = useSetting('theme')
+  // La feuille couvre l'écran : toucher à côté la ferme, sans rien toucher d'autre
+  const sheet = window.matchMedia?.('(max-width: 639px)').matches === true
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
+    <Popover.Root open={open} onOpenChange={setOpen} modal={sheet}>
       <Popover.Trigger asChild>
         <button
           type="button"
-          className={styles.iconBtn}
+          className={header.iconBtn}
           aria-label="Réglages"
           title="Réglages"
           data-testid="header-menu"
@@ -33,45 +34,46 @@ export default function HeaderMenu() {
         <Popover.Content
           className={styles.menu}
           align="end"
-          sideOffset={8}
+          alignOffset={13}
+          sideOffset={12}
           collisionPadding={8}
           aria-label="Réglages"
         >
-          <label className={styles.volume}>
-            Son
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={5}
-              value={muted ? 0 : volume}
-              onChange={(e) => {
-                setMediaVolume(Number(e.target.value))
-                if (muted) toggleMediaMuted()
-              }}
-              aria-label="Volume des extraits"
-              data-testid="volume-slider"
-            />
-          </label>
-          <button
-            type="button"
-            className={styles.menuItem}
-            onClick={() => settingsService.updateSetting('theme', light ? 'dark' : 'light')}
-          >
-            {light ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
-            {light ? 'Thème sombre' : 'Thème clair'}
-          </button>
-          <Link
-            to="/reglages"
-            // L'origine, pour que le lien retour des réglages NOMME d'où l'on vient.
-            state={{ from: pathname }}
-            className={styles.menuItem}
-            aria-current={pathname.startsWith('/reglages') ? 'page' : undefined}
-            onClick={close}
-          >
-            <SlidersHorizontal size={18} aria-hidden="true" />
-            Tous les réglages
-          </Link>
+          <Volumes />
+          <div className={styles.row}>
+            <span>Thème</span>
+            <div
+              className={styles.seg}
+              role="radiogroup"
+              aria-label="Thème"
+              onKeyDown={radioGroupKeys}
+            >
+              {THEMES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={theme === id}
+                  tabIndex={theme === id ? 0 : -1}
+                  onClick={() => settingsService.updateSetting('theme', id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {!pathname.startsWith('/reglages') && (
+            <Link
+              to="/reglages"
+              // L'origine, pour que le lien retour des réglages NOMME d'où l'on vient.
+              state={{ from: pathname }}
+              className={styles.all}
+              onClick={() => setOpen(false)}
+            >
+              Tous les réglages
+              <ChevronRight size={16} aria-hidden="true" />
+            </Link>
+          )}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

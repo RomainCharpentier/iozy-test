@@ -18,6 +18,7 @@ import PlayerAvatar from '@/components/common/PlayerAvatar'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { soundManager } from '@/utils/sounds'
 import { sceneOf, STARTER_CHIBIS } from '@/lib/avatar/player'
+import { settingsService } from '@/services/settingsService'
 import {
   RARITY_NAMES,
   type ChibiChoice,
@@ -56,9 +57,8 @@ const STRIP_CLIP = `polygon(${[...teeth(0, 5, 34), ...[...TEAR_LINE].reverse()].
 const POUCH_CLIP = `polygon(${[...TEAR_LINE, ...teeth(100, -5, 34).reverse()].join()})`
 
 const reducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  !settingsService.getSetting('animations') ||
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
 
 interface PackOpeningProps {
   /** Les pièces du paquet ouvert ; null : fenêtre fermée */

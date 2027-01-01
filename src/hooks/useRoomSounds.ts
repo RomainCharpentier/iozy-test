@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { ChatMessage } from '@/lib/game/chatLog'
 import type { Player } from '@/lib/game/types'
+import { settingsService } from '@/services/settingsService'
 import { getPlayerId } from '@/utils/playerId'
 import { soundManager } from '@/utils/sounds'
 
@@ -11,7 +12,9 @@ export function useChatSound(messages: ChatMessage[]) {
   useEffect(() => {
     if (!last || last.seq === heard.current) return
     heard.current = last.seq
-    if (last.playerId !== getPlayerId()) soundManager.play('chat')
+    if (last.playerId !== getPlayerId() && settingsService.getSetting('chatSound')) {
+      soundManager.play('chat')
+    }
   }, [last])
 }
 

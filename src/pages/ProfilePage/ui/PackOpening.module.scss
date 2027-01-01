@@ -1066,7 +1066,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@mixin calm {
   .stage *,
   .stage *::after {
     animation: none !important;
@@ -1081,4 +1081,13 @@
   .flipper {
     transform: rotateY(180deg) !important;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @include calm;
+}
+
+// « Animations » coupé dans les Réglages
+:global(.still) {
+  @include calm;
 }

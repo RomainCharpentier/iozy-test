@@ -3,7 +3,9 @@ import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, CalendarHeart, ChevronRight } from 'lucide-react'
+import { ArrowLeft, CalendarHeart, ChevronRight, UserX } from 'lucide-react'
+import { toast } from 'sonner'
+import ConfirmDialog from '@/components/common/ConfirmDialog'
 import EmptyState from '@/components/common/EmptyState'
 import { useKept } from '@/hooks/useKept'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
@@ -11,6 +13,8 @@ import { Faces, Rank } from '@/pages/EveningsPage/ui/bits'
 import MyCard from '@/pages/ProfilePage/ui/MyCard'
 import {
   describeEveningSize,
+  ERASED_NAME,
+  eraseMyName,
   formatEveningDate,
   loadMyEvenings,
   type EveningSummary,
@@ -34,12 +38,13 @@ export default function EveningsPage() {
 /**
  * Les soirées (N-02) jouées sur cet appareil (et, connecté, sur le compte), la plus récente
  * d'abord, gardées un an. `limit` : les dernières seulement, sans titre ni filtre (page Amis).
- * « Effacer mon nom » (Q-09) est dans les Réglages.
+ * « Effacer mon nom » (Q-09) est au bas de la liste entière.
  */
 export function Evenings({ limit }: { limit?: number }) {
   const [evenings, setEvenings] = useKept<EveningSummary[] | null>('evenings', null)
   const [failed, setFailed] = useState(false)
   const [wonOnly, setWonOnly] = useState(false)
+  const [confirmErase, setConfirmErase] = useState(false)
 
   const load = () => {
     setFailed(false)
@@ -48,6 +53,17 @@ export function Evenings({ limit }: { limit?: number }) {
       .catch(() => setFailed(true))
   }
   useEffect(load, [setEvenings])
+
+  const erase = async () => {
+    setConfirmErase(false)
+    try {
+      await eraseMyName()
+      toast.success('Ton nom est retiré de tes parties.')
+      load()
+    } catch {
+      toast.error('Impossible d’effacer ton nom pour l’instant. Réessaie dans un moment.')
+    }
+  }
 
   const won = evenings?.filter((e) => e.me.won) ?? []
 
@@ -143,6 +159,25 @@ export function Evenings({ limit }: { limit?: number }) {
         )}
       </div>
       {list}
+      {evenings && evenings.length > 0 && (
+        <button
+          type="button"
+          className={`${ds.btn} ${ds.btnTertiary} ${styles.erase}`}
+          onClick={() => setConfirmErase(true)}
+        >
+          <UserX size={16} aria-hidden="true" />
+          Effacer mon nom
+        </button>
+      )}
+      <ConfirmDialog
+        isOpen={confirmErase}
+        title="Effacer ton nom ?"
+        message={`On garde les scores, jamais ce que tu as tapé de faux. Ton nom devient « ${ERASED_NAME} » dans toutes tes parties, pour tout le monde. On ne pourra pas le remettre.`}
+        confirmText="Effacer mon nom"
+        cancelText="Garder"
+        onConfirm={erase}
+        onCancel={() => setConfirmErase(false)}
+      />
     </section>
   )
 }

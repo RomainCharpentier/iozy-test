@@ -45,3 +45,42 @@ describe('settingsService et le son', () => {
     expect(soundManager.getVolume()).toBe(70)
   })
 })
+
+describe('settingsService et l’affichage', () => {
+  afterEach(() => {
+    localStorage.clear()
+    vi.restoreAllMocks()
+  })
+
+  it('« Auto » suit l’appareil, même quand il change page ouverte', async () => {
+    let light = true
+    let changed = () => {}
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      () =>
+        ({
+          get matches() {
+            return light
+          },
+          addEventListener: (_: string, listener: () => void) => (changed = listener),
+        }) as unknown as MediaQueryList
+    )
+    const { settingsService } = await loadFresh()
+    const { classList } = document.documentElement
+    expect(classList.contains('dark-theme')).toBe(true)
+
+    settingsService.updateSetting('theme', 'auto')
+    expect(classList.contains('light-theme')).toBe(true)
+    light = false
+    changed()
+    expect(classList.contains('light-theme')).toBe(false)
+    expect(classList.contains('dark-theme')).toBe(true)
+  })
+
+  it('« Animations » coupé se retient et se pose sur la page', async () => {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ animations: false }))
+    const { settingsService } = await loadFresh()
+    expect(document.documentElement.classList.contains('still')).toBe(true)
+    settingsService.updateSetting('animations', true)
+    expect(document.documentElement.classList.contains('still')).toBe(false)
+  })
+})
