@@ -2,7 +2,7 @@
  * La mini-carte d'un joueur, sur sa place en partie.
  */
 import { vi } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, createEvent, fireEvent, render, screen, within } from '@testing-library/react'
 import Seats from '@/pages/GamePage/ui/Seats'
 import type { Player } from '@/lib/game/types'
 
@@ -49,6 +49,32 @@ it('sans compte : « Invité » ; égalité de score, même rang ; l’hôte est
   expect(card.textContent).toContain('· toi')
   expect(card.textContent).toContain('1er · 140 points')
   expect(card.textContent).toContain('Hôte')
+})
+
+it('une place arrivée sous une souris immobile n’ouvre rien ; la souris qui bouge, si', () => {
+  vi.useFakeTimers()
+  try {
+    render(<Seats {...round} players={players} selfId="me" />)
+    const seat = screen.getByRole('button', { name: /Léa/ })
+    const mouse = (type: 'pointerEnter' | 'pointerMove', movementX: number) => {
+      const event = createEvent[type](seat)
+      Object.defineProperties(event, {
+        pointerType: { value: 'mouse' },
+        movementX: { value: movementX },
+      })
+      fireEvent(seat, event)
+      act(() => {
+        vi.advanceTimersByTime(300)
+      })
+    }
+    mouse('pointerEnter', 0)
+    mouse('pointerMove', 0)
+    expect(screen.queryByTestId('player-mini-card')).toBeNull()
+    mouse('pointerMove', 4)
+    expect(screen.getByTestId('player-mini-card')).toBeTruthy()
+  } finally {
+    vi.useRealTimers()
+  }
 })
 
 it('à 0 point, pas de rang', async () => {

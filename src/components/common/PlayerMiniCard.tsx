@@ -89,7 +89,13 @@ export default function PlayerMiniCard({
     >
       <Popover.Trigger
         asChild
-        onPointerEnter={(e) => e.pointerType === 'mouse' && openLater(true, OPEN_DELAY_MS)}
+        // Au mouvement, pas à l'entrée : au départ d'une partie, une place vient se mettre sous la
+        // souris immobile, et sa carte couvrait les réponses
+        onPointerMove={(e) =>
+          e.pointerType === 'mouse' &&
+          !!(e.movementX || e.movementY) &&
+          openLater(true, OPEN_DELAY_MS)
+        }
         onPointerLeave={(e) => e.pointerType === 'mouse' && openLater(false, CLOSE_DELAY_MS)}
         // Ouverte au survol, un clic la garde ouverte au lieu de la refermer
         onClick={(e) => open && e.preventDefault()}
