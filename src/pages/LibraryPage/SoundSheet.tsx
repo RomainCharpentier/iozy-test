@@ -232,6 +232,13 @@ export default function SoundSheet({
   const videoId = question ? videoIdOf(draft.mediaUrl) : row.video
   const swapped = !!question && isSwapped(draft, question)
   const mediaUrl = swapped ? (videoId ? watchUrlOf(videoId) : '') : url
+  /** Ce qu'on écoute ici : la vidéo d'un nouveau lien, avant même de l'enregistrer */
+  const playable = swapped && videoId ? { ...row, ...rowOfDraft(draft, videoId) } : row
+  useEffect(() => {
+    if (!player.now || player.now.video === videoId) return
+    if (videoId && player.on) player.play([playable])
+    else player.stop()
+  }, [videoId])
 
   /** Ce que YouTube sait de la vidéo, dans les champs encore vides */
   const readInfo = useStable(
@@ -295,7 +302,7 @@ export default function SoundSheet({
   // Suggestions comprises : « C'est bon » les ajoute telles quelles
   const sought = { ...row, ...rowOfDraft(shown, row.video) }
   const twins = row.src ? twinsOf(sought, rows, infos) : []
-  const heard = [row, ...twins].find((one) => isSameSound(one, player.now))
+  const heard = [playable, ...twins].find((one) => isSameSound(one, player.now))
   const suggest = (fill: typeof fillEmpty) => (suggestion: AnswerSuggestion) =>
     setFilled((all) => {
       const from = all ?? draft
@@ -367,12 +374,12 @@ export default function SoundSheet({
         onBlur={() => window.setTimeout(commit)}
         left={
           <>
-            <Screen videoId={videoId} onPlay={() => onPlay(row)} />
+            <Screen videoId={videoId} onPlay={() => onPlay(playable)} />
             <div className={styles.time}>
               <button
                 type="button"
                 className={editor.iconButton}
-                onClick={isHeard ? player.toggle : () => onPlay(row)}
+                onClick={isHeard ? player.toggle : () => onPlay(playable)}
                 aria-label={isOn ? 'Pause' : 'Lecture'}
               >
                 {isOn ? (

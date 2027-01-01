@@ -49,7 +49,8 @@ vi.mock('@/services/suggestionService', () => ({
 }))
 vi.mock('@/components/editor/useHasAi', () => ({ useHasAi: () => false }))
 vi.mock('@/hooks/useCanEdit', () => ({ useCanEdit: () => true }))
-vi.mock('@/hooks/useYouTubeAPI', () => ({ useYouTubeAPI: () => ({ isReady: false, error: null }) }))
+const youtube = vi.hoisted(() => ({ isReady: false, error: null }))
+vi.mock('@/hooks/useYouTubeAPI', () => ({ useYouTubeAPI: () => ({ ...youtube }) }))
 vi.mock('@/utils/sounds', () => ({
   soundManager: { play: vi.fn(), playIfQuiet: vi.fn(), setEnabled: vi.fn(), setVolume: vi.fn() },
 }))
@@ -95,6 +96,7 @@ const done = (id: string, patch: Partial<Question> = {}) =>
 beforeEach(() => {
   forgetLibraryView()
   vi.clearAllMocks()
+  youtube.isReady = false
   issues.mockResolvedValue({})
   sounds.mockResolvedValue([])
   getYouTubeMetadata.mockResolvedValue({ title: 'Clip', videoId: 'x', thumbnailUrl: '' })
@@ -198,6 +200,40 @@ describe('La fiche', () => {
     await quit('Lien YouTube')
     expect(toast.error).toHaveBeenLastCalledWith('Lien YouTube invalide.', expect.anything())
     expect(service.updateQuestion).not.toHaveBeenCalled()
+  })
+
+  it('un nouveau lien change la vidéo écoutée, sans attendre l’enregistrement', async () => {
+    const loadVideoById = vi.fn()
+    const Player = vi.fn(function (this: object, _mount: unknown, { events }: YT.PlayerOptions) {
+      const does = { loadVideoById, destroy: vi.fn(), pauseVideo: vi.fn(), playVideo: vi.fn() }
+      Object.assign(this, does, { setVolume: vi.fn(), mute: vi.fn(), unMute: vi.fn() })
+      queueMicrotask(() => act(() => events?.onReady?.({ target: this } as never)))
+    })
+    vi.stubGlobal('YT', { Player })
+    youtube.isReady = true
+    await open([done('a')])
+    click('Modifier Film a')
+    tab('Extrait')
+    click('Lecture')
+    await act(async () => {})
+    expect(Player.mock.calls[0][1].videoId).toBe(video('a'))
+
+    type('Lien YouTube', 'https://youtu.be/abcdefghijk?t=12')
+    await act(async () => {})
+    expect(loadVideoById).toHaveBeenLastCalledWith('abcdefghijk', 12)
+    await quit('Lien YouTube')
+    await waitFor(() => expect(service.updateQuestion).toHaveBeenCalled())
+    expect(loadVideoById).toHaveBeenCalledTimes(1)
+
+    // En pause, rien ne repart : l'image du nouveau lien, et « Lecture » le joue
+    click('Pause')
+    type('Lien YouTube', 'https://youtu.be/lmnopqrstuv')
+    await act(async () => {})
+    expect(screen.queryByTestId('player')).toBeNull()
+    click('Lecture')
+    await act(async () => {})
+    expect(Player.mock.calls.at(-1)?.[1].videoId).toBe('lmnopqrstuv')
+    vi.unstubAllGlobals()
   })
 
   it('une autre vidéo garde la fiche et relit durée et volume', async () => {
