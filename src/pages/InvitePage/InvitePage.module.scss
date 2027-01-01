@@ -145,13 +145,14 @@
 @media (max-width: 860px) {
   .page {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 19rem auto;
+    // La scène cède sa place au panneau : « Entrer » se voit sans défiler
+    grid-template-rows: clamp(9rem, calc(100dvh - 33rem), 19rem) auto;
     min-height: 0;
   }
 
   .scene {
     --floor: 2.75rem;
-    --figure: min(14rem, 150cqw / max(var(--n), 3));
+    --figure: min(14rem, 100cqh - 3.75rem, 150cqw / max(var(--n), 3));
   }
 
   .tag {

@@ -61,8 +61,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
           )}
         </footer>
       )}
-      {/* Dans un salon, le pouce trouve « Lancer » ou la réponse ; la marque ramène à l'accueil */}
-      {!inRoom && <TabBar />}
+      {/* Dans un salon ou son invitation, le pouce trouve « Entrer », « Lancer » ou la réponse ; la
+          marque ramène à l'accueil */}
+      {!inRoom && !pathname.startsWith('/rejoindre/') && <TabBar />}
       <RoomReturn />
     </div>
   )
