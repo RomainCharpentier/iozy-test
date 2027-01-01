@@ -23,7 +23,13 @@ const DEFAULT_CATEGORIES = [
   { id: 'youtubeurs', name: 'YouTubeurs' },
 ];
 
-/** Les catégories par défaut existent toujours ; une nouvelle se range après celle qui la précède */
+/** Les groupes du jeu (`src/lib/game/universes.ts`) ; '' : le thème est à part. Sans `group`, celui de son id */
+export const THEME_GROUPS = ['animes', 'musique', 'disney', 'ecrans', 'jeux', ''];
+
+/**
+ * Une catégorie par défaut absente de la liste revient, après celle qui la précède ; supprimée,
+ * elle y reste en `{ id, removed: true }`, et ne revient pas.
+ */
 // Anciens noms par défaut : un thème qui les porte encore prend le nouveau (un nom choisi reste)
 const RENAMED_DEFAULTS = { animes: 'Animes' };
 
@@ -44,7 +50,12 @@ export function withDefaultCategories(categories) {
  * Charge les catégories (fichier absent : celles par défaut, enregistrées). Illisible = erreur,
  * jamais les catégories par défaut : la prochaine écriture effacerait les personnalisées.
  */
-export async function loadCategories({ recent = false } = {}) {
+export async function loadCategories(options) {
+  return (await readAll(options)).filter(c => !c.removed);
+}
+
+/** Les catégories enregistrées, celles par défaut supprimées comprises : à lire avant d'écrire */
+async function readAll({ recent = false } = {}) {
   const categories = await readJsonFile(categoriesFile(), { empty: () => null, isValid: Array.isArray, label: 'Fichier des catégories', recent });
   if (!categories) {
     await saveCategories(DEFAULT_CATEGORIES);
@@ -66,7 +77,8 @@ export async function saveCategories(categories) {
  */
 export function addCategory(category) {
   return withWriteLock(async () => {
-    const categories = await loadCategories();
+    // Une catégorie par défaut supprimée peut être recréée
+    const categories = (await readAll()).filter(c => !(c.removed && c.id === category.id));
 
     // Vérifier si la catégorie existe déjà
     if (categories.find(c => c.id === category.id)) {
@@ -84,8 +96,8 @@ export function addCategory(category) {
  */
 export function updateCategory(categoryId, updates) {
   return withWriteLock(async () => {
-    const categories = await loadCategories();
-    const index = categories.findIndex(c => c.id === categoryId);
+    const categories = await readAll();
+    const index = categories.findIndex(c => c.id === categoryId && !c.removed);
 
     if (index === -1) {
       throw new Error('Catégorie non trouvée');
@@ -98,19 +110,13 @@ export function updateCategory(categoryId, updates) {
 }
 
 /**
- * Supprime une catégorie
+ * Supprime une catégorie (ses extraits : `takeCategory`, questionRepository)
  */
-export async function deleteCategory(categoryId) {
-  // Empêcher la suppression des catégories par défaut
-  const defaultIds = DEFAULT_CATEGORIES.map(c => c.id);
-  if (defaultIds.includes(categoryId)) {
-    throw new Error('Impossible de supprimer une catégorie par défaut');
-  }
-  
+export function deleteCategory(categoryId) {
   return withWriteLock(async () => {
-    const categories = await loadCategories();
-    const filtered = categories.filter(c => c.id !== categoryId);
-    await saveCategories(filtered);
+    const categories = (await readAll()).filter(c => c.id !== categoryId);
+    if (DEFAULT_CATEGORIES.some(c => c.id === categoryId)) categories.push({ id: categoryId, removed: true });
+    await saveCategories(categories);
     return true;
   });
 }

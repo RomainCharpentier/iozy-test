@@ -24,6 +24,8 @@ interface AnswerSuggestionsProps {
   onPick: (suggestion: AnswerSuggestion) => void
   /** Cherche tout seul dès qu'il y a un titre, et un thème si le serveur n'a pas l'IA */
   auto?: boolean
+  /** Le bouton reste enfoncé : les fiches suivantes se remplissent aussi toutes seules */
+  onAuto?: (auto: boolean) => void
   /** À côté du bouton */
   children?: ReactNode
 }
@@ -40,6 +42,7 @@ export default function AnswerSuggestions({
   onFill,
   onPick,
   auto = false,
+  onAuto,
   children,
 }: AnswerSuggestionsProps) {
   const hasAi = useHasAi()
@@ -116,6 +119,7 @@ export default function AnswerSuggestions({
   const statusVisible =
     state.status === 'error' ||
     (state.status === 'done' && (suggestions.length === 0 || state.result.ai === 'failed'))
+  const label = hasAi ? 'Remplir avec l’IA' : 'Suggérer la réponse'
   const Icon = state.status === 'loading' ? Loader2 : hasAi ? WandSparkles : Search
 
   return (
@@ -124,8 +128,15 @@ export default function AnswerSuggestions({
         <button
           type="button"
           className={`${ds.btn} ${ds.btnSecondary} ${hasAi ? editor.white : ''}`}
-          onClick={() => canSuggest && void runSuggest()}
+          onClick={() => {
+            onAuto?.(!auto)
+            if (canSuggest && !(onAuto && auto)) void runSuggest()
+          }}
           disabled={!canSuggest}
+          aria-pressed={onAuto ? auto : undefined}
+          // Dans la fiche, la place manque : un mot, le reste au survol
+          aria-label={onAuto ? label : undefined}
+          title={onAuto ? label : undefined}
           aria-busy={state.status === 'loading'}
         >
           <Icon
@@ -133,11 +144,7 @@ export default function AnswerSuggestions({
             aria-hidden="true"
             className={state.status === 'loading' ? editor.spinner : undefined}
           />
-          {state.status === 'loading'
-            ? 'Recherche…'
-            : hasAi
-              ? 'Remplir avec l’IA'
-              : 'Suggérer la réponse'}
+          {state.status === 'loading' ? 'Recherche…' : onAuto ? label.split(' ')[0] : label}
         </button>
         {children}
       </div>

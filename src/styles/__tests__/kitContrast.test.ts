@@ -53,7 +53,6 @@ describe('styles IozyTest - contrastes du kit', () => {
     const files: Array<[string, string]> = [
       ['components/common/ConfirmDialog.module.scss', '.iconDanger'],
       ['pages/EditorPage/CategoryManager.module.scss', '.youtubeErrorMessage'],
-      ['pages/LibraryPage/EditSheet.module.scss', '.youtubeErrorMessage'],
     ]
     for (const [file, selector] of files) {
       const css = read(file)

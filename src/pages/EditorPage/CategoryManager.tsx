@@ -14,36 +14,34 @@ import {
   createCategory,
   updateCategory,
   deleteCategory,
+  type ThemeExtracts,
 } from '@/services/categoryService'
-import { QuestionService } from '@/services/questionService'
 import BackLink from '@/components/common/BackLink'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import ThemeIcon from '@/components/common/ThemeIcon'
-import { universesOf } from '@/lib/game/universes'
+import { groupOf, UNIVERSES, universesOf } from '@/lib/game/universes'
 import type { CategoryInfo } from '@/types'
 import { DEFAULT_CATEGORIES } from '@/types'
 import { categorySchema, type CategoryFormData } from '@/schemas/categorySchema'
 
 const sameName = (c: CategoryInfo, name: string) => c.name.toLowerCase() === name.toLowerCase()
 
-/** Un thème de base ne se supprime pas : le serveur le refuse */
 const isDefault = (id: string) => DEFAULT_CATEGORIES.some((c) => c.id === id)
+
+const EMPTY: CategoryFormData = { name: '', group: '' }
+
+/** Où ranger un thème : les univers du jeu, ou à part */
+const GROUPS = [...UNIVERSES.map(({ id, name }) => ({ id, name })), { id: '', name: 'À part' }]
 
 export default function CategoryManager() {
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [showAddForm, setShowAddForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
-  const [confirmDialog, setConfirmDialog] = useState<{
-    isOpen: boolean
-    title?: string
-    message: string
-    onConfirm: () => void
-  }>({
-    isOpen: false,
-    message: '',
-    onConfirm: () => {},
-  })
+  /** Le thème à supprimer a des extraits : ils partent avec lui, à confirmer */
+  const [confirming, setConfirming] = useState<({ category: CategoryInfo } & ThemeExtracts) | null>(
+    null
+  )
 
   // React Hook Form
   const {
@@ -55,12 +53,11 @@ export default function CategoryManager() {
     reset,
   } = useForm<CategoryFormData>({
     resolver: zodResolver(categorySchema),
-    defaultValues: {
-      name: '',
-    },
+    defaultValues: EMPTY,
   })
 
   const watchedName = watch('name')
+  const watchedGroup = watch('group')
 
   /**
    * Génère un ID à partir d'un nom de catégorie
@@ -99,11 +96,13 @@ export default function CategoryManager() {
   }
 
   const onSubmit = async (data: CategoryFormData) => {
-    const generatedId = generateIdFromName(data.name)
-    if (!generatedId) {
+    const plainId = generateIdFromName(data.name)
+    if (!plainId) {
       toast.error('Le nom du thème ne peut pas être vide')
       return
     }
+    // Le jeu lit le genre d'un thème dans son identifiant : « musique-rap » a des artistes
+    const generatedId = data.group && !isDefault(plainId) ? `${data.group}-${plainId}` : plainId
 
     // Vérifier l'unicité
     // Le nom aussi : un thème renommé garde l'identifiant de son ancien nom
@@ -117,9 +116,10 @@ export default function CategoryManager() {
       await createCategory({
         id: generatedId,
         name: data.name,
+        group: data.group,
       })
       await loadCategoriesList()
-      reset({ name: '' })
+      reset(EMPTY)
       setShowAddForm(false)
       toast.success('Thème créé')
     } catch (error) {
@@ -140,10 +140,10 @@ export default function CategoryManager() {
         toast.error(`« ${data.name} » existe déjà. Choisis un autre nom.`)
         return
       }
-      await updateCategory(editingId, { name: data.name })
+      await updateCategory(editingId, { name: data.name, group: data.group })
 
       await loadCategoriesList()
-      reset({ name: '' })
+      reset(EMPTY)
       setEditingId(null)
       toast.success('Thème modifié')
     } catch (error) {
@@ -152,41 +152,12 @@ export default function CategoryManager() {
     }
   }
 
-  const handleDelete = async (categoryId: string) => {
+  const handleDelete = async (category: CategoryInfo, withQuestions = false) => {
     try {
-      const allQuestions = await QuestionService.getAllQuestions()
-      const questionsInCategory = allQuestions.filter((q) => {
-        const questionCategories = Array.isArray(q.category) ? q.category : [q.category]
-        return questionCategories.includes(categoryId)
-      })
-
-      const handleConfirm = async () => {
-        try {
-          await deleteCategory(categoryId)
-          await loadCategoriesList()
-          toast.success('Thème supprimé')
-        } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
-          toast.error(`Erreur lors de la suppression: ${errorMessage}`)
-        } finally {
-          setConfirmDialog({ isOpen: false, message: '', onConfirm: () => {} })
-        }
-      }
-
-      const name = categories.find((c) => c.id === categoryId)?.name ?? categoryId
-      const n = questionsInCategory.length
-      // Ce que deviennent ses extraits, plutôt que « irréversible » (UX-14)
-      const message =
-        n > 0
-          ? `Il contient ${n} extrait${n > 1 ? 's, qui restent' : ', qui reste'} dans la banque.`
-          : 'Il ne contient aucun extrait.'
-
-      setConfirmDialog({
-        isOpen: true,
-        title: `Supprimer le thème « ${name} » ?`,
-        message,
-        onConfirm: handleConfirm,
-      })
+      const extracts = await deleteCategory(category.id, withQuestions)
+      if (extracts) return setConfirming({ category, ...extracts })
+      await loadCategoriesList()
+      toast.success('Thème supprimé')
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
       toast.error(`Erreur lors de la suppression: ${errorMessage}`)
@@ -196,14 +167,18 @@ export default function CategoryManager() {
   const handleEdit = (category: CategoryInfo) => {
     setEditingId(category.id)
     setShowAddForm(false)
-    reset({
-      name: category.name,
-    })
+    reset({ name: category.name, group: groupOf(category.id, categories) })
+  }
+
+  const handleAdd = (group: string) => {
+    setEditingId(null)
+    reset({ name: '', group })
+    setShowAddForm(true)
   }
 
   const returnFocus = useReturnFocus()
   const cancelEdit = () => {
-    reset({ name: '' })
+    reset(EMPTY)
     setEditingId(null)
     setShowAddForm(false)
   }
@@ -234,16 +209,21 @@ export default function CategoryManager() {
 
   return (
     <>
-      <ConfirmDialog
-        isOpen={confirmDialog.isOpen}
-        title={confirmDialog.title}
-        message={confirmDialog.message}
-        confirmText="Supprimer"
-        cancelText="Garder"
-        onConfirm={confirmDialog.onConfirm}
-        onCancel={() => setConfirmDialog({ isOpen: false, message: '', onConfirm: () => {} })}
-        variant="danger"
-      />
+      {confirming && (
+        <ConfirmDialog
+          isOpen
+          title={`Supprimer « ${confirming.category.name} » et ses extraits ?`}
+          message={describeLoss(confirming)}
+          confirmText="Supprimer"
+          cancelText="Garder"
+          onConfirm={() => {
+            setConfirming(null)
+            void handleDelete(confirming.category, true)
+          }}
+          onCancel={() => setConfirming(null)}
+          variant="danger"
+        />
+      )}
       <div className={browse.screen}>
         <BackLink to="/bibliotheque" label="Bibliothèque" />
         <header className={browse.head}>
@@ -251,10 +231,7 @@ export default function CategoryManager() {
           <button
             type="button"
             className={`${ds.btn} ${ds.btnPrimary}`}
-            onClick={() => {
-              cancelEdit()
-              setShowAddForm(true)
-            }}
+            onClick={() => handleAdd('')}
           >
             <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
             Ajouter un thème
@@ -318,6 +295,24 @@ export default function CategoryManager() {
                       </label>
                     </div>
 
+                    <div
+                      className={`${editor.chips} ${styles.groups}`}
+                      role="group"
+                      aria-label="Groupe"
+                    >
+                      {GROUPS.map(({ id, name }) => (
+                        <button
+                          key={id}
+                          type="button"
+                          className={editor.chip}
+                          aria-pressed={watchedGroup === id}
+                          onClick={() => setValue('group', id)}
+                        >
+                          {name}
+                        </button>
+                      ))}
+                    </div>
+
                     <div className={styles.formActions}>
                       <button
                         type="submit"
@@ -351,14 +346,23 @@ export default function CategoryManager() {
         <div className={styles.universes}>
           {universes.map(({ id, name, Icon, tone, categories: ids }) => (
             <section key={id} className={browse.panel} aria-labelledby={`univers-${id}`}>
-              <h2
-                id={`univers-${id}`}
-                className={`${browse.subtitle} ${styles.universeName}`}
-                style={{ '--tone': tone } as CSSProperties}
-              >
+              <header className={styles.universeHead} style={{ '--tone': tone } as CSSProperties}>
                 <Icon size={22} aria-hidden="true" />
-                {name}
-              </h2>
+                <h2 id={`univers-${id}`} className={browse.subtitle}>
+                  {name}
+                </h2>
+                {UNIVERSES.some((u) => u.id === id) && (
+                  <button
+                    type="button"
+                    className={editor.iconButton}
+                    onClick={() => handleAdd(id)}
+                    title="Ajouter un thème"
+                    aria-label={`Ajouter un thème dans « ${name} »`}
+                  >
+                    <Plus size={20} aria-hidden="true" />
+                  </button>
+                )}
+              </header>
               <ul className={styles.themes}>
                 {ids.map((themeId) => {
                   const category = categories.find((c) => c.id === themeId)!
@@ -375,17 +379,15 @@ export default function CategoryManager() {
                       >
                         <Pencil size={18} aria-hidden="true" />
                       </button>
-                      {!isDefault(themeId) && (
-                        <button
-                          type="button"
-                          className={`${editor.iconButton} ${styles.remove}`}
-                          onClick={() => handleDelete(themeId)}
-                          title="Supprimer"
-                          aria-label={`Supprimer « ${category.name} »`}
-                        >
-                          <Trash2 size={18} aria-hidden="true" />
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        className={`${editor.iconButton} ${styles.remove}`}
+                        onClick={() => void handleDelete(category)}
+                        title="Supprimer"
+                        aria-label={`Supprimer « ${category.name} »`}
+                      >
+                        <Trash2 size={18} aria-hidden="true" />
+                      </button>
                     </li>
                   )
                 })}
@@ -396,4 +398,15 @@ export default function CategoryManager() {
       </div>
     </>
   )
+}
+
+/** Ce qui part avec le thème, et ce qui reste */
+function describeLoss({ count, shared }: ThemeExtracts): string {
+  const some = (n: number) => `${n} extrait${n > 1 ? 's' : ''}`
+  return [
+    count > 0 && `${some(count)} supprimé${count > 1 ? 's' : ''} avec lui.`,
+    shared > 0 && `${some(shared)} gardé${shared > 1 ? 's' : ''} dans un autre thème.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
 }

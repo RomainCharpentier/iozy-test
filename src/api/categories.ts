@@ -20,8 +20,10 @@ export const categoriesApi = {
     })
   },
 
-  delete: async (categoryId: string): Promise<void> => {
-    return apiRequest<void>(`/api/categories/${encodeURIComponent(categoryId)}`, {
+  /** Refusé (409, `{ count, shared }`) s'il a des extraits, sauf `withQuestions` */
+  delete: async (categoryId: string, withQuestions: boolean): Promise<void> => {
+    const query = withQuestions ? '?questions=delete' : ''
+    return apiRequest<void>(`/api/categories/${encodeURIComponent(categoryId)}${query}`, {
       method: 'DELETE',
     })
   },

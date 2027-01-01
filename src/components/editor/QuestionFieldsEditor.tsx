@@ -19,6 +19,7 @@ interface QuestionFieldsEditorProps {
   fields: Record<string, string>
   onChange: (fields: Record<string, string>) => void
   known?: KnownFieldValues
+  marks?: Record<string, string>
 }
 
 /** Les champs d'une question selon son genre, puis le type de morceau (animés). */
@@ -28,6 +29,7 @@ export default function QuestionFieldsEditor({
   fields,
   onChange,
   known = {},
+  marks = {},
 }: QuestionFieldsEditorProps) {
   const id = useId()
   if (defs.length === 0) return null
@@ -37,7 +39,12 @@ export default function QuestionFieldsEditor({
       {defs.map((def) => {
         const Input = def.key === 'artist' ? ArtistInput : FieldInput
         return (
-          <div className={`${editor.field} ${styles.row}`} data-key={def.key} key={def.key}>
+          <div
+            className={`${editor.field} ${styles.row}`}
+            data-key={def.key}
+            data-mark={marks[def.key]}
+            key={def.key}
+          >
             <label htmlFor={`${id}-${def.key}`} className={editor.label}>
               {def.label}
             </label>

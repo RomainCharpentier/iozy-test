@@ -26,6 +26,21 @@ describe('univers', () => {
     ])
   })
 
+  it('un thème va dans le groupe choisi, ou à part, même s’il porte le nom d’un univers', () => {
+    const moved = [
+      { id: 'chansons', name: 'Chansons' },
+      { id: 'rap', name: 'Rap', group: 'musique' },
+      { id: 'jeux', name: 'Jeux', group: '' },
+      { id: 'jeux-retro', name: 'Rétro', group: 'jeux' },
+    ]
+    const universes = universesOf(['rap', 'jeux', 'jeux-retro', 'chansons'], moved)
+    expect(universes.map((u) => [u.id, u.categories])).toEqual([
+      ['musique', ['chansons', 'rap']],
+      ['jeux', ['jeux-retro']],
+      ['theme-jeux', ['jeux']],
+    ])
+  })
+
   it('dit les thèmes en peu de mots', () => {
     expect(describeThemes(all, all, infos)).toBe('Tous les thèmes')
     expect(describeThemes(['series', 'films'], all, infos)).toBe('Films et séries')

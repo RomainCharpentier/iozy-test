@@ -26,17 +26,14 @@ import LostScene from '@/components/common/LostScene'
 import ds from '@/styles/shared/DesignSystem.module.scss'
 // Pas à la demande : c'est l'entrée du site, un aller-retour de moins avant de la voir
 import HomePage from '@/pages/HomePage/HomePage'
+import type { LibraryState } from '@/pages/LibraryPage/LibraryPage'
 
 const InvitePage = lazyPage(() => import('@/pages/InvitePage/InvitePage'))
 const SalonPage = lazyPage(() => import('@/pages/SalonPage/SalonPage'))
-const ThemesPage = lazyPage(() => import('@/pages/EditorPage/ThemesPage'))
-const VideoImportPage = lazyPage(() => import('@/pages/EditorPage/VideoImportPage'))
 const SettingsPage = lazyPage(() => import('@/pages/SettingsPage/SettingsPage'))
 const ScreenPage = lazyPage(() => import('@/pages/ScreenPage/ScreenPage'))
 const ProfilePage = lazyPage(() => import('@/pages/ProfilePage/ProfilePage'))
 const LibraryPage = lazyPage(() => import('@/pages/LibraryPage/LibraryPage'))
-const ProposePage = lazyPage(() => import('@/pages/LibraryPage/ProposePage'))
-const ProposalsPage = lazyPage(() => import('@/pages/EditorPage/ProposalsPage'))
 const FriendsPage = lazyPage(() => import('@/pages/FriendsPage/FriendsPage'))
 const EveningsPage = lazyPage(() => import('@/pages/EveningsPage/EveningsPage'))
 const EveningPage = lazyPage(() => import('@/pages/EveningsPage/EveningPage'))
@@ -61,9 +58,9 @@ function LegacyGameRedirect() {
   return <Navigate to={resume ? `/salon/${resume.roomCode}` : '/'} replace />
 }
 
-function LegacyEditorImportRedirect() {
-  const { search } = useLocation()
-  return <Navigate to={`/editeur/importer${search}`} replace />
+/** Les pages de l'éditeur et « Proposer » sont dans la Bibliothèque (2027-01-01) */
+function LibraryRedirect(state: LibraryState) {
+  return <Navigate to="/bibliotheque" state={state} replace />
 }
 
 /** Une adresse inconnue le dit (UX-23), au lieu de renvoyer à l'accueil sans un mot. */
@@ -120,9 +117,6 @@ function Pages() {
           <Route path="/" element={<HomePage />} />
           <Route path="/rejoindre/:code" element={<InvitePage />} />
           <Route path="/salon/:code" element={<SalonPage />} />
-          <Route path="/editeur/themes" element={<ThemesPage />} />
-          <Route path="/editeur/importer" element={<VideoImportPage />} />
-          <Route path="/editeur/propositions" element={<ProposalsPage />} />
           <Route path="/utilisateurs" element={<UsersPage />} />
           <Route path="/atelier-avatars" element={<AvatarLabPage />} />
           <Route path="/atelier-skins" element={<SkinWorkshopPage />} />
@@ -130,7 +124,6 @@ function Pages() {
           <Route path="/ecran" element={<ScreenPage />} />
           <Route path="/profil" element={<ProfilePage />} />
           <Route path="/bibliotheque" element={<LibraryPage />} />
-          <Route path="/bibliotheque/proposer" element={<ProposePage />} />
           <Route path="/amis" element={<FriendsPage />} />
           <Route path="/soirees" element={<EveningsPage />} />
           <Route path="/soirees/:id" element={<EveningPage />} />
@@ -140,12 +133,15 @@ function Pages() {
           <Route path="/room/create" element={<Navigate to="/" replace />} />
           <Route path="/room/join" element={<LegacyJoinRedirect />} />
           <Route path="/game" element={<LegacyGameRedirect />} />
-          <Route path="/editeur" element={<Navigate to="/bibliotheque" replace />} />
+          <Route path="/bibliotheque/proposer" element={<LibraryRedirect propose />} />
+          <Route path="/editeur/importer" element={<LibraryRedirect list="imports" />} />
+          <Route path="/editeur/propositions" element={<LibraryRedirect list="proposals" />} />
+          <Route path="/editeur/*" element={<LibraryRedirect />} />
           <Route path="/editor" element={<Navigate to="/bibliotheque" replace />} />
-          <Route path="/packs/importer" element={<LegacyEditorImportRedirect />} />
+          <Route path="/packs/importer" element={<LibraryRedirect list="imports" />} />
           <Route path="/packs/joueurs" element={<Navigate to="/utilisateurs" replace />} />
           <Route path="/packs/*" element={<Navigate to="/bibliotheque" replace />} />
-          <Route path="/editor/import-video" element={<LegacyEditorImportRedirect />} />
+          <Route path="/editor/import-video" element={<LibraryRedirect list="imports" />} />
           <Route path="/settings" element={<Navigate to="/reglages" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

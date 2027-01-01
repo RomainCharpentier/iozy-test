@@ -48,11 +48,11 @@ export async function getBankSummary(req, res) {
   }
 }
 
-/** GET /api/library - les sons du jeu par œuvre ; les liens morts n'y sont pas */
+/** GET /api/library - les sons du jeu ; les liens morts n'y sont pas */
 export async function getLibrary(req, res) {
   try {
     const [data, dead] = await Promise.all([loadQuestions({ recent: true }), loadDeadKeys()]);
-    res.json(once(data, `œuvres|${[...dead].join('|')}`, () => libraryOf(data, dead)));
+    res.json(once(data, `sons|${[...dead].join('|')}`, () => libraryOf(data, dead)));
   } catch (error) {
     console.error('Erreur lors de la lecture de la bibliothèque:', error);
     res.status(500).json({ error: 'Banque de questions illisible' });

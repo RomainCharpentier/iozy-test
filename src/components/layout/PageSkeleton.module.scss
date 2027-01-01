@@ -23,13 +23,9 @@
   }
 }
 
-.tiles {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  align-content: start;
-
-  > div {
-    aspect-ratio: 16 / 9;
-    border-radius: 1rem;
+.library {
+  @media (min-width: #{bp.$bp-lg}) {
+    grid-template-columns: 16.2rem minmax(0, 1fr);
   }
 }
 

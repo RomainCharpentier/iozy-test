@@ -16,6 +16,7 @@ import {
   stylesOf,
   type ExtractDraft,
 } from '@/components/editor/extractDraft'
+import { themeNameOf } from '@/lib/game/subThemes'
 import { artistNames } from '@/lib/questionFields'
 import { extractGain } from '@/hooks/useMediaVolume'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
@@ -23,6 +24,11 @@ import { canMeasureLoudness, measureLoudness } from '@/lib/media/measureLoudness
 import { parseTimecode } from '@/utils/timecode'
 import { extractYouTubeId } from '@/utils/youtube'
 import type { CategoryInfo, Question } from '@/types'
+
+export type FieldMark = 'gap' | 'new'
+
+/** Les champs qu'on remplit toujours ; les autres (studio, créateur…) attendent dans `more` */
+const MAIN_FIELDS = ['song', 'artist', 'year']
 
 interface ExtractFormProps {
   draft: ExtractDraft
@@ -32,8 +38,12 @@ interface ExtractFormProps {
   categories: CategoryInfo[]
   /** La banque : ses valeurs connues et ses styles sont proposés */
   bank: Question[]
-  /** Dans une colonne étroite (import) : le thème s'y choisit ailleurs */
+  /** Le thème se choisit ailleurs */
   narrow?: boolean
+  /** Volume, image fixe, vidéo et champs rares */
+  more?: boolean
+  /** Par champ : ce qui manque, et ce qui est suggéré sans être enregistré */
+  marks?: Record<string, FieldMark>
   /** Ce qui ne va pas avec le lien de la vidéo */
   videoError?: string | null
 }
@@ -118,7 +128,7 @@ const decibels = (value: number) =>
 
 const asOptions = (values: string[]) => values.map((value) => ({ value, label: value }))
 
-/** Les champs d'un extrait : la même fiche dans l'éditeur et à l'import. */
+/** Les champs d'un extrait : la même fiche pour un son de la banque, proposé ou importé. */
 export default function ExtractForm({
   draft,
   onChange,
@@ -126,14 +136,18 @@ export default function ExtractForm({
   categories,
   bank,
   narrow = false,
+  more = false,
+  marks = {},
   videoError,
 }: ExtractFormProps) {
   const id = useId()
   const kind = kindOf(draft.categories, categories)
-  const defs = fieldDefsFor(draft.categories, kind)
+  const allDefs = fieldDefsFor(draft.categories, kind)
+  const defs = allDefs.filter((def) => more || MAIN_FIELDS.includes(def.key))
   const epoch = epochOf(draft.tags)
   // L'année donne l'époque : la choisir ne sert que sans année
-  const dated = defs.some((def) => def.key === 'year') && !!epochOfYear(draft.fields.year?.trim())
+  const dated =
+    allDefs.some((def) => def.key === 'year') && !!epochOfYear(draft.fields.year?.trim())
   const chosenStyles = stylesOf(draft.tags)
   const known = useMemo(() => knownValuesOf(bank), [bank])
   const themeKey = draft.categories.join('|')
@@ -177,10 +191,13 @@ export default function ExtractForm({
 
   const styleOptions = [...new Set([...bankStyles, ...chosenStyles])]
 
+  // Le lien se montre de lui-même quand il ne va pas
+  const showVideo = draft.mediaUrl !== undefined && (more || !!marks.video || !!videoError)
+
   return (
-    <div className={`${styles.form} ${narrow ? styles.formNarrow : ''}`}>
-      {draft.mediaUrl !== undefined && (
-        <div className={styles.field}>
+    <div className={styles.form}>
+      {showVideo && (
+        <div className={styles.field} data-key="video" data-mark={marks.video}>
           <label htmlFor={`${id}-video`} className={styles.label}>
             Vidéo
           </label>
@@ -202,57 +219,82 @@ export default function ExtractForm({
           )}
         </div>
       )}
-      <div className={styles.pair}>
-        <div className={styles.field}>
-          <label htmlFor={`${id}-answer`} className={styles.label}>
-            Réponse
-          </label>
-          <input
-            id={`${id}-answer`}
-            type="text"
-            className={styles.input}
-            value={draft.answer}
-            autoComplete="off"
-            onChange={(e) => onChange({ answer: e.target.value })}
-          />
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${id}-aliases`} className={styles.label}>
-            Aussi accepté
-          </label>
-          <AliasInput
-            id={`${id}-aliases`}
-            aliases={draft.aliases}
-            answer={draft.answer}
-            onChange={(aliases) => onChange({ aliases })}
-          />
-        </div>
+      <div className={styles.field} data-key="answer" data-mark={marks.answer}>
+        <label htmlFor={`${id}-answer`} className={styles.label}>
+          Réponse
+        </label>
+        <input
+          id={`${id}-answer`}
+          type="text"
+          className={styles.input}
+          value={draft.answer}
+          autoComplete="off"
+          onChange={(e) => onChange({ answer: e.target.value })}
+        />
       </div>
+      <div className={styles.field} data-key="aliases" data-mark={marks.aliases}>
+        <label htmlFor={`${id}-aliases`} className={styles.label}>
+          Aussi accepté
+        </label>
+        <AliasInput
+          id={`${id}-aliases`}
+          aliases={draft.aliases}
+          answer={draft.answer}
+          onChange={(aliases) => onChange({ aliases })}
+        />
+      </div>
+
+      {!narrow && (
+        <div className={styles.field} data-key="theme" data-mark={marks.theme}>
+          <label htmlFor={`${id}-theme`} className={styles.label}>
+            Thème
+          </label>
+          <select
+            id={`${id}-theme`}
+            className={styles.input}
+            value={draft.categories.length === 1 ? draft.categories[0] : ''}
+            onChange={(e) => onChange({ categories: [e.target.value] })}
+          >
+            {draft.categories.length !== 1 && (
+              <option value="" disabled>
+                {draft.categories.map((one) => themeNameOf(one, categories)).join(', ')}
+              </option>
+            )}
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <QuestionFieldsEditor
         kind={kind}
         defs={defs}
         fields={draft.fields}
         known={known}
+        marks={marks}
         onChange={(fields) => onChange({ fields })}
       />
 
-      {!narrow && (
-        <ThemeChips
-          categories={categories}
-          selected={draft.categories}
-          onChange={(ids) => onChange({ categories: ids })}
-        />
-      )}
       {!dated && (
-        <Chips
-          label="Époque"
-          options={asOptions(EPOCHS)}
-          selected={epoch ? [epoch] : []}
-          onToggle={(tag) =>
-            onChange({ tags: tag === epoch ? chosenStyles : [tag, ...chosenStyles] })
-          }
-        />
+        <div className={styles.field} data-key="epoch" data-mark={marks.epoch}>
+          <label htmlFor={`${id}-epoch`} className={styles.label}>
+            Époque
+          </label>
+          <select
+            id={`${id}-epoch`}
+            className={styles.input}
+            value={epoch ?? ''}
+            onChange={(e) => onChange({ tags: [e.target.value, ...chosenStyles].filter(Boolean) })}
+          >
+            <option value="" />
+            {EPOCHS.map((one) => (
+              <option key={one}>{one}</option>
+            ))}
+          </select>
+        </div>
       )}
       {styleOptions.length > 0 && (
         <Chips
@@ -268,73 +310,75 @@ export default function ExtractForm({
           }
         />
       )}
-
-      <div className={styles.hintRow}>
-        <div className={styles.field}>
-          <label htmlFor={`${id}-hint`} className={styles.label}>
-            Indice
-          </label>
-          <input
-            id={`${id}-hint`}
-            type="text"
-            className={styles.input}
-            value={draft.hint}
-            autoComplete="off"
-            onChange={(e) => onChange({ hint: e.target.value })}
-          />
-        </div>
-        <div className={styles.field}>
-          <label htmlFor={`${id}-volume`} className={styles.label}>
-            Volume
-          </label>
-          <div className={styles.volume}>
-            <input
-              id={`${id}-volume`}
-              type="range"
-              min={5}
-              max={100}
-              value={volume}
-              aria-valuetext={`${volume} %`}
-              onChange={(e) => onChange({ volume: Number(e.target.value) })}
-            />
-            <output htmlFor={`${id}-volume`}>{volume} %</output>
-            {videoId && (
-              <small title="Niveau mesuré">
-                {draft.loudness === undefined ? 'non mesuré' : decibels(draft.loudness)}
-              </small>
-            )}
-            <button
-              type="button"
-              className={styles.iconButton}
-              disabled={
-                measuring ||
-                (draft.volume === undefined && (draft.loudness !== undefined || !measurable))
-              }
-              onClick={() => void detectVolume()}
-              title={draft.loudness === undefined ? 'Mesurer le volume' : 'Volume détecté'}
-              aria-label={
-                draft.loudness === undefined ? 'Mesurer le volume' : 'Revenir au volume détecté'
-              }
-            >
-              <RotateCcw
-                size={18}
-                aria-hidden="true"
-                className={measuring ? styles.spinner : undefined}
-              />
-            </button>
-          </div>
-        </div>
-        <label className={styles.switchLabel}>
-          <input
-            type="checkbox"
-            role="switch"
-            className={styles.switch}
-            checked={draft.still}
-            onChange={(e) => onChange({ still: e.target.checked })}
-          />
-          Image fixe
+      <div className={styles.field} data-key="hint" data-mark={marks.hint}>
+        <label htmlFor={`${id}-hint`} className={styles.label}>
+          Indice
         </label>
+        <input
+          id={`${id}-hint`}
+          type="text"
+          className={styles.input}
+          value={draft.hint}
+          autoComplete="off"
+          onChange={(e) => onChange({ hint: e.target.value })}
+        />
       </div>
+
+      {more && (
+        <>
+          <div className={styles.field}>
+            <label htmlFor={`${id}-volume`} className={styles.label}>
+              Volume
+            </label>
+            <div className={styles.volume}>
+              <input
+                id={`${id}-volume`}
+                type="range"
+                min={5}
+                max={100}
+                value={volume}
+                aria-valuetext={`${volume} %`}
+                onChange={(e) => onChange({ volume: Number(e.target.value) })}
+              />
+              <output htmlFor={`${id}-volume`}>{volume} %</output>
+              {videoId && (
+                <small title="Niveau mesuré">
+                  {draft.loudness === undefined ? 'non mesuré' : decibels(draft.loudness)}
+                </small>
+              )}
+              <button
+                type="button"
+                className={styles.iconButton}
+                disabled={
+                  measuring ||
+                  (draft.volume === undefined && (draft.loudness !== undefined || !measurable))
+                }
+                onClick={() => void detectVolume()}
+                title={draft.loudness === undefined ? 'Mesurer le volume' : 'Volume détecté'}
+                aria-label={
+                  draft.loudness === undefined ? 'Mesurer le volume' : 'Revenir au volume détecté'
+                }
+              >
+                <RotateCcw
+                  size={18}
+                  aria-hidden="true"
+                  className={measuring ? styles.spinner : undefined}
+                />
+              </button>
+            </div>
+          </div>
+          <label className={styles.switchLabel}>
+            <input
+              type="checkbox"
+              role="switch"
+              className={styles.switch}
+              checked={draft.still}
+              onChange={(e) => onChange({ still: e.target.checked })}
+            />
+            Image fixe
+          </label>
+        </>
+      )}
     </div>
   )
 }

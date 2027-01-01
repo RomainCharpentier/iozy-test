@@ -69,7 +69,7 @@ describe('Sons proposés', () => {
     const guest = client(base)
     const library = await guest('GET', '/library')
     assert.strictEqual(library.status, 200)
-    assert.deepStrictEqual(library.body.map(w => [w.title, w.sounds[0].video]), [['Skyfall', 'skyfall0000']])
+    assert.deepStrictEqual(library.body.map(s => [s.title, s.video]), [['Skyfall', 'skyfall0000']])
     assert.ok(!('hint' in library.body[0]))
     assert.strictEqual((await guest('POST', '/proposals/mine', film(1))).status, 401)
     assert.strictEqual((await guest('GET', '/proposals/mine')).status, 401)

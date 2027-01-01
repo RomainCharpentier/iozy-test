@@ -218,13 +218,30 @@
   gap: var(--page-gap);
 }
 
-.universeName {
+.universeHead {
+  display: flex;
+  align-items: center;
   gap: 0.6rem;
 
-  svg {
+  > svg {
     flex: none;
     color: var(--tone);
   }
+
+  // Aligné sur les corbeilles, sans épaissir le titre
+  button {
+    margin: -0.5rem 0 -0.5rem auto;
+    color: var(--iozy-text-dim);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--iozy-text);
+    }
+  }
+}
+
+.groups {
+  margin-top: -0.75rem;
 }
 
 .themes {

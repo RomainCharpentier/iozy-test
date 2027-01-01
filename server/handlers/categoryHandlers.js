@@ -2,7 +2,12 @@
  * Gestionnaires d'API REST pour les catégories
  */
 
-import { loadCategories, addCategory, updateCategory, deleteCategory } from '../infrastructure/categoryRepository.js';
+import { loadCategories, addCategory, updateCategory, deleteCategory, THEME_GROUPS } from '../infrastructure/categoryRepository.js';
+import { loadQuestions, takeCategory } from '../infrastructure/questionRepository.js';
+import { questionKey } from '../domain/bank.js';
+import { addManyToTrash } from '../infrastructure/trashRepository.js';
+
+const isValidGroup = group => group === undefined || THEME_GROUPS.includes(group);
 
 /**
  * GET /api/categories - Récupère toutes les catégories
@@ -22,7 +27,7 @@ export async function getAllCategories(req, res) {
  */
 export async function createCategory(req, res) {
   try {
-    const { id, name } = req.body;
+    const { id, name, group } = req.body;
     
     // Validation
     if (!id || !name) {
@@ -34,7 +39,9 @@ export async function createCategory(req, res) {
       return res.status(400).json({ error: 'L\'ID doit contenir uniquement des lettres minuscules, chiffres et tirets' });
     }
     
-    const category = await addCategory({ id, name });
+    if (!isValidGroup(group)) return res.status(400).json({ error: 'Groupe inconnu' });
+
+    const category = await addCategory({ id, name, group });
     res.status(201).json(category);
   } catch (error) {
     console.error('Erreur lors de la création de la catégorie:', error);
@@ -49,6 +56,7 @@ export async function updateCategoryHandler(req, res) {
   try {
     const { id } = req.params;
     const updates = req.body;
+    if (!isValidGroup(updates?.group)) return res.status(400).json({ error: 'Groupe inconnu' });
     
     const category = await updateCategory(id, updates);
     res.json(category);
@@ -59,11 +67,27 @@ export async function updateCategoryHandler(req, res) {
 }
 
 /**
- * DELETE /api/categories/:id - Supprime une catégorie
+ * DELETE /api/categories/:id - Supprime une catégorie.
+ * S'il lui reste des extraits : 409 avec leur nombre, à confirmer par `?questions=delete`, qui
+ * les met à la corbeille. Un extrait aussi rangé dans un autre thème y reste (`shared`).
  */
 export async function removeCategory(req, res) {
   try {
     const { id } = req.params;
+    if (!(await loadCategories()).some(c => c.id === id)) {
+      return res.status(404).json({ error: 'Ce thème n’existe plus.' });
+    }
+    if (req.query.questions !== 'delete') {
+      const bank = await loadQuestions();
+      const inside = bank[id] ?? [];
+      if (inside.length > 0) {
+        const elsewhere = new Set(Object.entries(bank).flatMap(([theme, list]) => (theme === id ? [] : list.map(questionKey))));
+        const shared = inside.filter(question => elsewhere.has(questionKey(question))).length;
+        return res.status(409).json({ error: 'Ce thème contient des extraits.', count: inside.length - shared, shared });
+      }
+    } else {
+      await takeCategory(id, addManyToTrash);
+    }
     await deleteCategory(id);
     res.json({ success: true });
   } catch (error) {
@@ -71,20 +95,3 @@ export async function removeCategory(req, res) {
     res.status(500).json({ error: error.message || 'Erreur serveur lors de la suppression de la catégorie' });
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

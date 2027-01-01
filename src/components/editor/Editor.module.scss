@@ -84,12 +84,6 @@ html .white {
   gap: 0.9rem;
 }
 
-.pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0.9rem 1rem;
-}
-
 .fieldError {
   color: var(--error-text);
 }
@@ -263,13 +257,6 @@ html .input {
   }
 }
 
-.hintRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 1rem;
-  align-items: end;
-}
-
 .volume {
   display: flex;
   align-items: center;
@@ -360,21 +347,6 @@ html .switch {
   }
 }
 
-/* Colonne étroite de l'import */
-.formNarrow {
-  gap: 0.75rem;
-
-  .pair,
-  .hintRow {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .input,
-  .aliases {
-    min-height: 2.75rem;
-  }
-}
-
 /* ---- Vignette ---- */
 .preview {
   position: relative;
@@ -421,11 +393,6 @@ html .switch {
 @media (max-width: 767px) {
   .panel {
     padding: 1.1rem;
-  }
-
-  .pair,
-  .hintRow {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .chip {

@@ -1,10 +1,11 @@
 import {
+  blanksOf,
   draftError,
   draftOf,
   emptyDraft,
   epochOfYear,
   fillEmpty,
-  isIncomplete,
+  gapsOf,
   pickSuggestion,
   questionOf,
   rangeLabel,
@@ -35,15 +36,26 @@ const q = (patch: Partial<Question>): Question => ({
 })
 
 describe('extractDraft', () => {
-  it('à compléter : indice, époque, et artiste ou morceau selon le thème', () => {
-    expect(isIncomplete(q({}), INFOS)).toBe(false)
-    expect(isIncomplete(q({ hint: ' ' }), INFOS)).toBe(true)
-    expect(isIncomplete(q({ tags: ['Rock'] }), INFOS)).toBe(true)
-    expect(isIncomplete(q({ category: 'chansons' }), INFOS)).toBe(true)
-    expect(isIncomplete(q({ category: 'chansons', fields: { artist: 'A' } }), INFOS)).toBe(false)
-    expect(isIncomplete(q({ category: 'disney' }), INFOS)).toBe(true)
-    const opening = { category: 'animes-openings', fields: { song: 'S' } }
-    expect(isIncomplete(q(opening), INFOS)).toBe(true)
+  it('à compléter : indice, année ou époque, artiste et morceau selon le thème', () => {
+    const gaps = (patch: Partial<Question>) => gapsOf(q(patch), INFOS)
+    const year = { year: '1994' }
+    expect(gaps({ fields: year })).toEqual([])
+    expect(gaps({ fields: year, hint: ' ' })).toEqual(['hint'])
+    // L'époque ne suffit pas à un thème daté
+    expect(gaps({})).toEqual(['year'])
+    expect(gaps({ category: 'chansons', fields: year })).toEqual(['artist'])
+    expect(gaps({ category: 'chansons', fields: { ...year, artist: 'A' } })).toEqual([])
+    expect(gaps({ category: 'disney', fields: year })).toEqual(['song'])
+    expect(gaps({ category: 'animes-openings', fields: { ...year, song: 'S' } })).toEqual([
+      'artist',
+    ])
+  })
+
+  it('ce qui empêche d’ajouter : réponse, thème, artiste d’une chanson', () => {
+    expect(blanksOf(emptyDraft(), INFOS)).toEqual(['answer', 'theme'])
+    const song = { ...emptyDraft(), answer: 'Halo', categories: ['chansons'] }
+    expect(blanksOf(song, INFOS)).toEqual(['artist'])
+    expect(blanksOf({ ...song, categories: ['films'] }, INFOS)).toEqual([])
   })
 
   it('l’époque d’une année', () => {

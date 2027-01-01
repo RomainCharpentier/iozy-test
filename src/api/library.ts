@@ -2,29 +2,23 @@ import { apiRequest } from '@/api/client'
 import type { Category, Question } from '@/types'
 import type { PlayerLook } from '@/lib/game/types'
 
-/** Un son du jeu, à écouter : sa vidéo, sa plage, son morceau */
+/** Un son du jeu, à écouter : ce qu'il est, sa vidéo et sa plage */
 export interface Sound {
   video: string
   start: number
   end?: number
+  duration?: number
+  title: string
+  categories: Category[]
+  /** Époque et styles */
+  tags?: string[]
   song?: string
   artist?: string
-  /** Sur la carte d'un artiste : ceux qui chantent avec lui */
-  with?: string[]
   type?: string
   number?: string
+  year?: string
   loudness?: number
   volume?: number
-}
-
-/** Une carte de la bibliothèque : une œuvre et ses sons, ou un artiste et ses chansons */
-export interface Work {
-  id: string
-  title: string
-  artist?: true
-  year?: string
-  categories: Category[]
-  sounds: Sound[]
 }
 
 /** Un son proposé par un joueur, tant qu'un éditeur ne l'a pas ajouté */
@@ -49,7 +43,7 @@ const send = <T>(url: string, body: object = {}) =>
   apiRequest<T>(url, { method: 'POST', body: JSON.stringify(body) })
 
 export const libraryApi = {
-  works: () => apiRequest<Work[]>('/api/library'),
+  sounds: () => apiRequest<Sound[]>('/api/library'),
   mine: () => apiRequest<Proposal[]>('/api/proposals/mine'),
   propose: (proposal: NewProposal) => send<Proposal>('/api/proposals/mine', proposal),
   withdraw: (id: string) => apiRequest<void>(`/api/proposals/mine/${id}`, { method: 'DELETE' }),

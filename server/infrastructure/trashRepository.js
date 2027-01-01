@@ -9,6 +9,7 @@
  */
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { questionKey } from '../domain/bank.js';
 import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -55,12 +56,22 @@ export async function findTrashEntry(id) {
 }
 
 /** Met une question à la corbeille (remplace une entrée de même id). */
-export function addToTrash(id, question, now = Date.now()) {
+export async function addToTrash(id, question, now = Date.now()) {
+  return (await addEntries([{ id, question }], now))[0];
+}
+
+/** Tout un thème à la corbeille, en une seule écriture. */
+export function addManyToTrash(questions, now = Date.now()) {
+  return addEntries(questions.map(question => ({ id: questionKey(question), question })), now);
+}
+
+function addEntries(list, now) {
   return withWriteLock(async () => {
-    const entries = purgeExpired(await readAll(), now).filter(entry => entry.id !== id);
-    const entry = { id, question, deletedAt: new Date(now).toISOString() };
-    await writeJsonFile(getTrashFile(), [...entries, entry]);
-    return entry;
+    const ids = new Set(list.map(({ id }) => id));
+    const kept = purgeExpired(await readAll(), now).filter(entry => !ids.has(entry.id));
+    const added = list.map(entry => ({ ...entry, deletedAt: new Date(now).toISOString() }));
+    await writeJsonFile(getTrashFile(), [...kept, ...added]);
+    return added;
   });
 }
 

@@ -14,7 +14,7 @@ import {
   type FieldKind,
 } from '@/lib/questionFields'
 import { parseAliases } from '@/lib/questionAliases'
-import { hasAllWords, normalizeAnswer } from '@/utils/answerNormalization'
+import { normalizeAnswer } from '@/utils/answerNormalization'
 import {
   formatTimecode,
   getQuestionStartTime,
@@ -93,43 +93,43 @@ export const subtitleOf = (extract: { fields?: Record<string, string>; hint?: st
   extract.hint ||
   ''
 
-/** Il manque l'indice, l'époque, ou l'artiste / le morceau des thèmes qui en ont un */
-export function isIncomplete(question: Question, infos: CategoryInfo[]): boolean {
-  if (!question.hint?.trim() || !epochOf(question.tags ?? [])) return true
-  const ids = categoriesOf(question)
-  const needed = asksSong(ids)
-    ? ['song']
-    : ids.some((id) => /opening|ending/.test(id))
-      ? ['song', 'artist']
-      : kindOf(ids, infos) === 'song'
-        ? ['artist']
-        : []
-  return needed.some((key) => !question.fields?.[key]?.trim())
+/** Ce qui peut manquer à un extrait, dans l'ordre de sa fiche */
+export type Gap = 'answer' | 'theme' | 'song' | 'artist' | 'year' | 'epoch' | 'hint'
+
+/** La chanson et l'artiste des thèmes qui en ont */
+export function namesAsked(ids: Category[], kind: FieldKind): ('song' | 'artist')[] {
+  if (asksSong(ids)) return ['song']
+  return kind === 'anime' ? ['song', 'artist'] : kind === 'song' ? ['artist'] : []
 }
 
-/** Pour l'éditeur : les extraits par tout ce qu'ils portent (indice, autres réponses, lien, thème) */
-export function searchExtracts(questions: Question[], search: string, infos: CategoryInfo[]) {
-  const query = search.toLowerCase().trim()
-  if (!query) return questions
-  // « pokemon » trouve « Pokémon »
-  const plain = normalizeAnswer(query)
-  return questions.filter((q) =>
-    [
-      q.answer,
-      q.mediaUrl,
-      q.hint ?? '',
-      ...(q.aliases ?? []),
-      ...Object.values(q.fields ?? {}),
-      ...categoriesOf(q).map((id) => infos.find((info) => info.id === id)?.name ?? id),
-    ].some(
-      (text) =>
-        text.toLowerCase().includes(query) ||
-        (plain !== '' && normalizeAnswer(text).includes(plain)) ||
-        // Un duo, par ses deux artistes
-        hasAllWords(text, query)
-    )
-  )
+/** Ce qui manque à un extrait de la banque */
+export function gapsOf(question: Question, infos: CategoryInfo[]): Gap[] {
+  const ids = categoriesOf(question)
+  const kind = kindOf(ids, infos)
+  const has = (key: string) => !!question.fields?.[key]?.trim()
+  const dated = fieldDefsFor(ids, kind).some((def) => def.key === 'year')
+  return [
+    ...namesAsked(ids, kind).filter((key) => !has(key)),
+    // L'année donne l'époque ; un thème sans année garde la sienne
+    ...(dated
+      ? has('year')
+        ? []
+        : (['year'] as const)
+      : epochOf(question.tags ?? [])
+        ? []
+        : (['epoch'] as const)),
+    ...(question.hint?.trim() ? [] : (['hint'] as const)),
+  ]
 }
+
+/** Ce qui empêche d'ajouter un son à la banque */
+export const blanksOf = (draft: ExtractDraft, infos: CategoryInfo[]): Gap[] => [
+  ...(draft.answer.trim() ? [] : (['answer'] as const)),
+  ...(draft.categories.length > 0 ? [] : (['theme'] as const)),
+  ...(kindOf(draft.categories, infos) === 'song' && !draft.fields.artist?.trim()
+    ? (['artist'] as const)
+    : []),
+]
 
 export const emptyDraft = (startText = '0:00', still = false): ExtractDraft => ({
   categories: [],

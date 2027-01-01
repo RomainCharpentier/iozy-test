@@ -53,19 +53,26 @@ export async function updateCategory(
   }
 }
 
+/** Les extraits d'un thème à supprimer ; `shared` : aussi rangés ailleurs, ils restent */
+export interface ThemeExtracts {
+  count: number
+  shared: number
+}
+
 /**
- * Supprime une catégorie
+ * Supprime une catégorie. S'il lui reste des extraits, rien ne part et leur nombre est rendu :
+ * rappeler avec `withQuestions` les supprime aussi.
  */
-export async function deleteCategory(categoryId: string): Promise<void> {
+export async function deleteCategory(
+  categoryId: string,
+  withQuestions = false
+): Promise<ThemeExtracts | null> {
   try {
-    await categoriesApi.delete(categoryId)
+    await categoriesApi.delete(categoryId, withQuestions)
+    return null
   } catch (error) {
+    if (error instanceof ApiError && error.status === 409) return error.response as ThemeExtracts
     console.error('Erreur lors de la suppression de la catégorie:', error)
-    if (error instanceof ApiError) {
-      throw error
-    }
-    throw new Error(error instanceof Error ? error.message : 'Failed to delete category', {
-      cause: error,
-    })
+    throw error
   }
 }

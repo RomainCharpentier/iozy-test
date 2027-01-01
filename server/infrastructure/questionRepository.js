@@ -503,6 +503,26 @@ export async function takeQuestion(questionId, { beforeWrite = async () => {}, o
 }
 
 /**
+ * Vide un thème, en une seule écriture : ses extraits sortent de la banque, sauf ceux d'un autre
+ * thème, qui n'y perdent que celui-ci. `beforeWrite(questions)` (la corbeille) est attendu avant
+ * l'écriture : si elle échoue, les extraits sont aux deux endroits, jamais perdus.
+ */
+export async function takeCategory(category, beforeWrite) {
+  return withWriteLock(async () => {
+    const { [category]: inside = [], ...rest } = assignMissingIds(await loadQuestions());
+    const themesOfId = id => Object.keys(rest).filter(theme => rest[theme].some(q => q.id === id));
+    const taken = [];
+    for (const question of inside) {
+      const themes = themesOfId(question.id);
+      if (themes.length === 0) taken.push({ ...question, category: [category] });
+      else putQuestion(rest, stamp({ ...question, category: themes }), themes);
+    }
+    if (taken.length > 0) await beforeWrite(taken);
+    if (inside.length > 0) await writeQuestionsFile(rest);
+  });
+}
+
+/**
  * Remet une question (sortie de la corbeille) dans ses thèmes, sans changer son id.
  * QuestionExistsError si une question de même id est déjà dans la banque.
  */

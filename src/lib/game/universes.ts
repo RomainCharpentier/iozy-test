@@ -13,7 +13,7 @@ export interface Universe {
   categories: Category[]
 }
 
-const UNIVERSES: Universe[] = [
+export const UNIVERSES: Universe[] = [
   {
     id: 'animes',
     name: 'Animes',
@@ -51,17 +51,26 @@ const UNIVERSES: Universe[] = [
   },
 ]
 
-/** Les univers de ces thèmes, réduits à eux ; un thème ajouté dans l'éditeur est son propre univers */
+/** L'univers d'un thème : celui choisi dans l'éditeur, sinon celui d'origine ; '' : à part */
+export const groupOf = (id: Category, infos: CategoryInfo[]): string =>
+  infos.find((c) => c.id === id)?.group ??
+  UNIVERSES.find((u) => u.categories.includes(id))?.id ??
+  ''
+
+/** Les univers de ces thèmes, réduits à eux ; un thème à part est son propre univers */
 export function universesOf(available: Category[], infos: CategoryInfo[]): Universe[] {
-  const known = UNIVERSES.map((u) => ({
-    ...u,
-    categories: u.categories.filter((id) => available.includes(id)),
-  })).filter((u) => u.categories.length > 0)
+  const known = UNIVERSES.map((u) => {
+    const inside = available.filter((id) => groupOf(id, infos) === u.id)
+    // Ceux d'origine dans leur ordre, puis les autres
+    const first = u.categories.filter((id) => inside.includes(id))
+    return { ...u, categories: [...first, ...inside.filter((id) => !first.includes(id))] }
+  }).filter((u) => u.categories.length > 0)
   const others = available
-    .filter((id) => !UNIVERSES.some((u) => u.categories.includes(id)))
+    .filter((id) => !UNIVERSES.some((u) => u.id === groupOf(id, infos)))
     .map((id) => {
       const { Icon, tone } = themeLookOf(id)
-      return { id, name: themeNameOf(id, infos), Icon, tone, categories: [id] }
+      // Un thème peut porter l'identifiant d'un univers (« jeux »)
+      return { id: `theme-${id}`, name: themeNameOf(id, infos), Icon, tone, categories: [id] }
     })
   return [...known, ...others]
 }

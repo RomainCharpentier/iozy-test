@@ -3,6 +3,8 @@ export type Category = string // Catégories dynamiques
 export interface CategoryInfo {
   id: Category
   name: string
+  /** Son univers (`lib/game/universes`) ; '' : à part ; absent : celui de son identifiant */
+  group?: string
 }
 
 // Catégories par défaut (seront remplacées par celles du serveur)

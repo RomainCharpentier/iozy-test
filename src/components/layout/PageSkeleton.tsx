@@ -6,9 +6,12 @@ import styles from '@/components/layout/PageSkeleton.module.scss'
 /** La forme de la page demandée, le temps que son fichier arrive ; l'en-tête, lui, ne bouge pas. */
 export default function PageSkeleton() {
   const { pathname } = useLocation()
-  const title = NAV_ITEMS.find((item) => item.to === pathname && !item.adminOnly)?.label
-  const [shape, count] = pathname.startsWith('/bibliotheque')
-    ? (['tiles', 20] as const)
+  const isLibrary = pathname.startsWith('/bibliotheque')
+  // La Bibliothèque a son titre dans son bandeau
+  const title =
+    !isLibrary && NAV_ITEMS.find((item) => item.to === pathname && !item.adminOnly)?.label
+  const [shape, count] = isLibrary
+    ? (['library', 2] as const)
     : /^\/(salon|rejoindre|ecran)/.test(pathname)
       ? (['scene', 1] as const)
       : (['panels', 2] as const)

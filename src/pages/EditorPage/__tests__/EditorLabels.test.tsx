@@ -242,7 +242,7 @@ describe("Libellés de l'éditeur", () => {
     fireEvent.change(screen.getByDisplayValue('Anime'), { target: { value: 'Dessins' } })
     fireEvent.submit(screen.getByDisplayValue('Dessins').closest('form') as HTMLFormElement)
     await vi.waitFor(() =>
-      expect(service.updateCategory).toHaveBeenCalledWith('anime', { name: 'Dessins' })
+      expect(service.updateCategory).toHaveBeenCalledWith('anime', { name: 'Dessins', group: '' })
     )
     expect(service.createCategory).not.toHaveBeenCalled()
   })
@@ -272,18 +272,58 @@ describe("Libellés de l'éditeur", () => {
     expect((screen.getByLabelText(/Nom du thème/) as HTMLInputElement).value).toBe('')
   })
 
-  it('seul un thème ajouté se supprime, ses extraits restent', async () => {
+  it('un thème vide part tout de suite ; avec des extraits, il se confirme', async () => {
     const service = await import('@/services/categoryService')
-    const { QuestionService } = await import('@/services/questionService')
-    vi.mocked(service.loadCategories).mockResolvedValueOnce([
-      { id: 'films', name: 'Films' },
-      { id: 'anime', name: 'Mangas' },
-    ])
-    vi.mocked(QuestionService.getAllQuestions).mockResolvedValueOnce([question])
+    vi.mocked(service.deleteCategory)
+      .mockResolvedValueOnce({ count: 12, shared: 1 })
+      .mockResolvedValue(null)
     render(<CategoryManager />, { wrapper: MemoryRouter })
-    fireEvent.click(await screen.findByRole('button', { name: 'Supprimer « Mangas »' }))
-    expect(await screen.findByText('Il contient 1 extrait, qui reste dans la banque.')).toBeTruthy()
-    expect(screen.queryByRole('button', { name: 'Supprimer « Films »', hidden: true })).toBeNull()
+    const remove = () => screen.findByRole('button', { name: 'Supprimer « Anime »' })
+    fireEvent.click(await remove())
+    expect(
+      await screen.findByText(
+        '12 extraits supprimés avec lui. 1 extrait gardé dans un autre thème.'
+      )
+    ).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Supprimer' }))
+    await vi.waitFor(() => expect(service.deleteCategory).toHaveBeenLastCalledWith('anime', true))
+    fireEvent.click(await remove())
+    await vi.waitFor(() => expect(service.deleteCategory).toHaveBeenCalledTimes(3))
+    expect(service.deleteCategory).toHaveBeenLastCalledWith('anime', false)
+    expect(screen.queryByText(/supprimés avec lui/)).toBeNull()
+  })
+
+  it('un thème s’ajoute dans un groupe, et en change', async () => {
+    const service = await import('@/services/categoryService')
+    const themes = [
+      { id: 'chansons', name: 'Chansons' },
+      { id: 'films', name: 'Films' },
+    ]
+    // À l'ouverture, puis après chaque enregistrement
+    for (let i = 0; i < 3; i++) vi.mocked(service.loadCategories).mockResolvedValueOnce(themes)
+    render(<CategoryManager />, { wrapper: MemoryRouter })
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Ajouter un thème dans « Musique »' })
+    )
+    const name = () => screen.getByLabelText(/Nom du thème/)
+    fireEvent.change(name(), { target: { value: 'Rap français' } })
+    fireEvent.submit(name().closest('form') as HTMLFormElement)
+    await vi.waitFor(() =>
+      expect(service.createCategory).toHaveBeenCalledWith({
+        id: 'musique-rap-francais',
+        name: 'Rap français',
+        group: 'musique',
+      })
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Modifier « Films »' }))
+    const chip = (label: string) => screen.getByRole('button', { name: label })
+    expect(chip('Films et séries').getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(chip('À part'))
+    fireEvent.submit(name().closest('form') as HTMLFormElement)
+    await vi.waitFor(() =>
+      expect(service.updateCategory).toHaveBeenCalledWith('films', { name: 'Films', group: '' })
+    )
+    await vi.waitFor(() => expect(service.loadCategories).toHaveBeenCalledTimes(3))
   })
 
   it('un thème ne peut pas prendre le nom d’un autre, renommé ou non', async () => {
@@ -291,7 +331,7 @@ describe("Libellés de l'éditeur", () => {
     // Renommé : son identifiant n'est plus tiré de son nom
     vi.mocked(service.loadCategories).mockResolvedValueOnce([{ id: 'films', name: 'Cinéma' }])
     render(<CategoryManager />, { wrapper: MemoryRouter })
-    fireEvent.click(await screen.findByRole('button', { name: /Ajouter|Nouvelle|Créer/ }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Ajouter un thème' }))
     const name = document.querySelector('form input') as HTMLInputElement
     fireEvent.change(name, { target: { value: 'cinéma' } })
     fireEvent.submit(name.closest('form') as HTMLFormElement)

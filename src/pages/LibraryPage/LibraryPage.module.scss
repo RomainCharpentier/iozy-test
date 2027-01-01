@@ -1,69 +1,109 @@
 @use '../../styles/breakpoints' as bp;
 
-.manage {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+/* La Bibliothèque, une seule page : les thèmes, la liste et, pour un éditeur, la fiche à côté.
+   Au bureau elle remplit l'écran et seules ses colonnes défilent ; au téléphone, la page défile. */
 
-  // Téléphone : les trois sur une ligne, sans symbole
-  @media (max-width: #{bp.$bp-sm - 1px}) {
-    flex: 1 0 100%;
-    gap: 0.4rem;
-
-    > a {
-      flex: 1 1 auto;
-      padding-inline: 0.6rem;
-    }
-
-    svg {
-      display: none;
-    }
-  }
-}
-
-.badge {
-  min-width: 1.25rem;
-  padding: 0.1rem 0.3rem;
-  box-sizing: border-box;
-  border-radius: var(--iozy-radius-pill);
-  background: var(--tone-amber);
-  color: var(--tone-ink);
-  font-size: 0.75rem;
-  font-weight: 800;
-}
-
-.tools {
-  display: grid;
-  gap: 0.75rem;
-
+@mixin desk {
   @media (min-width: #{bp.$bp-lg}) {
-    grid-template-columns: minmax(14rem, 1fr) auto;
+    @content;
   }
 }
 
-.todos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  grid-column: 1 / -1;
-
-  &:empty {
-    display: none;
+@mixin phone {
+  @media (max-width: #{bp.$bp-lg - 1px}) {
+    @content;
   }
+}
+
+@mixin clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin focus {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@mixin round($size) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: $size;
+  height: $size;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.page {
+  --gap: 1rem;
+  /* La marge du téléphone (AppShell) : les rangées qui glissent vont jusqu'au bord */
+  --edge: 1rem;
+  --video-h: min(56.25vw, 15rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+
+  button:focus-visible {
+    @include focus;
+  }
+
+  @include desk {
+    --gap: 1.3rem;
+    --rail: 16.2rem;
+    /* La vidéo de YouTube veut au moins 200 px de haut, donc 356 de large */
+    --sheet: max(25.5rem, calc(356px + 2rem + 2px));
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: var(--screen-h);
+    min-height: 34rem;
+
+    &[data-sheet] {
+      grid-template-columns: var(--rail) minmax(0, 1fr) var(--sheet);
+    }
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---- Les thèmes ---- */
+.rail {
+  overflow: auto;
+  padding: 0.7rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card-lg);
+  background: color-mix(in srgb, var(--iozy-surface) 88%, transparent);
+  scrollbar-width: thin;
 
   button {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.45rem;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border: 1px solid var(--iozy-line);
-    border-radius: var(--iozy-radius-pill);
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 0.8rem;
     background: none;
-    color: var(--iozy-text);
+    color: inherit;
     font: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: start;
     cursor: pointer;
 
     &:hover {
@@ -74,6 +114,137 @@
       border-color: var(--iozy-line-strong);
       background: var(--iozy-surface2);
     }
+
+    /* Un thème que survolent des sons glissés */
+    &[data-over] {
+      background: var(--iozy-text);
+      color: var(--iozy-bg);
+
+      * {
+        color: inherit;
+      }
+    }
+  }
+
+  svg {
+    flex: none;
+  }
+
+  small {
+    margin-left: auto;
+    color: var(--iozy-text-dim);
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-level='sub'] {
+    padding-left: 1.1rem;
+    font-weight: 600;
+
+    &:not([aria-pressed='true'], [data-over]) {
+      color: var(--iozy-text-dim);
+    }
+  }
+
+  .addTheme {
+    margin-top: 0.5rem;
+    color: var(--iozy-text-dim);
+    font-weight: 600;
+  }
+
+  [data-level='top']:not(:first-child) {
+    margin-top: 0.25rem;
+  }
+
+  &[data-dragging] button:not([data-drop]) {
+    opacity: 0.35;
+  }
+}
+
+.todo {
+  display: contents;
+
+  @include desk {
+    display: block;
+    margin-bottom: 0.45rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--iozy-line);
+  }
+
+  small[data-urgent] {
+    display: grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 0.35rem;
+    border-radius: 99px;
+    background: var(--tone-amber);
+    color: var(--tone-ink);
+    font-size: max(0.8rem, 12px);
+    font-weight: 800;
+  }
+}
+
+/* Au téléphone, une rangée qui glisse */
+.strip,
+.chips {
+  display: flex;
+  flex: none;
+  gap: 0.4rem;
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--edge));
+  padding: 3px var(--edge);
+  scrollbar-width: none;
+
+  @include desk {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* À côté d'une fiche, une seule ligne */
+.page[data-sheet] .chips {
+  @include desk {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 3px;
+  }
+}
+
+.strip button,
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--iozy-line-strong);
+    background: var(--iozy-surface2);
+  }
+
+  /* Un raccourci de la recherche, pas un filtre posé */
+  &[data-hint] {
+    border-style: dashed;
+    border-color: var(--iozy-line-strong);
   }
 
   small {
@@ -82,162 +253,181 @@
   }
 }
 
-.search {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-height: 3.1rem;
-  padding: 0 0.4rem 0 1.1rem;
-  box-sizing: border-box;
-  border: 1px solid var(--iozy-line-strong);
-  border-radius: 1rem;
-  background: var(--field-surface);
-  color: var(--iozy-text-dim);
-
-  &:focus-within {
-    outline: 2px solid var(--iozy-accent);
-    outline-offset: 1px;
-  }
-
-  // `input[type]` : les champs de base de l'app ont un cadre
-  input[type='text'] {
-    flex: 1;
-    min-width: 0;
-    height: 2.75rem;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    outline: none;
-    background: none;
-    box-shadow: none;
-    color: var(--iozy-text);
-    font: inherit;
-    font-weight: 600;
-  }
-
-  button {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 0;
-    border-radius: var(--iozy-radius-pill);
-    background: none;
-    color: inherit;
-    cursor: pointer;
-
-    &:hover {
-      color: var(--iozy-text);
-    }
-  }
-}
-
-.works {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem 0.8rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  @media (min-width: #{bp.$bp-md}) {
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 1.5rem 1.25rem;
-  }
-
-  // Hors de l'écran, une carte ne se dessine pas : la banque tient en une liste
-  li {
-    min-width: 0;
-    content-visibility: auto;
-    contain-intrinsic-size: auto 13rem;
-  }
-}
-
-.work {
-  display: grid;
-  gap: 0.15rem;
-  width: 100%;
-  padding: 4px;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 1.2rem;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-
-  b,
-  small {
-    overflow: hidden;
-    padding: 0 0.2rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  b {
-    margin-top: 0.45rem;
-    font-size: 1.0625rem;
-    font-weight: 700;
-  }
-
-  small {
-    color: var(--iozy-text-dim);
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-
-  &:hover .thumb i {
-    background: var(--iozy-text);
-    color: var(--iozy-bg);
-  }
-
-  &:focus-visible {
-    outline: 3px solid var(--accent-text);
-    outline-offset: -1px;
-  }
-}
-
-// Pour un éditeur, le titre est un bouton à part ; son crayon se montre au survol
-.workTitle {
+/* ---- Le bandeau, et le lecteur ---- */
+.banner {
   position: relative;
-  padding: 0.3rem 0.4rem 0.4rem;
-  border-radius: 0.8rem;
-
-  b {
-    margin-top: 0;
-  }
-
-  svg {
-    position: absolute;
-    top: 0.55rem;
-    right: 0.6rem;
-    color: var(--iozy-text-dim);
-    opacity: 0;
-  }
-
-  &:hover,
-  &:focus-visible {
-    background: var(--iozy-hover-surface);
-
-    b {
-      padding-right: 1.6rem;
-    }
-
-    svg {
-      opacity: 1;
-    }
-  }
-}
-
-.thumb {
-  position: relative;
-  display: block;
   flex: none;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border-radius: 1rem;
-  background: var(--iozy-surface2);
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card-lg);
+  background-size: cover;
+  color: #fff;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(10, 10, 26, 0.86),
+      rgba(10, 10, 26, 0.35) 65%,
+      rgba(10, 10, 26, 0.15)
+    );
+  }
+
+  > * {
+    position: relative;
+  }
+
+  small {
+    color: #d4d7f0;
+  }
+
+  h1,
+  h2 {
+    margin: 0;
+    color: inherit;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    font-size: 3.1rem;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+
+    button {
+      @include round(2.6rem);
+      margin-left: 0.4rem;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+    }
+  }
+
+  @include desk {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: max(13.4rem, calc(200px + 1.1rem + 2px));
+    padding: 0 1.5rem;
+
+    &[data-mini] {
+      height: 5.4rem;
+      padding: 0 1.3rem;
+
+      &::before {
+        background: rgba(10, 10, 26, 0.66);
+      }
+
+      h1 {
+        font-size: 2.1rem;
+      }
+
+      .idle {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .controls {
+        margin: 0;
+      }
+    }
+
+    &[data-playing] {
+      align-items: stretch;
+      padding: 0.55rem;
+
+      &::before {
+        background: rgba(10, 10, 26, 0.66);
+      }
+    }
+  }
+
+  /* La vidéo est au-dessus, le bandeau n'a que ses commandes */
+  @include phone {
+    position: sticky;
+    z-index: calc(var(--z-sticky) - 2);
+    top: calc(var(--header-h) + var(--video-h));
+    margin-inline: calc(-1 * var(--edge));
+    padding: 0.5rem var(--edge) 0.6rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+
+    &::before {
+      background: rgba(10, 10, 26, 0.8);
+    }
+  }
+}
+
+.idle {
+  flex: 1;
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  button {
+    @include round(2.6rem);
+
+    &:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    &[data-main] {
+      width: 3.2rem;
+      height: 3.2rem;
+      background: #eef0ff;
+      color: #0e0f1f;
+
+      &:hover {
+        background: #fff;
+      }
+    }
+  }
+
+  small {
+    margin-left: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .idle & {
+    margin-top: 0.8rem;
+  }
+
+  .editNow {
+    margin-left: auto;
+  }
+}
+
+.covers {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 8.6rem);
+  gap: 0.6rem;
+
+  button {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.9rem;
+    background: none;
+    aspect-ratio: 16 / 9;
+    cursor: pointer;
+  }
 
   img {
     display: block;
@@ -248,202 +438,1365 @@
 
   i {
     position: absolute;
-    right: 0.6rem;
-    bottom: 0.6rem;
+    inset: 0;
     display: grid;
     place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--iozy-bg) 85%, transparent);
-    color: var(--iozy-text);
+    background: rgba(5, 6, 15, 0.5);
+    color: #fff;
+    opacity: 0;
+  }
 
-    &[data-status] {
-      color: var(--iozy-warn);
-    }
+  button:is(:hover, :focus-visible) i {
+    opacity: 1;
+  }
 
-    &[data-status='dead'] {
-      color: var(--iozy-danger-text);
-    }
+  /* À l'étroit, le nom du thème d'abord */
+  @media (max-width: 1199px) {
+    display: none;
   }
 }
 
-.waiting {
-  height: var(--screen-h);
-  overflow: hidden;
-}
-
-.skeleton {
+.slot {
+  flex: none;
   aspect-ratio: 16 / 9;
-  margin: 4px;
-  border-radius: 1rem;
-}
+  border-radius: 16px;
+  background: #000;
 
-/* ---- Une œuvre ouverte ---- */
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal-backdrop);
-  background: var(--iozy-scrim);
-  backdrop-filter: blur(4px);
-}
-
-.sheet {
-  position: fixed;
-  z-index: var(--z-modal);
-  top: 50%;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: min(44rem, calc(100% - 1.5rem));
-  max-height: calc(100dvh - 2rem);
-  padding: 1.25rem;
-  box-sizing: border-box;
-  border: 1px solid var(--iozy-line);
-  border-radius: var(--iozy-radius-sheet);
-  background: var(--iozy-surface);
-  color: var(--iozy-text);
-  box-shadow: var(--iozy-shadow-lg);
-  transform: translate(-50%, -50%);
-
-  &:focus {
-    outline: none;
+  @include phone {
+    display: none;
   }
 }
 
-.sheetHead {
+.now {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 0;
 
   h2 {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 1.75rem;
+    line-height: 1.15;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
+
+  @include desk {
+    padding-right: 1rem;
+  }
+
+  @include phone {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 0.5rem;
+    padding-right: 2.6rem;
+
+    h2 {
+      font-size: 1.15rem;
+      -webkit-line-clamp: 1;
+    }
+  }
+}
+
+.nowText {
+  min-width: 0;
 
   small {
     display: block;
+    @include clip;
+  }
+}
+
+.upNext {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 18rem;
+  margin: 0;
+  padding: 0 2.6rem 0 1.1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+
+  @media (max-width: 1279px) {
+    display: none;
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 0.8rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  img {
+    width: 100%;
+    border-radius: 0.5rem;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  b,
+  small {
+    display: block;
+    font-size: 0.9rem;
+    @include clip;
+  }
+
+  small {
+    font-size: max(0.82rem, 12px);
+  }
+}
+
+.banner > .stop {
+  @include round(2.5rem);
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.progress {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  color: inherit;
+  font-size: max(0.86rem, 12px);
+  font-variant-numeric: tabular-nums;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 1.4rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    border: 0;
+    border-radius: 99px;
+    background: linear-gradient(
+        90deg,
+        currentColor var(--p, 0%),
+        color-mix(in srgb, currentColor 30%, transparent) var(--p, 0%)
+      )
+      center / 100% 5px no-repeat;
+    box-shadow: none;
+    color: inherit;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      width: 0.95rem;
+      height: 0.95rem;
+      appearance: none;
+      border-radius: 99px;
+      background: currentColor;
+    }
+
+    &::-moz-range-thumb {
+      width: 0.95rem;
+      height: 0.95rem;
+      border: 0;
+      background: currentColor;
+    }
+  }
+
+  .banner & {
+    flex: none;
+  }
+
+  @include phone {
+    .banner & {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/* Une seule vidéo pour la page : elle change de place, jamais de parent */
+.video {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #000;
+  color: #fff;
+  aspect-ratio: 16 / 9;
+
+  > div,
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  p {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  @include desk {
+    &[data-at='banner'] {
+      top: calc(0.55rem + 1px);
+      left: calc(var(--rail) + var(--gap) + 0.55rem + 1px);
+      height: max(calc(13.4rem - 1.1rem - 2px), 200px);
+    }
+
+    &[data-at='sheet'] {
+      top: 3.6rem;
+      right: calc(1rem + 1px);
+      width: calc(var(--sheet) - 2rem - 2px);
+    }
+  }
+
+  @include phone {
+    height: var(--video-h);
+    border-radius: 0;
+    aspect-ratio: auto;
+
+    &[data-at='banner'] {
+      position: sticky;
+      z-index: calc(var(--z-sticky) - 1);
+      top: var(--header-h);
+      order: -1;
+      margin: 0 calc(-1 * var(--edge)) calc(-1 * var(--gap));
+    }
+
+    &[data-at='sheet'] {
+      position: fixed;
+      z-index: calc(var(--z-modal) + 1);
+      top: 3.6rem;
+      right: 0;
+      left: 0;
+    }
+  }
+}
+
+/* ---- Au-dessus de la liste ---- */
+.phoneHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+
+  h1 {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+  }
+
+  small {
+    margin-left: 0.6rem;
     color: var(--iozy-text-dim);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0;
   }
 }
 
-.close,
-.edit,
-.listen {
-  display: grid;
+.tools {
+  display: flex;
   flex: none;
-  place-items: center;
-  align-self: flex-start;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  border-radius: var(--iozy-radius-pill);
-  background: var(--iozy-surface2);
-  color: var(--iozy-text);
-  cursor: pointer;
+  align-items: center;
+  gap: 0.7rem;
 
-  &:focus-visible {
-    outline: 3px solid var(--accent-text);
-    outline-offset: 2px;
+  > button {
+    min-height: 3.1rem;
   }
-}
 
-.edit,
-.listen {
-  align-self: center;
-  background: none;
-  color: var(--iozy-text-dim);
+  @include desk {
+    .page[data-sheet] & {
+      flex-wrap: wrap;
 
-  &:hover {
-    background: var(--iozy-hover-surface);
-    color: var(--iozy-text);
-  }
-}
+      > .search {
+        flex-basis: 100%;
+      }
 
-.sounds {
-  display: grid;
-  flex: 0 1 auto;
-  gap: 0.25rem;
-  min-height: 5rem;
-  margin: 0 -0.4rem;
-  padding: 0 0.4rem;
-  overflow-y: auto;
-  list-style: none;
+      > .epochs {
+        flex: 1;
 
-  li {
-    display: flex;
-    gap: 0.25rem;
-    min-width: 0;
-    border-radius: var(--iozy-radius-control);
-
-    &[aria-current] {
-      background: var(--iozy-surface2);
+        button {
+          flex: 1;
+          padding-inline: 0.3rem;
+        }
+      }
     }
   }
 }
 
-.sound {
+.search,
+.pickBar {
+  display: flex;
+  flex: 1 1 16rem;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  height: 3.1rem;
+  padding: 0 0.3rem 0 1.1rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 1rem;
+  background: var(--field-surface);
+  color: var(--iozy-text-dim);
+}
+
+.search {
+  &:focus-within {
+    outline: 2px solid var(--iozy-accent);
+    outline-offset: 1px;
+  }
+
+  svg {
+    flex: none;
+  }
+
+  input[type='text'] {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--iozy-text);
+    font: inherit;
+    font-weight: 600;
+
+    &::placeholder {
+      color: var(--iozy-text-muted);
+      font-weight: 500;
+    }
+  }
+
+  > button {
+    min-height: 2.5rem;
+    max-height: 2.5rem;
+  }
+}
+
+.pickBar {
+  padding-left: 0.3rem;
+  background: var(--iozy-surface2);
+  color: var(--iozy-text);
+
+  b {
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  > button {
+    min-height: 2.4rem;
+    max-height: 2.4rem;
+  }
+}
+
+html .menu {
+  width: auto;
+  height: 2.4rem;
+  min-height: 0;
+  padding: 0 2rem 0 0.9rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 99px;
+  background-color: var(--iozy-surface);
+  color: var(--iozy-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html .danger {
+  color: var(--iozy-danger-text);
+}
+
+.sort {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* Une barre sous chaque époque : combien de sons elle a */
+.epochs {
+  display: flex;
+  flex: none;
+  gap: 0.15rem;
+  height: 3.1rem;
+  padding: 0.25rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--iozy-bg) 55%, transparent);
+
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.75rem 0.3rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background: none;
+    color: var(--iozy-text-dim);
+    font: inherit;
+    font-size: 0.93rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.28rem;
+      left: 0.75rem;
+      height: 3px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, currentColor var(--w), var(--iozy-line) var(--w));
+    }
+
+    &:hover {
+      color: var(--iozy-text);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--iozy-line-strong);
+      background: var(--iozy-surface2);
+      color: var(--iozy-text);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+
+  @include phone {
+    button {
+      flex: 1;
+      padding-inline: 0.2rem;
+    }
+  }
+}
+
+/* ---- La liste ---- */
+.table {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tableHead,
+.row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  gap: 1rem;
+  padding: 0 0.6rem;
+
+  @include phone {
+    grid-template-columns: 5.4rem minmax(0, 1fr) auto;
+    gap: 0.8rem;
+    padding: 0 0.2rem;
+  }
+}
+
+.tableHead {
+  flex: none;
+  height: 2.3rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--iozy-line-strong);
+  color: var(--iozy-text-dim);
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-pressed='true'] {
+      color: var(--iozy-text);
+    }
+  }
+}
+
+.tableBody {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
+  > :not(.rows, .index) {
+    align-self: center;
+  }
+}
+
+.rows {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include desk {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--iozy-line-strong) transparent;
+  }
+}
+
+/* Les titres gardent la place de la barre de défilement, et celle de l'index */
+.tableHead,
+.rows {
+  @include desk {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+  }
+}
+
+.table:has(.index) .tableHead {
+  margin-right: 1.9rem;
+}
+
+.section {
+  padding: 0.9rem 0.6rem 0.35rem;
+  color: var(--iozy-text-dim);
+  font-size: 1.05rem;
+  font-weight: 800;
+
+  &:first-child {
+    padding-top: 0.55rem;
+  }
+
+  @include phone {
+    padding-left: 0.2rem;
+  }
+}
+
+/* Au téléphone, on arrive sous l'en-tête et le lecteur */
+.section,
+.row {
+  @include phone {
+    scroll-margin-block: calc(var(--header-h) + 0.5rem) 6rem;
+
+    .page[data-playing] & {
+      scroll-margin-top: calc(var(--header-h) + var(--video-h) + 7rem);
+    }
+  }
+}
+
+.row {
+  height: 3.8rem;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3.8rem;
+
+  &[data-inside] {
+    height: 3.4rem;
+    contain-intrinsic-size: auto 3.4rem;
+  }
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+  }
+
+  &[data-picked] {
+    background: color-mix(in srgb, var(--iozy-surface2) 70%, transparent);
+  }
+
+  &[data-current] {
+    background: var(--iozy-surface2);
+
+    .page[data-sheet] & {
+      box-shadow: inset 0 0 0 1px var(--iozy-line-strong);
+    }
+  }
+
+  > span {
+    min-width: 0;
+    color: var(--iozy-text-dim);
+    @include clip;
+  }
+
+  @include phone {
+    &,
+    &[data-inside] {
+      height: 4.2rem;
+      contain-intrinsic-size: auto 4.2rem;
+    }
+  }
+}
+
+.row > .thumbCell {
+  position: relative;
+  overflow: visible;
+
+  input[type='checkbox'] {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    border: 1px solid #fff;
+    border-radius: 0.4rem;
+    background: rgba(5, 6, 15, 0.6);
+    opacity: 0;
+    cursor: pointer;
+
+    &:checked {
+      border-color: transparent;
+      background: var(--iozy-text);
+
+      &::after {
+        content: '';
+        width: 0.3rem;
+        height: 0.6rem;
+        border: solid var(--iozy-bg);
+        border-width: 0 2px 2px 0;
+        transform: translateY(-1px) rotate(45deg);
+      }
+    }
+
+    &:is(:checked, :focus-visible) {
+      opacity: 1;
+    }
+  }
+}
+
+.row[data-inside] > .thumbCell {
+  margin-left: 22%;
+}
+
+.row:hover .thumbCell input,
+.table[data-picking] .thumbCell input {
+  opacity: 1;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--iozy-surface2);
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+
+  /* Plusieurs sons dessous */
+  [data-group] & {
+    box-shadow:
+      4px 4px 0 -1px var(--iozy-surface2),
+      4px 4px 0 0 var(--iozy-line-strong);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  i {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(5, 6, 15, 0.5);
+    color: #fff;
+    opacity: 0;
+  }
+
+  .row:is(:hover, [data-current]) & i,
+  &:focus-visible i {
+    opacity: 1;
+  }
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 1.2rem;
+
+  b {
+    width: 4px;
+    height: 100%;
+    border-radius: 9px;
+    background: #fff;
+    transform-origin: bottom;
+    animation: bars var(--duration-eq) ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: -0.6s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: -1.1s;
+    }
+  }
+}
+
+@keyframes bars {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.row > .name {
+  color: inherit;
+
+  b,
+  small {
+    display: block;
+    @include clip;
+  }
+
+  b {
+    font-size: 1.04rem;
+    font-weight: 700;
+
+    &[data-missing] {
+      color: var(--iozy-warn);
+    }
+  }
+
+  small {
+    color: var(--iozy-text-dim);
+    font-size: max(0.9rem, 12px);
+
+    &[data-warn] {
+      color: var(--iozy-warn);
+    }
+
+    &[data-new] {
+      color: var(--tone-cyan);
+    }
+  }
+}
+
+.row > .themes {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.35rem 0.8rem;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: var(--iozy-radius-control);
-  background: none;
-  color: var(--iozy-text-dim);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
+  gap: 0.5rem;
 
   svg {
     flex: none;
   }
 
   span {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.6rem;
-    align-items: baseline;
     min-width: 0;
+    @include clip;
+  }
+}
+
+.year {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ce qui manque : la case mène au champ */
+.gap {
+  width: 100%;
+  height: 2.2rem;
+  border: 1px dashed var(--iozy-warn);
+  border-radius: 0.6rem;
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--field-surface);
+  }
+}
+
+html .pencil {
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--iozy-text-dim);
+
+  .row:hover &,
+  &:focus-visible {
+    color: var(--iozy-text);
   }
 
-  b {
-    color: var(--iozy-text);
+  &[data-warn] {
+    color: var(--iozy-warn);
+  }
+}
+
+.chevron svg {
+  transition: transform 0.18s var(--ease-out-soft);
+}
+
+.chevron[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+.row > .verdict {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  overflow: visible;
+
+  button {
+    @include round(2.4rem);
+    border: 1px solid var(--iozy-line);
+    color: var(--iozy-text-dim);
+
+    &:hover {
+      background: var(--iozy-hover-surface);
+      color: var(--iozy-text);
+    }
+
+    &:last-child {
+      color: var(--iozy-ok);
+    }
+  }
+}
+
+.index {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 1.9rem;
+  padding: 0.3rem 0;
+
+  button {
+    flex: 1;
+    width: 100%;
+    max-height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.4rem;
+    background: none;
+    color: var(--iozy-text-dim);
+    font: inherit;
+    font-size: max(0.78rem, 11px);
     font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--iozy-hover-surface);
+      color: var(--iozy-text);
+    }
+  }
+
+  @include phone {
+    position: sticky;
+    top: calc(var(--header-h) + 0.5rem);
+    width: 1.5rem;
+    height: calc(100dvh - var(--header-h) - 6rem);
+    margin-right: -0.9rem;
+
+    .page[data-playing] & {
+      top: calc(var(--header-h) + var(--video-h) + 6.5rem);
+      height: calc(100dvh - var(--header-h) - var(--video-h) - 12rem);
+    }
+  }
+}
+
+.waiting {
+  display: grid;
+  gap: 0.5rem;
+  overflow: hidden;
+
+  > div {
+    height: 3.4rem;
+    border-radius: 0.9rem;
+  }
+}
+
+/* Ce qu'on glisse vers un thème */
+.ghost {
+  position: fixed;
+  top: -99px;
+  padding: 0.6rem 1rem;
+  border-radius: 99px;
+  background: var(--iozy-text);
+  color: var(--iozy-bg);
+  font-weight: 800;
+}
+
+/* ---- La fiche ---- */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.6rem 1rem 1rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-card-lg);
+  background: var(--iozy-surface);
+
+  &:focus {
+    outline: none;
+  }
+
+  @include phone {
+    position: fixed;
+    z-index: var(--z-modal);
+    inset: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* Le fond ne défile pas sous la fiche du téléphone */
+:global(html):has(.sheet) {
+  @include phone {
+    overflow: hidden;
+  }
+}
+
+.sheetBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 3rem;
+  margin: 0 -0.4rem;
+
+  button {
+    @include round(2.4rem);
+
+    &:hover:not(:disabled) {
+      background: var(--iozy-hover-surface);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    @include phone {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
 
   small {
-    font-size: 0.9375rem;
-    font-weight: 600;
+    flex: 1;
+    color: var(--iozy-text-dim);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+}
+
+/* L'image, et la place de la vidéo */
+.screen {
+  position: relative;
+  flex: none;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  &:hover {
-    background: var(--iozy-hover-surface);
+  i {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(5, 6, 15, 0.25);
+    color: #fff;
   }
 
-  [aria-current] > & {
+  @include phone {
+    width: 100vw;
+    height: var(--video-h);
+    margin-inline: -1rem;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+}
+
+.sheetForm {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-height: 0;
+}
+
+.sheetScroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  margin: 0 -0.4rem;
+  padding: 0.7rem 0.4rem 0.2rem;
+  overflow: auto;
+  scrollbar-width: thin;
+
+  /* Ce qui manque en ambre ; ce qui est suggéré, pas encore enregistré, en cyan */
+  [data-mark='gap'] {
+    --mark: var(--iozy-warn);
+  }
+
+  [data-mark='new'] {
+    --mark: var(--tone-cyan);
+  }
+
+  /* Suggérer, couper, régler : une seule ligne */
+  button {
+    padding-inline: 0.8rem;
+  }
+
+  [data-mark] > label {
+    color: var(--mark);
+  }
+
+  [data-mark] :is(input, select):not([type='checkbox']) {
+    border-color: var(--mark);
+  }
+}
+
+.sheetPlayer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.alert,
+.from {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+
+  svg {
+    flex: none;
+  }
+}
+
+.alert {
+  padding: 0.55rem 0.8rem;
+  border-radius: 14px;
+  background: var(--iozy-warn-tint);
+  color: var(--iozy-warn);
+  font-weight: 700;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    color: inherit;
+  }
+}
+
+.from {
+  color: var(--iozy-text-dim);
+  overflow-wrap: anywhere;
+
+  b {
     color: var(--iozy-text);
   }
+}
 
-  > svg:last-child {
-    margin-left: auto;
+.twins {
+  display: grid;
+  gap: 0.45rem;
+
+  > b {
+    color: var(--iozy-warn);
   }
 
-  &:focus-visible {
-    outline: 3px solid var(--accent-text);
-    outline-offset: -3px;
+  > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+
+    button {
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0.55rem;
+      background: var(--iozy-surface2);
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+
+      &[aria-pressed='true'] {
+        outline: 2px solid var(--iozy-text);
+        outline-offset: 1px;
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.sheetActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-right: auto;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--iozy-danger-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-danger-tint);
+  }
+}
+
+/* Choisir la plage demande de la largeur : par-dessus toute la page */
+.picker {
+  position: fixed;
+  z-index: calc(var(--z-modal) + 2);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: var(--iozy-scrim);
+
+  > * {
+    width: min(60rem, 100%);
+  }
+}
+
+/* ---- Les fenêtres ---- */
+.overlay {
+  position: fixed;
+  z-index: var(--z-modal);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: var(--iozy-scrim);
+  backdrop-filter: blur(4px);
+
+  @include phone {
+    place-items: end stretch;
+    padding: 3rem 0 0;
+  }
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: min(58rem, 100%);
+  padding: 1.4rem;
+  border: 1px solid var(--iozy-line);
+  border-radius: var(--iozy-radius-sheet);
+  background: var(--iozy-surface);
+  box-shadow: var(--iozy-shadow-lg);
+
+  &[data-small] {
+    width: min(34rem, 100%);
+  }
+
+  @include phone {
+    &,
+    &[data-small] {
+      width: 100%;
+      padding: 1.1rem;
+      border-radius: var(--iozy-radius-sheet) var(--iozy-radius-sheet) 0 0;
+    }
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+
+    p {
+      margin: 0 auto 0 0;
+    }
+  }
+}
+
+.propose {
+  display: grid;
+  gap: 1.6rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .twins {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+}
+
+.proposed {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--iozy-surface2);
+  color: var(--iozy-text-dim);
+  aspect-ratio: 16 / 9;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @include phone {
+    &[data-empty] {
+      display: none;
+    }
+  }
+}
+
+.mine {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+
+  h3 {
+    margin: 0.4rem 0 0;
+    font-size: 1rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.35rem 0;
+
+    > span {
+      flex: 1;
+      min-width: 0;
+    }
+
+    img {
+      width: 4.6rem;
+      border-radius: 0.5rem;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    b {
+      display: block;
+      @include clip;
+    }
+  }
+
+  small {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--iozy-text-dim);
+
+    &[data-status='accepted'] {
+      color: var(--iozy-ok);
+    }
+
+    &[data-status='refused'] {
+      color: var(--iozy-danger-text);
+    }
   }
 }
