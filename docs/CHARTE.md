@@ -19,21 +19,22 @@ Une tuile carrée arrondie au dégradé rose → violet, quatre barres d'égalis
 
 ## Couleurs
 
-Valeurs dans `src/styles/charte.css`. Le clair est une pénombre lavande, sans blanc pur (2026-12-21 : le blanc fatiguait les yeux et jurait avec le néon). Texte vérifié en WCAG AA (≥ 4,5:1) sur le fond, la surface et la surface 2 de chaque mode.
+Valeurs dans `src/styles/charte.css`. Le clair est une pénombre lavande, sans blanc pur (2026-12-21 : le blanc fatiguait les yeux et jurait avec le néon ; 2027-01-01 : assombrie d'un cran et lueurs doublées, « trop blanc » encore). Texte vérifié en WCAG AA (≥ 4,5:1) sur le fond, la surface et la surface 2 de chaque mode.
 
 | Rôle | Sombre | Clair | Usage |
 | --- | --- | --- | --- |
-| Fond | `#0E0F1F` | `#E3E1EC` | le fond de page, sous les lueurs |
-| Surface | `#171930` | `#ECEBF3` | cartes, barre de jeu, champs |
-| Surface 2 | `#20233F` | `#D8D5E5` | survol, élément choisi, pistes vides |
+| Fond | `#0E0F1F` | `#CBC5DE` | le fond de page, sous les lueurs |
+| Surface | `#171930` | `#DAD5E9` | cartes, barre de jeu |
+| Surface 2 | `#20233F` | `#BEB6D6` | survol, élément choisi, pistes vides |
+| Champ (`--field-surface`) | `#0E0F1F` | `#E8E4F2` | champs de saisie et cases à cocher |
 | Texte | `#EEF0FF` | `#16172E` | |
-| Texte discret | `#A9ADCF` | `#4A4D6E` | sous-titres, libellés |
-| **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#B0164F` (encre blanche) | la seule couleur d'action : « Créer un salon », « Lancer », score, focus |
-| Cyan | `#4FD8E8` | `#08606B` | minuteur, question en cours |
-| Violet | `#A993FF` | `#5A3FD0` | thèmes, avatars |
-| Ambre | `#FFCF5C` | `#7A5400` | avertissement |
-| Vert (juste) | `#8FE388` | `#246A2E` | bonne réponse |
-| Rouge (faux) | `#FF8A8A` | `#A3211A` | mauvaise réponse, erreur |
+| Texte discret | `#A9ADCF` | `#36385A` | sous-titres, libellés |
+| **Action (rose)** | `#FF5C9A` (encre `#0E0F1F`) | `#8F0E40` (encre blanche) | la seule couleur d'action : « Créer un salon », « Lancer », score, focus |
+| Cyan | `#4FD8E8` | `#054650` | minuteur, question en cours |
+| Violet | `#A993FF` | `#4325B0` | thèmes, avatars |
+| Ambre | `#FFCF5C` | `#573B00` | avertissement |
+| Vert (juste) | `#8FE388` | `#174D20` | bonne réponse |
+| Rouge (faux) | `#FF8A8A` | `#8A1510` | mauvaise réponse, erreur |
 
 Règles :
 
@@ -74,8 +75,8 @@ Les `@keyframes` se définissent dans le module CSS qui les cite : un module ren
 - `src/main.tsx` charge la police, puis `iozykit/css/tokens.css`, **`src/styles/charte.css`** (qui redonne leur valeur aux rôles `--iozy-*`, avec les mêmes sélecteurs : il gagne), `iozykit/css/base.css` et `iozykit/css/components.css`.
 - Le paquet `iozykit` (épinglé sur un tag dans `package.json`) ne fournit plus que des classes de composants (`iozy-btn`, `iozy-verre`, barres de navigation) et des règles globales (focus, survol, mouvement réduit). Ses couleurs et ses polices ne sont plus utilisées.
 - `src/styles/design-tokens.scss` : les noms historiques de l'app (`--accent-primary`, `--bg-secondary`, `--text-secondary`, `--radius-md`…) sont des **alias** des `--iozy-*`, plus quelques dérivés par thème (accent foncé, teintes denses).
-- Thèmes : clair sur `:root`, sombre sur `.dark-theme` ; `settingsService` pose `.dark-theme` / `.light-theme` sur `<html>`, `index.html` part en `dark-theme` (le défaut de l'app).
-- Pour changer une couleur : `charte.css` (et ses dérivés dans `design-tokens.scss`), en revérifiant le contraste ; reporter la couleur dans `public/offline.html`, `public/manifest.json` et les `theme-color` d'`index.html` si c'est le fond.
+- Thèmes : clair sur `:root`, sombre sur `.dark-theme` ; `settingsService` pose `.dark-theme` / `.light-theme` sur `<html>`, `index.html` part en `dark-theme` (le défaut de l'app), et `public/theme.js` passe au clair avant la première image.
+- Pour changer une couleur : `charte.css` (et ses dérivés dans `design-tokens.scss`), en revérifiant le contraste ; reporter la couleur dans `public/offline.html`, `public/manifest.json` et les `theme-color` d'`index.html` si c'est le fond, et refaire `src/pages/SettingsPage/accueil-*.webp` (l'accueil en 1440 × 900, réduit à 480 × 300).
 
 ## Les pièces propres à l'app
 

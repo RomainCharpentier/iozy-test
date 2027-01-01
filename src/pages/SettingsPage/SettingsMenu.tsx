@@ -79,87 +79,83 @@ export default function SettingsMenu() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.wrap}>
-        <header className={styles.header}>
-          <Link to={back.to} className={page.iconBtn} aria-label={back.label} title={back.label}>
-            <ArrowLeft size={20} aria-hidden="true" />
-          </Link>
-          <h2 className={styles.title}>Réglages</h2>
-          {!original && (
-            <button type="button" className={styles.original} onClick={restoreOriginal}>
-              <RotateCcw size={15} aria-hidden="true" />
-              Réglages d’origine
-            </button>
-          )}
-        </header>
-        <div className={styles.board}>
-          <section
-            className={styles.studio}
-            data-theme="dark"
-            aria-label="Son"
-            style={{ '--studio': `url("${wideStageOf()}")` } as CSSProperties}
-          >
-            <Volumes wide />
+      <header className={styles.header}>
+        <Link to={back.to} className={page.iconBtn} aria-label={back.label} title={back.label}>
+          <ArrowLeft size={20} aria-hidden="true" />
+        </Link>
+        <h2 className={styles.title}>Réglages</h2>
+        {!original && (
+          <button type="button" className={styles.original} onClick={restoreOriginal}>
+            <RotateCcw size={15} aria-hidden="true" />
+            Réglages d’origine
+          </button>
+        )}
+      </header>
+      <div className={styles.board}>
+        <section
+          className={styles.studio}
+          data-theme="dark"
+          aria-label="Son"
+          style={{ '--studio': `url("${wideStageOf()}")` } as CSSProperties}
+        >
+          <Volumes wide />
+          <Switch
+            label="Son des messages"
+            checked={chatSound}
+            disabled={silent}
+            onChange={(on) => settingsService.updateSetting('chatSound', on)}
+          />
+          <Switch
+            label="Son des dernières secondes"
+            checked={tickSound}
+            disabled={silent}
+            onChange={(on) => settingsService.updateSetting('tickSound', on)}
+          />
+        </section>
+        <div className={styles.side}>
+          <section aria-labelledby="settings-display">
+            <h3 id="settings-display">Affichage</h3>
+            <div
+              className={styles.looks}
+              role="radiogroup"
+              aria-label="Thème"
+              onKeyDown={radioGroupKeys}
+              style={{ '--dark': `url("${dark}")`, '--light': `url("${light}")` } as CSSProperties}
+            >
+              {THEMES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={theme === id}
+                  tabIndex={theme === id ? 0 : -1}
+                  onClick={() => settingsService.updateSetting('theme', id)}
+                >
+                  <span className={styles.shot} data-look={id} aria-hidden="true" />
+                  {label}
+                </button>
+              ))}
+            </div>
             <Switch
-              label="Son des messages"
-              checked={chatSound}
-              disabled={silent}
-              onChange={(on) => settingsService.updateSetting('chatSound', on)}
+              label="Animations"
+              checked={animations}
+              onChange={(on) => settingsService.updateSetting('animations', on)}
             />
-            <Switch
-              label="Son des dernières secondes"
-              checked={tickSound}
-              disabled={silent}
-              onChange={(on) => settingsService.updateSetting('tickSound', on)}
-            />
-          </section>
-          <div className={styles.side}>
-            <section aria-labelledby="settings-display">
-              <h3 id="settings-display">Affichage</h3>
-              <div
-                className={styles.looks}
-                role="radiogroup"
-                aria-label="Thème"
-                onKeyDown={radioGroupKeys}
-                style={
-                  { '--dark': `url("${dark}")`, '--light': `url("${light}")` } as CSSProperties
-                }
-              >
-                {THEMES.map(({ id, label }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    role="radio"
-                    aria-checked={theme === id}
-                    tabIndex={theme === id ? 0 : -1}
-                    onClick={() => settingsService.updateSetting('theme', id)}
-                  >
-                    <span className={styles.shot} data-look={id} aria-hidden="true" />
-                    {label}
-                  </button>
-                ))}
-              </div>
+            {/* Un iPhone n'a pas de plein écran */}
+            {document.fullscreenEnabled && (
               <Switch
-                label="Animations"
-                checked={animations}
-                onChange={(on) => settingsService.updateSetting('animations', on)}
+                label="Plein écran"
+                checked={fullscreen}
+                onChange={(on) =>
+                  (on
+                    ? document.documentElement.requestFullscreen()
+                    : document.exitFullscreen()
+                  ).catch(() => {})
+                }
               />
-              {/* Un iPhone n'a pas de plein écran */}
-              {document.fullscreenEnabled && (
-                <Switch
-                  label="Plein écran"
-                  checked={fullscreen}
-                  onChange={(on) =>
-                    (on
-                      ? document.documentElement.requestFullscreen()
-                      : document.exitFullscreen()
-                    ).catch(() => {})
-                  }
-                />
-              )}
-            </section>
-            <AccountSection />
-          </div>
+            )}
+          </section>
+          <AccountSection />
         </div>
       </div>
     </div>

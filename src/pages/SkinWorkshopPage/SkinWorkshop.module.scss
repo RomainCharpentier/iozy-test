@@ -309,7 +309,6 @@
 .field > select,
 .field > textarea {
   border-radius: 1rem;
-  background-color: var(--iozy-bg);
 }
 
 .label {
@@ -493,9 +492,7 @@
   cursor: pointer;
 
   input {
-    width: 1.15rem;
-    height: 1.15rem;
-    accent-color: var(--iozy-text);
+    margin: 0;
   }
 }
 

@@ -109,12 +109,6 @@
   cursor: pointer;
 }
 
-.toggle input {
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--tone-violet);
-}
-
 /* Le texte d'aide sous un réglage : lisible, aligné à gauche */
 .help {
   margin: 0;
@@ -335,6 +329,7 @@
 .film {
   /* Le contour du jeu choisi suit la page : les cartes, elles, restent de nuit */
   --chosen: var(--iozy-text);
+  --page: var(--iozy-bg);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
@@ -379,8 +374,11 @@
   }
 
   &[aria-checked='true'] {
-    border-color: var(--chosen);
-    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--chosen) 18%, transparent);
+    // Un jour entre la carte et son anneau : sombre sur sombre, il ne se voyait pas en clair
+    border-color: transparent;
+    box-shadow:
+      0 0 0 2px var(--page),
+      0 0 0 5px var(--chosen);
   }
 }
 

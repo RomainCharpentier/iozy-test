@@ -162,7 +162,7 @@ export default function CastButton() {
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
-          className={`${headerStyles.menu} ${styles.menu}`}
+          className={styles.menu}
           align="end"
           sideOffset={8}
           collisionPadding={8}
@@ -187,12 +187,12 @@ export default function CastButton() {
           ) : (
             <>
               {cast && (
-                <button type="button" className={headerStyles.menuItem} onClick={startCast}>
+                <button type="button" className={styles.item} onClick={startCast}>
                   <Cast size={20} aria-hidden="true" />
                   Télé à proximité
                 </button>
               )}
-              <button type="button" className={headerStyles.menuItem} onClick={openHere}>
+              <button type="button" className={styles.item} onClick={openHere}>
                 <MonitorUp size={20} aria-hidden="true" />
                 Cet écran
               </button>

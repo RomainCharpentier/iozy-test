@@ -62,4 +62,23 @@ describe('styles IozyTest - contrastes du kit', () => {
       expect(block).toContain('color: var(--error-text);')
     }
   })
+
+  // Le panneau télé s'est retrouvé sans fond, derrière la scène : ses classes étaient parties
+  it('ne cite dans la coquille que des classes qui existent', () => {
+    const dir = join(root, 'components/layout')
+    const missing = readdirSync(dir)
+      .filter((file) => file.endsWith('.tsx'))
+      .flatMap((file) => {
+        const code = readFileSync(join(dir, file), 'utf8')
+        return [...code.matchAll(/import (\w+) from '@\/([^']+\.module\.scss)'/g)].flatMap(
+          ([, name, path]) => {
+            const css = read(path)
+            return [...code.matchAll(new RegExp(`\\b${name}\\.(\\w+)`, 'g'))]
+              .filter(([, used]) => !new RegExp(`\\.${used}\\b`).test(css))
+              .map(([use]) => `${file} : ${use}`)
+          }
+        )
+      })
+    expect(missing).toEqual([])
+  })
 })
