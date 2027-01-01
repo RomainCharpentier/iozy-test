@@ -133,6 +133,24 @@ describe('Amis', () => {
     await waitFor(() => expect(calls).toContain('DELETE /account/friends/Max'))
   })
 
+  it('un ami retiré ne revient pas d’une lecture partie avant', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    mockServer({ friends: [friend('Max')], requests: [] })
+    await show()
+    fireEvent.click(await screen.findByRole('button', { name: 'Retirer Max' }))
+    let late = (_reply: Response) => {}
+    vi.mocked(globalThis.fetch).mockImplementation(async (_input, init) =>
+      init?.method === 'DELETE'
+        ? reply(200, { friends: [], requests: [] })
+        : new Promise<Response>((resolve) => (late = resolve))
+    )
+    await act(() => vi.advanceTimersByTimeAsync(10_500))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Retirer' }))
+    expect(await screen.findByText('Pas encore d’ami')).toBeTruthy()
+    await act(async () => late(reply(200, { friends: [friend('Max')], requests: [] })))
+    expect(screen.queryByTestId('friend')).toBeNull()
+  })
+
   it('sans compte : la connexion et les soirées de l’appareil, aucun ami demandé au serveur', async () => {
     mockServer(null, false)
     await show()

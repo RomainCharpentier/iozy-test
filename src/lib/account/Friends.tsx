@@ -42,6 +42,8 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false)
   /** Les salons dont l'invitation est déjà annoncée */
   const announced = useRef(new Set<string>())
+  /** Compte les actions : une lecture partie avant l'une d'elles est périmée */
+  const actions = useRef(0)
 
   const signedIn = account !== null
   const pseudo = account?.pseudo
@@ -63,9 +65,10 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!signedIn || paused) return
     let alive = true
-    const read = () =>
-      loadFriends().then((next) => {
-        if (!alive) return
+    const read = () => {
+      const before = actions.current
+      return loadFriends().then((next) => {
+        if (!alive || before !== actions.current) return
         setFailed(!next)
         if (!next) return
         setView(next)
@@ -81,6 +84,7 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
           })
         }
       })
+    }
     void read()
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible') void read()
@@ -93,8 +97,11 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
 
   const run = async (action: () => Promise<FriendsView>) => {
     setBusy(true)
+    actions.current++
     try {
-      setView(await action())
+      const next = await action()
+      actions.current++
+      setView(next)
       return true
     } catch (error) {
       toast.error(accountErrorOf(error).message)
