@@ -5,7 +5,13 @@
  * - l'écriture est atomique (fichier temporaire puis rename) ;
  * - les lectures-modifications-écritures d'un même fichier sont sérialisées (`createWriteLock`).
  */
+import { promisify } from 'node:util';
+import { gzip, gunzip } from 'node:zlib';
 import { store } from './storage.js';
+
+/** Au-delà, le fichier est compressé : Redis (offre gratuite) refuse une valeur de plus de 10 Mo */
+const GZIP_FROM = 256 * 1024;
+const isGzip = bytes => bytes[0] === 0x1f && bytes[1] === 0x8b;
 
 export class CorruptedDataFileError extends Error {
   constructor(message, options) {
@@ -24,7 +30,7 @@ export async function readJsonFile(file, { empty, isValid, label, recent = false
   if (raw === null) return empty();
   let data;
   try {
-    data = JSON.parse(raw.toString('utf-8'));
+    data = JSON.parse((isGzip(raw) ? await promisify(gunzip)(raw) : raw).toString('utf-8'));
   } catch (error) {
     throw new CorruptedDataFileError(`${label} : JSON invalide. Aucune écriture ne sera effectuée.`, { cause: error });
   }
@@ -35,8 +41,9 @@ export async function readJsonFile(file, { empty, isValid, label, recent = false
 }
 
 /** Écrit un fichier JSON de manière atomique (storage.js : tmp + rename sur disque, SET dans Redis). */
-export function writeJsonFile(file, data) {
-  return store.write(file, JSON.stringify(data, null, 2));
+export async function writeJsonFile(file, data) {
+  const json = JSON.stringify(data);
+  return store.write(file, json.length > GZIP_FROM ? await promisify(gzip)(json) : json);
 }
 
 /** Une file d'attente : chaque tâche attend la précédente, un échec ne bloque pas la suite. */

@@ -4,7 +4,7 @@ import { test, describe } from 'node:test'
 import assert from 'node:assert'
 import { setupGameHandlers } from './gameHandlers.js'
 import { setupRoomHandlers } from './roomHandlers.js'
-import { normalizeTimeLimit, normalizeQuestionCount, safeTimerCallback, TIME_LIMIT, LIMITS } from './validation.js'
+import { isValidPlayerId, normalizeTimeLimit, normalizeQuestionCount, safeTimerCallback, TIME_LIMIT, LIMITS } from './validation.js'
 import { createRoom, addPlayer } from '../domain/room.js'
 import { storeAnswer, validateAnswers, startGame } from '../domain/game.js'
 import { normalizeAnswer, compareAnswers } from '../domain/answerUtils.js'
@@ -245,4 +245,11 @@ describe('Handlers - payloads invalides', () => {
     assert.strictEqual(room.defaultTimeLimit, TIME_LIMIT.MIN)
     roomRepository.delete(created.data.roomCode)
   })
+})
+
+test('identifiant de joueur : un nom déjà porté par tout objet est refusé', () => {
+  for (const id of ['__proto__', 'constructor', 'toString', 'hasOwnProperty']) {
+    assert.strictEqual(isValidPlayerId(id), false, id)
+  }
+  assert.strictEqual(isValidPlayerId('0f8c1d4e-aaaa-4bbb-8ccc-123456789abc'), true)
 })

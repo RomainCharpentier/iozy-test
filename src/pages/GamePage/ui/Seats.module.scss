@@ -491,6 +491,28 @@ button.seat {
     order: -1;
   }
 
+  // La carte est basse, le visage est à la hauteur du nom : un nom long se plie à côté de lui
+  .seats:not([data-view='all']) {
+    .text {
+      max-width: calc(100% - 5.7em);
+    }
+
+    .name {
+      font-size: 0.8125em;
+      line-height: 1.15;
+    }
+
+    .nameText {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+      hyphenate-limit-chars: 10;
+    }
+  }
+
   // Nombre impair : sa place prend la rangée, les autres vont par deux
   .seats:is([data-count='1'], [data-count='3'], [data-count='5'], [data-view='row'])
     .seat[data-self] {

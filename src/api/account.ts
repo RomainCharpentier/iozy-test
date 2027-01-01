@@ -202,6 +202,7 @@ export const accountApi = {
   logout: (): Promise<void> => apiRequest('/api/account/logout', post({})),
   changePassword: (current: string, password: string): Promise<void> =>
     apiRequest('/api/account/password', post({ current, password })),
+  remove: (current: string): Promise<void> => apiRequest('/api/account/delete', post({ current })),
   update: (change: AccountChange): Promise<AccountReply> =>
     apiRequest('/api/account/me', { method: 'PATCH', body: JSON.stringify(change) }),
   progress: (): Promise<AccountProgress> => apiRequest('/api/account/progress'),

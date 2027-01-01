@@ -40,14 +40,3 @@ export function getLocalPlayerAvatar(): string {
   const chosen = settingsService.getSetting('avatar')
   return typeof chosen === 'string' && isAvatarChoice(chosen) ? chosen : DEFAULT_AVATAR
 }
-
-/**
- * Contenu à afficher dans la pastille d'un joueur : son avatar,
- * sinon l'initiale de son nom (repli), sinon '?'
- */
-export function getPlayerAvatarLabel(player: { name?: string; avatar?: string }): string {
-  const avatar = player.avatar?.trim()
-  if (avatar) return avatar
-  const initial = Array.from(player.name?.trim() ?? '')[0]
-  return initial ? initial.toUpperCase() : '?'
-}

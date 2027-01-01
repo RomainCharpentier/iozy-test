@@ -5,6 +5,9 @@
 
 const PLAYER_ID_KEY = 'blindtest-player-id'
 
+/** Stockage refusé : le même identifiant le temps de la visite, sinon chaque appel est un autre joueur */
+let visitId: string | null = null
+
 /**
  * Génère un UUID v4
  */
@@ -36,8 +39,6 @@ export function getPlayerId(): string {
 
     return playerId
   } catch {
-    // Fallback si localStorage n'est pas disponible
-    console.warn("localStorage non disponible, génération d'un ID temporaire")
-    return generateUUID()
+    return (visitId ??= generateUUID())
   }
 }

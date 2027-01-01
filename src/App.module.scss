@@ -7,14 +7,3 @@
   box-sizing: border-box;
   overflow-x: hidden;
 }
-
-.spinner {
-  animation: spin 1s linear infinite;
-  display: inline-block;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}

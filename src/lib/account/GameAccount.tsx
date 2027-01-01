@@ -66,6 +66,8 @@ interface AccountContextValue {
   signup: (pseudo: string, password: string, avatar: string) => Promise<GameAccount>
   login: (pseudo: string, password: string) => Promise<GameAccount>
   logout: () => Promise<void>
+  /** Supprime le compte pour toujours ; le mot de passe est redemandé */
+  deleteAccount: (current: string) => Promise<void>
   update: (change: AccountChange) => Promise<GameAccount>
   /** Relit le compte (niveau et look après une partie) */
   refresh: () => Promise<void>
@@ -128,6 +130,14 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     [enter]
   )
 
+  const leave = useCallback(() => {
+    acted.current = true
+    forgetKept()
+    reconnectSocket()
+    dropAccountName()
+    setAccount(null)
+  }, [])
+
   // Stable : la fin de partie relit le compte dans un effet, qui se relancerait sinon sans fin
   const refresh = useCallback(async () => {
     const lookup = await accountService.lookupAccount()
@@ -142,16 +152,16 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       login: async (pseudo, password) => signIn(await accountService.login(pseudo, password)),
       logout: async () => {
         await accountService.logout()
-        acted.current = true
-        forgetKept()
-        reconnectSocket()
-        dropAccountName()
-        setAccount(null)
+        leave()
+      },
+      deleteAccount: async (current) => {
+        await accountService.deleteAccount(current)
+        leave()
       },
       update: async (change) => enter(await accountService.updateAccount(change)),
       refresh,
     }),
-    [account, enter, signIn, refresh]
+    [account, enter, signIn, leave, refresh]
   )
 
   if (account === undefined) return null

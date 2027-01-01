@@ -130,6 +130,7 @@ describe('le vrai serveur', () => {
     const health = await fetch(`${url}/api/health`);
     assert.strictEqual(health.headers.get('x-powered-by'), null);
     assert.strictEqual(health.headers.get('x-content-type-options'), 'nosniff');
+    assert.match(health.headers.get('strict-transport-security'), /max-age=31536000/);
     assert.match(health.headers.get('content-security-policy'), /frame-ancestors 'self'/);
     for (const res of [await post('/account/login', '{'), await fetch(`${url}/api/rooms/%E0%A4%A`)]) {
       assert.strictEqual(res.status, 400);

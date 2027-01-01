@@ -9,7 +9,7 @@ import { stageOf } from '@/lib/avatar/player'
 import { VARIANT_ICONS } from '@/lib/game/variantIcons'
 import { type Category, type CategoryInfo, DEFAULT_CATEGORIES } from '@/types'
 import { loadCategories } from '@/services/categoryService'
-import { loadBankSummary } from '@/services/bankService'
+import { BANK_RETRY_MS, loadBankSummary } from '@/services/bankService'
 import { isSubTheme, parentOf, subThemeLabel, subThemesOf, themeNameOf } from '@/lib/game/subThemes'
 import { universesOf, type Universe } from '@/lib/game/universes'
 import { TIMING } from '@/services/gameService'
@@ -176,18 +176,22 @@ export default function RoomConfigPanel({
 
   useEffect(() => {
     let cancelled = false
+    let retry: number | undefined
     const loadThemes = async () => {
       const cats = await loadCategories()
       if (cancelled) return
       setCategoryInfos(cats.length > 0 ? cats : DEFAULT_CATEGORIES)
       // Le résumé public de la banque (F-02) : des nombres par thème, aucune réponse
       const summary = await loadBankSummary()
-      // Banque injoignable : les thèmes cochés restent affichés, sans choix possible
-      if (summary && !cancelled) setCountsByCategory(new Map(Object.entries(summary.categories)))
+      if (cancelled) return
+      // Banque injoignable : en attendant, les thèmes cochés restent affichés, sans choix possible
+      if (summary) setCountsByCategory(new Map(Object.entries(summary.categories)))
+      else retry = window.setTimeout(loadThemes, BANK_RETRY_MS)
     }
-    loadThemes()
+    void loadThemes()
     return () => {
       cancelled = true
+      window.clearTimeout(retry)
     }
   }, [])
 

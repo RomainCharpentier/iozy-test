@@ -73,7 +73,6 @@ export function useCreateRoom(preload: boolean) {
         playerName: name,
         questionCount,
         timeLimit: custom?.timeLimit ?? format.timeLimit,
-        origin: 'quick',
         role: 'host',
         stage: 'lobby',
         preset,

@@ -56,7 +56,6 @@ vi.mock('@/utils/socket', () => ({
   getSocket: () => fakeSocket,
   setCurrentRoom: () => {},
   clearCurrentRoom: () => clearCurrentRoom(),
-  disconnectSocketIfConnected: () => {},
 }))
 
 // Lecteur factice : le test déclenche lui-même onMediaReady / onMediaStart
@@ -263,6 +262,16 @@ describe('Quitter la page en pleine partie', () => {
     })
     expect(event.defaultPrevented).toBe(true)
     expect(leaveEmits()).toBe(0)
+  })
+
+  it('au podium, plus rien à perdre : la page se ferme sans demander', () => {
+    startLoading()
+    server('game:end', { players })
+    const event = new Event('beforeunload', { cancelable: true })
+    act(() => {
+      window.dispatchEvent(event)
+    })
+    expect(event.defaultPrevented).toBe(false)
   })
 
   it('recharger ou fermer la page ne quitte pas le salon : la grâce du serveur garde la place (A-13)', () => {

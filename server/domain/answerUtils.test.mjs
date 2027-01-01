@@ -41,6 +41,11 @@ test('un autre numéro est une autre œuvre, pas une faute de frappe', () => {
   assert.ok(matchesAnswer('finalfantasyvii', { answer: 'Final Fantasy VII' }));
   assert.ok(matchesAnswer('ff10', { answer: 'Final Fantasy X' }));
   assert.ok(matchesAnswer('Terminator II', { answer: 'Terminator 2' }));
+  // Un titre long laisse deux fautes : la suite n'est pas le premier opus mal tapé
+  assert.ok(!matchesAnswer('La Reine des Neiges II', { answer: 'La Reine des Neiges' }));
+  assert.ok(!matchesAnswer('Les Gardiens de la Galaxie', { answer: 'Les Gardiens de la Galaxie 2' }));
+  assert.ok(matchesAnswer('La Reine des Neiges 1', { answer: 'La Reine des Neiges' }));
+  assert.ok(matchesAnswer('Les Quatre Fantastiquess', { answer: 'Les Quatre Fantastiques' }));
   assert.ok(matchesAnswer('personna 5', { answer: 'Persona 5' }), 'la faute de frappe reste tolérée');
   assert.ok(matchesAnswer('seven', { answer: 'Se7en' }));
 });

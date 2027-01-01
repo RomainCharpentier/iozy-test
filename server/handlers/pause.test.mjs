@@ -191,6 +191,14 @@ describe('Pause (F-05)', () => {
     assert.strictEqual(host.received('game:my-answer').length, 0)
   })
 
+  test('hors du salon, l’état de la partie ne se demande pas', async () => {
+    const { roomCode } = await playing({ rules: CLASSIC })
+    const stranger = await server.connect()
+    stranger.emit('game:get-state', { roomCode })
+    await sleep(150)
+    assert.deepStrictEqual(stranger.log, [])
+  })
+
   test('pause pendant la révélation : la suivante attend le resume, puis le reste de la révélation', async () => {
     const { host, paul, roomCode } = await playing({ rules: CLASSIC })
     host.emit('game:reveal-now', { roomCode })

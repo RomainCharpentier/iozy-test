@@ -22,7 +22,13 @@ class FakeSocket extends FakeEmitter {
   connected = false
   active = true
   io = new FakeEmitter()
-  emit = vi.fn()
+  // Comme le vrai : hors connexion, un envoi attend dans le tampon
+  sendBuffer: { data: unknown[] }[] = []
+  sent: unknown[] = []
+  emit = vi.fn((...data: unknown[]) => {
+    if (this.connected) this.sent.push(data[0])
+    else this.sendBuffer.push({ data })
+  })
   connect = vi.fn(() => {
     this.active = true
   })
@@ -31,7 +37,10 @@ class FakeSocket extends FakeEmitter {
     this.active = false
   })
   simulateConnect() {
+    this.io.trigger('open')
     this.connected = true
+    // Le tampon part avant l'événement « connect »
+    this.sent.push(...this.sendBuffer.splice(0).map((p) => p.data[0]))
     this.trigger('connect')
   }
   simulateDisconnect(reason = 'transport close') {
@@ -74,11 +83,10 @@ describe('utils/socket', () => {
   })
 
   it("relance la connexion d'un socket déconnecté manuellement sans en recréer un", async () => {
-    const { connectSocket, disconnectSocketIfConnected } = await loadModule()
+    const { connectSocket } = await loadModule()
     const s = connectSocket() as unknown as FakeSocket
     s.simulateConnect()
-    disconnectSocketIfConnected()
-    expect(s.disconnect).toHaveBeenCalled()
+    s.disconnect()
 
     const again = connectSocket()
     expect(again).toBe(s)
@@ -116,6 +124,19 @@ describe('utils/socket', () => {
     s.simulateDisconnect()
     s.simulateConnect()
     expect(s.emit.mock.calls.filter(([e]) => e === 'room:rejoin')).toHaveLength(2)
+  })
+
+  it('ce qui est fait pendant la coupure part après le retour au salon', async () => {
+    const { connectSocket, setCurrentRoom } = await loadModule()
+    const s = connectSocket() as unknown as FakeSocket
+    s.simulateConnect()
+    setCurrentRoom('ABCD')
+    s.simulateDisconnect()
+    s.emit('room:settings', { isPublic: false })
+    // Une tentative qui n'aboutit pas ne laisse pas un second retour dans le tampon
+    s.io.trigger('open')
+    s.simulateConnect()
+    expect(s.sent).toEqual(['room:rejoin', 'room:settings'])
   })
 
   it("n'émet pas room:rejoin après avoir quitté la room", async () => {

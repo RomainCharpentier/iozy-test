@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeTeams, membersByTeam, teamLabel, teamStandings, teamsReady } from '@/lib/game/teams'
+import { activeTeams, membersByTeam, teamStandings, teamsReady } from '@/lib/game/teams'
 import type { Player } from '@/lib/game/types'
 
 const p = (id: string, team?: string, extra: Partial<Player> = {}): Player =>
@@ -9,8 +9,6 @@ describe('équipes', () => {
   it('0 = chacun pour soi, sinon les N premières équipes', () => {
     expect(activeTeams(0)).toEqual([])
     expect(activeTeams(3).map((t) => t.id)).toEqual(['rose', 'violet', 'cyan'])
-    expect(teamLabel('ambre')).toBe('Équipe Ambre')
-    expect(teamLabel(null)).toBe('Sans équipe')
   })
 
   it("range les joueurs par équipe, sans l'animateur", () => {

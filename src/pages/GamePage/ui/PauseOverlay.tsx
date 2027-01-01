@@ -1,5 +1,6 @@
 import styles from '@/pages/GamePage/ui/PauseOverlay.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
+import { useEffect, useRef } from 'react'
 import { Pause, Play, TvMinimal } from 'lucide-react'
 import type { RoomPause } from '@/pages/GamePage/useRoomControl'
 
@@ -21,9 +22,24 @@ export default function PauseOverlay({
   onResume: () => void
   onContinueWithoutScreen: () => void
 }) {
+  const ref = useRef<HTMLDivElement>(null)
+  // Le focus va au panneau, pas au bouton : une touche tapée à cet instant relancerait la partie
+  useEffect(() => {
+    const before = document.activeElement
+    ref.current?.focus({ preventScroll: true })
+    return () => {
+      if (before instanceof HTMLElement) before.focus({ preventScroll: true })
+    }
+  }, [])
   const screenLost = pause.reason === 'screen-lost' && !screenConnected
   return (
-    <div className={styles.scrim} role="alertdialog" aria-labelledby="pause-title">
+    <div
+      ref={ref}
+      tabIndex={-1}
+      className={styles.scrim}
+      role="alertdialog"
+      aria-labelledby="pause-title"
+    >
       <div className={`iozy-verre--fort ${styles.card}`}>
         <span className={styles.icon} aria-hidden="true">
           {screenLost ? <TvMinimal size={28} /> : <Pause size={28} />}

@@ -202,7 +202,9 @@ export function deleteAccount(id, now = Date.now()) {
     const data = await readAll();
     if (!data.accounts.some(a => a.id === id)) return false;
     await writeAll({
-      accounts: data.accounts.filter(a => a.id !== id),
+      accounts: data.accounts
+        .filter(a => a.id !== id)
+        .map(a => (a.friends?.includes(id) ? { ...a, friends: a.friends.filter(other => other !== id) } : a)),
       sessions: data.sessions.filter(s => s.accountId !== id),
     }, now);
     return true;

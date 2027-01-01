@@ -33,7 +33,7 @@ const forAccount = handle => async (req, res) => {
 
 /** GET /api/proposals/mine - les miennes, la plus récente d'abord */
 export const getMyProposals = forAccount(async (req, res, account) => {
-  const mine = (await loadProposals()).filter(p => p.accountId === account.id);
+  const mine = (await loadProposals(Date.now(), { recent: true })).filter(p => p.accountId === account.id);
   res.json(mine.reverse().map(toPublicProposal));
 });
 
@@ -62,7 +62,7 @@ export const removeMyProposal = forAccount(async (req, res, account) => {
 export async function getProposals(req, res) {
   try {
     res.set('Cache-Control', 'no-store');
-    const pending = (await loadProposals()).filter(p => p.status === 'pending');
+    const pending = (await loadProposals(Date.now(), { recent: true })).filter(p => p.status === 'pending');
     // Un compte supprimé entre-temps : la proposition reste, sans auteur
     const accounts = new Map(pending.length ? (await listAccounts()).map(({ account }) => [account.id, account]) : []);
     res.json(pending.map(p => {

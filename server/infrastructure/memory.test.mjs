@@ -10,6 +10,7 @@ import path from 'path';
 import { addGameToEvening, loadEvenings, findEvening, updateEvening, eraseIdentity, EveningNotFoundError } from './eveningRepository.js';
 import { loadExtractStats, recordExtractStats } from './extractStatsRepository.js';
 import { CorruptedDataFileError } from './jsonFile.js';
+import { store } from './storage.js';
 import { dataFilePath } from './dataFile.js';
 
 describe('Dépôts de la mémoire', () => {
@@ -54,6 +55,24 @@ describe('Dépôts de la mémoire', () => {
     assert.strictEqual(await findEvening('absente'), null);
   });
 
+  test('beaucoup de soirées : compressées, sous la limite de Redis, et relues entières', async () => {
+    const now = new Date().toISOString();
+    const evenings = Array.from({ length: 300 }, (_, i) => ({
+      ...record(`soiree-${i}`, now), title: 't', updatedAt: now,
+      games: Array.from({ length: 30 }, () => record('', now).game),
+    }));
+    const plain = JSON.stringify({ evenings });
+    // Un fichier écrit avant la compression se lit toujours
+    await fs.writeFile(process.env.EVENINGS_FILE, plain);
+    await addGameToEvening(record('neuve', now));
+    const { size } = await fs.stat(process.env.EVENINGS_FILE);
+    assert.ok(size < plain.length / 5, `${size} octets pour ${plain.length}`);
+    assert.strictEqual((await loadEvenings()).length, 301);
+    await addGameToEvening(record('neuve', now));
+    assert.strictEqual((await findEvening('neuve')).games.length, 2);
+    assert.strictEqual((await findEvening('soiree-7')).games.length, 30);
+  });
+
   test('conservation : retirées à l’écriture, ignorées à la lecture', async () => {
     const old = new Date(Date.now() - 400 * 86400000).toISOString();
     await fs.writeFile(process.env.EVENINGS_FILE, JSON.stringify({ evenings: [{ ...record('vieille', old), title: 't', participants: [], games: [], updatedAt: old }] }));
@@ -77,6 +96,15 @@ describe('Dépôts de la mémoire', () => {
     assert.strictEqual(await eraseIdentity({ deviceKey: 'dk1', accountKey: null }), 0);
     const text = await fs.readFile(process.env.EVENINGS_FILE, 'utf-8');
     assert.ok(!text.includes('dk1') && !text.includes('Paul'));
+  });
+
+  test('soirée inconnue, refus, rien à effacer : pas de lecture complète (elle se compte chez Redis)', async t => {
+    await addGameToEvening(record('e1', new Date().toISOString()));
+    const read = t.mock.method(store, 'read');
+    await assert.rejects(updateEvening('inventee', e => e), EveningNotFoundError);
+    await assert.rejects(updateEvening('e1', () => { throw new Error('refusé'); }), /refusé/);
+    assert.strictEqual(await eraseIdentity({ deviceKey: 'inconnu', accountKey: null }), 0);
+    assert.strictEqual(read.mock.callCount(), 0);
   });
 
   test('fichier illisible : erreur, jamais écrasé', async () => {

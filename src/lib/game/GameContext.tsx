@@ -42,8 +42,6 @@ interface GameState {
   questionCount?: number
   /** Chrono proposé par défaut dans le salon (le format choisi), en secondes */
   timeLimit?: number
-  /** D'où vient la partie : « Retour » du salon y ramène (partie rapide : accueil). */
-  origin?: 'quick' | 'themes'
   /** Hôte (il a créé le salon) ou invité : `/salon/:code` choisit l'écran du salon */
   role?: 'host' | 'guest'
   /** Au salon ou en partie, sous la même adresse `/salon/:code` (la coquille s'efface en partie) */
@@ -56,8 +54,6 @@ interface GameContextType {
   gameState: GameState | null
   setGameState: (state: GameState | null) => void
   updateGameState: (updates: Partial<GameState>) => void
-  setRoomCode: (code: string) => void
-  startGame: () => void
   clearGameState: () => void
 }
 
@@ -84,25 +80,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setRawGameState((prev) => (prev ? { ...prev, ...updates } : prev))
   }, [])
 
-  const setRoomCode = useCallback((code: string) => {
-    setRawGameState((prev) =>
-      prev
-        ? { ...prev, roomCode: code }
-        : {
-            categories: [],
-            questions: [],
-            gameMode: 'online',
-            players: [],
-            playerName: '',
-            roomCode: code,
-          }
-    )
-  }, [])
-
-  const startGame = useCallback(() => {
-    // Cette fonction peut être utilisée pour marquer le début du jeu
-  }, [])
-
   /** Oublie le salon et le quitte côté serveur */
   const clearGameState = useCallback(() => {
     setGameState(null)
@@ -113,11 +90,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       gameState,
       setGameState,
       updateGameState,
-      setRoomCode,
-      startGame,
       clearGameState,
     }),
-    [gameState, setGameState, updateGameState, setRoomCode, startGame, clearGameState]
+    [gameState, setGameState, updateGameState, clearGameState]
   )
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>

@@ -194,7 +194,6 @@ const SOUNDS = {
 } satisfies Record<string, Voice[]>
 
 export type SoundName = keyof typeof SOUNDS
-export const SOUND_NAMES = Object.keys(SOUNDS) as SoundName[]
 
 /** « Tu entends ? » (A-14) : deux secondes de notes */
 const CHECK = run([G4, C5, E5, G5, E5, G5, C6, C6], 0.25, 0.25, 0.22)

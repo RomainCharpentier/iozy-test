@@ -50,12 +50,14 @@ export function isValidRoomCode(roomCode) {
 }
 
 /**
- * Identifiant de joueur : chaîne non vide de longueur raisonnable
+ * Identifiant de joueur : chaîne non vide de longueur raisonnable. Il sert de clé d'objet :
+ * un nom que tout objet porte déjà est refusé.
  */
 export function isValidPlayerId(playerId) {
   return typeof playerId === 'string'
     && playerId.trim().length > 0
-    && playerId.length <= LIMITS.PLAYER_ID_MAX;
+    && playerId.length <= LIMITS.PLAYER_ID_MAX
+    && !(playerId in {});
 }
 
 /**

@@ -158,7 +158,6 @@ export default function Game({
     phaseRef.current = p
   }
   const questionsRef = useRef<Question[]>([])
-  const timeoutRefs = useRef<number[]>([])
   const mediaStartTimeRef = useRef<number | null>(null) // Timestamp quand le média commence vraiment à jouer
   const isTransitioningRef = useRef(false)
   const timerIntervalRef = useRef<number | null>(null)
@@ -318,8 +317,6 @@ export default function Game({
     lastSkipVoteTimeRef.current = 0
 
     clearTimerInterval()
-    timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
-    timeoutRefs.current = []
     clearGoFallback()
 
     setGamePlayers(players.map((p) => ({ ...p, score: 0 })))
@@ -587,6 +584,8 @@ export default function Game({
     // période de grâce (20 s), et un rechargement s'y raccroche (A-13). Un onglet fermé
     // pour de bon libère la place à la fin de la grâce. Quitter se fait par « Quitter ».
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      // Au podium, plus rien à perdre
+      if (gameEndedRef.current) return
       // Note: Les navigateurs modernes ignorent le message personnalisé
       e.preventDefault()
       e.returnValue = ''
@@ -1014,13 +1013,7 @@ export default function Game({
         console.error('[Game] Erreur serveur:', { code, message })
 
         // Erreurs critiques qui nécessitent un message utilisateur
-        const criticalErrors = [
-          'ROOM_NOT_FOUND',
-          'ROOM_FULL',
-          'GAME_ERROR',
-          'NETWORK_ERROR',
-          'INVALID_SESSION',
-        ]
+        const criticalErrors = ['ROOM_NOT_FOUND', 'ROOM_FULL', 'INVALID_SESSION']
         // « Rejouer » ou « Changer les thèmes » refusé : l'écran de fin reste, avec la raison
         const restartErrors = [
           'TEAMS_UNBALANCED',
@@ -1357,8 +1350,6 @@ export default function Game({
       window.removeEventListener('beforeunload', handleBeforeUnload)
       clearGoFallback()
       clearTimerInterval()
-      timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
-      timeoutRefs.current = []
     }
   }, [roomCode])
 
@@ -1377,7 +1368,6 @@ export default function Game({
 
   useEffect(() => {
     return () => {
-      timeoutRefs.current.forEach((timeoutId) => clearTimeout(timeoutId))
       if (readyTimeoutRef.current !== null) clearTimeout(readyTimeoutRef.current)
       clearGoFallback()
     }

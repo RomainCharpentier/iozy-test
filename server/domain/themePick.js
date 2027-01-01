@@ -40,6 +40,8 @@ export function startThemePick(room, random = Math.random) {
   if (themes.length < 2) return null;
   // Ex æquo en bas : l'un d'eux, au hasard. « Survie » : parmi ceux encore debout
   const [last] = shuffle(players.filter(p => p.lives !== 0), random).sort((a, b) => a.score - b.score);
+  // Ceux encore debout sont tous absents
+  if (!last) return null;
   room.game.themePick = { playerId: last.id, themes, durationMs: PICK_MS };
   return room.game.themePick;
 }

@@ -30,14 +30,17 @@ export function isLinkCheckRunning() {
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-async function checkAll({ fetchImpl, delayMs, sleep }) {
+/** La vidéo de chaque extrait de la banque : clé → identifiant YouTube */
+async function videosByKey() {
   const data = await loadQuestions();
   const all = dedupeQuestions(Object.values(data).flatMap(list => (Array.isArray(list) ? list : [])));
+  return new Map(all.map(question => [questionKey(question), extractYouTubeId(question.mediaUrl)]).filter(([key, id]) => key && id));
+}
+
+async function checkAll({ fetchImpl, delayMs, sleep }) {
+  const videos = await videosByKey();
   const keysByVideo = new Map();
-  for (const question of all) {
-    const videoId = extractYouTubeId(question.mediaUrl);
-    const key = questionKey(question);
-    if (!videoId || !key) continue;
+  for (const [key, videoId] of videos) {
     if (!keysByVideo.has(videoId)) keysByVideo.set(videoId, []);
     keysByVideo.get(videoId).push(key);
   }
@@ -57,6 +60,9 @@ async function checkAll({ fetchImpl, delayMs, sleep }) {
     if (status === 'dead') dead += keys.length;
     if (status === 'unplayable') unplayable += keys.length;
   }
+  // Le passage dure plusieurs minutes : un lien corrigé entre-temps n'a pas été vérifié
+  const current = await videosByKey();
+  for (const key of Object.keys(results)) if (current.get(key) !== videos.get(key)) delete results[key];
   if (Object.keys(results).length > 0) await applyCheckResults(results);
   // checked : vidéos interrogées ; dead : extraits marqués morts ; unplayable : signalés
   return { checked, dead, unplayable };

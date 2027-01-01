@@ -8,7 +8,7 @@ import { getSocket } from '@/utils/socket'
 import { soundManager } from '@/utils/sounds'
 import { useRoomSocketCreate } from '@/hooks/useRoomSocket'
 import { TIMING, QUESTION_COUNT } from '@/services/gameService'
-import { countAvailable } from '@/services/bankService'
+import { BANK_RETRY_MS, countAvailable } from '@/services/bankService'
 import RoomConnectingState from '@/pages/RoomCreatorPage/ui/RoomConnectingState'
 import RoomPlayersPanel from '@/pages/RoomCreatorPage/ui/RoomPlayersPanel'
 import RoomConfigPanel from '@/pages/RoomCreatorPage/ui/RoomConfigPanel'
@@ -101,7 +101,9 @@ export default function RoomCreator({
   const [maxPlayers, setMaxPlayers] = useState<number | null>(preset?.maxPlayers ?? null)
   const [lateJoin, setLateJoin] = useState(preset?.lateJoin ?? true)
 
-  const [availableQuestionsCount, setAvailableQuestionsCount] = useState<number>(0)
+  // null : pas encore lu
+  const [availableQuestionsCount, setAvailableQuestionsCount] = useState<number | null>(null)
+  const [bankFailures, setBankFailures] = useState(0)
   // 0 = pas encore réglé : le chargement des questions disponibles pose alors le défaut.
   const [questionCount, setQuestionCount] = useState<number>(0)
   const [isStartingGame, setIsStartingGame] = useState(false)
@@ -158,69 +160,61 @@ export default function RoomCreator({
   )
   const chat = useLobbyChat(roomCode, players)
 
-  // Charger le nombre de questions disponibles lorsque les catégories changent
+  // Le nombre d'extraits des thèmes cochés ; relu tant que le serveur ne répond pas
   useEffect(() => {
     let cancelled = false
+    let retry: number | undefined
     const loadAvailableCount = async () => {
-      try {
-        // Le résumé public suffit (F-02)
-        const availableCount = await countAvailable(gameCategories)
-        if (cancelled) return
-        if (isNaN(availableCount) || availableCount < 0) {
-          setAvailableQuestionsCount(0)
-          setQuestionCount(QUESTION_COUNT.MIN)
-          return
-        }
-        setAvailableQuestionsCount(availableCount)
-        if (availableCount === 0) {
-          setQuestionCount(0)
-          return
-        }
-        const maxCount = Math.max(QUESTION_COUNT.MIN, Math.min(QUESTION_COUNT.MAX, availableCount))
-        const defaultCount = Math.max(
-          QUESTION_COUNT.MIN,
-          Math.min(initialQuestionCount ?? QUESTION_COUNT.DEFAULT, maxCount)
-        )
-        setQuestionCount((prev) => {
-          const prevValue =
-            typeof prev === 'number' && Number.isFinite(prev) && prev >= QUESTION_COUNT.MIN
-              ? prev
-              : null
-          if (prevValue === null) return defaultCount
-          return Math.min(prevValue, maxCount)
-        })
-      } catch (err) {
-        console.error('Error loading available questions count:', err)
-        if (cancelled) return
-        setAvailableQuestionsCount(0)
-        setQuestionCount(QUESTION_COUNT.MIN)
+      // Le résumé public suffit (F-02)
+      const availableCount = await countAvailable(gameCategories)
+      if (cancelled) return
+      if (availableCount === null) {
+        setBankFailures((n) => n + 1)
+        retry = window.setTimeout(loadAvailableCount, BANK_RETRY_MS)
+        return
       }
+      setBankFailures(0)
+      setAvailableQuestionsCount(availableCount)
+      if (availableCount === 0) {
+        setQuestionCount(0)
+        return
+      }
+      const maxCount = Math.max(QUESTION_COUNT.MIN, Math.min(QUESTION_COUNT.MAX, availableCount))
+      const defaultCount = Math.max(
+        QUESTION_COUNT.MIN,
+        Math.min(initialQuestionCount ?? QUESTION_COUNT.DEFAULT, maxCount)
+      )
+      setQuestionCount((prev) =>
+        prev >= QUESTION_COUNT.MIN ? Math.min(prev, maxCount) : defaultCount
+      )
     }
-    loadAvailableCount()
+    void loadAvailableCount()
     return () => {
       cancelled = true
+      window.clearTimeout(retry)
     }
   }, [gameCategories, initialQuestionCount])
+
+  const sendSettings = () =>
+    getSocket()?.emit('room:settings', {
+      roomCode,
+      rules,
+      categories: gameCategories,
+      defaultTimeLimit: timeLimit,
+      hostPlays,
+      difficulty,
+      teams,
+      isPublic,
+      maxPlayers,
+      lateJoin,
+      ...(questionCount > 0 ? { questionCount } : {}),
+    })
 
   // Réglages envoyés au serveur à chaque changement : les invités lisent la partie
   // qui les attend (nombre, thèmes, durée, règle) avant le premier extrait (A-06)
   useEffect(() => {
     if (!roomCode) return
-    const timeoutId = window.setTimeout(() => {
-      getSocket()?.emit('room:settings', {
-        roomCode,
-        rules,
-        categories: gameCategories,
-        defaultTimeLimit: timeLimit,
-        hostPlays,
-        difficulty,
-        teams,
-        isPublic,
-        maxPlayers,
-        lateJoin,
-        ...(questionCount > 0 ? { questionCount } : {}),
-      })
-    }, 150)
+    const timeoutId = window.setTimeout(sendSettings, 150)
     return () => window.clearTimeout(timeoutId)
   }, [
     roomCode,
@@ -335,6 +329,8 @@ export default function RoomCreator({
       socket.on('game:start', handleGameStarted)
       socket.on('error', handleError)
 
+      // Un réglage changé à l'instant attend encore son envoi, et le salon se démonte au départ
+      sendSettings()
       socket.emit('game:start', {
         roomCode,
         defaultTimeLimit: timeLimit,
@@ -355,19 +351,20 @@ export default function RoomCreator({
   const soloStartedRef = useRef(false)
   useEffect(() => {
     if (!preset?.solo || soloStartedRef.current || !roomCode) return
-    if (questionCount === 0 || availableQuestionsCount === 0) return
+    if (questionCount === 0 || !availableQuestionsCount) return
     soloStartedRef.current = true
-    // Les réglages partent 150 ms après un changement, trop tard : le salon se démonte au départ
-    getSocket()?.emit('room:settings', { roomCode, categories: gameCategories, lateJoin })
     void handleStartGame()
     // Un seul lancement, au premier état prêt (handleStartGame lit l’état du rendu courant)
   }, [preset?.solo, roomCode, questionCount, availableQuestionsCount])
 
-  if (!roomCode || (preset?.solo && (isStartingGame || !soloStartedRef.current))) {
+  // Aucun extrait dans ces thèmes : rien à attendre, le salon s'affiche
+  const soloWaiting =
+    preset?.solo && (isStartingGame || (!soloStartedRef.current && availableQuestionsCount !== 0))
+  if (!roomCode || soloWaiting) {
     return (
       <RoomConnectingState
         isConnecting={isConnecting}
-        error={error}
+        error={error ?? (bankFailures >= 3 ? 'Le jeu ne répond pas.' : null)}
         roomGone={roomGone}
         onBack={onBack}
       />
@@ -381,6 +378,7 @@ export default function RoomCreator({
     if (!hostPlays && players.filter((p) => !p.isHost).length === 0)
       return 'Pour animer, il faut au moins un joueur'
     if (!teamsReady(players, teams)) return 'Il faut au moins deux équipes avec des joueurs'
+    if (availableQuestionsCount === null) return 'Chargement des extraits…'
     if (availableQuestionsCount === 0) return 'Aucun extrait disponible'
     return null
   }
@@ -451,7 +449,7 @@ export default function RoomCreator({
         }
         timeLimit={timeLimit}
         questionCount={questionCount >= QUESTION_COUNT.MIN ? questionCount : 0}
-        availableQuestionsCount={Math.max(0, availableQuestionsCount || 0)}
+        availableQuestionsCount={availableQuestionsCount ?? 0}
         onTimeLimitChange={setTimeLimit}
         onQuestionCountChange={setQuestionCount}
         onStartGame={handleStartGame}
@@ -461,7 +459,7 @@ export default function RoomCreator({
           players.length > 0 &&
           (hostPlays || players.some((p) => !p.isHost)) &&
           teamsReady(players, teams) &&
-          availableQuestionsCount > 0
+          !!availableQuestionsCount
         }
         startError={getStartError()}
         isStarting={isStartingGame}

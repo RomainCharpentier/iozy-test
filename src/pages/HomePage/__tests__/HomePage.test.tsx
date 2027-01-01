@@ -92,7 +92,6 @@ describe('On joue ?', () => {
     expect(lastState?.questions).toHaveLength(0)
     expect([...(lastState?.categories ?? [])].sort()).toEqual(['animes', 'films'])
     expect(lastState?.playerName).toBe('Romain')
-    expect(lastState?.origin).toBe('quick')
   })
 
   it('un thème ouvre le salon sur ce seul thème', async () => {

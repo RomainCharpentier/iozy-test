@@ -63,6 +63,22 @@ describe('Écran de salon (N-03)', () => {
     assert.strictEqual((await host.waitFor('error')).code, 'INVALID_PAYLOAD')
   })
 
+  test('codes essayés au hasard : vingt ratés, puis même le bon attend', async () => {
+    const host = await server.connect()
+    const screen = await server.connect()
+    const roomCode = await createRoom(host)
+    screen.emit('screen:hello', {})
+    const { code } = await screen.waitFor('screen:code')
+    const wrong = code === '0000' ? '0001' : '0000'
+    for (let i = 0; i < 20; i++) {
+      host.emit('screen:pair', { roomCode, code: wrong })
+      await host.waitFor('error')
+    }
+    host.emit('screen:pair', { roomCode, code })
+    assert.match((await host.waitFor('error')).message, /Trop d’essais/)
+    assert.strictEqual(screen.received('screen:paired').length, 0)
+  })
+
   test('jumelage réussi : l’écran reçoit l’état, l’hôte la confirmation, le salon voit screen sans secret', async () => {
     const host = await server.connect()
     const screen = await server.connect()

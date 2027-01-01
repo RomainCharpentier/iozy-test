@@ -17,8 +17,6 @@ export const QUESTION_COUNT = {
   DEFAULT: 20,
   MIN: 1,
   MAX: 50,
-  // Taille max du pool envoyé au serveur (LIMITS.QUESTIONS_MAX côté serveur)
-  POOL_MAX: 500,
 } as const
 
 /**

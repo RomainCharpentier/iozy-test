@@ -25,8 +25,11 @@ export async function flushMemoryWrites() {
   while (pending.size > 0) await Promise.allSettled([...pending]);
 }
 
+/** Une partie passée sans jouer un seul extrait ne laisse rien */
+const wasPlayed = room => room?.roundHistory?.length > 0;
+
 export function rememberFinishedGame(room) {
-  if (!room) return;
+  if (!wasPlayed(room)) return;
   if (!room.eveningId) room.eveningId = randomUUID();
   const endedAt = new Date().toISOString();
   let record;
@@ -59,7 +62,7 @@ export function rememberFinishedGame(room) {
  * `teams` : le classement des équipes de `game:end` (vide sans équipes).
  */
 export function awardProgress(io, room, teams = []) {
-  if (!room) return;
+  if (!wasPlayed(room)) return;
   // Une équipe ne « gagne » que seule en tête et avec des points
   const leaders = teams.filter(t => t.rank === 1);
   const teamRanks = leaders.length === 1 && leaders[0].score > 0

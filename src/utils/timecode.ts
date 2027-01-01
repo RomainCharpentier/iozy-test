@@ -72,11 +72,6 @@ export function playSecondsOf(timeLimit: number | undefined, rate = 1) {
   return timeLimit && timeLimit * Math.max(1, rate)
 }
 
-/** Fraction de départ aléatoire (solo ; en ligne, c'est le serveur qui la tire) */
-export function randomStartFraction(random: () => number = Math.random): number {
-  return Math.min(0.9999, Math.max(0, Math.floor(random() * 10000) / 10000))
-}
-
 /**
  * Convertit une saisie utilisateur en secondes.
  * Formats acceptés : « 90 », « 1:30 », « 01:30 », « 1:02:03 » (h:mm:ss).

@@ -8,6 +8,7 @@ import { createSkinHandlers } from './skinHandlers.js';
 import { createSkinRepository } from '../infrastructure/skinRepository.js';
 import { CHIBI_AVATARS } from '../domain/chibi.js';
 import { applyCustomSkins } from '../domain/customSkins.js';
+import { store } from '../infrastructure/storage.js';
 
 const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from('fake-png')]);
 const WEBP = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 fake')]);
@@ -35,7 +36,7 @@ function appIn(dir, { admin = true, outfitWriter = null } = {}) {
   return createExpressApp({ writeGuard: (req, res, next) => next(), skinHandlers });
 }
 
-test('atelier : enregistrer, lister, servir, refaire, retirer un skin', async () => {
+test('atelier : enregistrer, lister, servir, refaire, retirer un skin', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iozytest-skins-'));
   const { url, close } = await listen(appIn(dir));
   const post = b => fetch(url + '/api/skins', { method: 'POST', headers: { 'content-type': 'application/json' }, body: b });
@@ -53,6 +54,11 @@ test('atelier : enregistrer, lister, servir, refaire, retirer un skin', async ()
     assert.equal(image.status, 200);
     assert.deepEqual(Buffer.from(await image.arrayBuffer()), WEBP);
     assert.match(image.headers.get('cache-control'), /immutable/);
+
+    // un fichier inventé s'arrête au registre
+    const read = t.mock.method(store, 'read');
+    assert.equal((await fetch(`${url}/api/skins/files/kazoo/pompier/${skin.rev}/invente.webp`)).status, 404);
+    assert.equal(read.mock.callCount(), 0);
 
     // refaire la planche : même sorte, même nom, nouvelle révision, l'ancienne s'efface
     await new Promise(r => setTimeout(r, 5));

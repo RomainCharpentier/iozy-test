@@ -70,6 +70,12 @@ describe('Le dernier choisit', () => {
     assert.strictEqual(startThemePick(room).playerId, 'Zoe');
   });
 
+  test('« Survie » : les joueurs encore debout sont tous absents, personne ne choisit', () => {
+    const room = atRound(3, { rules: { survival: true }, players: ['Lea', 'Zoe', 'Tom', 'Max'] });
+    room.players.forEach((p, i) => Object.assign(p, { lives: i < 2 ? 2 : 0, connected: i >= 2 }));
+    assert.strictEqual(startThemePick(room), null);
+  });
+
   test('la manche spéciale de la place reste, et les quatre titres suivent', () => {
     const room = atRound(3, { rules: { choices: true } });
     room.questions[3].variant = 'tempo';

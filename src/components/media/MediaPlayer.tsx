@@ -12,8 +12,6 @@ interface MediaPlayerProps {
   mediaUrl: string
   autoPlay?: boolean
   showVideo?: boolean
-  restartVideo?: boolean
-  onVideoRestarted?: () => void
   timeLimit?: number // Durée du timer pour faire boucler la vidéo si nécessaire
   shouldPause?: boolean
   onMediaReady?: () => void
@@ -39,8 +37,6 @@ export default function MediaPlayer({
   mediaUrl,
   autoPlay = false,
   showVideo = false,
-  restartVideo = false,
-  onVideoRestarted,
   timeLimit,
   shouldPause = false,
   onMediaReady,
@@ -91,8 +87,6 @@ export default function MediaPlayer({
         mediaUrl={mediaUrl}
         autoPlay={autoPlay}
         showVideo={showVideo}
-        restartVideo={restartVideo}
-        onVideoRestarted={onVideoRestarted}
         timeLimit={timeLimit}
         shouldPause={shouldPause}
         onMediaReady={onMediaReady}
@@ -164,8 +158,6 @@ export default function MediaPlayer({
         autoPlay={autoPlay}
         showVideo={showVideo}
         shouldPause={shouldPause}
-        restartVideo={restartVideo}
-        onVideoRestarted={onVideoRestarted}
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
         startTime={startTime}

@@ -59,7 +59,6 @@ vi.mock('@/utils/socket', () => ({
   getSocket: () => fakeSocket,
   setCurrentRoom: () => {},
   clearCurrentRoom: () => {},
-  disconnectSocketIfConnected: () => {},
 }))
 
 // Lecteur factice : le test déclenche lui-même onMediaReady / onMediaStart

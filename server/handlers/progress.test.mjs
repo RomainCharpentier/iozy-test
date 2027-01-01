@@ -12,6 +12,7 @@ import { startServer, sleep, SPEED, QUESTIONS } from './socketTestKit.mjs'
 import { flushMemoryWrites } from './eveningRecorder.js'
 import { ejectAccount, refreshRoomAccount, setAccountChat, setAccountLookup } from './roomHandlers.js'
 import { createAccount, createSession, findAccountById, updateAccount } from '../infrastructure/accountRepository.js'
+import { loadEvenings } from '../infrastructure/eveningRepository.js'
 import { SESSION_COOKIE } from '../domain/account.js'
 
 const ENV_KEYS = ['ACCOUNTS_FILE', 'EVENINGS_FILE', 'EXTRACT_STATS_FILE']
@@ -101,6 +102,24 @@ describe('Progression en fin de partie', () => {
     assert.strictEqual(stored.progress.xp, gained.xp)
     assert.strictEqual(host.received('account:progress').length, 0, 'l’invité ne reçoit rien')
   })
+})
+
+test('partie passée sans jouer un extrait : ni expérience, ni soirée enregistrée', async () => {
+  const account = await createAccount({ pseudo: 'Vide', passwordHash: 'scrypt$x$y', avatar: '🦊' })
+  const { token } = await createSession(account.id)
+  const host = await server.connect({ extraHeaders: { cookie: `${SESSION_COOKIE}=${token}` } })
+  host.emit('room:create', { playerId: 'id-Vide', playerName: 'Vide', categories: ['pop'] })
+  const { roomCode } = await host.waitFor('room:created')
+  await host.waitFor('room:state', s => s.players[0].level !== null)
+  host.emit('game:start', { roomCode, questions: QUESTIONS.slice(0, 1), defaultTimeLimit: 10, rules: SPEED })
+  await host.waitFor('game:start')
+  host.emit('game:next', { roomCode })
+  const end = await host.waitFor('game:end')
+  await flushMemoryWrites()
+  assert.strictEqual(end.evening.id, undefined, 'pas de lien vers une fiche absente')
+  assert.ok(!(await loadEvenings()).some(e => e.roomCode === roomCode))
+  assert.strictEqual(host.received('account:progress').length, 0)
+  assert.strictEqual((await findAccountById(account.id)).progress?.games ?? 0, 0)
 })
 
 test('compte banni en plein salon : dehors, et il n’entre plus ; chat coupé sur place', async () => {

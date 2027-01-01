@@ -66,6 +66,19 @@ async function networkFirst(request) {
   }
 }
 
+// Une mise en ligne change le nom des fichiers, les anciens ne servent plus. Seulement ceux de plus
+// d'un mois : un onglet encore ouvert sur la version d'avant peut demander les siens.
+const ASSET_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000
+
+async function forgetOldAssets(cache) {
+  for (const request of await cache.keys()) {
+    if (!new URL(request.url, self.location.href).pathname.startsWith(BASE + 'assets/')) continue
+    const response = await cache.match(request)
+    const date = Date.parse(response?.headers.get('date') ?? '')
+    if (Date.now() - date > ASSET_MAX_AGE_MS) await cache.delete(request)
+  }
+}
+
 // Le serveur gratuit s'endort : au-delà, on ouvre la page gardée au lieu d'un écran vide
 const SHELL_TIMEOUT_MS = 2000
 
@@ -86,7 +99,7 @@ async function shell(event) {
       const client = await self.clients.get(event.resultingClientId)
       if (client) client.postMessage({ type: 'SHELL_UPDATED' })
     }
-    return { response, ours: true }
+    return { response, ours: true, changed: text !== before }
   })
 
   if (!cached) {
@@ -99,7 +112,9 @@ async function shell(event) {
       }
     )
   }
-  event.waitUntil(network.catch(() => undefined))
+  event.waitUntil(
+    network.then(({ changed }) => (changed ? forgetOldAssets(cache) : undefined)).catch(() => undefined)
+  )
   const first = await Promise.race([
     network.catch(() => null),
     new Promise((resolve) => setTimeout(resolve, SHELL_TIMEOUT_MS, null)),

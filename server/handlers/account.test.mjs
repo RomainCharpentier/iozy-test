@@ -9,6 +9,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { createExpressApp } from '../config/server.js'
 import { lookupAccount } from './accountHandlers.js'
+import { accountKeyOf } from '../domain/identity.js'
+import { addGameToEvening, findEvening } from '../infrastructure/eveningRepository.js'
 import { normalizePseudo, pseudoKeyOf, hashPassword, verifyPassword, sessionTokenFromCookie } from '../domain/account.js'
 
 const saved = process.env.ACCOUNTS_FILE
@@ -114,6 +116,42 @@ describe('Comptes du jeu', () => {
     assert.deepStrictEqual([unknown.status, unknown.body.error], [401, 'Pseudo ou mot de passe incorrect.'])
     const back = await me.call('POST', '/test/api/account/login', { pseudo: 'lea b', password: 'motdepasse1' })
     assert.deepStrictEqual([back.status, back.body.account.pseudo], [200, 'Léa B'])
+  })
+
+  test('supprimer son compte : mot de passe exigé, puis plus rien de lui', async () => {
+    const me = client(app.url)
+    const friend = client(app.url)
+    await me.call('POST', '/test/api/account/signup', { pseudo: 'Nina', password: 'motdepasse1' })
+    await friend.call('POST', '/test/api/account/signup', { pseudo: 'Oscar', password: 'motdepasse1' })
+    await friend.call('POST', '/test/api/account/friends', { pseudo: 'Nina' })
+    const { id } = await lookupAccount(me.cookie)
+    const now = new Date().toISOString()
+    await addGameToEvening({
+      id: 'soiree-nina', roomCode: 'ABCDEF', startedAt: now,
+      participants: [{ key: 'k1', name: 'Nina', avatar: '🎸', accountKey: accountKeyOf(id) }],
+      game: { endedAt: now, mode: 'classic', source: { categories: [] }, questionCount: 0, ranking: [], extracts: [] },
+    })
+
+    const remove = body => me.call('POST', '/test/api/account/delete', body)
+    const wrong = await remove({ current: 'mauvais12' })
+    assert.deepStrictEqual([wrong.status, wrong.body.field], [400, 'current'])
+    assert.strictEqual((await remove({})).status, 400)
+    assert.strictEqual((await client(app.url).call('POST', '/test/api/account/delete', { current: 'motdepasse1' })).status, 401)
+
+    const cookie = me.cookie
+    const done = await remove({ current: 'motdepasse1' })
+    assert.strictEqual(done.status, 204)
+    assert.match(done.setCookie, /Max-Age=0/)
+    assert.strictEqual(await lookupAccount(cookie), null)
+    const file = await fs.readFile(process.env.ACCOUNTS_FILE, 'utf8')
+    assert.ok(!file.includes('Nina') && !file.includes(id), 'ni compte, ni session, ni ami')
+    assert.strictEqual((await findEvening('soiree-nina')).participants[0].erased, true)
+  })
+
+  test('un admin ne supprime pas son compte ainsi : il en resterait peut-être aucun', async () => {
+    const me = client(app.url)
+    await me.call('POST', '/test/api/account/signup', { pseudo: 'admin', password: 'motdepasse1' })
+    assert.strictEqual((await me.call('POST', '/test/api/account/delete', { current: 'motdepasse1' })).status, 400)
   })
 
   test('deux pièces portées à la suite : aucune ne se perd', async () => {

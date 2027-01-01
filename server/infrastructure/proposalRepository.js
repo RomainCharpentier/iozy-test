@@ -15,11 +15,13 @@ const getFile = () => process.env.PROPOSALS_FILE || DEFAULT_FILE;
 
 const withWriteLock = createWriteLock();
 
-export async function loadProposals(now = Date.now()) {
+/** `recent` : pour afficher, jamais avant de modifier (storage.js) */
+export async function loadProposals(now = Date.now(), { recent = false } = {}) {
   const all = await readJsonFile(getFile(), {
     empty: () => [],
     isValid: data => Array.isArray(data) && data.every(p => typeof p?.id === 'string' && typeof p.mediaUrl === 'string'),
     label: 'Propositions illisibles',
+    recent,
   });
   return all.filter(proposal => !isExpired(proposal, now));
 }

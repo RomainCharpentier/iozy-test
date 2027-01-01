@@ -10,6 +10,9 @@ import { isSubTheme } from '@/lib/game/subThemes'
 
 export type { BankSummary }
 
+/** Serveur muet : le salon relit la banque à ce rythme */
+export const BANK_RETRY_MS = 3000
+
 /** Le résumé public ; `null` quand le serveur ne répond pas. */
 export async function loadBankSummary(): Promise<BankSummary | null> {
   try {
@@ -35,11 +38,11 @@ export function countForCategories(summary: BankSummary, categories: Category[])
     .reduce((sum, group) => sum + group.count, 0)
 }
 
-/** Extraits disponibles pour ces thèmes ; 0 si le serveur ne répond pas. */
-export async function countAvailable(categories: Category[]): Promise<number> {
+/** Extraits disponibles pour ces thèmes ; null si le serveur ne répond pas. */
+export async function countAvailable(categories: Category[]): Promise<number | null> {
   if (categories.length === 0) return 0
   const summary = await loadBankSummary()
-  return summary ? countForCategories(summary, categories) : 0
+  return summary && countForCategories(summary, categories)
 }
 
 /** Ce que l'autocomplétion propose : titres, et artistes des chansons */

@@ -132,6 +132,12 @@ describe('Soirées enregistrées (N-02)', () => {
     assert.strictEqual(buildGameRecord(room, '2026-12-04T23:00:00.000Z').game.rules.survival, true);
   });
 
+  test('difficulté : un absent et un arrivant ne comptent pas dans les extraits qu’ils n’ont pas joués', () => {
+    const room = finishedRoom();
+    room.roundHistory[1].seated = ['p-paul'];
+    assert.strictEqual(buildGameRecord(room, '2026-12-04T21:00:00.000Z').stats[0].players, 1);
+  });
+
   test('cumul, fiche publique sans clé secrète, résumé, effacement', () => {
     const room = finishedRoom();
     const first = buildGameRecord(room, '2026-12-04T21:00:00.000Z');

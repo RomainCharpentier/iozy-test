@@ -77,7 +77,11 @@ export function addGameToEvening(record) {
  * Modifie une soirée : `change(evening)` rend la nouvelle soirée (ou lève une erreur,
  * rien n'est écrit). EveningNotFoundError si elle n'existe pas ou plus.
  */
-export function updateEvening(id, change) {
+export async function updateEvening(id, change) {
+  // D'abord sur la lecture récente : une soirée inventée ou un refus ne coûte pas une commande Redis
+  const known = await findEvening(id);
+  if (!known) throw new EveningNotFoundError(id);
+  change(known);
   return withWriteLock(async () => {
     const evenings = await readAll();
     const index = evenings.findIndex(evening => evening.id === id);
@@ -91,7 +95,8 @@ export function updateEvening(id, change) {
 }
 
 /** « Effacer mon nom » partout ; renvoie le nombre de soirées touchées */
-export function eraseIdentity(identity) {
+export async function eraseIdentity(identity) {
+  if (!(await loadEvenings()).some(evening => eraseFromEvening(evening, identity).changed)) return 0;
   return withWriteLock(async () => {
     const evenings = await readAll();
     let erased = 0;

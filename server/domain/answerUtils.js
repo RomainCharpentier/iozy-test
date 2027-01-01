@@ -69,7 +69,10 @@ const lettersOnly = text => text.replace(/[^\p{L}\p{N}]/gu, '');
 /** « Persona 4 » n'est pas « Persona 5 » mal tapé : deux numéros différents, deux œuvres */
 function numbersDiffer(a, b) {
     const [x, y] = [a, b].map(text => withDigits(text).match(/\d+/g)?.join(' '));
-    return Boolean(x && y) && x !== y;
+    if (x && y) return x !== y;
+    // « La Reine des Neiges 2 » n'est pas « La Reine des Neiges » : une suite, sauf le « 1 »
+    const sequel = (x ? a : b).match(/ (\d+)$/)?.[1];
+    return Boolean(sequel) && sequel !== '1';
 }
 
 /** Deux formes normalisées proches : égales aux espaces près, ou à une faute de frappe près */

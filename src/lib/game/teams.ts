@@ -23,7 +23,6 @@ export const TEAMS: TeamDef[] = [
 ]
 
 export const TEAM_COUNTS = [0, 2, 3, 4] as const
-export type TeamCount = (typeof TEAM_COUNTS)[number]
 
 /** Les équipes en jeu pour un nombre réglé (0 = pas d'équipes) */
 export function activeTeams(count: number | null | undefined): TeamDef[] {
@@ -32,12 +31,6 @@ export function activeTeams(count: number | null | undefined): TeamDef[] {
 
 export function teamById(id: string | null | undefined): TeamDef | null {
   return TEAMS.find((t) => t.id === id) ?? null
-}
-
-/** « Équipe Rose » */
-export function teamLabel(id: string | null | undefined): string {
-  const team = teamById(id)
-  return team ? `Équipe ${team.name}` : 'Sans équipe'
 }
 
 /** Les joueurs (hors animateur) rangés par équipe, dans l'ordre des équipes */

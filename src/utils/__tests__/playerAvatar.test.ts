@@ -1,27 +1,8 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { settingsService } from '@/services/settingsService'
-import {
-  AVATAR_CHOICES,
-  DEFAULT_AVATAR,
-  getLocalPlayerAvatar,
-  getPlayerAvatarLabel,
-} from '@/utils/playerAvatar'
+import { AVATAR_CHOICES, DEFAULT_AVATAR, getLocalPlayerAvatar } from '@/utils/playerAvatar'
 
 describe('playerAvatar', () => {
-  it("affiche l'avatar du joueur s'il existe", () => {
-    expect(getPlayerAvatarLabel({ name: 'Bob', avatar: '🤖' })).toBe('🤖')
-  })
-
-  it("se replie sur l'initiale si l'avatar est absent ou vide", () => {
-    expect(getPlayerAvatarLabel({ name: 'bob' })).toBe('B')
-    expect(getPlayerAvatarLabel({ name: 'bob', avatar: '  ' })).toBe('B')
-  })
-
-  it('gère un nom vide ou commençant par un emoji', () => {
-    expect(getPlayerAvatarLabel({ name: '' })).toBe('?')
-    expect(getPlayerAvatarLabel({ name: '😀abc' })).toBe('😀')
-  })
-
   describe('getLocalPlayerAvatar', () => {
     afterEach(() => settingsService.resetSettings())
 

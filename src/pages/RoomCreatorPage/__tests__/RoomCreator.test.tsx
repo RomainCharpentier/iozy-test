@@ -42,7 +42,6 @@ vi.mock('@/utils/sounds', () => ({
 
 vi.mock('@/utils/socket', () => ({
   getSocket: () => fakeSocket,
-  disconnectSocketIfConnected: vi.fn(),
 }))
 
 vi.mock('@/services/categoryService', () => ({
@@ -63,7 +62,9 @@ vi.mock('@/services/questionService', () => ({
 vi.mock('@/services/bankService', async () => {
   const { summaryOf } = await import('@/test/bankSummary')
   return {
-    countAvailable: async (cats: string[]) => (await getQuestionsForCategories(cats)).length,
+    BANK_RETRY_MS: 3000,
+    countAvailable: async (cats: string[]) =>
+      (await getQuestionsForCategories(cats))?.length ?? null,
     loadBankSummary: () => getAllQuestions().then(summaryOf, () => null),
   }
 })
@@ -156,6 +157,57 @@ describe('RoomCreator', () => {
       fireEvent.click(start)
     })
     expect(fakeSocket.emit).not.toHaveBeenCalledWith('game:start', expect.anything())
+  })
+
+  describe('banque qui ne répond pas', () => {
+    beforeEach(() => vi.useFakeTimers())
+    afterEach(() => vi.useRealTimers())
+    const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
+    const solo = () =>
+      render(
+        <RoomCreator
+          categories={['anime']}
+          playerName="Hôte"
+          preset={{ solo: true }}
+          onRoomCreated={vi.fn()}
+          onBack={vi.fn()}
+        />
+      )
+
+    it('au salon : « Lancer » se débloque dès qu’elle revient', async () => {
+      getQuestionsForCategories.mockResolvedValueOnce(null)
+      renderCreator()
+      await wait(0)
+      const start = () =>
+        screen.getByRole('button', { name: /Lancer la partie/ }) as HTMLButtonElement
+      expect(start().disabled).toBe(true)
+      expect(screen.queryByText('Aucun extrait disponible')).toBeNull()
+      await wait(3000)
+      expect(start().disabled).toBe(false)
+    })
+
+    it('en solo : la partie part dès qu’elle revient', async () => {
+      getQuestionsForCategories.mockResolvedValueOnce(null)
+      solo()
+      await wait(0)
+      expect(fakeSocket.emit).not.toHaveBeenCalledWith('game:start', expect.anything())
+      await wait(3000)
+      expect(fakeSocket.emit).toHaveBeenCalledWith('game:start', expect.anything())
+    })
+
+    it('en solo, toujours muette : l’écran le dit et propose de réessayer', async () => {
+      getQuestionsForCategories.mockResolvedValue(null)
+      solo()
+      await wait(10_000)
+      expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+    })
+
+    it('en solo, aucun extrait dans ces thèmes : le salon s’affiche', async () => {
+      getQuestionsForCategories.mockResolvedValue([])
+      solo()
+      await wait(0)
+      expect(screen.getByText('Aucun extrait disponible')).toBeTruthy()
+    })
   })
 
   it('prévient et sélectionne le lien quand le presse-papiers est indisponible', async () => {
@@ -439,6 +491,25 @@ describe('RoomCreator : places, arrivées et essais', () => {
       })
     )
     expect(screen.getByTestId('rules-brief').textContent ?? '').toContain('5 essais')
+  })
+
+  it('un réglage changé juste avant « Lancer » part avant la partie', async () => {
+    renderCreator()
+    await waitFor(() =>
+      expect(
+        (screen.getByRole('button', { name: /Lancer la partie/ }) as HTMLButtonElement).disabled
+      ).toBe(false)
+    )
+    await openRules()
+    fireEvent.change(screen.getByTestId('room-places'), { target: { value: '8' } })
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Lancer la partie/ }))
+    })
+    const sent = fakeSocket.emit.mock.calls.map(([event, payload]) => [event, payload.maxPlayers])
+    expect(sent.slice(-2)).toEqual([
+      ['room:settings', 8],
+      ['game:start', undefined],
+    ])
   })
 
   it('moins de places que de joueurs : personne n’est renvoyé, on le dit', async () => {

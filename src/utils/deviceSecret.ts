@@ -6,6 +6,9 @@
  */
 const DEVICE_SECRET_KEY = 'iozytest-device-secret'
 
+/** Stockage refusé (navigation privée stricte) : un secret pour cette visite */
+let visitSecret: string | null = null
+
 function randomSecret(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
     return `${crypto.randomUUID()}${crypto.randomUUID()}`.replace(/-/g, '')
@@ -23,7 +26,6 @@ export function getDeviceSecret(): string {
     localStorage.setItem(DEVICE_SECRET_KEY, secret)
     return secret
   } catch {
-    // Stockage refusé (navigation privée stricte) : un secret pour cette visite
-    return randomSecret()
+    return (visitSecret ??= randomSecret())
   }
 }

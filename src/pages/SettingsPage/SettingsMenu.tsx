@@ -11,6 +11,7 @@ import {
   LogOut,
   Play,
   RotateCcw,
+  Trash2,
   UserX,
   Volume2,
 } from 'lucide-react'
@@ -20,6 +21,7 @@ import { soundManager } from '@/utils/sounds'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { destinationLabelFor } from '@/components/layout/navItems'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
+import DeleteAccountForm from '@/pages/SettingsPage/DeleteAccountForm'
 import PasswordForm from '@/pages/SettingsPage/PasswordForm'
 import MyCard from '@/pages/ProfilePage/ui/MyCard'
 import { ERASED_NAME, eraseMyName } from '@/services/eveningService'
@@ -34,6 +36,7 @@ export default function SettingsMenu() {
   const [showResetDialog, setShowResetDialog] = useState(false)
   const [confirmErase, setConfirmErase] = useState(false)
   const [editPassword, setEditPassword] = useState(false)
+  const [deleting, setDeleting] = useState(false)
   const account = useAccount()
   const { logout } = useAccountActions()
 
@@ -214,6 +217,22 @@ export default function SettingsMenu() {
                 Réinitialiser
               </button>
             </div>
+            {account && !account.admin && (
+              <div className={styles.row}>
+                <span>Mon compte</span>
+                <button
+                  type="button"
+                  className={`${ds.btn} ${ds.btnTertiary} ${styles.reset}`}
+                  aria-label="Supprimer mon compte"
+                  aria-expanded={deleting}
+                  onClick={() => setDeleting(!deleting)}
+                >
+                  <Trash2 size={16} aria-hidden="true" />
+                  Supprimer
+                </button>
+              </div>
+            )}
+            {account && !account.admin && deleting && <DeleteAccountForm pseudo={account.pseudo} />}
           </div>
         </section>
       </div>

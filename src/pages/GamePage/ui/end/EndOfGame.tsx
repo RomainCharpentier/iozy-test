@@ -49,7 +49,8 @@ export default function EndOfGame({
   const showEvening = !!evening && evening.games >= 2
   // La progression n'a de sens que pour un joueur classé (pas l'animateur, pas un écran)
   const self = podium.players.find((p) => p.id === podium.selfId)
-  const showProgress = !!end && !!self && !self.isAnimator
+  // et pour une partie jouée : passée sans un extrait, elle ne rapporte rien
+  const showProgress = !!end && !!self && !self.isAnimator && recap?.rounds.length !== 0
   const showAside = showEvening || moments.length > 0 || showProgress
 
   const eveningLink = evening?.id && (

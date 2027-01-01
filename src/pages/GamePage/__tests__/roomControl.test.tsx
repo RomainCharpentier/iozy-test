@@ -45,6 +45,24 @@ describe('PauseOverlay (F-05)', () => {
     expect(onContinue).toHaveBeenCalled()
   })
 
+  it('prend le focus sans viser « Reprendre », puis le rend', () => {
+    const field = document.body.appendChild(document.createElement('input'))
+    field.focus()
+    const { unmount } = render(
+      <PauseOverlay
+        pause={{ reason: 'host' }}
+        isHost
+        onResume={vi.fn()}
+        onContinueWithoutScreen={vi.fn()}
+      />
+    )
+    // Une touche tapée au moment de la pause ne doit pas relancer la partie
+    expect(document.activeElement).toBe(screen.getByRole('alertdialog'))
+    unmount()
+    expect(document.activeElement).toBe(field)
+    field.remove()
+  })
+
   it('écran revenu : reprendre avec lui', () => {
     const onResume = vi.fn()
     render(

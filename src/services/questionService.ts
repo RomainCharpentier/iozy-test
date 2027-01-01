@@ -3,125 +3,16 @@
  */
 import type { Category, Question, QuestionsData } from '@/types'
 import { questionsApi, ApiError } from '@/api'
-import { QUESTION_COUNT } from '@/services/gameService'
 
 /**
  * Service de questions - API publique
  */
 export class QuestionService {
   /**
-   * Récupère toutes les questions pour les catégories sélectionnées, sans doublon
-   * (une question rangée dans plusieurs catégories n'apparaît qu'une fois)
-   */
-  static async getQuestionsForCategories(categories: Category[]): Promise<Question[]> {
-    let allQuestions: Question[]
-    try {
-      allQuestions = await this.getAllQuestions()
-    } catch {
-      // Lecture seule (jeu) : en cas d'échec, aucune question disponible
-      return []
-    }
-    return this.dedupeQuestions(
-      allQuestions.filter((q) => {
-        const questionCategories = Array.isArray(q.category) ? q.category : [q.category]
-        return questionCategories.some((cat) => categories.includes(cat))
-      })
-    )
-  }
-
-  /**
-   * Retire les doublons (même id ou même mediaUrl) en gardant la première occurrence.
-   * Même règle que dedupeQuestions côté serveur (server/domain/questionDraw.js).
-   */
-  static dedupeQuestions(questions: Question[]): Question[] {
-    const seen = new Set<string>()
-    return questions.filter((q) => {
-      const keys = [q.id ? `id:${q.id}` : null, q.mediaUrl ? `url:${q.mediaUrl}` : null].filter(
-        (key): key is string => key !== null
-      )
-      if (keys.some((key) => seen.has(key))) return false
-      keys.forEach((key) => seen.add(key))
-      return true
-    })
-  }
-
-  /**
-   * Mélange un tableau de questions (algorithme Fisher-Yates), sans modifier l'entrée
-   */
-  static shuffleQuestions(questions: Question[]): Question[] {
-    const shuffled = [...questions]
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-    }
-    return shuffled
-  }
-
-  /**
-   * Prépare le pool envoyé au serveur (game:start) :
-   * dédupliqué, mélangé et borné à QUESTION_COUNT.POOL_MAX.
-   * Le serveur tire lui-même les questions de chaque partie dans ce pool, y compris au « Rejouer ».
-   */
-  static buildQuestionPool(questions: Question[]): Question[] {
-    return this.shuffleQuestions(this.dedupeQuestions(questions)).slice(0, QUESTION_COUNT.POOL_MAX)
-  }
-
-  /**
-   * Applique un timer par défaut à toutes les questions
-   */
-  static applyDefaultTimeLimit(questions: Question[], timeLimit: number): Question[] {
-    return questions.map((q) => ({
-      ...q,
-      timeLimit: timeLimit,
-    }))
-  }
-
-  /**
-   * Génère un ID automatique pour une question
-   * Pour les URLs YouTube, utilise l'URL comme ID (clé primaire)
-   * Sinon, génère un ID basé sur les catégories
-   */
-  static async generateId(mediaUrl: string, categories: Category | Category[]): Promise<string> {
-    // Pour les URLs YouTube, utiliser l'URL comme ID (clé primaire)
-    if (mediaUrl.includes('youtube.com') || mediaUrl.includes('youtu.be')) {
-      return mediaUrl
-    }
-
-    // Pour les autres médias, générer un ID basé sur la première catégorie
-    const categoryArray = Array.isArray(categories) ? categories : [categories]
-    const primaryCategory = categoryArray[0]
-
-    const categoryQuestions = await this.getQuestionsByCategory(primaryCategory)
-    const existingIds = categoryQuestions.map((q) => q.id || q.mediaUrl)
-    let counter = 1
-    let newId = `${primaryCategory}-${counter}`
-
-    while (existingIds.includes(newId)) {
-      counter++
-      newId = `${primaryCategory}-${counter}`
-    }
-
-    return newId
-  }
-
-  /**
    * Récupère toutes les questions
    */
   static async getAllQuestions(): Promise<Question[]> {
-    const allData = await this.getAllQuestionsData()
-    const all: Question[] = []
-    Object.values(allData).forEach((categoryQuestions) => {
-      all.push(...categoryQuestions)
-    })
-    return all
-  }
-
-  /**
-   * Récupère les questions par catégorie
-   */
-  static async getQuestionsByCategory(category: Category): Promise<Question[]> {
-    const allData = await this.getAllQuestionsData()
-    return allData[category] || []
+    return Object.values(await this.loadQuestions()).flat()
   }
 
   /**
@@ -199,12 +90,5 @@ export class QuestionService {
       console.error('Erreur lors de la mise à jour de la question:', error)
       throw error
     }
-  }
-
-  /**
-   * Récupère toutes les données de questions depuis le serveur
-   */
-  private static async getAllQuestionsData(): Promise<QuestionsData> {
-    return await this.loadQuestions()
   }
 }

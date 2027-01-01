@@ -4,7 +4,6 @@
 import {
   fitStartToDuration,
   pickPlayableStart,
-  randomStartFraction,
   START_TIME_MAX,
   formatTimecode,
   getQuestionPlayableEnd,
@@ -13,7 +12,6 @@ import {
   normalizeStartTime,
   parseTimecode,
 } from '@/utils/timecode'
-import { questionSchema } from '@/schemas/questionSchema'
 
 describe('parseTimecode', () => {
   it('accepte un nombre de secondes', () => {
@@ -123,36 +121,6 @@ describe('getQuestionStartTime', () => {
   })
 })
 
-describe('questionSchema.startTime', () => {
-  const base = {
-    mediaUrl: 'https://www.youtube.com/watch?v=abc',
-    answer: 'Réponse',
-    categories: ['films'],
-  }
-
-  it('accepte vide, mm:ss et secondes', () => {
-    for (const startTime of [undefined, '', '1:30', '90']) {
-      expect(questionSchema.safeParse({ ...base, startTime }).success).toBe(true)
-    }
-  })
-
-  it('refuse un format invalide', () => {
-    const result = questionSchema.safeParse({ ...base, startTime: '1:75' })
-    expect(result.success).toBe(false)
-  })
-  it('la fin, facultative, doit venir après le début', () => {
-    expect(questionSchema.safeParse({ ...base, startTime: '0:30', endTime: '' }).success).toBe(true)
-    expect(questionSchema.safeParse({ ...base, startTime: '0:30', endTime: '1:15' }).success).toBe(
-      true
-    )
-    expect(questionSchema.safeParse({ ...base, endTime: '45' }).success).toBe(true)
-    const before = questionSchema.safeParse({ ...base, startTime: '1:00', endTime: '0:45' })
-    expect(before.success).toBe(false)
-    expect(before.error?.issues[0].path).toEqual(['endTime'])
-    expect(questionSchema.safeParse({ ...base, endTime: 'fin' }).success).toBe(false)
-  })
-})
-
 describe('fitStartToDuration', () => {
   it('garde le départ quand l’extrait tient jusqu’à la fin du chrono', () => {
     expect(fitStartToDuration(30, 300, 20)).toBe(30)
@@ -197,11 +165,6 @@ describe('pickPlayableStart (départ aléatoire)', () => {
 
   it('durée inconnue : départ minimum', () => {
     expect(pickPlayableStart(30, undefined, 20, 0.8)).toBe(30)
-  })
-
-  it('randomStartFraction reste dans [0, 1)', () => {
-    expect(randomStartFraction(() => 0)).toBe(0)
-    expect(randomStartFraction(() => 0.99999999)).toBeLessThan(1)
   })
 })
 

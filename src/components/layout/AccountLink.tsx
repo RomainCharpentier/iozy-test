@@ -18,7 +18,7 @@ export default function AccountLink() {
       to="/profil"
       className={styles.player}
       title={`Mon profil — ${account.pseudo}`}
-      aria-label={`Mon profil — ${account.pseudo}`}
+      aria-label={`${account.pseudo} Niv. ${account.level}, mon profil`}
       aria-current={here ? 'page' : undefined}
       data-testid="account-link"
     >

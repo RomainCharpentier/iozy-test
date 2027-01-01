@@ -209,6 +209,18 @@ describe('Contrôle des liens (REST et tâche)', () => {
     }, { linkFetch });
   });
 
+  test('vidéo remplacée pendant la vérification : l’ancien résultat ne marque pas la nouvelle', async () => {
+    const linkFetch = async url => {
+      if (!url.includes('aaaaaaaaaaa')) return { status: 200, text: async () => '{"playabilityStatus":{"status":"OK"}}' };
+      await writeJson(process.env.QUESTIONS_FILE, { ...BANK, anime: [{ ...Q1, mediaUrl: yt('eeeeeeeeeee') }, Q2] });
+      return { status: 404 };
+    };
+    await runLinkChecks({ fetchImpl: linkFetch, sleep: async () => {} });
+    const checks = await readJson(process.env.LINK_CHECKS_FILE);
+    assert.strictEqual(checks.q1, undefined);
+    assert.strictEqual(checks.q2.status, 'ok');
+  });
+
   test('une seule vérification à la fois (409)', async () => {
     let release;
     const gate = new Promise(resolve => { release = resolve; });
@@ -344,6 +356,11 @@ describe('Tirage et signalements en partie (socket)', () => {
     assert.strictEqual(checks[first].status, 'reported');
     assert.strictEqual(checks[first].reports, 2);
 
+    // Un extrait à venir ne se signale pas : personne ne l'a encore entendu
+    await guest._trigger('game:media-error', { roomCode: ROOM, questionIndex: 1 });
+    assert.strictEqual((await readJson(process.env.LINK_CHECKS_FILE))[second], undefined);
+
+    room.currentQuestionIndex = 1;
     await writeJson(process.env.LINK_CHECKS_FILE, { ...checks, [second]: { status: 'dead', checkedAt: 'x' } });
     await guest._trigger('game:media-error', { roomCode: ROOM, questionIndex: 1 });
     checks = await readJson(process.env.LINK_CHECKS_FILE);

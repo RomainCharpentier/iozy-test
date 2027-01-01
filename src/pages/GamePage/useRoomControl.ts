@@ -144,7 +144,6 @@ export function useRoomControl({
   return {
     /** Un écran relié et connecté : le son est sur la télé */
     screenConnected: screen?.connected === true,
-    hasScreen: screen !== null,
     pause,
     themePick,
     isAnimator,

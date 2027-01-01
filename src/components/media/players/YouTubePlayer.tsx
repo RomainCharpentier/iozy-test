@@ -36,8 +36,6 @@ interface YouTubePlayerProps {
   mediaUrl: string
   autoPlay?: boolean
   showVideo?: boolean
-  restartVideo?: boolean
-  onVideoRestarted?: () => void
   timeLimit?: number
   shouldPause?: boolean
   onMediaReady?: () => void
@@ -76,8 +74,6 @@ export default function YouTubePlayer({
   mediaUrl,
   autoPlay = false,
   showVideo = false,
-  restartVideo = false,
-  onVideoRestarted,
   shouldPause = false,
   onMediaReady,
   onMediaStart,
@@ -425,21 +421,6 @@ export default function YouTubePlayer({
   useEffect(() => {
     if (isPlayerReady && playerRef.current) applyRate(playerRef.current, rate)
   }, [rate, isPlayerReady])
-
-  // Gérer le redémarrage
-  useEffect(() => {
-    if (!isPlayerReady || !playerRef.current || !restartVideo) {
-      return
-    }
-
-    if (videoId) {
-      playerRef.current.loadVideoById(videoId, startAtRef.current)
-      hasStartedRef.current = false
-      if (onVideoRestarted) {
-        onVideoRestarted()
-      }
-    }
-  }, [restartVideo, videoId, isPlayerReady, onVideoRestarted])
 
   // Gérer le changement de vidéo (seulement si le player est déjà initialisé)
   useEffect(() => {

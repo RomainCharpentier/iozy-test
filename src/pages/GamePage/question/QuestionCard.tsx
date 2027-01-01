@@ -613,10 +613,8 @@ export default function QuestionCard({
                         mediaUrl={question.mediaUrl}
                         autoPlay={shouldStartMedia && !waitingForGo && mediaReady}
                         showVideo={isRevealPhase}
-                        restartVideo={false}
                         timeLimit={playSecondsOf(totalSeconds, question.rate)}
                         rate={isRevealPhase ? 1 : question.rate}
-                        onVideoRestarted={() => {}}
                         // Pendant la transition, l'extrait se charge mais ne joue pas
                         // Par paliers : silence entre deux paliers
                         shouldPause={

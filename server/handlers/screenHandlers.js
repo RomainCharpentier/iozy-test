@@ -7,6 +7,7 @@
 
 import { getRoomState, isHost, pairScreen, verifyScreenToken } from '../domain/room.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
+import { createCounter } from '../config/rateLimit.js';
 import { broadcastRoomState, sendError } from './emit.js';
 import { screenRepository } from '../infrastructure/screenRepository.js';
 import { syncPlayerToGame, pauseGame, maybeStartQuestion } from './gameHandlers.js';
@@ -14,6 +15,10 @@ import { withPayload, safeTimerCallback, sendInvalidPayload, isValidRoomCode } f
 
 const SCREEN_CODE_RE = /^\d{4}$/;
 const SCREEN_TOKEN_MAX = 128;
+
+// 10 000 codes possibles : sans frein, une télé qui attend se trouve en les essayant tous
+const PAIR_FAILURES_MAX = 20;
+const pairFailures = createCounter({ windowMs: 10 * 60_000 });
 
 /** Sort un ancien écran du salon : prévenu, puis retiré du canal */
 function releaseScreenSocket(io, roomCode, socketId, reason = 'unpaired') {
@@ -79,12 +84,19 @@ export function setupScreenHandlers(socket, io) {
       sendError(socket, 'UNAUTHORIZED', 'Seul l’hôte jumelle un écran');
       return;
     }
+    const from = socket.data?.ip ?? socket.id;
+    if (pairFailures.hit(from) > PAIR_FAILURES_MAX) {
+      sendError(socket, 'SCREEN_CODE_INVALID', 'Trop d’essais. Réessaie dans quelques minutes.');
+      return;
+    }
     const screenSocketId = screenRepository.take(code);
     const screenSocket = screenSocketId ? io.sockets.sockets.get(screenSocketId) : null;
     if (!screenSocket) {
       sendError(socket, 'SCREEN_CODE_INVALID', 'Code inconnu ou expiré : regarde celui affiché sur l’écran.');
       return;
     }
+
+    pairFailures.undo(from);
 
     const { token, previousSocketId } = pairScreen(room, screenSocketId);
     if (previousSocketId && previousSocketId !== screenSocketId) {

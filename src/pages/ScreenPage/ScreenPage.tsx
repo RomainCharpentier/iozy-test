@@ -326,7 +326,6 @@ export default function ScreenPage() {
             mediaUrl={question.mediaUrl}
             autoPlay={!round.waitingForGo}
             showVideo={round.isReveal}
-            restartVideo={false}
             timeLimit={playSecondsOf(total, question.rate)}
             rate={round.isReveal ? 1 : question.rate}
             shouldPause={round.waitingForGo || paused !== null || silent || !!choosingId}

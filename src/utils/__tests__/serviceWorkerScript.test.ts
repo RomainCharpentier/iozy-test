@@ -129,10 +129,22 @@ describe('public/sw.js', () => {
     afterEach(() => vi.unstubAllGlobals())
 
     /** Ouvre `/test/amis` ; `cached` : la page gardée, `answer` : ce que le réseau finit par dire */
-    function visit(cached: string | undefined, answer: Promise<Response>) {
+    function visit(
+      cached: string | undefined,
+      answer: Promise<Response>,
+      assets: Record<string, string> = {}
+    ) {
       const stored = new Map(cached ? [['/test/', new Response(cached)]] : [])
+      for (const [name, date] of Object.entries(assets))
+        stored.set(
+          `http://localhost:8081/test/assets/${name}`,
+          new Response('', { headers: { date } })
+        )
       const cache = {
-        match: async (key: string) => stored.get(key)?.clone(),
+        match: async (key: string | { url: string }) =>
+          stored.get(typeof key === 'string' ? key : key.url)?.clone(),
+        keys: async () => [...stored.keys()].map((url) => ({ url })),
+        delete: async ({ url }: { url: string }) => stored.delete(url),
         put: async (key: string, response: Response) => void stored.set(key, response),
       }
       const messages: unknown[] = []
@@ -162,6 +174,7 @@ describe('public/sw.js', () => {
         background: () => background,
         kept: async () => stored.get('/test/')?.clone().text(),
         messages,
+        names: () => [...stored.keys()].map((url) => url.split('/').pop()),
       }
     }
 
@@ -176,6 +189,20 @@ describe('public/sw.js', () => {
       await visited.background()
       expect(await visited.kept()).toBe(NEW)
       expect(visited.messages).toEqual([{ type: 'SHELL_UPDATED' }])
+    })
+
+    it('une nouvelle version oublie les fichiers de plus d’un mois, pas les récents', async () => {
+      const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toUTCString()
+      const assets = { 'vieux.js': ago(40), 'recent.js': ago(3) }
+      const visited = visit(OLD, Promise.resolve(new Response(NEW)), assets)
+      await visited.text()
+      await visited.background()
+      expect(visited.names()).toEqual(['', 'recent.js'])
+
+      const same = visit(NEW, Promise.resolve(new Response(NEW)), assets)
+      await same.text()
+      await same.background()
+      expect(same.names()).toEqual(['', 'vieux.js', 'recent.js'])
     })
 
     it('réseau normal : la version en ligne, sans prévenir', async () => {

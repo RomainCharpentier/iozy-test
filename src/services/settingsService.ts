@@ -60,12 +60,11 @@ class SettingsService {
 
   // Sauvegarder les settings dans localStorage
   saveSettings(settings: Partial<UserSettings>): void {
+    this.settings = { ...this.settings, ...settings }
+    // Même si le stockage est refusé : le réglage vaut pour cette visite
+    this.applySettings()
     try {
-      this.settings = { ...this.settings, ...settings }
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings))
-
-      // Appliquer les changements immédiatement
-      this.applySettings()
     } catch (error) {
       console.error('Erreur lors de la sauvegarde des settings:', error)
     }

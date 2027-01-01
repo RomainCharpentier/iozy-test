@@ -10,8 +10,6 @@ interface VideoPlayerProps {
   autoPlay?: boolean
   showVideo?: boolean
   shouldPause?: boolean
-  restartVideo?: boolean
-  onVideoRestarted?: () => void
   onMediaReady?: () => void
   onMediaStart?: () => void
   startTime?: number // Timestamp serveur pour synchroniser le démarrage (phase guess si showVideo=false, phase reveal si showVideo=true)
@@ -29,8 +27,6 @@ export default function VideoPlayer({
   autoPlay = false,
   showVideo = false,
   shouldPause = false,
-  restartVideo = false,
-  onVideoRestarted,
   onMediaReady,
   onMediaStart,
   startSeconds = 0,
@@ -199,22 +195,6 @@ export default function VideoPlayer({
       })
     }
   }, [shouldPause, autoPlay])
-
-  // Gérer restartVideo pour la vidéo audio
-  useEffect(() => {
-    const audioVideo = audioVideoRef.current
-    if (!audioVideo || !restartVideo) return
-
-    if (!showVideo) {
-      audioVideo.currentTime = startAtRef.current
-      audioVideo.play().catch((error) => {
-        console.error('Error restarting audio video:', error)
-      })
-      if (onVideoRestarted) {
-        onVideoRestarted()
-      }
-    }
-  }, [restartVideo, showVideo, onVideoRestarted])
 
   // Passage en phase reveal : la vidéo d'affichage repart du point de départ de l'extrait
   // (même passage que pendant la devinette, recalé pour durer tout le reveal), puis la

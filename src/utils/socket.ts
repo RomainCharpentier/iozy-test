@@ -48,21 +48,24 @@ export const clearCurrentRoom = (roomCode?: string | null): void => {
 
 export const getCurrentRoom = (): string | null => currentRoomCode
 
-const handleConnect = () => {
-  const isReconnect = hasConnectedOnce
-  hasConnectedOnce = true
-  console.log('[Socket] Connecté au serveur:', socket?.id, isReconnect ? '(reconnexion)' : '')
-
-  // Après une reconnexion, toujours réintégrer la room : même si le socket.id est conservé
-  // (connectionStateRecovery), le serveur a mis socketId = null sur le joueur
-  if (isReconnect && currentRoomCode && socket) {
-    socket.emit('room:rejoin', {
-      roomCode: currentRoomCode,
-      playerId: getPlayerId(),
-      sessionToken: getSessionToken(currentRoomCode),
-      deviceSecret: getDeviceSecret(),
-    })
-  }
+/**
+ * Reconnexion : toujours réintégrer la room, même si le socket.id est conservé
+ * (connectionStateRecovery), car le serveur a mis socketId = null sur le joueur. En tête du
+ * tampon : ce que le joueur a fait pendant la coupure (réglages, chat, pause…) part tout seul
+ * avant l'événement `connect`, et serait refusé à qui n'est pas encore revenu.
+ */
+const rejoinFirst = (s: Socket) => {
+  // Reste d'une tentative qui n'a pas abouti
+  s.sendBuffer = s.sendBuffer.filter((packet) => packet.data[0] !== 'room:rejoin')
+  if (!hasConnectedOnce || !currentRoomCode) return
+  s.emit('room:rejoin', {
+    roomCode: currentRoomCode,
+    playerId: getPlayerId(),
+    sessionToken: getSessionToken(currentRoomCode),
+    deviceSecret: getDeviceSecret(),
+  })
+  const rejoin = s.sendBuffer.pop()
+  if (rejoin) s.sendBuffer.unshift(rejoin)
 }
 
 /**
@@ -95,7 +98,12 @@ export const connectSocket = (): Socket => {
   })
   socket = s
 
-  s.on('connect', handleConnect)
+  s.io.on('open', () => rejoinFirst(s))
+
+  s.on('connect', () => {
+    console.log('[Socket] Connecté au serveur:', s.id, hasConnectedOnce ? '(reconnexion)' : '')
+    hasConnectedOnce = true
+  })
 
   s.on('disconnect', (reason) => {
     console.log('[Socket] Déconnecté du serveur:', reason)
@@ -135,12 +143,4 @@ export const reconnectSocket = (): void => {
 
 export const getSocket = (): Socket | null => {
   return socket
-}
-
-export const disconnectSocketIfConnected = (): void => {
-  // Déconnexion volontaire : on quitte aussi la room active
-  currentRoomCode = null
-  if (socket && socket.connected) {
-    socket.disconnect()
-  }
 }

@@ -26,6 +26,8 @@ export function recordRound(room, { found = [], foundAt = {}, roundPoints = {}, 
   room.roundHistory = room.roundHistory.filter(r => r.questionIndex !== game.questionIndex);
   room.roundHistory.push({
     questionIndex: game.questionIndex,
+    // Qui jouait vraiment cet extrait : les présents, et qui a trouvé avant de se couper
+    seated: Object.keys(scores).filter(id => found.includes(id) || room.players.find(p => p.id === id).connected !== false),
     found: [...found],
     foundAt: { ...foundAt },
     roundPoints: { ...roundPoints },

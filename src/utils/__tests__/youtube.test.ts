@@ -16,14 +16,17 @@ describe('YouTube utilities', () => {
   it('devine une image fixe d’après le titre (audio, paroles, visualiseur)', () => {
     for (const title of [
       'Hans Zimmer - Time (Official Audio)',
-      'Queen - Don\'t Stop Me Now (Official Lyric Video)',
+      "Queen - Don't Stop Me Now (Official Lyric Video)",
       'One Piece OP 1 - We Are! Lyrics',
       'Ludovico Einaudi - Einaudi: Fly (Official Visualiser)',
       'Ce rêve bleu (De "Aladdin"/Audio Only)',
     ]) {
       expect(looksStill(title)).toBe(true)
     }
-    for (const title of ['Michael Jackson - Billie Jean (Official Video)', 'Rayman Legends - Castle Rock']) {
+    for (const title of [
+      'Michael Jackson - Billie Jean (Official Video)',
+      'Rayman Legends - Castle Rock',
+    ]) {
       expect(looksStill(title)).toBe(false)
     }
   })

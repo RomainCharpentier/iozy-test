@@ -38,7 +38,7 @@ vi.mock('@/components/common/useLobbyChat', () => ({ useLobbyChat: () => ({}) })
 // Le compte vient du résumé public de la banque (F-02)
 vi.mock('@/services/bankService', () => ({
   loadBankSummary: async () => null,
-  countAvailable: async (cats: string[]) => (await getQuestionsForCategories(cats)).length,
+  countAvailable: async (cats: string[]) => (await getQuestionsForCategories(cats))?.length ?? null,
 }))
 
 vi.mock('@/hooks/useRoomSocket', () => ({
@@ -99,6 +99,15 @@ describe('RoomJoiner', () => {
     expect((screen.getByRole('button', { name: /Démarrage…/ }) as HTMLButtonElement).disabled).toBe(
       true
     )
+  })
+
+  it('nombre d’extraits illisible : le serveur décide, on lance quand même', async () => {
+    getQuestionsForCategories.mockResolvedValue(null)
+    renderJoiner()
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Démarrer la partie/ }))
+    })
+    expect(fakeSocket.emit).toHaveBeenCalledWith('game:start', expect.anything())
   })
 
   it('rend le bouton après une erreur du serveur', async () => {

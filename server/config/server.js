@@ -38,6 +38,8 @@ const API_MAX_PER_MINUTE = 1200;
 const SECURITY_HEADERS = {
   'Content-Security-Policy':
     "script-src 'self' https://www.youtube.com https://s.ytimg.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+  // Sans effet en http (dev, réseau local)
+  'Strict-Transport-Security': 'max-age=31536000',
   'X-Content-Type-Options': 'nosniff',
   // YouTube refuse de lire une vidéo sans savoir quel site la montre : l'origine reste envoyée
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -154,6 +156,7 @@ export function createExpressApp({
   api.post('/account/login', accountHandlers.login);
   api.post('/account/logout', accountHandlers.logout);
   api.post('/account/password', accountHandlers.changePassword);
+  api.post('/account/delete', accountHandlers.removeMe);
   api.get('/account/me', accountHandlers.me);
   api.patch('/account/me', accountHandlers.update);
   api.get('/account/progress', accountHandlers.progress);

@@ -154,7 +154,8 @@ export function createSkinHandlers({
     try {
       // Une adresse inventée s'arrête au registre : chaque image lue est une commande Redis
       const { skins } = await repository.read({ recent: true });
-      if (!skins.some(s => s.avatar === avatar && s.outfit === outfit && s.rev === rev)) return res.status(404).end();
+      const known = skins.find(s => s.avatar === avatar && s.outfit === outfit && s.rev === rev);
+      if (!Object.values(known?.files ?? {}).includes(file)) return res.status(404).end();
       const bytes = await repository.readImage(avatar, outfit, rev, file);
       if (!bytes) return res.status(404).end();
       res.type(path.extname(file)).set('Cache-Control', 'public, max-age=31536000, immutable').send(bytes);

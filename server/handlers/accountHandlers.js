@@ -12,6 +12,7 @@
  *   GET   /api/account/prefs                                 → { favoriteThemes, gameTypes }
  *   PUT   /api/account/prefs  { favoriteThemes, gameTypes } → les mêmes, nettoyées
  *   POST  /api/account/password { current, password }        → 204, autres sessions fermées
+ *   POST  /api/account/delete { current }                    → 204, compte supprimé, nom effacé des soirées
  *
  * Écritures en JSON seulement (un formulaire d'un autre site ne passe pas) ; cookie
  * HttpOnly, SameSite=Lax, Secure derrière HTTPS. Trop d'échecs de connexion depuis une
@@ -23,7 +24,7 @@ import {
   isAdmin, isAdminByEnv, isBanned, isEditor, pseudoKeyOf,
 } from '../domain/account.js';
 import {
-  PseudoTakenError, changeProgressOf, createAccount, createSession, deleteSession, deleteSessionsOf, findAccountByPseudo,
+  PseudoTakenError, changeProgressOf, createAccount, createSession, deleteAccount, deleteSession, deleteSessionsOf, findAccountByPseudo,
   findSessionAccount, readSession, listAccounts, updateAccount,
 } from '../infrastructure/accountRepository.js';
 import { normalizeAvatar } from './validation.js';
@@ -35,6 +36,8 @@ import {
 import { DEFAULT_AVATAR } from '../domain/room.js';
 import { friendsView, INVITE_TTL_MS, withFriend } from '../domain/friends.js';
 import { normalizePrefs } from '../domain/prefs.js';
+import { accountKeyOf } from '../domain/identity.js';
+import { eraseIdentity } from '../infrastructure/eveningRepository.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -52,6 +55,7 @@ const MESSAGES = {
   current: 'Ce n’est pas ton mot de passe actuel.',
   throttled: 'Trop d’essais. Réessaie dans quelques minutes.',
   signedOut: 'Tu n’es pas connecté.',
+  adminDelete: 'Un compte admin ne se supprime pas d’ici.',
   json: 'Le corps de la requête doit être du JSON.',
 };
 
@@ -186,6 +190,38 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     res.status(204).end();
   }
 
+  /** Le mot de passe actuel, redemandé avant un geste grave ; faux : la réponse est déjà partie */
+  async function confirmPassword(res, account, current) {
+    // Un compteur à part : qui s'acharne sur la connexion n'empêche pas de changer de mot de passe
+    const key = `change:${account.id}`;
+    if (attempts.hit(key) > LOGIN_MAX_FAILURES) {
+      res.status(429).json({ error: MESSAGES.throttled });
+      return false;
+    }
+    if (!(await verifyPassword(typeof current === 'string' ? current : '', account.passwordHash))) {
+      res.status(400).json({ error: MESSAGES.current, field: 'current' });
+      return false;
+    }
+    attempts.undo(key);
+    return true;
+  }
+
+  /** Supprime le compte connecté : ses sessions, ses liens d'amis, son nom dans les soirées */
+  async function removeMe(req, res) {
+    const body = readBody(req, res);
+    if (!body) return;
+    const { account } = await currentAccount(req);
+    if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
+    // Le dernier admin laisserait le jeu sans personne pour le gérer
+    if (isAdmin(account)) return res.status(400).json({ error: MESSAGES.adminDelete });
+    if (!(await confirmPassword(res, account, body.current))) return;
+    // D'abord le nom : une panne ici laisse le compte, donc de quoi recommencer
+    await eraseIdentity({ deviceKey: null, accountKey: accountKeyOf(account.id) });
+    await deleteAccount(account.id, now());
+    clearSessionCookie(req, res);
+    res.status(204).end();
+  }
+
   /** Change le mot de passe du compte connecté et ferme ses autres sessions */
   async function changePassword(req, res) {
     const body = readBody(req, res);
@@ -193,13 +229,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
     const { token, account } = await currentAccount(req);
     if (!account) return res.status(401).json({ error: MESSAGES.signedOut });
     if (!isValidPassword(body.password)) return res.status(400).json({ error: MESSAGES.password, field: 'password' });
-    // Un compteur à part : qui s'acharne sur la connexion n'empêche pas de changer de mot de passe
-    const key = `change:${account.id}`;
-    if (attempts.hit(key) > LOGIN_MAX_FAILURES) return res.status(429).json({ error: MESSAGES.throttled });
-    if (!(await verifyPassword(body.current, account.passwordHash))) {
-      return res.status(400).json({ error: MESSAGES.current, field: 'current' });
-    }
-    attempts.undo(key);
+    if (!(await confirmPassword(res, account, body.current))) return;
     await updateAccount(account.id, { passwordHash: await hashPassword(body.password) }, now());
     await deleteSessionsOf(account.id, now(), token);
     res.status(204).end();
@@ -365,7 +395,7 @@ export function createAccountHandlers({ basePath = '', now = Date.now, rng = Mat
   });
 
   return {
-    signup: safe(signup), login: safe(login), logout: safe(logout), changePassword: safe(changePassword), me: safe(me), update: safe(update),
+    signup: safe(signup), login: safe(login), logout: safe(logout), changePassword: safe(changePassword), removeMe: safe(removeMe), me: safe(me), update: safe(update),
     progress: safe(progress), openPack: safe(openPack), buyPiece: safe(buyPiece),
     friends: safe(friends), addFriend: safe(addFriend), removeFriend: safe(removeFriend), inviteFriend: safe(inviteFriend),
     prefs: safe(prefs), savePrefs: safe(savePrefs),

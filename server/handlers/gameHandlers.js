@@ -490,6 +490,8 @@ function armReadyWait(io, roomCode, room, readyWaitMs) {
     if (current?.game !== game || game.questionIndex !== questionIndex || game.goAt) return;
     if (game.validatedAnswers?._validated || game.readyWaitSeq !== seq || current.pause) return;
     console.log('[game:ready] ⏱️ Attente plafonnée écoulée, départ sans les retardataires', { roomCode, questionIndex });
+    // Le premier prêt a pu se couper : le prochain relancera l'attente
+    game.readyWaitIndex = null;
     maybeStartQuestion(io, roomCode, current, { force: true });
   }), readyWaitMs);
   // Ne retient pas le processus (arrêt du serveur, fin des tests)
@@ -705,10 +707,11 @@ export function setupGameHandlers(socket, io) {
 
     const room = roomRepository.get(roomCode);
     
-    if (!room) {
+    // Un joueur retiré garde son code : sans ceci il suivrait encore la partie
+    if (!room || !(findPlayerBySocketId(room, socket.id) || isScreenSocket(room, socket.id))) {
       return;
     }
-    
+
     const gameState = getGameState(room);
 
     if (gameState.gameState === 'playing') {
@@ -840,7 +843,8 @@ export function setupGameHandlers(socket, io) {
       return;
     }
     const room = roomRepository.get(roomCode);
-    const question = room?.questions?.[questionIndex];
+    // Seulement l'extrait en cours : sinon un joueur ferait signaler toute la partie
+    const question = questionIndex === room?.currentQuestionIndex ? room.questions?.[questionIndex] : null;
     const player = room ? findPlayerBySocketId(room, socket.id) : null;
     const key = questionKey(question);
     if (!question || !player || !key) return;

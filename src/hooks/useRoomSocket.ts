@@ -83,9 +83,6 @@ export interface UseRoomSocketCreateResult {
   leaveRoom: () => void
 }
 
-export type UseRoomSocketParams = UseRoomSocketJoinParams | UseRoomSocketCreateParams
-export type UseRoomSocketResult = UseRoomSocketJoinResult | UseRoomSocketCreateResult
-
 /**
  * Garde dans une ref la dernière version des callbacks, pour ne pas relancer les effets
  * quand le parent passe des fonctions inline.
@@ -109,9 +106,6 @@ export function useRoomSocketJoin(
   const [settings, setSettings] = useState<RoomSettings | null>(null)
   const [gameStarted, setGameStarted] = useState(false)
   const gameStartedRef = useRef(false)
-  // Vrai quand on bascule vers /game : le démontage du lobby ne doit alors PAS quitter le salon
-  // (sinon le serveur retire le joueur, et /game le recrée sans son nom ni son score)
-  const navigatingToGameRef = useRef(false)
 
   const leaveRoom = useCallback(() => {
     const socket = getSocket()
@@ -129,7 +123,6 @@ export function useRoomSocketJoin(
     const joinTimeoutsRef: number[] = []
 
     const goToGame = () => {
-      navigatingToGameRef.current = true
       callbacksRef.current.onJoined(roomCode)
     }
 

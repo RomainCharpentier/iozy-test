@@ -94,6 +94,11 @@ export function changePassword(current: string, password: string): Promise<void>
   return accountApi.changePassword(current, password)
 }
 
+/** Le compte, ses amis et son nom dans les soirées : rien ne revient */
+export function deleteAccount(current: string): Promise<void> {
+  return accountApi.remove(current)
+}
+
 export async function updateAccount(change: AccountChange) {
   return (await accountApi.update(change)).account
 }
