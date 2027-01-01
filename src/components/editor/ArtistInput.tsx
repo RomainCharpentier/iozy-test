@@ -46,14 +46,13 @@ export default function ArtistInput({
     if (next !== value) onChange(next)
   }
   /** « mister v » prend l'écriture de la banque, « Mister V » */
-  const add = (typed: string) => {
-    const added = artistNames(typed).map(
+  const written = (typed: string) =>
+    artistNames(typed).map(
       (name) => known.find((k) => normalizeAnswer(k.value) === normalizeAnswer(name))?.value ?? name
     )
-    set(withText(added))
-  }
+  const add = (typed: string) => set(withText(written(typed)))
   const edit = (name: string) => {
-    const all = withText(artistNames(text))
+    const all = withText(written(text))
     set(
       all.filter((n) => n !== name),
       name,
@@ -65,7 +64,12 @@ export default function ArtistInput({
     // Champ quitté vide : le prochain nom ira à la fin
     <div className={editor.aliases} onBlur={() => !text && at !== Infinity && set(names)}>
       {names.map((name) => (
-        <span key={name} className={editor.alias}>
+        <span
+          key={name}
+          className={editor.alias}
+          // Le champ garde le focus : le quitter y range son nom et décale les étiquettes avant le clic
+          onMouseDown={(e) => e.preventDefault()}
+        >
           <button
             type="button"
             className={editor.aliasName}

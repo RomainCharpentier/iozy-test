@@ -88,6 +88,14 @@ it('reprendre un autre nom range d’abord celui du champ à sa place', () => {
   expect(saved).toBe('B × C')
 })
 
+it('appuyer sur une étiquette garde le focus au champ : rien ne glisse sous la souris avant le clic', () => {
+  render(<Form start="A × B × C" />)
+  fireEvent.click(screen.getByRole('button', { name: 'Modifier « A »' }))
+  // `false` : l'action par défaut (perdre le focus) est empêchée
+  expect(fireEvent.mouseDown(screen.getByRole('button', { name: 'Modifier « C »' }))).toBe(false)
+  expect(fireEvent.mouseDown(screen.getByRole('button', { name: 'Retirer « C »' }))).toBe(false)
+})
+
 it('un nom effacé puis le champ quitté : le suivant s’ajoute à la fin', () => {
   render(<Form start="A × B" />)
   fireEvent.click(screen.getByRole('button', { name: 'Modifier « A »' }))
