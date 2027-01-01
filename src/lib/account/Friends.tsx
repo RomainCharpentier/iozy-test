@@ -97,10 +97,11 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
   }, [signedIn, pseudo, paused, period])
 
   // Entré dans un salon ou en partie : l'invitation affichée couvrirait « Quitter » au téléphone
-  const entering = paused || pathname.startsWith('/rejoindre/')
   useEffect(() => {
-    if (entering) announced.current.forEach((code) => toast.dismiss(`invite-${code}`))
-  }, [entering])
+    if (paused || /^\/(rejoindre|salon)\//.test(pathname)) {
+      announced.current.forEach((code) => toast.dismiss(`invite-${code}`))
+    }
+  }, [paused, pathname])
 
   const run = async (action: () => Promise<FriendsView>) => {
     setBusy(true)

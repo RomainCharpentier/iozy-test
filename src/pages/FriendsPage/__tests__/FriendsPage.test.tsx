@@ -5,7 +5,7 @@
  */
 import { vi, afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter, useLocation } from 'react-router-dom'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom'
 
 const { toast } = vi.hoisted(() => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), dismiss: vi.fn() }),
@@ -60,8 +60,10 @@ function mockServer(view: FriendsView | null, signedIn = true) {
 }
 
 let game: ReturnType<typeof useGameState>
+let go: ReturnType<typeof useNavigate>
 function Probe() {
   game = useGameState()
+  go = useNavigate()
   const badges = useNavBadges()
   return (
     <p data-testid="probe">
@@ -185,6 +187,15 @@ describe('Amis', () => {
     await waitFor(() => expect(toast).toHaveBeenCalledTimes(1))
     expect(toast.dismiss).not.toHaveBeenCalled()
     act(() => game.setGameState({ stage: 'game' } as Parameters<typeof game.setGameState>[0]))
+    expect(toast.dismiss).toHaveBeenCalledWith('invite-ABCDEF')
+  })
+
+  it('annoncée sur la page d’invitation, elle s’efface en entrant au salon', async () => {
+    mockServer({ friends: [friend('Lou', { room, invited: true })], requests: [] })
+    await show('/rejoindre/ABCDEF')
+    await waitFor(() => expect(toast).toHaveBeenCalledTimes(1))
+    toast.dismiss.mockClear()
+    act(() => go('/salon/ABCDEF'))
     expect(toast.dismiss).toHaveBeenCalledWith('invite-ABCDEF')
   })
 
