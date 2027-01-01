@@ -238,6 +238,8 @@ html [data-sonner-toaster][data-sonner-theme] {
 }
 
 html [data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-styled='true'] {
+  /* « Annuler » se clique aussi par-dessus une fenêtre, qui coupe les clics du reste de la page */
+  pointer-events: auto;
   padding: 14px 52px 14px 16px;
   border-left: 4px solid var(--toast-edge, var(--iozy-line-strong));
   box-shadow: var(--iozy-shadow-md);

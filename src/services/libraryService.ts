@@ -43,9 +43,12 @@ export function searchWorks(works: Work[], query: string, categories?: Category[
   })
 }
 
+/** Une vidéo et un début : ce qui désigne un extrait dans la bibliothèque, qui n'a pas son identifiant */
+export const soundKey = ({ video, start }: Pick<Sound, 'video' | 'start'>) => `${video}|${start}`
+
 /** Un duo est sur deux cartes : il compte une fois */
 export const countSounds = (works: Work[]) =>
-  new Set(works.flatMap((work) => work.sounds.map((sound) => `${sound.video}|${sound.start}`))).size
+  new Set(works.flatMap((work) => work.sounds.map(soundKey))).size
 
 /** Un seul : « Film », là où le thème dit « Films » */
 const ONE: Record<string, string> = {

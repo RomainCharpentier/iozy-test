@@ -2,35 +2,92 @@ import styles from '@/pages/LibraryPage/LibraryPage.module.scss'
 import browse from '@/styles/shared/Browse.module.scss'
 import page from '@/pages/ProfilePage/ui/PlayerPage.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { memo, useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { toast } from 'sonner'
 import { Link } from 'react-router-dom'
-import { CloudOff, Inbox, Library, ListMusic, Play, Plus, Search, SearchX, X } from 'lucide-react'
+import {
+  CircleDashed,
+  CloudOff,
+  Folder,
+  Inbox,
+  Library,
+  Pencil,
+  Play,
+  Plus,
+  Search,
+  SearchX,
+  Unlink,
+  WandSparkles,
+  X,
+} from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
+import EditSheet, { forgetDraft, keptKey } from '@/pages/LibraryPage/EditSheet'
 import WorkSheet from '@/pages/LibraryPage/WorkSheet'
+import {
+  categoriesOf,
+  isIncomplete,
+  searchExtracts,
+  subtitleOf,
+  videoIdOf,
+} from '@/components/editor/extractDraft'
+import { useHasAi } from '@/components/editor/useHasAi'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import { useProposalCount } from '@/lib/bank/proposalCount'
 import { universesOf } from '@/lib/game/universes'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import { loadCategories } from '@/services/categoryService'
 import {
+  describeLinkIssue,
+  loadLinkIssues,
+  questionKey,
+  type LinkIssue,
+} from '@/services/extractService'
+import {
   countSounds,
   describeWork,
   libraryApi,
   searchWorks,
+  soundKey,
   type Work,
 } from '@/services/libraryService'
-import { DEFAULT_CATEGORIES, type CategoryInfo } from '@/types'
+import { QuestionService } from '@/services/questionService'
+import { DEFAULT_CATEGORIES, type CategoryInfo, type Question } from '@/types'
 import { getYouTubeThumbnailUrl } from '@/utils/youtube'
 
-/** `/bibliotheque` : tous les sons du jeu, une carte par œuvre ; on cherche, on écoute. */
+type Todo = 'incomplete' | 'broken'
+
+// Gardée le temps d'aller importer ou jouer, et de revenir
+const FIRST_VIEW = { query: '', universe: null as string | null, todo: null as Todo | null }
+let lastView = FIRST_VIEW
+export const forgetLibraryView = () => {
+  lastView = FIRST_VIEW
+  forgetDraft()
+}
+
+/**
+ * `/bibliotheque` : tous les sons du jeu, une carte par œuvre ; on cherche, on écoute. Un éditeur
+ * les corrige sur place, et filtre les extraits à traiter (une carte par extrait).
+ */
 export default function LibraryPage() {
   // undefined : en route ; null : le serveur ne répond pas
   const [works, setWorks] = useState<Work[] | null | undefined>(undefined)
   const [infos, setInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
-  const [query, setQuery] = useState('')
-  const [universe, setUniverse] = useState<string | null>(null)
+  const [query, setQuery] = useState(lastView.query)
+  const [universe, setUniverse] = useState(lastView.universe)
   const [open, setOpen] = useState<Work | null>(null)
   const canEdit = useCanEdit() === true
+  // La banque, réservée à qui peut l'éditer : sans elle, on écoute seulement
+  const [bank, setBank] = useState<Question[] | null>(null)
+  const [issues, setIssues] = useState<Record<string, LinkIssue>>({})
+  const [todo, setTodo] = useState(lastView.todo)
+  /** L'extrait dont la fiche est ouverte ; une saisie laissée en partant la rouvre */
+  const [editing, setEditing] = useState(keptKey)
+  const [completing, setCompleting] = useState(false)
+  /** L'œuvre ouverte l'est pour corriger : rien ne se lance tout seul */
+  const [silent, setSilent] = useState(false)
+  /** Le dernier son corrigé : on y revient en fermant sa fiche */
+  const [lastSound, setLastSound] = useState<string | null>(null)
+  const hasAi = useHasAi()
   const waiting = useProposalCount()
 
   const load = () => {
@@ -43,17 +100,100 @@ export default function LibraryPage() {
     void loadCategories().then((list) => list.length > 0 && setInfos(list))
   }, [])
 
+  useEffect(() => {
+    if (!canEdit) return
+    let cancelled = false
+    void loadLinkIssues().then((found) => !cancelled && setIssues(found))
+    QuestionService.getAllQuestions().then(
+      (all) => !cancelled && setBank(all),
+      (error) => {
+        if (cancelled || QuestionService.isUnauthorized(error)) return
+        toast.error('Les extraits ne se chargent pas : rien n’est modifiable pour l’instant.')
+      }
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [canEdit])
+
+  useEffect(() => {
+    lastView = { query, universe, todo }
+  }, [query, universe, todo])
+
   const universes = useMemo(
     () => universesOf([...new Set((works ?? []).flatMap((work) => work.categories))], infos),
     [works, infos]
   )
   // La liste se redessine après la frappe, jamais avant elle
   const wanted = useDeferredValue(query)
-  const shown = useMemo(
-    () => searchWorks(works ?? [], wanted, universes.find((u) => u.id === universe)?.categories),
-    [works, wanted, universe, universes]
+  const inTheme = universes.find((u) => u.id === universe)?.categories
+  const shown = useMemo(() => searchWorks(works ?? [], wanted, inTheme), [works, wanted, inTheme])
+
+  const bySound = useMemo(
+    () =>
+      new Map(
+        (bank ?? []).map((q) => [
+          soundKey({ video: videoIdOf(q.mediaUrl) ?? '', start: q.startTime ?? 0 }),
+          questionKey(q),
+        ])
+      ),
+    [bank]
   )
-  const count = countSounds(shown)
+  const extracts = useMemo(
+    () =>
+      (bank ?? []).filter((q) => !inTheme || categoriesOf(q).some((id) => inTheme.includes(id))),
+    [bank, inTheme]
+  )
+  const todos = useMemo(
+    () => ({
+      incomplete: extracts.filter((q) => isIncomplete(q, infos)),
+      broken: extracts.filter((q) => issues[questionKey(q)]),
+    }),
+    [extracts, infos, issues]
+  )
+  // Un extrait par carte : ceux à traiter, ou ce que la recherche ne trouve sur aucune œuvre
+  // (un indice, un lien, un extrait hors du jeu)
+  const flat = useMemo(() => {
+    if (todo) return searchExtracts(todos[todo], wanted, infos)
+    const found = wanted.trim() && shown.length === 0 ? searchExtracts(extracts, wanted, infos) : []
+    return found.length > 0 ? found : null
+  }, [todo, todos, wanted, shown, extracts, infos])
+  const count = flat ? flat.length : countSounds(shown)
+
+  const question = bank?.find((q) => questionKey(q) === editing)
+  const next = todo && flat?.[flat.findIndex((q) => questionKey(q) === editing) + 1]
+  const closeEdit = () => {
+    setEditing(null)
+    setCompleting(false)
+    setOpen(null)
+  }
+  /** Retour aux sons de l'œuvre, sans relancer la lecture */
+  const backToWork = () => {
+    setEditing(null)
+    setSilent(true)
+  }
+  const openWork = useCallback((work: Work) => {
+    setLastSound(null)
+    setSilent(false)
+    setOpen(work)
+  }, [])
+  /** Le titre d'une carte : la fiche de son seul son, ou ses sons à choisir */
+  const editWork = useCallback(
+    (work: Work) => {
+      const only = work.sounds.length === 1 && bySound.get(soundKey(work.sounds[0]))
+      if (only) return setEditing(only)
+      setLastSound(null)
+      setSilent(true)
+      setOpen(work)
+    },
+    [bySound]
+  )
+  const refresh = () => void libraryApi.works().then(setWorks, () => {})
+  // Relue après un enregistrement : l'œuvre a pu changer, ou partir
+  const opened = open && (shown.find((work) => work.id === open.id) ?? null)
+  // Plusieurs sons : on revient au choix ; un seul, à sa recherche
+  const finishEdit = opened && opened.sounds.length > 1 ? backToWork : closeEdit
+
   const choices = [{ id: null, name: 'Tout' }, ...universes]
 
   return (
@@ -69,20 +209,16 @@ export default function LibraryPage() {
         </h1>
         {canEdit ? (
           <nav className={styles.manage} aria-label="Banque de sons">
-            <Link to="/editeur" className={`${ds.btn} ${ds.btnSecondary}`}>
-              <ListMusic size={18} aria-hidden="true" />
-              Gérer
+            <Link to="/editeur/themes" className={`${ds.btn} ${ds.btnSecondary}`}>
+              <Folder size={18} aria-hidden="true" />
+              Thèmes
             </Link>
             <Link to="/editeur/propositions" className={`${ds.btn} ${ds.btnSecondary}`}>
               <Inbox size={18} aria-hidden="true" />
               Propositions
               {waiting > 0 && <span className={styles.badge}>{waiting}</span>}
             </Link>
-            <Link
-              to="/editeur/importer"
-              state={{ from: '/bibliotheque' }}
-              className={`${ds.btn} ${ds.btnPrimary}`}
-            >
+            <Link to="/editeur/importer" className={`${ds.btn} ${ds.btnPrimary}`}>
               <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
               Importer
             </Link>
@@ -133,6 +269,36 @@ export default function LibraryPage() {
             ))}
           </div>
         )}
+        {bank && (
+          <div className={styles.todos} role="group" aria-label="À traiter">
+            {TODOS.map(({ id, label, Icon }) =>
+              // Plus rien à traiter : la pastille part, sauf si c'est elle qui filtre
+              todos[id].length === 0 && todo !== id ? null : (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={todo === id}
+                  onClick={() => setTodo(todo === id ? null : id)}
+                >
+                  <Icon size={17} aria-hidden="true" />
+                  {label} <small>{todos[id].length}</small>
+                </button>
+              )
+            )}
+            {hasAi && todo === 'incomplete' && flat && flat.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCompleting(true)
+                  setEditing(questionKey(flat[0]))
+                }}
+              >
+                <WandSparkles size={17} aria-hidden="true" />
+                Compléter avec l’IA
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {works === undefined ? (
@@ -154,47 +320,171 @@ export default function LibraryPage() {
             </button>
           }
         />
-      ) : shown.length === 0 ? (
+      ) : flat && flat.length > 0 ? (
+        <Extracts list={flat} issues={issues} onOpen={setEditing} />
+      ) : flat || shown.length === 0 ? (
         <EmptyState
           icon={works.length > 0 ? SearchX : Library}
           title={works.length > 0 ? 'Aucun son trouvé' : 'Pas encore de son'}
         />
       ) : (
-        <Works works={shown} infos={infos} onOpen={setOpen} />
+        <Works works={shown} infos={infos} onOpen={openWork} onEdit={bank ? editWork : undefined} />
       )}
-      {open && (
-        <WorkSheet work={open} infos={infos} canEdit={canEdit} onClose={() => setOpen(null)} />
+      {opened && !question && (
+        <WorkSheet
+          work={opened}
+          infos={infos}
+          at={lastSound}
+          silent={silent}
+          canEdit={(sound) => bySound.has(soundKey(sound))}
+          onEdit={(sound) => {
+            setLastSound(soundKey(sound))
+            setEditing(bySound.get(soundKey(sound)) ?? null)
+          }}
+          onClose={() => setOpen(null)}
+        />
+      )}
+      {question && bank && (
+        <EditSheet
+          key={editing}
+          question={question}
+          bank={bank}
+          categories={infos}
+          issue={issues[questionKey(question)]}
+          auto={completing}
+          onNext={next ? () => setEditing(questionKey(next)) : undefined}
+          onSaved={(saved, swapped) => {
+            const key = questionKey(question)
+            setBank((all) => all && all.map((q) => (questionKey(q) === key ? saved : q)))
+            // Le serveur oublie aussi l'état de l'ancien lien
+            if (swapped) setIssues(({ [key]: _repaired, ...others }) => others)
+            refresh()
+          }}
+          onRemoved={(removed) => {
+            setBank((all) => all && all.filter((q) => q !== removed))
+            finishEdit()
+            refresh()
+          }}
+          onRestored={(restored) => {
+            setBank((all) => all && [...all, restored])
+            refresh()
+          }}
+          back={opened ? { title: opened.title, onClick: backToWork } : undefined}
+          onDone={finishEdit}
+          onClose={closeEdit}
+        />
       )}
     </div>
   )
 }
 
-/** Les cartes ; ouvrir une œuvre ou taper une lettre ne les redessine pas */
+const TODOS: { id: Todo; label: string; Icon: typeof Unlink }[] = [
+  { id: 'incomplete', label: 'À compléter', Icon: CircleDashed },
+  { id: 'broken', label: 'Liens à réparer', Icon: Unlink },
+]
+
+/** Une carte par extrait, pour l'éditeur : un clic ouvre sa fiche */
+const Extracts = memo(function Extracts({
+  list,
+  issues,
+  onOpen,
+}: {
+  list: Question[]
+  issues: Record<string, LinkIssue>
+  onOpen: (key: string) => void
+}) {
+  return (
+    <ul className={styles.works} data-testid="extracts">
+      {list.map((q) => {
+        const key = questionKey(q)
+        const issue = issues[key] && describeLinkIssue(issues[key]).label
+        const Icon = issue ? Unlink : Pencil
+        return (
+          <li key={key}>
+            <button type="button" className={styles.work} onClick={() => onOpen(key)}>
+              <span className={styles.thumb}>
+                <img
+                  src={getYouTubeThumbnailUrl(videoIdOf(q.mediaUrl) ?? '')}
+                  alt=""
+                  loading="lazy"
+                />
+                <i data-status={issues[key]?.status}>
+                  <Icon size={17} aria-hidden="true" />
+                </i>
+              </span>
+              <b>{q.answer}</b>
+              <small>{[issue, subtitleOf(q)].filter(Boolean).join(' · ')}</small>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+})
+
+/**
+ * Les cartes ; ouvrir une œuvre ou taper une lettre ne les redessine pas. Pour un éditeur
+ * (`onEdit`), la vignette écoute et le titre corrige.
+ */
 const Works = memo(function Works({
   works,
   infos,
   onOpen,
+  onEdit,
 }: {
   works: Work[]
   infos: CategoryInfo[]
   onOpen: (work: Work) => void
+  onEdit?: (work: Work) => void
 }) {
   return (
     <ul className={styles.works} data-testid="library">
-      {works.map((work) => (
-        <li key={work.id}>
-          <button type="button" className={styles.work} onClick={() => onOpen(work)}>
-            <span className={styles.thumb}>
-              <img src={getYouTubeThumbnailUrl(work.sounds[0].video)} alt="" loading="lazy" />
-              <i>
-                <Play size={17} fill="currentColor" aria-hidden="true" />
-              </i>
-            </span>
+      {works.map((work) => {
+        const thumb = (
+          <span className={styles.thumb}>
+            <img src={getYouTubeThumbnailUrl(work.sounds[0].video)} alt="" loading="lazy" />
+            <i>
+              <Play size={17} fill="currentColor" aria-hidden="true" />
+            </i>
+          </span>
+        )
+        const text = (
+          <>
             <b>{work.title}</b>
             <small>{describeWork(work, infos)}</small>
-          </button>
-        </li>
-      ))}
+          </>
+        )
+        return (
+          <li key={work.id}>
+            {onEdit ? (
+              <>
+                <button
+                  type="button"
+                  className={styles.work}
+                  onClick={() => onOpen(work)}
+                  aria-label={`Écouter « ${work.title} »`}
+                >
+                  {thumb}
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.work} ${styles.workTitle}`}
+                  onClick={() => onEdit(work)}
+                  title="Modifier"
+                >
+                  {text}
+                  <Pencil size={16} aria-hidden="true" />
+                </button>
+              </>
+            ) : (
+              <button type="button" className={styles.work} onClick={() => onOpen(work)}>
+                {thumb}
+                {text}
+              </button>
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 })

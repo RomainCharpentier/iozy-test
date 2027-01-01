@@ -41,6 +41,47 @@
   }
 }
 
+.todos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+
+  &:empty {
+    display: none;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--iozy-line);
+    border-radius: var(--iozy-radius-pill);
+    background: none;
+    color: var(--iozy-text);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--iozy-hover-surface);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--iozy-line-strong);
+      background: var(--iozy-surface2);
+    }
+  }
+
+  small {
+    color: var(--iozy-text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .search {
   display: flex;
   align-items: center;
@@ -157,6 +198,38 @@
   }
 }
 
+// Pour un éditeur, le titre est un bouton à part ; son crayon se montre au survol
+.workTitle {
+  position: relative;
+  padding: 0.3rem 0.4rem 0.4rem;
+  border-radius: 0.8rem;
+
+  b {
+    margin-top: 0;
+  }
+
+  svg {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.6rem;
+    color: var(--iozy-text-dim);
+    opacity: 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--iozy-hover-surface);
+
+    b {
+      padding-right: 1.6rem;
+    }
+
+    svg {
+      opacity: 1;
+    }
+  }
+}
+
 .thumb {
   position: relative;
   display: block;
@@ -184,6 +257,14 @@
     border-radius: 50%;
     background: color-mix(in srgb, var(--iozy-bg) 85%, transparent);
     color: var(--iozy-text);
+
+    &[data-status] {
+      color: var(--iozy-warn);
+    }
+
+    &[data-status='dead'] {
+      color: var(--iozy-danger-text);
+    }
   }
 }
 
@@ -252,7 +333,8 @@
 }
 
 .close,
-.edit {
+.edit,
+.listen {
   display: grid;
   flex: none;
   place-items: center;
@@ -271,7 +353,8 @@
   }
 }
 
-.edit {
+.edit,
+.listen {
   align-self: center;
   background: none;
   color: var(--iozy-text-dim);
@@ -296,6 +379,11 @@
     display: flex;
     gap: 0.25rem;
     min-width: 0;
+    border-radius: var(--iozy-radius-control);
+
+    &[aria-current] {
+      background: var(--iozy-surface2);
+    }
   }
 }
 
@@ -341,9 +429,12 @@
     background: var(--iozy-hover-surface);
   }
 
-  &[aria-current] {
-    background: var(--iozy-surface2);
+  [aria-current] > & {
     color: var(--iozy-text);
+  }
+
+  > svg:last-child {
+    margin-left: auto;
   }
 
   &:focus-visible {

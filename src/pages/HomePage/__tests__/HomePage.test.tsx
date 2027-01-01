@@ -195,7 +195,7 @@ describe('On joue ?', () => {
     expect(
       (screen.getByRole('button', { name: /Créer un salon/ }) as HTMLButtonElement).disabled
     ).toBe(true)
-    expect(screen.getByRole('link', { name: 'Ouvrir l’éditeur' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Ouvrir la bibliothèque' })).toBeTruthy()
   })
 
   it('banque injoignable : le clic retente puis prévient, sans ouvrir de salon', async () => {

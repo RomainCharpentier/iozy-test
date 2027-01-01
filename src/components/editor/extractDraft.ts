@@ -14,7 +14,7 @@ import {
   type FieldKind,
 } from '@/lib/questionFields'
 import { parseAliases } from '@/lib/questionAliases'
-import { normalizeAnswer } from '@/utils/answerNormalization'
+import { hasAllWords, normalizeAnswer } from '@/utils/answerNormalization'
 import {
   formatTimecode,
   getQuestionStartTime,
@@ -105,6 +105,30 @@ export function isIncomplete(question: Question, infos: CategoryInfo[]): boolean
         ? ['artist']
         : []
   return needed.some((key) => !question.fields?.[key]?.trim())
+}
+
+/** Pour l'éditeur : les extraits par tout ce qu'ils portent (indice, autres réponses, lien, thème) */
+export function searchExtracts(questions: Question[], search: string, infos: CategoryInfo[]) {
+  const query = search.toLowerCase().trim()
+  if (!query) return questions
+  // « pokemon » trouve « Pokémon »
+  const plain = normalizeAnswer(query)
+  return questions.filter((q) =>
+    [
+      q.answer,
+      q.mediaUrl,
+      q.hint ?? '',
+      ...(q.aliases ?? []),
+      ...Object.values(q.fields ?? {}),
+      ...categoriesOf(q).map((id) => infos.find((info) => info.id === id)?.name ?? id),
+    ].some(
+      (text) =>
+        text.toLowerCase().includes(query) ||
+        (plain !== '' && normalizeAnswer(text).includes(plain)) ||
+        // Un duo, par ses deux artistes
+        hasAllWords(text, query)
+    )
+  )
 }
 
 export const emptyDraft = (startText = '0:00', still = false): ExtractDraft => ({

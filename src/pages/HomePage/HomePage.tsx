@@ -71,7 +71,7 @@ export default function HomePage() {
         status={
           empty ? (
             <>
-              La banque est vide. <Link to="/editeur">Ouvrir l’éditeur</Link>
+              La banque est vide. <Link to="/bibliotheque">Ouvrir la bibliothèque</Link>
             </>
           ) : bank === null ? (
             'La banque d’extraits ne répond pas pour l’instant.'

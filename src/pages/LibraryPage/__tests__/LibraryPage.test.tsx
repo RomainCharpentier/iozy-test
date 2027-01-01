@@ -26,7 +26,7 @@ vi.mock('@/utils/youtube', async (original) => ({
   getYouTubeInfo: vi.fn().mockResolvedValue({ loudness: -3, duration: 200, videoYear: '2008' }),
 }))
 
-import LibraryPage from '@/pages/LibraryPage/LibraryPage'
+import LibraryPage, { forgetLibraryView } from '@/pages/LibraryPage/LibraryPage'
 import ProposePage from '@/pages/LibraryPage/ProposePage'
 import ProposalsPage from '@/pages/EditorPage/ProposalsPage'
 import { AccountProvider } from '@/lib/account/GameAccount'
@@ -126,6 +126,7 @@ const titles = () =>
 
 beforeEach(() => {
   localStorage.clear()
+  forgetLibraryView()
   canEdit = true
 })
 afterEach(() => vi.restoreAllMocks())
@@ -188,20 +189,27 @@ describe('Bibliothèque', () => {
     expect(screen.queryByTestId('player')).toBeNull()
   })
 
-  it('un éditeur y a ses outils, et un crayon par son vers sa fiche', async () => {
-    mockServer()
+  it('un éditeur y a ses outils, et corrige les sons de la banque', async () => {
+    const wind = {
+      id: 'w1',
+      category: 'animes-endings',
+      type: 'video',
+      mediaUrl: 'https://www.youtube.com/watch?v=naruto00002',
+      answer: 'Naruto',
+    }
+    mockServer({ 'GET /questions': () => reply(200, { 'animes-endings': [wind] }) })
     await open(<LibraryPage />)
     const href = (name: string) => screen.getByRole('link', { name }).getAttribute('href')
-    expect(href('Gérer')).toBe('/editeur')
+    expect(href('Thèmes')).toBe('/editeur/themes')
     expect(href('Propositions')).toBe('/editeur/propositions')
     expect(href('Importer')).toBe('/editeur/importer')
     expect(screen.queryByRole('link', { name: 'Proposer un son' })).toBeNull()
-    fireEvent.click(await screen.findByRole('button', { name: /Naruto/ }))
-    expect(href('Modifier « Wind - ED1 »')).toBe('/editeur?video=naruto00002&debut=0')
-    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
-    // Un seul son : le crayon est à côté de « Fermer »
-    fireEvent.click(screen.getByRole('button', { name: /Skyfall/ }))
-    expect(href('Modifier « Skyfall »')).toBe('/editeur?video=skyfall0001&debut=0')
+    fireEvent.click(await screen.findByRole('button', { name: /^Naruto/ }))
+    expect(
+      screen.getAllByTitle('Modifier').filter((b) => b.closest('dialog, [role=dialog]'))
+    ).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: /^Wind - ED1/ }))
+    expect(screen.getByLabelText<HTMLInputElement>('Réponse').value).toBe('Naruto')
   })
 
   it('un joueur propose un son, sans aucun outil d’éditeur', async () => {
@@ -209,10 +217,10 @@ describe('Bibliothèque', () => {
     mockServer()
     await open(<LibraryPage />)
     fireEvent.click(await screen.findByRole('button', { name: /Naruto/ }))
-    expect(screen.queryByRole('link', { name: /Modifier/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Modifier/ })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
     expect(screen.getByRole('link', { name: 'Proposer un son' })).toBeTruthy()
-    expect(screen.queryByRole('link', { name: /Gérer|Propositions|Importer/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Thèmes|Propositions|Importer/ })).toBeNull()
   })
 })
 

@@ -26,7 +26,7 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 const HomePage = lazy(() => import('@/pages/HomePage/HomePage'))
 const InvitePage = lazy(() => import('@/pages/InvitePage/InvitePage'))
 const SalonPage = lazy(() => import('@/pages/SalonPage/SalonPage'))
-const EditorPage = lazy(() => import('@/pages/EditorPage/EditorPage'))
+const ThemesPage = lazy(() => import('@/pages/EditorPage/ThemesPage'))
 const VideoImportPage = lazy(() => import('@/pages/EditorPage/VideoImportPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage/SettingsPage'))
 const ScreenPage = lazy(() => import('@/pages/ScreenPage/ScreenPage'))
@@ -133,7 +133,7 @@ function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/rejoindre/:code" element={<InvitePage />} />
                     <Route path="/salon/:code" element={<SalonPage />} />
-                    <Route path="/editeur" element={<EditorPage />} />
+                    <Route path="/editeur/themes" element={<ThemesPage />} />
                     <Route path="/editeur/importer" element={<VideoImportPage />} />
                     <Route path="/editeur/propositions" element={<ProposalsPage />} />
                     <Route path="/utilisateurs" element={<UsersPage />} />
@@ -153,13 +153,14 @@ function App() {
                     <Route path="/room/create" element={<Navigate to="/" replace />} />
                     <Route path="/room/join" element={<LegacyJoinRedirect />} />
                     <Route path="/game" element={<LegacyGameRedirect />} />
-                    <Route path="/editor" element={<Navigate to="/editeur" replace />} />
+                    <Route path="/editeur" element={<Navigate to="/bibliotheque" replace />} />
+                    <Route path="/editor" element={<Navigate to="/bibliotheque" replace />} />
                     <Route path="/packs/importer" element={<LegacyEditorImportRedirect />} />
                     <Route
                       path="/packs/joueurs"
                       element={<Navigate to="/utilisateurs" replace />}
                     />
-                    <Route path="/packs/*" element={<Navigate to="/editeur" replace />} />
+                    <Route path="/packs/*" element={<Navigate to="/bibliotheque" replace />} />
                     <Route path="/editor/import-video" element={<LegacyEditorImportRedirect />} />
                     <Route path="/settings" element={<Navigate to="/reglages" replace />} />
                     <Route path="*" element={<NotFoundPage />} />

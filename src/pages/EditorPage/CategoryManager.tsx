@@ -253,7 +253,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
             type="button"
             className={editor.iconButton}
             onClick={onBack}
-            aria-label="Revenir aux extraits"
+            aria-label="Revenir à la bibliothèque"
           >
             <ArrowLeft size={20} aria-hidden="true" />
           </button>

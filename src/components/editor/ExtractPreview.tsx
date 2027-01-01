@@ -13,9 +13,12 @@ import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 export default function ExtractPreview({
   videoId,
   draft,
+  onPlay,
 }: {
   videoId: string | null
-  draft: ExtractDraft
+  draft: Pick<ExtractDraft, 'categories' | 'startText' | 'endText' | 'loudness' | 'volume'>
+  /** Pour qui tient lui-même le lecteur */
+  onPlay?: () => void
 }) {
   const [playing, setPlaying] = useState(false)
 
@@ -31,7 +34,7 @@ export default function ExtractPreview({
     <button
       type="button"
       className={styles.preview}
-      onClick={() => setPlaying(true)}
+      onClick={onPlay ?? (() => setPlaying(true))}
       aria-label="Écouter l’extrait"
     >
       <img src={getYouTubeThumbnailUrl(videoId)} alt="" />
