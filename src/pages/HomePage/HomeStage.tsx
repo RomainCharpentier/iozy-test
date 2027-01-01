@@ -94,7 +94,12 @@ export default function HomeStage({
   return (
     <Scene
       bg="aurore"
-      figures={figures}
+      // Celui du milieu fête, ceux de droite se tournent vers lui
+      figures={figures.map((figure, i) => ({
+        ...figure,
+        pose: i === 2 ? 'happy' : 'neutral',
+        mirrored: i > 2,
+      }))}
       className={`${styles.stage} ${account ? styles.signedIn : ''}`}
       labelledBy="home-title"
     >

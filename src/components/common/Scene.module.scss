@@ -53,6 +53,10 @@
   height: 100%;
 }
 
+.mirrored {
+  transform: scaleX(-1);
+}
+
 .tag {
   position: absolute;
   top: calc(100% + 0.25rem);

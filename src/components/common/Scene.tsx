@@ -10,6 +10,8 @@ export interface SceneFigure {
   pose?: Pose
   /** Sa taille par rapport aux autres (1 par défaut) */
   scale?: number
+  /** Tourné vers la gauche (les chibis sont tous dessinés vers la droite) */
+  mirrored?: boolean
   /** Sous ses pieds : un nom, une action */
   tag?: ReactNode
 }
@@ -49,14 +51,19 @@ export default function Scene({
     >
       <span className={styles.decor} aria-hidden="true" />
       <div className={styles.troupe}>
-        {figures.map(({ id, look, pose, scale = 1, tag }) => (
+        {figures.map(({ id, look, pose, scale = 1, mirrored, tag }) => (
           <div
             key={id}
             className={styles.figure}
             data-figure
             style={{ '--scale': scale } as CSSProperties}
           >
-            <ChibiView look={look} pose={pose} label="" className={styles.chibi} />
+            <ChibiView
+              look={look}
+              pose={pose}
+              label=""
+              className={`${styles.chibi} ${mirrored ? styles.mirrored : ''}`.trim()}
+            />
             {tag && <div className={styles.tag}>{tag}</div>}
           </div>
         ))}

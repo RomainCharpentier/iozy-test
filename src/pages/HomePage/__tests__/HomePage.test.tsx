@@ -75,6 +75,19 @@ beforeEach(() => {
 })
 
 describe('On joue ?', () => {
+  it('la scène : les deux personnages de droite sont tournés vers le centre', () => {
+    getAll.mockResolvedValue({})
+    const { container } = renderHome()
+    const figures = [...container.querySelectorAll('[data-figure]')]
+    expect(figures.map((f) => !!f.querySelector('[class*="mirrored"]'))).toEqual([
+      false,
+      false,
+      false,
+      true,
+      true,
+    ])
+  })
+
   it('« Créer un salon » : un clic ouvre le salon, tous thèmes, 10 extraits, le joueur en hôte', async () => {
     getAll.mockResolvedValue({
       films: Array.from({ length: 12 }, (_, i) => q(`f${i}`, 'films')),
