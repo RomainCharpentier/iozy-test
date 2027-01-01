@@ -20,6 +20,7 @@ const files = {
   EXTRACT_STATS_FILE: 'extract-stats.json',
   LINK_CHECKS_FILE: 'link-checks.json',
   TRASH_FILE: 'trash.json',
+  PROPOSALS_FILE: 'proposals.json',
   IOZYTEST_SKINS_DIR: 'skins',
 }
 for (const [name, file] of Object.entries(files)) process.env[name] = path.join(copy, file)
