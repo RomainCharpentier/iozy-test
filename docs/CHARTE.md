@@ -10,11 +10,12 @@ Ce qui ne change pas de nom : les clés `localStorage` (`blindtest-settings`, `b
 
 ## Le logo « Onde »
 
-Une tuile carrée arrondie au dégradé rose → violet, quatre barres d'égaliseur dedans (l'écoute). Lisible à 16 px. Trois exemplaires du même dessin, à retoucher ensemble :
+Une tuile carrée arrondie au dégradé rose → violet, quatre barres d'égaliseur dedans (l'écoute). Lisible à 16 px. Le même dessin à plusieurs endroits, à retoucher ensemble :
 
 - `LogoMark` dans `src/components/common/Logo.tsx` : SVG en ligne, suit le thème choisi dans l'app (`--brand-from`, `--brand-to`, `--brand-ink`) ;
 - `public/favicon.svg` : suit le thème du système ;
-- `public/logo.svg` : icône d'installation et image de partage, couleurs du mode sombre figées.
+- `public/logo.svg` : icône d'installation, couleurs du mode sombre figées ;
+- `public/apple-touch-icon.png` (180 × 180, tuile pleine : l'iPhone arrondit lui-même) et `public/partage.jpg` (1200 × 630, aperçu d'un lien) : tirés du même dessin.
 
 ## Couleurs
 
@@ -86,5 +87,4 @@ Les `@keyframes` se définissent dans le module CSS qui les cite : un module ren
 ## Ce qui reste à faire
 
 - L'intérieur de l'éditeur (liste, formulaire, gestionnaire de catégories), le salon et le podium suivent les nouvelles couleurs par les jetons mais gardent leur mise en page : à repasser sur la charte dans un lot dédié.
-- Une icône iOS en PNG (`apple-touch-icon`) : Safari ignore les SVG pour l'écran d'accueil.
 - `styles/index.scss` ne garde que les règles de base (`*`, `body`, champs, `#root`) : les 4 400 lignes de classes mortes sont retirées (2026-12-22).
