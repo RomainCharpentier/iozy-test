@@ -102,7 +102,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
   const onSubmit = async (data: CategoryFormData) => {
     const generatedId = generateIdFromName(data.name)
     if (!generatedId) {
-      toast.error('Le nom de la catégorie ne peut pas être vide')
+      toast.error('Le nom du thème ne peut pas être vide')
       return
     }
 
@@ -123,7 +123,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
       await loadCategoriesList()
       reset()
       setShowAddForm(false)
-      toast.success('Catégorie créée avec succès')
+      toast.success('Thème créé')
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
       toast.error(`Erreur lors de la création: ${errorMessage}`)
@@ -147,7 +147,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
       await loadCategoriesList()
       reset()
       setEditingId(null)
-      toast.success('Catégorie mise à jour avec succès')
+      toast.success('Thème modifié')
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
       toast.error(`Erreur lors de la mise à jour: ${errorMessage}`)
@@ -166,7 +166,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
         try {
           await deleteCategory(categoryId)
           await loadCategoriesList()
-          toast.success('Catégorie supprimée avec succès')
+          toast.success('Thème supprimé')
         } catch (error) {
           const errorMessage = error instanceof Error ? error.message : 'Erreur inconnue'
           toast.error(`Erreur lors de la suppression: ${errorMessage}`)
@@ -180,12 +180,12 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
       // Ce qui est perdu, plutôt que « irréversible » (UX-14)
       const message =
         n > 0
-          ? `Elle contient ${n} question${n > 1 ? 's' : ''}, supprimée${n > 1 ? 's' : ''} avec elle.`
-          : 'Elle ne contient aucune question : seul le thème disparaît.'
+          ? `Il contient ${n} question${n > 1 ? 's' : ''}, supprimée${n > 1 ? 's' : ''} avec lui.`
+          : 'Il ne contient aucune question : seul le thème disparaît.'
 
       setConfirmDialog({
         isOpen: true,
-        title: `Supprimer la catégorie « ${name} » ?`,
+        title: `Supprimer le thème « ${name} » ?`,
         message,
         onConfirm: handleConfirm,
       })
@@ -232,7 +232,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
   ).filter((emoji) => iconSearch === '' || emoji === iconSearch)
 
   if (isLoading) {
-    return <div className={styles.loadingState}>Chargement des catégories…</div>
+    return <div className={styles.loadingState}>Chargement des thèmes…</div>
   }
 
   return (
@@ -257,7 +257,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
           >
             <ArrowLeft size={20} aria-hidden="true" />
           </button>
-          <h1>Catégories</h1>
+          <h1>Thèmes</h1>
           <button
             className={styles.addButton}
             onClick={() => {
@@ -265,7 +265,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
               setShowAddForm(true)
             }}
           >
-            <Plus size={16} aria-hidden="true" /> Ajouter une catégorie
+            <Plus size={16} aria-hidden="true" /> Ajouter un thème
           </button>
         </div>
 
@@ -282,7 +282,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
               >
                 <div className={styles.modalHeader}>
                   <Dialog.Title>
-                    {editingId !== null ? 'Modifier la catégorie' : 'Nouvelle catégorie'}
+                    {editingId !== null ? 'Modifier le thème' : 'Nouveau thème'}
                   </Dialog.Title>
                   <button
                     className={styles.closeButton}
@@ -306,7 +306,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
                   >
                     <div className={styles.formGroup}>
                       <label>
-                        Nom de la catégorie *
+                        Nom du thème *
                         <input
                           type="text"
                           {...register('name')}
@@ -336,7 +336,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
                               value={emojiCategory}
                               onChange={(e) => setEmojiCategory(e.target.value)}
                             >
-                              <option value="all">Toutes les catégories</option>
+                              <option value="all">Tous les thèmes</option>
                               {Object.keys(EMOJI_CATEGORIES).map((cat) => (
                                 <option key={cat} value={cat}>
                                   {cat}
