@@ -29,7 +29,7 @@ export const INVITE_TTL_MS = 15 * 60_000;
 /**
  * Ce que voit `me` : ses amis (`mutual` faux = demande envoyée, sans salon) et les
  * demandes reçues. `invitedBy` : les id de ceux qui l'invitent (« invited » seulement s'ils sont dans
- * un salon). Ceux qui sont dans un salon d'abord, puis les amis, puis par pseudo.
+ * un salon où `me` n'est pas déjà). Ceux qui sont dans un salon d'abord, puis les amis, puis par pseudo.
  */
 export function friendsView(me, accounts, rooms, invitedBy = new Set()) {
   const mine = new Set(me.friends ?? []);
@@ -40,7 +40,9 @@ export function friendsView(me, accounts, rooms, invitedBy = new Set()) {
     .map(other => {
       const mutual = (other.friends ?? []).includes(me.id);
       const room = mutual ? roomOf(other.id, rooms) : null;
-      return { ...card(other), mutual, room, invited: !!room && invitedBy.has(other.id) };
+      const invited = !!room && invitedBy.has(other.id)
+        && !rooms.find(r => r.code === room.code).players.some(p => p.accountId === me.id);
+      return { ...card(other), mutual, room, invited };
     })
     .sort((a, b) => Number(!!b.room) - Number(!!a.room) || Number(b.mutual) - Number(a.mutual)
       || a.pseudo.localeCompare(b.pseudo, 'fr'));

@@ -8,7 +8,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { MemoryRouter, useLocation } from 'react-router-dom'
 
 const { toast } = vi.hoisted(() => ({
-  toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
+  toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), dismiss: vi.fn() }),
 }))
 vi.mock('sonner', () => ({ toast }))
 vi.mock('@/utils/sounds', () => ({
@@ -177,6 +177,15 @@ describe('Amis', () => {
     await act(() => vi.advanceTimersByTimeAsync(11_000))
     expect(reads()).toBe(before + 1)
     expect(toast).toHaveBeenCalledTimes(1)
+  })
+
+  it('l’invitation s’efface quand la partie commence : elle couvrait « Quitter » au téléphone', async () => {
+    mockServer({ friends: [friend('Lou', { room, invited: true })], requests: [] })
+    await show('/salon/ZZZZZZ')
+    await waitFor(() => expect(toast).toHaveBeenCalledTimes(1))
+    expect(toast.dismiss).not.toHaveBeenCalled()
+    act(() => game.setGameState({ stage: 'game' } as Parameters<typeof game.setGameState>[0]))
+    expect(toast.dismiss).toHaveBeenCalledWith('invite-ABCDEF')
   })
 
   it('en partie, ne lit rien', async () => {

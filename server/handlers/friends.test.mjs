@@ -121,6 +121,10 @@ describe('Amis', () => {
     assert.strictEqual(await invited(), false)
     assert.strictEqual((await lea('POST', '/account/friends/Tom/invite')).status, 204)
     assert.strictEqual(await invited(), true)
+    const tomId = (await findAccountByPseudo('Tom')).id
+    room.players.push({ id: 'p2', name: 'Tom', accountId: tomId, connected: true })
+    assert.strictEqual(await invited(), false, 'déjà dans ce salon')
+    room.players.pop()
     roomRepository.rooms.clear()
     assert.strictEqual(await invited(), false, 'l’invitant est parti')
   })

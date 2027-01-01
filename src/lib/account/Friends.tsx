@@ -76,6 +76,7 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
           if (!invited || !room || room.full || announced.current.has(room.code)) continue
           announced.current.add(room.code)
           toast(`${friend} t’invite à jouer`, {
+            id: `invite-${room.code}`,
             duration: 20_000,
             action: {
               label: 'Rejoindre',
@@ -94,6 +95,12 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
       window.clearInterval(id)
     }
   }, [signedIn, pseudo, paused, period])
+
+  // Entré dans un salon ou en partie : l'invitation affichée couvrirait « Quitter » au téléphone
+  const entering = paused || pathname.startsWith('/rejoindre/')
+  useEffect(() => {
+    if (entering) announced.current.forEach((code) => toast.dismiss(`invite-${code}`))
+  }, [entering])
 
   const run = async (action: () => Promise<FriendsView>) => {
     setBusy(true)
