@@ -56,7 +56,8 @@ it('une place arrivée sous une souris immobile n’ouvre rien ; la souris qui b
   try {
     render(<Seats {...round} players={players} selfId="me" />)
     const seat = screen.getByRole('button', { name: /Léa/ })
-    const mouse = (type: 'pointerEnter' | 'pointerMove', movementX: number) => {
+    // React tire `onPointerEnter` de `pointerover`
+    const mouse = (type: 'pointerOver' | 'pointerMove', movementX: number) => {
       const event = createEvent[type](seat)
       Object.defineProperties(event, {
         pointerType: { value: 'mouse' },
@@ -67,11 +68,16 @@ it('une place arrivée sous une souris immobile n’ouvre rien ; la souris qui b
         vi.advanceTimersByTime(300)
       })
     }
-    mouse('pointerEnter', 0)
+    mouse('pointerOver', 0)
     mouse('pointerMove', 0)
     expect(screen.queryByTestId('player-mini-card')).toBeNull()
     mouse('pointerMove', 4)
     expect(screen.getByTestId('player-mini-card')).toBeTruthy()
+    // Fermée par Échap, elle le reste tant que la souris ne sort pas
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' })
+    expect(screen.queryByTestId('player-mini-card')).toBeNull()
+    mouse('pointerMove', 4)
+    expect(screen.queryByTestId('player-mini-card')).toBeNull()
   } finally {
     vi.useRealTimers()
   }

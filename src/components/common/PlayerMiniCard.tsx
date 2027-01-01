@@ -65,6 +65,8 @@ export default function PlayerMiniCard({
   }, [open, roomCode, hasAccount, player.id, card?.id])
   const details = card?.id === player.id ? card.data : null
   const timer = useRef<number | undefined>(undefined)
+  /** La souris a bougé sur la place : une seule ouverture par passage, Échap la ferme pour de bon */
+  const hovered = useRef(false)
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const openLater = (next: boolean, ms: number) => {
     window.clearTimeout(timer.current)
@@ -91,12 +93,16 @@ export default function PlayerMiniCard({
         asChild
         // Au mouvement, pas à l'entrée : au départ d'une partie, une place vient se mettre sous la
         // souris immobile, et sa carte couvrait les réponses
-        onPointerMove={(e) =>
-          e.pointerType === 'mouse' &&
-          !!(e.movementX || e.movementY) &&
+        onPointerMove={(e) => {
+          if (e.pointerType !== 'mouse' || hovered.current || !(e.movementX || e.movementY)) return
+          hovered.current = true
           openLater(true, OPEN_DELAY_MS)
-        }
-        onPointerLeave={(e) => e.pointerType === 'mouse' && openLater(false, CLOSE_DELAY_MS)}
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== 'mouse') return
+          hovered.current = false
+          openLater(false, CLOSE_DELAY_MS)
+        }}
         // Ouverte au survol, un clic la garde ouverte au lieu de la refermer
         onClick={(e) => open && e.preventDefault()}
       >
