@@ -3,13 +3,16 @@
  */
 import type { CategoryInfo } from '@/types'
 import { categoriesApi, ApiError } from '@/api'
+import { setThemeLooks } from '@/lib/game/themeLook'
 
 /**
  * Charge les catégories depuis le serveur
  */
 export async function loadCategories(): Promise<CategoryInfo[]> {
   try {
-    return await categoriesApi.getAll()
+    const categories = await categoriesApi.getAll()
+    setThemeLooks(categories)
+    return categories
   } catch (error) {
     console.error('Erreur lors du chargement des catégories:', error)
     return []

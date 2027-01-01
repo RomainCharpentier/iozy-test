@@ -1,13 +1,14 @@
 import styles from '@/pages/LibraryPage/LibraryPage.module.scss'
 import editor from '@/components/editor/Editor.module.scss'
 import ds from '@/styles/shared/DesignSystem.module.scss'
-import { useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { toast } from 'sonner'
 import { Check, Trash2, X } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { plain } from '@/lib/bank/rows'
+import { THEME_ICONS, THEME_TONES, themeLookOf } from '@/lib/game/themeLook'
 import { UNIVERSES, groupOf } from '@/lib/game/universes'
 import { errorText } from '@/pages/LibraryPage/useLibrary'
 import { categorySchema } from '@/schemas/categorySchema'
@@ -33,7 +34,7 @@ interface ThemeDialogProps {
   onClose: () => void
 }
 
-/** Un thème de la banque : son nom et son univers, à créer, changer ou supprimer */
+/** Un thème de la banque : son nom, son univers et son image, à créer, changer ou supprimer */
 export default function ThemeDialog({
   infos,
   id,
@@ -46,6 +47,15 @@ export default function ThemeDialog({
   const [group, setGroup] = useState(
     id ? groupOf(id, infos) : GROUPS.some((g) => g.id === first) ? first : ''
   )
+  // Rien de choisi : l'icône et le ton qu'il a déjà
+  const look = themeLookOf(id ?? '')
+  const [icon, setIcon] = useState(
+    Object.keys(THEME_ICONS).find((key) => THEME_ICONS[key].Icon === look.Icon)
+  )
+  const [tone, setTone] = useState(
+    id ? Object.keys(THEME_TONES).find((key) => THEME_TONES[key].tone === look.tone) : 'violet'
+  )
+  const { Icon } = THEME_ICONS[icon ?? ''] ?? look
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   /** Le thème a des extraits : ils partent avec lui, à confirmer */
@@ -65,7 +75,7 @@ export default function ThemeDialog({
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    const parsed = categorySchema.safeParse({ name: name.trim(), group })
+    const parsed = categorySchema.safeParse({ name: name.trim(), group, icon, tone })
     if (!parsed.success) return setError(parsed.error.issues[0].message)
     const wanted = parsed.data.name
     // L'identifiant d'un thème ne change jamais : ses extraits et les parties jouées y tiennent
@@ -83,8 +93,8 @@ export default function ThemeDialog({
     )
     if (twin) return setError(`« ${twin.name} » existe déjà.`)
     void run(async () => {
-      if (id) await updateCategory(id, { name: wanted, group })
-      else await createCategory({ id: newId, name: wanted, group })
+      if (id) await updateCategory(id, { name: wanted, group, icon, tone })
+      else await createCategory({ id: newId, name: wanted, group, icon, tone })
       toast.success(`« ${wanted} » enregistré`)
       onDone(id ?? newId)
     })
@@ -149,6 +159,38 @@ export default function ThemeDialog({
                     onClick={() => setGroup(one.id)}
                   >
                     {one.name}
+                  </button>
+                ))}
+              </div>
+              <div className={styles.tones} role="group" aria-label="Couleur">
+                {Object.entries(THEME_TONES).map(([key, one]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    style={{
+                      backgroundImage: `url(${import.meta.env.BASE_URL}decors/${one.decor}.webp)`,
+                    }}
+                    aria-label={one.name}
+                    aria-pressed={tone === key}
+                    onClick={() => setTone(key)}
+                  >
+                    <span data-theme="dark" style={{ '--tone': one.tone } as CSSProperties}>
+                      <Icon size={24} aria-hidden="true" />
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className={styles.icons} role="group" aria-label="Icône">
+                {Object.entries(THEME_ICONS).map(([key, one]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    title={one.name}
+                    aria-label={one.name}
+                    aria-pressed={icon === key}
+                    onClick={() => setIcon(key)}
+                  >
+                    <one.Icon size={20} aria-hidden="true" />
                   </button>
                 ))}
               </div>

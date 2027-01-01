@@ -2,12 +2,16 @@
  * Gestionnaires d'API REST pour les catégories
  */
 
-import { loadCategories, addCategory, updateCategory, deleteCategory, THEME_GROUPS } from '../infrastructure/categoryRepository.js';
+import { loadCategories, addCategory, updateCategory, deleteCategory, THEME_GROUPS, THEME_TONES } from '../infrastructure/categoryRepository.js';
 import { loadQuestions, takeCategory } from '../infrastructure/questionRepository.js';
 import { questionKey } from '../domain/bank.js';
 import { addManyToTrash } from '../infrastructure/trashRepository.js';
 
 const isValidGroup = group => group === undefined || THEME_GROUPS.includes(group);
+// Une icône inconnue du client laisse celle d'origine : sa forme suffit
+const isValidLook = ({ icon, tone } = {}) =>
+  (icon === undefined || (typeof icon === 'string' && /^[a-z]{1,20}$/.test(icon)))
+  && (tone === undefined || THEME_TONES.includes(tone));
 
 /**
  * GET /api/categories - Récupère toutes les catégories
@@ -27,7 +31,7 @@ export async function getAllCategories(req, res) {
  */
 export async function createCategory(req, res) {
   try {
-    const { id, name, group } = req.body;
+    const { id, name, group, icon, tone } = req.body;
     
     // Validation
     if (!id || !name) {
@@ -41,7 +45,9 @@ export async function createCategory(req, res) {
     
     if (!isValidGroup(group)) return res.status(400).json({ error: 'Groupe inconnu' });
 
-    const category = await addCategory({ id, name, group });
+    if (!isValidLook(req.body)) return res.status(400).json({ error: 'Icône ou couleur inconnue' });
+
+    const category = await addCategory({ id, name, group, icon, tone });
     res.status(201).json(category);
   } catch (error) {
     console.error('Erreur lors de la création de la catégorie:', error);
@@ -57,6 +63,7 @@ export async function updateCategoryHandler(req, res) {
     const { id } = req.params;
     const updates = req.body;
     if (!isValidGroup(updates?.group)) return res.status(400).json({ error: 'Groupe inconnu' });
+    if (!isValidLook(updates)) return res.status(400).json({ error: 'Icône ou couleur inconnue' });
     
     const category = await updateCategory(id, updates);
     res.json(category);

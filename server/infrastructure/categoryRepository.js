@@ -26,6 +26,9 @@ const DEFAULT_CATEGORIES = [
 /** Les groupes du jeu (`src/lib/game/universes.ts`) ; '' : le thème est à part. Sans `group`, celui de son id */
 export const THEME_GROUPS = ['animes', 'musique', 'disney', 'ecrans', 'jeux', ''];
 
+/** Les couleurs d'un thème (`THEME_TONES`, `src/lib/game/themeLook.ts`) */
+export const THEME_TONES = ['pink', 'violet', 'cyan', 'green', 'amber'];
+
 /**
  * Une catégorie par défaut absente de la liste revient, après celle qui la précède ; supprimée,
  * elle y reste en `{ id, removed: true }`, et ne revient pas.

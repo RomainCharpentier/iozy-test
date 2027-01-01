@@ -77,3 +77,14 @@ test('le groupe d’un thème se choisit, se change, et doit exister', async () 
   assert.strictEqual((await call(createCategory, { body: { ...rap, id: 'x', group: 'sport' } })).status, 400);
   assert.strictEqual((await call(updateCategoryHandler, { params: { id: rap.id }, body: { group: 3 } })).status, 400);
 });
+
+test('l’icône et la couleur d’un thème se choisissent, et se contrôlent', async () => {
+  const rap = { id: 'musique-rap', name: 'Rap', group: 'musique', icon: 'mic', tone: 'amber' };
+  assert.strictEqual((await call(createCategory, { body: rap })).status, 201);
+  await call(updateCategoryHandler, { params: { id: rap.id }, body: { icon: 'rocket' } });
+  assert.deepStrictEqual((await loadCategories()).find(c => c.id === rap.id), { ...rap, icon: 'rocket' });
+  for (const bad of [{ tone: 'url(x)' }, { icon: '<svg>' }, { icon: 3 }]) {
+    assert.strictEqual((await call(updateCategoryHandler, { params: { id: rap.id }, body: bad })).status, 400);
+    assert.strictEqual((await call(createCategory, { body: { ...rap, id: 'x', ...bad } })).status, 400);
+  }
+});

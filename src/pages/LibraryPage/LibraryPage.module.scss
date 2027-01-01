@@ -1787,6 +1787,63 @@ html .remove {
   }
 }
 
+/* L'image d'un thème : son icône sur chaque décor, puis les icônes au choix */
+.tones,
+.icons {
+  display: grid;
+  gap: 0.5rem;
+
+  button {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--iozy-line);
+    border-radius: var(--radius-md);
+    color: var(--iozy-text-dim);
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true']:not(:focus-visible) {
+    outline: 2px solid var(--iozy-text);
+    outline-offset: 1px;
+  }
+}
+
+.tones {
+  grid-template-columns: repeat(5, 1fr);
+
+  button {
+    height: 4rem;
+    background-position: center;
+    background-size: cover;
+  }
+
+  span {
+    display: grid;
+    padding: 0.45rem;
+    color: var(--tone);
+    border-radius: 50%;
+    background: var(--iozy-bg);
+  }
+}
+
+.icons {
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+
+  button {
+    background: none;
+
+    &:hover {
+      background: var(--iozy-hover-surface);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--iozy-surface2);
+      color: var(--iozy-text);
+    }
+  }
+}
+
 .mine {
   flex: none;
   max-height: 11rem;

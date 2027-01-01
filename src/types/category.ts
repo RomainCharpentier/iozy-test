@@ -5,6 +5,9 @@ export interface CategoryInfo {
   name: string
   /** Son univers (`lib/game/universes`) ; '' : à part ; absent : celui de son identifiant */
   group?: string
+  /** Son icône et son ton choisis (`lib/game/themeLook`) ; absents : ceux d'origine */
+  icon?: string
+  tone?: string
 }
 
 // Catégories par défaut (seront remplacées par celles du serveur)
