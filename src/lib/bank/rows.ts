@@ -19,7 +19,7 @@ import {
 import { groupOf, universesOf, type Universe } from '@/lib/game/universes'
 import { isSongTheme } from '@/lib/game/modes'
 import { themeNameOf } from '@/lib/game/subThemes'
-import { artistNames } from '@/lib/questionFields'
+import { artistNames, songTypeOf } from '@/lib/questionFields'
 import { questionKey, type LinkIssue } from '@/services/extractService'
 import type { Category, CategoryInfo, Question } from '@/types'
 import { parseTimecode } from '@/utils/timecode'
@@ -35,6 +35,8 @@ export interface Row {
   loudness?: number
   volume?: number
   title: string
+  /** Ses autres réponses acceptées ; vide pour un son public */
+  aliases: string[]
   song: string
   artists: string[]
   /** « OP2 » */
@@ -158,19 +160,24 @@ export const rowOfSound = ({
   id: `${video}|${start}`,
   ...{ video, start, end, duration, loudness, volume },
   ...named({ title, themes: categories, fields, tags }),
+  aliases: [],
   gaps: [],
   words: wordsOf(title, fields.song, fields.artist, fields.type, fields.number),
 })
 
 /** Ce qu'on lit et joue d'une saisie */
-function rowOfDraft(draft: ExtractDraft, video: string) {
-  const { answer, fields, aliases, hint, tags, categories, duration, loudness, volume } = draft
+export function rowOfDraft(draft: ExtractDraft, video: string) {
+  const { answer, aliases, hint, tags, categories, duration, loudness, volume } = draft
+  // « OP2 » dès la saisie du numéro : à l'enregistrement, c'est le thème qui donne le type
+  const type = draft.fields.number && songTypeOf(categories)
+  const fields = type ? { ...draft.fields, type } : draft.fields
   return {
     video,
     start: parseTimecode(draft.startText) ?? 0,
     end: endOf(draft) ?? undefined,
     ...{ duration, loudness, volume },
     ...named({ title: answer.trim(), themes: categories, fields, tags }),
+    aliases,
     words: wordsOf(answer, ...Object.values(fields), ...aliases, hint),
   }
 }
@@ -367,29 +374,43 @@ export function blocksOf(rows: Row[], view: View, infos: CategoryInfo[]): Block[
     .map(({ row, value }) => single(row, sectionOf(row, value)))
 }
 
-/** Ceux de la banque qui sont peut-être le même son : même vidéo, ou même titre (et artiste) */
-export function twinsOf(
-  row: Pick<Row, 'id' | 'video' | 'title' | 'artists' | 'themes'>,
-  bank: Row[],
-  infos: CategoryInfo[]
-): Row[] {
-  const title = plain(row.title) || row.title
-  const artist = plain(row.artists[0] ?? '')
+type Sought = Omit<Row, 'gaps' | 'words'>
+const plainTitle = ({ title }: Pick<Row, 'title'>) => plain(title) || title
+const firstArtist = (row: Pick<Row, 'artists'>) => plain(row.artists[0] ?? '')
+
+/** À coup sûr le même son : sa vidéo, sa chanson et son artiste, ou le même OP2 de la même œuvre */
+export function isDouble(row: Sought, twin: Row): boolean {
+  if (twin.video === row.video) return true
+  if (isSong(row)) return !!firstArtist(row) && firstArtist(row) === firstArtist(twin)
+  if (row.song && plain(row.song) === plain(twin.song)) return true
+  // Le titre exact : « Fullmetal Alchemist » est aussi un alias de « Brotherhood », autre OP1
+  return !!row.number && row.tag === twin.tag && plainTitle(row) === plainTitle(twin)
+}
+
+/**
+ * Ceux de la banque qui sont peut-être le même son, les plus sûrs d'abord : même vidéo, ou même
+ * titre ou alias (et artiste). Sans thème encore, on cherche partout.
+ */
+export function twinsOf(row: Sought, bank: Row[], infos: CategoryInfo[]): Row[] {
+  const title = plainTitle(row)
+  const artist = firstArtist(row)
   const universe = universeOf(row, infos)
-  return bank.filter((other) => {
-    if (other.id === row.id) return false
-    if (other.video === row.video) return true
-    if (!title || (plain(other.title) || other.title) !== title) return false
-    if (universeOf(other, infos) !== universe) return false
-    return !isSong(row) || !artist || plain(other.artists[0] ?? '') === artist
-  })
+  const named = (one: Sought, name: string) =>
+    plainTitle(one) === name || one.aliases.some((alias) => plain(alias) === name)
+  return bank
+    .filter((other) => {
+      if (other.id === row.id) return false
+      if (other.video === row.video) return true
+      if (!title || !(named(other, title) || named(row, plainTitle(other)))) return false
+      if (universe && universeOf(other, infos) !== universe) return false
+      return !isSong(row) || !artist || firstArtist(other) === artist
+    })
+    .sort((a, b) => Number(isDouble(row, b)) - Number(isDouble(row, a)) || inBlock(a, b))
 }
 
 /** À ajouter sans y regarder : rien ne manque, et rien de pareil dans la banque */
 export const isClean = (row: Row, twins: Row[]) =>
-  row.gaps.length === 0 &&
-  !row.unsure &&
-  !twins.some((twin) => isSong(row) || twin.video === row.video)
+  row.gaps.length === 0 && !row.unsure && !twins.some((twin) => isSong(row) || isDouble(row, twin))
 
 /** Un raccourci de la recherche : un thème, une époque, un style, un artiste */
 export interface Hint {

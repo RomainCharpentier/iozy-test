@@ -381,6 +381,28 @@ describe('Ajouter', () => {
     expect(screen.getByRole('alert').textContent).toBe('Lien YouTube invalide.')
   })
 
+  it('la fiche dit si le son est déjà là, suggestions comprises, et le nomme', async () => {
+    const halo = { category: 'chansons', answer: 'Halo', fields: { artist: 'Beyoncé' } }
+    suggest.mockResolvedValue({ ai: 'off', suggestions: [] })
+    await open([done('a', halo), done('b')])
+    await paste(`https://youtu.be/${video('n1')}`)
+    const sheet = within(screen.getByTestId('sheet'))
+    type('Réponse', 'halo')
+    expect(sheet.getByText('1 son dans la bibliothèque')).toBeTruthy()
+    type('Réponse', 'Alien')
+    type('Thème', 'films')
+    expect(sheet.getByText('Pas encore dans la bibliothèque')).toBeTruthy()
+    await act(async () => {})
+    type('Réponse', '')
+    suggest.mockResolvedValue({
+      ai: 'off',
+      suggestions: [{ answer: 'Halo', fields: { artist: 'Beyonce' }, source: 'MusicBrainz' }],
+    })
+    type('Thème', 'chansons')
+    await waitFor(() => expect(sheet.getByText('Déjà dans la bibliothèque')).toBeTruthy())
+    expect(sheet.getByRole('button', { name: 'Écouter Halo' }).textContent).toContain('Beyoncé')
+  })
+
   it('une playlist remplit la liste, sans les vidéos déjà là ; n’ajoute que le complet', async () => {
     const found = ['a', 'n1', 'n2'].map((id) => ({
       videoId: video(id),

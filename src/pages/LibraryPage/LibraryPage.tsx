@@ -954,7 +954,6 @@ export default function LibraryPage() {
               url={lib.urlOfRow(sheetRow)}
               bank={lib.bank ?? []}
               infos={infos}
-              twins={twins.get(sheetRow.id) ?? []}
               rows={lib.rows}
               player={player}
               onNext={after && (() => edit(after))}

@@ -10,10 +10,10 @@ import { emptyDraft, videoIdOf, type ExtractDraft } from '@/components/editor/ex
 import VideoLinkField from '@/components/editor/VideoLinkField'
 import { useAccount } from '@/lib/account/GameAccount'
 import { useProfileLink } from '@/lib/account/profileLink'
-import { artistNames } from '@/lib/questionFields'
 import { isSongTheme } from '@/lib/game/modes'
-import { twinsOf, type Row } from '@/lib/bank/rows'
+import { rowOfDraft, twinsOf, type Row } from '@/lib/bank/rows'
 import { Screen, WindowBody } from '@/pages/LibraryPage/SoundWindow'
+import Twins from '@/pages/LibraryPage/Twins'
 import { VIDEO_MISSING, errorText } from '@/pages/LibraryPage/useLibrary'
 import { libraryApi, type Proposal } from '@/services/libraryService'
 import type { Category, CategoryInfo } from '@/types'
@@ -58,26 +58,11 @@ export default function ProposeForm({ infos, rows, theme, onHear }: ProposeFormP
   const artist = draft.fields.artist ?? ''
   const videoId = videoIdOf(mediaUrl.trim())
   const isSong = category !== '' && isSongTheme(category)
-  // La même vidéo, ou la même chanson ; une œuvre, elle, a souvent plusieurs sons
-  const twins = twinsOf(
-    {
-      id: '',
-      video: videoId ?? '-',
-      title: isSong && artist.trim() ? answer.trim() : '',
-      artists: artistNames(artist),
-      themes: draft.categories,
-    },
-    rows,
-    infos
-  )
-  const twin = twins.find((row) => row.video === videoId) ?? twins[0]
+  const sought = { id: '', ...rowOfDraft(draft, videoId ?? '-') }
+  const twins = twinsOf(sought, rows, infos)
+  const twin = twins.find((row) => row.video === videoId)
   const ready =
-    account &&
-    videoId &&
-    twin?.video !== videoId &&
-    answer.trim() &&
-    category &&
-    (!isSong || artist.trim())
+    account && videoId && !twin && answer.trim() && category && (!isSong || artist.trim())
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -128,6 +113,7 @@ export default function ProposeForm({ infos, rows, theme, onHear }: ProposeFormP
               autoFocus
             />
           )}
+          {account && !twin && <Twins row={sought} twins={twins} onPlay={onHear} />}
         </>
       }
       right={

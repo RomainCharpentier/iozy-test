@@ -27,26 +27,21 @@ import {
   type ExtractDraft,
   type Gap,
 } from '@/components/editor/extractDraft'
-import { artistsLabel, isSong, pieceOf, type Row } from '@/lib/bank/rows'
+import { artistsLabel, rowOfDraft, twinsOf, type Row } from '@/lib/bank/rows'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { useStable } from '@/hooks/useStable'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import { Progress, isSameSound, type SoundPlayer } from '@/pages/LibraryPage/player'
 import { Screen, WindowBody } from '@/pages/LibraryPage/SoundWindow'
-import { VIDEO_MISSING, sons, unsaved } from '@/pages/LibraryPage/useLibrary'
+import Twins from '@/pages/LibraryPage/Twins'
+import { VIDEO_MISSING, unsaved } from '@/pages/LibraryPage/useLibrary'
 import { describeLinkIssue } from '@/services/extractService'
 import type { AnswerSuggestion } from '@/services/suggestionService'
 import type { Category, CategoryInfo, Question } from '@/types'
-import {
-  getYouTubeInfo,
-  getYouTubeMetadata,
-  getYouTubeThumbnailUrl,
-  looksStill,
-} from '@/utils/youtube'
+import { getYouTubeInfo, getYouTubeMetadata, looksStill } from '@/utils/youtube'
 
 /** Le temps de finir un geste (curseur, puce) avant d'enregistrer */
 const SAVE_MS = 600
-const TWINS = 8
 const TABS = [
   ['answer', 'Réponse'],
   ['extract', 'Extrait'],
@@ -98,7 +93,6 @@ interface SoundSheetProps {
   url: string
   bank: Question[]
   infos: CategoryInfo[]
-  twins: Row[]
   /** Les sons du jeu : la vidéo d'un nouveau lien y est peut-être */
   rows: Row[]
   player: SoundPlayer
@@ -131,7 +125,6 @@ export default function SoundSheet({
   url,
   bank,
   infos,
-  twins,
   rows,
   player,
   onNext,
@@ -299,6 +292,9 @@ export default function SoundSheet({
     ...(isDead ? { video: 'gap' as const } : {}),
     ...Object.fromEntries(suggested.map((key) => [key, 'new' as const])),
   }
+  // Suggestions comprises : « C'est bon » les ajoute telles quelles
+  const sought = { ...row, ...rowOfDraft(shown, row.video) }
+  const twins = row.src ? twinsOf(sought, rows, infos) : []
   const heard = [row, ...twins].find((one) => isSameSound(one, player.now))
   const suggest = (fill: typeof fillEmpty) => (suggestion: AnswerSuggestion) =>
     setFilled((all) => {
@@ -410,25 +406,7 @@ export default function SoundSheet({
               </p>
             )}
             {row.videoTitle && <p className={styles.from}>{row.videoTitle}</p>}
-            {twins.length > 0 && (
-              <div className={styles.twins}>
-                <b>{twinsLabel(row, twins)}</b>
-                <div>
-                  {twins.slice(0, TWINS).map((twin) => (
-                    <button
-                      key={twin.id}
-                      type="button"
-                      onClick={() => onPlay(twin)}
-                      aria-pressed={heard === twin}
-                      aria-label={`Écouter ${twin.title} ${pieceOf(twin)}`}
-                      title={pieceOf(twin) || artistsLabel(twin) || twin.title}
-                    >
-                      <img src={getYouTubeThumbnailUrl(twin.video)} alt="" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+            {row.src && <Twins row={sought} twins={twins} heard={heard} onPlay={onPlay} />}
           </>
         }
         right={
@@ -546,8 +524,3 @@ export function issueLabel({ issue }: Row): string {
   const { label, detail } = describeLinkIssue(issue)
   return issue.status === 'ok' ? `${label} ${detail}` : label
 }
-
-export const twinsLabel = (row: Row, twins: Row[]) =>
-  isSong(row) || twins.some((twin) => twin.video === row.video)
-    ? 'Déjà dans la banque'
-    : `${sons(twins.length)} dans la banque`

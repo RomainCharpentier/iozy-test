@@ -5,12 +5,15 @@ import {
   FIRST_VIEW,
   hintsFor,
   isClean,
+  isDouble,
+  rowOfDraft,
   rowOfSound,
   themesIn,
   twinsOf,
   type Row,
   type View,
 } from '@/lib/bank/rows'
+import { emptyDraft } from '@/components/editor/extractDraft'
 import { universesOf } from '@/lib/game/universes'
 import type { CategoryInfo } from '@/types'
 
@@ -123,6 +126,27 @@ describe('lignes de la Bibliothèque', () => {
     expect(twinsOf(naruto, ROWS, INFOS)).toHaveLength(3)
     expect(isClean(naruto, twinsOf(naruto, ROWS, INFOS))).toBe(true)
     expect(isClean({ ...naruto, unsure: true }, [])).toBe(false)
+  })
+
+  it('doublon sûr : le même OP2 ou la même chanson, en tête ; par alias et sans thème aussi', () => {
+    const op2 = { ...anime('Naruto', 'Opening', '2', ''), id: 'z', video: 'autre' }
+    const twins = twinsOf(op2, ROWS, INFOS)
+    expect(twins.map((row) => row.tag)).toEqual(['OP2', 'OP10', 'ED1'])
+    expect(twins.map((row) => isDouble(op2, row))).toEqual([true, false, false])
+    expect(isClean(op2, twins)).toBe(false)
+    expect(isDouble({ ...op2, number: '', tag: 'OP', song: 'haruka kanata' }, twins[0])).toBe(true)
+
+    expect(twinsOf({ ...op2, themes: [] }, ROWS, INFOS)).toHaveLength(3)
+    const bank = [{ ...sound('SOS Fantômes', 'films'), aliases: ['Ghostbusters'] }]
+    expect(twinsOf(sound('Ghostbusters', 'films'), bank, INFOS)).toHaveLength(1)
+    // Saisi dans la fiche : le thème dit que c'est un opening
+    const typed = { answer: 'naruto', categories: ['animes-openings'], fields: { number: '2' } }
+    const draft = { id: '', ...rowOfDraft({ ...emptyDraft(), ...typed }, 'autre') }
+    expect(isDouble(draft, twins[0])).toBe(true)
+    // Un alias partagé avec une suite n'en fait pas le même OP2
+    const sequel = { ...anime('Shippuden', 'Opening', '2', ''), aliases: ['Naruto'] }
+    expect(twinsOf(op2, [sequel], INFOS)).toHaveLength(1)
+    expect(isDouble(op2, sequel)).toBe(false)
   })
 
   it('propose les thèmes, époques et artistes que la recherche commence', () => {
