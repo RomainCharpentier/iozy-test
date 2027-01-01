@@ -66,3 +66,33 @@ it('un clic ou Retour arrière reprend un nom à corriger, la croix le retire', 
   fireEvent.keyDown(input(), { key: 'Backspace' })
   expect(input().value).toBe('Ciprien')
 })
+
+it('le premier artiste corrigé reste le premier ; un nom ajouté ensuite va à la fin', () => {
+  render(<Form start="Ciprien × Mister V" />)
+  fireEvent.click(screen.getByRole('button', { name: 'Modifier « Ciprien »' }))
+  expect(saved).toBe('Ciprien × Mister V')
+  type('')
+  type('cyprien')
+  fireEvent.keyDown(input(), { key: 'Enter' })
+  expect(saved).toBe('Cyprien × Mister V')
+  type('Norman,')
+  expect(names()).toEqual(['Cyprien', 'Mister V', 'Norman'])
+})
+
+it('reprendre un autre nom range d’abord celui du champ à sa place', () => {
+  render(<Form start="A × B × C" />)
+  fireEvent.click(screen.getByRole('button', { name: 'Modifier « A »' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Modifier « C »' }))
+  expect(saved).toBe('A × B × C')
+  fireEvent.click(screen.getByRole('button', { name: 'Retirer « A »' }))
+  expect(saved).toBe('B × C')
+})
+
+it('un nom effacé puis le champ quitté : le suivant s’ajoute à la fin', () => {
+  render(<Form start="A × B" />)
+  fireEvent.click(screen.getByRole('button', { name: 'Modifier « A »' }))
+  type('')
+  fireEvent.blur(input())
+  type('C,')
+  expect(saved).toBe('B × C')
+})

@@ -28,14 +28,21 @@ export default function ArtistInput({
   known = [],
   onChange,
 }: ArtistInputProps) {
-  const [state, setState] = useState({ value, names: artistNames(value), text: '' })
+  // `at` : la place du texte en cours parmi les noms ; un nom repris garde la sienne
+  const fresh = () => ({ value, names: artistNames(value), text: '', at: Infinity })
+  const [state, setState] = useState(fresh)
   // Changé d'ailleurs (autre extrait, remplissage par l'IA) : on repart de la valeur reçue
-  const current = state.value === value ? state : { value, names: artistNames(value), text: '' }
-  const { names, text } = current
+  const { names, text, at } = state.value === value ? state : fresh()
 
-  const set = (names: string[], text = '') => {
-    const next = [...names, text.trim()].filter(Boolean).join(' × ')
-    setState({ value: next, names, text })
+  /** Les noms, avec ceux-ci à la place du texte en cours */
+  const withText = (added: string[]) => [
+    ...new Set([...names.slice(0, at), ...added, ...names.slice(at)]),
+  ]
+  const set = (names: string[], text = '', at = Infinity) => {
+    const next = [...names.slice(0, at), text.trim(), ...names.slice(at)]
+      .filter(Boolean)
+      .join(' × ')
+    setState({ value: next, names, text, at })
     if (next !== value) onChange(next)
   }
   /** « mister v » prend l'écriture de la banque, « Mister V » */
@@ -43,13 +50,20 @@ export default function ArtistInput({
     const added = artistNames(typed).map(
       (name) => known.find((k) => normalizeAnswer(k.value) === normalizeAnswer(name))?.value ?? name
     )
-    set([...new Set([...names, ...added])])
+    set(withText(added))
   }
-  const edit = (name: string) =>
-    set([...names.filter((n) => n !== name), ...artistNames(text)], name)
+  const edit = (name: string) => {
+    const all = withText(artistNames(text))
+    set(
+      all.filter((n) => n !== name),
+      name,
+      all.indexOf(name)
+    )
+  }
 
   return (
-    <div className={editor.aliases}>
+    // Champ quitté vide : le prochain nom ira à la fin
+    <div className={editor.aliases} onBlur={() => !text && at !== Infinity && set(names)}>
       {names.map((name) => (
         <span key={name} className={editor.alias}>
           <button
@@ -69,7 +83,8 @@ export default function ArtistInput({
             onClick={() =>
               set(
                 names.filter((n) => n !== name),
-                text
+                text,
+                names.indexOf(name) < at ? at - 1 : at
               )
             }
           >
@@ -84,7 +99,7 @@ export default function ArtistInput({
         value={text}
         known={known.filter((k) => !names.includes(k.value))}
         // Une virgule tapée ou collée finit le nom (Android ne dit pas la touche)
-        onChange={(typed) => (typed.includes(',') ? add(typed) : set(names, typed))}
+        onChange={(typed) => (typed.includes(',') ? add(typed) : set(names, typed, at))}
         onCommit={add}
         onBack={() => names.length > 0 && edit(names[names.length - 1])}
       />
