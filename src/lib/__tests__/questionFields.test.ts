@@ -43,5 +43,6 @@ describe('questionFields', () => {
       { key: 'song', label: 'Chanson' },
     ])
     expect(fieldLabel('inconnu')).toBe('Inconnu')
+    expect(fieldLabel('number')).toBe('Numéro')
   })
 })

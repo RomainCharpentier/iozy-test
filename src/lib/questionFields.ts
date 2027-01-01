@@ -84,6 +84,7 @@ export function fieldKindFor(categories: Array<string | { id: string; name?: str
 
 /** Libellé d'une clé, connue ou non (repli : la clé, avec une capitale) */
 export function fieldLabel(key: string): string {
+  if (key === NUMBER_KEY) return 'Numéro'
   for (const defs of Object.values(FIELD_DEFS)) {
     const found = defs.find((def) => def.key === key)
     if (found) return found.label
