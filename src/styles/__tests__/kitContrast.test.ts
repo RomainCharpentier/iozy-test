@@ -81,4 +81,15 @@ describe('styles IozyTest - contrastes du kit', () => {
       })
     expect(missing).toEqual([])
   })
+
+  // Sans ce rôle, la charte dessine une case à cocher par-dessus l'interrupteur
+  it('un interrupteur dit son rôle', () => {
+    const missing = readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.tsx'))
+      .flatMap(
+        (file) => readFileSync(join(root, file), 'utf8').match(/<input\b[^>]*\.switch\}/g) ?? []
+      )
+      .filter((input) => !input.includes('role="switch"'))
+    expect(missing).toEqual([])
+  })
 })

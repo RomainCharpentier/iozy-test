@@ -327,6 +327,7 @@ export default function ExtractForm({
         <label className={styles.switchLabel}>
           <input
             type="checkbox"
+            role="switch"
             className={styles.switch}
             checked={draft.still}
             onChange={(e) => onChange({ still: e.target.checked })}

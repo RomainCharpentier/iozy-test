@@ -107,8 +107,8 @@ describe("Libellés de l'éditeur", () => {
     })
     fireEvent.click(screen.getByRole('button', { name: 'Charger' }))
 
-    expect(await screen.findByRole('checkbox', { name: 'Importer « Générique A »' })).toBeTruthy()
-    expect(await screen.findByRole('checkbox', { name: 'Importer « Générique B »' })).toBeTruthy()
+    expect(await screen.findByRole('switch', { name: 'Importer « Générique A »' })).toBeTruthy()
+    expect(await screen.findByRole('switch', { name: 'Importer « Générique B »' })).toBeTruthy()
 
     expect(
       screen.getByRole('group', { name: 'Thème' }).querySelector('button[aria-pressed="false"]')
@@ -224,7 +224,7 @@ describe("Libellés de l'éditeur", () => {
     fireEvent.change(answer(), { target: { value: 'Deux' } })
     fireEvent.click(screen.getByRole('button', { name: 'Ajouter 2 extraits' }))
     await vi.waitFor(() =>
-      expect(screen.getAllByRole('checkbox', { name: /^Importer/ })).toHaveLength(1)
+      expect(screen.getAllByRole('switch', { name: /^Importer/ })).toHaveLength(1)
     )
     expect(answer().value).toBe('Deux')
     // Le volume mesuré part avec l'extrait

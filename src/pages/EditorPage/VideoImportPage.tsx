@@ -557,6 +557,7 @@ export default function VideoImportPage() {
                       </button>
                       <input
                         type="checkbox"
+                        role="switch"
                         className={editor.switch}
                         checked={video.selected}
                         onChange={() =>
