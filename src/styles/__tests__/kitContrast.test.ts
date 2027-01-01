@@ -52,7 +52,6 @@ describe('styles IozyTest - contrastes du kit', () => {
   it('écrit en danger-text le texte posé sur la teinte danger', () => {
     const files: Array<[string, string]> = [
       ['components/common/ConfirmDialog.module.scss', '.iconDanger'],
-      ['pages/EditorPage/CategoryManager.module.scss', '.youtubeErrorMessage'],
     ]
     for (const [file, selector] of files) {
       const css = read(file)

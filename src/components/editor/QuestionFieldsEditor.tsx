@@ -20,6 +20,8 @@ interface QuestionFieldsEditorProps {
   onChange: (fields: Record<string, string>) => void
   known?: KnownFieldValues
   marks?: Record<string, string>
+  /** Le type et le numéro du morceau, qu'un anime seul a */
+  typed?: boolean
 }
 
 /** Les champs d'une question selon son genre, puis le type de morceau (animés). */
@@ -30,6 +32,7 @@ export default function QuestionFieldsEditor({
   onChange,
   known = {},
   marks = {},
+  typed = kind === 'anime',
 }: QuestionFieldsEditorProps) {
   const id = useId()
   if (defs.length === 0) return null
@@ -62,7 +65,7 @@ export default function QuestionFieldsEditor({
         )
       })}
 
-      {kind === 'anime' && (
+      {typed && (
         <div
           className={`${editor.field} ${styles.type}`}
           role="group"

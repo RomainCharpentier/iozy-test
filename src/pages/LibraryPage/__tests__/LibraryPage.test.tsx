@@ -222,9 +222,7 @@ describe('Bibliothèque', () => {
     await open()
     await waitFor(() => expect(names()).toHaveLength(3))
     expect(button('Proposer')).toBeTruthy()
-    expect(
-      screen.queryByRole('button', { name: /Importer|Modifier|À compléter|thème$/ })
-    ).toBeNull()
+    expect(screen.queryByRole('button', { name: /Ajouter|Modifier|À compléter|thème$/ })).toBeNull()
     expect(screen.queryByRole('checkbox')).toBeNull()
     expect(routes()).not.toContain('GET /questions')
   })
@@ -232,7 +230,9 @@ describe('Bibliothèque', () => {
 
 describe('Proposer un son', () => {
   const fill = (label: string, value: string) =>
-    fireEvent.change(screen.getByLabelText(label), { target: { value } })
+    fireEvent.change(screen.getByLabelText(label, { selector: 'input, select' }), {
+      target: { value },
+    })
   const box = () => within(screen.getByRole('dialog'))
 
   it('sans compte : la connexion, rien d’autre', async () => {
@@ -255,8 +255,8 @@ describe('Proposer un son', () => {
     fill('Lien YouTube', 'https://m.youtube.com/watch?v=africa00001')
     expect(box().queryByRole('button', { name: /^Écouter/ })).toBeNull()
 
-    fireEvent.click(box().getByRole('button', { name: 'Chansons' }))
-    fill('Titre', 'Africa')
+    fill('Thème', 'chansons')
+    fill('Réponse', 'Africa')
     const submit = () => box().getByRole<HTMLButtonElement>('button', { name: 'Proposer' })
     expect(submit().disabled).toBe(true)
     fill('Artiste', 'Toto')

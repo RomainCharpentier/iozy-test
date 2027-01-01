@@ -1,6 +1,6 @@
 /**
- * Les outils de l'éditeur dans la Bibliothèque : la fiche à côté de la liste, qui s'enregistre au
- * champ quitté, les listes à traiter, plusieurs sons à la fois, l'import.
+ * Les outils de l'éditeur dans la Bibliothèque : la fenêtre d'un son, qui s'enregistre au champ
+ * quitté, les listes à traiter, plusieurs sons à la fois, l'ajout.
  */
 import { vi, beforeEach } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -119,9 +119,13 @@ const names = () =>
   [...(screen.queryByTestId('sounds')?.querySelectorAll('[data-id] b') ?? [])].map(
     (name) => name.textContent
   )
-const field = (label: string) => screen.getByLabelText<HTMLInputElement>(label, { exact: true })
+const field = (label: string) =>
+  screen.getByLabelText<HTMLInputElement>(label, { selector: 'input, select' })
 const type = (label: string, value: string) => fireEvent.change(field(label), { target: { value } })
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
+const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }))
+const shownTab = () => screen.getByRole('tab', { selected: true }).textContent
+const key = (name: string) => fireEvent.keyDown(screen.getByTestId('sheet'), { key: name })
 const rail = (name: RegExp) =>
   within(screen.getByRole('navigation', { name: 'Thèmes' })).queryByRole('button', { name })
 const quit = async (label: string) => {
@@ -154,10 +158,10 @@ describe('La fiche', () => {
     await open([done('a'), done('b')])
     click('Modifier Film a')
     type('Année', '1979')
-    fireEvent.keyDown(document.body, { key: 'ArrowDown' })
+    key('ArrowDown')
     await waitFor(() => expect(field('Réponse').value).toBe('Film b'))
     expect(written()[0]).toMatchObject({ id: 'a', fields: { year: '1979' }, tags: ['Avant 1980'] })
-    fireEvent.keyDown(document.body, { key: 'Escape' })
+    key('Escape')
     expect(screen.queryByTestId('sheet')).toBeNull()
   })
 
@@ -189,9 +193,9 @@ describe('La fiche', () => {
     await quit('Réponse')
     expect(toast.error).toHaveBeenCalledTimes(1)
     type('Réponse', 'Alien')
-    click('Volume et vidéo')
-    type('Vidéo', 'https://youtu.be/abc')
-    await quit('Vidéo')
+    tab('Extrait')
+    type('Lien YouTube', 'https://youtu.be/abc')
+    await quit('Lien YouTube')
     expect(toast.error).toHaveBeenLastCalledWith('Lien YouTube invalide.', expect.anything())
     expect(service.updateQuestion).not.toHaveBeenCalled()
   })
@@ -200,11 +204,11 @@ describe('La fiche', () => {
     getYouTubeInfo.mockResolvedValue({ duration: 180 })
     await open([done('a', { startTime: 30 })])
     click('Modifier Film a')
-    click('Volume et vidéo')
-    type('Vidéo', 'https://youtu.be/abcdefghijk')
+    tab('Extrait')
+    type('Lien YouTube', 'https://youtu.be/abcdefghijk')
     await act(async () => {})
     expect(screen.getByText('non mesuré')).toBeTruthy()
-    await quit('Vidéo')
+    await quit('Lien YouTube')
     await waitFor(() => expect(service.updateQuestion).toHaveBeenCalled())
     expect(written()[0]).toMatchObject({
       mediaUrl: 'https://www.youtube.com/watch?v=abcdefghijk',
@@ -219,7 +223,7 @@ describe('La fiche', () => {
     await open([done('a', { loudness: undefined })])
     click('Modifier Film a')
     await act(async () => {})
-    click('Volume et vidéo')
+    tab('Extrait')
     click('Mesurer le volume')
     expect(await screen.findByText('-8,2 dB')).toBeTruthy()
     expect(field('Volume').value).toBe('100')
@@ -242,9 +246,39 @@ describe('La fiche', () => {
     expect(field('Année').closest('[data-mark]')?.getAttribute('data-mark')).toBe('new')
     await quit('Réponse')
     expect(service.updateQuestion).not.toHaveBeenCalled()
-    click('Suivant')
+    click('C’est bon')
     await waitFor(() => expect(field('Réponse').value).toBe('Film b'))
     expect(written()).toEqual([expect.objectContaining({ id: 'a', fields: { year: '1979' } })])
+  })
+
+  it('s’ouvre sur l’onglet où il manque quelque chose, sinon sur « Réponse »', async () => {
+    issues.mockResolvedValue({ c: { key: 'c', status: 'dead' } })
+    await open([done('a'), done('b', { hint: '' }), done('c')])
+    for (const [name, wanted] of [
+      ['a', 'Réponse'],
+      ['b', 'Détails'],
+      ['c', 'Extrait'],
+    ]) {
+      click(`Modifier Film ${name}`)
+      expect(shownTab()).toBe(wanted)
+      key('Escape')
+    }
+  })
+
+  it('« C’est bon » (Entrée) enregistre et ferme ; sans réponse, il ramène au champ', async () => {
+    await open([done('a')])
+    click('Modifier Film a')
+    type('Réponse', '')
+    tab('Détails')
+    key('Enter')
+    expect(toast.error).toHaveBeenCalledWith('La réponse est obligatoire.', expect.anything())
+    expect(shownTab()).toBe('Réponse')
+    expect(document.activeElement).toBe(field('Réponse'))
+    type('Réponse', 'Alien')
+    fireEvent.submit(field('Réponse'))
+    expect(screen.queryByTestId('sheet')).toBeNull()
+    await waitFor(() => expect(names()).toEqual(['Alien']))
+    expect(written()).toEqual([expect.objectContaining({ id: 'a', answer: 'Alien' })])
   })
 })
 
@@ -267,6 +301,7 @@ describe('Les listes à traiter', () => {
     await open([done('a'), done('b'), done('c')])
     fireEvent.click(rail(/^À vérifier/)!)
     expect(names()).toEqual(['Film b', 'Film a'])
+    click(/^Écouter Film b/)
     expect(within(screen.getByTestId('sheet')).getByText('Signalé par 3 joueurs')).toBeTruthy()
     click('C’est bon')
     await waitFor(() => expect(field('Réponse').value).toBe('Film a'))
@@ -309,8 +344,44 @@ describe('Plusieurs sons à la fois', () => {
   })
 })
 
-describe('Importer', () => {
-  it('charge une playlist sans les vidéos déjà là, et n’ajoute que ce qui est complet', async () => {
+describe('Ajouter', () => {
+  const paste = async (url: string) => {
+    click('Ajouter')
+    type('Lien YouTube, vidéo ou playlist', url)
+    await act(() => new Promise((resolve) => setTimeout(resolve, 350)))
+  }
+
+  it('un lien ouvre la fiche ; il manque le thème, puis le son est ajouté', async () => {
+    getYouTubeMetadata.mockResolvedValue({ title: 'Clip', videoId: video('n1'), thumbnailUrl: '' })
+    await open([done('a')])
+    await paste(`https://youtu.be/${video('n1')}`)
+    expect(screen.getByRole('dialog', { name: 'Ajouter' })).toBeTruthy()
+    type('Réponse', 'Alien')
+    click('C’est bon')
+    expect(toast.error).toHaveBeenCalledWith('Il manque le thème.', expect.anything())
+    expect(service.addQuestion).not.toHaveBeenCalled()
+    await waitFor(() => expect(document.activeElement).toBe(field('Thème')))
+    type('Thème', 'films')
+    click('C’est bon')
+    expect(screen.queryByTestId('sheet')).toBeNull()
+    await waitFor(() => expect(service.addQuestion).toHaveBeenCalledTimes(1))
+    expect(service.addQuestion.mock.calls[0][0]).toMatchObject({
+      answer: 'Alien',
+      category: 'films',
+    })
+  })
+
+  it('une vidéo déjà là le dit, sans rien charger', async () => {
+    await open([done('a')])
+    await paste(`https://youtu.be/${video('a')}`)
+    expect(screen.getByText('Déjà dans la bibliothèque')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Écouter Film a' })).toBeTruthy()
+    expect(getYouTubeMetadata).not.toHaveBeenCalled()
+    type('Lien YouTube, vidéo ou playlist', 'https://youtu.be/abc')
+    expect(screen.getByRole('alert').textContent).toBe('Lien YouTube invalide.')
+  })
+
+  it('une playlist remplit la liste, sans les vidéos déjà là ; n’ajoute que le complet', async () => {
     const found = ['a', 'n1', 'n2'].map((id) => ({
       videoId: video(id),
       videoUrl: `https://www.youtube.com/watch?v=${video(id)}`,
@@ -318,20 +389,21 @@ describe('Importer', () => {
       thumbnailUrl: '',
     }))
     getPlaylistVideos.mockResolvedValue(found)
-    await open([done('a')], { list: 'imports' })
-    type('Lien d’une vidéo ou d’une playlist', 'https://www.youtube.com/playlist?list=PL1234567890')
-    click('Charger')
+    await open([done('a')])
+    await paste('https://www.youtube.com/playlist?list=PL1234567890')
+    expect(screen.queryByTestId('sheet')).toBeNull()
     await waitFor(() => expect(names()).toEqual(['Sans réponse', 'Sans réponse']))
     fireEvent.click(screen.getAllByRole('button', { name: /^Écouter Vidéo n1/ })[0])
     await act(async () => {})
     type('Réponse', 'Alien')
-    fireEvent.change(screen.getByLabelText('Thème'), { target: { value: 'films' } })
-    fireEvent.click(within(screen.getByTestId('sheet')).getByRole('button', { name: 'Ajouter' }))
+    type('Thème', 'films')
+    click('C’est bon')
     await waitFor(() => expect(service.addQuestion).toHaveBeenCalledTimes(1))
     expect(service.addQuestion.mock.calls[0][0]).toMatchObject({
       answer: 'Alien',
       category: 'films',
     })
+    key('Escape')
     await waitFor(() => expect(names()).toEqual(['Sans réponse']))
   })
 })

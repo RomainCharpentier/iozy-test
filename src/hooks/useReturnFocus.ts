@@ -5,7 +5,8 @@ import { useRef } from 'react'
  * (sinon il part sur <body>). À étaler sur `Dialog.Content`.
  */
 export function useReturnFocus() {
-  const opener = useRef<Element | null>(null)
+  // Une fenêtre qui place elle-même son focus n'émet pas `onOpenAutoFocus` : lu dès le rendu
+  const opener = useRef<Element | null>(document.activeElement)
   return {
     onOpenAutoFocus: () => {
       opener.current = document.activeElement

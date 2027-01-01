@@ -1,6 +1,6 @@
 import styles from '@/pages/LibraryPage/LibraryPage.module.scss'
 import { useState, type DragEvent } from 'react'
-import { CircleDashed, Flag, Inbox, Library, ListVideo, Plus, type LucideIcon } from 'lucide-react'
+import { CircleDashed, Flag, Inbox, Library, ListVideo, type LucideIcon } from 'lucide-react'
 import type { ListId, View } from '@/lib/bank/rows'
 import { themeLookOf } from '@/lib/game/themeLook'
 import { themeNameOf } from '@/lib/game/subThemes'
@@ -27,7 +27,6 @@ interface RailProps {
   lists: Record<ListId, number>
   onScope: (scope: string) => void
   onList: (list: ListId) => void
-  onAddTheme?: () => void
   /** Des lignes sont en train d'être glissées */
   dragging: boolean
   onDrop: (theme: Category) => void
@@ -43,7 +42,6 @@ export default function Rail({
   lists,
   onScope,
   onList,
-  onAddTheme,
   dragging,
   onDrop,
 }: RailProps) {
@@ -128,17 +126,6 @@ export default function Rail({
           ? themes
           : [line(`univers:${id}`, name, Icon, tone), ...themes]
       })}
-      {onAddTheme && (
-        <button
-          type="button"
-          className={styles.addTheme}
-          onClick={onAddTheme}
-          aria-label="Ajouter un thème"
-        >
-          <Plus size={18} aria-hidden="true" />
-          {!phone && <span>Ajouter un thème</span>}
-        </button>
-      )}
     </nav>
   )
 }

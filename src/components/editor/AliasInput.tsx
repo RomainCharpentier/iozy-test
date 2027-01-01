@@ -44,7 +44,8 @@ export default function AliasInput({ id, aliases, answer, onChange }: AliasInput
           onChange={(e) => setText(e.target.value)}
           onBlur={() => add(text)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ',') {
+            // Champ vide : Entrée valide la fiche
+            if (e.key === ',' || (e.key === 'Enter' && text.trim())) {
               e.preventDefault()
               add(text)
             } else if (e.key === 'Backspace' && !text && aliases.length > 0) {

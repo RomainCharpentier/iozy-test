@@ -45,6 +45,12 @@
   /* La marge du téléphone (AppShell) : les rangées qui glissent vont jusqu'au bord */
   --edge: 1rem;
   --video-h: min(56.25vw, 15rem);
+  /* La fenêtre d'un son : sa taille ne dépend pas de ce qu'elle montre, la vidéo s'y pose au calcul */
+  --win-w: min(60rem, 100vw - 2rem);
+  --win-h: min(39rem, 100dvh - 2rem);
+  --win-pad: 1.4rem;
+  --win-gap: 1.5rem;
+  --win-head: 4.5rem;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -58,17 +64,11 @@
   @include desk {
     --gap: 1.3rem;
     --rail: 16.2rem;
-    /* La vidéo de YouTube veut au moins 200 px de haut, donc 356 de large */
-    --sheet: max(25.5rem, calc(356px + 2rem + 2px));
     display: grid;
     grid-template-columns: var(--rail) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     height: var(--screen-h);
     min-height: 34rem;
-
-    &[data-sheet] {
-      grid-template-columns: var(--rail) minmax(0, 1fr) var(--sheet);
-    }
   }
 }
 
@@ -147,12 +147,6 @@
     }
   }
 
-  .addTheme {
-    margin-top: 0.5rem;
-    color: var(--iozy-text-dim);
-    font-weight: 600;
-  }
-
   [data-level='top']:not(:first-child) {
     margin-top: 0.25rem;
   }
@@ -202,15 +196,6 @@
     margin: 0;
     padding: 0;
     overflow: visible;
-  }
-}
-
-/* À côté d'une fiche, une seule ligne */
-.page[data-sheet] .chips {
-  @include desk {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding: 3px;
   }
 }
 
@@ -668,10 +653,11 @@
       height: max(calc(13.4rem - 1.1rem - 2px), 200px);
     }
 
-    &[data-at='sheet'] {
-      top: 3.6rem;
-      right: calc(1rem + 1px);
-      width: calc(var(--sheet) - 2rem - 2px);
+    &[data-at='window'] {
+      top: calc((100dvh - var(--win-h)) / 2 + 1px + var(--win-head));
+      left: calc((100vw - var(--win-w)) / 2 + 1px + var(--win-pad));
+      width: calc((var(--win-w) - 2px - 2 * var(--win-pad) - var(--win-gap)) * 1.12 / 2.12);
+      border-radius: 18px;
     }
   }
 
@@ -688,13 +674,18 @@
       margin: 0 calc(-1 * var(--edge)) calc(-1 * var(--gap));
     }
 
-    &[data-at='sheet'] {
-      position: fixed;
-      z-index: calc(var(--z-modal) + 1);
-      top: 3.6rem;
+    &[data-at='window'] {
+      top: var(--win-head);
       right: 0;
       left: 0;
     }
+  }
+
+  /* Par-dessus la fenêtre, qui coupe les clics du reste de la page */
+  &[data-at='window'] {
+    position: fixed;
+    z-index: calc(var(--z-modal) + 1);
+    pointer-events: auto;
   }
 }
 
@@ -733,25 +724,6 @@
 
   > button {
     min-height: 3.1rem;
-  }
-
-  @include desk {
-    .page[data-sheet] & {
-      flex-wrap: wrap;
-
-      > .search {
-        flex-basis: 100%;
-      }
-
-      > .epochs {
-        flex: 1;
-
-        button {
-          flex: 1;
-          padding-inline: 0.3rem;
-        }
-      }
-    }
   }
 }
 
@@ -1048,10 +1020,6 @@ html .danger {
 
   &[data-current] {
     background: var(--iozy-surface2);
-
-    .page[data-sheet] & {
-      box-shadow: inset 0 0 0 1px var(--iozy-line-strong);
-    }
   }
 
   > span {
@@ -1371,125 +1339,122 @@ html .pencil {
   font-weight: 800;
 }
 
-/* ---- La fiche ---- */
-.sheet {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  padding: 0.6rem 1rem 1rem;
-  border: 1px solid var(--iozy-line);
-  border-radius: var(--iozy-radius-card-lg);
+/* ---- La fenêtre d'un son ---- */
+.window {
+  width: 100%;
+  overflow: hidden;
   background: var(--iozy-surface);
+  box-shadow: var(--iozy-shadow-lg);
 
   &:focus {
     outline: none;
   }
 
+  @include desk {
+    width: var(--win-w);
+    height: var(--win-h);
+    border: 1px solid var(--iozy-line-strong);
+    border-radius: 26px;
+
+    /* Pas de vidéo à poser dessus : elle peut grandir */
+    &:has(.mine) {
+      height: min(39rem + 9rem, 100dvh - 2rem);
+    }
+  }
+
   @include phone {
     position: fixed;
-    z-index: var(--z-modal);
     inset: 0;
-    border: 0;
-    border-radius: 0;
   }
 }
 
-/* Le fond ne défile pas sous la fiche du téléphone */
-:global(html):has(.sheet) {
-  @include phone {
-    overflow: hidden;
-  }
-}
-
-.sheetBar {
+.windowForm {
   display: flex;
-  flex: none;
-  align-items: center;
-  height: 3rem;
-  margin: 0 -0.4rem;
+  flex-direction: column;
+  height: 100%;
 
-  button {
-    @include round(2.4rem);
+  > footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 1rem var(--win-pad) 1.1rem;
 
-    &:hover:not(:disabled) {
-      background: var(--iozy-hover-surface);
+    @include phone {
+      flex-wrap: wrap;
+      padding-inline: var(--edge);
+    }
+  }
+}
+
+/* Toujours de nuit, sur le décor du thème */
+.hero {
+  --field-surface: rgba(10, 10, 26, 0.58);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background-size: cover;
+  color: #fff;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10, 10, 26, 0.5), rgba(10, 10, 26, 0.76) 60%),
+      linear-gradient(180deg, transparent 60%, rgba(10, 10, 26, 0.5));
+  }
+
+  > * {
+    position: relative;
+  }
+
+  > header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.7rem;
+    height: var(--win-head);
+    padding: 0.3rem calc(var(--win-pad) - 0.6rem) 0 var(--win-pad);
+
+    small {
+      min-width: 0;
+      padding-top: 0.3rem;
+      color: #d4d7f0;
+      font-size: 1rem;
+      font-weight: 700;
+      @include clip;
     }
 
-    &:disabled {
-      opacity: 0.3;
-      cursor: default;
+    small svg {
+      margin-right: 0.35rem;
+      vertical-align: -0.15em;
+    }
+
+    > :last-child {
+      margin-left: auto;
     }
 
     @include phone {
-      width: 2.75rem;
-      height: 2.75rem;
+      padding: 0 0.4rem 0 var(--edge);
     }
   }
 
-  small {
-    flex: 1;
-    color: var(--iozy-text-dim);
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-  }
-}
-
-/* L'image, et la place de la vidéo */
-.screen {
-  position: relative;
-  flex: none;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 16px;
-  background: #000;
-  aspect-ratio: 16 / 9;
-  cursor: pointer;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  h2 {
+    flex: none;
+    margin: 0;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
 
-  i {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: rgba(5, 6, 15, 0.25);
-    color: #fff;
+  option {
+    background: var(--iozy-surface);
   }
-
-  @include phone {
-    width: 100vw;
-    height: var(--video-h);
-    margin-inline: -1rem;
-    border-radius: 0;
-    aspect-ratio: auto;
-  }
-}
-
-.sheetForm {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.7rem;
-  min-height: 0;
-}
-
-.sheetScroll {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-height: 0;
-  margin: 0 -0.4rem;
-  padding: 0.7rem 0.4rem 0.2rem;
-  overflow: auto;
-  scrollbar-width: thin;
 
   /* Ce qui manque en ambre ; ce qui est suggéré, pas encore enregistré, en cyan */
   [data-mark='gap'] {
@@ -1498,11 +1463,6 @@ html .pencil {
 
   [data-mark='new'] {
     --mark: var(--tone-cyan);
-  }
-
-  /* Suggérer, couper, régler : une seule ligne */
-  button {
-    padding-inline: 0.8rem;
   }
 
   [data-mark] > label {
@@ -1514,10 +1474,157 @@ html .pencil {
   }
 }
 
-.sheetPlayer {
+.halves {
+  flex: 1;
+  min-height: 0;
+
+  @include desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--win-gap);
+    padding: 0 var(--win-pad) 1rem;
+  }
+
+  @include phone {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 0 var(--edge) 1rem;
+    overflow: auto;
+  }
+}
+
+.left,
+.right,
+.fields {
   display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* La vidéo garde sa place, le reste glisse dessous */
+.left,
+.fields {
+  @include desk {
+    /* Le contour d'un champ n'est pas coupé */
+    margin: -3px;
+    padding: 3px;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.fields {
+  flex: 1;
+}
+
+.left {
+  @include phone {
+    display: contents;
+  }
+}
+
+/* Le champ du lien, puis les champs à remplir une fois la vidéo là */
+.fields:disabled {
+  opacity: 0.5;
+}
+
+fieldset.fields {
+  border: 0;
+}
+
+.time {
+  display: flex;
+  flex: none;
   align-items: center;
   gap: 0.4rem;
+  margin-left: -0.5rem;
+}
+
+/* L'image, et la place de la vidéo : ce qui est dessous glisse derrière */
+.screen {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #000;
+  color: #fff;
+  aspect-ratio: 16 / 9;
+
+  &:is(button) {
+    cursor: pointer;
+  }
+
+  &[data-empty] {
+    border: 2px dashed var(--iozy-line-strong);
+    background: var(--field-surface);
+    color: var(--iozy-text-dim);
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  i {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(5, 6, 15, 0.25);
+  }
+
+  @include phone {
+    width: 100vw;
+    height: var(--video-h);
+    margin-inline: calc(-1 * var(--edge));
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+}
+
+.tabs {
+  display: flex;
+  flex: none;
+  height: 2.9rem;
+  padding: 0.25rem;
+  border: 1px solid var(--iozy-line-strong);
+  border-radius: 1rem;
+  background: rgba(10, 10, 26, 0.55);
+
+  button {
+    flex: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: none;
+    color: var(--iozy-text-dim);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &[data-mark] {
+      color: var(--mark);
+    }
+
+    &[aria-selected='true'] {
+      background: #eef0ff;
+      color: #0e0f1f;
+    }
+  }
 }
 
 .alert,
@@ -1551,10 +1658,6 @@ html .pencil {
 .from {
   color: var(--iozy-text-dim);
   overflow-wrap: anywhere;
-
-  b {
-    color: var(--iozy-text);
-  }
 }
 
 .twins {
@@ -1594,48 +1697,21 @@ html .pencil {
   }
 }
 
-.sheetActions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  min-height: 2.9rem;
-}
-
-.remove {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
+html .remove {
   margin-right: auto;
-  padding: 0 0.6rem;
-  border: 0;
-  border-radius: 99px;
-  background: none;
   color: var(--iozy-danger-text);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
 
   &:hover {
     background: var(--iozy-danger-tint);
   }
 }
 
-/* Choisir la plage demande de la largeur : par-dessus toute la page */
+/* Choisir la plage demande de la largeur : une fenêtre par-dessus */
 .picker {
-  position: fixed;
-  z-index: calc(var(--z-modal) + 2);
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  overflow: auto;
-  background: var(--iozy-scrim);
+  width: min(60rem, 100%);
 
-  > * {
-    width: min(60rem, 100%);
+  &:focus {
+    outline: none;
   }
 }
 
@@ -1654,6 +1730,11 @@ html .pencil {
   @include phone {
     place-items: end stretch;
     padding: 3rem 0 0;
+
+    &[data-window],
+    &:has(.picker) {
+      padding: 0;
+    }
   }
 }
 
@@ -1706,56 +1787,27 @@ html .pencil {
   }
 }
 
-.propose {
-  display: grid;
-  gap: 1.6rem;
-
-  @media (min-width: 768px) {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  }
-
-  .twins {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.7rem;
-  }
-}
-
-.proposed {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: var(--iozy-surface2);
-  color: var(--iozy-text-dim);
-  aspect-ratio: 16 / 9;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+.mine {
+  flex: none;
+  max-height: 11rem;
+  padding: 0.9rem var(--win-pad) 0;
+  overflow: auto;
+  scrollbar-width: thin;
 
   @include phone {
-    &[data-empty] {
-      display: none;
-    }
+    max-height: 9rem;
+    padding-inline: var(--edge);
   }
-}
-
-.mine {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  min-width: 0;
 
   h3 {
-    margin: 0.4rem 0 0;
+    margin: 0 0 0.3rem;
     font-size: 1rem;
   }
 
   ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0 1.4rem;
     margin: 0;
     padding: 0;
     list-style: none;

@@ -193,22 +193,34 @@ export function SoundVideo({ player, sheet }: { player: SoundPlayer; sheet: bool
   }, [yt, muted])
 
   return (
-    <div className={styles.video} data-at={sheet ? 'sheet' : 'banner'} data-testid="player">
+    <div
+      className={styles.video}
+      data-at={sheet ? 'window' : 'banner'}
+      data-testid="player"
+      // Une fenêtre Radix cache le reste de la page aux lecteurs d'écran, sauf les zones annoncées
+      aria-live="off"
+    >
       <div ref={mountRef} />
       {error && <p>Le lecteur YouTube ne s’est pas chargé.</p>}
     </div>
   )
 }
 
-/** Où en est le son ; la barre le déplace */
-export function Progress({ player }: { player: SoundPlayer }) {
+/** Où en est le son ; la barre le déplace. `idle` : il ne joue pas, et voici sa durée */
+export function Progress({ player, idle }: { player: SoundPlayer; idle?: number }) {
   const [at, setAt] = useState({ time: 0, length: 1 })
-  const read = useStable(() => setAt({ time: player.time(), length: player.length() }))
+  const read = useStable(() =>
+    setAt(
+      idle === undefined
+        ? { time: player.time(), length: player.length() }
+        : { time: 0, length: idle }
+    )
+  )
   useEffect(() => {
     read()
     const timer = window.setInterval(read, POLL_MS)
     return () => window.clearInterval(timer)
-  }, [read])
+  }, [read, idle])
   const time = Math.min(at.time, at.length)
   return (
     <div className={styles.progress}>
@@ -218,6 +230,7 @@ export function Progress({ player }: { player: SoundPlayer }) {
         min={0}
         max={Math.ceil(at.length)}
         value={Math.floor(time)}
+        disabled={idle !== undefined}
         aria-label="Position"
         aria-valuetext={formatTimecode(Math.floor(time))}
         style={{ '--p': `${(100 * time) / at.length}%` } as CSSProperties}

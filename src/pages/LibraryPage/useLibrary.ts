@@ -58,6 +58,9 @@ export const unsaved = new Map<string, ExtractDraft>()
 /** Le temps d'annuler un refus avant qu'il parte */
 const UNDO_MS = 5000
 
+/** Une vidéo ouverte depuis une playlist reste une vidéo */
+export const isPlaylist = (url: string) => !videoIdOf(url) && isYouTubePlaylistUrl(url)
+
 export const sons = (n: number) => `${n.toLocaleString('fr-FR')} son${n > 1 ? 's' : ''}`
 
 export function errorText(error: unknown): string {
@@ -493,18 +496,18 @@ export function useLibrary() {
   }
 
   const [loading, setLoading] = useState(false)
-  /** Charge une vidéo ou une playlist dans la liste d'import ; vrai si c'est fait */
-  const loadVideos = async (url: string, theme: Category | null): Promise<boolean> => {
+  /** Charge une vidéo ou une playlist dans la liste d'import ; rend ses nouvelles lignes */
+  const loadVideos = async (url: string, theme: Category | null): Promise<string[]> => {
     setLoading(true)
     try {
-      const found = isYouTubePlaylistUrl(url)
+      const found = isPlaylist(url)
         ? await getPlaylistVideos(url)
         : await getYouTubeMetadata(url).then((video) =>
             video ? [{ ...video, videoUrl: url }] : []
           )
       if (found.length === 0) {
         toast.error('Vidéo ou playlist introuvable. Vérifie qu’elle est publique.')
-        return false
+        return []
       }
       const known = new Set([
         ...rows.map((row) => row.video),
@@ -530,17 +533,18 @@ export function useLibrary() {
         )
       if (fresh.length === 0) {
         toast('Déjà dans la banque.')
-        return true
+        return []
       }
       setVideos((all) => [...all, ...fresh])
       if (fresh.length < found.length) {
         toast(`${sons(found.length - fresh.length)} déjà dans la banque`)
       }
-      if (theme) void suggestAll(fresh)
-      return true
+      // Une vidéo seule s'ouvre dans sa fiche, qui cherche elle-même
+      if (theme && fresh.length > 1) void suggestAll(fresh)
+      return fresh.map((video) => `i:${video.videoId}`)
     } catch (error) {
       toast.error(errorText(error))
-      return false
+      return []
     } finally {
       setLoading(false)
     }

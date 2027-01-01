@@ -9,7 +9,6 @@ import {
   useState,
   type CSSProperties,
   type DragEvent,
-  type FormEvent,
 } from 'react'
 import { useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -18,9 +17,7 @@ import {
   ArrowUp,
   Check,
   CloudOff,
-  Download,
   Library as LibraryIcon,
-  Link2,
   ListChecks,
   ListVideo,
   Loader2,
@@ -34,7 +31,13 @@ import {
 } from 'lucide-react'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
 import EmptyState from '@/components/common/EmptyState'
-import { EPOCHS, blanksOf, type ExtractDraft, type Gap } from '@/components/editor/extractDraft'
+import {
+  EPOCHS,
+  blanksOf,
+  videoIdOf,
+  type ExtractDraft,
+  type Gap,
+} from '@/components/editor/extractDraft'
 import { useHasAi } from '@/components/editor/useHasAi'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useStable } from '@/hooks/useStable'
@@ -58,12 +61,14 @@ import {
 import { isSongTheme } from '@/lib/game/modes'
 import { themeNameOf } from '@/lib/game/subThemes'
 import { universesOf, type Universe } from '@/lib/game/universes'
+import AddForm from '@/pages/LibraryPage/AddForm'
 import Banner from '@/pages/LibraryPage/Banner'
 import { SoundVideo, isSameSound, useSoundPlayer } from '@/pages/LibraryPage/player'
-import ProposeDialog from '@/pages/LibraryPage/ProposeDialog'
+import ProposeForm from '@/pages/LibraryPage/ProposeForm'
 import Rail, { LISTS } from '@/pages/LibraryPage/Rail'
 import SoundSheet, { type SheetHandle } from '@/pages/LibraryPage/SoundSheet'
 import SoundTable, { GAP_LABEL, type RowActions } from '@/pages/LibraryPage/SoundTable'
+import SoundWindow from '@/pages/LibraryPage/SoundWindow'
 import ThemeDialog from '@/pages/LibraryPage/ThemeDialog'
 import { sons, useLibrary } from '@/pages/LibraryPage/useLibrary'
 import type { Category } from '@/types'
@@ -110,26 +115,22 @@ const lineOf = (id: string) =>
 
 /**
  * `/bibliotheque` : tous les sons du jeu, à chercher, trier, écouter. Un éditeur a la même page,
- * avec ses outils en plus : ce qu'il y a à traiter en haut des thèmes, et une fiche à côté de la
- * liste.
+ * avec ses outils en plus : ce qu'il y a à traiter en haut des thèmes, et la fiche de chaque son.
  */
 export default function LibraryPage() {
   const asked = useLocation().state as LibraryState | null
   const lib = useLibrary()
   const { editable, infos } = lib
   const phone = useMediaQuery('(max-width: 1023px)')
-  const wide = useMediaQuery('(min-width: 1600px)')
   const hasAi = useHasAi()
 
   const [view, setView] = useState<View>(() => (asked?.list ? listView(asked.list) : lastView))
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set())
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set())
-  const [editing, setEditing] = useState<{ id: string; focus?: Gap } | null>(null)
+  const [editing, setEditing] = useState<{ id: string; focus?: Gap; fresh?: boolean } | null>(null)
   const [auto, setAuto] = useState(false)
   const [dragged, setDragged] = useState<Row[]>([])
-  const [link, setLink] = useState('')
-  /** Le thème où l'on était en cliquant « Importer » : celui des vidéos chargées */
-  const [importTheme, setImportTheme] = useState<Category | null>(null)
+  const [adding, setAdding] = useState(false)
   const [proposing, setProposing] = useState(asked?.propose === true)
   const [theme, setTheme] = useState<{ id?: Category } | null>(null)
   const [removing, setRemoving] = useState<Row[] | null>(null)
@@ -139,6 +140,8 @@ export default function LibraryPage() {
   const player = useSoundPlayer(editing !== null)
   const editingRef = useRef<string>(undefined)
   editingRef.current = editing?.id
+  const addingRef = useRef(adding)
+  addingRef.current = adding
 
   useEffect(() => {
     document.title = 'Bibliothèque · IozyTest'
@@ -254,7 +257,7 @@ export default function LibraryPage() {
   }, [at])
   const before = ordered[(at < 0 ? placeRef.current : at) - 1]
   const after = at < 0 ? ordered[placeRef.current] : ordered[at + 1]
-  const mini = !!sheetRow || !!list
+  const mini = !!list
 
   const leave = () => sheetRef.current?.leave() ?? true
 
@@ -303,12 +306,11 @@ export default function LibraryPage() {
   /* ---- Changer de vue ---- */
 
   const change = (next: View) => {
-    if (!leave()) return false
+    if (!leave()) return
     setEditing(null)
     setPicked(new Set())
     if (list || next.list) player.stop()
     setView(next)
-    return true
   }
   const goTo = (scope: string) => {
     const songs = isMusic(scope, universes)
@@ -325,10 +327,7 @@ export default function LibraryPage() {
   }
   const openList = (id: ListId) => {
     if (view.list === id) return goTo('')
-    const next = listView(id)
-    if (!change(next) || phone) return
-    // Une liste à traiter s'ouvre sur son premier son
-    if (id === 'review' || id === 'proposals') show(blocksOf(sources[id], next, infos)[0]?.rows[0])
+    change(listView(id))
   }
   const sortBy = (sort: SortKey) =>
     setView({ ...view, sort, asc: view.sort === sort ? !view.asc : true })
@@ -495,15 +494,7 @@ export default function LibraryPage() {
     if (event.defaultPrevented || document.querySelector('[role="dialog"], [role="alertdialog"]')) {
       return
     }
-    if (event.key === 'Escape') {
-      if (picked.size > 0) setPicked(new Set())
-      else if (sheetRow) close()
-      return
-    }
-    const next = event.key === 'ArrowDown' ? after : event.key === 'ArrowUp' ? before : undefined
-    if (!sheetRow || !next || isTyping(event.target)) return
-    event.preventDefault()
-    edit(next)
+    if (event.key === 'Escape') setPicked(new Set())
   })
   useEffect(() => {
     window.addEventListener('keydown', onKey)
@@ -518,10 +509,8 @@ export default function LibraryPage() {
     : scopeTheme
       ? themeNameOf(scopeTheme, infos)
       : (universes.find((u) => `univers:${u.id}` === view.scope)?.name ?? 'Bibliothèque')
-  const editTheme =
-    editable && !list && infos.some((info) => info.id === scopeTheme)
-      ? () => setTheme({ id: scopeTheme })
-      : undefined
+  const knownTheme = infos.some((info) => info.id === scopeTheme) ? scopeTheme : undefined
+  const editTheme = editable && !list && knownTheme ? () => setTheme({ id: knownTheme }) : undefined
   const primary = `${ds.btn} ${ds.btnPrimary}`
   const secondary = `${ds.btn} ${ds.btnSecondary}`
 
@@ -529,15 +518,12 @@ export default function LibraryPage() {
     <button
       type="button"
       className={primary}
-      onClick={() => {
-        setImportTheme(infos.some((info) => info.id === scopeTheme) ? (scopeTheme ?? null) : null)
-        openList('imports')
-      }}
+      onClick={() => setAdding(true)}
       disabled={!editable}
-      aria-label="Importer"
+      aria-label="Ajouter"
     >
       <Plus size={19} strokeWidth={2.5} aria-hidden="true" />
-      {!phone && 'Importer'}
+      {!phone && 'Ajouter'}
     </button>
   ) : (
     <button
@@ -550,7 +536,7 @@ export default function LibraryPage() {
       {!phone && 'Proposer'}
     </button>
   )
-  const addAll = clean.length > 0 && !sheetRow && picked.size === 0 && (
+  const addAll = clean.length > 0 && picked.size === 0 && (
     <button
       type="button"
       className={primary}
@@ -577,7 +563,6 @@ export default function LibraryPage() {
       }}
       onScope={goTo}
       onList={openList}
-      onAddTheme={editable ? () => setTheme({}) : undefined}
       dragging={dragged.length > 0}
       onDrop={(id) => {
         moveTo(dragged, id)
@@ -610,38 +595,26 @@ export default function LibraryPage() {
     </div>
   )
 
-  const loadLink = async (event: FormEvent) => {
-    event.preventDefault()
-    if (link.trim() && (await lib.loadVideos(link.trim(), importTheme))) setLink('')
+  /** Un lien collé dans « Ajouter » : sa fiche, ou la liste des vidéos d'une playlist */
+  const loadLink = async (url: string) => {
+    const waiting = lib.imported.find((row) => row.video === videoIdOf(url))
+    const ids = waiting ? [waiting.id] : await lib.loadVideos(url, knownTheme ?? null)
+    if (ids.length === 0 || !addingRef.current) return
+    setAdding(false)
+    if (ids.length > 1) return change(listView('imports'))
+    player.stop()
+    setEditing({ id: ids[0], fresh: !waiting })
   }
-  const linkBox = (
-    <form className={styles.search} onSubmit={(event) => void loadLink(event)}>
-      <Link2 size={19} aria-hidden="true" />
-      <input
-        type="text"
-        inputMode="url"
-        value={link}
-        onChange={(event) => setLink(event.target.value)}
-        placeholder="https://www.youtube.com/playlist?list=…"
-        aria-label="Lien d’une vidéo ou d’une playlist"
-        autoComplete="off"
-      />
-      <button
-        type="submit"
-        className={secondary}
-        disabled={!link.trim() || lib.loading}
-        aria-busy={lib.loading}
-        aria-label="Charger"
-      >
-        {lib.loading ? (
-          <Loader2 size={18} className={editor.spinner} aria-hidden="true" />
-        ) : (
-          <Download size={18} aria-hidden="true" />
-        )}
-        {!phone && 'Charger'}
-      </button>
-    </form>
-  )
+  const closeWindow = () => {
+    if (sheetRow) return void close()
+    setAdding(false)
+    setProposing(false)
+  }
+  /** Le même son, déjà là : on va l'écouter */
+  const hearTwin = (row: Row) => {
+    closeWindow()
+    listen([row])
+  }
   const fillButton = hasAi && list === 'imports' && shown.some((row) => !row.title) && (
     <button
       type="button"
@@ -842,7 +815,7 @@ export default function LibraryPage() {
     pickBar
   ) : list === 'imports' ? (
     <>
-      {linkBox}
+      {!phone && addButton}
       {fillButton}
     </>
   ) : list === 'proposals' || list === 'review' ? null : (
@@ -850,7 +823,7 @@ export default function LibraryPage() {
       {searchBox}
       {!list && !phone && epochBar}
       {sortMenu}
-      {!list && !phone && !sheetRow && addButton}
+      {!list && !phone && addButton}
     </>
   )
 
@@ -879,12 +852,7 @@ export default function LibraryPage() {
   const playing = !!player.now && !mini
   const canPlay = !list && ordered.length > 0
   return (
-    <div
-      className={styles.page}
-      data-sheet={sheetRow ? true : undefined}
-      data-playing={playing || undefined}
-      data-testid="library"
-    >
+    <div className={styles.page} data-playing={playing || undefined} data-testid="library">
       {!phone && rail}
       <main className={styles.main}>
         {playing && !phone && <h1 className="iozy-sr-only">{title}</h1>}
@@ -930,7 +898,8 @@ export default function LibraryPage() {
                 <small role="status">{ordered.length.toLocaleString('fr-FR')}</small>
               )}
             </h1>
-            {list ? addAll : addButton}
+            {list && addAll}
+            {(!list || list === 'imports') && addButton}
           </header>
         )}
         {tools && <div className={styles.tools}>{tools}</div>}
@@ -951,7 +920,6 @@ export default function LibraryPage() {
             infos={infos}
             canEdit={editable}
             phone={phone}
-            narrow={!!sheetRow && !wide}
             open={open}
             picked={picked}
             now={player.now}
@@ -965,65 +933,78 @@ export default function LibraryPage() {
         )}
       </main>
 
-      {sheetRow && sheetDraft && (
-        <SoundSheet
-          key={`${sheetRow.id}|${lib.version}`}
-          ref={sheetRef}
-          row={sheetRow}
-          base={sheetDraft}
-          question={sheetRow.src ? undefined : lib.questionOfRow(sheetRow.id)}
-          url={lib.urlOfRow(sheetRow)}
-          bank={lib.bank ?? []}
-          infos={infos}
-          twins={twins.get(sheetRow.id) ?? []}
-          player={player}
-          place={at >= 0 ? `${at + 1} / ${ordered.length}` : undefined}
-          onPrev={before && (() => edit(before))}
-          onNext={after && (() => edit(after))}
-          inList={!!list}
-          focus={editing?.focus}
-          auto={auto}
-          onAuto={setAuto}
-          onSave={(draft) =>
-            lib.save(sheetRow.id, draft).catch((error) => {
-              // On est déjà passé à un autre son : sa saisie l'attend dans sa fiche
-              if (editingRef.current !== sheetRow.id) {
-                toast.error(`« ${sheetRow.title} » n’est pas enregistré`, {
-                  id: `saved-${sheetRow.id}`,
-                  duration: 20000,
-                  action: { label: 'Rouvrir', onClick: () => editRow(sheetRow) },
+      {(sheetDraft || adding || proposing) && (
+        <SoundWindow
+          onClose={closeWindow}
+          onKeyDown={(event) => {
+            const next =
+              event.key === 'ArrowDown' ? after : event.key === 'ArrowUp' ? before : undefined
+            if (!sheetRow || !next || isTyping(event.target)) return
+            event.preventDefault()
+            edit(next)
+          }}
+        >
+          {editing && sheetRow && sheetDraft ? (
+            <SoundSheet
+              key={`${sheetRow.id}|${lib.version}`}
+              ref={sheetRef}
+              row={sheetRow}
+              base={sheetDraft}
+              question={sheetRow.src ? undefined : lib.questionOfRow(sheetRow.id)}
+              url={lib.urlOfRow(sheetRow)}
+              bank={lib.bank ?? []}
+              infos={infos}
+              twins={twins.get(sheetRow.id) ?? []}
+              rows={lib.rows}
+              player={player}
+              onNext={after && (() => edit(after))}
+              inList={!!list}
+              start={editing}
+              // Un son qu'on ajoute se remplit tout seul ; ailleurs, au choix
+              auto={auto || !!editing.fresh}
+              onAuto={editing.fresh ? undefined : setAuto}
+              onSave={(draft) =>
+                lib.save(sheetRow.id, draft).catch((error) => {
+                  // On est déjà passé à un autre son : sa saisie l'attend dans sa fiche
+                  if (editingRef.current !== sheetRow.id) {
+                    toast.error(`« ${sheetRow.title} » n’est pas enregistré`, {
+                      id: `saved-${sheetRow.id}`,
+                      duration: 20000,
+                      action: { label: 'Rouvrir', onClick: () => editRow(sheetRow) },
+                    })
+                  }
+                  throw error
                 })
               }
-              throw error
-            })
-          }
-          onDraft={(draft) => lib.keepDraft(sheetRow, draft)}
-          onPlay={hear}
-          onClose={close}
-          onRemove={() => remove([sheetRow])}
-          onClear={() => {
-            if (!leave()) return
-            pass([sheetRow])
-            void lib.clearIssue(sheetRow)
-          }}
-          onAccept={() => accept([sheetRow])}
-          onRefuse={() => refuse([sheetRow])}
-        />
+              onDraft={(draft) => lib.keepDraft(sheetRow, draft)}
+              onAddTheme={() => setTheme({})}
+              onPlay={hear}
+              onClose={() => void close()}
+              onRemove={() => remove([sheetRow])}
+              onClear={() => {
+                if (!leave()) return
+                pass([sheetRow])
+                void lib.clearIssue(sheetRow)
+              }}
+              onAccept={() => accept([sheetRow])}
+              onRefuse={() => refuse([sheetRow])}
+            />
+          ) : adding ? (
+            <AddForm
+              infos={infos}
+              rows={lib.rows}
+              theme={knownTheme}
+              busy={lib.loading}
+              onLoad={(url) => void loadLink(url)}
+              onHear={hearTwin}
+            />
+          ) : (
+            <ProposeForm infos={infos} rows={lib.rows} theme={scopeTheme} onHear={hearTwin} />
+          )}
+        </SoundWindow>
       )}
       {player.now && <SoundVideo player={player} sheet={!!sheetRow} />}
 
-      {proposing && (
-        <ProposeDialog
-          infos={infos}
-          rows={lib.rows}
-          theme={scopeTheme}
-          onHear={(row) => {
-            setProposing(false)
-            listen([row])
-          }}
-          onClose={() => setProposing(false)}
-        />
-      )}
       {theme && (
         <ThemeDialog
           infos={infos}
@@ -1032,6 +1013,8 @@ export default function LibraryPage() {
           onDone={(id) => {
             setTheme(null)
             lib.themesChanged()
+            // Créé depuis une fiche : c'est pour elle
+            if (id && sheetRow) return sheetRef.current?.setTheme(id)
             // Supprimé : on revient à tout ; créé : on y va
             if (id !== theme.id) goTo(id ?? '')
           }}

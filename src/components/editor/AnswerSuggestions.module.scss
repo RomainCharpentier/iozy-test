@@ -1,14 +1,15 @@
+/* Le bouton à droite, les propositions glissent à sa gauche */
 .panel {
-  display: grid;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.row {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
+  flex-direction: row-reverse;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.6rem;
+  min-width: 0;
+
+  button {
+    flex: none;
+  }
 }
 
 .message {
@@ -17,13 +18,27 @@
   color: var(--iozy-text-dim);
 }
 
-/* Une seule ligne qui glisse : la fiche ne descend pas quand les propositions arrivent */
+/* Une seule ligne qui glisse : rien ne bouge quand les propositions arrivent */
 .list {
   display: flex;
   gap: 0.4rem;
+  min-width: 0;
   margin: 0;
   padding: 2px;
   overflow-x: auto;
   scrollbar-width: none;
   list-style: none;
+}
+
+/* Au téléphone, ce qu'on a trouvé a sa ligne, au-dessus des boutons du pied */
+@media (max-width: 1023px) {
+  .panel {
+    display: contents;
+  }
+
+  .message,
+  .list {
+    flex: 1 0 100%;
+    order: -1;
+  }
 }

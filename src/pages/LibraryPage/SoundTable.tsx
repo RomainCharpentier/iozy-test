@@ -76,7 +76,7 @@ interface Layout {
   canEdit: boolean
   artist: boolean
   theme: boolean
-  /** « Proposé par » et ses deux boutons, quand il y a la place */
+  /** « Proposé par » et ses deux boutons */
   author: boolean
   infos: CategoryInfo[]
 }
@@ -87,8 +87,6 @@ interface SoundTableProps {
   infos: CategoryInfo[]
   canEdit: boolean
   phone: boolean
-  /** Une fiche est ouverte à côté, et l'écran est juste */
-  narrow: boolean
   open: ReadonlySet<string>
   picked: ReadonlySet<string>
   /** Le son qui joue, et s'il joue */
@@ -108,7 +106,6 @@ export default function SoundTable({
   infos,
   canEdit,
   phone,
-  narrow,
   open,
   picked,
   now,
@@ -133,10 +130,10 @@ export default function SoundTable({
       artist: list
         ? withArtist > 0 || rows.some((r) => r.gaps.includes('artist'))
         : withArtist > rows.length / 10,
-      theme: (!!list || !scope || scope.startsWith('univers:')) && sort !== 'theme' && !narrow,
-      author: list === 'proposals' && !narrow,
+      theme: (!!list || !scope || scope.startsWith('univers:')) && sort !== 'theme',
+      author: list === 'proposals',
     }
-  }, [blocks, list, phone, canEdit, infos, sort, scope, narrow])
+  }, [blocks, list, phone, canEdit, infos, sort, scope])
 
   // Une autre liste se lit du début
   const place = JSON.stringify(view)

@@ -1,7 +1,7 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/components/editor/AnswerSuggestions.module.scss'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Loader2, Search, WandSparkles } from 'lucide-react'
 import { ApiError } from '@/api'
 import {
@@ -26,8 +26,6 @@ interface AnswerSuggestionsProps {
   auto?: boolean
   /** Le bouton reste enfoncé : les fiches suivantes se remplissent aussi toutes seules */
   onAuto?: (auto: boolean) => void
-  /** À côté du bouton */
-  children?: ReactNode
 }
 
 /**
@@ -43,7 +41,6 @@ export default function AnswerSuggestions({
   onPick,
   auto = false,
   onAuto,
-  children,
 }: AnswerSuggestionsProps) {
   const hasAi = useHasAi()
   const [state, setState] = useState<
@@ -124,30 +121,27 @@ export default function AnswerSuggestions({
 
   return (
     <div className={styles.panel}>
-      <div className={styles.row}>
-        <button
-          type="button"
-          className={`${ds.btn} ${ds.btnSecondary} ${hasAi ? editor.white : ''}`}
-          onClick={() => {
-            onAuto?.(!auto)
-            if (canSuggest && !(onAuto && auto)) void runSuggest()
-          }}
-          disabled={!canSuggest}
-          aria-pressed={onAuto ? auto : undefined}
-          // Dans la fiche, la place manque : un mot, le reste au survol
-          aria-label={onAuto ? label : undefined}
-          title={onAuto ? label : undefined}
-          aria-busy={state.status === 'loading'}
-        >
-          <Icon
-            size={18}
-            aria-hidden="true"
-            className={state.status === 'loading' ? editor.spinner : undefined}
-          />
-          {state.status === 'loading' ? 'Recherche…' : onAuto ? label.split(' ')[0] : label}
-        </button>
-        {children}
-      </div>
+      <button
+        type="button"
+        className={`${ds.btn} ${ds.btnSecondary} ${hasAi ? editor.white : ''}`}
+        onClick={() => {
+          onAuto?.(!auto)
+          if (canSuggest && !(onAuto && auto)) void runSuggest()
+        }}
+        disabled={!canSuggest}
+        aria-pressed={onAuto ? auto : undefined}
+        // Dans la fiche, la place manque : un mot, le reste au survol
+        aria-label={onAuto ? label : undefined}
+        title={onAuto ? label : undefined}
+        aria-busy={state.status === 'loading'}
+      >
+        <Icon
+          size={18}
+          aria-hidden="true"
+          className={state.status === 'loading' ? editor.spinner : undefined}
+        />
+        {state.status === 'loading' ? 'Recherche…' : onAuto ? label.split(' ')[0] : label}
+      </button>
 
       {/* Annonce courte pour les lecteurs d'écran ; la liste reste hors de la zone annoncée */}
       <p role="status" className={statusVisible ? styles.message : 'iozy-sr-only'}>

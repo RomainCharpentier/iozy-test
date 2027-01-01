@@ -194,10 +194,7 @@ export default function ExtractRangePicker({
   const endInvalid = chosenEnd === null
 
   return (
-    <section
-      className={`${editor.panel} ${editor.screen} ${styles.picker}`}
-      aria-label="Choisir l’extrait"
-    >
+    <section className={`${editor.panel} ${styles.picker}`} aria-label="Choisir l’extrait">
       <header className={styles.header}>
         <button
           type="button"

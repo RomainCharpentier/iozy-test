@@ -30,6 +30,15 @@ interface BannerProps {
   children?: ReactNode
 }
 
+/** Le décor d'un thème ; sans thème, celui de toute la bibliothèque */
+export function decorOf(theme?: string): CSSProperties {
+  const look = theme ? themeLookOf(theme) : { decor: 'aurore', focus: '50% 45%' }
+  return {
+    backgroundImage: `url(${import.meta.env.BASE_URL}decors/grand/${look.decor}.webp)`,
+    backgroundPosition: look.focus,
+  }
+}
+
 /** Le thème où l'on est ; dès qu'un son joue, le lecteur */
 export default function Banner({
   title,
@@ -46,11 +55,7 @@ export default function Banner({
   children,
 }: BannerProps) {
   const { now } = player
-  const look = theme ? themeLookOf(theme) : { decor: 'aurore', focus: '50% 45%' }
-  const decor = {
-    backgroundImage: `url(${import.meta.env.BASE_URL}decors/grand/${look.decor}.webp)`,
-    backgroundPosition: look.focus,
-  } as CSSProperties
+  const decor = decorOf(theme)
 
   if (now && !mini) {
     const next = player.queue.slice(player.at + 1, player.at + 1 + NEXT)

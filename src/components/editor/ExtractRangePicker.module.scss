@@ -1,5 +1,7 @@
 .picker {
-  margin-bottom: 1.25rem;
+  /* Dans une fenêtre posée sur `body`, hors de la page qui donne cette marge */
+  --panel-pad: 1.25rem;
+  height: min(44rem, 100dvh - 2rem);
 }
 
 .header {
@@ -185,6 +187,10 @@ html .time {
 }
 
 @media (max-width: 899px) {
+  .picker {
+    height: auto;
+  }
+
   .frame {
     flex: none;
     aspect-ratio: 16 / 9;

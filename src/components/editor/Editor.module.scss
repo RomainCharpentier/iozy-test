@@ -12,16 +12,6 @@
   background: var(--iozy-surface);
 }
 
-/* La hauteur de l'écran sous l'en-tête, pied de page compris : la page ne défile pas.
-   `html` : passe devant les marges de téléphone des deux écrans */
-@media (min-width: 900px) {
-  html .screen {
-    margin-bottom: 0;
-    height: var(--screen-h);
-    min-height: 34rem;
-  }
-}
-
 .title {
   margin: 0;
   overflow: hidden;
@@ -124,6 +114,65 @@ html .input {
   &[aria-invalid='true'] {
     border-color: var(--iozy-danger);
   }
+}
+
+/* La réponse, en grand */
+html .big {
+  min-height: 3.5rem;
+  border-radius: 1rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.themeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 0.7rem;
+
+  > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.themeSelect {
+  position: relative;
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 0.9rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  select {
+    padding-left: 2.6rem;
+  }
+}
+
+/* Le son qui a déjà cette vidéo */
+.twin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  color: var(--iozy-warn);
+
+  button {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+small.twin {
+  color: var(--iozy-text-dim);
 }
 
 .input:focus-visible,

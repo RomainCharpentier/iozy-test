@@ -2,28 +2,16 @@ import ds from '@/styles/shared/DesignSystem.module.scss'
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/pages/LibraryPage/LibraryPage.module.scss'
 import { useEffect, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
 import { toast } from 'sonner'
-import {
-  ArrowDown,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Flag,
-  Pause,
-  Play,
-  Scissors,
-  Search,
-  SlidersHorizontal,
-  Trash2,
-  Unlink,
-  User,
-  X,
-} from 'lucide-react'
+import { Check, Flag, Pause, Play, Scissors, Search, Trash2, Unlink, User } from 'lucide-react'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
-import ExtractForm, { type FieldMark } from '@/components/editor/ExtractForm'
+import ExtractForm, { partOf, type FieldMark, type FormPart } from '@/components/editor/ExtractForm'
 import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
+import VideoLinkField from '@/components/editor/VideoLinkField'
 import { useUnsavedGuard } from '@/components/editor/useUnsavedGuard'
 import {
+  blanksOf,
   draftError,
   draftOf,
   fillEmpty,
@@ -40,12 +28,15 @@ import {
   type Gap,
 } from '@/components/editor/extractDraft'
 import { artistsLabel, isSong, pieceOf, type Row } from '@/lib/bank/rows'
+import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { useStable } from '@/hooks/useStable'
+import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import { Progress, isSameSound, type SoundPlayer } from '@/pages/LibraryPage/player'
+import { Screen, WindowBody } from '@/pages/LibraryPage/SoundWindow'
 import { VIDEO_MISSING, sons, unsaved } from '@/pages/LibraryPage/useLibrary'
 import { describeLinkIssue } from '@/services/extractService'
 import type { AnswerSuggestion } from '@/services/suggestionService'
-import type { CategoryInfo, Question } from '@/types'
+import type { Category, CategoryInfo, Question } from '@/types'
 import {
   getYouTubeInfo,
   getYouTubeMetadata,
@@ -56,6 +47,19 @@ import {
 /** Le temps de finir un geste (curseur, puce) avant d'enregistrer */
 const SAVE_MS = 600
 const TWINS = 8
+const TABS = [
+  ['answer', 'Réponse'],
+  ['extract', 'Extrait'],
+  ['details', 'Détails'],
+] as const
+
+/** Où commencer : le champ demandé, un lien mort, puis ce qui manque */
+const firstKey = (row: Row, asked?: Gap) =>
+  asked ?? (row.issue?.status === 'dead' ? 'video' : row.gaps[0])
+const viewOf = (key?: string): { part: FormPart; key?: string } => ({
+  part: key ? partOf(key) : 'answer',
+  key,
+})
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const isTyping = (root: HTMLElement | null) => {
@@ -80,6 +84,8 @@ export interface SheetHandle {
   leave: () => boolean
   /** La saisie, suggestions comprises */
   draft: () => ExtractDraft
+  /** Le thème qu'on vient de créer */
+  setTheme: (id: Category) => void
 }
 
 interface SoundSheetProps {
@@ -93,21 +99,21 @@ interface SoundSheetProps {
   bank: Question[]
   infos: CategoryInfo[]
   twins: Row[]
+  /** Les sons du jeu : la vidéo d'un nouveau lien y est peut-être */
+  rows: Row[]
   player: SoundPlayer
-  /** « 3 / 40 » ; absent quand la ligne a quitté la liste */
-  place?: string
-  onPrev?: () => void
   onNext?: () => void
   /** Une liste à traiter : la fiche mène à la suivante */
   inList: boolean
-  /** Le champ où commencer */
-  focus?: Gap
+  /** Le champ où commencer ; un nouvel objet y ramène */
+  start: { focus?: Gap }
   /** « Suggérer » enfoncé : la fiche se remplit toute seule */
   auto: boolean
   onAuto?: (auto: boolean) => void
   onSave: (draft: ExtractDraft) => Promise<Question>
   /** Un son pas encore ajouté : sa saisie se retient à chaque frappe */
   onDraft: (draft: ExtractDraft) => void
+  onAddTheme: () => void
   onPlay: (row: Row) => void
   onClose: () => void
   onRemove: () => void
@@ -116,7 +122,7 @@ interface SoundSheetProps {
   onRefuse: () => void
 }
 
-/** La fiche d'un son, à côté de la liste. À recréer (`key`) par son. */
+/** La fiche d'un son, dans `SoundWindow`. À recréer (`key`) par son. */
 export default function SoundSheet({
   ref,
   row,
@@ -126,16 +132,16 @@ export default function SoundSheet({
   bank,
   infos,
   twins,
+  rows,
   player,
-  place,
-  onPrev,
   onNext,
   inList,
-  focus,
+  start,
   auto,
   onAuto,
   onSave,
   onDraft,
+  onAddTheme,
   onPlay,
   onClose,
   onRemove,
@@ -143,14 +149,15 @@ export default function SoundSheet({
   onAccept,
   onRefuse,
 }: SoundSheetProps) {
-  const rootRef = useRef<HTMLElement>(null)
+  const fieldsRef = useRef<HTMLDivElement>(null)
   const [draft, setDraft] = useState(() => unsaved.get(row.id) ?? base)
   /** La même, avec ce qui est suggéré et pas encore retenu */
   const [filled, setFilled] = useState<ExtractDraft | null>(null)
   const [saved, setSaved] = useState(base)
   const [saving, setSaving] = useState(false)
   const [picking, setPicking] = useState(false)
-  const [more, setMore] = useState(false)
+  const returnFocus = useReturnFocus()
+  const [view, setView] = useState(() => viewOf(firstKey(row, start.focus)))
   const [video, setVideo] = useState<{ url: string; title: string | null } | null>(null)
   const shown = filled ?? draft
   const suggested = newKeys(draft, filled)
@@ -212,16 +219,17 @@ export default function SoundSheet({
 
   const draftText = JSON.stringify(draft)
   useEffect(() => {
-    if (!question || isTyping(rootRef.current)) return
+    if (!question || isTyping(fieldsRef.current)) return
     const timer = window.setTimeout(commit, SAVE_MS)
     return () => window.clearTimeout(timer)
   }, [draftText])
 
-  /** « Suivant » a déjà tout enregistré */
+  /** « C'est bon » a déjà tout enregistré */
   const doneRef = useRef(false)
   useImperativeHandle(ref, () => ({
     leave: () => doneRef.current || commit(),
     draft: () => shown,
+    setTheme: (id) => change({ categories: [id] }),
   }))
 
   const { dialog } = useUnsavedGuard(dirty && !saving, () => setDraft(saved))
@@ -272,12 +280,15 @@ export default function SoundSheet({
   }, [mediaUrl])
   const known = video?.url === mediaUrl ? video : null
 
+  useEffect(() => setView(viewOf(firstKey(row, start.focus))), [start])
   useEffect(() => {
-    const root = rootRef.current
     const field =
-      focus && root?.querySelector<HTMLElement>(`[data-key="${focus}"] :is(input, select)`)
-    ;(field || root)?.focus({ preventScroll: !field })
-  }, [focus])
+      view.key &&
+      fieldsRef.current?.querySelector<HTMLElement>(`[data-key="${view.key}"] :is(input, select)`)
+    const root = fieldsRef.current?.closest<HTMLElement>('[role="dialog"]')
+    if (field) field.focus()
+    else if (!root?.contains(document.activeElement)) root?.focus()
+  }, [view])
 
   /* ---- Dessin ---- */
 
@@ -298,94 +309,88 @@ export default function SoundSheet({
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (row.src) return onAccept()
-    if (!keep() || !inList || issue) return
+    if (!keep()) {
+      return setView(viewOf(draftError(shown) ? blanksOf(shown, infos)[0] : 'video'))
+    }
     doneRef.current = true
-    ;(onNext ?? onClose)()
+    if (issue && !isDead) onClear()
+    else if (inList && onNext) onNext()
+    else onClose()
   }
 
-  const primary = `${ds.btn} ${ds.btnPrimary}`
+  const removeLabel =
+    row.src === 'proposal' ? 'Refuser' : row.src === 'import' ? 'Retirer' : 'Supprimer'
+  const canSuggest = !!row.src || row.gaps.length > 0 || auto || filled !== null
+  const isHeard = heard !== undefined
+  const isOn = isHeard && player.on
   return (
-    <aside
-      ref={rootRef}
-      className={styles.sheet}
-      aria-label={`Fiche, ${row.title || row.videoTitle || 'sans réponse'}`}
-      data-testid="sheet"
-      tabIndex={-1}
-    >
+    <>
       {dialog}
-      {picking && videoId && (
-        <div className={styles.picker}>
-          <ExtractRangePicker
-            videoId={videoId}
-            title={shown.answer || row.videoTitle || ''}
-            subtitle={subtitleOf(shown)}
-            range={shown}
-            onCancel={() => setPicking(false)}
-            onKeep={(range) => {
-              change(range)
-              setPicking(false)
-            }}
-          />
-        </div>
-      )}
-      <div className={styles.sheetBar}>
-        <button type="button" disabled={!onPrev} onClick={onPrev} aria-label="Son précédent">
-          <ChevronUp size={20} aria-hidden="true" />
-        </button>
-        <button type="button" disabled={!onNext} onClick={onNext} aria-label="Son suivant">
-          <ChevronDown size={20} aria-hidden="true" />
-        </button>
-        <small>{place}</small>
-        <button type="button" onClick={onClose} aria-label="Fermer">
-          <X size={20} aria-hidden="true" />
-        </button>
-      </div>
-      {/* Hors de la zone qui défile : la vidéo de la page vient s'y poser */}
-      <button
-        type="button"
-        className={styles.screen}
-        onClick={() => onPlay(row)}
-        aria-label="Écouter l’extrait"
-      >
-        {videoId && <img src={getYouTubeThumbnailUrl(videoId)} alt="" />}
-        <i>
-          <Play size={28} fill="currentColor" aria-hidden="true" />
-        </i>
-      </button>
-
-      <form
-        className={styles.sheetForm}
+      <Dialog.Root open={picking} onOpenChange={setPicking}>
+        <Dialog.Portal>
+          <Dialog.Overlay className={styles.overlay}>
+            <Dialog.Content className={styles.picker} aria-describedby={undefined} {...returnFocus}>
+              <Dialog.Title className="iozy-sr-only">Choisir l’extrait</Dialog.Title>
+              {videoId && (
+                <ExtractRangePicker
+                  videoId={videoId}
+                  title={shown.answer || row.videoTitle || ''}
+                  subtitle={subtitleOf(shown)}
+                  range={shown}
+                  onCancel={() => setPicking(false)}
+                  onKeep={(range) => {
+                    change(range)
+                    setPicking(false)
+                  }}
+                />
+              )}
+            </Dialog.Content>
+          </Dialog.Overlay>
+        </Dialog.Portal>
+      </Dialog.Root>
+      <WindowBody
+        title={row.src ? 'Ajouter' : 'Modifier'}
+        why={
+          issue && !isDead ? (
+            <span title={describeLinkIssue(issue).detail}>
+              <Flag size={16} aria-hidden="true" />
+              {issueLabel(row)}
+            </span>
+          ) : (
+            row.by && (
+              <span>
+                <User size={16} aria-hidden="true" />
+                {row.by}
+              </span>
+            )
+          )
+        }
+        theme={shown.categories[0]}
         onSubmit={submit}
         // Après le champ : une étiquette se range en le quittant
         onBlur={() => window.setTimeout(commit)}
-      >
-        <div className={styles.sheetScroll}>
-          {heard && (
-            <div className={styles.sheetPlayer}>
+        left={
+          <>
+            <Screen videoId={videoId} onPlay={() => onPlay(row)} />
+            <div className={styles.time}>
               <button
                 type="button"
                 className={editor.iconButton}
-                onClick={player.toggle}
-                aria-label={player.on ? 'Pause' : 'Lecture'}
+                onClick={isHeard ? player.toggle : () => onPlay(row)}
+                aria-label={isOn ? 'Pause' : 'Lecture'}
               >
-                {player.on ? (
+                {isOn ? (
                   <Pause size={20} fill="currentColor" aria-hidden="true" />
                 ) : (
                   <Play size={20} fill="currentColor" aria-hidden="true" />
                 )}
               </button>
-              <Progress player={player} />
+              <Progress player={player} idle={isHeard ? undefined : (shown.duration ?? 0)} />
             </div>
-          )}
-          {issue && (
-            <p className={styles.alert} title={describeLinkIssue(issue).detail}>
-              {issue.status === 'ok' ? (
-                <Flag size={18} aria-hidden="true" />
-              ) : (
+            {isDead && (
+              <p className={styles.alert} title={describeLinkIssue(issue).detail}>
                 <Unlink size={18} aria-hidden="true" />
-              )}
-              <span>{issueLabel(row)}</span>
-              {isDead && (
+                <span>{issueLabel(row)}</span>
                 <a
                   href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
                     [row.title, row.song, artistsLabel(row)].filter(Boolean).join(' ')
@@ -396,135 +401,142 @@ export default function SoundSheet({
                   <Search size={16} aria-hidden="true" />
                   YouTube
                 </a>
-              )}
-            </p>
-          )}
-          {row.by && (
-            <p className={styles.from}>
-              <User size={18} aria-hidden="true" />
-              <b>{row.by}</b>
-            </p>
-          )}
-          {row.videoTitle && <p className={styles.from}>{row.videoTitle}</p>}
-          {row.src && known?.title === null && (
-            <p className={styles.alert}>
-              <Unlink size={18} aria-hidden="true" />
-              <span>{VIDEO_MISSING}</span>
-            </p>
-          )}
-          {twins.length > 0 && (
-            <div className={styles.twins}>
-              <b>{twinsLabel(row, twins)}</b>
-              <div>
-                {twins.slice(0, TWINS).map((twin) => (
-                  <button
-                    key={twin.id}
-                    type="button"
-                    onClick={() => onPlay(twin)}
-                    aria-pressed={heard === twin}
-                    aria-label={`Écouter ${twin.title} ${pieceOf(twin)}`}
-                    title={pieceOf(twin) || artistsLabel(twin) || twin.title}
-                  >
-                    <img src={getYouTubeThumbnailUrl(twin.video)} alt="" />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          <AnswerSuggestions
-            title={known ? known.title || row.title : ''}
-            categories={shown.categories}
-            answer={shown.answer}
-            auto={auto}
-            onAuto={onAuto}
-            onFill={suggest(fillEmpty)}
-            onPick={suggest(pickSuggestion)}
-          >
-            {videoId && (
-              <button
-                type="button"
-                className={`${ds.btn} ${ds.btnSecondary}`}
-                onClick={() => {
-                  player.stop()
-                  setPicking(true)
-                }}
-                aria-label={`Choisir l’extrait : ${rangeLabel(shown)}`}
-              >
-                <Scissors size={18} aria-hidden="true" />
-                {rangeLabel(shown)}
-              </button>
+              </p>
             )}
+            {row.src && known?.title === null && (
+              <p className={styles.alert}>
+                <Unlink size={18} aria-hidden="true" />
+                <span>{VIDEO_MISSING}</span>
+              </p>
+            )}
+            {row.videoTitle && <p className={styles.from}>{row.videoTitle}</p>}
+            {twins.length > 0 && (
+              <div className={styles.twins}>
+                <b>{twinsLabel(row, twins)}</b>
+                <div>
+                  {twins.slice(0, TWINS).map((twin) => (
+                    <button
+                      key={twin.id}
+                      type="button"
+                      onClick={() => onPlay(twin)}
+                      aria-pressed={heard === twin}
+                      aria-label={`Écouter ${twin.title} ${pieceOf(twin)}`}
+                      title={pieceOf(twin) || artistsLabel(twin) || twin.title}
+                    >
+                      <img src={getYouTubeThumbnailUrl(twin.video)} alt="" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
+        }
+        right={
+          <>
+            <div
+              role="tablist"
+              className={styles.tabs}
+              aria-label="Fiche"
+              onKeyDown={radioGroupKeys}
+            >
+              {TABS.map(([part, label]) => {
+                const inside = Object.keys(marks).filter((key) => partOf(key) === part)
+                const on = view.part === part
+                return (
+                  <button
+                    key={part}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    tabIndex={on ? 0 : -1}
+                    data-mark={
+                      inside.find((key) => marks[key] === 'gap') ? 'gap' : marks[inside[0]]
+                    }
+                    onClick={() => setView({ part })}
+                  >
+                    {label}
+                  </button>
+                )
+              })}
+            </div>
+            <div
+              ref={fieldsRef}
+              role="tabpanel"
+              aria-label={TABS.find(([part]) => part === view.part)?.[1]}
+              className={styles.fields}
+            >
+              <ExtractForm
+                part={view.part}
+                draft={shown}
+                onChange={change}
+                mediaUrl={mediaUrl}
+                categories={infos}
+                bank={bank}
+                onAddTheme={onAddTheme}
+                marks={marks}
+              >
+                {videoId && (
+                  <button
+                    type="button"
+                    className={`${ds.btn} ${ds.btnSecondary}`}
+                    onClick={() => {
+                      player.stop()
+                      setPicking(true)
+                    }}
+                    aria-label={`Choisir l’extrait : ${rangeLabel(shown)}`}
+                  >
+                    <Scissors size={18} aria-hidden="true" />
+                    {rangeLabel(shown)}
+                  </button>
+                )}
+              </ExtractForm>
+              {view.part === 'extract' && question && (
+                <VideoLinkField
+                  value={shown.mediaUrl ?? ''}
+                  onChange={(url) => change(withVideo(url, question, draft))}
+                  error={swapped && known?.title === null ? VIDEO_MISSING : null}
+                  twin={
+                    swapped
+                      ? rows.find((one) => one.video === videoId && one.id !== row.id)
+                      : undefined
+                  }
+                  onHear={onPlay}
+                  mark={marks.video}
+                />
+              )}
+            </div>
+          </>
+        }
+        foot={
+          <>
             <button
               type="button"
-              className={editor.iconButton}
-              aria-expanded={more}
-              aria-label="Volume et vidéo"
-              title="Volume et vidéo"
-              onClick={() => setMore(!more)}
+              className={`${editor.iconButton} ${styles.remove}`}
+              onClick={row.src ? onRefuse : onRemove}
+              aria-label={removeLabel}
+              title={removeLabel}
             >
-              <SlidersHorizontal size={19} aria-hidden="true" />
+              <Trash2 size={20} aria-hidden="true" />
             </button>
-          </AnswerSuggestions>
-          <ExtractForm
-            draft={shown}
-            onChange={(patch) =>
-              change(
-                patch.mediaUrl !== undefined && question
-                  ? withVideo(patch.mediaUrl, question, draft)
-                  : patch
-              )
-            }
-            mediaUrl={mediaUrl}
-            videoError={swapped && known?.title === null ? VIDEO_MISSING : null}
-            categories={infos}
-            bank={bank}
-            more={more}
-            marks={marks}
-          />
-        </div>
-
-        <div className={styles.sheetActions}>
-          {row.src ? (
-            <>
-              <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={onRefuse}>
-                {row.src === 'proposal' ? 'Refuser' : 'Retirer'}
-              </button>
-              <button type="button" className={primary} onClick={onAccept}>
-                <Check size={18} strokeWidth={3} aria-hidden="true" />
-                Ajouter
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" className={styles.remove} onClick={onRemove}>
-                <Trash2 size={18} aria-hidden="true" />
-                Supprimer
-              </button>
-              {issue && !isDead ? (
-                <button type="button" className={primary} onClick={onClear}>
-                  <Check size={18} strokeWidth={3} aria-hidden="true" />
-                  C’est bon
-                </button>
-              ) : inList && !issue ? (
-                <button type="submit" className={primary}>
-                  {onNext ? 'Suivant' : 'Terminer'}
-                  {onNext ? (
-                    <ArrowDown size={18} aria-hidden="true" />
-                  ) : (
-                    <Check size={18} strokeWidth={3} aria-hidden="true" />
-                  )}
-                </button>
-              ) : suggested.length > 0 ? (
-                <button type="submit" className={primary}>
-                  <Check size={18} strokeWidth={3} aria-hidden="true" />
-                  Enregistrer
-                </button>
-              ) : null}
-            </>
-          )}
-        </div>
-      </form>
-    </aside>
+            {canSuggest && (
+              <AnswerSuggestions
+                title={known ? known.title || row.title : ''}
+                categories={shown.categories}
+                answer={shown.answer}
+                auto={auto}
+                onAuto={onAuto}
+                onFill={suggest(fillEmpty)}
+                onPick={suggest(pickSuggestion)}
+              />
+            )}
+            <button type="submit" className={`${ds.btn} ${ds.btnPrimary}`}>
+              <Check size={18} strokeWidth={3} aria-hidden="true" />
+              C’est bon
+            </button>
+          </>
+        }
+      />
+    </>
   )
 }
 
