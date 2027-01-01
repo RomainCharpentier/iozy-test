@@ -141,9 +141,9 @@ describe('Sécurité - aucune fuite de réponse avant le reveal', () => {
     assert.strictEqual(validated.data.questionIndex, 0)
     assert.strictEqual(reveal.data.correctAnswer, 'Song 1')
     // Les autres réponses acceptées partent avec elle, jamais avant
-    assert.deepStrictEqual(validated.data.acceptedAnswers, ['The First Song', 'TFS'])
-    assert.deepStrictEqual(reveal.data.acceptedAnswers, ['The First Song', 'TFS'])
-    assert.deepStrictEqual(getRoomState(roomRepository.get(ROOM)).game.acceptedAnswers, ['The First Song', 'TFS'])
+    assert.deepStrictEqual(validated.data.acceptedAnswers, ['The First Song'])
+    assert.deepStrictEqual(reveal.data.acceptedAnswers, ['The First Song'])
+    assert.deepStrictEqual(getRoomState(roomRepository.get(ROOM)).game.acceptedAnswers, ['The First Song'])
     assert.strictEqual(reveal.data.questionIndex, 0)
     assert.deepStrictEqual(validated.data.correctPlayers, ['p1-id'])
     assert.strictEqual(hasKey(validated.data.players, 'socketId'), false)

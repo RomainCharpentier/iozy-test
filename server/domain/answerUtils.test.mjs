@@ -9,13 +9,13 @@ test('sigle exact d\'un titre de trois mots ou plus', () => {
   assert.ok(matchesAnswer('adt', { answer: "L'Attaque des Titans" }), 'sans l\'article');
   assert.deepStrictEqual(
     otherAcceptedAnswers({ answer: 'My Hero Academia', aliases: ['Boku no Hero Academia'] }),
-    ['Boku no Hero Academia', 'MHA', 'BNHA'],
-    'noms puis sigles, montrés à la révélation'
+    ['Boku no Hero Academia'],
+    'seulement les noms écrits : un sigle calculé compte juste, sans se montrer'
   );
   assert.deepStrictEqual(
     otherAcceptedAnswers({ answer: 'Grand Theft Auto', aliases: ['GTA'] }),
     ['GTA'],
-    'un sigle déjà écrit ne se répète pas'
+    'un sigle écrit dans la banque se montre'
   );
   assert.deepStrictEqual(otherAcceptedAnswers({ answer: 'Naruto' }), []);
   assert.deepStrictEqual(otherAcceptedAnswers({ answer: 'Psycho-Pass', aliases: ['Psycho Pass'] }), []);
@@ -61,8 +61,6 @@ test('un nombre se tape en chiffres ou en lettres', () => {
   assert.equal(compareAnswers('persona cinq', 'Persona 5'), true);
   assert.equal(compareAnswers('re zero', 'Re:0'), true);
   assert.equal(compareAnswers('terminator trois', 'Terminator 2'), false);
-  // Les sigles montrés à la révélation ne changent pas
-  assert.deepStrictEqual(otherAcceptedAnswers({ answer: 'Seven Deadly Sins' }), ['SDS']);
 });
 
 test('l’apostrophe courbe des téléphones vaut l’apostrophe droite', () => {

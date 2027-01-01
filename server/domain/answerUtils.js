@@ -190,18 +190,13 @@ export function matchesAnswer(answer, question) {
 }
 
 /**
- * Ce qui était accepté en plus de la réponse, à montrer une fois révélée : les autres
- * noms, puis les sigles (« Boku no Hero Academia », « MHA », « BNHA »).
+ * Ce qui était accepté en plus de la réponse, à montrer une fois révélée : les autres noms
+ * écrits dans la banque. Les sigles calculés comptent juste sans se montrer (« LPD », « TPOE »).
  */
 export function otherAcceptedAnswers(question) {
     if (typeof question?.answer !== 'string') return [];
     const bare = text => lettersOnly(normalizeAnswer(text));
     // « Psycho Pass » pour « Psycho-Pass » : le même nom, rien à montrer
-    const aliases = (Array.isArray(question.aliases) ? question.aliases : [])
+    return (Array.isArray(question.aliases) ? question.aliases : [])
         .filter(alias => typeof alias === 'string' && bare(alias) !== bare(question.answer));
-    const names = [question.answer, ...aliases];
-    // Un sigle déjà écrit parmi les noms (« GTA ») ne se répète pas
-    const written = new Set(names.map(asAcronym));
-    const acronyms = new Set(names.flatMap(name => [...acronymsOf(name)]).filter(a => !written.has(a)));
-    return [...aliases, ...[...acronyms].map(acronym => acronym.toUpperCase())];
 }
