@@ -22,7 +22,6 @@ const INFOS: CategoryInfo[] = [
 ].map((id) => ({
   id,
   name: id,
-  emoji: '',
 }))
 const q = (patch: Partial<Question>): Question => ({
   id: 'a',

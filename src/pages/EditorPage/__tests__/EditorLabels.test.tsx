@@ -13,7 +13,7 @@ const { getPlaylistVideos, getYouTubeMetadata, isYouTubePlaylistUrl } = vi.hoist
 }))
 
 vi.mock('@/services/categoryService', () => ({
-  loadCategories: vi.fn().mockResolvedValue([{ id: 'anime', name: 'Anime', emoji: '📺' }]),
+  loadCategories: vi.fn().mockResolvedValue([{ id: 'anime', name: 'Anime' }]),
   createCategory: vi.fn(),
   deleteCategory: vi.fn(),
   updateCategory: vi.fn().mockResolvedValue({}),
@@ -237,23 +237,60 @@ describe("Libellés de l'éditeur", () => {
 
   it('renommer un thème garde son identifiant : ses extraits ne bougent pas', async () => {
     const service = await import('@/services/categoryService')
-    render(<CategoryManager onBack={vi.fn()} />)
+    render(<CategoryManager />, { wrapper: MemoryRouter })
     fireEvent.click(await screen.findByRole('button', { name: /Modifier/ }))
     fireEvent.change(screen.getByDisplayValue('Anime'), { target: { value: 'Dessins' } })
     fireEvent.submit(screen.getByDisplayValue('Dessins').closest('form') as HTMLFormElement)
     await vi.waitFor(() =>
-      expect(service.updateCategory).toHaveBeenCalledWith('anime', { name: 'Dessins', emoji: '📺' })
+      expect(service.updateCategory).toHaveBeenCalledWith('anime', { name: 'Dessins' })
     )
     expect(service.createCategory).not.toHaveBeenCalled()
+  })
+
+  it('range les thèmes dans les univers du jeu', async () => {
+    const service = await import('@/services/categoryService')
+    vi.mocked(service.loadCategories).mockResolvedValueOnce([
+      { id: 'series', name: 'Séries TV' },
+      { id: 'manga', name: 'Mangas' },
+      { id: 'films', name: 'Films' },
+    ])
+    render(<CategoryManager />, { wrapper: MemoryRouter })
+    const group = await screen.findByRole('region', { name: 'Films et séries' })
+    expect([...group.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
+      'Films',
+      'Séries TV',
+    ])
+    expect(screen.getByRole('region', { name: 'Mangas' })).toBeTruthy()
+  })
+
+  it('« Ajouter un thème » s’ouvre vide, même après une fiche ouverte', async () => {
+    render(<CategoryManager />, { wrapper: MemoryRouter })
+    fireEvent.click(await screen.findByRole('button', { name: /Modifier/ }))
+    expect(screen.getByDisplayValue('Anime')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter un thème' }))
+    expect((screen.getByLabelText(/Nom du thème/) as HTMLInputElement).value).toBe('')
+  })
+
+  it('seul un thème ajouté se supprime, ses extraits restent', async () => {
+    const service = await import('@/services/categoryService')
+    const { QuestionService } = await import('@/services/questionService')
+    vi.mocked(service.loadCategories).mockResolvedValueOnce([
+      { id: 'films', name: 'Films' },
+      { id: 'anime', name: 'Mangas' },
+    ])
+    vi.mocked(QuestionService.getAllQuestions).mockResolvedValueOnce([question])
+    render(<CategoryManager />, { wrapper: MemoryRouter })
+    fireEvent.click(await screen.findByRole('button', { name: 'Supprimer « Mangas »' }))
+    expect(await screen.findByText('Il contient 1 extrait, qui reste dans la banque.')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Supprimer « Films »', hidden: true })).toBeNull()
   })
 
   it('un thème ne peut pas prendre le nom d’un autre, renommé ou non', async () => {
     const service = await import('@/services/categoryService')
     // Renommé : son identifiant n'est plus tiré de son nom
-    vi.mocked(service.loadCategories).mockResolvedValueOnce([
-      { id: 'films', name: 'Cinéma', emoji: '🎬' },
-    ])
-    render(<CategoryManager onBack={vi.fn()} />)
+    vi.mocked(service.loadCategories).mockResolvedValueOnce([{ id: 'films', name: 'Cinéma' }])
+    render(<CategoryManager />, { wrapper: MemoryRouter })
     fireEvent.click(await screen.findByRole('button', { name: /Ajouter|Nouvelle|Créer/ }))
     const name = document.querySelector('form input') as HTMLInputElement
     fireEvent.change(name, { target: { value: 'cinéma' } })

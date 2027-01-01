@@ -1,9 +1,11 @@
 import editor from '@/components/editor/Editor.module.scss'
 import styles from '@/pages/EditorPage/CategoryManager.module.scss'
+import browse from '@/styles/shared/Browse.module.scss'
+import ds from '@/styles/shared/DesignSystem.module.scss'
 import * as Dialog from '@radix-ui/react-dialog'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
-import { ArrowLeft, Pencil, Plus, Save, Trash2, TriangleAlert, X } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { Pencil, Plus, Save, Trash2, TriangleAlert, X } from 'lucide-react'
+import { useState, useEffect, type CSSProperties } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
@@ -13,26 +15,25 @@ import {
   updateCategory,
   deleteCategory,
 } from '@/services/categoryService'
-import { ALL_EMOJIS, EMOJI_CATEGORIES, getEmojisByGroup } from '@/utils/emojiList'
 import { QuestionService } from '@/services/questionService'
+import BackLink from '@/components/common/BackLink'
 import ConfirmDialog from '@/components/common/ConfirmDialog'
+import ThemeIcon from '@/components/common/ThemeIcon'
+import { universesOf } from '@/lib/game/universes'
 import type { CategoryInfo } from '@/types'
 import { DEFAULT_CATEGORIES } from '@/types'
 import { categorySchema, type CategoryFormData } from '@/schemas/categorySchema'
 
-interface CategoryManagerProps {
-  onBack: () => void
-}
-
 const sameName = (c: CategoryInfo, name: string) => c.name.toLowerCase() === name.toLowerCase()
 
-export default function CategoryManager({ onBack }: CategoryManagerProps) {
+/** Un thème de base ne se supprime pas : le serveur le refuse */
+const isDefault = (id: string) => DEFAULT_CATEGORIES.some((c) => c.id === id)
+
+export default function CategoryManager() {
   const [categories, setCategories] = useState<CategoryInfo[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [showAddForm, setShowAddForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
-  const [iconSearch, setIconSearch] = useState('')
-  const [emojiCategory, setEmojiCategory] = useState<string>('all')
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean
     title?: string
@@ -56,12 +57,10 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
     resolver: zodResolver(categorySchema),
     defaultValues: {
       name: '',
-      emoji: '🎵',
     },
   })
 
   const watchedName = watch('name')
-  const watchedEmoji = watch('emoji')
 
   /**
    * Génère un ID à partir d'un nom de catégorie
@@ -118,10 +117,9 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
       await createCategory({
         id: generatedId,
         name: data.name,
-        emoji: data.emoji,
       })
       await loadCategoriesList()
-      reset()
+      reset({ name: '' })
       setShowAddForm(false)
       toast.success('Thème créé')
     } catch (error) {
@@ -142,10 +140,10 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
         toast.error(`« ${data.name} » existe déjà. Choisis un autre nom.`)
         return
       }
-      await updateCategory(editingId, { name: data.name, emoji: data.emoji })
+      await updateCategory(editingId, { name: data.name })
 
       await loadCategoriesList()
-      reset()
+      reset({ name: '' })
       setEditingId(null)
       toast.success('Thème modifié')
     } catch (error) {
@@ -177,11 +175,11 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
 
       const name = categories.find((c) => c.id === categoryId)?.name ?? categoryId
       const n = questionsInCategory.length
-      // Ce qui est perdu, plutôt que « irréversible » (UX-14)
+      // Ce que deviennent ses extraits, plutôt que « irréversible » (UX-14)
       const message =
         n > 0
-          ? `Il contient ${n} question${n > 1 ? 's' : ''}, supprimée${n > 1 ? 's' : ''} avec lui.`
-          : 'Il ne contient aucune question : seul le thème disparaît.'
+          ? `Il contient ${n} extrait${n > 1 ? 's, qui restent' : ', qui reste'} dans la banque.`
+          : 'Il ne contient aucun extrait.'
 
       setConfirmDialog({
         isOpen: true,
@@ -200,15 +198,12 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
     setShowAddForm(false)
     reset({
       name: category.name,
-      emoji: category.emoji,
     })
   }
 
   const returnFocus = useReturnFocus()
   const cancelEdit = () => {
-    reset()
-    setIconSearch('')
-    setEmojiCategory('all')
+    reset({ name: '' })
     setEditingId(null)
     setShowAddForm(false)
   }
@@ -227,13 +222,15 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
     }
   }, [watchedName, categories, showAddForm, editingId, setValue])
 
-  const filteredEmojis = (
-    emojiCategory === 'all' ? ALL_EMOJIS : getEmojisByGroup(emojiCategory)
-  ).filter((emoji) => iconSearch === '' || emoji === iconSearch)
-
   if (isLoading) {
     return <div className={styles.loadingState}>Chargement des thèmes…</div>
   }
+
+  // Les mêmes groupes que l'accueil, le salon et la Bibliothèque
+  const universes = universesOf(
+    categories.map((c) => c.id),
+    categories
+  )
 
   return (
     <>
@@ -247,27 +244,22 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
         onCancel={() => setConfirmDialog({ isOpen: false, message: '', onConfirm: () => {} })}
         variant="danger"
       />
-      <div className={editor.panel}>
-        <div className={styles.panelHeader}>
+      <div className={browse.screen}>
+        <BackLink to="/bibliotheque" label="Bibliothèque" />
+        <header className={browse.head}>
+          <h1 className={browse.title}>Thèmes</h1>
           <button
             type="button"
-            className={editor.iconButton}
-            onClick={onBack}
-            aria-label="Revenir à la bibliothèque"
-          >
-            <ArrowLeft size={20} aria-hidden="true" />
-          </button>
-          <h1>Thèmes</h1>
-          <button
-            className={styles.addButton}
+            className={`${ds.btn} ${ds.btnPrimary}`}
             onClick={() => {
               cancelEdit()
               setShowAddForm(true)
             }}
           >
-            <Plus size={16} aria-hidden="true" /> Ajouter un thème
+            <Plus size={18} strokeWidth={2.5} aria-hidden="true" />
+            Ajouter un thème
           </button>
-        </div>
+        </header>
 
         <Dialog.Root
           open={showAddForm || editingId !== null}
@@ -276,7 +268,7 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
           <Dialog.Portal>
             <Dialog.Overlay className={styles.modalOverlay}>
               <Dialog.Content
-                className={`${styles.modalContent} ${styles.editorFormModal}`}
+                className={styles.modalContent}
                 aria-describedby={undefined}
                 {...returnFocus}
               >
@@ -326,79 +318,12 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
                       </label>
                     </div>
 
-                    <div className={styles.formGroup}>
-                      <label>
-                        Emoji *
-                        <div className={styles.emojiSelector}>
-                          <div className={styles.emojiSearchWrapper}>
-                            <select
-                              className={styles.emojiCategorySelect}
-                              value={emojiCategory}
-                              onChange={(e) => setEmojiCategory(e.target.value)}
-                            >
-                              <option value="all">Tous les thèmes</option>
-                              {Object.keys(EMOJI_CATEGORIES).map((cat) => (
-                                <option key={cat} value={cat}>
-                                  {cat}
-                                </option>
-                              ))}
-                            </select>
-                            <input
-                              type="text"
-                              className={styles.emojiSearchInput}
-                              placeholder="Rechercher un emoji..."
-                              value={iconSearch}
-                              onChange={(e) => setIconSearch(e.target.value)}
-                            />
-                          </div>
-                          <div className={styles.emojisGrid}>
-                            {filteredEmojis.map((emoji) => {
-                              const isSelected = watchedEmoji === emoji
-                              return (
-                                <button
-                                  key={emoji}
-                                  type="button"
-                                  className={`${styles.emojiOption} ${isSelected ? styles.selected : ''}`}
-                                  onClick={() => {
-                                    setValue('emoji', emoji, { shouldValidate: true })
-                                  }}
-                                  title={emoji}
-                                >
-                                  <span style={{ fontSize: '24px' }}>{emoji}</span>
-                                </button>
-                              )
-                            })}
-                          </div>
-                          {watchedEmoji && (
-                            <div className={styles.selectedIconPreview}>
-                              Emoji sélectionné:{' '}
-                              <span style={{ fontSize: '32px' }}>{watchedEmoji}</span>
-                            </div>
-                          )}
-                          {errors.emoji && (
-                            <div
-                              className={`${styles.youtubeErrorMessage} ${styles.fieldErrorInline}`}
-                            >
-                              <TriangleAlert
-                                size={16}
-                                className={styles.errorIcon}
-                                aria-hidden="true"
-                              />
-                              <span>{errors.emoji.message}</span>
-                            </div>
-                          )}
-                        </div>
-                      </label>
-                    </div>
-
                     <div className={styles.formActions}>
                       <button
                         type="submit"
                         className={styles.submitButton}
-                        disabled={isSubmitting || !!errors.name || !!errors.emoji}
-                        title={
-                          errors.name || errors.emoji ? 'Corrige les erreurs du formulaire' : ''
-                        }
+                        disabled={isSubmitting || !!errors.name}
+                        title={errors.name ? 'Corrige les erreurs du formulaire' : ''}
                       >
                         {isSubmitting ? (
                           'Chargement…'
@@ -423,41 +348,50 @@ export default function CategoryManager({ onBack }: CategoryManagerProps) {
           </Dialog.Portal>
         </Dialog.Root>
 
-        <div className={styles.panelContent}>
-          <div>
-            <div className={styles.categoriesGridManager}>
-              {categories.map((category) => (
-                <div key={category.id} className={styles.categoryCardManager}>
-                  <div className={styles.categoryDisplay}>
-                    <span className={styles.categoryEmojiLarge} style={{ fontSize: '32px' }}>
-                      {category.emoji}
-                    </span>
-                    <div className={styles.categoryInfoManager}>
-                      <div className={styles.categoryNameManager}>{category.name}</div>
-                    </div>
-                  </div>
-                  <div className={styles.categoryActionsManager}>
-                    <button
-                      className={styles.editButtonSmall}
-                      onClick={() => handleEdit(category)}
-                      title="Modifier"
-                      aria-label={`Modifier « ${category.name} »`}
-                    >
-                      <Pencil size={16} aria-hidden="true" />
-                    </button>
-                    <button
-                      className={styles.deleteButtonSmall}
-                      onClick={() => handleDelete(category.id)}
-                      title="Supprimer"
-                      aria-label={`Supprimer « ${category.name} »`}
-                    >
-                      <Trash2 size={16} aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className={styles.universes}>
+          {universes.map(({ id, name, Icon, tone, categories: ids }) => (
+            <section key={id} className={browse.panel} aria-labelledby={`univers-${id}`}>
+              <h2
+                id={`univers-${id}`}
+                className={`${browse.subtitle} ${styles.universeName}`}
+                style={{ '--tone': tone } as CSSProperties}
+              >
+                <Icon size={22} aria-hidden="true" />
+                {name}
+              </h2>
+              <ul className={styles.themes}>
+                {ids.map((themeId) => {
+                  const category = categories.find((c) => c.id === themeId)!
+                  return (
+                    <li key={themeId}>
+                      <ThemeIcon categoryId={themeId} size={20} />
+                      <span>{category.name}</span>
+                      <button
+                        type="button"
+                        className={editor.iconButton}
+                        onClick={() => handleEdit(category)}
+                        title="Modifier"
+                        aria-label={`Modifier « ${category.name} »`}
+                      >
+                        <Pencil size={18} aria-hidden="true" />
+                      </button>
+                      {!isDefault(themeId) && (
+                        <button
+                          type="button"
+                          className={`${editor.iconButton} ${styles.remove}`}
+                          onClick={() => handleDelete(themeId)}
+                          title="Supprimer"
+                          aria-label={`Supprimer « ${category.name} »`}
+                        >
+                          <Trash2 size={18} aria-hidden="true" />
+                        </button>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
         </div>
       </div>
     </>

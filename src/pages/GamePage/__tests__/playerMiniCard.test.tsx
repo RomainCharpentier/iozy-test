@@ -115,8 +115,8 @@ it('avec un compte et le salon : ses chiffres, ses thèmes forts, ses succès, v
           versus: { me: 1, them: 3, games: 4 },
         }
       : [
-          { id: 'animes', name: 'Animes', emoji: '🎌' },
-          { id: 'series', name: 'Séries TV', emoji: '📺' },
+          { id: 'animes', name: 'Animes' },
+          { id: 'series', name: 'Séries TV' },
         ]
     return { ok: true, status: 200, headers: new Headers(), json: async () => body } as Response
   })

@@ -9,9 +9,9 @@ import type { Question } from '@/types'
 
 vi.mock('@/services/categoryService', () => ({
   loadCategories: vi.fn().mockResolvedValue([
-    { id: 'animes', name: 'Animes', emoji: '🎌' },
-    { id: 'films', name: 'Films', emoji: '🎬' },
-    { id: 'jeux', name: 'Jeux vidéo', emoji: '🎮' },
+    { id: 'animes', name: 'Animes' },
+    { id: 'films', name: 'Films' },
+    { id: 'jeux', name: 'Jeux vidéo' },
   ]),
 }))
 

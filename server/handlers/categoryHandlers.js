@@ -22,11 +22,11 @@ export async function getAllCategories(req, res) {
  */
 export async function createCategory(req, res) {
   try {
-    const { id, name, emoji } = req.body;
+    const { id, name } = req.body;
     
     // Validation
-    if (!id || !name || !emoji) {
-      return res.status(400).json({ error: 'Champs manquants: id, name, emoji requis' });
+    if (!id || !name) {
+      return res.status(400).json({ error: 'Champs manquants: id, name requis' });
     }
     
     // Valider le format de l'ID (alphanumérique et tirets)
@@ -34,7 +34,7 @@ export async function createCategory(req, res) {
       return res.status(400).json({ error: 'L\'ID doit contenir uniquement des lettres minuscules, chiffres et tirets' });
     }
     
-    const category = await addCategory({ id, name, emoji });
+    const category = await addCategory({ id, name });
     res.status(201).json(category);
   } catch (error) {
     console.error('Erreur lors de la création de la catégorie:', error);
