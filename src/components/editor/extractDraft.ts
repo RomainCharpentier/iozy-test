@@ -272,6 +272,8 @@ export function questionOf(
   const fields = cleanFields(type ? { ...draft.fields, [TYPE_KEY]: type } : draft.fields, [
     ...defs.map((def) => def.key),
     ...(type || kind === 'anime' ? PUBLIC_FIELD_KEYS : []),
+    // Changer de thème ne perd pas l'artiste : ce que la fiche ne montre plus reste
+    ...Object.keys(base.fields ?? {}).filter((key) => !PUBLIC_FIELD_KEYS.includes(key)),
   ])
   // L'année donne l'époque ; sans elle, celle qui est cochée reste
   const epoch = epochOfYear(fields.year)

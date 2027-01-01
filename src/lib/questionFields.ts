@@ -6,7 +6,8 @@
  * dit lesquelles les joueurs doivent aussi trouver en partie. Les clés suivent la même règle
  * que le serveur (server/domain/questionFields.js).
  */
-import type { Question } from '@/types'
+import { knownTheme } from '@/lib/game/knownThemes'
+import { DEFAULT_CATEGORIES, type Question } from '@/types'
 
 export type FieldKind = 'song' | 'anime' | 'series' | 'film' | 'game' | 'other'
 
@@ -72,18 +73,39 @@ function normalize(text: string): string {
   return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 }
 
+/** Les genres d'un groupe, le premier par défaut. Comme `server/domain/answerDictionary.js` */
+const GROUP_KINDS: Record<string, FieldKind[]> = {
+  animes: ['anime'],
+  musique: ['song'],
+  disney: ['film', 'series'],
+  ecrans: ['film', 'series'],
+  jeux: ['game'],
+}
+
+/**
+ * Le genre d'un thème : son groupe décide pour un thème ajouté ; un thème d'origine garde le sien
+ * où qu'on le range (les extraits d'« Animes openings » ont une chanson et un studio).
+ */
+function kindOfTheme(theme: { id: string; name?: string; group?: string }): FieldKind | undefined {
+  const text = normalize(`${theme.id} ${theme.name ?? ''}`)
+  const own = KIND_PATTERNS.find(([, pattern]) => pattern.test(text))?.[0]
+  const isDefault = DEFAULT_CATEGORIES.some(({ id }) => id === theme.id)
+  const kinds = isDefault ? undefined : GROUP_KINDS[theme.group ?? '']
+  return !kinds || (own && kinds.includes(own)) ? own : kinds[0]
+}
+
 /**
  * Le genre d'après les catégories de la question (identifiant ou nom, catégories créées par
  * l'utilisateur comprises) : la première reconnue l'emporte. Même règle que l'aide au nommage.
  */
-export function fieldKindFor(categories: Array<string | { id: string; name?: string }>): FieldKind {
+export function fieldKindFor(
+  categories: Array<string | { id: string; name?: string; group?: string }>
+): FieldKind {
   for (const category of categories) {
-    const text = normalize(
-      typeof category === 'string' ? category : `${category.id} ${category.name ?? ''}`
+    const kind = kindOfTheme(
+      typeof category === 'string' ? { id: category, group: knownTheme(category)?.group } : category
     )
-    for (const [kind, pattern] of KIND_PATTERNS) {
-      if (pattern.test(text)) return kind
-    }
+    if (kind) return kind
   }
   return 'other'
 }

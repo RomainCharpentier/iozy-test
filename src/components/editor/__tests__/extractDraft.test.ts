@@ -46,6 +46,15 @@ describe('extractDraft', () => {
     expect(moved('chansons')).toBeUndefined()
   })
 
+  it('changer de thème, ou un thème de groupe, ne perd ni l’artiste ni le morceau', () => {
+    const fields = { song: 'Haruka Kanata', artist: 'AKG', studio: 'Pierrot' }
+    const extract = q({ category: 'inserts', fields: { ...fields, number: '2' } })
+    const infos = ['', 'musique'].map((group) => [{ id: 'inserts', name: 'Inserts', group }])
+    for (const info of infos) {
+      expect(questionOf(draftOf(extract), info, extract).fields).toEqual(fields)
+    }
+  })
+
   it('à compléter : indice, année ou époque, artiste et morceau selon le thème', () => {
     const gaps = (patch: Partial<Question>) => gapsOf(q(patch), INFOS)
     const year = { year: '1994' }

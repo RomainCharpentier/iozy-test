@@ -1,3 +1,4 @@
+import { rememberThemes } from '@/lib/game/knownThemes'
 import { describe, expect, it } from 'vitest'
 import {
   FIELD_DEFS,
@@ -18,6 +19,19 @@ describe('questionFields', () => {
     expect(fieldKindFor([{ id: 'youtubeurs', name: 'YouTubeurs' }])).toBe('song')
     expect(fieldKindFor(['divers'])).toBe('other')
     expect(fieldKindFor(['animes', 'chansons'])).toBe('anime')
+  })
+
+  it('un thème ajouté a le genre de son groupe, un thème d’origine garde le sien', () => {
+    const inGroup = (id: string, group: string) => fieldKindFor([{ id, name: id, group }])
+    expect(inGroup('rap', '')).toBe('other')
+    expect(inGroup('rap', 'musique')).toBe('song')
+    expect(inGroup('musique-rap', 'animes')).toBe('anime')
+    expect(inGroup('series-noires', 'ecrans')).toBe('series')
+    expect(inGroup('animes-openings', 'musique')).toBe('anime')
+    // Avec son seul identifiant, d'après les thèmes lus au serveur
+    rememberThemes([{ id: 'rap', name: 'Rap', group: 'musique' }])
+    expect(fieldKindFor(['rap'])).toBe('song')
+    rememberThemes([])
   })
 
   it('nettoie les valeurs vides et limite aux clés permises', () => {

@@ -29,7 +29,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { parentOf } from '@/lib/game/subThemes'
-import type { CategoryInfo } from '@/types'
+import { knownTheme } from '@/lib/game/knownThemes'
 
 export interface ThemeLook {
   /** Le décor peint de sa vignette (`public/decors/<decor>.webp`) */
@@ -100,17 +100,11 @@ export const THEME_TONES: Record<string, { name: string; tone: string; decor: st
   amber: { name: 'Ambre', tone: 'var(--tone-amber)', decor: 'ambre' },
 }
 
-/** Ce qui a été choisi dans la fenêtre des thèmes, relu avec eux (`loadCategories`) */
-let chosen = new Map<string, Pick<CategoryInfo, 'icon' | 'tone'>>()
-export function setThemeLooks(infos: CategoryInfo[]) {
-  chosen = new Map(infos.map(({ id, icon, tone }) => [id, { icon, tone }]))
-}
-
 /** L'image d'un thème (ou d'un sous-thème, qui prend celle de son thème) */
 export function themeLookOf(id: string): ThemeLook {
   const theme = parentOf(id)
   const look = THEME_LOOK[theme] ?? OTHER
-  const { icon = '', tone = '' } = chosen.get(theme) ?? {}
+  const { icon = '', tone = '' } = knownTheme(theme) ?? {}
   const color = THEME_TONES[tone]
   return {
     ...look,

@@ -83,7 +83,7 @@ export default function ThemeDialog({
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
     if (!slug) return setError('Ce nom n’a ni lettre ni chiffre.')
-    // Le jeu lit le genre d'un thème dans son identifiant : « musique-rap » a des artistes
+    // Deux groupes peuvent avoir un thème du même nom
     const isDefault = DEFAULT_CATEGORIES.some((one) => one.id === slug)
     const newId = group && !isDefault ? `${group}-${slug}` : slug
     const twin = infos.find(

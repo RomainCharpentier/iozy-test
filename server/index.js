@@ -11,6 +11,7 @@ import { setupScreenHandlers } from './handlers/screenHandlers.js';
 import { startLinkChecks } from './infrastructure/linkCheckRunner.js';
 import { loadVersion } from './config/version.js';
 import { syncShippedQuestions } from './infrastructure/questionRepository.js';
+import { loadCategories } from './infrastructure/categoryRepository.js';
 import { flushMemoryWrites } from './handlers/eveningRecorder.js';
 
 // Une promesse oubliée ne doit pas couper toutes les parties en cours
@@ -38,6 +39,8 @@ const app = createExpressApp({ basePath, staticDir });
 await app.locals.ready;
 // Un échec n'empêche pas de jouer : la banque en ligne reste telle quelle, réessai au prochain démarrage
 await syncShippedQuestions().catch(error => console.error('Banque livrée non fusionnée :', error.message));
+// Les groupes des thèmes, d'où vient leur genre, sont connus avant la première partie
+await loadCategories().catch(error => console.error('Thèmes illisibles :', error.message));
 const httpServer = createServer(app);
 
 // Créer le serveur Socket.io

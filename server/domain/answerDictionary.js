@@ -7,7 +7,7 @@ import { DECOY_TITLES } from './decoyTitles.js';
 import { normalizeAnswer } from './answerUtils.js';
 import { suggestionsFor } from './bank.js';
 
-/** Même lecture que le client (`src/lib/questionFields.ts`) : l'id du thème dit son genre */
+/** Même lecture que le client (`src/lib/questionFields.ts`) : l'id d'un thème dit son genre */
 const KIND_OF_CATEGORY = [
   ['series', /dessins?-anim/],
   ['film', /films?-anim/],
@@ -18,9 +18,30 @@ const KIND_OF_CATEGORY = [
   ['film', /films?|cin[eé]ma|movie|disney/],
 ];
 
+/** Les genres d'un groupe de thèmes, le premier par défaut. Comme `src/lib/questionFields.ts` */
+const GROUP_KINDS = {
+  animes: ['anime'],
+  musique: ['song'],
+  disney: ['film', 'series'],
+  ecrans: ['film', 'series'],
+  jeux: ['game'],
+};
+
+/** Les groupes choisis des thèmes ajoutés, tenus à jour par `categoryRepository` */
+let themeGroups = new Map();
+export function setThemeGroups(themes) {
+  themeGroups = new Map(themes.map(({ id, group }) => [id, group]));
+}
+
+/** Le genre d'un thème ajouté est celui de son groupe ; sinon `own`, lu dans son id */
+export function kindInGroup(category, own) {
+  const kinds = GROUP_KINDS[themeGroups.get(String(category ?? '').split(':')[0])];
+  return !kinds || kinds.includes(own) ? own : kinds[0];
+}
+
 export function kindOfCategory(category) {
   const id = String(category ?? '').toLowerCase();
-  return KIND_OF_CATEGORY.find(([, re]) => re.test(id))?.[0] ?? null;
+  return kindInGroup(category, KIND_OF_CATEGORY.find(([, re]) => re.test(id))?.[0] ?? null);
 }
 
 /**

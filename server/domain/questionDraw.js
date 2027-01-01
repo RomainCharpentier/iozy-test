@@ -3,6 +3,7 @@
  * Aucune dépendance externe. Aucune fonction ne mute ses entrées.
  */
 
+import { kindOfCategory } from './answerDictionary.js';
 import { normalizeAnswer } from './answerUtils.js';
 
 // Nombre maximal de mélanges tentés pour obtenir un ordre différent du précédent
@@ -55,7 +56,7 @@ export function dedupeQuestions(questions) {
 /** Le thème d'un extrait pour l'équilibre : openings, endings et OST d'animes n'en font qu'un */
 function themeOf(question) {
   const theme = [question.category].flat()[0];
-  return typeof theme === 'string' && theme.startsWith('animes') ? 'animes' : theme;
+  return kindOfCategory(theme) === 'anime' ? 'animes' : theme;
 }
 
 /**

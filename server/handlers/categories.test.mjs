@@ -10,6 +10,10 @@ process.env.CATEGORIES_FILE = path.join(dir, 'categories.json');
 process.env.QUESTIONS_FILE = path.join(dir, 'questions.json');
 process.env.TRASH_FILE = path.join(dir, 'trash.json');
 const { createCategory, updateCategoryHandler, removeCategory } = await import('./categoryHandlers.js');
+const { kindOfCategory } = await import('../domain/answerDictionary.js');
+const { categoryKind } = await import('../domain/answerSuggest.js');
+const { isSongWithArtist } = await import('../domain/artists.js');
+const { balanceThemes } = await import('../domain/questionDraw.js');
 const { loadCategories } = await import('../infrastructure/categoryRepository.js');
 const { loadQuestions } = await import('../infrastructure/questionRepository.js');
 const { loadTrash } = await import('../infrastructure/trashRepository.js');
@@ -87,4 +91,27 @@ test('l’icône et la couleur d’un thème se choisissent, et se contrôlent',
     assert.strictEqual((await call(updateCategoryHandler, { params: { id: rap.id }, body: bad })).status, 400);
     assert.strictEqual((await call(createCategory, { body: { ...rap, id: 'x', ...bad } })).status, 400);
   }
+});
+
+test('un thème ajouté a le genre de son groupe, même déplacé ; un thème d’origine garde le sien', async () => {
+  const move = (id, group) => call(updateCategoryHandler, { params: { id }, body: { group } });
+  await call(createCategory, { body: { id: 'rap', name: 'Rap', group: '' } });
+  const song = { ...extract('a', 'rap'), fields: { artist: 'IAM' } };
+  assert.strictEqual(isSongWithArtist(song), false);
+
+  await move('rap', 'musique');
+  assert.strictEqual(isSongWithArtist(song), true);
+  assert.strictEqual(kindOfCategory('rap:Années 90'), 'song');
+  assert.strictEqual(categoryKind(['rap', 'Rap']), 'song');
+
+  await move('rap', 'animes');
+  assert.strictEqual(isSongWithArtist(song), false);
+  // Au tirage, il compte avec les autres animes
+  const drawn = balanceThemes([song, extract('b', 'animes'), extract('c', 'films')], () => 0);
+  assert.deepStrictEqual(drawn.map(q => q.id), ['a', 'c', 'b']);
+
+  await call(createCategory, { body: { id: 'ecrans-series-noires', name: 'Séries noires', group: 'ecrans' } });
+  assert.strictEqual(kindOfCategory('ecrans-series-noires'), 'series');
+  await move('animes-openings', 'musique');
+  assert.strictEqual(kindOfCategory('animes-openings'), 'anime');
 });

@@ -12,6 +12,7 @@
  *            voir `chibi.js` ; absent = celui tiré de l'id du compte)
  */
 
+import { kindOfCategory } from './answerDictionary.js';
 import { checkChibi, chibiCatalogue, normalizeChibi, seededChibi } from './chibi.js';
 import {
   CHARACTERS, HIDDEN, ODDS, PRICES, SHARDS, buyPiece, describePiece, normalizeOwned, openPack, owns, packsOf, pieceKey,
@@ -286,7 +287,7 @@ export function gameSummaryFor(room, player, teamRanks = {}) {
     }
     // Openings et endings comptent comme « animes » (succès Otaku), Disney comme « films » (Cinéphile), dessins animés comme « series »,
     // films animés comme « films », YouTubeurs comme « chansons »
-    const cats = categoriesOf(room.questions?.[round.questionIndex]).map(c => c.replace(/^animes-.*/, 'animes').replace(/^(disney|films-animes)$/, 'films').replace(/^dessins-animes$/, 'series').replace(/^youtubeurs$/, 'chansons'));
+    const cats = categoriesOf(room.questions?.[round.questionIndex]).map(c => (kindOfCategory(c) === 'anime' ? 'animes' : c).replace(/^(disney|films-animes)$/, 'films').replace(/^dessins-animes$/, 'series').replace(/^youtubeurs$/, 'chansons'));
     for (const cat of new Set(cats)) {
       summary.foundByCategory[cat] = (summary.foundByCategory[cat] || 0) + 1;
     }

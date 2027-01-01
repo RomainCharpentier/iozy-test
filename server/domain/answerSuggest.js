@@ -1,3 +1,4 @@
+import { kindInGroup } from './answerDictionary.js';
 import { ALIASES_MAX, ALIAS_MAX_LENGTH } from './questionAliases.js';
 import { cleanFields } from './questionFields.js';
 
@@ -36,9 +37,9 @@ function normalize(text) {
 export function categoryKind(categories = []) {
   for (const category of categories) {
     const text = normalize(typeof category === 'string' ? category : `${category?.id} ${category?.name}`);
-    for (const [kind, pattern] of KIND_PATTERNS) {
-      if (pattern.test(text)) return kind;
-    }
+    const own = KIND_PATTERNS.find(([, pattern]) => pattern.test(text))?.[0];
+    const kind = kindInGroup(typeof category === 'string' ? category : category?.id, own);
+    if (kind) return kind;
   }
   return 'other';
 }

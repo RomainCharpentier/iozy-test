@@ -1,6 +1,7 @@
 /**
  * Repository pour la gestion des catégories (storage.js : disque ou Redis)
  */
+import { setThemeGroups } from '../domain/answerDictionary.js';
 import { dataFilePath } from './dataFile.js';
 import { createWriteLock, readJsonFile, writeJsonFile } from './jsonFile.js';
 
@@ -64,7 +65,13 @@ async function readAll({ recent = false } = {}) {
     await saveCategories(DEFAULT_CATEGORIES);
     return DEFAULT_CATEGORIES;
   }
+  shareGroups(categories);
   return withDefaultCategories(categories);
+}
+
+/** Le jeu lit le genre d'un thème ajouté dans son groupe ; un thème d'origine garde le sien */
+function shareGroups(categories) {
+  setThemeGroups(categories.filter(c => !DEFAULT_CATEGORIES.some(d => d.id === c.id)));
 }
 
 /**
@@ -72,6 +79,7 @@ async function readAll({ recent = false } = {}) {
  */
 export async function saveCategories(categories) {
   await writeJsonFile(categoriesFile(), categories);
+  shareGroups(categories);
   return true;
 }
 
