@@ -3,8 +3,8 @@
 // script est réévalué à chaque réveil du worker : chaque jour ouvrait de
 // nouveaux caches, et la purge ne tourne qu'à l'activation d'une nouvelle
 // version du worker, donc les anciens restaient pour toujours. Rien de périmé
-// n'est servi avec un nom fixe : HTML, scripts et styles passent réseau
-// d'abord, seuls les fichiers immuables (images, polices) viennent du cache.
+// n'est servi avec un nom fixe : la page passe réseau d'abord (sauf serveur
+// endormi), seuls les fichiers immuables (`assets/`, images, polices) viennent du cache.
 const CACHE_VERSION = 'iozytest-v1'
 const CACHE_NAME = CACHE_VERSION
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime'
@@ -64,6 +64,49 @@ async function networkFirst(request) {
     }
     throw error
   }
+}
+
+// Le serveur gratuit s'endort : au-delà, on ouvre la page gardée au lieu d'un écran vide
+const SHELL_TIMEOUT_MS = 2000
+
+// Toutes les adresses de l'app rendent la même page, gardée sous BASE. Une réponse qui n'est pas
+// elle (page d'attente ou d'erreur de l'hébergeur) ne la remplace jamais.
+async function shell(event) {
+  const cache = await caches.open(CACHE_NAME)
+  const cached = await cache.match(BASE)
+  const before = cached ? await cached.clone().text() : null
+  let served = false
+
+  const network = fetch(event.request).then(async (response) => {
+    const text = response.ok ? await response.clone().text() : ''
+    if (!text.includes('id="root"')) return { response, ours: false }
+    if (text !== before) await cache.put(BASE, response.clone())
+    // La page gardée est déjà à l'écran et une nouvelle version vient d'arriver
+    if (served && text !== before) {
+      const client = await self.clients.get(event.resultingClientId)
+      if (client) client.postMessage({ type: 'SHELL_UPDATED' })
+    }
+    return { response, ours: true }
+  })
+
+  if (!cached) {
+    return network.then(
+      ({ response }) => response,
+      async (error) => {
+        const offline = await cache.match(BASE + 'offline.html')
+        if (offline) return offline
+        throw error
+      }
+    )
+  }
+  event.waitUntil(network.catch(() => undefined))
+  const first = await Promise.race([
+    network.catch(() => null),
+    new Promise((resolve) => setTimeout(resolve, SHELL_TIMEOUT_MS, null)),
+  ])
+  if (first && first.ours) return first.response
+  served = true
+  return cached
 }
 
 // Installation du service worker
@@ -201,13 +244,20 @@ self.addEventListener('fetch', (event) => {
   // Laisser passer les requêtes YouTube normales (embed, vidéo, etc.)
   // mais bloquer les publicités via isAdRequest() ci-dessus
 
-  // Network First avec fallback cache pour les assets statiques (JS, CSS)
-  // Cela permet de toujours obtenir les dernières versions en développement
-  if (
-    url.pathname.endsWith('.js') ||
-    url.pathname.endsWith('.css') ||
-    url.pathname.startsWith(BASE + 'assets/')
-  ) {
+  // Une page de l'app (pas un fichier ouvert dans l'onglet)
+  if (request.mode === 'navigate' && !/\.[a-z0-9]+$/i.test(url.pathname)) {
+    event.respondWith(shell(event))
+    return
+  }
+
+  // Une empreinte dans chaque nom : jamais modifié
+  if (url.origin === self.location.origin && url.pathname.startsWith(BASE + 'assets/')) {
+    event.respondWith(cacheFirst(request))
+    return
+  }
+
+  // Network First avec fallback cache pour les autres scripts et styles
+  if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
     event.respondWith(networkFirst(request))
     return
   }

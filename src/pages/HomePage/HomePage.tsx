@@ -1,5 +1,5 @@
 import styles from '@/pages/HomePage/HomePage.module.scss'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import HomeStage from '@/pages/HomePage/HomeStage'
 import Universes from '@/pages/HomePage/Universes'
@@ -7,6 +7,7 @@ import Daily from '@/pages/HomePage/Daily'
 import Replay from '@/pages/HomePage/Replay'
 import PublicRooms from '@/pages/HomePage/PublicRooms'
 import { loadCategories } from '@/services/categoryService'
+import { useKept } from '@/hooks/useKept'
 import { DEFAULT_CATEGORIES, type Category, type CategoryInfo } from '@/types'
 import type { RoomPreset } from '@/lib/game/GameContext'
 import { useCreateRoom } from '@/lib/game/useCreateRoom'
@@ -35,8 +36,9 @@ export default function HomePage() {
   const [searchParams] = useSearchParams()
   const roomParam = searchParams.get('room')
   const { prefs } = usePrefs()
-  const { bank, isPreparing, createRoom, invite, ensureName, sheet } = useCreateRoom(!roomParam)
-  const [infos, setInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
+  const { bank, readBank, isPreparing, createRoom, invite, ensureName, sheet } =
+    useCreateRoom(!roomParam)
+  const [infos, setInfos] = useKept<CategoryInfo[]>('categories', DEFAULT_CATEGORIES)
 
   useEffect(() => {
     document.title = 'On joue ? · IozyTest'
@@ -51,7 +53,7 @@ export default function HomePage() {
     return () => {
       cancelled = true
     }
-  }, [roomParam])
+  }, [roomParam, setInfos])
 
   // Ancien lien d'invitation (`/?room=CODE`) : la page d'invitation
   if (roomParam) {
@@ -74,7 +76,12 @@ export default function HomePage() {
               La banque est vide. <Link to="/bibliotheque">Ouvrir la bibliothèque</Link>
             </>
           ) : bank === null ? (
-            'La banque d’extraits ne répond pas pour l’instant.'
+            <>
+              La banque d’extraits ne répond pas pour l’instant.{' '}
+              <button type="button" onClick={readBank}>
+                Réessayer
+              </button>
+            </>
           ) : undefined
         }
         onCreate={() => ensureName(createRoom)}
@@ -83,11 +90,13 @@ export default function HomePage() {
         }
         onInvite={invite}
       />
-      {bank && !empty && (
+      {bank !== null && !empty && (
         <Universes summary={bank} infos={infos} disabled={isPreparing} onPlay={playThemes} />
       )}
       <div className={styles.shelves} data-replay={hasReplay || undefined}>
-        {bank && <Daily summary={bank} infos={infos} disabled={isPreparing} onPlay={playThemes} />}
+        {bank !== null && (
+          <Daily summary={bank} infos={infos} disabled={isPreparing} onPlay={playThemes} />
+        )}
         <Replay
           summary={bank}
           infos={infos}

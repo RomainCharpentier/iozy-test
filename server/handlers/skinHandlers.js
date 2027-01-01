@@ -82,7 +82,8 @@ export function createSkinHandlers({
   async function list(req, res) {
     try {
       const { skins, overrides = {} } = await repository.read({ recent: true });
-      res.set('Cache-Control', 'no-store');
+      // Tout avatar attend cette liste : montrée du cache, relue derrière (serveur endormi)
+      res.set('Cache-Control', 'public, max-age=0, stale-while-revalidate=2592000');
       res.json({ skins: skins.map(toPublicSkin), overrides });
     } catch (error) {
       console.error('[skins] lecture impossible', error);

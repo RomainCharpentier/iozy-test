@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { forgetKept } from '@/hooks/useKept'
 import { settingsService } from '@/services/settingsService'
 import * as accountService from '@/services/accountService'
 import type { AccountChange, GameAccount } from '@/services/accountService'
@@ -39,6 +40,27 @@ export function dropAccountName(): void {
   }
 }
 
+/** Le dernier compte vu sur l'appareil, montré le temps que le serveur réponde */
+const LAST_ACCOUNT_KEY = 'iozytest-account'
+
+function lastAccount(): GameAccount | null {
+  try {
+    const stored = JSON.parse(localStorage.getItem(LAST_ACCOUNT_KEY) ?? 'null')
+    return typeof stored?.pseudo === 'string' ? stored : null
+  } catch {
+    return null
+  }
+}
+
+function keepLastAccount(account: GameAccount | null): void {
+  try {
+    if (account) localStorage.setItem(LAST_ACCOUNT_KEY, JSON.stringify(account))
+    else localStorage.removeItem(LAST_ACCOUNT_KEY)
+  } catch {
+    // Stockage refusé : la prochaine visite attendra le serveur
+  }
+}
+
 interface AccountContextValue {
   account: GameAccount | null
   signup: (pseudo: string, password: string, avatar: string) => Promise<GameAccount>
@@ -52,30 +74,46 @@ interface AccountContextValue {
 const AccountContext = createContext<AccountContextValue | null>(null)
 
 /**
- * Demande une fois qui est connecté, adopte son pseudo et son avatar, puis monte l'app :
- * un aller-retour au plus, et tout l'arbre lit le bon nom d'emblée.
+ * L'app se monte tout de suite avec le dernier compte vu sur l'appareil (ou sans compte), et le
+ * serveur, interrogé une fois, le confirme ou le retire. Elle n'attend sa réponse que si un
+ * compte a servi ici sans y être gardé : le mauvais nom ne se montre jamais.
  */
 export function AccountProvider({ children }: { children: ReactNode }) {
-  const [account, setAccount] = useState<GameAccount | null | undefined>(undefined)
+  const [account, setAccount] = useState<GameAccount | null | undefined>(
+    () => lastAccount() ?? (settingsService.getSetting('usernameFromAccount') ? undefined : null)
+  )
+  /** Connecté ou parti avant la première réponse du serveur : elle est périmée */
+  const acted = useRef(false)
 
   useEffect(() => {
     let alive = true
     accountService.lookupAccount().then((lookup) => {
-      if (!alive) return
+      if (!alive || acted.current) return
       if (lookup.status === 'account') {
-        adoptAccount(lookup.account)
-        setAccount(lookup.account)
-        return
+        const { account: confirmed } = lookup
+        adoptAccount(confirmed)
+        // Inchangé : le même objet, pour ne rien relire
+        setAccount((shown) =>
+          JSON.stringify(shown) === JSON.stringify(confirmed) ? shown : confirmed
+        )
+      } else if (lookup.status === 'none') {
+        dropAccountName()
+        setAccount(null)
+      } else {
+        setAccount((shown) => shown ?? null)
       }
-      if (lookup.status === 'none') dropAccountName()
-      setAccount(null)
     })
     return () => {
       alive = false
     }
   }, [])
 
+  useEffect(() => {
+    if (account !== undefined) keepLastAccount(account)
+  }, [account])
+
   const enter = useCallback((next: GameAccount) => {
+    acted.current = true
     adoptAccount(next)
     setAccount(next)
     return next
@@ -83,6 +121,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(
     (next: GameAccount) => {
+      forgetKept()
       reconnectSocket()
       return enter(next)
     },
@@ -103,6 +142,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       login: async (pseudo, password) => signIn(await accountService.login(pseudo, password)),
       logout: async () => {
         await accountService.logout()
+        acted.current = true
+        forgetKept()
         reconnectSocket()
         dropAccountName()
         setAccount(null)

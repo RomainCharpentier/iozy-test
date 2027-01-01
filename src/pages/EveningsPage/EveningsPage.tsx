@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, CalendarHeart, ChevronRight } from 'lucide-react'
 import EmptyState from '@/components/common/EmptyState'
+import { useKept } from '@/hooks/useKept'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
 import { Faces, Rank } from '@/pages/EveningsPage/ui/bits'
 import MyCard from '@/pages/ProfilePage/ui/MyCard'
@@ -36,7 +37,7 @@ export default function EveningsPage() {
  * « Effacer mon nom » (Q-09) est dans les Réglages.
  */
 export function Evenings({ limit }: { limit?: number }) {
-  const [evenings, setEvenings] = useState<EveningSummary[] | null>(null)
+  const [evenings, setEvenings] = useKept<EveningSummary[] | null>('evenings', null)
   const [failed, setFailed] = useState(false)
   const [wonOnly, setWonOnly] = useState(false)
 
@@ -44,24 +45,21 @@ export function Evenings({ limit }: { limit?: number }) {
     setFailed(false)
     loadMyEvenings()
       .then(setEvenings)
-      .catch(() => {
-        setFailed(true)
-        setEvenings([])
-      })
+      .catch(() => setFailed(true))
   }
-  useEffect(load, [])
+  useEffect(load, [setEvenings])
 
   const won = evenings?.filter((e) => e.me.won) ?? []
 
   const list =
-    evenings === null ? (
-      <div className={styles.list} role="status">
+    !evenings && !failed ? (
+      <div className={styles.list} role="status" aria-busy="true">
         <span className="iozy-sr-only">Chargement de tes parties…</span>
         {Array.from({ length: limit ?? 5 }, (_, i) => (
           <div key={i} aria-hidden="true" className={`iozy-skeleton ${styles.skeleton}`} />
         ))}
       </div>
-    ) : failed ? (
+    ) : !evenings ? (
       <EmptyState
         plain
         icon={CalendarHeart}

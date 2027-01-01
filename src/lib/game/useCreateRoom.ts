@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useEnsureName } from '@/components/common/NameSheet'
+import { useKept } from '@/hooks/useKept'
 import { useGameState, type RoomPreset } from '@/lib/game/GameContext'
 import { getFormat } from '@/lib/game/formats'
 import { accountErrorOf, inviteFriend } from '@/services/accountService'
@@ -18,20 +19,17 @@ export function useCreateRoom(preload: boolean) {
   const navigate = useNavigate()
   const { setGameState } = useGameState()
   const { ensureName, sheet } = useEnsureName()
-  const [bank, setBank] = useState<BankSummary | null | undefined>(undefined)
+  const [bank, setBank] = useKept<BankSummary | null | undefined>('bank-summary', undefined)
   const [isPreparing, setIsPreparing] = useState(false)
   const [format] = useState(() => getFormat(settingsService.getSetting('gameFormat')))
 
+  const readBank = useCallback(() => {
+    setBank((known) => known ?? undefined)
+    void loadQuestionBank().then((summary) => setBank((known) => summary ?? known ?? null))
+  }, [setBank])
   useEffect(() => {
-    if (!preload) return
-    let cancelled = false
-    loadQuestionBank().then((summary) => {
-      if (!cancelled) setBank(summary)
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [preload])
+    if (preload) readBank()
+  }, [preload, readBank])
 
   // `themes` : les seuls thèmes du salon ; sans, toute la banque. `preset` : ses réglages
   const createRoom = async (
@@ -95,5 +93,5 @@ export function useCreateRoom(preload: boolean) {
       createRoom(name)
     })
 
-  return { bank, isPreparing, createRoom, invite, ensureName, sheet }
+  return { bank, readBank, isPreparing, createRoom, invite, ensureName, sheet }
 }

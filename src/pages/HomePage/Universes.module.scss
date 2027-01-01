@@ -52,6 +52,12 @@
   }
 }
 
+.waiting {
+  flex: 1;
+  height: 3rem;
+  border-radius: 1.1rem;
+}
+
 // La rangée se fait glisser quand elle ne tient pas
 @media (max-width: #{bp.$bp-lg - 1px}) {
   .row {

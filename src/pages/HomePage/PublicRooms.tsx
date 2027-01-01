@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { Plus, Users } from 'lucide-react'
 import PlayerAvatar from '@/components/common/PlayerAvatar'
 import ThemeIcon from '@/components/common/ThemeIcon'
+import { useKept } from '@/hooks/useKept'
 import { describeThemes } from '@/lib/game/universes'
 import { categoriesWithQuestions, type BankSummary } from '@/services/bankService'
 import { loadPublicRooms, PUBLIC_ROOMS_REFRESH_MS, type PublicRoom } from '@/services/roomService'
@@ -48,7 +49,7 @@ export default function PublicRooms({
 }: PublicRoomsProps) {
   const navigate = useNavigate()
   // undefined : premier chargement ; null : serveur muet
-  const [rooms, setRooms] = useState<PublicRoom[] | null | undefined>(undefined)
+  const [rooms, setRooms] = useKept<PublicRoom[] | null | undefined>('public-rooms', undefined)
   const [all, setAll] = useState(false)
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function PublicRooms({
       alive = false
       window.clearInterval(id)
     }
-  }, [])
+  }, [setRooms])
 
   if (rooms === null) return null
 
@@ -87,6 +88,7 @@ export default function PublicRooms({
           </button>
         )}
       </header>
+      {!rooms && <div className={`iozy-skeleton ${styles.card}`} aria-hidden="true" />}
       {rooms?.length === 0 && (
         <div className={`${styles.card} ${styles.empty}`}>
           Aucun salon ouvert

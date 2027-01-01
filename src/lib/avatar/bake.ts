@@ -156,17 +156,23 @@ async function bake(
   colors: Record<string, string>,
   glasses: { id: string; eyes: Eyes } | null
 ) {
-  const [base, ...masks] = await Promise.all(
-    [frame.base, ...frame.zones].map((f) => loadPixels(frameUrl(m.id, f)))
-  )
+  // Une zone inchangée n'a rien à calculer, ni son masque à charger (plus lourd que le dessin)
+  const changed = Object.entries(zoneSpecs)
+    .filter(([id, z]) => colors[id].toLowerCase() !== z.source.toLowerCase())
+    .map(([id, z]) => ({ id, z, ...parseMap(z.map) }))
+  const [base, ...masks] = await Promise.all([
+    loadPixels(frameUrl(m.id, frame.base)),
+    ...frame.zones.map((f, i) =>
+      changed.some(({ texture }) => texture === i) ? loadPixels(frameUrl(m.id, f)) : null
+    ),
+  ])
   const start = performance.now()
   const zones: Zone[] = []
-  for (const [id, z] of Object.entries(zoneSpecs)) {
-    if (colors[id].toLowerCase() === z.source.toLowerCase()) continue // zone inchangée : rien à calculer
-    const { texture, channel } = parseMap(z.map)
-    if (!masks[texture]) continue
+  for (const { id, z, texture, channel } of changed) {
+    const mask = masks[texture]
+    if (!mask) continue
     zones.push({
-      mask: masks[texture].data,
+      mask: mask.data,
       channel,
       t: zoneTransform(z.source, colors[id], { keepValue: z.keepValue }),
     })

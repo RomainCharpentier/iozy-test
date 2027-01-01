@@ -105,16 +105,25 @@ function AddFriend() {
 }
 
 function FriendList() {
-  const { view, failed, busy, run } = useFriends()
+  const { view, failed, busy, retry, run } = useFriends()
   const navigate = useNavigate()
   const { invite, isPreparing, sheet } = useCreateRoom(false)
   const [leaving, setLeaving] = useState<string | null>(null)
 
   if (!view) {
     return failed ? (
-      <EmptyState plain icon={CloudOff} title="Tes amis ne répondent pas" />
+      <EmptyState
+        plain
+        icon={CloudOff}
+        title="Tes amis ne répondent pas"
+        action={
+          <button type="button" className={`${ds.btn} ${ds.btnSecondary}`} onClick={retry}>
+            Réessayer
+          </button>
+        }
+      />
     ) : (
-      <div role="status">
+      <div role="status" aria-busy="true">
         <span className="iozy-sr-only">Chargement de tes amis…</span>
         <div aria-hidden="true" className={`iozy-skeleton ${styles.skeleton}`} />
       </div>

@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import { soundManager } from '@/utils/sounds'
 import Arrival from '@/components/account/Arrival'
 import EmptyState from '@/components/common/EmptyState'
+import { useKept } from '@/hooks/useKept'
 import { useAccount, useAccountActions } from '@/lib/account/GameAccount'
 import { gameToResume, type ProfileLinkState } from '@/lib/account/profileLink'
 import {
@@ -56,7 +57,7 @@ function trialInfo(progress: AccountProgress, trial: Trial) {
 export default function ProfilePage() {
   const account = useAccount()
   const { update } = useAccountActions()
-  const [progress, setProgress] = useState<AccountProgress | null>(null)
+  const [progress, setProgress] = useKept<AccountProgress | null>('progress', null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [trial, setTrial] = useState<Trial | null>(null)
@@ -81,14 +82,12 @@ export default function ProfilePage() {
         if (alive) setProgress(next)
       })
       .catch(() => {
-        if (!alive) return
-        setProgress(null)
-        setFailed(true)
+        if (alive) setFailed(true)
       })
     return () => {
       alive = false
     }
-  }, [account, attempt])
+  }, [account, attempt, setProgress])
 
   useEffect(() => {
     document.title = 'Profil · IozyTest'
@@ -277,7 +276,7 @@ export default function ProfilePage() {
             }
           />
           <div className={page.main}>
-            {failed ? (
+            {failed && !progress ? (
               <EmptyState
                 icon={CloudOff}
                 title="Ta progression ne répond pas"
@@ -353,5 +352,9 @@ function TrialActions({
 }
 
 function Loading() {
-  return <p role="status">Chargement…</p>
+  return (
+    <div role="status" aria-busy="true" className={`iozy-skeleton ${page.waiting}`}>
+      <span className="iozy-sr-only">Chargement de ta progression…</span>
+    </div>
+  )
 }

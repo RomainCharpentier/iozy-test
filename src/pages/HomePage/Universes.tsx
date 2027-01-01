@@ -7,7 +7,8 @@ import type { Category, CategoryInfo } from '@/types'
 import { soundManager } from '@/utils/sounds'
 
 interface UniversesProps {
-  summary: BankSummary
+  /** undefined : en route, la rangée garde sa place */
+  summary: BankSummary | undefined
   infos: CategoryInfo[]
   disabled: boolean
   /** Ouvre un salon sur ces seuls thèmes */
@@ -16,6 +17,13 @@ interface UniversesProps {
 
 /** Jouer un seul univers : Animes, Musique, Disney… */
 export default function Universes({ summary, infos, disabled, onPlay }: UniversesProps) {
+  if (!summary) {
+    return (
+      <div className={styles.row} aria-hidden="true">
+        <div className={`iozy-skeleton ${styles.waiting}`} />
+      </div>
+    )
+  }
   return (
     <ul className={styles.row} aria-label="Jouer un thème">
       {universesOf(categoriesWithQuestions(summary), infos).map(

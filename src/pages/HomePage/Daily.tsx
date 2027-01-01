@@ -10,7 +10,8 @@ import type { Category, CategoryInfo } from '@/types'
 import { soundManager } from '@/utils/sounds'
 
 interface DailyProps {
-  summary: BankSummary
+  /** undefined : en route, la carte garde sa place */
+  summary: BankSummary | undefined
   infos: CategoryInfo[]
   disabled: boolean
   onPlay: (categories: Category[]) => void
@@ -18,6 +19,14 @@ interface DailyProps {
 
 /** Le thème du jour, le même pour tous */
 export default function Daily({ summary, infos, disabled, onPlay }: DailyProps) {
+  if (!summary) {
+    return (
+      <div className={styles.section} aria-hidden="true">
+        <span />
+        <div className={`iozy-skeleton ${styles.card}`} />
+      </div>
+    )
+  }
   const id = dailyTheme(summary)
   if (!id) return null
   const parent = infos.find((c) => c.id === parentOf(id))?.name ?? parentOf(id)

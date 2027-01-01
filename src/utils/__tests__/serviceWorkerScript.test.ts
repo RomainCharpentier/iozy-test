@@ -122,4 +122,78 @@ describe('public/sw.js', () => {
     await fire(loadWorker(tomorrow.api).install)
     expect(tomorrow.opened).toEqual(today.opened)
   })
+
+  describe('serveur endormi', () => {
+    const OLD = '<div id="root"></div> ancienne'
+    const NEW = '<div id="root"></div> nouvelle'
+    afterEach(() => vi.unstubAllGlobals())
+
+    /** Ouvre `/test/amis` ; `cached` : la page gardée, `answer` : ce que le réseau finit par dire */
+    function visit(cached: string | undefined, answer: Promise<Response>) {
+      const stored = new Map(cached ? [['/test/', new Response(cached)]] : [])
+      const cache = {
+        match: async (key: string) => stored.get(key)?.clone(),
+        put: async (key: string, response: Response) => void stored.set(key, response),
+      }
+      const messages: unknown[] = []
+      const handlers: Record<string, Handler> = {}
+      const self = {
+        location: { href: 'http://localhost:8081/test/sw.js', origin: 'http://localhost:8081' },
+        addEventListener: (type: string, handler: Handler) => void (handlers[type] = handler),
+        clients: { get: async () => ({ postMessage: (m: unknown) => void messages.push(m) }) },
+      }
+      new Function('self', 'caches', 'console', 'fetch', script)(
+        self,
+        { open: async () => cache },
+        console,
+        () => answer
+      )
+      let response: Promise<Response> = Promise.reject(new Error('sans réponse'))
+      let background: Promise<unknown> = Promise.resolve()
+      response.catch(() => undefined)
+      handlers.fetch({
+        request: { url: 'http://localhost:8081/test/amis', method: 'GET', mode: 'navigate' },
+        resultingClientId: 'onglet',
+        respondWith: (r: Promise<Response>) => void (response = r),
+        waitUntil: (p: Promise<unknown>) => void (background = p),
+      })
+      return {
+        text: () => response.then((r) => r.text()),
+        background: () => background,
+        kept: async () => stored.get('/test/')?.clone().text(),
+        messages,
+      }
+    }
+
+    it('montre la page gardée, puis prévient si une nouvelle version arrive', async () => {
+      vi.useFakeTimers()
+      let wake = (_: Response) => {}
+      const visited = visit(OLD, new Promise((ok) => (wake = ok)))
+      const shown = visited.text()
+      await vi.advanceTimersByTimeAsync(2000)
+      expect(await shown).toBe(OLD)
+      wake(new Response(NEW))
+      await visited.background()
+      expect(await visited.kept()).toBe(NEW)
+      expect(visited.messages).toEqual([{ type: 'SHELL_UPDATED' }])
+    })
+
+    it('réseau normal : la version en ligne, sans prévenir', async () => {
+      const visited = visit(OLD, Promise.resolve(new Response(NEW)))
+      expect(await visited.text()).toBe(NEW)
+      await visited.background()
+      expect(visited.messages).toEqual([])
+    })
+
+    it("la page d'attente de l'hébergeur ou une erreur ne remplace jamais la nôtre", async () => {
+      for (const answer of [
+        new Response('Service waking up'),
+        new Response(NEW, { status: 502 }),
+      ]) {
+        const visited = visit(OLD, Promise.resolve(answer))
+        expect(await visited.text()).toBe(OLD)
+        expect(await visited.kept()).toBe(OLD)
+      }
+    })
+  })
 })

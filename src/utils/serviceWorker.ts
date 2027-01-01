@@ -128,6 +128,10 @@ export function registerServiceWorker() {
     const scope = new URL(import.meta.env.BASE_URL, window.location.origin).href
     const previous = navigator.serviceWorker.controller
     const hadOurController = !!previous && previous.scriptURL.startsWith(scope)
+    // Ouverte du cache (serveur endormi), la page était celle d'une version d'avant
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data?.type === 'SHELL_UPDATED') onNewWorkerActive()
+    })
     window.addEventListener('load', () => {
       navigator.serviceWorker
         .register(`${import.meta.env.BASE_URL}sw.js`)
@@ -174,11 +178,6 @@ export function registerServiceWorker() {
           })
           .catch(() => {})
       }
-
-      // Écouter les messages du service worker
-      navigator.serviceWorker.addEventListener('message', (event) => {
-        console.log('[SW] Message from service worker:', event.data)
-      })
 
       // Recharger seulement quand un worker en REMPLACE le nôtre : c'est la
       // mise à jour qui s'applique. Au premier contrôle (installation, page

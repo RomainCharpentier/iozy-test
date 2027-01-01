@@ -15,6 +15,7 @@ interface Friends {
   /** Le serveur n'a pas répondu */
   failed: boolean
   busy: boolean
+  retry: () => void
   /** Une action sur les amis ; faux si elle a échoué (et l'a dit) */
   run: (action: () => Promise<FriendsView>) => Promise<boolean>
 }
@@ -23,6 +24,7 @@ const FriendsContext = createContext<Friends>({
   view: null,
   failed: false,
   busy: false,
+  retry: () => {},
   run: async () => false,
 })
 
@@ -40,6 +42,7 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
   const [view, setView] = useState<FriendsView | null>(null)
   const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   /** Les salons dont l'invitation est déjà annoncée */
   const announced = useRef(new Set<string>())
   /** Compte les actions : une lecture partie avant l'une d'elles est périmée */
@@ -94,7 +97,7 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
       alive = false
       window.clearInterval(id)
     }
-  }, [signedIn, pseudo, paused, period])
+  }, [signedIn, pseudo, paused, period, attempt])
 
   // Entré dans un salon ou en partie : l'invitation affichée couvrirait « Quitter » au téléphone
   useEffect(() => {
@@ -102,6 +105,11 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
       announced.current.forEach((code) => toast.dismiss(`invite-${code}`))
     }
   }, [paused, pathname])
+
+  const retry = () => {
+    setFailed(false)
+    setAttempt((n) => n + 1)
+  }
 
   const run = async (action: () => Promise<FriendsView>) => {
     setBusy(true)
@@ -120,7 +128,7 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <FriendsContext.Provider value={{ view, failed, busy, run }}>
+    <FriendsContext.Provider value={{ view, failed, busy, retry, run }}>
       {children}
     </FriendsContext.Provider>
   )

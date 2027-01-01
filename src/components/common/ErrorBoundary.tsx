@@ -1,11 +1,15 @@
 import ds from '@/styles/shared/DesignSystem.module.scss'
 import styles from '@/components/common/ErrorBoundary.module.scss'
 import React, { Component, ErrorInfo, ReactNode } from 'react'
-import { TriangleAlert } from 'lucide-react'
+import { CloudOff, TriangleAlert } from 'lucide-react'
+import EmptyState from '@/components/common/EmptyState'
+import { PageLoadError } from '@/utils/lazyPage'
 
 interface Props {
   children: ReactNode
   fallback?: ReactNode
+  /** Une autre page : l'erreur de la précédente s'efface */
+  resetKey?: string
 }
 
 interface State {
@@ -27,6 +31,12 @@ export default class ErrorBoundary extends Component<Props, State> {
     console.error('ErrorBoundary caught an error:', error, errorInfo)
   }
 
+  componentDidUpdate(previous: Props) {
+    if (this.state.hasError && previous.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null })
+    }
+  }
+
   handleReset = () => {
     this.setState({ hasError: false, error: null })
     // L'accueil de l'app, sous son préfixe s'il y en a un : pas la racine du site.
@@ -37,6 +47,24 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       if (this.props.fallback) {
         return this.props.fallback
+      }
+
+      if (this.state.error instanceof PageLoadError) {
+        return (
+          <EmptyState
+            icon={CloudOff}
+            title="Cette page ne répond pas"
+            action={
+              <button
+                type="button"
+                className={`${ds.btn} ${ds.btnSecondary}`}
+                onClick={() => window.location.reload()}
+              >
+                Réessayer
+              </button>
+            }
+          />
+        )
       }
 
       return (

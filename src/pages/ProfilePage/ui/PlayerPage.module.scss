@@ -28,6 +28,12 @@
   min-height: 0;
 }
 
+.waiting {
+  flex: 1;
+  min-height: 20rem;
+  border-radius: var(--iozy-radius-sheet);
+}
+
 .panel {
   display: flex;
   flex-direction: column;

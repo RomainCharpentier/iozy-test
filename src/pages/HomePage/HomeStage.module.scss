@@ -99,8 +99,15 @@
   text-align: center;
   font-weight: 700;
 
-  a {
+  a,
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
     color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
   }
 }
 

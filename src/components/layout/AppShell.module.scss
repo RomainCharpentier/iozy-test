@@ -124,6 +124,11 @@
   color: var(--text-secondary);
 }
 
+/* Une page en attente : le pied attend sa place au lieu de sauter */
+.main:has([aria-busy='true'][role='status']) + .footer {
+  visibility: hidden;
+}
+
 /* ---- Barre d'onglets au pouce (< 1024 px) ---- */
 /* La capsule de verre d'IozyKit (`.iozy-onglets`) ; ici, la bascule seule. */
 .tabBar {

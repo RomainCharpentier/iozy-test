@@ -16,6 +16,7 @@ import 'iozykit/css/base.css'
 import 'iozykit/css/components.css'
 import '@/styles/main.scss'
 import '@/services/settingsService'
+import { loadCustomSkins } from '@/lib/avatar/customSkins'
 import { installUiSounds } from '@/utils/uiSounds'
 import { registerServiceWorker } from '@/utils/serviceWorker'
 import { reloadOnStaleBuild } from '@/utils/staleBuild'
@@ -46,6 +47,8 @@ if (isDevelopment && 'serviceWorker' in navigator) {
 registerServiceWorker()
 reloadOnStaleBuild()
 installUiSounds()
+// Tout avatar attend cette liste : demandée avec le reste, pas après les manifestes
+void loadCustomSkins()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

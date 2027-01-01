@@ -271,6 +271,16 @@ export function createExpressApp({
       express.static(path.join(staticDir, 'assets'), { immutable: true, maxAge: '1y' }),
       (req, res) => res.sendStatus(404)
     );
+    // Dessins sans empreinte : montrés du cache tout de suite, relus derrière pour la visite suivante
+    for (const dir of ['avatars', 'decors']) {
+      app.use(
+        `${basePath}/${dir}`,
+        express.static(path.join(staticDir, dir), {
+          cacheControl: false,
+          setHeaders: res => res.set('Cache-Control', 'public, max-age=0, stale-while-revalidate=2592000'),
+        })
+      );
+    }
     app.use(mount, express.static(staticDir));
     app.use(mount, (req, res) => {
       // Une adresse d'API inconnue répond 404 en JSON, jamais la page de l'app

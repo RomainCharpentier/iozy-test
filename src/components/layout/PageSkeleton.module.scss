@@ -1,0 +1,40 @@
+@use '../../styles/breakpoints' as bp;
+
+.screen {
+  height: var(--screen-h);
+  overflow: hidden;
+}
+
+// La hauteur de la ligne de titre des pages, bouton compris
+.title {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+}
+
+.shapes {
+  flex: 1;
+  display: grid;
+  gap: var(--page-gap);
+  min-height: 0;
+
+  > div {
+    border-radius: var(--iozy-radius-sheet);
+  }
+}
+
+.tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  align-content: start;
+
+  > div {
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
+  }
+}
+
+.panels {
+  @media (min-width: #{bp.$bp-lg}) {
+    grid-template-columns: clamp(20rem, 24.5vw, 30rem) minmax(0, 1fr);
+  }
+}

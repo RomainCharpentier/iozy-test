@@ -28,6 +28,23 @@ export class ApiError extends Error {
   }
 }
 
+/** Au-delà, une lecture sans réponse se dit : le serveur gratuit s'endort et met une minute à revenir */
+const SLOW_MS = 5000
+let slowReads = 0
+const slowListeners = new Set<() => void>()
+const countSlow = (change: 1 | -1) => {
+  slowReads += change
+  slowListeners.forEach((listener) => listener())
+}
+
+export const isServerSlow = () => slowReads > 0
+export const subscribeServerSlow = (listener: () => void) => {
+  slowListeners.add(listener)
+  return () => {
+    slowListeners.delete(listener)
+  }
+}
+
 export async function apiRequest<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`
   const config: RequestInit = {
@@ -39,6 +56,16 @@ export async function apiRequest<T>(endpoint: string, options?: RequestInit): Pr
       ...options?.headers,
     },
   }
+
+  // Une écriture peut être longue d'elle-même (aide par IA) : les lectures seules le disent
+  let slow = false
+  const timer =
+    (options?.method ?? 'GET') === 'GET'
+      ? setTimeout(() => {
+          slow = true
+          countSlow(1)
+        }, SLOW_MS)
+      : undefined
 
   try {
     const response = await fetch(url, config)
@@ -77,5 +104,8 @@ export async function apiRequest<T>(endpoint: string, options?: RequestInit): Pr
       undefined,
       error
     )
+  } finally {
+    clearTimeout(timer)
+    if (slow) countSlow(-1)
   }
 }

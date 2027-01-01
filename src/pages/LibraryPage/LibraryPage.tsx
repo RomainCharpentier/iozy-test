@@ -32,6 +32,7 @@ import {
 } from '@/components/editor/extractDraft'
 import { useHasAi } from '@/components/editor/useHasAi'
 import { useCanEdit } from '@/hooks/useCanEdit'
+import { useKept } from '@/hooks/useKept'
 import { useProposalCount } from '@/lib/bank/proposalCount'
 import { universesOf } from '@/lib/game/universes'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
@@ -70,15 +71,15 @@ export const forgetLibraryView = () => {
  */
 export default function LibraryPage() {
   // undefined : en route ; null : le serveur ne répond pas
-  const [works, setWorks] = useState<Work[] | null | undefined>(undefined)
-  const [infos, setInfos] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
+  const [works, setWorks] = useKept<Work[] | null | undefined>('library', undefined)
+  const [infos, setInfos] = useKept<CategoryInfo[]>('categories', DEFAULT_CATEGORIES)
   const [query, setQuery] = useState(lastView.query)
   const [universe, setUniverse] = useState(lastView.universe)
   const [open, setOpen] = useState<Work | null>(null)
   const canEdit = useCanEdit() === true
   // La banque, réservée à qui peut l'éditer : sans elle, on écoute seulement
-  const [bank, setBank] = useState<Question[] | null>(null)
-  const [issues, setIssues] = useState<Record<string, LinkIssue>>({})
+  const [bank, setBank] = useKept<Question[] | null>('bank', null)
+  const [issues, setIssues] = useKept<Record<string, LinkIssue>>('link-issues', {})
   const [todo, setTodo] = useState(lastView.todo)
   /** L'extrait dont la fiche est ouverte ; une saisie laissée en partant la rouvre */
   const [editing, setEditing] = useState(keptKey)
@@ -91,8 +92,8 @@ export default function LibraryPage() {
   const waiting = useProposalCount()
 
   const load = () => {
-    setWorks(undefined)
-    libraryApi.works().then(setWorks, () => setWorks(null))
+    setWorks((known) => known ?? undefined)
+    libraryApi.works().then(setWorks, () => setWorks((known) => known ?? null))
   }
   useEffect(() => {
     document.title = 'Bibliothèque · IozyTest'
@@ -302,10 +303,10 @@ export default function LibraryPage() {
       </div>
 
       {works === undefined ? (
-        <div role="status">
+        <div role="status" aria-busy="true" className={styles.waiting}>
           <span className="iozy-sr-only">Chargement de la bibliothèque…</span>
           <div className={styles.works} aria-hidden="true">
-            {Array.from({ length: 12 }, (_, i) => (
+            {Array.from({ length: 20 }, (_, i) => (
               <div key={i} className={`iozy-skeleton ${styles.skeleton}`} />
             ))}
           </div>
@@ -422,6 +423,8 @@ const Extracts = memo(function Extracts({
   )
 })
 
+const FIRST_CARDS = 40
+
 /**
  * Les cartes ; ouvrir une œuvre ou taper une lettre ne les redessine pas. Pour un éditeur
  * (`onEdit`), la vignette écoute et le titre corrige.
@@ -437,9 +440,11 @@ const Works = memo(function Works({
   onOpen: (work: Work) => void
   onEdit?: (work: Work) => void
 }) {
+  // Un millier de cartes : le premier écran d'abord, le reste juste après, sans bloquer le clic
+  const all = useDeferredValue(true, false)
   return (
     <ul className={styles.works} data-testid="library">
-      {works.map((work) => {
+      {(all ? works : works.slice(0, FIRST_CARDS)).map((work) => {
         const thumb = (
           <span className={styles.thumb}>
             <img src={getYouTubeThumbnailUrl(work.sounds[0].video)} alt="" loading="lazy" />

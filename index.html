@@ -24,7 +24,8 @@
   <body>
     <!-- Les lueurs du fond (src/styles/charte.css) : hors de #root, sous tout. -->
     <div class="ambient-glow" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div id="root"></div>
+    <!-- L'en-tête en attente, à sa place (src/styles/charte.css) : React le remplace. -->
+    <div id="root"><div class="boot" aria-hidden="true"><span></span><span></span><span></span></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

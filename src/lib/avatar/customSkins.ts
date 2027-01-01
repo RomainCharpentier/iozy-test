@@ -46,10 +46,15 @@ export const skinFileUrl = (s: Pick<CustomSkin, 'avatar' | 'outfit' | 'rev'>, fi
   `${API_BASE_URL}/api/skins/files/${s.avatar}/${s.outfit}/${s.rev}/${file}`
 
 let skins: Promise<CustomSkins> | null = null
+/** L'atelier vient d'écrire : la réponse gardée par le navigateur est périmée */
+let edited = false
 
 /** La liste publique, lue une fois (serveur muet : aucun skin, le jeu continue) */
 export function loadCustomSkins() {
-  skins ??= fetch(`${API_BASE_URL}/api/skins`, { credentials: 'include' })
+  skins ??= fetch(`${API_BASE_URL}/api/skins`, {
+    credentials: 'include',
+    cache: edited ? 'reload' : 'default',
+  })
     .then((r) => (r.ok ? (r.json() as Promise<CustomSkins>) : { skins: [] }))
     .catch(() => ({ skins: [] }))
   return skins
@@ -57,6 +62,7 @@ export function loadCustomSkins() {
 
 /** Après un enregistrement ou un retrait : la liste et les manifestes se relisent */
 export function forgetCustomSkins() {
+  edited = true
   skins = null
 }
 
