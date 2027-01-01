@@ -10,7 +10,7 @@ import { roomRepository } from '../infrastructure/roomRepository.js';
 import { broadcastRoomState, sendError } from './emit.js';
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { buildPool, normalizeCategoryList, playableQuestions, questionKey } from '../domain/bank.js';
-import { loadDeadKeys, recordMediaReport } from '../infrastructure/linkCheckRepository.js';
+import { loadDeadKeys, recordFlag, recordMediaReport } from '../infrastructure/linkCheckRepository.js';
 import { isSongWithArtist } from '../domain/artists.js';
 import { normalizeRules, isSpeedRound, submitGuess, guessStateOf, everyoneDone, CLASSIC_RULES } from '../domain/round.js';
 import { FIELD_KEY_RE, cleanFields, guessKeys } from '../domain/questionFields.js';
@@ -853,6 +853,24 @@ export function setupGameHandlers(socket, io) {
     if (room.mediaErrorReports.has(reportId)) return;
     room.mediaErrorReports.add(reportId);
     await recordMediaReport(key);
+  }));
+
+  // Drapeau de la fin de partie : mauvaise version, mauvais départ, réponse fausse. Un par
+  // joueur et par extrait, seulement parmi ceux qui viennent d'être joués.
+  socket.on('game:flag-extract', withPayload(socket, 'game:flag-extract', async ({ roomCode, questionIndex }) => {
+    if (!isValidRoomCode(roomCode) || !Number.isInteger(questionIndex) || questionIndex < 0) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    const room = roomRepository.get(roomCode);
+    const player = room ? findPlayerBySocketId(room, socket.id) : null;
+    const key = room?.lastRecap?.rounds.find(round => round.index === questionIndex)?.questionId;
+    if (!player || !key) return;
+    room.flaggedExtracts ??= new Set();
+    const flagId = `${key}|${player.id}`;
+    if (room.flaggedExtracts.has(flagId)) return;
+    room.flaggedExtracts.add(flagId);
+    await recordFlag(key);
   }));
 
   // Réaction en direct : la salle voit le personnage du joueur la jouer

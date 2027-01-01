@@ -14,8 +14,8 @@ export function questionKey(question: Pick<Question, 'id' | 'mediaUrl'>): string
 export type { LinkIssue }
 
 /**
- * Les liens à réparer, par clé d'extrait : morts au contrôle de la nuit (hors du tirage) ou
- * signalés en partie (encore jouables). Vide si le serveur ne répond pas : le badge est une
+ * Les extraits à revoir, par clé : lien mort au contrôle de la nuit (hors du tirage), illisible
+ * chez un joueur, ou signalé en fin de partie (encore jouables). Vide si le serveur ne répond pas : le badge est une
  * aide, il ne bloque jamais l'éditeur.
  */
 export async function loadLinkIssues(): Promise<Record<string, LinkIssue>> {
@@ -36,12 +36,18 @@ export function describeLinkIssue(issue: LinkIssue): { label: string; detail: st
         'Vidéo retirée, privée ou dont l’intégration est refusée : l’extrait ne sort plus en partie. Supprime-le et réimporte-le avec un autre lien.',
     }
   }
-  const reports = issue.reports ?? 1
-  return {
-    label: 'Signalé',
-    detail: `Illisible chez un joueur en partie (signalé ${reports} fois). Il reste jouable ; le contrôle de la nuit dira s’il est mort.`,
+  if (issue.status === 'reported') {
+    return {
+      label: 'Illisible',
+      detail: `Chez un joueur en partie (${issue.reports || 1} fois). Il reste jouable ; le contrôle de la nuit dira s’il est mort.`,
+    }
   }
+  const flags = issue.flags ?? 1
+  return { label: 'Signalé', detail: `par ${flags} joueur${flags > 1 ? 's' : ''}` }
 }
+
+/** L'éditeur garde l'extrait tel quel : il n'est plus à revoir */
+export const clearLinkIssue = (key: string): Promise<void> => linksApi.clear(key)
 
 /** Remet un extrait supprimé (il reste 30 jours dans la corbeille du serveur) */
 export async function restoreFromTrash(id: string): Promise<Question> {

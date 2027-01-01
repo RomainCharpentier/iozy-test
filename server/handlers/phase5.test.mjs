@@ -373,4 +373,44 @@ describe('Tirage et signalements en partie (socket)', () => {
     await guest._trigger('game:media-error', { roomCode: ROOM, questionIndex: -1 });
     assert.ok(guest._getEmitted().some(e => e.event === 'error' && e.data.code === 'INVALID_PAYLOAD'));
   });
+
+  test('game:flag-extract : un drapeau par joueur, sur un extrait joué ; corriger ou valider l’efface', async () => {
+    const io = createMockIO();
+    const host = createMockSocket('socket-host');
+    const guest = createMockSocket('socket-p1');
+    const stranger = createMockSocket('socket-inconnu');
+    for (const socket of [host, guest, stranger]) setupGameHandlers(socket, io);
+    const flag = (socket, questionIndex) => socket._trigger('game:flag-extract', { roomCode: ROOM, questionIndex });
+    const checks = () => readJson(process.env.LINK_CHECKS_FILE);
+
+    // Avant la fin de la partie, rien n'est encore joué
+    await flag(guest, 0);
+    roomRepository.get(ROOM).lastRecap = { rounds: [{ index: 0, questionId: 'q1' }, { index: 1, questionId: 'q3' }] };
+    await writeJson(process.env.LINK_CHECKS_FILE, { q3: { status: 'dead', checkedAt: 'x' } });
+    await flag(stranger, 0);
+    await flag(guest, 5);
+    assert.deepStrictEqual(await checks(), { q3: { status: 'dead', checkedAt: 'x' } });
+    await flag(guest, -1);
+    assert.ok(guest._getEmitted().some(e => e.event === 'error' && e.data.code === 'INVALID_PAYLOAD'));
+
+    await flag(guest, 0);
+    await flag(guest, 0);
+    await flag(host, 0);
+    await flag(host, 1);
+    assert.deepStrictEqual(await checks(), { q1: { status: 'ok', flags: 2 }, q3: { status: 'dead', checkedAt: 'x', flags: 1 } });
+
+    // Le contrôle de la nuit ne les efface pas
+    await runLinkChecks({ fetchImpl: async () => ({ status: 200, text: async () => '' }), sleep: async () => {} });
+    assert.strictEqual((await checks()).q1.flags, 2);
+
+    await withApps(async ({ editor }) => {
+      const links = await (await editor('GET', '/api/links')).json();
+      assert.deepStrictEqual(links.map(l => [l.key, l.status, l.flags]).sort(), [['q1', 'ok', 2], ['q3', 'ok', 1]]);
+      // Toujours jouable
+      assert.strictEqual((await (await editor('GET', '/api/bank/summary')).json()).total, 5);
+      assert.strictEqual((await editor('PUT', '/api/questions/q1', { ...Q1, hint: 'Ninja' })).status, 200);
+      assert.strictEqual((await editor('DELETE', '/api/links/q3')).status, 204);
+      assert.deepStrictEqual(await (await editor('GET', '/api/links')).json(), []);
+    });
+  });
 });

@@ -1,6 +1,7 @@
 /**
  * Infrastructure - État des liens des extraits (A-08) :
- * `{ [clé]: { status: 'ok'|'dead'|'reported', checkedAt, reports? } }`,
+ * `{ [clé]: { status: 'ok'|'dead'|'reported', checkedAt, reports?, flags? } }`,
+ * `reports` : lecteurs en panne ; `flags` : drapeaux posés par des joueurs en fin de partie ;
  * clé = id de la question (ou son mediaUrl pour une ancienne). Rien de personnel :
  * le nombre de signalements, pas qui les a faits.
  * Fichier : `LINK_CHECKS_FILE` (tests), sinon `data/link-checks.json`.
@@ -51,7 +52,7 @@ export function applyCheckResults(results, now = Date.now()) {
       } else if (status === 'ok') {
         checks[key] = current?.status === 'reported'
           ? { ...current, checkedAt }
-          : { status: 'ok', checkedAt, ...(current?.reports ? { reports: current.reports } : {}) };
+          : { ...current, status: 'ok', checkedAt };
       }
     }
     await writeJsonFile(getLinkChecksFile(), checks);
@@ -67,9 +68,28 @@ export function recordMediaReport(key, now = Date.now()) {
     const reports = (current?.reports ?? 0) + 1;
     checks[key] = current?.status === 'dead'
       ? { ...current, reports }
-      : { status: 'reported', checkedAt: new Date(now).toISOString(), reports };
+      : { ...current, status: 'reported', checkedAt: new Date(now).toISOString(), reports };
     await writeJsonFile(getLinkChecksFile(), checks);
     return checks[key];
+  });
+}
+
+/** Un joueur trouve l'extrait mauvais (version, départ, réponse) : +1, l'état du lien ne bouge pas. */
+export function recordFlag(key) {
+  return withWriteLock(async () => {
+    const checks = await loadLinkChecks();
+    checks[key] = { status: 'ok', ...checks[key], flags: (checks[key]?.flags ?? 0) + 1 };
+    await writeJsonFile(getLinkChecksFile(), checks);
+  });
+}
+
+/** L'extrait vient d'être corrigé : ses drapeaux tombent, l'état du lien reste. */
+export function clearFlags(key) {
+  return withWriteLock(async () => {
+    const checks = await loadLinkChecks();
+    if (!checks[key]?.flags) return;
+    delete checks[key].flags;
+    await writeJsonFile(getLinkChecksFile(), checks);
   });
 }
 

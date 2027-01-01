@@ -1,6 +1,6 @@
 import styles from '@/pages/GamePage/ui/end/EndOfGame.module.scss'
 import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
-import { Check, Minus, Pause, Play, X } from 'lucide-react'
+import { Check, Flag, Minus, Pause, Play, X } from 'lucide-react'
 import {
   describeFields,
   fastestOf,
@@ -37,6 +37,7 @@ export default function RecapList({
   replayingIndex,
   replayPlayer,
   onReplay,
+  onFlag,
 }: {
   recap: GameRecap
   players: PlayerLike[]
@@ -47,8 +48,10 @@ export default function RecapList({
   /** Le lecteur « Réécouter », déplié sous l'extrait en cours de réécoute */
   replayPlayer?: ReactNode
   onReplay: (round: RecapRound | null) => void
+  onFlag?: (round: RecapRound) => void
 }) {
   const [onlyMissed, setOnlyMissed] = useState(false)
+  const [flagged, setFlagged] = useState<number[]>([])
   const speed = recap.mode === 'speed'
   const missedCount = recap.rounds.filter((r) => !r.found.includes(selfId)).length
   const rounds = onlyMissed ? recap.rounds.filter((r) => !r.found.includes(selfId)) : recap.rounds
@@ -95,6 +98,7 @@ export default function RecapList({
               <th scope="col">Réponse</th>
               <th scope="col">Qui a trouvé</th>
               {played && <th scope="col">Toi</th>}
+              {onFlag && <th scope="col">Signaler</th>}
               <th scope="col">Réécouter</th>
             </tr>
           </thead>
@@ -190,6 +194,28 @@ export default function RecapList({
                         </span>
                       </td>
                     )}
+                    {onFlag && (
+                      <td className={`${styles.actionCell} ${styles.flagCell}`}>
+                        <button
+                          type="button"
+                          className={styles.replayButton}
+                          aria-pressed={flagged.includes(round.index)}
+                          aria-label={`Signaler ${round.answer}`}
+                          title={flagged.includes(round.index) ? 'Signalé' : 'Signaler'}
+                          onClick={() => {
+                            if (flagged.includes(round.index)) return
+                            setFlagged([...flagged, round.index])
+                            onFlag(round)
+                          }}
+                        >
+                          <Flag
+                            size={17}
+                            fill={flagged.includes(round.index) ? 'currentColor' : 'none'}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </td>
+                    )}
                     <td className={styles.actionCell}>
                       <button
                         type="button"
@@ -208,7 +234,7 @@ export default function RecapList({
                   </tr>
                   {playing && replayPlayer && (
                     <tr className={styles.replayRow}>
-                      <td colSpan={5 + Number(played)}>{replayPlayer}</td>
+                      <td colSpan={5 + Number(played) + Number(!!onFlag)}>{replayPlayer}</td>
                     </tr>
                   )}
                 </Fragment>

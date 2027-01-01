@@ -14,6 +14,12 @@ vi.mock('@/utils/sounds', () => ({
   },
 }))
 
+const { emit } = vi.hoisted(() => ({ emit: vi.fn() }))
+vi.mock('@/utils/socket', async (original) => ({
+  ...(await original<typeof import('@/utils/socket')>()),
+  getSocket: () => ({ emit }),
+}))
+
 const players: Player[] = [
   { id: 'lea', name: 'Léa', score: 117, isHost: true, connected: true },
   { id: 'me', name: 'Romain', score: 0, isHost: false, connected: true },
@@ -53,7 +59,7 @@ const recap: GameRecap = {
   ],
 }
 
-function renderEnd({ selfId = 'me', isHost = false, games = 1 } = {}) {
+function renderEnd({ selfId = 'me', isHost = false, games = 1, roomCode = 'ABC234' } = {}) {
   const end: EndOfGameData = {
     recap,
     evening: {
@@ -67,6 +73,7 @@ function renderEnd({ selfId = 'me', isHost = false, games = 1 } = {}) {
   render(
     <EndOfGame
       end={end}
+      roomCode={roomCode}
       players={players}
       totalQuestions={2}
       showTotal={false}
@@ -122,6 +129,18 @@ describe('Écran de fin (phase 3)', () => {
       within(screen.getAllByTestId('recap-row')[0]).getByRole('button', { name: /Arrêter/ })
     )
     expect(screen.queryByTestId('replay')).toBeNull()
+  })
+
+  it('le drapeau signale cet extrait, une seule fois', () => {
+    renderEnd()
+    const flag = screen.getByRole('button', { name: 'Signaler Naruto' })
+    expect(flag.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(flag)
+    fireEvent.click(flag)
+    expect(flag.getAttribute('aria-pressed')).toBe('true')
+    expect(emit.mock.calls).toEqual([
+      ['game:flag-extract', { roomCode: 'ABC234', questionIndex: 1 }],
+    ])
   })
 
   it('un raté montre la réponse écrite, sans rien à contester', () => {

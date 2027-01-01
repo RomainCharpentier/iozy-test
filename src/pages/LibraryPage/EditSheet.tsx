@@ -5,7 +5,7 @@ import styles from '@/pages/LibraryPage/EditSheet.module.scss'
 import { useEffect, useMemo, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { toast } from 'sonner'
-import { ArrowLeft, ArrowRight, Scissors, Trash2, Unlink, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Flag, Scissors, Trash2, Unlink, X } from 'lucide-react'
 import type { CategoryInfo, Question } from '@/types'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
 import ExtractForm from '@/components/editor/ExtractForm'
@@ -32,6 +32,7 @@ import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { getYouTubeInfo, getYouTubeMetadata, isYouTubeUrl, looksStill } from '@/utils/youtube'
 import { QuestionService } from '@/services/questionService'
 import {
+  clearLinkIssue,
   describeLinkIssue,
   questionKey,
   restoreFromTrash,
@@ -58,6 +59,8 @@ interface EditSheetProps {
   /** L'extrait d'après, dans une liste à traiter */
   onNext?: () => void
   onSaved: (saved: Question, swapped: boolean) => void
+  /** « C'est bon » : l'extrait reste tel quel, plus rien à revoir */
+  onCleared: () => void
   onRemoved: (question: Question) => void
   onRestored: (question: Question) => void
   /** L'œuvre d'où l'on vient : la flèche y revient */
@@ -77,6 +80,7 @@ export default function EditSheet({
   auto,
   onNext,
   onSaved,
+  onCleared,
   onRemoved,
   onRestored,
   back,
@@ -180,6 +184,16 @@ export default function EditSheet({
           },
         },
       })
+    } catch (error) {
+      toast.error(errorText(error))
+    }
+  }
+
+  const clearIssue = async () => {
+    try {
+      await clearLinkIssue(key)
+      onCleared()
+      ;(onNext ?? onDone)()
     } catch (error) {
       toast.error(errorText(error))
     }
@@ -306,10 +320,25 @@ export default function EditSheet({
 
               {issue && (
                 <p className={styles.youtubeErrorMessage}>
-                  <Unlink size={18} aria-hidden="true" />
+                  {issue.status === 'ok' ? (
+                    <Flag size={18} aria-hidden="true" />
+                  ) : (
+                    <Unlink size={18} aria-hidden="true" />
+                  )}
                   <span>
                     <b>{describeLinkIssue(issue).label}</b> {describeLinkIssue(issue).detail}
                   </span>
+                  {/* Un lien mort ne redevient pas bon : il se change */}
+                  {issue.status !== 'dead' && (
+                    <button
+                      type="button"
+                      className={`${ds.btn} ${ds.btnSecondary}`}
+                      onClick={() => guard(() => void clearIssue())}
+                    >
+                      <Check size={18} aria-hidden="true" />
+                      C’est bon
+                    </button>
+                  )}
                 </p>
               )}
 

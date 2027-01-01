@@ -25,14 +25,14 @@ function indexQuestions(questionsData) {
 
 /** @param fetchImpl le fetch de la vérification (injectable en test : jamais YouTube) */
 export function createLinkHandlers({ fetchImpl = globalThis.fetch } = {}) {
-  /** GET /api/links - les extraits morts ou signalés qui existent encore */
+  /** GET /api/links - les extraits morts, illisibles ou signalés qui existent encore */
   async function list(req, res) {
     try {
       const [checks, data] = await Promise.all([loadLinkChecks(), loadQuestions()]);
       const index = indexQuestions(data);
       const items = [];
       for (const [key, entry] of Object.entries(checks)) {
-        if (entry?.status !== 'dead' && entry?.status !== 'reported') continue;
+        if (entry?.status !== 'dead' && entry?.status !== 'reported' && !entry?.flags) continue;
         const found = index.get(key);
         if (!found) continue;
         const { question } = found;
@@ -41,6 +41,7 @@ export function createLinkHandlers({ fetchImpl = globalThis.fetch } = {}) {
           status: entry.status,
           checkedAt: entry.checkedAt ?? null,
           reports: entry.reports ?? 0,
+          flags: entry.flags ?? 0,
           question: { id: question.id ?? null, answer: question.answer, mediaUrl: question.mediaUrl, category: [...found.categories] }
         });
       }

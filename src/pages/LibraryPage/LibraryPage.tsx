@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import {
   CircleDashed,
   CloudOff,
+  Flag,
   Folder,
   Inbox,
   Library,
@@ -55,7 +56,7 @@ import { QuestionService } from '@/services/questionService'
 import { DEFAULT_CATEGORIES, type CategoryInfo, type Question } from '@/types'
 import { getYouTubeThumbnailUrl } from '@/utils/youtube'
 
-type Todo = 'incomplete' | 'broken'
+type Todo = 'incomplete' | 'flagged' | 'broken'
 
 // Gardée le temps d'aller importer ou jouer, et de revenir
 const FIRST_VIEW = { query: '', universe: null as string | null, todo: null as Todo | null }
@@ -148,7 +149,11 @@ export default function LibraryPage() {
   const todos = useMemo(
     () => ({
       incomplete: extracts.filter((q) => isIncomplete(q, infos)),
-      broken: extracts.filter((q) => issues[questionKey(q)]),
+      // Le plus signalé d'abord
+      flagged: extracts
+        .filter((q) => issues[questionKey(q)]?.flags)
+        .sort((a, b) => issues[questionKey(b)].flags! - issues[questionKey(a)].flags!),
+      broken: extracts.filter((q) => (issues[questionKey(q)]?.status ?? 'ok') !== 'ok'),
     }),
     [extracts, infos, issues]
   )
@@ -357,10 +362,15 @@ export default function LibraryPage() {
           onSaved={(saved, swapped) => {
             const key = questionKey(question)
             setBank((all) => all && all.map((q) => (questionKey(q) === key ? saved : q)))
-            // Le serveur oublie aussi l'état de l'ancien lien
-            if (swapped) setIssues(({ [key]: _repaired, ...others }) => others)
+            // Comme le serveur : une autre vidéo efface tout, une correction les drapeaux
+            setIssues(({ [key]: issue, ...others }) =>
+              swapped || !issue || issue.status === 'ok'
+                ? others
+                : { ...others, [key]: { ...issue, flags: 0 } }
+            )
             refresh()
           }}
+          onCleared={() => setIssues(({ [questionKey(question)]: _kept, ...others }) => others)}
           onRemoved={(removed) => {
             setBank((all) => all && all.filter((q) => q !== removed))
             finishEdit()
@@ -381,6 +391,7 @@ export default function LibraryPage() {
 
 const TODOS: { id: Todo; label: string; Icon: typeof Unlink }[] = [
   { id: 'incomplete', label: 'À compléter', Icon: CircleDashed },
+  { id: 'flagged', label: 'Signalés', Icon: Flag },
   { id: 'broken', label: 'Liens à réparer', Icon: Unlink },
 ]
 
@@ -399,7 +410,7 @@ const Extracts = memo(function Extracts({
       {list.map((q) => {
         const key = questionKey(q)
         const issue = issues[key] && describeLinkIssue(issues[key]).label
-        const Icon = issue ? Unlink : Pencil
+        const Icon = !issue ? Pencil : issues[key].status === 'ok' ? Flag : Unlink
         return (
           <li key={key}>
             <button type="button" className={styles.work} onClick={() => onOpen(key)}>

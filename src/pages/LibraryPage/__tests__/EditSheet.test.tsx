@@ -15,7 +15,8 @@ vi.mock('@/services/categoryService', () => ({
   ]),
 }))
 
-const { getAllQuestions, works, issues } = vi.hoisted(() => ({
+const { getAllQuestions, works, issues, clearLinkIssue } = vi.hoisted(() => ({
+  clearLinkIssue: vi.fn(),
   getAllQuestions: vi.fn(),
   works: vi.fn(),
   issues: vi.fn(),
@@ -33,6 +34,7 @@ vi.mock('@/api/library', () => ({ libraryApi: { works, pending: async () => [] }
 vi.mock('@/services/extractService', async (original) => ({
   ...(await original<typeof import('@/services/extractService')>()),
   loadLinkIssues: issues,
+  clearLinkIssue,
   restoreFromTrash: vi.fn(),
 }))
 let canEdit = true
@@ -251,6 +253,28 @@ describe('Les extraits à traiter', () => {
     expect(extracts().map((card) => card.textContent)).toEqual([
       expect.stringContaining('Lien mort'),
     ])
+  })
+
+  it('« Signalés » : le plus signalé d’abord ; « C’est bon » passe au suivant, corriger suffit aussi', async () => {
+    clearLinkIssue.mockResolvedValue(undefined)
+    const flagged = (key: string, flags: number) => ({ key, status: 'ok', flags }) as LinkIssue
+    issues.mockResolvedValue({ a1: flagged('a1', 1), a2: flagged('a2', 3) })
+    await renderLibrary([done('a1'), done('a2'), done('a3')])
+    expect(screen.queryByRole('button', { name: /Liens à réparer/ })).toBeNull()
+    click(/Signalés 2/)
+    expect(extracts().map((card) => card.textContent)).toEqual([
+      expect.stringContaining('Réponse a2'),
+      expect.stringContaining('Réponse a1'),
+    ])
+    fireEvent.click(extracts()[0])
+    expect(screen.getByTestId('edit').textContent).toContain('Signalé par 3 joueurs')
+    click('C’est bon')
+    await waitFor(() => expect(answer().value).toBe('Réponse a1'))
+    expect(clearLinkIssue.mock.calls).toEqual([['a2']])
+    fireEvent.change(answer(), { target: { value: 'Naruto' } })
+    click('Enregistrer')
+    await waitFor(() => expect(screen.queryByTestId('edit')).toBeNull())
+    expect(screen.getByRole('button', { name: /Signalés 0/ })).toBeTruthy()
   })
 
   it('« Enregistrer et suivant » passe à celui d’après, puis ferme au dernier', async () => {
