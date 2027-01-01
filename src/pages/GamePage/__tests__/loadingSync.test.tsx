@@ -328,6 +328,20 @@ describe('Minuteurs annulés quand la partie s’arrête', () => {
 })
 
 describe('Le chrono suit le serveur, pas le lecteur', () => {
+  it('au « go », le temps entier s’affiche en attendant le son, jamais 0', () => {
+    startLoading()
+    mediaReady()
+    server('game:go', { durationMs: DURATION_MS })
+    expect(screen.getByTestId('round-timer').textContent).toBe('0:20')
+    server('room:state', {
+      phase: 'playing',
+      players,
+      questions: publicQuestions,
+      game: { questionIndex: 0, step: 'playing', durationMs: DURATION_MS },
+    })
+    expect(screen.getByTestId('round-timer').textContent).toBe('0:20')
+  })
+
   const shown = (view: ReturnType<typeof render>) =>
     view.container.textContent?.match(/0:\d\d/)?.[0]
   // Le serveur prévient une seconde avant le départ

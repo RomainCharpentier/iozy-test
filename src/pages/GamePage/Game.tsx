@@ -772,7 +772,9 @@ export default function Game({
           setIsRevealPhase(false)
           // Sera mis à jour dans handleMediaStart ; déjà lancé, il garde sa valeur (en pause,
           // aucun tick ne la rendrait)
-          if (phaseStartTimeRef.current === null) setTimeRemaining(0)
+          if (phaseStartTimeRef.current === null) {
+            setTimeRemaining((gameDurationMsRef.current ?? 0) / 1000)
+          }
         } else {
           setWaitingForGo(true)
         }
@@ -909,7 +911,8 @@ export default function Game({
       // Réinitialiser les états - le timer sera démarré dans handleMediaStart
       setIsRevealPhase(false)
       mediaStartTimeRef.current = null
-      setTimeRemaining(0)
+      // Le temps entier en attendant le son : 0 se lisait « c'est fini »
+      setTimeRemaining(durationMs / 1000)
 
       // Fallback : si handleMediaStart n'est pas appelé dans les 3 secondes, démarrer le timer quand même.
       // Une fois le média lancé, le garde ci-dessous le rend inopérant ; il est aussi annulé
