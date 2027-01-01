@@ -19,7 +19,7 @@ import {
 } from '@/components/editor/extractDraft'
 import { isSongTheme } from '@/lib/game/modes'
 import { themeNameOf } from '@/lib/game/subThemes'
-import { artistNames } from '@/lib/questionFields'
+import { artistNames, songTypeOf } from '@/lib/questionFields'
 import { extractGain } from '@/hooks/useMediaVolume'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 import { canMeasureLoudness, measureLoudness } from '@/lib/media/measureLoudness'
@@ -277,7 +277,11 @@ export default function ExtractForm({
             onChange={(e) => onChange({ hint: e.target.value })}
           />
         </div>
-        <QuestionFieldsEditor {...fields} defs={defsOf((key) => partOf(key) === 'details')} />
+        <QuestionFieldsEditor
+          {...fields}
+          defs={defsOf((key) => partOf(key) === 'details')}
+          songType={songTypeOf(draft.categories)}
+        />
         {styleOptions.length > 0 && (
           <Chips
             label="Style"
@@ -339,7 +343,7 @@ export default function ExtractForm({
           onChange={(e) => onChange({ answer: e.target.value })}
         />
       </div>
-      <QuestionFieldsEditor {...fields} typed={false} defs={names} />
+      <QuestionFieldsEditor {...fields} defs={names} />
       <div className={styles.themeRow}>
         <div className={styles.field} data-key="theme" data-mark={marks.theme}>
           <label htmlFor={`${id}-theme`} className={styles.label}>
@@ -371,7 +375,7 @@ export default function ExtractForm({
             </select>
           </div>
         </div>
-        <QuestionFieldsEditor {...fields} typed={false} defs={year} />
+        <QuestionFieldsEditor {...fields} defs={year} />
       </div>
     </div>
   )

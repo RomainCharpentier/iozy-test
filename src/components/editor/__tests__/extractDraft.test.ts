@@ -20,6 +20,7 @@ const INFOS: CategoryInfo[] = [
   'disney',
   'films-animes',
   'animes-openings',
+  'animes-endings',
 ].map((id) => ({
   id,
   name: id,
@@ -36,6 +37,15 @@ const q = (patch: Partial<Question>): Question => ({
 })
 
 describe('extractDraft', () => {
+  it('le thème donne le type de morceau', () => {
+    const opening = q({ category: 'animes-openings', fields: { type: 'Opening', number: '2' } })
+    const moved = (category: string) =>
+      questionOf({ ...draftOf(opening), categories: [category] }, INFOS, opening).fields
+    expect(moved('animes-openings')).toEqual({ type: 'Opening', number: '2' })
+    expect(moved('animes-endings')).toEqual({ type: 'Ending', number: '2' })
+    expect(moved('chansons')).toBeUndefined()
+  })
+
   it('à compléter : indice, année ou époque, artiste et morceau selon le thème', () => {
     const gaps = (patch: Partial<Question>) => gapsOf(q(patch), INFOS)
     const year = { year: '1994' }

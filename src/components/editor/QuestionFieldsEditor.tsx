@@ -3,14 +3,7 @@ import styles from '@/components/editor/QuestionFieldsEditor.module.scss'
 import { useId } from 'react'
 import ArtistInput from '@/components/editor/ArtistInput'
 import FieldInput, { type KnownFieldValues } from '@/components/editor/FieldInput'
-import {
-  FIELD_DEFS,
-  NUMBER_KEY,
-  SONG_TYPES,
-  TYPE_KEY,
-  type FieldDef,
-  type FieldKind,
-} from '@/lib/questionFields'
+import { FIELD_DEFS, NUMBER_KEY, type FieldDef, type FieldKind } from '@/lib/questionFields'
 
 interface QuestionFieldsEditorProps {
   kind: FieldKind
@@ -20,11 +13,11 @@ interface QuestionFieldsEditorProps {
   onChange: (fields: Record<string, string>) => void
   known?: KnownFieldValues
   marks?: Record<string, string>
-  /** Le type et le numéro du morceau, qu'un anime seul a */
-  typed?: boolean
+  /** « Opening » : le morceau a un numéro */
+  songType?: string
 }
 
-/** Les champs d'une question selon son genre, puis le type de morceau (animés). */
+/** Les champs d'une question selon son genre, puis le numéro du morceau (animés). */
 export default function QuestionFieldsEditor({
   kind,
   defs = FIELD_DEFS[kind],
@@ -32,10 +25,10 @@ export default function QuestionFieldsEditor({
   onChange,
   known = {},
   marks = {},
-  typed = kind === 'anime',
+  songType,
 }: QuestionFieldsEditorProps) {
   const id = useId()
-  if (defs.length === 0) return null
+  if (defs.length === 0 && !songType) return null
 
   return (
     <div className={styles.root} data-testid="question-fields">
@@ -65,43 +58,23 @@ export default function QuestionFieldsEditor({
         )
       })}
 
-      {typed && (
-        <div
-          className={`${editor.field} ${styles.type}`}
-          role="group"
-          aria-labelledby={`${id}-type`}
-        >
-          <span id={`${id}-type`} className={editor.label}>
-            Type de morceau
-          </span>
-          <div className={editor.chips}>
-            {SONG_TYPES.map((type) => {
-              const active = fields[TYPE_KEY] === type
-              return (
-                <button
-                  key={type}
-                  type="button"
-                  className={editor.chip}
-                  aria-pressed={active}
-                  onClick={() => onChange({ ...fields, [TYPE_KEY]: active ? '' : type })}
-                >
-                  {type}
-                </button>
-              )
-            })}
-            <input
-              type="text"
-              inputMode="numeric"
-              className={`${editor.input} ${styles.number}`}
-              value={fields[NUMBER_KEY] ?? ''}
-              maxLength={3}
-              aria-label="Numéro"
-              placeholder="N°"
-              onChange={(e) =>
-                onChange({ ...fields, [NUMBER_KEY]: e.target.value.replace(/\D/g, '') })
-              }
-            />
-          </div>
+      {songType && (
+        <div className={`${editor.field} ${styles.number}`}>
+          <label htmlFor={`${id}-number`} className={editor.label}>
+            {songType} n°
+          </label>
+          <input
+            id={`${id}-number`}
+            type="text"
+            inputMode="numeric"
+            className={editor.input}
+            value={fields[NUMBER_KEY] ?? ''}
+            maxLength={3}
+            autoComplete="off"
+            onChange={(e) =>
+              onChange({ ...fields, [NUMBER_KEY]: e.target.value.replace(/\D/g, '') })
+            }
+          />
         </div>
       )}
     </div>

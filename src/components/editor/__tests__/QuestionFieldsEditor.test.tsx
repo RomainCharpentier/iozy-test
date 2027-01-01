@@ -18,12 +18,10 @@ describe('QuestionFieldsEditor', () => {
     expect(onChange).toHaveBeenCalledWith({ year: '2017', artist: 'Luis Fonsi' })
   })
 
-  it('choisit le type de morceau d’un anime et son numéro', () => {
+  it('numérote le morceau d’un anime, sans redemander son type', () => {
     const onChange = vi.fn()
-    render(<QuestionFieldsEditor kind="anime" fields={{}} onChange={onChange} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Opening' }))
-    expect(onChange).toHaveBeenCalledWith({ type: 'Opening' })
-    fireEvent.change(screen.getByLabelText('Numéro'), { target: { value: '2a' } })
+    render(<QuestionFieldsEditor kind="anime" songType="Opening" fields={{}} onChange={onChange} />)
+    fireEvent.change(screen.getByLabelText('Opening n°'), { target: { value: '2a' } })
     expect(onChange).toHaveBeenLastCalledWith({ number: '2' })
   })
 

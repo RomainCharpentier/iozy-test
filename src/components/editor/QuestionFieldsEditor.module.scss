@@ -20,23 +20,12 @@
   }
 }
 
-.type {
-  flex: 1 1 auto;
-
-  > div {
-    min-height: 3.1rem;
-  }
+.number {
+  flex: 0 0 7rem;
 }
 
 .control {
   position: relative;
-}
-
-html .number {
-  width: 4rem;
-  min-height: 2.4rem;
-  padding: 0 0.5rem;
-  text-align: center;
 }
 
 .list {

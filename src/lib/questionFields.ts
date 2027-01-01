@@ -18,8 +18,14 @@ export interface FieldDef {
   revealing?: boolean
 }
 
-/** Type de morceau d'un anime : montré dès la devinette, jamais à deviner */
-export const SONG_TYPES = ['Opening', 'Ending', 'OST', 'Autre'] as const
+/** Type de morceau d'un anime, donné par son thème : montré dès la devinette, jamais à deviner */
+const SONG_TYPES: Record<string, string> = {
+  'animes-openings': 'Opening',
+  'animes-endings': 'Ending',
+  animes: 'OST',
+}
+export const songTypeOf = (categories: string[]): string | undefined =>
+  categories.map((id) => SONG_TYPES[id]).find(Boolean)
 export const TYPE_KEY = 'type'
 export const NUMBER_KEY = 'number'
 /** Doit rester aligné sur PUBLIC_FIELD_KEYS (server/domain/questionFields.js) */

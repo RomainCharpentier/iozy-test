@@ -10,6 +10,8 @@ import {
   cleanFields,
   composeHint,
   fieldKindFor,
+  songTypeOf,
+  TYPE_KEY,
   type FieldDef,
   type FieldKind,
 } from '@/lib/questionFields'
@@ -265,7 +267,12 @@ export function questionOf(
   } = base
   const kind = kindOf(draft.categories, infos)
   const defs = fieldDefsFor(draft.categories, kind)
-  const fields = cleanFields(draft.fields, [...defs.map((def) => def.key), ...PUBLIC_FIELD_KEYS])
+  // Le thème donne le type de morceau ; hors des animes, ni type ni numéro
+  const type = songTypeOf(draft.categories)
+  const fields = cleanFields(type ? { ...draft.fields, [TYPE_KEY]: type } : draft.fields, [
+    ...defs.map((def) => def.key),
+    ...(type || kind === 'anime' ? PUBLIC_FIELD_KEYS : []),
+  ])
   // L'année donne l'époque ; sans elle, celle qui est cochée reste
   const epoch = epochOfYear(fields.year)
   const tags = epoch ? [epoch, ...stylesOf(draft.tags)] : draft.tags
