@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
-import ExtractPreview from '@/components/editor/ExtractPreview'
 import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
-import { emptyDraft } from '@/components/editor/extractDraft'
 import ReplayPlayer from '@/pages/GamePage/ui/end/ReplayPlayer'
+import { SoundVideo, useSoundPlayer } from '@/pages/LibraryPage/player'
+import { rowOfSound } from '@/lib/bank/rows'
 import type { RecapRound } from '@/lib/game/recap'
 
 vi.mock('@/utils/sounds', () => ({
@@ -41,8 +41,14 @@ function expectNoCaptions() {
 }
 
 describe('sous-titres YouTube coupés hors de la partie', () => {
-  it("dans l'aperçu de la fiche", () => {
-    render(<ExtractPreview videoId={VIDEO} draft={emptyDraft()} />)
+  it('dans la Bibliothèque', () => {
+    const row = rowOfSound({ video: VIDEO, start: 0, title: 'X', categories: [] })
+    const Listening = () => {
+      const player = useSoundPlayer(false)
+      if (player.now) return <SoundVideo player={player} sheet={false} />
+      return <button onClick={() => player.play([row])}>Écouter</button>
+    }
+    render(<Listening />)
     fireEvent.click(screen.getByRole('button'))
     expectNoCaptions()
   })

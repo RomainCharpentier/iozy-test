@@ -6,5 +6,3 @@ export const categorySchema = z.object({
   icon: z.string().optional(),
   tone: z.string().optional(),
 })
-
-export type CategoryFormData = z.infer<typeof categorySchema>

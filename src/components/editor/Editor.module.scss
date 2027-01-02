@@ -396,49 +396,6 @@ html .switch {
   }
 }
 
-/* ---- Vignette ---- */
-.preview {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 1.1rem;
-  background: var(--iozy-bg);
-  cursor: pointer;
-
-  img,
-  iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    object-fit: cover;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--iozy-accent);
-    outline-offset: 2px;
-  }
-}
-
-.previewPlay {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 3.6rem;
-  height: 3.6rem;
-  padding-left: 0.2rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--iozy-bg) 85%, transparent);
-  color: var(--iozy-text);
-}
-
 @media (max-width: 767px) {
   .panel {
     padding: 1.1rem;
