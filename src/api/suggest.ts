@@ -4,12 +4,14 @@ import { apiRequest } from '@/api/client'
 export interface AnswerSuggestion {
   answer: string
   hint?: string
-  /** Champs trouvés avec la réponse (artiste, studio, année…) */
+  /** Champs trouvés avec la réponse (artiste, année, numéro…) */
   fields?: Record<string, string>
   /** Autres réponses à accepter (IA) */
   aliases?: string[]
   /** Le thème (IA), quand la demande n'en donnait pas */
   category?: string
+  /** Un style de la banque (IA) : « Rock » */
+  style?: string
   source: string
 }
 

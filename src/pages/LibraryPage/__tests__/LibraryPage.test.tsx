@@ -158,7 +158,7 @@ describe('Bibliothèque', () => {
     const search = screen.getByLabelText('Chercher un son')
     for (const [query, found] of [
       ['deja', ['Déjà vu']],
-      ['BEYONCE', ['Déjà vu', 'Halo']],
+      ['BEYONCE', ['Beyoncé', 'Déjà vu', 'Halo']],
       ['wind', ['Naruto']],
     ] as const) {
       fireEvent.change(search, { target: { value: query } })
@@ -180,6 +180,29 @@ describe('Bibliothèque', () => {
     fireEvent.click(rail().getByRole('button', { name: /^Tout/ }))
     click('Années 2010, 1 son')
     expect(names()).toEqual(['Skyfall'])
+  })
+
+  it('« Proposer » part du thème du filtre, ou du plus présent de l’univers', async () => {
+    const ending = { ...opening, categories: ['animes-endings'], type: 'Ending' }
+    const endings = ['1', '2', '3'].map((number) => ({ ...ending, video: `end${number}`, number }))
+    mockServer({
+      'GET /library': () => reply(200, [...SOUNDS, ...endings]),
+      'GET /categories': () =>
+        reply(200, [...CATEGORIES, { id: 'animes-endings', name: 'Animes endings' }]),
+    })
+    await open()
+    await waitFor(() => expect(names()).toHaveLength(3))
+    for (const [filter, theme] of [
+      [/^Animes\s*5$/, 'animes-endings'],
+      [/^Animes openings/, 'animes-openings'],
+      [/Chansons/, 'chansons'],
+      [/^Tout/, ''],
+    ] as const) {
+      fireEvent.click(rail().getByRole('button', { name: filter }))
+      click('Proposer')
+      expect(screen.getByLabelText<HTMLSelectElement>('Thème').value).toBe(theme)
+      click('Fermer')
+    }
   })
 
   it('une panne du serveur propose de réessayer', async () => {

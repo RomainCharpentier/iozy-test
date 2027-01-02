@@ -6,7 +6,7 @@
  *   categories  les identifiants de catégorie de la question ; vide, l'IA propose le thème
  *   answer      la réponse déjà retenue : l'IA la garde et complète le reste
  *   ai          false pour se passer de l'IA (vrai par défaut si elle est réglée)
- * `suggestions` : [{ answer, hint?, fields?, aliases?, category?, source }], l'IA d'abord (source « IA »), puis
+ * `suggestions` : [{ answer, hint?, fields?, aliases?, category?, style?, source }], l'IA d'abord (source « IA »), puis
  * les référentiels ; `ai` vaut 'used', 'off' (non réglée ou non demandée) ou
  * 'failed' (erreur de l'API : les référentiels restent).
  * GET /api/suggest/status → { ai: boolean } (l'éditeur l'affiche).
@@ -46,6 +46,13 @@ function pickExamples(questionsData, categoryIds) {
     }
   }
   return examples;
+}
+
+/** Les styles déjà donnés aux extraits de ces thèmes (« Rock »), ou de tous ; les époques viennent de l'année */
+function stylesOf(questionsData, categoryIds) {
+  const ids = categoryIds.length > 0 ? categoryIds : Object.keys(questionsData ?? {});
+  const tags = ids.flatMap((id) => (questionsData?.[id] ?? []).flatMap((q) => q?.tags ?? []));
+  return [...new Set(tags)].filter((tag) => !/^(Années|Avant) \d/.test(tag));
 }
 
 export function createSuggestHandlers({
@@ -133,8 +140,11 @@ export function createSuggestHandlers({
     if (useAi) {
       try {
         let examples = [];
+        let styles = [];
         try {
-          examples = pickExamples(await loadQuestionsImpl(), categories);
+          const bank = await loadQuestionsImpl();
+          examples = pickExamples(bank, categories);
+          styles = stylesOf(bank, categories);
         } catch {
           // Pas d'exemples : l'IA nomme quand même
         }
@@ -145,11 +155,13 @@ export function createSuggestHandlers({
           themes: aiAlone ? all.map(({ id, name }) => ({ id, name })) : [],
           candidates,
           examples,
+          styles,
         });
         if (found) {
           // Un thème inventé, ou donné alors qu'il est déjà choisi, ne compte pas
           const category = aiAlone && all.some((c) => c.id === found.category) ? found.category : undefined;
-          fromAi.push({ ...found, category, source: 'IA' });
+          const style = styles.includes(found.style) ? found.style : undefined;
+          fromAi.push({ ...found, category, style, source: 'IA' });
         }
         aiStatus = 'used';
       } catch (error) {

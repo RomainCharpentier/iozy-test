@@ -84,33 +84,22 @@ describe('AnswerSuggestions', () => {
     expect(await screen.findByText(/ne répondent pas/)).toBeTruthy()
   })
 
-  it('en automatique, cherche une fois dès qu’il y a un thème', async () => {
-    suggest.mockResolvedValue(found(titans))
-    const { rerender } = render(ui({ auto: true, categories: [] }))
-    expect(suggest).not.toHaveBeenCalled()
-    rerender(ui({ auto: true }))
-    await vi.waitFor(() => expect(onFill).toHaveBeenCalledWith(titans))
-    expect(suggest).toHaveBeenCalledTimes(1)
-  })
-
-  it('avec l’IA, cherche sans thème, et un thème coché ensuite ne la relance pas', async () => {
+  it('avec l’IA, un thème coché ne jette ni la recherche en route ni sa réponse', async () => {
     hasAi.mockResolvedValue(true)
     let answer: (value: unknown) => void = () => {}
     suggest.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)))
-    const { rerender } = render(ui({ auto: true, categories: [] }))
-    await vi.waitFor(() => expect(suggest).toHaveBeenCalledTimes(1))
-    // Pendant la recherche, puis après
-    rerender(ui({ auto: true, categories: ['chansons'] }))
+    const { rerender } = render(ui({ categories: [] }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remplir avec l’IA' }))
+    rerender(ui({ categories: ['chansons'] }))
     answer(found({ ...titans, category: 'animes' }))
     await vi.waitFor(() => expect(onFill).toHaveBeenCalledTimes(1))
-    rerender(ui({ auto: true, categories: ['animes'] }))
+    rerender(ui({ categories: ['animes'] }))
     expect(await screen.findByRole('button', { name: /L'Attaque des Titans/ })).toBeTruthy()
-    expect(suggest).toHaveBeenCalledTimes(1)
 
-    // Une autre vidéo, elle, se cherche
-    suggest.mockResolvedValue(found(attack))
-    rerender(ui({ auto: true, categories: ['animes'], title: 'autre vidéo' }))
-    await vi.waitFor(() => expect(suggest).toHaveBeenCalledTimes(2))
+    // Une autre vidéo efface tout, sans rien chercher
+    rerender(ui({ title: 'autre vidéo' }))
+    expect(screen.queryByRole('button', { name: /L'Attaque des Titans/ })).toBeNull()
+    expect(suggest).toHaveBeenCalledTimes(1)
   })
 
   it('une réponse arrivée après un changement de vidéo est ignorée', async () => {

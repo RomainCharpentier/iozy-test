@@ -17,6 +17,7 @@ import {
   ArrowUp,
   Check,
   ChevronRight,
+  ClockAlert,
   Flag,
   Pencil,
   Play,
@@ -29,6 +30,7 @@ import {
   artistsLabel,
   isSong,
   pieceOf,
+  tooLong,
   type Block,
   type ListId,
   type Row,
@@ -41,6 +43,7 @@ import { issueLabel } from '@/pages/LibraryPage/SoundSheet'
 import { twinsLabel } from '@/pages/LibraryPage/Twins'
 import { sons } from '@/pages/LibraryPage/useLibrary'
 import type { CategoryInfo } from '@/types'
+import { formatTimecode } from '@/utils/timecode'
 import { getYouTubeThumbnailUrl } from '@/utils/youtube'
 
 export const GAP_LABEL: Record<Gap, string> = {
@@ -68,6 +71,8 @@ export interface RowActions {
   dragEnd: () => void
   accept: (row: Row) => void
   refuse: (row: Row) => void
+  /** À vérifier, et c'est bon */
+  validate: (row: Row) => void
 }
 
 interface Layout {
@@ -327,6 +332,15 @@ const Bars = () => (
   </span>
 )
 
+/** Un générique trop long : sa durée, ou combien dans le groupe */
+const LongMark = ({ children }: { children: ReactNode }) => (
+  <span className={styles.long} title="Erreur possible : trop long pour un générique">
+    <ClockAlert size={14} aria-hidden="true" />
+    <span className="iozy-sr-only">Erreur possible, </span>
+    {children}
+  </span>
+)
+
 const SoundRow = memo(function SoundRow({
   row,
   inside,
@@ -370,6 +384,8 @@ const SoundRow = memo(function SoundRow({
     ? [detail, second, row.by, !detail && !artists && row.year].filter(Boolean).join(' · ')
     : detail || (row.title ? '' : row.videoTitle)
 
+  const long = canEdit ? tooLong(row) : undefined
+
   const gapCell = (gap: Gap) => (
     <button
       type="button"
@@ -407,7 +423,12 @@ const SoundRow = memo(function SoundRow({
         ) : row.unsure ? (
           <small data-new>À confirmer</small>
         ) : (
-          note && <small>{note}</small>
+          (note || long) && (
+            <small>
+              {long && <LongMark>{formatTimecode(long)}</LongMark>}
+              {note}
+            </small>
+          )
         )}
       </span>
       {!phone && (
@@ -463,6 +484,17 @@ const SoundRow = memo(function SoundRow({
         >
           <X size={18} aria-hidden="true" />
         </button>
+      ) : list === 'review' && row.issue?.status !== 'dead' ? (
+        <span className={styles.verdict}>
+          <button
+            type="button"
+            onClick={() => actions.validate(row)}
+            aria-label={`${label} : c’est bon`}
+            title="C’est bon"
+          >
+            <Check size={18} strokeWidth={2.5} aria-hidden="true" />
+          </button>
+        </span>
       ) : list ? (
         <span />
       ) : (
@@ -510,6 +542,7 @@ const GroupRow = memo(function GroupRow({
     .map((row) => row.year)
     .filter(Boolean)
     .sort()
+  const long = layout.canEdit ? rows.filter(tooLong).length : 0
   const songs = byArtist && !open ? [...new Set(rows.map((row) => row.title))].join(', ') : ''
   return (
     <li
@@ -533,7 +566,10 @@ const GroupRow = memo(function GroupRow({
       />
       <span className={styles.name}>
         <b>{title}</b>
-        <small>{sons(rows.length)}</small>
+        <small>
+          {long > 0 && !open && <LongMark>{long}</LongMark>}
+          {sons(rows.length)}
+        </small>
       </span>
       {!layout.phone && (
         <>

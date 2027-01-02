@@ -9,6 +9,7 @@ import {
   pickSuggestion,
   questionOf,
   rangeLabel,
+  withTheme,
   withVideo,
   withVideoYear,
 } from '@/components/editor/extractDraft'
@@ -43,11 +44,28 @@ describe('extractDraft', () => {
       questionOf({ ...draftOf(opening), categories: [category] }, INFOS, opening).fields
     expect(moved('animes-openings')).toEqual({ type: 'Opening', number: '2' })
     expect(moved('animes-endings')).toEqual({ type: 'Ending', number: '2' })
+    expect(moved('animes')).toEqual({ type: 'OST' })
     expect(moved('chansons')).toBeUndefined()
   })
 
+  it('l’IA remplit tout ce qui est vide, thème et style compris ; pas de numéro pour une OST', () => {
+    const fill = (category: string, kind: 'anime' | 'song') => {
+      const fields = { song: 'S', artist: 'A', year: '2003', number: '2', director: 'D' }
+      const found = { answer: 'X', fields, category, style: 'Rock', source: 'IA' }
+      return fillEmpty(withTheme(emptyDraft(), found), found, kind)
+    }
+    const named = { song: 'S', artist: 'A', year: '2003' }
+    expect(fill('animes-openings', 'anime').fields).toEqual({ ...named, number: '2' })
+    expect(fill('animes', 'anime').fields).toEqual(named)
+    expect(fill('chansons', 'song')).toMatchObject({
+      categories: ['chansons'],
+      fields: { artist: 'A', year: '2003' },
+      tags: ['Années 2000', 'Rock'],
+    })
+  })
+
   it('changer de thème, ou un thème de groupe, ne perd ni l’artiste ni le morceau', () => {
-    const fields = { song: 'Haruka Kanata', artist: 'AKG', studio: 'Pierrot' }
+    const fields = { song: 'Haruka Kanata', artist: 'AKG', season: '1' }
     const extract = q({ category: 'inserts', fields: { ...fields, number: '2' } })
     const infos = ['', 'musique'].map((group) => [{ id: 'inserts', name: 'Inserts', group }])
     for (const info of infos) {

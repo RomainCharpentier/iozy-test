@@ -16,6 +16,7 @@ import {
   watchUrlOf,
   withVideoYear,
   type ExtractDraft,
+  withTheme,
 } from '@/components/editor/extractDraft'
 import { useCanEdit } from '@/hooks/useCanEdit'
 import { useKept } from '@/hooks/useKept'
@@ -28,6 +29,7 @@ import {
   rowOfSound,
   type ImportedVideo,
   type Row,
+  withBankTitle,
 } from '@/lib/bank/rows'
 import { loadCategories } from '@/services/categoryService'
 import {
@@ -476,14 +478,16 @@ export function useLibrary() {
             const answer = byId.get(video.videoId)
             // Rempli à la main entre-temps : on n'y touche pas
             if (!answer || video.draft.answer.trim()) return video
-            const categories =
-              video.draft.categories.length > 0 || !answer.category
-                ? video.draft.categories
-                : [answer.category]
+            const draft = withTheme(video.draft, answer)
+            const { categories } = draft
             return {
               ...video,
               unsure: !isConfidentProposal(answer) || undefined,
-              draft: fillEmpty({ ...video.draft, categories }, answer, kindOf(categories, infos)),
+              draft: fillEmpty(
+                draft,
+                withBankTitle(answer, categories, rows, infos),
+                kindOf(categories, infos)
+              ),
             }
           })
         )
@@ -539,8 +543,6 @@ export function useLibrary() {
       if (fresh.length < found.length) {
         toast(`${sons(found.length - fresh.length)} déjà dans la banque`)
       }
-      // Une vidéo seule s'ouvre dans sa fiche, qui cherche elle-même
-      if (theme && fresh.length > 1) void suggestAll(fresh)
       return fresh.map((video) => `i:${video.videoId}`)
     } catch (error) {
       toast.error(errorText(error))
@@ -548,14 +550,6 @@ export function useLibrary() {
     } finally {
       setLoading(false)
     }
-  }
-
-  const themeImports = (list: Row[], theme: Category) => {
-    const ids = new Set(list.map((row) => row.id))
-    const chosen = videos
-      .filter((v) => ids.has(`i:${v.videoId}`))
-      .map((v) => ({ ...v, draft: { ...v.draft, categories: [theme] } }))
-    if (chosen.length > 0) void suggestAll(chosen)
   }
 
   return {
@@ -575,7 +569,6 @@ export function useLibrary() {
     keepDraft,
     save: useStable(save),
     changeMany,
-    themeImports,
     remove,
     clearIssue,
     accept,

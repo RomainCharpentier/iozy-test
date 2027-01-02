@@ -161,6 +161,10 @@ function assertValidStartTime(question) {
   if (question.still !== undefined && typeof question.still !== 'boolean') {
     throw new InvalidQuestionsDataError('still doit être vrai ou faux');
   }
+  // Validé par un éditeur : plus d'« Erreur possible »
+  if (question.checked !== undefined && typeof question.checked !== 'boolean') {
+    throw new InvalidQuestionsDataError('checked doit être vrai ou faux');
+  }
   // Fin de l'extrait (choisie dans l'éditeur) : après le début, dans les mêmes bornes
   if (question.endTime !== undefined && !isValidEndTime(question.endTime, question.startTime)) {
     throw new InvalidQuestionsDataError(

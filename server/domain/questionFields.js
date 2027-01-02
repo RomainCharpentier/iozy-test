@@ -1,5 +1,5 @@
 /**
- * Domaine métier pur - Champs structurés d'une question (artiste, année, studio…).
+ * Domaine métier pur - Champs structurés d'une question (artiste, chanson, année…).
  *
  * Une question garde `answer` comme champ principal (le titre). `fields` porte les autres
  * valeurs { clé: texte } ; `guess` liste les clés que les joueurs doivent aussi trouver en
@@ -34,14 +34,15 @@ function isPlainObject(value) {
 
 /**
  * Champs valides d'une question : clés conformes, valeurs texte non vides tronquées, au plus
- * FIELDS_MAX. Tout le reste est écarté en silence. Un feat ou un duo prend son écriture commune.
+ * FIELDS_MAX. Tout le reste est écarté en silence, le studio aussi (retiré le 2027-01-02, d'anciens
+ * extraits l'ont encore). Un feat ou un duo prend son écriture commune.
  */
 export function cleanFields(fields) {
   if (!isPlainObject(fields)) return {};
   const clean = {};
   for (const [key, value] of Object.entries(fields)) {
     if (Object.keys(clean).length >= FIELDS_MAX) break;
-    if (!FIELD_KEY_RE.test(key) || typeof value !== 'string') continue;
+    if (!FIELD_KEY_RE.test(key) || key === 'studio' || typeof value !== 'string') continue;
     const text = (key === 'artist' ? formatArtists(value) : value.trim()).slice(0, FIELD_VALUE_MAX);
     if (text) clean[key] = text;
   }

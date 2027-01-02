@@ -22,6 +22,12 @@ const NamingSchema = z.object({
   song: z.string(),
   artist: z.string(),
   year: z.string(),
+  number: z.string(),
+  creator: z.string(),
+  director: z.string(),
+  publisher: z.string(),
+  platform: z.string(),
+  style: z.string(),
   theme: z.string(),
 });
 
@@ -29,13 +35,18 @@ const SYSTEM = `Tu aides l'éditeur d'un jeu de blindtest francophone à nommer 
 
 À partir du titre de la vidéo YouTube, de la catégorie et des propositions des référentiels, donne :
 - answer : ce que les joueurs doivent taper. Pour une œuvre (anime, film, série, jeu vidéo), son titre sous la forme la plus connue en France : le titre français officiel s'il est d'usage courant, sinon le titre original. Sans numéro d'opening ni de saison, sauf s'il fait partie du titre. Pour une chanson, le titre du morceau seul, sans l'artiste.
-- hint : un indice court (moins de 60 caractères) qui aide sans donner la réponse. Pour une œuvre : le type, l'année, le studio, l'éditeur ou le créateur. Pour une chanson : l'artiste et l'année. Aucun mot de la réponse dans l'indice.
+- hint : un indice court (moins de 60 caractères) qui aide sans donner la réponse. Pour une œuvre : le type, l'année, l'éditeur ou le créateur, jamais le studio. Pour une chanson : l'artiste et l'année. Aucun mot de la réponse dans l'indice.
 - aliases : jusqu'à quatre autres réponses que des joueurs taperaient pour la même œuvre ou chanson (titre original, titre français, abréviation d'usage). Vide s'il n'y en a pas.
 - song : pour une œuvre, le titre du morceau entendu dans la vidéo ; vide pour une chanson.
-- artist : l'interprète du morceau.
+- artist : l'interprète du morceau ; les artistes d'un duo ou d'un feat séparés par « × », le principal d'abord.
 - year : l'année de sortie du morceau ou de la saison de l'œuvre dont il vient, sur quatre chiffres.
+- number : pour un opening ou un ending d'anime, son numéro dans la série entière, en chiffres (« 3 » pour le troisième opening), même si le titre de la vidéo ne le dit pas. Vide pour tout le reste, OST comprises.
+- creator : pour une série ou un dessin animé, son créateur.
+- director : pour un film, son réalisateur.
+- publisher et platform : pour un jeu vidéo, son éditeur et la console de sa sortie.
+- style : pour une chanson, celui des styles possibles qui lui va ; vide si aucun ou si la liste manque.
 - theme : si des thèmes possibles sont donnés, l'identifiant de celui qui convient à l'extrait ; vide si aucun ne convient ou si la liste manque.
-Pour song, artist et year : une chaîne vide dès que tu n'es pas sûr, jamais une supposition.
+Remplis tous les champs qui concernent l'extrait : retrouve ce que le titre de la vidéo ne dit pas à partir de l'œuvre et du morceau. Une chaîne vide pour un champ qui ne le concerne pas ou dont tu n'es pas sûr, jamais une supposition.
 
 Si une réponse est déjà retenue, garde-la telle quelle dans answer et complète le reste pour elle.
 
@@ -47,11 +58,12 @@ export function isAiNamingAvailable(env = process.env) {
   return Boolean(env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN);
 }
 
-function describe({ title, answer, categoryNames, themes = [], candidates, examples }) {
+function describe({ title, answer, categoryNames, themes = [], candidates, examples, styles = [] }) {
   const lines = [`Titre de la vidéo : ${title}`, `Catégorie : ${categoryNames.join(', ') || 'non précisée'}`];
   if (themes.length > 0) {
     lines.push(`Thèmes possibles : ${themes.map((t) => `${t.id} (${t.name})`).join(', ')}`);
   }
+  if (styles.length > 0) lines.push(`Styles possibles : ${styles.join(', ')}`);
   if (answer) lines.push(`Réponse déjà retenue : ${answer}`);
   lines.push('', 'Propositions des référentiels :');
   if (candidates.length === 0) lines.push('(aucune)');
@@ -68,7 +80,7 @@ function describe({ title, answer, categoryNames, themes = [], candidates, examp
 /**
  * Crée la fonction de nommage. `client` est injectable (tests) ; par défaut le
  * client Anthropic lit ses identifiants dans l'environnement, au premier appel.
- * Renvoie { answer, hint, aliases, fields, category? } ou null (refus, réponse vide).
+ * Renvoie { answer, hint, aliases, fields, category?, style? } ou null (refus, réponse vide).
  */
 export function createAiNamer({ client } = {}) {
   let anthropic = client;
@@ -88,13 +100,18 @@ export function createAiNamer({ client } = {}) {
     if (response.stop_reason === 'refusal') return null;
     const parsed = response.parsed_output;
     if (!parsed?.answer?.trim()) return null;
-    const { song, artist, year, theme } = parsed;
+    const { answer, hint, aliases, theme, style, ...fields } = parsed;
     return {
-      answer: parsed.answer.trim(),
-      hint: parsed.hint?.trim() || '',
-      aliases: parsed.aliases ?? [],
-      fields: { song, artist, year: /^\d{4}$/.test(year) ? year : '' },
+      answer: answer.trim(),
+      hint: hint?.trim() || '',
+      aliases: aliases ?? [],
+      fields: {
+        ...fields,
+        year: /^\d{4}$/.test(fields.year) ? fields.year : '',
+        number: /^\d{1,3}$/.test(fields.number) ? fields.number : '',
+      },
       ...(theme ? { category: theme } : {}),
+      ...(style ? { style } : {}),
     };
   };
 }

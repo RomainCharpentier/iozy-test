@@ -38,7 +38,7 @@ function playingRoom() {
 describe('questionFields', () => {
   test('cleanFields écarte clés invalides, valeurs vides et non texte', () => {
     assert.deepStrictEqual(
-      cleanFields({ artist: ' Daft Punk ', 'Bad Key': 'x', year: '', n: 3, __proto__x: 'y' }),
+      cleanFields({ artist: ' Daft Punk ', studio: 'Pierrot', 'Bad Key': 'x', year: '', n: 3, __proto__x: 'y' }),
       { artist: 'Daft Punk' }
     );
     assert.deepStrictEqual(cleanFields(null), {});

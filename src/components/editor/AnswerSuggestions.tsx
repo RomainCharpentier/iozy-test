@@ -22,16 +22,13 @@ interface AnswerSuggestionsProps {
   onFill: (suggestion: AnswerSuggestion) => void
   /** La personne choisit une proposition : elle remplace la réponse et l'indice */
   onPick: (suggestion: AnswerSuggestion) => void
-  /** Cherche tout seul dès qu'il y a un titre, et un thème si le serveur n'a pas l'IA */
-  auto?: boolean
-  /** Le bouton reste enfoncé : les fiches suivantes se remplissent aussi toutes seules */
-  onAuto?: (auto: boolean) => void
 }
 
 /**
  * « Remplir avec l'IA », ou « Suggérer la réponse » d'après les seuls référentiels publics
  * (AniList, Wikidata, Deezer) quand le serveur n'a pas l'IA. La première proposition remplit les
- * champs vides ; les autres se choisissent d'un clic. Rien n'est enregistré.
+ * champs vides ; les autres se choisissent d'un clic. Rien n'est enregistré, et rien ne part sans
+ * un clic : l'IA se paie.
  */
 export default function AnswerSuggestions({
   title,
@@ -39,8 +36,6 @@ export default function AnswerSuggestions({
   answer,
   onFill,
   onPick,
-  auto = false,
-  onAuto,
 }: AnswerSuggestionsProps) {
   const hasAi = useHasAi()
   const [state, setState] = useState<
@@ -95,12 +90,6 @@ export default function AnswerSuggestions({
     }
   }
 
-  const autoReady =
-    auto && state.status === 'idle' && title.trim() !== '' && (hasAi || categories.length > 0)
-  useEffect(() => {
-    if (autoReady) void runSuggest()
-  }, [autoReady])
-
   const suggestions = state.status === 'done' ? state.result.suggestions : []
   const statusText =
     state.status === 'error'
@@ -124,15 +113,8 @@ export default function AnswerSuggestions({
       <button
         type="button"
         className={`${ds.btn} ${ds.btnSecondary} ${hasAi ? editor.white : ''}`}
-        onClick={() => {
-          onAuto?.(!auto)
-          if (canSuggest && !(onAuto && auto)) void runSuggest()
-        }}
+        onClick={() => void runSuggest()}
         disabled={!canSuggest}
-        aria-pressed={onAuto ? auto : undefined}
-        // Dans la fiche, la place manque : un mot, le reste au survol
-        aria-label={onAuto ? label : undefined}
-        title={onAuto ? label : undefined}
         aria-busy={state.status === 'loading'}
       >
         <Icon
@@ -140,7 +122,7 @@ export default function AnswerSuggestions({
           aria-hidden="true"
           className={state.status === 'loading' ? editor.spinner : undefined}
         />
-        {state.status === 'loading' ? 'Recherche…' : onAuto ? label.split(' ')[0] : label}
+        {state.status === 'loading' ? 'Recherche…' : label}
       </button>
 
       {/* Annonce courte pour les lecteurs d'écran ; la liste reste hors de la zone annoncée */}

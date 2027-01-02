@@ -407,6 +407,48 @@ describe('Ajouter', () => {
     })
   })
 
+  it('« À vérifier », erreur possible : valider, ou changer de vidéo, sort le son de la liste', async () => {
+    const long = (id: string) => done(id, { category: 'animes-openings', duration: 241 })
+    issues.mockResolvedValue({ e: { status: 'ok', flags: 1 } as LinkIssue })
+    await open([long('a'), long('b'), long('c'), done('d', { duration: 241 }), done('e')])
+    fireEvent.click(rail(/^À vérifier/)!)
+    expect(names()).toEqual(['Film e', 'Film a', 'Film b', 'Film c'])
+    click(/^Trop longs/)
+    expect(names()).toEqual(['Film a', 'Film b', 'Film c'])
+    click('Film a : c’est bon')
+    await waitFor(() => expect(names()).toEqual(['Film b', 'Film c']))
+    expect(written()[0]).toMatchObject({ id: 'a', checked: true, duration: 241 })
+
+    // « C'est bon » le garde aussi, et passe au suivant
+    fireEvent.click(screen.getByText('Film b'))
+    await act(async () => {})
+    expect(shownTab()).toBe('Extrait')
+    expect(screen.getByText('Erreur possible · 4:01')).toBeTruthy()
+    click('C’est bon')
+    await waitFor(() => expect(names()).toEqual(['Film c']))
+    expect(written()[1]).toMatchObject({ id: 'b', checked: true })
+
+    getYouTubeInfo.mockResolvedValue({ duration: 90 })
+    type('Lien YouTube', `https://youtu.be/${video('n1')}`)
+    await waitFor(() => expect(screen.queryByText(/^Erreur possible ·/)).toBeNull())
+    click('C’est bon')
+    await waitFor(() => expect(names()).toEqual([]))
+    expect(written()[2]).toMatchObject({ id: 'c', duration: 90 })
+    expect(written()[2]).not.toHaveProperty('checked')
+  })
+
+  it('un ajout refusé garde la vidéo et sa réponse dans « Importer »', async () => {
+    service.addQuestion.mockRejectedValueOnce(new Error('réseau coupé'))
+    await open([done('a')])
+    await paste(`https://youtu.be/${video('n1')}`)
+    type('Réponse', 'Alien')
+    type('Thème', 'films')
+    click('C’est bon')
+    await waitFor(() => expect(toast.error).toHaveBeenCalled())
+    fireEvent.click(rail(/^Importer/)!)
+    await waitFor(() => expect(names()).toEqual(['Alien']))
+  })
+
   it('une vidéo déjà là le dit, sans rien charger', async () => {
     await open([done('a')])
     await paste(`https://youtu.be/${video('a')}`)
@@ -419,7 +461,6 @@ describe('Ajouter', () => {
 
   it('la fiche dit si le son est déjà là, suggestions comprises, et le nomme', async () => {
     const halo = { category: 'chansons', answer: 'Halo', fields: { artist: 'Beyoncé' } }
-    suggest.mockResolvedValue({ ai: 'off', suggestions: [] })
     await open([done('a', halo), done('b')])
     await paste(`https://youtu.be/${video('n1')}`)
     const sheet = within(screen.getByTestId('sheet'))
@@ -428,13 +469,16 @@ describe('Ajouter', () => {
     type('Réponse', 'Alien')
     type('Thème', 'films')
     expect(sheet.getByText('Pas encore dans la bibliothèque')).toBeTruthy()
-    await act(async () => {})
     type('Réponse', '')
     suggest.mockResolvedValue({
       ai: 'off',
       suggestions: [{ answer: 'Halo', fields: { artist: 'Beyonce' }, source: 'MusicBrainz' }],
     })
     type('Thème', 'chansons')
+    await act(async () => {})
+    // L'IA se paie : rien ne part sans un clic
+    expect(suggest).not.toHaveBeenCalled()
+    click('Suggérer la réponse')
     await waitFor(() => expect(sheet.getByText('Déjà dans la bibliothèque')).toBeTruthy())
     expect(sheet.getByRole('button', { name: 'Écouter Halo' }).textContent).toContain('Beyoncé')
   })

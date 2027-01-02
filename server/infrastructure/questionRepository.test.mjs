@@ -221,8 +221,10 @@ describe('questionRepository', () => {
   });
 
   test('still : vrai ou faux conservé, toute autre valeur refusée', async () => {
-    await addQuestion({ ...q('a', 'films'), still: true });
+    await addQuestion({ ...q('a', 'films'), still: true, checked: true });
     assert.strictEqual((await readJson()).films[0].still, true);
+    assert.strictEqual((await readJson()).films[0].checked, true);
+    await assert.rejects(addQuestion({ ...q('b', 'films'), checked: 1 }), InvalidQuestionsDataError);
     for (const still of ['oui', 1, null]) {
       await assert.rejects(addQuestion({ ...q('b', 'films'), still }), InvalidQuestionsDataError);
     }

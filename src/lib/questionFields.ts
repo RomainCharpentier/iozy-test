@@ -1,5 +1,5 @@
 /**
- * Champs structurés d'une question (artiste, chanson, année, studio…) : le catalogue par
+ * Champs structurés d'une question (artiste, chanson, année…) : le catalogue par
  * genre, partagé par l'éditeur (saisie) et le jeu (libellés, reveal).
  *
  * `answer` reste le titre. Les autres valeurs vont dans `Question.fields` ; `Question.guess`
@@ -27,6 +27,11 @@ const SONG_TYPES: Record<string, string> = {
 }
 export const songTypeOf = (categories: string[]): string | undefined =>
   categories.map((id) => SONG_TYPES[id]).find(Boolean)
+/** Seuls les openings et les endings ont un numéro, jamais une OST */
+export const numberedTypeOf = (categories: string[]): string | undefined => {
+  const type = songTypeOf(categories)
+  return type === SONG_TYPES.animes ? undefined : type
+}
 export const TYPE_KEY = 'type'
 export const NUMBER_KEY = 'number'
 /** Doit rester aligné sur PUBLIC_FIELD_KEYS (server/domain/questionFields.js) */
@@ -43,7 +48,6 @@ export const FIELD_DEFS: Record<FieldKind, FieldDef[]> = {
   anime: [
     { key: 'song', label: 'Chanson', placeholder: 'Nom du morceau', revealing: true },
     { key: 'artist', label: 'Artiste', placeholder: 'Artiste ou groupe', revealing: true },
-    { key: 'studio', label: 'Studio', placeholder: 'ex. Pierrot' },
     YEAR,
   ],
   series: [{ key: 'creator', label: 'Créateur', placeholder: 'Créateur ou créatrice' }, YEAR],
@@ -84,7 +88,7 @@ const GROUP_KINDS: Record<string, FieldKind[]> = {
 
 /**
  * Le genre d'un thème : son groupe décide pour un thème ajouté ; un thème d'origine garde le sien
- * où qu'on le range (les extraits d'« Animes openings » ont une chanson et un studio).
+ * où qu'on le range (les extraits d'« Animes openings » ont une chanson et un numéro).
  */
 function kindOfTheme(theme: { id: string; name?: string; group?: string }): FieldKind | undefined {
   const text = normalize(`${theme.id} ${theme.name ?? ''}`)
@@ -142,7 +146,7 @@ export function formatSongType(fields: Record<string, string> | undefined): stri
   return number ? `${type} ${number}` : type
 }
 
-/** L'indice laissé vide, composé avec les champs qui ne donnent pas la réponse (« Wit Studio · 2013 ») */
+/** L'indice laissé vide, composé avec les champs qui ne donnent pas la réponse (« Nintendo · 2013 ») */
 export function composeHint(fields: Record<string, string>, defs: FieldDef[]): string {
   return defs
     .filter((def) => !def.revealing && fields[def.key])

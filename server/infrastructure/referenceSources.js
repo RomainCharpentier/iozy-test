@@ -1,6 +1,6 @@
 /**
  * Référentiels publics interrogés pour nommer une réponse (sans clé d'API) :
- *  - AniList (animes) : titres officiels, année, studio ;
+ *  - AniList (animes) : titres officiels, année ;
  *  - Wikidata (films, séries, jeux, animes, tout le reste) : libellé français et
  *    description courte (« série d'animation japonaise de 2013 ») ;
  *  - Deezer (chansons) : titre et artiste.
@@ -60,7 +60,6 @@ const ANILIST_QUERY = `query ($search: String) {
       synonyms
       seasonYear
       format
-      studios(isMain: true) { nodes { name } }
     }
   }
 }`;
@@ -101,12 +100,8 @@ export async function searchAniList(query, { fetchImpl = globalThis.fetch, frenc
         // Titre français pour le meilleur résultat seulement (un appel Wikidata de plus)
         const french =
           frenchTitle && index === 0 ? await frenchTitle(english || romaji).catch(() => null) : null;
-        const studio = item.studios?.nodes?.[0]?.name;
-        const hint = [ANIME_FORMATS[item.format] || 'Anime', item.seasonYear, studio].filter(Boolean).join(' · ');
-        // Studio et année : champs de l'œuvre (affichés au résultat, pas à deviner)
-        const fields = {};
-        if (studio) fields.studio = studio;
-        if (item.seasonYear) fields.year = String(item.seasonYear);
+        const hint = [ANIME_FORMATS[item.format] || 'Anime', item.seasonYear].filter(Boolean).join(' · ');
+        const fields = item.seasonYear ? { year: String(item.seasonYear) } : {};
         return { answer: french || english || romaji, hint, fields, source: 'AniList' };
       })
     );

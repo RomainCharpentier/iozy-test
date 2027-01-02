@@ -192,6 +192,7 @@ export function finalizeSuggestions(suggestions, limit = 5) {
       ...(Object.keys(fields).length > 0 ? { fields } : {}),
       ...(aliases.length > 0 ? { aliases } : {}),
       ...(suggestion.category ? { category: suggestion.category } : {}),
+      ...(suggestion.style ? { style: suggestion.style } : {}),
       source: suggestion.source,
     });
     if (out.length >= limit) break;

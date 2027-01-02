@@ -19,7 +19,7 @@ import {
 } from '@/components/editor/extractDraft'
 import { isSongTheme } from '@/lib/game/modes'
 import { themeNameOf } from '@/lib/game/subThemes'
-import { artistNames, songTypeOf } from '@/lib/questionFields'
+import { artistNames, numberedTypeOf } from '@/lib/questionFields'
 import { extractGain } from '@/hooks/useMediaVolume'
 import { useYouTubeAPI } from '@/hooks/useYouTubeAPI'
 import { canMeasureLoudness, measureLoudness } from '@/lib/media/measureLoudness'
@@ -32,7 +32,7 @@ export type FieldMark = 'gap' | 'new'
 /** Un onglet de la fiche, ou ce qu'un joueur dit d'un son qu'il propose */
 export type FormPart = 'answer' | 'extract' | 'details' | 'proposal'
 
-/** L'onglet d'un champ ; studio, créateur, style… sont dans « Détails » */
+/** L'onglet d'un champ ; numéro, créateur, style… sont dans « Détails » */
 const MAIN_FIELDS = ['answer', 'theme', 'song', 'artist', 'year']
 export const partOf = (key: string): FormPart =>
   key === 'video' ? 'extract' : MAIN_FIELDS.includes(key) ? 'answer' : 'details'
@@ -280,7 +280,7 @@ export default function ExtractForm({
         <QuestionFieldsEditor
           {...fields}
           defs={defsOf((key) => partOf(key) === 'details')}
-          songType={songTypeOf(draft.categories)}
+          songType={numberedTypeOf(draft.categories)}
         />
         {styleOptions.length > 0 && (
           <Chips

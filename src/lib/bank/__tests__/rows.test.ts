@@ -9,7 +9,9 @@ import {
   rowOfDraft,
   rowOfSound,
   themesIn,
+  tooLong,
   twinsOf,
+  withBankTitle,
   type Row,
   type View,
 } from '@/lib/bank/rows'
@@ -95,8 +97,38 @@ describe('lignes de la Bibliothèque', () => {
     expect(naruto.rows.map((row) => row.tag)).toEqual(['OP2', 'OP10', 'ED1'])
   })
 
-  it('une recherche ou un tri par année montre chaque son ; sans année à la fin', () => {
-    expect(shape({ query: 'naruto' }, ROWS.slice(3, 6)).every(([, , n]) => n === 1)).toBe(true)
+  it('un opening ou un ending de plus de 2 min est suspect, sauf coupé', () => {
+    const long = (category: string, more: object) => tooLong(sound('X', category, more))
+    expect(long('animes-openings', { duration: 241 })).toBe(241)
+    expect(long('animes-endings', { duration: 120 })).toBeUndefined()
+    expect(long('animes-openings', { duration: 241, end: 90 })).toBeUndefined()
+    expect(
+      tooLong({ ...sound('X', 'animes-openings', { duration: 241 }), checked: true })
+    ).toBeUndefined()
+    expect(long('animes-openings', {})).toBeUndefined()
+    expect(long('chansons', { duration: 241 })).toBeUndefined()
+  })
+
+  it('une recherche groupe aussi', () => {
+    expect(shape({ query: 'naruto' }, ROWS.slice(3, 6))).toEqual([['N', 'Naruto', 3]])
+  })
+
+  it('une proposition prend le titre de la banque, jamais celui d’une suite', () => {
+    const bank = [
+      { ...anime('Katekyo Hitman Reborn!', 'Opening', '1', 'X'), aliases: ['Reborn'] },
+      { ...sound('Shrek 2', 'films'), aliases: ['Shrek'] },
+    ]
+    const named = (answer: string, theme: string) =>
+      withBankTitle({ answer }, [theme], bank, INFOS).answer
+    expect(named('REBORN!', 'animes-endings')).toBe('Katekyo Hitman Reborn!')
+    expect(named('REBORN!', 'films')).toBe('REBORN!')
+    expect(named('Shrek', 'films')).toBe('Shrek')
+    // Les deux titres sont dans la banque : chacun le sien
+    bank.push(anime('Reborn!', 'Opening', '2', 'Y'))
+    expect(named('REBORN!', 'animes-openings')).toBe('REBORN!')
+  })
+
+  it('un tri par année montre chaque son ; sans année à la fin', () => {
     const years = blocksOf(ROWS, see({ sort: 'year', asc: false }), INFOS).map((b) => b.section)
     expect(years).toEqual(['2008', '2006', '2001', '1982', '—', '—', '—', '—'])
   })

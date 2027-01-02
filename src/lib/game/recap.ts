@@ -86,7 +86,7 @@ export function selfResultOf(round: RecapRound, selfId: string): SelfResult {
 }
 
 /** « Opening 1 · Asian Kung-Fu Generation · 2003 » : les champs connus, dans un ordre lisible */
-const FIELD_ORDER = ['type', 'number', 'title', 'artist', 'studio', 'year', 'season']
+const FIELD_ORDER = ['type', 'number', 'title', 'artist', 'year', 'season']
 export function describeFields(fields: Record<string, string> | undefined): string {
   if (!fields) return ''
   const values: string[] = []

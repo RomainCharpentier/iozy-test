@@ -47,8 +47,8 @@ describe('questionFields', () => {
   })
 
   it('compose l’indice sans ce qui donne la réponse', () => {
-    const fields = { studio: 'Wit Studio', year: '2013', artist: 'Linked Horizon' }
-    expect(composeHint(fields, FIELD_DEFS.anime)).toBe('Wit Studio · 2013')
+    const fields = { year: '2013', artist: 'Linked Horizon' }
+    expect(composeHint(fields, FIELD_DEFS.anime)).toBe('2013')
   })
 
   it('liste les champs à deviner avec leur libellé', () => {

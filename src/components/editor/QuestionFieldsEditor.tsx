@@ -59,7 +59,11 @@ export default function QuestionFieldsEditor({
       })}
 
       {songType && (
-        <div className={`${editor.field} ${styles.number}`}>
+        <div
+          className={`${editor.field} ${styles.number}`}
+          data-key={NUMBER_KEY}
+          data-mark={marks[NUMBER_KEY]}
+        >
           <label htmlFor={`${id}-number`} className={editor.label}>
             {songType} n°
           </label>

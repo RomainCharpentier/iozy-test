@@ -4,7 +4,19 @@ import styles from '@/pages/LibraryPage/LibraryPage.module.scss'
 import { useEffect, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { toast } from 'sonner'
-import { Check, Flag, Pause, Play, Scissors, Search, Trash2, Unlink, User } from 'lucide-react'
+import {
+  Check,
+  ClockAlert,
+  Flag,
+  Pause,
+  Play,
+  Scissors,
+  Search,
+  Trash2,
+  Unlink,
+  User,
+  X,
+} from 'lucide-react'
 import AnswerSuggestions from '@/components/editor/AnswerSuggestions'
 import ExtractForm, { partOf, type FieldMark, type FormPart } from '@/components/editor/ExtractForm'
 import ExtractRangePicker from '@/components/editor/ExtractRangePicker'
@@ -22,12 +34,22 @@ import {
   subtitleOf,
   videoIdOf,
   watchUrlOf,
+  withTheme,
   withVideo,
   withVideoYear,
   type ExtractDraft,
   type Gap,
 } from '@/components/editor/extractDraft'
-import { artistsLabel, rowOfDraft, twinsOf, type Row } from '@/lib/bank/rows'
+import {
+  artistsLabel,
+  rowOfDraft,
+  tooLong,
+  twinsOf,
+  withBankTitle,
+  type ListId,
+  type Row,
+} from '@/lib/bank/rows'
+import { numberedTypeOf } from '@/lib/questionFields'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { useStable } from '@/hooks/useStable'
 import { radioGroupKeys } from '@/lib/radioGroupKeys'
@@ -38,6 +60,7 @@ import { VIDEO_MISSING, unsaved } from '@/pages/LibraryPage/useLibrary'
 import { describeLinkIssue } from '@/services/extractService'
 import type { AnswerSuggestion } from '@/services/suggestionService'
 import type { Category, CategoryInfo, Question } from '@/types'
+import { formatTimecode } from '@/utils/timecode'
 import { getYouTubeInfo, getYouTubeMetadata, looksStill } from '@/utils/youtube'
 
 /** Le temps de finir un geste (curseur, puce) avant d'enregistrer */
@@ -49,8 +72,9 @@ const TABS = [
 ] as const
 
 /** Où commencer : le champ demandé, un lien mort, puis ce qui manque */
-const firstKey = (row: Row, asked?: Gap) =>
-  asked ?? (row.issue?.status === 'dead' ? 'video' : row.gaps[0])
+const firstKey = (row: Row, list: ListId | null, asked?: Gap) =>
+  asked ??
+  (row.issue?.status === 'dead' || (list === 'review' && !row.issue) ? 'video' : row.gaps[0])
 const viewOf = (key?: string): { part: FormPart; key?: string } => ({
   part: key ? partOf(key) : 'answer',
   key,
@@ -71,7 +95,12 @@ function newKeys(draft: ExtractDraft, filled: ExtractDraft | null): string[] {
   const fields = Object.keys(filled.fields).filter(
     (key) => draft.fields[key] !== filled.fields[key]
   )
-  return [...keys, ...fields, ...(same(draft.tags, filled.tags) ? [] : ['epoch'])]
+  return [
+    ...keys,
+    ...fields,
+    ...(same(draft.categories, filled.categories) ? [] : ['theme']),
+    ...(same(draft.tags, filled.tags) ? [] : ['epoch']),
+  ]
 }
 
 export interface SheetHandle {
@@ -98,12 +127,9 @@ interface SoundSheetProps {
   player: SoundPlayer
   onNext?: () => void
   /** Une liste à traiter : la fiche mène à la suivante */
-  inList: boolean
+  list: ListId | null
   /** Le champ où commencer ; un nouvel objet y ramène */
   start: { focus?: Gap }
-  /** « Suggérer » enfoncé : la fiche se remplit toute seule */
-  auto: boolean
-  onAuto?: (auto: boolean) => void
   onSave: (draft: ExtractDraft) => Promise<Question>
   /** Un son pas encore ajouté : sa saisie se retient à chaque frappe */
   onDraft: (draft: ExtractDraft) => void
@@ -115,6 +141,20 @@ interface SoundSheetProps {
   onAccept: () => void
   onRefuse: () => void
 }
+
+/** Chercher une autre vidéo sur YouTube */
+const SearchLink = ({ words }: { words: (string | undefined)[] }) => (
+  <a
+    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
+      words.filter(Boolean).join(' ')
+    )}`}
+    target="_blank"
+    rel="noreferrer"
+  >
+    <Search size={16} aria-hidden="true" />
+    YouTube
+  </a>
+)
 
 /** La fiche d'un son, dans `SoundWindow`. À recréer (`key`) par son. */
 export default function SoundSheet({
@@ -128,10 +168,8 @@ export default function SoundSheet({
   rows,
   player,
   onNext,
-  inList,
+  list,
   start,
-  auto,
-  onAuto,
   onSave,
   onDraft,
   onAddTheme,
@@ -150,7 +188,7 @@ export default function SoundSheet({
   const [saving, setSaving] = useState(false)
   const [picking, setPicking] = useState(false)
   const returnFocus = useReturnFocus()
-  const [view, setView] = useState(() => viewOf(firstKey(row, start.focus)))
+  const [view, setView] = useState(() => viewOf(firstKey(row, list, start.focus)))
   const [video, setVideo] = useState<{ url: string; title: string | null } | null>(null)
   const shown = filled ?? draft
   const suggested = newKeys(draft, filled)
@@ -204,10 +242,10 @@ export default function SoundSheet({
   })
   const commit = useStable(() => write(draft))
   /** Retient les suggestions avec la saisie */
-  const keep = useStable(() => {
-    setDraft(shown)
+  const keep = useStable((next: ExtractDraft) => {
+    setDraft(next)
     setFilled(null)
-    return write(shown)
+    return write(next)
   })
 
   const draftText = JSON.stringify(draft)
@@ -280,7 +318,7 @@ export default function SoundSheet({
   }, [mediaUrl])
   const known = video?.url === mediaUrl ? video : null
 
-  useEffect(() => setView(viewOf(firstKey(row, start.focus))), [start])
+  useEffect(() => setView(viewOf(firstKey(row, list, start.focus))), [start])
   useEffect(() => {
     const field =
       view.key &&
@@ -302,28 +340,33 @@ export default function SoundSheet({
   // Suggestions comprises : « C'est bon » les ajoute telles quelles
   const sought = { ...row, ...rowOfDraft(shown, row.video) }
   const twins = row.src ? twinsOf(sought, rows, infos) : []
+  const long = tooLong(sought)
   const heard = [playable, ...twins].find((one) => isSameSound(one, player.now))
   const suggest = (fill: typeof fillEmpty) => (suggestion: AnswerSuggestion) =>
     setFilled((all) => {
-      const from = all ?? draft
-      return fill(from, suggestion, kindOf(from.categories, infos))
+      const from = withTheme(all ?? draft, suggestion)
+      // Une réponse déjà là garde son titre
+      const typed = fill === fillEmpty && from.answer.trim()
+      const named = typed ? suggestion : withBankTitle(suggestion, from.categories, rows, infos)
+      return fill(from, named, kindOf(from.categories, infos))
     })
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (row.src) return onAccept()
-    if (!keep()) {
+    // Parmi les sons à vérifier, « C'est bon » le garde tel quel
+    if (!keep(list === 'review' && long ? { ...shown, checked: true } : shown)) {
       return setView(viewOf(draftError(shown) ? blanksOf(shown, infos)[0] : 'video'))
     }
     doneRef.current = true
     if (issue && !isDead) onClear()
-    else if (inList && onNext) onNext()
+    else if (list && onNext) onNext()
     else onClose()
   }
 
   const removeLabel =
     row.src === 'proposal' ? 'Refuser' : row.src === 'import' ? 'Retirer' : 'Supprimer'
-  const canSuggest = !!row.src || row.gaps.length > 0 || auto || filled !== null
+  const canSuggest = !!row.src || row.gaps.length > 0 || filled !== null
   const isHeard = heard !== undefined
   const isOn = isHeard && player.on
   return (
@@ -394,16 +437,23 @@ export default function SoundSheet({
               <p className={styles.alert} title={describeLinkIssue(issue).detail}>
                 <Unlink size={18} aria-hidden="true" />
                 <span>{issueLabel(row)}</span>
-                <a
-                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
-                    [row.title, row.song, artistsLabel(row)].filter(Boolean).join(' ')
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
+                <SearchLink words={[row.title, row.song, artistsLabel(row)]} />
+              </p>
+            )}
+            {long && !isDead && (
+              <p className={styles.alert}>
+                <ClockAlert size={18} aria-hidden="true" />
+                <span>Erreur possible · {formatTimecode(long)}</span>
+                <SearchLink words={[sought.title, numberedTypeOf(sought.themes), sought.number]} />
+                <button
+                  type="button"
+                  className={editor.iconButton}
+                  onClick={() => change({ checked: true })}
+                  aria-label="Retirer l’étiquette"
+                  title="Retirer l’étiquette"
                 >
-                  <Search size={16} aria-hidden="true" />
-                  YouTube
-                </a>
+                  <X size={18} aria-hidden="true" />
+                </button>
               </p>
             )}
             {row.src && known?.title === null && (
@@ -508,8 +558,6 @@ export default function SoundSheet({
                 title={known ? known.title || row.title : ''}
                 categories={shown.categories}
                 answer={shown.answer}
-                auto={auto}
-                onAuto={onAuto}
                 onFill={suggest(fillEmpty)}
                 onPick={suggest(pickSuggestion)}
               />

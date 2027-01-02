@@ -1195,6 +1195,17 @@ html .danger {
       color: var(--tone-cyan);
     }
   }
+
+  .long {
+    margin-right: 0.6em;
+    color: var(--iozy-warn);
+    font-weight: 700;
+
+    svg {
+      margin-right: 0.3em;
+      vertical-align: -0.15em;
+    }
+  }
 }
 
 .row > .themes {
@@ -1658,6 +1669,11 @@ fieldset.fields {
     align-items: center;
     gap: 0.4rem;
     margin-left: auto;
+    color: inherit;
+  }
+
+  button {
+    margin: -0.5rem -0.4rem -0.5rem 0;
     color: inherit;
   }
 }

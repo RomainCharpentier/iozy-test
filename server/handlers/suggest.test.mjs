@@ -20,7 +20,6 @@ function fakeFetch(calls = []) {
                 title: { romaji: 'Shingeki no Kyojin', english: 'Attack on Titan' },
                 seasonYear: 2013,
                 format: 'TV',
-                studios: { nodes: [{ name: 'WIT STUDIO' }] },
               },
             ],
           },
@@ -62,7 +61,10 @@ const categories = async () => [
   { id: 'animes', name: 'Animes' },
   { id: 'chansons', name: 'Chansons' },
 ];
-const questions = async () => ({ animes: [{ answer: 'Naruto', hint: 'Ninja' }] });
+const questions = async () => ({
+  animes: [{ answer: 'Naruto', hint: 'Ninja' }],
+  chansons: [{ answer: 'Africa', tags: ['Années 80', 'Rock'] }, { answer: 'Halo', tags: ['Pop', 'Rock'] }],
+});
 
 describe('POST /api/suggest', () => {
   test('anime : AniList identifie l’œuvre, Wikidata donne le titre français', async () => {
@@ -82,8 +84,8 @@ describe('POST /api/suggest', () => {
     assert.strictEqual(body.ai, 'off');
     assert.deepStrictEqual(body.suggestions[0], {
       answer: "L'Attaque des Titans",
-      hint: 'Anime · 2013 · WIT STUDIO',
-      fields: { studio: 'WIT STUDIO', year: '2013' },
+      hint: 'Anime · 2013',
+      fields: { year: '2013' },
       source: 'AniList',
     });
   });
@@ -210,6 +212,27 @@ describe('POST /api/suggest', () => {
     assert.deepStrictEqual(received.categoryNames, ['Animes']);
     assert.deepStrictEqual(received.examples, [{ answer: 'Naruto', hint: 'Ninja' }]);
     assert.ok(received.candidates.length > 0);
+  });
+
+  test('l’IA choisit un style parmi ceux de la banque, époques exceptées', async () => {
+    let received;
+    let style = 'Rock';
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: questions,
+      aiNamer: async (input) => {
+        received = input;
+        return { answer: 'Despacito', style };
+      },
+    });
+    const first = await call(suggest, { title: 'Despacito', categories: ['chansons'] });
+    assert.deepStrictEqual(received.styles, ['Rock', 'Pop']);
+    assert.strictEqual(first.body.suggestions[0].style, 'Rock');
+    style = 'Inventé';
+    const second = await call(suggest, { title: 'Despacito 2', categories: ['chansons'] });
+    assert.strictEqual(second.body.suggestions[0].style, undefined);
   });
 
   test('sans thème, l’IA en propose un, seule et une seule fois payée', async () => {
@@ -346,22 +369,23 @@ describe('IA : réglage et requête', () => {
           parse: async (p) => {
             params = p;
             return { stop_reason: 'end_turn', parsed_output: {
-              answer: ' Naruto ', hint: 'Ninja', aliases: ['NRT'], song: 'Haruka Kanata', artist: '', year: 'vers 2003', theme: 'animes-openings',
+              answer: ' Naruto ', hint: 'Ninja', aliases: ['NRT'], song: 'Haruka Kanata', artist: '', year: 'vers 2003', number: '1', style: '', theme: 'animes-openings',
             } };
           },
         },
       },
     };
     const name = createAiNamer({ client });
-    const out = await name({ title: 'Naruto OP 1', answer: 'Naruto', categoryNames: ['Animes'], candidates: [], examples: [] });
+    const out = await name({ title: 'Naruto OP 1', answer: 'Naruto', categoryNames: ['Animes'], candidates: [], examples: [], styles: ['Rock'] });
     assert.deepStrictEqual(out, {
       answer: 'Naruto',
       hint: 'Ninja',
       aliases: ['NRT'],
       // Une année qui n'en est pas une est écartée
-      fields: { song: 'Haruka Kanata', artist: '', year: '' },
+      fields: { song: 'Haruka Kanata', artist: '', year: '', number: '1' },
       category: 'animes-openings',
     });
+    assert.match(params.messages[0].content, /Styles possibles : Rock/);
     assert.match(params.messages[0].content, /Réponse déjà retenue : Naruto/);
     assert.strictEqual(params.model, 'claude-sonnet-5-6');
     assert.strictEqual(params.fallbacks, 'default');

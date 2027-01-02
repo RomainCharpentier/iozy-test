@@ -10,6 +10,8 @@ import {
   cleanFields,
   composeHint,
   fieldKindFor,
+  NUMBER_KEY,
+  numberedTypeOf,
   songTypeOf,
   TYPE_KEY,
   type FieldDef,
@@ -43,6 +45,8 @@ export interface ExtractDraft {
   endText: string
   duration?: number
   still: boolean
+  /** Validé par un éditeur : plus d'« Erreur possible » */
+  checked?: boolean
   /** Niveau mesuré par YouTube (dB) */
   loudness?: number
   /** Volume choisi (%) ; absent : celui de la mesure */
@@ -157,6 +161,7 @@ export const draftOf = (question: Question): ExtractDraft => ({
   endText: isValidStartTime(question.endTime) ? formatTimecode(question.endTime) : '',
   duration: question.duration,
   still: question.still === true,
+  checked: question.checked,
   loudness: question.loudness,
   volume: question.volume,
 })
@@ -209,8 +214,8 @@ export function withVideo(
     fields: videoYear && fields.year === videoYear ? withoutYear(fields) : fields,
   }
   if (!isSwapped({ mediaUrl }, base)) {
-    const { startText, endText, duration, still, loudness, volume } = draftOf(base)
-    return { mediaUrl, ...year, startText, endText, duration, still, loudness, volume }
+    const { startText, endText, duration, still, checked, loudness, volume } = draftOf(base)
+    return { mediaUrl, ...year, startText, endText, duration, still, checked, loudness, volume }
   }
   return {
     mediaUrl,
@@ -219,6 +224,7 @@ export function withVideo(
     endText: '',
     duration: undefined,
     still: false,
+    checked: undefined,
     loudness: undefined,
     volume: undefined,
   }
@@ -259,6 +265,7 @@ export function questionOf(
     guess: _guess,
     aliases: _aliases,
     still: _still,
+    checked: _checked,
     tags: _tags,
     volume: _volume,
     duration: baseDuration,
@@ -267,11 +274,12 @@ export function questionOf(
   } = base
   const kind = kindOf(draft.categories, infos)
   const defs = fieldDefsFor(draft.categories, kind)
-  // Le thème donne le type de morceau ; hors des animes, ni type ni numéro
+  // Le thème donne le type de morceau ; hors des animes, ni type ni numéro ; une OST n'a pas de numéro
   const type = songTypeOf(draft.categories)
+  const numbered = type ? numberedTypeOf(draft.categories) : kind === 'anime'
   const fields = cleanFields(type ? { ...draft.fields, [TYPE_KEY]: type } : draft.fields, [
     ...defs.map((def) => def.key),
-    ...(type || kind === 'anime' ? PUBLIC_FIELD_KEYS : []),
+    ...(numbered ? PUBLIC_FIELD_KEYS : type ? [TYPE_KEY] : []),
     // Changer de thème ne perd pas l'artiste : ce que la fiche ne montre plus reste
     ...Object.keys(base.fields ?? {}).filter((key) => !PUBLIC_FIELD_KEYS.includes(key)),
   ])
@@ -298,10 +306,15 @@ export function questionOf(
     ...(end ? { endTime: end } : {}),
     ...(duration ? { duration } : {}),
     ...(draft.still ? { still: true } : {}),
+    ...(draft.checked ? { checked: true } : {}),
     ...(loudness !== undefined ? { loudness } : {}),
     ...(draft.volume !== undefined ? { volume: draft.volume } : {}),
   }
 }
+
+/** Sans thème encore, la saisie prend celui que l'IA propose : il décide des champs à remplir */
+export const withTheme = (draft: ExtractDraft, { category }: AnswerSuggestion): ExtractDraft =>
+  draft.categories.length > 0 || !category ? draft : { ...draft, categories: [category] }
 
 /**
  * Reporte une proposition dans les champs vides, jamais par-dessus une saisie. Une proposition
@@ -317,21 +330,28 @@ export function fillEmpty(
   const fields = { ...draft.fields }
   const chosen = epochOf(draft.tags)
   const found = epochOfYear(suggestion.fields?.year)
-  for (const def of fieldDefsFor(draft.categories, kind)) {
-    const value = suggestion.fields?.[def.key]
+  const keys = fieldDefsFor(draft.categories, kind).map((def) => def.key)
+  if (numberedTypeOf(draft.categories)) keys.push(NUMBER_KEY)
+  for (const key of keys) {
+    const value = suggestion.fields?.[key]
     // L'année de la vidéo n'est qu'un repli
-    const isFallback = def.key === 'year' && fields.year === draft.videoYear
-    if (!value || (fields[def.key]?.trim() && !isFallback)) continue
+    const isFallback = key === 'year' && fields.year === draft.videoYear
+    if (!value || (fields[key]?.trim() && !isFallback)) continue
     // L'année écraserait l'époque déjà choisie
-    if (def.key === 'year' && chosen && chosen !== found) continue
-    fields[def.key] = value
+    if (key === 'year' && chosen && chosen !== found) continue
+    fields[key] = value
   }
+  const styled = stylesOf(draft.tags).length > 0 || !suggestion.style
   return {
     ...draft,
     answer,
     aliases: draft.aliases.length > 0 ? draft.aliases : (suggestion.aliases ?? []),
     fields,
-    tags: !chosen && found ? [found, ...draft.tags] : draft.tags,
+    tags: [
+      ...(!chosen && found ? [found] : []),
+      ...draft.tags,
+      ...(styled ? [] : [suggestion.style!]),
+    ],
     hint: draft.hint.trim() ? draft.hint : (suggestion.hint ?? ''),
   }
 }

@@ -31,6 +31,8 @@ export interface Question {
   duration?: number
   /** Image fixe (pochette, paroles) : jamais de manche à l'image (X-02) */
   still?: boolean
+  /** Validé par un éditeur : plus d'« Erreur possible » (générique de plus de 2 min) */
+  checked?: boolean
   /** Niveau sonore mesuré par YouTube (dB, 0 = sa référence) : les extraits trop forts sont baissés */
   loudness?: number
   /** Volume choisi dans l'éditeur (1 à 100 %), à la place de celui déduit de `loudness` */
@@ -49,7 +51,7 @@ export interface Question {
   /** Époque et styles : les sous-thèmes de l'extrait (« Années 80 », « Rock ») */
   tags?: string[]
   /**
-   * Champs structurés (artiste, chanson, année, studio…) : { clé: valeur }, `answer` restant
+   * Champs structurés (artiste, chanson, année…) : { clé: valeur }, `answer` restant
    * le titre. Catalogue et libellés : lib/questionFields.ts. Côté jeu, le serveur ne les envoie
    * pas avant le reveal.
    */

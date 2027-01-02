@@ -25,6 +25,8 @@ interface RailProps {
   /** Sons par portée : '' pour tout, `univers:<id>`, ou un thème */
   counts: Map<string, number>
   lists: Record<ListId, number>
+  /** Un joueur a signalé un son, ou un lien est cassé : pas que des erreurs possibles */
+  reported: boolean
   onScope: (scope: string) => void
   onList: (list: ListId) => void
   /** Des lignes sont en train d'être glissées */
@@ -40,6 +42,7 @@ export default function Rail({
   infos,
   counts,
   lists,
+  reported,
   onScope,
   onList,
   dragging,
@@ -104,7 +107,13 @@ export default function Rail({
             >
               <Icon size={18} aria-hidden="true" />
               <span>{name}</span>
-              <small data-urgent={(urgent && lists[id] > 0) || undefined}>{count(lists[id])}</small>
+              <small
+                data-urgent={
+                  (urgent && lists[id] > 0 && (id !== 'review' || reported)) || undefined
+                }
+              >
+                {count(lists[id])}
+              </small>
             </button>
           ))}
         </div>
