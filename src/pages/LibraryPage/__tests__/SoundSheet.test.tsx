@@ -156,6 +156,28 @@ describe('La fiche', () => {
     expect(field('Réponse').value).toBe('Film a')
   })
 
+  it('un titre accepté ajouté à un son est aussitôt dans la fiche des autres sons de l’œuvre', async () => {
+    const sound = (id: string) => done(id, { answer: 'Alien', fields: { year: '1979' } })
+    await open([sound('a'), sound('b')])
+    service.updateQuestion.mockImplementation(async (_key, saved) => ({
+      ...saved,
+      siblings: [{ ...sound('b'), aliases: saved.aliases, updatedAt: 'neuf' }],
+    }))
+    fireEvent.click(screen.getByRole('button', { name: 'Déplier Alien' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'Modifier Alien' })[0])
+    tab('Détails')
+    type('Aussi accepté', 'Le Huitième Passager')
+    await quit('Aussi accepté')
+    expect(vi.mocked(toast.success).mock.calls.at(-1)?.[0]).toBe('« Alien » enregistré · 2 sons')
+    key('Escape')
+    fireEvent.click(screen.getAllByRole('button', { name: 'Modifier Alien' })[1])
+    tab('Détails')
+    expect(screen.getByText('Le Huitième Passager')).toBeTruthy()
+    type('Indice', 'Espace')
+    await quit('Indice')
+    expect(written().at(-1)).toMatchObject({ id: 'b', updatedAt: 'neuf', hint: 'Espace' })
+  })
+
   it('fermer garde la saisie ; les flèches passent au son d’à côté', async () => {
     await open([done('a'), done('b')])
     click('Modifier Film a')

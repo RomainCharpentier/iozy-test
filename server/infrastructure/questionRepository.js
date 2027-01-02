@@ -16,6 +16,7 @@ import { isValidDuration, isValidEndTime, isValidStartTime, rangesOverlap, sameM
 import { FIELDS_MAX, FIELD_KEY_RE, FIELD_VALUE_MAX } from '../domain/questionFields.js';
 import { ALIASES_MAX, ALIAS_MAX_LENGTH, isValidAliases } from '../domain/questionAliases.js';
 import { mergeBanks } from '../domain/bankMerge.js';
+import { shareWork, unifyWorks } from '../domain/works.js';
 import { TAGS_MAX, TAG_MAX_LENGTH, isValidTags } from '../domain/bank.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -273,7 +274,7 @@ export async function syncShippedQuestions() {
     const rawBase = await store.readSaved(shippedCopyFile());
     if (rawBase?.equals(rawShipped)) return;
     const saved = parseQuestions(rawSaved);
-    const merged = mergeBanks({ base: parseQuestions(rawBase), shipped: parseQuestions(rawShipped), saved });
+    const merged = unifyWorks(mergeBanks({ base: parseQuestions(rawBase), shipped: parseQuestions(rawShipped), saved }));
     if (!isDeepStrictEqual(merged, saved)) await writeQuestionsFile(merged);
     await store.write(shippedCopyFile(), rawShipped);
   });
@@ -370,6 +371,22 @@ function putQuestion(questionsData, question, categories) {
 }
 
 /**
+ * Range une question et reporte ses titres et son indice sur les autres sons de son œuvre
+ * (`domain/works.js`), en mémoire. Rend la version rangée, avec `siblings` : les autres sons
+ * changés, que l'éditeur doit relire (leur version change aussi).
+ */
+function putInWork(questionsData, question, categories, current) {
+  const { question: own, siblings } = shareWork(questionsData, question, current);
+  const saved = stamp(own);
+  putQuestion(questionsData, saved, categories);
+  const stamped = new Map(siblings.map(sibling => [sibling.id, stamp(sibling)]));
+  for (const [category, list] of Object.entries(questionsData)) {
+    if (stamped.size > 0) questionsData[category] = list.map(q => stamped.get(q.id) ?? q);
+  }
+  return { ...saved, ...(stamped.size > 0 ? { siblings: [...stamped.values()] } : {}) };
+}
+
+/**
  * Retire les questions reconnues par `matches` des catégories données, en mémoire.
  * Retourne la liste des catégories d'où une occurrence a été retirée.
  */
@@ -410,8 +427,7 @@ export async function addQuestion(question) {
       }
       id = randomUUID();
     }
-    const saved = stamp({ ...question, id });
-    putQuestion(questionsData, saved, categories);
+    const saved = putInWork(questionsData, { ...question, id }, categories);
     await writeQuestionsFile(questionsData);
     return saved;
   });
@@ -451,8 +467,8 @@ export async function replaceQuestion(questionId, question) {
     assignMissingIds(questionsData);
     const currentId = findQuestion(questionsData, questionId).id;
     removeMatching(questionsData, q => q.id === currentId, Object.keys(questionsData));
-    const saved = stamp({ ...question, id: hasId(question) ? question.id : currentId });
-    putQuestion(questionsData, saved, categories);
+    const next = { ...question, id: hasId(question) ? question.id : currentId };
+    const saved = putInWork(questionsData, next, categories, current);
     await writeQuestionsFile(questionsData);
     return saved;
   });
@@ -542,8 +558,7 @@ export async function restoreQuestion(question) {
     if (all.some(q => (id !== null ? q.id === id : rangeKey(q) === rangeKey(question)))) {
       throw new QuestionExistsError(id ?? question.mediaUrl);
     }
-    const saved = stamp({ ...question, id: id ?? randomUUID() });
-    putQuestion(questionsData, saved, categories);
+    const saved = putInWork(questionsData, { ...question, id: id ?? randomUUID() }, categories);
     await writeQuestionsFile(questionsData);
     return saved;
   });

@@ -5,7 +5,7 @@
  */
 import { linksApi, suggestApi, trashApi, type AnswerSuggestion, type LinkIssue } from '@/api'
 import { fieldLabel } from '@/lib/questionFields'
-import type { Question } from '@/types'
+import type { Question, SavedQuestion } from '@/types'
 
 /** L'identité d'un extrait : son id, sinon son lien (anciens extraits) */
 export function questionKey(question: Pick<Question, 'id' | 'mediaUrl'>): string {
@@ -57,7 +57,7 @@ export function describeLinkIssue(issue: LinkIssue): { label: string; detail: st
 export const clearLinkIssue = (key: string): Promise<void> => linksApi.clear(key)
 
 /** Remet un extrait supprimé (il reste 30 jours dans la corbeille du serveur) */
-export async function restoreFromTrash(id: string): Promise<Question> {
+export async function restoreFromTrash(id: string): Promise<SavedQuestion> {
   return trashApi.restore(id)
 }
 

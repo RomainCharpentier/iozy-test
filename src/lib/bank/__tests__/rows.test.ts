@@ -11,7 +11,6 @@ import {
   themesIn,
   tooLong,
   twinsOf,
-  withBankTitle,
   type Row,
   type View,
 } from '@/lib/bank/rows'
@@ -111,21 +110,6 @@ describe('lignes de la Bibliothèque', () => {
 
   it('une recherche groupe aussi', () => {
     expect(shape({ query: 'naruto' }, ROWS.slice(3, 6))).toEqual([['N', 'Naruto', 3]])
-  })
-
-  it('une proposition prend le titre de la banque, jamais celui d’une suite', () => {
-    const bank = [
-      { ...anime('Katekyo Hitman Reborn!', 'Opening', '1', 'X'), aliases: ['Reborn'] },
-      { ...sound('Shrek 2', 'films'), aliases: ['Shrek'] },
-    ]
-    const named = (answer: string, theme: string) =>
-      withBankTitle({ answer }, [theme], bank, INFOS).answer
-    expect(named('REBORN!', 'animes-endings')).toBe('Katekyo Hitman Reborn!')
-    expect(named('REBORN!', 'films')).toBe('REBORN!')
-    expect(named('Shrek', 'films')).toBe('Shrek')
-    // Les deux titres sont dans la banque : chacun le sien
-    bank.push(anime('Reborn!', 'Opening', '2', 'Y'))
-    expect(named('REBORN!', 'animes-openings')).toBe('REBORN!')
   })
 
   it('un tri par année montre chaque son ; sans année à la fin', () => {

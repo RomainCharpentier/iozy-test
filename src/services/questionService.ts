@@ -1,7 +1,7 @@
 /**
  * Service de questions - Gestion du stockage et manipulation des questions
  */
-import type { Category, Question, QuestionsData } from '@/types'
+import type { Category, Question, QuestionsData, SavedQuestion } from '@/types'
 import { questionsApi, ApiError } from '@/api'
 
 /**
@@ -32,7 +32,7 @@ export class QuestionService {
   /**
    * Ajoute une question sur le serveur
    */
-  static async addQuestion(question: Question): Promise<Question> {
+  static async addQuestion(question: Question): Promise<SavedQuestion> {
     try {
       return await questionsApi.create(question)
     } catch (error) {
@@ -83,7 +83,10 @@ export class QuestionService {
    * l'ancienne version de toutes ses catégories et range la nouvelle dans le même
    * enregistrement. Si la mise à jour échoue, l'ancienne version reste intacte.
    */
-  static async updateQuestion(questionId: string, updatedQuestion: Question): Promise<Question> {
+  static async updateQuestion(
+    questionId: string,
+    updatedQuestion: Question
+  ): Promise<SavedQuestion> {
     try {
       return await questionsApi.update(questionId, updatedQuestion)
     } catch (error) {

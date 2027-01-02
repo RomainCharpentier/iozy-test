@@ -64,6 +64,9 @@ export interface Question {
   artists?: number
 }
 
+/** Un extrait enregistré, et les autres sons de son œuvre qui ont pris ses titres et son indice */
+export type SavedQuestion = Question & { siblings?: Question[] }
+
 /** Verdict du serveur sur un champ ; 0.5 : un artiste sur les deux, un demi-point */
 export type FieldVerdict = boolean | number
 

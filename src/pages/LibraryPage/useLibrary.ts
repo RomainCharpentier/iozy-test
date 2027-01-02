@@ -29,7 +29,6 @@ import {
   rowOfSound,
   type ImportedVideo,
   type Row,
-  withBankTitle,
 } from '@/lib/bank/rows'
 import { loadCategories } from '@/services/categoryService'
 import {
@@ -43,7 +42,13 @@ import {
 } from '@/services/extractService'
 import { libraryApi, type PendingProposal, type Sound } from '@/services/libraryService'
 import { QuestionService } from '@/services/questionService'
-import { DEFAULT_CATEGORIES, type Category, type CategoryInfo, type Question } from '@/types'
+import {
+  DEFAULT_CATEGORIES,
+  type Category,
+  type CategoryInfo,
+  type Question,
+  type SavedQuestion,
+} from '@/types'
 import { formatTimecode, normalizeStartTime } from '@/utils/timecode'
 import {
   extractYouTubeStartTime,
@@ -107,6 +112,15 @@ export function useLibrary() {
   const changeBank = (change: (all: Question[]) => Question[]) => {
     bankRef.current = change(bankRef.current ?? [])
     setBank(bankRef.current)
+  }
+  /** Range un extrait enregistré (`key` : celui qu'il remplace) et les sons de son œuvre qu'il a changés */
+  const keepSaved = ({ siblings = [], ...saved }: SavedQuestion, key?: string) => {
+    const changed = new Map(siblings.map((q) => [questionKey(q), q]))
+    if (key !== undefined) changed.set(key, saved)
+    changeBank((all) => [
+      ...all.map((q) => changed.get(questionKey(q)) ?? q),
+      ...(key === undefined ? [saved] : []),
+    ])
   }
 
   const load = () => {
@@ -214,7 +228,7 @@ export function useLibrary() {
       if (!current) throw new Error('Cet extrait n’est plus dans la banque.')
       const next = change(current)
       const saved = await QuestionService.updateQuestion(key, next)
-      changeBank((all) => all.map((q) => (questionKey(q) === key ? saved : q)))
+      keepSaved(saved, key)
       // Comme le serveur : une autre vidéo efface tout, une correction les drapeaux
       setIssues(({ [key]: issue, ...others }) =>
         !issue || issue.status === 'ok' || current.mediaUrl !== saved.mediaUrl
@@ -258,7 +272,7 @@ export function useLibrary() {
   }
 
   /** Enregistre une fiche ; lève si rien n'a été écrit */
-  const save = async (key: string, draft: ExtractDraft): Promise<Question> => {
+  const save = async (key: string, draft: ExtractDraft): Promise<SavedQuestion> => {
     const before = questionOfRow(key)
     try {
       if (before && isSwapped(draft, before)) {
@@ -267,7 +281,8 @@ export function useLibrary() {
         if (!(await getYouTubeMetadata(watchUrlOf(id)))) throw new Error(VIDEO_MISSING)
       }
       const saved = await write(key, (current) => questionOf(draft, infos, current))
-      toast.success(`« ${saved.answer} » enregistré`, {
+      const others = saved.siblings?.length ?? 0
+      toast.success(`« ${saved.answer} » enregistré${others ? ` · ${sons(others + 1)}` : ''}`, {
         id: `saved-${key}`,
         action: before && { label: 'Annuler', onClick: () => void putBack([before]) },
       })
@@ -337,8 +352,7 @@ export function useLibrary() {
           onClick: async () => {
             try {
               for (const row of removed) {
-                const back = await inTurn(() => restoreFromTrash(row.id))
-                changeBank((all) => [...all, back])
+                keepSaved(await inTurn(() => restoreFromTrash(row.id)))
               }
             } catch {
               toast.error('Impossible de le remettre : il a peut-être déjà été restauré.')
@@ -397,7 +411,7 @@ export function useLibrary() {
           const question = await QuestionService.addQuestion(
             questionOf(ready, infos, { type: 'video', mediaUrl: url })
           )
-          changeBank((all) => [...all, question])
+          keepSaved(question)
           setVideos((all) => all.filter((v) => `i:${v.videoId}` !== row.id))
         }
         added.push(row)
@@ -483,11 +497,7 @@ export function useLibrary() {
             return {
               ...video,
               unsure: !isConfidentProposal(answer) || undefined,
-              draft: fillEmpty(
-                draft,
-                withBankTitle(answer, categories, rows, infos),
-                kindOf(categories, infos)
-              ),
+              draft: fillEmpty(draft, answer, kindOf(categories, infos)),
             }
           })
         )

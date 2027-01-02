@@ -9,6 +9,7 @@
  * `suggestions` : [{ answer, hint?, fields?, aliases?, category?, style?, source }], l'IA d'abord (source « IA »), puis
  * les référentiels ; `ai` vaut 'used', 'off' (non réglée ou non demandée) ou
  * 'failed' (erreur de l'API : les référentiels restent).
+ * Une œuvre déjà dans la banque garde son titre, ses autres titres et son indice (`asKnownWork`).
  * GET /api/suggest/status → { ai: boolean } (l'éditeur l'affiche).
  * POST /api/suggest/batch { items: [{ title, categories }] } (1 à 50) → { results },
  * une réponse de la forme ci-dessus par item, `{ suggestions: [] }` pour un item en échec.
@@ -18,6 +19,7 @@
  */
 
 import { categoryKind, cleanVideoTitle, finalizeSuggestions, workQueries } from '../domain/answerSuggest.js';
+import { asKnownWork, knownTitles } from '../domain/works.js';
 import { searchReferences } from '../infrastructure/referenceSources.js';
 import { createAiNamer, isAiNamingAvailable } from '../infrastructure/aiNamer.js';
 import { loadCategories } from '../infrastructure/categoryRepository.js';
@@ -131,6 +133,13 @@ export function createSuggestHandlers({
       }
     };
 
+    let bank = {};
+    try {
+      bank = await loadQuestionsImpl({ recent: true });
+    } catch {
+      // Banque illisible : on nomme quand même, sans elle
+    }
+
     let aiStatus = 'off';
     const fromAi = [];
     const useAi = ai !== false && aiAvailable();
@@ -139,22 +148,15 @@ export function createSuggestHandlers({
     if (!aiAlone) await lookUp();
     if (useAi) {
       try {
-        let examples = [];
-        let styles = [];
-        try {
-          const bank = await loadQuestionsImpl();
-          examples = pickExamples(bank, categories);
-          styles = stylesOf(bank, categories);
-        } catch {
-          // Pas d'exemples : l'IA nomme quand même
-        }
+        const styles = stylesOf(bank, categories);
         const found = await nameOnce({
           title: title.trim(),
           answer: answer.trim(),
           categoryNames,
           themes: aiAlone ? all.map(({ id, name }) => ({ id, name })) : [],
           candidates,
-          examples,
+          examples: pickExamples(bank, categories),
+          works: knownTitles(bank, categories),
           styles,
         });
         if (found) {
@@ -171,7 +173,10 @@ export function createSuggestHandlers({
     }
     if (aiAlone && fromAi.length === 0) await lookUp();
 
-    return { query, kind, suggestions: finalizeSuggestions([...fromAi, ...candidates]), ai: aiStatus };
+    const suggestions = [...fromAi, ...candidates].map((found) =>
+      asKnownWork(bank, found, categories.length > 0 ? categories : [found.category].filter(Boolean), answer)
+    );
+    return { query, kind, suggestions: finalizeSuggestions(suggestions), ai: aiStatus };
   }
 
   async function suggest(req, res) {

@@ -302,6 +302,19 @@ describe('questionRepository', () => {
       assert.notStrictEqual(second.updatedAt, undefined);
     });
 
+    test('un titre ajouté à un son est écrit sur toute l’œuvre, avec une nouvelle version', async () => {
+      const sound = (id, category) => ({ ...q(id, category), answer: 'One Piece' });
+      await writeRaw(JSON.stringify({ 'animes-openings': [sound('a', 'animes-openings')], 'animes-endings': [sound('b', 'animes-endings')] }));
+      const { siblings, ...saved } = await replaceQuestion('a', { ...sound('a', 'animes-openings'), aliases: ['OP'] });
+      const bank = await readJson();
+      assert.deepStrictEqual(bank['animes-openings'], [saved]);
+      assert.deepStrictEqual(bank['animes-endings'], siblings);
+      assert.deepStrictEqual(siblings[0].aliases, ['OP']);
+      // L'éditeur repart de la version rendue ; l'ancienne est refusée
+      await assert.rejects(replaceQuestion('b', sound('b', 'animes-endings')), QuestionConflictError);
+      await replaceQuestion('b', { ...siblings[0], startTime: 3 });
+    });
+
     test('deux questions différentes modifiées depuis deux onglets : rien ne se perd', async () => {
       await writeRaw(JSON.stringify({ films: [q('a', 'films'), q('b', 'films')] }));
       await replaceQuestion('a', { ...q('a', 'films'), answer: 'A modifiée' });

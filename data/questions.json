@@ -9355,7 +9355,10 @@
         "song": "Silhouette",
         "artist": "KANA-BOON",
         "year": "2014"
-      }
+      },
+      "aliases": [
+        "Naruto Shippuuden"
+      ]
     },
     {
       "id": "https://www.youtube.com/watch?v=8OkpRK2_gVs",
@@ -9375,7 +9378,12 @@
         "song": "Guren no Yumiya",
         "artist": "Linked Horizon",
         "year": "2013"
-      }
+      },
+      "aliases": [
+        "Shingeki no Kyojin",
+        "Attack on Titan",
+        "SNK"
+      ]
     },
     {
       "id": "https://www.youtube.com/watch?v=IHhNTt3oxtY",
@@ -9416,7 +9424,10 @@
         "song": "CHA-LA HEAD-CHA-LA",
         "artist": "Hironobu Kageyama",
         "year": "1989"
-      }
+      },
+      "aliases": [
+        "DBZ"
+      ]
     },
     {
       "id": "https://www.youtube.com/watch?v=EtGhFQ88mjc",
@@ -9458,7 +9469,11 @@
         "song": "Moonlight Densetsu",
         "artist": "DALI",
         "year": "1992"
-      }
+      },
+      "aliases": [
+        "Sailor Moon Crystal",
+        "Pretty Soldier Sailor Moon"
+      ]
     },
     {
       "id": "fddff775-f405-4bdb-ba13-802ec57211c6",
@@ -9501,7 +9516,10 @@
         "artist": "Eve",
         "year": "2020"
       },
-      "loudness": -6.1
+      "loudness": -6.1,
+      "aliases": [
+        "JJK"
+      ]
     },
     {
       "id": "460e7038-c6ba-4c17-a75b-ab3306f29123",
@@ -9534,7 +9552,8 @@
       "answer": "Fullmetal Alchemist: Brotherhood",
       "hint": "Alchimie",
       "aliases": [
-        "Fullmetal Alchemist"
+        "Fullmetal Alchemist",
+        "FMA"
       ],
       "duration": 91,
       "tags": [
@@ -9607,7 +9626,10 @@
         "artist": "YOASOBI",
         "year": "2023"
       },
-      "loudness": 7.6
+      "loudness": 7.6,
+      "aliases": [
+        "My Star"
+      ]
     },
     {
       "id": "19b397de-c405-4c5f-b5de-2985d88aa47e",
@@ -9627,7 +9649,10 @@
         "artist": "YOASOBI",
         "year": "2023"
       },
-      "loudness": -7.7
+      "loudness": -7.7,
+      "aliases": [
+        "Sousou no Frieren"
+      ]
     },
     {
       "id": "3d94e278-9077-4a60-bd36-623b6db7192b",
@@ -9866,7 +9891,8 @@
       "answer": "Kaguya-sama: Love Is War",
       "hint": "Conseil des élèves",
       "aliases": [
-        "Kaguya-sama"
+        "Kaguya-sama",
+        "Kaguya sama wa Kokurasetai"
       ],
       "duration": 91,
       "loudness": -1.4,
@@ -9889,7 +9915,8 @@
       "answer": "Your Lie in April",
       "hint": "Piano et violon",
       "aliases": [
-        "Shigatsu wa Kimi no Uso"
+        "Shigatsu wa Kimi no Uso",
+        "Ton mensonge en avril"
       ],
       "duration": 93,
       "tags": [
@@ -9923,7 +9950,10 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 4.8
+      "loudness": 4.8,
+      "aliases": [
+        "Steins Gate"
+      ]
     },
     {
       "id": "b23f1061-aa37-4b66-8e53-59c7f59af4f5",
@@ -10003,7 +10033,10 @@
         "artist": "SawanoHiroyuki[nZk]:TOMORROW X TOGETHER",
         "year": "2024"
       },
-      "loudness": 8.3
+      "loudness": 8.3,
+      "aliases": [
+        "Ore dake Level Up na Ken"
+      ]
     },
     {
       "id": "0e002546-f1d4-49ab-ab69-e39a5b5e9e29",
@@ -10024,7 +10057,10 @@
         "song": "Seishun Complex",
         "artist": "Kessoku Band",
         "year": "2022"
-      }
+      },
+      "aliases": [
+        "Bocchi"
+      ]
     },
     {
       "id": "919825f3-7d43-47f9-bcbf-01db74963160",
@@ -10074,7 +10110,8 @@
       "answer": "JoJo's Bizarre Adventure",
       "hint": "Stands",
       "aliases": [
-        "JoJo"
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
       ],
       "duration": 93,
       "loudness": -5,
@@ -10175,7 +10212,10 @@
         "song": "Redo",
         "artist": "Konomi Suzuki",
         "year": "2016"
-      }
+      },
+      "aliases": [
+        "Re Zero"
+      ]
     },
     {
       "id": "d3fd56ba-a818-4f7d-a384-7752e6bb791a",
@@ -10429,7 +10469,8 @@
       "answer": "Kaiju No. 8",
       "hint": "Monstres",
       "aliases": [
-        "Kaiju n°8"
+        "Kaiju n°8",
+        "Kaijuu 8-gou"
       ],
       "duration": 91,
       "loudness": -0.1,
@@ -10714,7 +10755,10 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": -4.9
+      "loudness": -4.9,
+      "aliases": [
+        "Psycho Pass"
+      ]
     },
     {
       "id": "6ea693ab-9ca1-4b99-ab6b-3b938a5a455e",
@@ -10883,7 +10927,8 @@
       "answer": "Puella Magi Madoka Magica",
       "hint": "Contrat de magical girl",
       "aliases": [
-        "Madoka Magica"
+        "Madoka Magica",
+        "Madoka"
       ],
       "duration": 90,
       "tags": [
@@ -11260,7 +11305,10 @@
         "Années 2010"
       ],
       "loudness": 6.9,
-      "still": true
+      "still": true,
+      "aliases": [
+        "Bungou Stray Dogs"
+      ]
     },
     {
       "id": "ccb8c3ee-bafe-4ffb-89df-292e207e7ce4",
@@ -11411,7 +11459,11 @@
         "year": "2011"
       },
       "loudness": 3,
-      "endTime": 90
+      "endTime": 90,
+      "aliases": [
+        "Fate Zero",
+        "Fate"
+      ]
     },
     {
       "id": "378a04c6-ea8f-43bf-909c-c6daf2e2778e",
@@ -11604,7 +11656,8 @@
       "answer": "Mushoku Tensei",
       "hint": "Réincarné sans emploi",
       "aliases": [
-        "Jobless Reincarnation"
+        "Jobless Reincarnation",
+        "Mushoku Tensei: Jobless Reincarnation"
       ],
       "duration": 89,
       "tags": [
@@ -12157,7 +12210,10 @@
         "song": "Dan Dan Kokoro Hikareteku",
         "artist": "FIELD OF VIEW",
         "year": "1996"
-      }
+      },
+      "aliases": [
+        "DBGT"
+      ]
     },
     {
       "id": "d0033ad2-147e-4342-a4cc-3fcba777caf9",
@@ -12218,7 +12274,10 @@
         "song": "Fighting Spirits ~Song for Beyblade~",
         "artist": "System-B",
         "year": "2001"
-      }
+      },
+      "aliases": [
+        "Bakuten Shoot Beyblade"
+      ]
     },
     {
       "id": "7d19d4dd-6675-4a6c-9f4c-82ff108b7362",
@@ -13558,7 +13617,8 @@
       "answer": "Fullmetal Alchemist",
       "hint": "Alchimie (2003)",
       "aliases": [
-        "Hagane no Renkinjutsushi"
+        "Hagane no Renkinjutsushi",
+        "FMA"
       ],
       "duration": 111,
       "fields": {
@@ -14317,7 +14377,8 @@
       "answer": "Sailor Moon",
       "hint": "Guerrières en jupette",
       "aliases": [
-        "Sailor Moon Crystal"
+        "Sailor Moon Crystal",
+        "Pretty Soldier Sailor Moon"
       ],
       "duration": 93,
       "fields": {
@@ -17381,8 +17442,7 @@
       "mediaUrl": "https://www.youtube.com/watch?v=kbsRaNXfsew",
       "answer": "Pokémon",
       "aliases": [
-        "Pocket Monsters",
-        "Pokemon"
+        "Pocket Monsters"
       ],
       "hint": "Un garçon à casquette et sa souris électrique",
       "duration": 88,
@@ -20783,7 +20843,10 @@
         "song": "Nagareboshi ~Shooting Star~",
         "artist": "HOME MADE KAZOKU",
         "year": "2007"
-      }
+      },
+      "aliases": [
+        "Naruto Shippuuden"
+      ]
     },
     {
       "id": "afc2af7b-3074-46c6-adfc-04e613c8f4bc",
@@ -20857,7 +20920,8 @@
       "hint": "Murs et géants",
       "aliases": [
         "Shingeki no Kyojin",
-        "Attack on Titan"
+        "Attack on Titan",
+        "SNK"
       ],
       "duration": 90,
       "tags": [
@@ -20891,7 +20955,10 @@
         "song": "Lost in Paradise",
         "artist": "ALI × AKLO",
         "year": "2020"
-      }
+      },
+      "aliases": [
+        "JJK"
+      ]
     },
     {
       "id": "93523bca-a75d-403d-b10d-1f4d1ffc60ad",
@@ -20956,7 +21023,10 @@
         "artist": "Queen Bee",
         "year": "2023"
       },
-      "loudness": 4.8
+      "loudness": 4.8,
+      "aliases": [
+        "My Star"
+      ]
     },
     {
       "id": "9251a715-87a3-45dc-b62d-b852c33efac6",
@@ -20977,7 +21047,10 @@
         "song": "Anytime Anywhere",
         "artist": "milet",
         "year": "2023"
-      }
+      },
+      "aliases": [
+        "Sousou no Frieren"
+      ]
     },
     {
       "id": "c2b8457d-ae31-46c2-b7df-d27a02647507",
@@ -21020,7 +21093,11 @@
         "Années 2000"
       ],
       "loudness": 6.3,
-      "still": true
+      "still": true,
+      "aliases": [
+        "Hagane no Renkinjutsushi",
+        "FMA"
+      ]
     },
     {
       "id": "d065edc6-d135-4590-b4be-1f2bedae49d2",
@@ -21030,7 +21107,8 @@
       "answer": "Fullmetal Alchemist: Brotherhood",
       "hint": "Alchimie",
       "aliases": [
-        "Fullmetal Alchemist"
+        "Fullmetal Alchemist",
+        "FMA"
       ],
       "duration": 92,
       "tags": [
@@ -21053,7 +21131,8 @@
       "answer": "JoJo's Bizarre Adventure",
       "hint": "Stands",
       "aliases": [
-        "JoJo"
+        "JoJo",
+        "JoJo no Kimyou na Bouken"
       ],
       "duration": 90,
       "tags": [
@@ -21187,7 +21266,8 @@
       "answer": "Puella Magi Madoka Magica",
       "hint": "Contrat de magical girl",
       "aliases": [
-        "Madoka Magica"
+        "Madoka Magica",
+        "Madoka"
       ],
       "duration": 90,
       "fields": {
@@ -21230,7 +21310,8 @@
       "answer": "Your Lie in April",
       "hint": "Piano et violon",
       "aliases": [
-        "Shigatsu wa Kimi no Uso"
+        "Shigatsu wa Kimi no Uso",
+        "Ton mensonge en avril"
       ],
       "duration": 92,
       "tags": [
@@ -21274,7 +21355,8 @@
       "answer": "Kaguya-sama: Love Is War",
       "hint": "Conseil des élèves",
       "aliases": [
-        "Kaguya-sama"
+        "Kaguya-sama",
+        "Kaguya sama wa Kokurasetai"
       ],
       "duration": 111,
       "endTime": 88,
@@ -21328,7 +21410,10 @@
         "song": "STYX HELIX",
         "artist": "MYTH & ROID",
         "year": "2016"
-      }
+      },
+      "aliases": [
+        "Re Zero"
+      ]
     },
     {
       "id": "7caeb60e-ae5f-41c3-941d-3dcf126a57f3",
@@ -21391,7 +21476,10 @@
         "artist": "Yui Sakakibara",
         "year": "2011"
       },
-      "loudness": -0.1
+      "loudness": -0.1,
+      "aliases": [
+        "Steins Gate"
+      ]
     },
     {
       "id": "10663337-ade0-4ed2-9201-4d8890399c41",
@@ -21476,7 +21564,10 @@
         "artist": "DEEN",
         "year": "1996"
       },
-      "loudness": 6.8
+      "loudness": 6.8,
+      "aliases": [
+        "DBGT"
+      ]
     },
     {
       "id": "6b21381c-fd99-4d47-bb1c-689a7b88340f",
@@ -21782,7 +21873,10 @@
         "song": "Distortion!!",
         "artist": "Kessoku Band",
         "year": "2022"
-      }
+      },
+      "aliases": [
+        "Bocchi"
+      ]
     },
     {
       "id": "11e8a064-8d87-46ae-9168-f26b830bf21c",
@@ -22029,7 +22123,10 @@
         "year": "2012"
       },
       "loudness": 6.6,
-      "still": true
+      "still": true,
+      "aliases": [
+        "Psycho Pass"
+      ]
     },
     {
       "id": "0bb5fca7-0d2c-4de7-b83a-74e4ca5785bd",
@@ -22138,7 +22235,11 @@
         "song": "EQUAL Romance",
         "artist": "CoCo",
         "year": "1989"
-      }
+      },
+      "aliases": [
+        "Ranma 1/2",
+        "Ranma"
+      ]
     },
     {
       "id": "0fb3707f-cb27-4808-ba69-cefdd6658840",
@@ -22224,7 +22325,10 @@
         "artist": "krage",
         "year": "2024"
       },
-      "loudness": -3.9
+      "loudness": -3.9,
+      "aliases": [
+        "Ore dake Level Up na Ken"
+      ]
     },
     {
       "id": "97a9ebaa-41ac-4bbc-85c5-6b9e1cbb132f",
@@ -22491,7 +22595,8 @@
       "answer": "Mushoku Tensei",
       "hint": "Réincarné sans emploi",
       "aliases": [
-        "Jobless Reincarnation"
+        "Jobless Reincarnation",
+        "Mushoku Tensei: Jobless Reincarnation"
       ],
       "duration": 106,
       "endTime": 88,
@@ -22535,7 +22640,8 @@
       "answer": "Kaiju No. 8",
       "hint": "Monstres",
       "aliases": [
-        "Kaiju n°8"
+        "Kaiju n°8",
+        "Kaijuu 8-gou"
       ],
       "duration": 90,
       "tags": [
@@ -23969,9 +24075,10 @@
       "mediaUrl": "https://www.youtube.com/watch?v=j3SlUmr_T4g",
       "answer": "Blood Blockade Battlefront",
       "aliases": [
-        "Kekkai Sensen"
+        "Kekkai Sensen",
+        "BBB"
       ],
-      "hint": "Hellsalem's Lot",
+      "hint": "Hellsalem's Lot et l'organisation Libra",
       "duration": 89,
       "fields": {
         "type": "Ending",
@@ -25838,7 +25945,10 @@
       "fields": {
         "song": "Circle of Life",
         "year": "1994"
-      }
+      },
+      "aliases": [
+        "The Lion King"
+      ]
     },
     {
       "id": "d6249f49-4ddc-4d83-a920-ebc3debbb054",
@@ -26261,7 +26371,10 @@
       "fields": {
         "song": "We Don't Talk About Bruno",
         "year": "2021"
-      }
+      },
+      "aliases": [
+        "Encanto, la fantastique famille Madrigal"
+      ]
     },
     {
       "id": "598db341-1161-4edf-9868-4cbf5f246ef6",
@@ -26302,7 +26415,10 @@
         "song": "Ce rêve bleu",
         "artist": "Julien Alluguette × Hiba Tawaji",
         "year": "1992"
-      }
+      },
+      "aliases": [
+        "Aladin"
+      ]
     },
     {
       "id": "fd7a5b00-0336-41f3-bb9a-505bcf28f448",
@@ -30558,7 +30674,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=H76_uW1Fnso",
       "answer": "L'Attaque des Titans",
-      "hint": "Bande originale",
+      "hint": "Murs et géants",
       "aliases": [
         "Shingeki no Kyojin",
         "Attack on Titan",
@@ -30582,7 +30698,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=vy63u2hKoPE",
       "answer": "L'Attaque des Titans",
-      "hint": "Bande originale",
+      "hint": "Murs et géants",
       "aliases": [
         "Shingeki no Kyojin",
         "Attack on Titan",
@@ -30606,9 +30722,10 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=J51JnY6rtMM",
       "answer": "Fullmetal Alchemist",
-      "hint": "Bande originale",
+      "hint": "Alchimie (2003)",
       "aliases": [
-        "Hagane no Renkinjutsushi"
+        "Hagane no Renkinjutsushi",
+        "FMA"
       ],
       "duration": 247,
       "still": true,
@@ -30628,7 +30745,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=GBC4azvwEVM",
       "answer": "Death Note",
-      "hint": "Bande originale",
+      "hint": "Un cahier qui tue",
       "duration": 184,
       "still": true,
       "tags": [
@@ -30647,7 +30764,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=4u6V6UisBz8",
       "answer": "Neon Genesis Evangelion",
-      "hint": "Bande originale",
+      "hint": "Robots géants et anges",
       "aliases": [
         "Evangelion"
       ],
@@ -30669,7 +30786,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lf901W4KUjw",
       "answer": "Fairy Tail",
-      "hint": "Bande originale",
+      "hint": "Guilde de mages",
       "duration": 152,
       "still": true,
       "tags": [
@@ -30688,7 +30805,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7JEjQG4-tpU",
       "answer": "Bleach",
-      "hint": "Bande originale",
+      "hint": "Shinigami",
       "duration": 277,
       "still": true,
       "tags": [
@@ -30707,7 +30824,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=1_PWdjym25g",
       "answer": "Kill la Kill",
-      "hint": "Bande originale",
+      "hint": "Uniformes",
       "duration": 248,
       "tags": [
         "Années 2010"
@@ -30726,7 +30843,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=jUuknk81n2w",
       "answer": "Sword Art Online",
-      "hint": "Bande originale",
+      "hint": "Prisonniers du jeu",
       "aliases": [
         "SAO"
       ],
@@ -30748,7 +30865,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=2Q9MqL83FeE",
       "answer": "Steins;Gate",
-      "hint": "Bande originale",
+      "hint": "Micro-ondes temporel",
       "aliases": [
         "Steins Gate"
       ],
@@ -30770,7 +30887,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=bzlHPlq8hIs",
       "answer": "Puella Magi Madoka Magica",
-      "hint": "Bande originale",
+      "hint": "Contrat de magical girl",
       "aliases": [
         "Madoka Magica",
         "Madoka"
@@ -30793,7 +30910,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=ZGXOWPZ64DA",
       "answer": "Solo Leveling",
-      "hint": "Bande originale",
+      "hint": "Chasseur de rang E",
       "aliases": [
         "Ore dake Level Up na Ken"
       ],
@@ -30814,7 +30931,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=Fgqb-sA6y-I",
       "answer": "Frieren",
-      "hint": "Bande originale",
+      "hint": "Elfe magicienne",
       "aliases": [
         "Sousou no Frieren"
       ],
@@ -30836,7 +30953,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=IqkZZZ6X8mQ",
       "answer": "Your Lie in April",
-      "hint": "Bande originale",
+      "hint": "Piano et violon",
       "aliases": [
         "Shigatsu wa Kimi no Uso",
         "Ton mensonge en avril"
@@ -30969,7 +31086,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=V2sfnICU2j4",
       "answer": "Hunter x Hunter",
-      "hint": "Bande originale",
+      "hint": "Chasseurs",
       "duration": 85,
       "still": true,
       "tags": [
@@ -31007,7 +31124,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=lllu4TZ_-M4",
       "answer": "Violet Evergarden",
-      "hint": "Bande originale",
+      "hint": "Poupée de souvenirs automatique",
       "duration": 173,
       "still": true,
       "tags": [
@@ -32095,8 +32212,8 @@
       "mediaUrl": "https://www.youtube.com/watch?v=zk_QxnVWHug",
       "answer": "Blanche-Neige et les Sept Nains",
       "aliases": [
-        "Blanche-Neige",
-        "Snow White"
+        "Snow White",
+        "Blanche-Neige"
       ],
       "hint": "Un jour mon prince viendra",
       "duration": 116,
@@ -33225,10 +33342,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=usb0Gxh6QRo",
       "answer": "Dragon Ball",
-      "hint": "Boules de cristal, version Club Dorothée",
-      "aliases": [
-        "Dragon Ball VF"
-      ],
+      "hint": "Garçon à queue de singe",
       "duration": 194,
       "tags": [
         "Années 80"
@@ -33264,7 +33378,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=KUBnnrvTC2o",
       "answer": "Dragon Ball Z",
-      "hint": "Super guerriers, version Club Dorothée",
+      "hint": "Saiyans",
       "aliases": [
         "DBZ"
       ],
@@ -33283,9 +33397,10 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=QAMZaObod-g",
       "answer": "Les Chevaliers du Zodiaque",
-      "hint": "Armures, version Club Dorothée",
+      "hint": "Des armures de bronze pour Athéna",
       "aliases": [
-        "Saint Seiya"
+        "Saint Seiya",
+        "Chevaliers du Zodiaque"
       ],
       "duration": 162,
       "still": true,
@@ -33303,7 +33418,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7m1oepRDHk8",
       "answer": "Nicky Larson",
-      "hint": "Nettoyeur, version Club Dorothée",
+      "hint": "Nettoyeur à Shinjuku",
       "aliases": [
         "City Hunter"
       ],
@@ -33323,8 +33438,9 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=7Aia5kozqoE",
       "answer": "Sailor Moon",
-      "hint": "Guerrières, version Club Dorothée",
+      "hint": "Guerrières en jupette",
       "aliases": [
+        "Sailor Moon Crystal",
         "Pretty Soldier Sailor Moon"
       ],
       "duration": 140,
@@ -33363,7 +33479,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=juQl2UbcD7w",
       "answer": "Olive et Tom",
-      "hint": "Football, version Club Dorothée",
+      "hint": "Football",
       "aliases": [
         "Captain Tsubasa"
       ],
@@ -33850,7 +33966,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=YhN4oAS3O4c",
       "answer": "Pokémon",
-      "hint": "Attrapez-les tous",
+      "hint": "Un garçon à casquette et sa souris électrique",
       "duration": 64,
       "tags": [
         "Années 90"
@@ -33858,7 +33974,10 @@
       "loudness": 0.5,
       "fields": {
         "year": "1997"
-      }
+      },
+      "aliases": [
+        "Pocket Monsters"
+      ]
     },
     {
       "id": "34939da5-407c-47a4-8105-42512e924549",
@@ -33920,10 +34039,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=_GxyAeUv7fA",
       "answer": "Shaman King",
-      "hint": "Tournoi des chamans",
-      "aliases": [
-        "Shaman King VF"
-      ],
+      "hint": "Chamans",
       "duration": 61,
       "tags": [
         "Années 2000"
@@ -34354,9 +34470,6 @@
       "mediaUrl": "https://www.youtube.com/watch?v=GkKx5fz31w8",
       "answer": "Kim Possible",
       "hint": "Lycéenne agent secret",
-      "aliases": [
-        "Kim Possible VF"
-      ],
       "duration": 56,
       "tags": [
         "Années 2000"
@@ -34593,10 +34706,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=8emFHDYsWcs",
       "answer": "One Piece",
-      "hint": "Pirate au chapeau de paille, générique français",
-      "aliases": [
-        "One Piece VF"
-      ],
+      "hint": "Pirates",
       "duration": 114,
       "tags": [
         "Années 90"
@@ -34667,7 +34777,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=hWpFR5cHIRQ",
       "answer": "Dragon Ball GT",
-      "hint": "Dernière saga de Goku, en VF",
+      "hint": "Boules de cristal noires",
       "aliases": [
         "DBGT"
       ],
@@ -34903,9 +35013,10 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=WpLov0xYnqk",
       "answer": "Ken le survivant",
-      "hint": "Arts martiaux après l'apocalypse",
+      "hint": "Tu ne le sais pas encore, mais tu es déjà mort",
       "aliases": [
         "Hokuto no Ken",
+        "Fist of the North Star",
         "Ken"
       ],
       "duration": 159,
@@ -35736,7 +35847,7 @@
       "type": "video",
       "mediaUrl": "https://www.youtube.com/watch?v=puObZPagWUU",
       "answer": "Yu-Gi-Oh!",
-      "hint": "Duel",
+      "hint": "Des cartes et un puzzle millénaire",
       "duration": 61,
       "loudness": -10.5,
       "tags": [
@@ -35744,7 +35855,8 @@
       ],
       "aliases": [
         "Yu Gi Oh",
-        "Yugioh"
+        "Yugioh",
+        "Yu-Gi-Oh! Duel Monsters"
       ],
       "fields": {
         "year": "2000"

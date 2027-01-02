@@ -1,21 +1,21 @@
 import { apiRequest } from '@/api/client'
-import type { Question, QuestionsData, Category } from '@/types'
+import type { Question, QuestionsData, SavedQuestion, Category } from '@/types'
 
 export const questionsApi = {
   getAll: async (): Promise<QuestionsData> => {
     return apiRequest<QuestionsData>('/api/questions')
   },
 
-  create: async (question: Question): Promise<Question> => {
-    return apiRequest<Question>('/api/questions', {
+  create: async (question: Question): Promise<SavedQuestion> => {
+    return apiRequest<SavedQuestion>('/api/questions', {
       method: 'POST',
       body: JSON.stringify(question),
     })
   },
 
   /** Remplace une question existante, en une seule écriture côté serveur (404 si elle n'existe plus) */
-  update: async (questionId: string, question: Question): Promise<Question> => {
-    return apiRequest<Question>(`/api/questions/${encodeURIComponent(questionId)}`, {
+  update: async (questionId: string, question: Question): Promise<SavedQuestion> => {
+    return apiRequest<SavedQuestion>(`/api/questions/${encodeURIComponent(questionId)}`, {
       method: 'PUT',
       body: JSON.stringify(question),
     })

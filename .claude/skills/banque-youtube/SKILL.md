@@ -13,5 +13,5 @@ Suivre `docs/banque/RECHERCHE-YOUTUBE.md` à la lettre : c'est le prompt du prop
 2. Dresser la liste (œuvre, numéro, morceau, artiste, année) et la faire valider si elle est longue ou si le thème est nouveau.
 3. Chercher et vérifier avec `tools/banque/yt.mjs` (`search`, `check`, `BANNED`), deux recherches à la fois au plus.
 4. Relire **chaque** choix à la main (titre et chaîne) : aucune reprise, aucun karaoké, aucune version étrangère. Dans le doute, pas d'extrait.
-5. Ajouter avec `answer`, `aliases`, `hint`, `fields`, `tags` (époque, style), `still`, `duration` ; puis `node tools/banque/loudness.mjs` pour le volume.
+5. Ajouter avec `answer`, `aliases` et `hint` (pour une œuvre déjà là, recopier ceux de ses autres sons ; l'indice d'un film dit la chanson), `fields`, `tags` (époque, style), `still`, `duration` ; puis `node tools/banque/loudness.mjs` pour le volume.
 6. `npm test`, commit `feat(banque): …`, et dire au propriétaire ce qui n'a pas été trouvé d'une source fiable.

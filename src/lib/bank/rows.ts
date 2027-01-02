@@ -436,29 +436,6 @@ export function twinsOf(row: Sought, bank: Row[], infos: CategoryInfo[]): Row[] 
     .sort((a, b) => Number(isDouble(row, b)) - Number(isDouble(row, a)) || inBlock(a, b))
 }
 
-/**
- * Une proposition sous le titre que la banque donne déjà à l'œuvre, pour ne pas la couper en deux :
- * « REBORN! » chez AniList est notre « Katekyo Hitman Reborn! ». Jamais celui d'une suite :
- * « Shrek 2 » accepte aussi « Shrek ».
- */
-export function withBankTitle<T extends { answer: string; aliases?: string[] }>(
-  found: T,
-  themes: Category[],
-  bank: Row[],
-  infos: CategoryInfo[]
-): T {
-  const name = plain(found.answer)
-  if (!name || themes.length === 0 || isSong({ themes })) return found
-  const universe = universeOf({ themes }, infos)
-  const near = bank.filter((row) => universeOf(row, infos) === universe)
-  if (near.some((row) => plainTitle(row) === name)) return found
-  const known = near.filter(
-    (row) => row.aliases.some((alias) => plain(alias) === name) && !plainTitle(row).startsWith(name)
-  )
-  if (new Set(known.map(plainTitle)).size !== 1) return found
-  return { ...found, answer: known[0].title, aliases: known[0].aliases }
-}
-
 /** À ajouter sans y regarder : rien ne manque, et rien de pareil dans la banque */
 export const isClean = (row: Row, twins: Row[]) =>
   row.gaps.length === 0 && !row.unsure && !twins.some((twin) => isSong(row) || isDouble(row, twin))

@@ -214,6 +214,31 @@ describe('POST /api/suggest', () => {
     assert.ok(received.candidates.length > 0);
   });
 
+  test('une œuvre de la banque : l’IA reçoit son titre, la fiche ses titres acceptés et son indice', async () => {
+    let received;
+    const { suggest } = createSuggestHandlers({
+      env: {},
+      fetchImpl: fakeFetch(),
+      loadCategoriesImpl: categories,
+      loadQuestionsImpl: async () => ({
+        animes: [{ id: '1', category: 'animes', answer: "L'Attaque des Titans", aliases: ['SNK'], hint: 'Murs et géants' }],
+      }),
+      aiNamer: async (input) => {
+        received = input;
+        return { answer: 'Attack on Titan', hint: '2013', aliases: ["L'Attaque des Titans", 'AoT'], fields: { song: 'Guren no Yumiya' } };
+      },
+    });
+    const { body } = await call(suggest, { title: 'Shingeki no Kyojin OP 1', categories: ['animes'] });
+    assert.deepStrictEqual(received.works, ["L'Attaque des Titans"]);
+    assert.deepStrictEqual(body.suggestions[0], {
+      answer: "L'Attaque des Titans",
+      hint: 'Murs et géants',
+      fields: { song: 'Guren no Yumiya' },
+      aliases: ['SNK'],
+      source: 'IA',
+    });
+  });
+
   test('l’IA choisit un style parmi ceux de la banque, époques exceptées', async () => {
     let received;
     let style = 'Rock';

@@ -40,15 +40,7 @@ import {
   type ExtractDraft,
   type Gap,
 } from '@/components/editor/extractDraft'
-import {
-  artistsLabel,
-  rowOfDraft,
-  tooLong,
-  twinsOf,
-  withBankTitle,
-  type ListId,
-  type Row,
-} from '@/lib/bank/rows'
+import { artistsLabel, rowOfDraft, tooLong, twinsOf, type ListId, type Row } from '@/lib/bank/rows'
 import { numberedTypeOf } from '@/lib/questionFields'
 import { useReturnFocus } from '@/hooks/useReturnFocus'
 import { useStable } from '@/hooks/useStable'
@@ -363,10 +355,7 @@ export default function SoundSheet({
   const suggest = (fill: typeof fillEmpty) => (suggestion: AnswerSuggestion) =>
     setFilled((all) => {
       const from = withTheme(all ?? draft, suggestion)
-      // Une réponse déjà là garde son titre
-      const typed = fill === fillEmpty && from.answer.trim()
-      const named = typed ? suggestion : withBankTitle(suggestion, from.categories, rows, infos)
-      return fill(from, named, kindOf(from.categories, infos))
+      return fill(from, suggestion, kindOf(from.categories, infos))
     })
 
   const submit = (event: FormEvent) => {

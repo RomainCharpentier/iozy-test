@@ -141,7 +141,7 @@ export function titleInQuery(title, query) {
 }
 
 // NFKD : « ８号 » (pleine chasse) vaut « 8号 »
-const compact = (value) => normalize(value).normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
+export const compact = (value) => normalize(value).normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
 
 /** Vrai si l'un des titres de l'œuvre contient la recherche, ou s'y lit. */
 export function sameWork(titles, query) {

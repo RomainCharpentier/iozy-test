@@ -298,7 +298,8 @@ export function questionOf(
     ...(videoId ? { type: 'video' as const, mediaUrl: watchUrlOf(videoId) } : {}),
     category: draft.categories.length === 1 ? draft.categories[0] : draft.categories,
     answer,
-    hint: draft.hint.trim() || composeHint(fields, defs) || undefined,
+    // L'indice d'un anime vaut pour tous ses sons : jamais l'année d'un seul opening
+    hint: draft.hint.trim() || (kind !== 'anime' && composeHint(fields, defs)) || undefined,
     ...(aliases.length > 0 ? { aliases } : {}),
     ...(Object.keys(fields).length > 0 ? { fields } : {}),
     ...(tags.length > 0 ? { tags } : {}),

@@ -49,3 +49,10 @@ test('les entrées ne sont pas modifiées', () => {
   mergeBanks({ base: {}, shipped: { films: [q('2')], jeux: [q('3')] }, saved });
   assert.deepEqual(saved, { films: [q('1')] });
 });
+
+test('un titre ajouté en ligne reste, et la correction du dépôt passe quand même', () => {
+  const base = { films: [q('1', { aliases: ['A'], hint: 'x' })] };
+  const shipped = { films: [q('1', { aliases: ['A', 'Dépôt'], hint: 'y', startTime: 5 })] };
+  const saved = { films: [q('1', { aliases: ['A', 'En ligne'], hint: 'x', updatedAt: 'x' })] };
+  assert.deepEqual(mergeBanks({ base, shipped, saved }), { films: [q('1', { aliases: ['A', 'En ligne'], hint: 'y', startTime: 5 })] });
+});
