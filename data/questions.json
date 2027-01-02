@@ -4390,7 +4390,8 @@
       "hint": "Pop française, années 2020",
       "duration": 180,
       "fields": {
-        "artist": "Helena"
+        "artist": "Helena",
+        "year": "2025"
       },
       "tags": [
         "Années 2020",
@@ -6515,7 +6516,8 @@
       "hint": "Rock japonais, années 2010",
       "duration": 267,
       "fields": {
-        "artist": "MAN WITH A MISSION"
+        "artist": "MAN WITH A MISSION",
+        "year": "2011"
       },
       "tags": [
         "Années 2010",
@@ -9351,7 +9353,8 @@
         "type": "Opening",
         "number": "16",
         "song": "Silhouette",
-        "artist": "KANA-BOON"
+        "artist": "KANA-BOON",
+        "year": "2014"
       }
     },
     {
@@ -9706,7 +9709,8 @@
       ],
       "fields": {
         "song": "Orange",
-        "artist": "SPYAIR"
+        "artist": "SPYAIR",
+        "year": "2024"
       },
       "loudness": 7.4
     },
@@ -9870,7 +9874,8 @@
         "type": "Opening",
         "number": "2",
         "song": "DADDY! DADDY! DO!",
-        "artist": "Masayuki Suzuki × Airi Suzuki"
+        "artist": "Masayuki Suzuki × Airi Suzuki",
+        "year": "2020"
       }
     },
     {
@@ -12633,7 +12638,8 @@
         "type": "Opening",
         "number": "7",
         "song": "Toumei Datta Sekai",
-        "artist": "Motohiro Hata"
+        "artist": "Motohiro Hata",
+        "year": "2010"
       },
       "endTime": 91,
       "tags": [
@@ -12680,7 +12686,8 @@
         "type": "Opening",
         "number": "8",
         "song": "Diver",
-        "artist": "NICO Touches the Walls"
+        "artist": "NICO Touches the Walls",
+        "year": "2010"
       },
       "endTime": 92,
       "tags": [
@@ -12703,7 +12710,8 @@
         "type": "Opening",
         "number": "9",
         "song": "Lovers",
-        "artist": "7!!"
+        "artist": "7!!",
+        "year": "2011"
       },
       "endTime": 91,
       "tags": [
@@ -12726,7 +12734,8 @@
         "type": "Opening",
         "number": "10",
         "song": "Newsong",
-        "artist": "tacica"
+        "artist": "tacica",
+        "year": "2011"
       },
       "endTime": 91,
       "tags": [
@@ -12749,7 +12758,8 @@
         "type": "Opening",
         "number": "15",
         "song": "Guren",
-        "artist": "DOES"
+        "artist": "DOES",
+        "year": "2014"
       },
       "endTime": 92,
       "tags": [
@@ -12772,7 +12782,8 @@
         "type": "Opening",
         "number": "14",
         "song": "Tsuki no Ookisa",
-        "artist": "Nogizaka46"
+        "artist": "Nogizaka46",
+        "year": "2013"
       },
       "endTime": 92,
       "tags": [
@@ -12795,7 +12806,8 @@
         "type": "Opening",
         "number": "13",
         "song": "Not Even Sudden Rain Can Defeat Me",
-        "artist": "NICO Touches the Walls"
+        "artist": "NICO Touches the Walls",
+        "year": "2013"
       },
       "tags": [
         "Années 2000"
@@ -12817,7 +12829,8 @@
         "type": "Opening",
         "number": "17",
         "song": "Kaze",
-        "artist": "Yamazaru"
+        "artist": "Yamazaru",
+        "year": "2015"
       },
       "endTime": 92,
       "tags": [
@@ -12836,7 +12849,8 @@
       "fields": {
         "type": "Opening",
         "song": "Believe",
-        "artist": "Folder5"
+        "artist": "Folder5",
+        "year": "2000"
       },
       "endTime": 102,
       "tags": [
@@ -12859,7 +12873,8 @@
         "type": "Opening",
         "number": "20",
         "song": "Kara no Kokoro",
-        "artist": "Anly"
+        "artist": "Anly",
+        "year": "2016"
       },
       "endTime": 92,
       "tags": [
@@ -12902,7 +12917,8 @@
       "fields": {
         "type": "Opening",
         "song": "Hikari e",
-        "artist": "The Babystars"
+        "artist": "The Babystars",
+        "year": "2002"
       },
       "endTime": 102,
       "tags": [
@@ -12921,7 +12937,8 @@
       "fields": {
         "type": "Opening",
         "song": "Bon Voyage!",
-        "artist": "Bon-Bon Blanco"
+        "artist": "Bon-Bon Blanco",
+        "year": "2003"
       },
       "endTime": 102,
       "tags": [
@@ -12940,7 +12957,8 @@
       "fields": {
         "type": "Opening",
         "song": "Share the World",
-        "artist": "TVXQ"
+        "artist": "TVXQ",
+        "year": "2009"
       },
       "tags": [
         "Années 90"
@@ -12959,7 +12977,8 @@
       "fields": {
         "type": "Opening",
         "song": "Jungle P",
-        "artist": "5050"
+        "artist": "5050",
+        "year": "2007"
       },
       "tags": [
         "Années 90"
@@ -12978,7 +12997,8 @@
       "fields": {
         "type": "Opening",
         "song": "One Day",
-        "artist": "The Rootless"
+        "artist": "The Rootless",
+        "year": "2010"
       },
       "tags": [
         "Années 90"
@@ -12997,7 +13017,8 @@
       "fields": {
         "type": "Opening",
         "song": "Wake up!",
-        "artist": "AAA"
+        "artist": "AAA",
+        "year": "2014"
       },
       "tags": [
         "Années 90"
@@ -13016,7 +13037,8 @@
       "fields": {
         "type": "Opening",
         "song": "Hands Up!",
-        "artist": "Kota Shinzato"
+        "artist": "Kota Shinzato",
+        "year": "2013"
       },
       "tags": [
         "Années 90"
@@ -13035,7 +13057,8 @@
       "fields": {
         "type": "Opening",
         "song": "Hard Knock Days",
-        "artist": "Generations"
+        "artist": "Generations",
+        "year": "2015"
       },
       "tags": [
         "Années 90"
@@ -13055,7 +13078,8 @@
         "type": "Opening",
         "number": "21",
         "song": "Super Powers",
-        "artist": "V6"
+        "artist": "V6",
+        "year": "2018"
       },
       "tags": [
         "Années 90"
@@ -13074,7 +13098,8 @@
       "fields": {
         "type": "Opening",
         "song": "Dreamin' On",
-        "artist": "Da-iCE"
+        "artist": "Da-iCE",
+        "year": "2020"
       },
       "tags": [
         "Années 90"
@@ -13093,7 +13118,8 @@
         "type": "Opening",
         "number": "22",
         "song": "Over the Top",
-        "artist": "Hiroshi Kitadani"
+        "artist": "Hiroshi Kitadani",
+        "year": "2019"
       },
       "endTime": 112,
       "tags": [
@@ -13112,7 +13138,8 @@
       "fields": {
         "type": "Opening",
         "song": "Paint",
-        "artist": "I Don't Like Mondays"
+        "artist": "I Don't Like Mondays",
+        "year": "2022"
       },
       "tags": [
         "Années 90"
@@ -13206,7 +13233,8 @@
       "fields": {
         "type": "Opening",
         "song": "My War",
-        "artist": "Shinsei Kamattechan"
+        "artist": "Shinsei Kamattechan",
+        "year": "2020"
       },
       "tags": [
         "Années 2010"
@@ -13229,7 +13257,8 @@
       "fields": {
         "type": "Opening",
         "song": "The Rumbling",
-        "artist": "SiM"
+        "artist": "SiM",
+        "year": "2022"
       },
       "endTime": 87,
       "tags": [
@@ -13251,7 +13280,8 @@
       "fields": {
         "type": "Opening",
         "song": "Kizuna no Kiseki",
-        "artist": "MAN WITH A MISSION × milet"
+        "artist": "MAN WITH A MISSION × milet",
+        "year": "2023"
       },
       "tags": [
         "Années 2010"
@@ -13273,7 +13303,8 @@
       "fields": {
         "type": "Opening",
         "song": "Mugen",
-        "artist": "MY FIRST STORY × HYDE"
+        "artist": "MY FIRST STORY × HYDE",
+        "year": "2024"
       },
       "endTime": 84,
       "tags": [
@@ -13524,7 +13555,8 @@
       "fields": {
         "type": "Opening",
         "song": "Period",
-        "artist": "Chemistry"
+        "artist": "Chemistry",
+        "year": "2010"
       },
       "tags": [
         "Années 2000"
@@ -13606,7 +13638,8 @@
         "type": "Opening",
         "number": "13",
         "song": "Ranbu no Melody",
-        "artist": "SID"
+        "artist": "SID",
+        "year": "2010"
       },
       "endTime": 86,
       "tags": [
@@ -13625,7 +13658,8 @@
       "fields": {
         "type": "Opening",
         "song": "Scar",
-        "artist": "Tatsuya Kitani"
+        "artist": "Tatsuya Kitani",
+        "year": "2022"
       },
       "tags": [
         "Années 2000"
@@ -13644,7 +13678,8 @@
         "type": "Opening",
         "number": "15",
         "song": "Masayume Chasing",
-        "artist": "BoA"
+        "artist": "BoA",
+        "year": "2014"
       },
       "endTime": 82,
       "tags": [
@@ -13988,7 +14023,8 @@
       "fields": {
         "type": "Opening",
         "song": "Rakuen",
-        "artist": "Fujifabric"
+        "artist": "Fujifabric",
+        "year": "2021"
       },
       "endTime": 92,
       "tags": [
@@ -14123,7 +14159,8 @@
       "fields": {
         "type": "Opening",
         "song": "Stone Ocean",
-        "artist": "ichigo"
+        "artist": "ichigo",
+        "year": "2021"
       },
       "tags": [
         "Années 2010"
@@ -14209,7 +14246,8 @@
       "fields": {
         "type": "Opening",
         "song": "Moon Pride",
-        "artist": "Momoiro Clover Z"
+        "artist": "Momoiro Clover Z",
+        "year": "2014"
       },
       "tags": [
         "Années 90"
@@ -14232,7 +14270,8 @@
       "fields": {
         "type": "Opening",
         "song": "Theme from Lupin III",
-        "artist": "Yuji Ohno"
+        "artist": "Yuji Ohno",
+        "year": "2021"
       },
       "endTime": 78,
       "tags": [
@@ -14652,7 +14691,8 @@
       "fields": {
         "type": "Opening",
         "song": "Soul Salvation",
-        "artist": "Megumi Hayashibara"
+        "artist": "Megumi Hayashibara",
+        "year": "2021"
       },
       "tags": [
         "Années 2000"
@@ -14815,7 +14855,8 @@
         "type": "Opening",
         "number": "11",
         "song": "Totsugeki Rock",
-        "artist": "THE CRO-MAGNONS"
+        "artist": "THE CRO-MAGNONS",
+        "year": "2012"
       },
       "endTime": 92,
       "tags": [
@@ -14838,7 +14879,8 @@
         "type": "Opening",
         "number": "12",
         "song": "Moshimo",
-        "artist": "Daisuke"
+        "artist": "Daisuke",
+        "year": "2012"
       },
       "tags": [
         "Années 2000"
@@ -14859,7 +14901,8 @@
       "fields": {
         "type": "Opening",
         "song": "Blood Circulator",
-        "artist": "ASIAN KUNG-FU GENERATION"
+        "artist": "ASIAN KUNG-FU GENERATION",
+        "year": "2016"
       },
       "tags": [
         "Années 2000"
@@ -14982,7 +15025,8 @@
       "fields": {
         "type": "Opening",
         "song": "DOWN BY LAW",
-        "artist": "THE RAMPAGE from EXILE TRIBE"
+        "artist": "THE RAMPAGE from EXILE TRIBE",
+        "year": "2019"
       },
       "endTime": 92,
       "tags": [
@@ -15024,7 +15068,8 @@
       "fields": {
         "type": "Opening",
         "song": "Strike Back",
-        "artist": "BACK-ON"
+        "artist": "BACK-ON",
+        "year": "2014"
       },
       "tags": [
         "Années 2000"
@@ -15147,7 +15192,8 @@
       "fields": {
         "type": "Opening",
         "song": "Kaibutsu",
-        "artist": "YOASOBI"
+        "artist": "YOASOBI",
+        "year": "2021"
       },
       "endTime": 104,
       "tags": [
@@ -15369,7 +15415,8 @@
       "fields": {
         "type": "Opening",
         "song": "No.1",
-        "artist": "DISH//"
+        "artist": "DISH//",
+        "year": "2021"
       },
       "tags": [
         "Années 2010"
@@ -15411,7 +15458,8 @@
       "fields": {
         "type": "Opening",
         "song": "Phoenix",
-        "artist": "BURNOUT SYNDROMES"
+        "artist": "BURNOUT SYNDROMES",
+        "year": "2020"
       },
       "tags": [
         "Années 2010"
@@ -15456,7 +15504,8 @@
       "fields": {
         "type": "Opening",
         "song": "Reweave",
-        "artist": "Konomi Suzuki"
+        "artist": "Konomi Suzuki",
+        "year": "2024"
       },
       "endTime": 92,
       "tags": [
@@ -15499,7 +15548,8 @@
         "type": "Opening",
         "number": "3",
         "song": "1",
-        "artist": "MOB CHOIR × sajou no hana"
+        "artist": "MOB CHOIR × sajou no hana",
+        "year": "2022"
       },
       "endTime": 92,
       "tags": [
@@ -15542,7 +15592,8 @@
         "type": "Opening",
         "number": "13",
         "song": "Sakura Mitsutsuki",
-        "artist": "SPYAIR"
+        "artist": "SPYAIR",
+        "year": "2012"
       },
       "endTime": 92,
       "tags": [
@@ -15562,7 +15613,8 @@
         "type": "Opening",
         "number": "15",
         "song": "Harukaze",
-        "artist": "SCANDAL"
+        "artist": "SCANDAL",
+        "year": "2011"
       },
       "endTime": 87,
       "tags": [
@@ -15694,7 +15746,8 @@
       "fields": {
         "type": "Opening",
         "song": "GIRI GIRI",
-        "artist": "Masayuki Suzuki × Suu"
+        "artist": "Masayuki Suzuki × Suu",
+        "year": "2022"
       },
       "endTime": 82,
       "tags": [
@@ -15885,7 +15938,8 @@
       "fields": {
         "type": "Opening",
         "song": "Realize",
-        "artist": "Konomi Suzuki"
+        "artist": "Konomi Suzuki",
+        "year": "2020"
       },
       "endTime": 92,
       "tags": [
@@ -16018,7 +16072,8 @@
         "type": "Opening",
         "number": "12",
         "song": "chAngE",
-        "artist": "miwa"
+        "artist": "miwa",
+        "year": "2010"
       },
       "endTime": 87,
       "tags": [
@@ -16101,7 +16156,8 @@
         "type": "Opening",
         "number": "12",
         "song": "Everlasting Shine",
-        "artist": "TOMORROW X TOGETHER"
+        "artist": "TOMORROW X TOGETHER",
+        "year": "2020"
       },
       "endTime": 92,
       "tags": [
@@ -16121,7 +16177,8 @@
         "type": "Opening",
         "number": "13",
         "song": "Grandeur",
-        "artist": "Snow Man"
+        "artist": "Snow Man",
+        "year": "2021"
       },
       "endTime": 92,
       "tags": [
@@ -16141,7 +16198,8 @@
         "type": "Opening",
         "number": "5",
         "song": "Egao no Mahou",
-        "artist": "MAGIC PARTY"
+        "artist": "MAGIC PARTY",
+        "year": "2010"
       },
       "endTime": 80,
       "tags": [
@@ -18606,6 +18664,7 @@
         "type": "Opening",
         "number": "1",
         "song": "Mission! Ken-Kou-Dai-Ichi",
+        "artist": "Kana Hanazawa × Tomoaki Maeno × Daisuke Ono × Kikuko Inoue",
         "year": "2018"
       },
       "tags": [
@@ -18762,6 +18821,7 @@
         "type": "Opening",
         "number": "1",
         "song": "Onegai Muscle",
+        "artist": "Fairouz Ai × Kaito Ishikawa",
         "year": "2019"
       },
       "tags": [
@@ -20647,7 +20707,8 @@
       "fields": {
         "type": "Ending",
         "song": "Akuma no Ko",
-        "artist": "Ai Higuchi"
+        "artist": "Ai Higuchi",
+        "year": "2022"
       },
       "loudness": 5.7
     },
@@ -22177,7 +22238,8 @@
         "type": "Ending",
         "number": "23",
         "song": "Endless Harmony",
-        "artist": "Beverly"
+        "artist": "Beverly",
+        "year": "2018"
       },
       "loudness": -5.3
     },
@@ -22481,7 +22543,8 @@
         "type": "Ending",
         "number": "13",
         "song": "Jitensha",
-        "artist": "OreSkaBand"
+        "artist": "OreSkaBand",
+        "year": "2010"
       },
       "endTime": 92,
       "tags": [
@@ -22528,7 +22591,8 @@
         "type": "Ending",
         "number": "40",
         "song": "Zetsu Zetsu",
-        "artist": "Swimy"
+        "artist": "Swimy",
+        "year": "2017"
       },
       "endTime": 92,
       "tags": [
@@ -22547,7 +22611,8 @@
       "fields": {
         "type": "Ending",
         "song": "Shining Ray",
-        "artist": "Janne Da Arc"
+        "artist": "Janne Da Arc",
+        "year": "2002"
       },
       "endTime": 63,
       "tags": [
@@ -22566,7 +22631,8 @@
       "fields": {
         "type": "Ending",
         "song": "Run! Run! Run!",
-        "artist": "Maki Otsuki"
+        "artist": "Maki Otsuki",
+        "year": "2000"
       },
       "endTime": 62,
       "tags": [
@@ -22697,7 +22763,8 @@
       "fields": {
         "type": "Ending",
         "song": "Itterasshai",
-        "artist": "Ai Higuchi"
+        "artist": "Ai Higuchi",
+        "year": "2023"
       },
       "tags": [
         "Années 2010"
@@ -22718,7 +22785,8 @@
       "fields": {
         "type": "Ending",
         "song": "Shirogane",
-        "artist": "LiSA"
+        "artist": "LiSA",
+        "year": "2021"
       },
       "tags": [
         "Années 2010"
@@ -22740,7 +22808,8 @@
       "fields": {
         "type": "Ending",
         "song": "Koi Kogare",
-        "artist": "milet"
+        "artist": "milet",
+        "year": "2023"
       },
       "endTime": 82,
       "tags": [
@@ -23283,7 +23352,8 @@
       "fields": {
         "type": "Ending",
         "song": "Another Heaven",
-        "artist": "Kanako Ito"
+        "artist": "Kanako Ito",
+        "year": "2011"
       },
       "still": true,
       "tags": [
@@ -23597,7 +23667,8 @@
       "fields": {
         "type": "Ending",
         "song": "Shout Baby",
-        "artist": "Ryokuoushoku Shakai"
+        "artist": "Ryokuoushoku Shakai",
+        "year": "2020"
       },
       "tags": [
         "Années 2010"
@@ -23615,7 +23686,8 @@
       "fields": {
         "type": "Ending",
         "song": "Watashi ga Iru Yo",
-        "artist": "TOMATO CUBE"
+        "artist": "TOMATO CUBE",
+        "year": "2001"
       },
       "endTime": 63,
       "tags": [
@@ -28447,7 +28519,10 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 3.1
+      "loudness": 3.1,
+      "fields": {
+        "year": "2014"
+      }
     },
     {
       "id": "23d479f5-e38f-4e93-8921-a107761e4e2f",
@@ -29001,7 +29076,10 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 3.8
+      "loudness": 3.8,
+      "fields": {
+        "year": "2018"
+      }
     },
     {
       "id": "26c759c3-5b72-40db-a94b-a424604f4a39",
@@ -32899,9 +32977,12 @@
       "duration": 154,
       "still": true,
       "tags": [
-        "Années 80"
+        "Avant 1980"
       ],
-      "loudness": 3.4
+      "loudness": 3.4,
+      "fields": {
+        "year": "1978"
+      }
     },
     {
       "id": "d90a682d-4d17-4d68-adf1-91ba9879d7c9",
@@ -33425,9 +33506,12 @@
       ],
       "duration": 41,
       "tags": [
-        "Années 80"
+        "Années 2000"
       ],
-      "loudness": -6.2
+      "loudness": -6.2,
+      "fields": {
+        "year": "2003"
+      }
     },
     {
       "id": "88853f08-6b4b-4318-9808-d2bb82da3727",
@@ -33553,9 +33637,12 @@
       ],
       "duration": 60,
       "tags": [
-        "Années 2000"
+        "Années 90"
       ],
-      "loudness": -7.4
+      "loudness": -7.4,
+      "fields": {
+        "year": "1999"
+      }
     },
     {
       "id": "9b70bc8c-801c-4e6b-bb48-44fad70b159e",
@@ -33790,7 +33877,10 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -1.2
+      "loudness": -1.2,
+      "fields": {
+        "year": "2002"
+      }
     },
     {
       "id": "80b4f548-d0d8-4eba-8f22-25120990006f",
@@ -34111,9 +34201,12 @@
       ],
       "duration": 60,
       "tags": [
-        "Années 2000"
+        "Années 90"
       ],
-      "loudness": -2.5
+      "loudness": -2.5,
+      "fields": {
+        "year": "1999"
+      }
     },
     {
       "id": "9323eaae-5baf-44f5-bc77-19acb25c893e",
@@ -34124,9 +34217,12 @@
       "hint": "Justicière masquée",
       "duration": 116,
       "tags": [
-        "Années 90"
+        "Années 2000"
       ],
-      "loudness": 2.6
+      "loudness": 2.6,
+      "fields": {
+        "year": "2000"
+      }
     },
     {
       "id": "5f46acf2-8a59-483f-b1e8-169cccf1445c",
@@ -34172,9 +34268,12 @@
       "hint": "Bande de glisse à Ocean Shores",
       "duration": 45,
       "tags": [
-        "Années 2000"
+        "Années 90"
       ],
-      "loudness": -1.5
+      "loudness": -1.5,
+      "fields": {
+        "year": "1999"
+      }
     },
     {
       "id": "ed9e3c6e-6ac2-4033-b6ac-b3eb665ffb3b",
@@ -34188,9 +34287,12 @@
       ],
       "duration": 60,
       "tags": [
-        "Années 2000"
+        "Années 90"
       ],
-      "loudness": 4
+      "loudness": 4,
+      "fields": {
+        "year": "1999"
+      }
     },
     {
       "id": "533fe74f-de6c-4c0d-9dd8-c5ee6833783f",
@@ -34225,7 +34327,10 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 3.6
+      "loudness": 3.6,
+      "fields": {
+        "year": "2006"
+      }
     },
     {
       "id": "e54c0e3f-ece1-4ce6-b7dd-fc9de6b5b724",
@@ -34314,9 +34419,12 @@
       ],
       "duration": 43,
       "tags": [
-        "Années 2000"
+        "Années 90"
       ],
-      "loudness": -4.3
+      "loudness": -4.3,
+      "fields": {
+        "year": "1998"
+      }
     },
     {
       "id": "907d7b14-3d90-4d34-b7d1-a58c65ae71de",
@@ -34468,9 +34576,12 @@
       ],
       "duration": 60,
       "tags": [
-        "Années 90"
+        "Années 80"
       ],
-      "loudness": 0.8
+      "loudness": 0.8,
+      "fields": {
+        "year": "1989"
+      }
     },
     {
       "id": "8b8f99b1-c780-4f71-a30b-0b92738269a5",
@@ -34661,9 +34772,12 @@
       ],
       "duration": 100,
       "tags": [
-        "Années 80"
+        "Avant 1980"
       ],
-      "loudness": 2.2
+      "loudness": 2.2,
+      "fields": {
+        "year": "1979"
+      }
     },
     {
       "id": "92c0868c-bbc0-4dd1-aee3-5812f134b804",
@@ -34873,7 +34987,10 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": -1.9
+      "loudness": -1.9,
+      "fields": {
+        "year": "1991"
+      }
     },
     {
       "id": "cbd8974f-f684-4185-a841-92207bc8d123",
@@ -35183,9 +35300,12 @@
       ],
       "duration": 58,
       "tags": [
-        "Années 2000"
+        "Années 90"
       ],
-      "loudness": -3.4
+      "loudness": -3.4,
+      "fields": {
+        "year": "1999"
+      }
     },
     {
       "id": "baec263e-15e3-4ff6-8001-9d9767335f27",
@@ -35218,9 +35338,12 @@
       ],
       "duration": 60,
       "tags": [
-        "Années 2000"
+        "Années 90"
       ],
-      "loudness": 4.3
+      "loudness": 4.3,
+      "fields": {
+        "year": "1999"
+      }
     },
     {
       "id": "aa3d750f-a7a4-40fb-8115-74ff09beb80f",
@@ -35335,7 +35458,10 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": -7.1
+      "loudness": -7.1,
+      "fields": {
+        "year": "1998"
+      }
     },
     {
       "id": "c53454aa-71d8-4824-9450-1fdc997d3333",
@@ -35690,7 +35816,10 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -4.4
+      "loudness": -4.4,
+      "fields": {
+        "year": "2008"
+      }
     },
     {
       "id": "10792100-0988-4f6e-bbe9-cbc02822f74c",
