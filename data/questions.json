@@ -9694,21 +9694,21 @@
       "id": "5161595b-cc71-4d72-9c5d-81f03b462c08",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=YkVjY1F-Eoc",
+      "mediaUrl": "https://www.youtube.com/watch?v=KCQV_s8QEqE",
       "answer": "Haikyu!!",
       "hint": "Volley",
       "aliases": [
         "Haikyuu"
       ],
-      "duration": 237,
-      "loudness": 7.3,
+      "duration": 108,
       "tags": [
         "Années 2010"
       ],
       "fields": {
         "song": "Orange",
         "artist": "SPYAIR"
-      }
+      },
+      "loudness": 7.4
     },
     {
       "id": "ec33d3f5-5163-4920-b86e-e7e419b473c4",
@@ -9795,12 +9795,10 @@
       "id": "28b578b1-efa5-45cc-8feb-c2450d261750",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=sCxyiE1pI0k",
+      "mediaUrl": "https://www.youtube.com/watch?v=9jvVBVcZ0-Y",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "duration": 219,
-      "startTime": 2,
-      "loudness": 0.1,
+      "duration": 92,
       "tags": [
         "Années 2000"
       ],
@@ -9810,7 +9808,8 @@
         "song": "Snow Fairy",
         "artist": "FUNKIST",
         "year": "2009"
-      }
+      },
+      "loudness": -5.5
     },
     {
       "id": "d6856c11-b815-4aff-b0e9-8726baa959f2",
@@ -9902,21 +9901,20 @@
       "id": "20781490-d472-44d6-9f61-e80be712a288",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=3TADlbgAXHY",
+      "mediaUrl": "https://www.youtube.com/watch?v=1Ch-_Q3fmQc",
       "answer": "Steins;Gate",
       "hint": "Micro-ondes temporel",
-      "duration": 256,
-      "still": true,
+      "duration": 93,
       "fields": {
         "type": "Opening",
         "song": "Hacking to the Gate",
         "artist": "Kanako Itou",
         "year": "2011"
       },
-      "loudness": 8.1,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": 4.8
     },
     {
       "id": "b23f1061-aa37-4b66-8e53-59c7f59af4f5",
@@ -10327,21 +10325,20 @@
       "id": "664eecd4-d04e-45f6-9640-a75b7e830f82",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=YS1PnXDUvYo",
+      "mediaUrl": "https://www.youtube.com/watch?v=xMRIpVBXGvY",
       "answer": "Dragon Ball Super",
       "hint": "Saiyans, la suite",
-      "duration": 217,
+      "duration": 80,
       "fields": {
         "type": "Opening",
         "song": "Chozetsu Dynamic",
         "artist": "Kazuya Yoshii",
         "year": "2015"
       },
-      "loudness": 7.8,
       "tags": [
         "Années 2010"
       ],
-      "still": true
+      "loudness": -13
     },
     {
       "id": "4faf241c-4f6e-4c2f-b040-0837f3a94980",
@@ -10370,24 +10367,23 @@
       "id": "b941c207-5e7f-4c3c-b102-068a5aa8f946",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=6gpcPYDkPdg",
+      "mediaUrl": "https://www.youtube.com/watch?v=QDezQD57h-g",
       "answer": "Cardcaptor Sakura",
       "hint": "Cartes magiques",
       "aliases": [
         "Sakura chasseuse de cartes"
       ],
-      "duration": 225,
-      "still": true,
+      "duration": 81,
       "fields": {
         "type": "Opening",
         "song": "Catch You Catch Me",
         "artist": "Megumi Hinata",
         "year": "1998"
       },
-      "loudness": 5.3,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -13.8
     },
     {
       "id": "7bfb1be3-9df6-4174-b5cf-cf969c139e96",
@@ -10563,21 +10559,20 @@
       "id": "f621b900-0c72-49a7-87fd-b478cc5c643d",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=GtrJMZfFN50",
+      "mediaUrl": "https://www.youtube.com/watch?v=jq6lGsW-85U",
       "answer": "Inuyasha",
       "hint": "Demi-démon",
-      "duration": 291,
-      "still": true,
+      "duration": 97,
       "fields": {
         "type": "Opening",
         "song": "Change the World",
         "artist": "V6",
         "year": "2000"
       },
-      "loudness": 7.9,
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 1.9
     },
     {
       "id": "b880255c-19cb-486d-8f65-8caa91304b8a",
@@ -10668,14 +10663,13 @@
       "id": "95194fa5-963d-4db4-8174-52a7a8b75a5b",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=vVGa8I0Atcg",
+      "mediaUrl": "https://www.youtube.com/watch?v=FwgMxjhXkKo",
       "answer": "Gurren Lagann",
       "hint": "Foreuse qui perce les cieux",
       "aliases": [
         "Tengen Toppa Gurren Lagann"
       ],
-      "duration": 261,
-      "loudness": -0.3,
+      "duration": 90,
       "tags": [
         "Années 2000"
       ],
@@ -10685,26 +10679,27 @@
         "song": "Sorairo Days",
         "artist": "Shoko Nakagawa",
         "year": "2007"
-      }
+      },
+      "loudness": -9.8
     },
     {
       "id": "3000529d-71bd-48e9-9261-305c0210756e",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=n-4SVb8ZoIU",
+      "mediaUrl": "https://www.youtube.com/watch?v=5diaZzBr4_M",
       "answer": "Psycho-Pass",
       "hint": "Sibyl",
-      "duration": 154,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "song": "abnormalize",
         "artist": "Ling tosite sigure",
         "year": "2012"
       },
-      "loudness": 1.1,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -4.9
     },
     {
       "id": "6ea693ab-9ca1-4b99-ab6b-3b938a5a455e",
@@ -10846,37 +10841,36 @@
       "id": "407d4308-25ad-4f27-9d49-cb89b8525d18",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=ZZvJY7_gyfw",
+      "mediaUrl": "https://www.youtube.com/watch?v=WveI4wVCF-4",
       "answer": "Mirai Nikki",
       "hint": "Jeu de survie entre élus d'un dieu",
       "aliases": [
         "Future Diary"
       ],
-      "duration": 240,
+      "duration": 92,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 3.7,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "Kuusou Mesorogiwi",
         "artist": "Yousei Teikoku",
         "year": "2011"
-      }
+      },
+      "loudness": -4.5
     },
     {
       "id": "6c04c704-34d1-4036-8ce8-aae2c8de869e",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=7EuTPTVpuNI",
+      "mediaUrl": "https://www.youtube.com/watch?v=OrgpX-_bFqM",
       "answer": "Puella Magi Madoka Magica",
       "hint": "Contrat de magical girl",
       "aliases": [
         "Madoka Magica"
       ],
-      "duration": 267,
-      "loudness": 2.8,
+      "duration": 90,
       "tags": [
         "Années 2010"
       ],
@@ -10886,7 +10880,8 @@
         "song": "Connect",
         "artist": "ClariS",
         "year": "2011"
-      }
+      },
+      "loudness": -4
     },
     {
       "id": "da8656ce-76a3-49bf-bc70-88e64714691f",
@@ -10954,15 +10949,14 @@
       "id": "606002b1-0ce3-4ea8-a975-edcf15ae3988",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=0DBkXcDU270",
+      "mediaUrl": "https://www.youtube.com/watch?v=YvvlGma6COM",
       "answer": "Kenshin le vagabond",
       "hint": "Épée à lame inversée",
       "aliases": [
         "Rurouni Kenshin",
         "Kenshin"
       ],
-      "duration": 255,
-      "still": true,
+      "duration": 93,
       "fields": {
         "type": "Opening",
         "song": "Sobakasu",
@@ -10972,26 +10966,26 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 4.8
+      "loudness": -2.1
     },
     {
       "id": "eac6052d-a4cd-4fd4-907c-bd922fa4895b",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=67K6oXHyf_Q",
+      "mediaUrl": "https://www.youtube.com/watch?v=ZRlvox383Ys",
       "answer": "Initial D",
       "hint": "Courses de montagne",
-      "duration": 318,
+      "duration": 93,
       "fields": {
         "type": "Opening",
         "song": "Around the World",
         "artist": "m.o.v.e",
         "year": "1998"
       },
-      "loudness": 1.1,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": -2.2
     },
     {
       "id": "c675ed1f-aac0-4f45-95d0-e074076533c3",
@@ -11061,23 +11055,23 @@
       "id": "dfbdc310-08b2-4967-a389-2dded1b89cad",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Uoox9fpmDP0",
+      "mediaUrl": "https://www.youtube.com/watch?v=MM8RufZr5lw",
       "answer": "Serial Experiments Lain",
       "hint": "Le Wired",
       "aliases": [
         "Lain"
       ],
-      "duration": 212,
+      "duration": 102,
       "fields": {
         "type": "Opening",
         "song": "Duvet",
         "artist": "Boa",
         "year": "1998"
       },
-      "loudness": -0.1,
       "tags": [
         "Années 90"
-      ]
+      ],
+      "loudness": 0.3
     },
     {
       "id": "283b4ce1-49bf-4cc7-b393-e74eb0d0adbb",
@@ -11210,20 +11204,20 @@
       "id": "19820ae7-753b-4766-8ee8-37947257c410",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=kQYLHjgUh_g",
+      "mediaUrl": "https://www.youtube.com/watch?v=-yox3tK8w2U",
       "answer": "Horimiya",
       "hint": "Double vie au lycée",
-      "duration": 265,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "song": "Iro Kousui",
         "artist": "Yoh Kamiyama",
         "year": "2021"
       },
-      "loudness": 7.1,
       "tags": [
         "Années 2020"
-      ]
+      ],
+      "loudness": -1.7
     },
     {
       "id": "333f31d0-e7b2-4d05-8293-e86f69a192d3",
@@ -11269,11 +11263,10 @@
       "id": "1fa6e8f9-81c0-41c3-a683-ebce53b43b82",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=We_uZ7-_HmM",
+      "mediaUrl": "https://www.youtube.com/watch?v=4BU8fmRpRY8",
       "answer": "Another",
       "hint": "Classe maudite",
-      "duration": 263,
-      "loudness": -10.3,
+      "duration": 90,
       "tags": [
         "Années 2010"
       ],
@@ -11283,28 +11276,28 @@
         "song": "Kyoumu Densen",
         "artist": "ALI PROJECT",
         "year": "2012"
-      }
+      },
+      "loudness": 3.6
     },
     {
       "id": "373cdc6b-f439-4856-8189-94d56843384d",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=9wh8FgsEtNQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=L90XoAtwMic",
       "answer": "Death Parade",
       "hint": "Bar de l'au-delà",
-      "duration": 214,
-      "startTime": 2,
+      "duration": 92,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.7,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "Flyers",
         "artist": "BRADIO",
         "year": "2015"
-      }
+      },
+      "loudness": 4
     },
     {
       "id": "ffa8534d-82e6-440c-8093-a4f3de9bead1",
@@ -11377,12 +11370,10 @@
       "id": "83aa1796-b3eb-4513-95ed-45039e48ddb6",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=GJ4yehnerHQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=t1Wkgj7mntM",
       "answer": "Fate/Zero",
       "hint": "Guerre du Graal",
-      "duration": 249,
-      "startTime": 3,
-      "loudness": 2.5,
+      "duration": 116,
       "tags": [
         "Années 2010"
       ],
@@ -11392,7 +11383,9 @@
         "song": "oath sign",
         "artist": "LiSA",
         "year": "2011"
-      }
+      },
+      "loudness": 3,
+      "endTime": 90
     },
     {
       "id": "378a04c6-ea8f-43bf-909c-c6daf2e2778e",
@@ -11580,25 +11573,24 @@
       "id": "5be482d1-5149-40b0-939e-4d557c7a52fc",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=hZ6TnKvB2rc",
+      "mediaUrl": "https://www.youtube.com/watch?v=pEoCT-Kv5CI",
       "answer": "Mushoku Tensei",
       "hint": "Réincarné sans emploi",
       "aliases": [
         "Jobless Reincarnation"
       ],
-      "duration": 264,
-      "still": true,
+      "duration": 89,
       "tags": [
         "Années 2020"
       ],
-      "loudness": 6.9,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "Tabibito no Uta",
         "artist": "Yuiko Ohara",
         "year": "2021"
-      }
+      },
+      "loudness": 2.1
     },
     {
       "id": "caa7eeaa-ed03-44cd-90d0-597e4ad6bb19",
@@ -11628,24 +11620,24 @@
       "id": "8d1389c0-391c-4ee3-9849-d71bd18c010c",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=FLs2faYqoNU",
+      "mediaUrl": "https://www.youtube.com/watch?v=zLcqgyzPpms",
       "answer": "Seven Deadly Sins",
       "hint": "Péchés capitaux",
       "aliases": [
         "Nanatsu no Taizai"
       ],
-      "duration": 236,
+      "duration": 90,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.3,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "Netsujou no Spectrum",
         "artist": "Ikimonogakari",
         "year": "2014"
-      }
+      },
+      "loudness": -1.4
     },
     {
       "id": "813ea175-7419-46c7-a263-59ac713f6089",
@@ -11675,15 +11667,13 @@
       "id": "ae8f890c-2f67-49eb-8c49-dcd9e74ec21e",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=PYZrO04MJS4",
+      "mediaUrl": "https://www.youtube.com/watch?v=jQ6gPyYNgPo",
       "answer": "Bakemonogatari",
       "hint": "Lycéen à moitié vampire",
       "aliases": [
         "Monogatari"
       ],
-      "duration": 284,
-      "endTime": 264,
-      "loudness": 4,
+      "duration": 92,
       "tags": [
         "Années 2000"
       ],
@@ -11692,7 +11682,8 @@
         "song": "Renai Circulation",
         "artist": "Kana Hanazawa",
         "year": "2009"
-      }
+      },
+      "loudness": -6.6
     },
     {
       "id": "16fb0f7b-48b1-4416-8913-714db7153d7b",
@@ -11859,21 +11850,21 @@
       "id": "92408887-babe-4413-a91f-7910309a46da",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=OI9aye8uTCk",
+      "mediaUrl": "https://www.youtube.com/watch?v=IZzSxLdLVp4",
       "answer": "Space Dandy",
       "hint": "Chasseur d'extraterrestres rares",
-      "duration": 333,
+      "duration": 91,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.8,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "Viva Namida",
         "artist": "Yasuyuki Okamura",
         "year": "2014"
-      }
+      },
+      "loudness": -7.3
     },
     {
       "id": "f95beb95-64e1-42d6-9554-12ea9a4e1592",
@@ -12033,20 +12024,20 @@
       "id": "db8c8670-d5b7-47bd-85d8-020e9f6c172f",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=KWqUaC-bJj8",
+      "mediaUrl": "https://www.youtube.com/watch?v=8vMRheOXO_w",
       "answer": "Bakuman",
       "hint": "Duo de mangakas",
-      "duration": 284,
+      "duration": 87,
       "fields": {
         "type": "Opening",
         "song": "Blue Bird",
         "artist": "Kobukuro",
         "year": "2010"
       },
-      "loudness": 7.1,
       "tags": [
         "Années 2010"
-      ]
+      ],
+      "loudness": -6
     },
     {
       "id": "2dfa98ac-57a4-4499-b221-d11c76c65798",
@@ -12076,26 +12067,25 @@
       "id": "03c862a2-a68a-4f8c-9d79-a5ca656a59a0",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=yiUuVRBaCy0",
+      "mediaUrl": "https://www.youtube.com/watch?v=qcqQIt-dF-E",
       "answer": "Cat's Eye",
       "hint": "Trois sœurs cambrioleuses",
       "aliases": [
         "Signé Cat's Eyes",
         "Cats Eyes"
       ],
-      "duration": 202,
-      "still": true,
+      "duration": 90,
       "tags": [
         "Années 80"
       ],
-      "loudness": -0.2,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "CAT'S EYE",
         "artist": "Anri",
         "year": "1983"
-      }
+      },
+      "loudness": -9.9
     },
     {
       "id": "d91bfa39-7178-47b6-ab0e-67858444c19a",
@@ -12202,14 +12192,13 @@
       "id": "7d19d4dd-6675-4a6c-9f4c-82ff108b7362",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=GZnVbAx5BE8",
+      "mediaUrl": "https://www.youtube.com/watch?v=FUih3S9Ai0A",
       "answer": "Magic Knight Rayearth",
       "hint": "Chevaliers magiques",
       "aliases": [
         "Rayearth"
       ],
-      "duration": 234,
-      "still": true,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "song": "Yuzurenai Negai",
@@ -12219,7 +12208,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 4.6
+      "loudness": 6.7
     },
     {
       "id": "e3f1519b-8396-4cb9-ac0e-81f3a9b839f8",
@@ -12294,11 +12283,10 @@
       "id": "962683d9-fbf0-4d3c-a2d1-65530f00d3a1",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=OTXYhpXezQ8",
+      "mediaUrl": "https://www.youtube.com/watch?v=oikvju7vAg4",
       "answer": "Durarara!!",
       "hint": "Ikebukuro",
-      "duration": 209,
-      "still": true,
+      "duration": 98,
       "fields": {
         "type": "Opening",
         "song": "Uragiri no Yuuyake",
@@ -12308,49 +12296,47 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 5.7
+      "loudness": 6
     },
     {
       "id": "f3fad992-c7c2-4a9d-b31c-98907dcc25dd",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=hlgc3_4WL0M",
+      "mediaUrl": "https://www.youtube.com/watch?v=sYJ6lip2LVI",
       "answer": "Ergo Proxy",
       "hint": "Ville sous dôme et androïdes",
-      "duration": 260,
-      "loudness": 6.6,
+      "duration": 107,
       "tags": [
         "Années 2000"
       ],
-      "still": true,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "kiri",
         "artist": "MONORAL",
         "year": "2006"
-      }
+      },
+      "loudness": 2.1
     },
     {
       "id": "5e453635-610b-4fee-8856-3cc051253f97",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=5WVuisSdAGk",
+      "mediaUrl": "https://www.youtube.com/watch?v=r5809hni1KE",
       "answer": "Mushishi",
       "hint": "Créatures invisibles et guérisseur errant",
-      "duration": 185,
-      "still": true,
+      "duration": 88,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 4.9,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "The Sore Feet Song",
         "artist": "Ally Kerr",
         "year": "2005"
-      }
+      },
+      "loudness": 1.1
     },
     {
       "id": "70b5d280-3edb-43e7-b9e6-4e6e16261827",
@@ -12399,22 +12385,21 @@
       "id": "40683ccd-c109-4566-8d18-8c610090f44d",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=abkzgSXSt1o",
+      "mediaUrl": "https://www.youtube.com/watch?v=6X-9LSdgiGw",
       "answer": "Clannad",
       "hint": "Famille dango",
-      "duration": 282,
-      "loudness": 3.8,
+      "duration": 92,
       "tags": [
         "Années 2000"
       ],
-      "still": true,
       "fields": {
         "type": "Opening",
         "number": "1",
         "song": "Mag Mell",
         "artist": "eufonius",
         "year": "2007"
-      }
+      },
+      "loudness": -7.9
     },
     {
       "id": "e0c88675-4eaf-441f-acc3-ed213da356b9",
@@ -13077,10 +13062,10 @@
       "id": "d5de359e-9640-4ef1-af27-963747000247",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=XPT91f5vU-k",
+      "mediaUrl": "https://www.youtube.com/watch?v=Vv5hiVyzp_U",
       "answer": "One Piece",
       "hint": "Pirates",
-      "duration": 267,
+      "duration": 120,
       "fields": {
         "type": "Opening",
         "song": "Dreamin' On",
@@ -13089,7 +13074,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 3.1
+      "loudness": 3.6
     },
     {
       "id": "51b120f9-9841-4c27-97fa-16c5704b4fbf",
@@ -13115,10 +13100,10 @@
       "id": "537f5119-0cf1-420f-8c5d-3d8e09a36ea2",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=eYh7prKmMio",
+      "mediaUrl": "https://www.youtube.com/watch?v=WgWPz8j0eUs",
       "answer": "One Piece",
       "hint": "Pirates",
-      "duration": 215,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "song": "Paint",
@@ -13127,7 +13112,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 7.1
+      "loudness": 4.7
     },
     {
       "id": "39a2c916-fac3-48be-99c7-1db7708c543a",
@@ -13666,13 +13651,13 @@
       "id": "28b6052a-4092-4e4c-a53b-bcb97654a5c0",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=2QpeSCXP2t0",
+      "mediaUrl": "https://www.youtube.com/watch?v=SF7r61u_cQg",
       "answer": "Haikyu!!",
       "hint": "Volley",
       "aliases": [
         "Haikyuu"
       ],
-      "duration": 180,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "song": "Imagination",
@@ -13682,7 +13667,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7
+      "loudness": -6.1
     },
     {
       "id": "dfb01be6-51bb-42a2-9c2a-1c9e7ef78747",
@@ -13780,13 +13765,13 @@
       "id": "db30c9af-14c7-49dd-a8b6-dfc3acb2c4d7",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=v2tmzEuVEz8",
+      "mediaUrl": "https://www.youtube.com/watch?v=3hdJ8PKNXrc",
       "answer": "Sword Art Online",
       "hint": "Prisonniers du jeu",
       "aliases": [
         "SAO"
       ],
-      "duration": 223,
+      "duration": 117,
       "fields": {
         "type": "Opening",
         "song": "ADAMAS",
@@ -13796,7 +13781,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 9
+      "loudness": 6,
+      "endTime": 90
     },
     {
       "id": "a2f631de-c5be-438f-b5b4-0ac30f1d7dbc",
@@ -14253,7 +14239,7 @@
       "id": "ccba0b62-3601-4041-a0a9-be696f799b67",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=-P_B2AC5WJM",
+      "mediaUrl": "https://www.youtube.com/watch?v=wl_b8GpWbQA",
       "answer": "Fate/stay night: Unlimited Blade Works",
       "hint": "Guerre du Graal",
       "aliases": [
@@ -14261,7 +14247,7 @@
         "Fate/stay night",
         "Unlimited Blade Works"
       ],
-      "duration": 260,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "song": "ideal white",
@@ -14271,7 +14257,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.5
+      "loudness": 1.1
     },
     {
       "id": "a26a4dab-c81f-4500-b4cb-6b73644ff1f7",
@@ -14456,13 +14442,13 @@
       "id": "bafd40c5-3f3b-4590-8cd2-3b30e219f15f",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=U_Ry2dM0B34",
+      "mediaUrl": "https://www.youtube.com/watch?v=JvVIq36OXAg",
       "answer": "To Your Eternity",
       "hint": "Un orbe immortel",
       "aliases": [
         "Fumetsu no Anata e"
       ],
-      "duration": 199,
+      "duration": 89,
       "fields": {
         "type": "Opening",
         "song": "Pink Blood",
@@ -14472,7 +14458,7 @@
       "tags": [
         "Années 2020"
       ],
-      "loudness": -6.3
+      "loudness": -7.2
     },
     {
       "id": "0fd7de55-0405-4f65-b2f4-afeb3f58bc7d",
@@ -14607,14 +14593,14 @@
       "id": "eb2d1db9-3fce-43cf-be2d-b1f0f1ee1022",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=KbT3JsJmd14",
+      "mediaUrl": "https://www.youtube.com/watch?v=-1N3cm__psQ",
       "answer": "Rascal Does Not Dream of Bunny Girl Senpai",
       "hint": "Syndrome de la puberté",
       "aliases": [
         "Seishun Buta Yarou",
         "Bunny Girl Senpai"
       ],
-      "duration": 263,
+      "duration": 117,
       "fields": {
         "type": "Opening",
         "song": "Kimi no Sei",
@@ -14624,8 +14610,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 9.3,
-      "still": true
+      "loudness": 3,
+      "endTime": 90
     },
     {
       "id": "3d8f3645-791f-448b-be57-e39b16c37c78",
@@ -14721,13 +14707,13 @@
       "id": "633868df-7b02-4549-ad61-13b672209940",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=93RSEzVlgBs",
+      "mediaUrl": "https://www.youtube.com/watch?v=a772kuDLGO8",
       "answer": "Gundam SEED",
       "hint": "Mechas",
       "aliases": [
         "Gundam"
       ],
-      "duration": 260,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "song": "INVOKE",
@@ -14737,20 +14723,19 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 7.5,
-      "still": true
+      "loudness": 1.3
     },
     {
       "id": "3cf9ab5f-99ac-4b34-9d90-54d3bcd76677",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=VUOgmg0RXrE",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ddzy_otb6bY",
       "answer": "Gundam 00",
       "hint": "Mechas",
       "aliases": [
         "Gundam"
       ],
-      "duration": 254,
+      "duration": 96,
       "fields": {
         "type": "Opening",
         "song": "Daybreak's Bell",
@@ -14760,7 +14745,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.6
+      "loudness": -5
     },
     {
       "id": "a9a2b46c-cc4d-4421-9f53-08eec79251d5",
@@ -15004,25 +14989,24 @@
       "id": "3c272972-be99-41a5-aff0-57a173daba00",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=bdU0J4_TCLQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=CW3M89k27bs",
       "answer": "Dragon Ball Kai",
       "hint": "Saiyans, version remontée",
       "aliases": [
         "Dragon Ball Z Kai",
         "DBZ Kai"
       ],
-      "duration": 266,
+      "duration": 85,
       "fields": {
         "type": "Opening",
         "song": "Dragon Soul",
         "artist": "Takayoshi Tanimoto",
         "year": "2009"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 7.3
+      "loudness": -7
     },
     {
       "id": "9ff21263-4e46-4e20-b9d9-2223095f1bfd",
@@ -15068,21 +15052,20 @@
       "id": "968239d5-460b-4359-987c-af21876e9ba6",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=jJaW8NUdUUc",
+      "mediaUrl": "https://www.youtube.com/watch?v=y1s0-X9O2ho",
       "answer": "Darker than Black",
       "hint": "Contractants",
-      "duration": 282,
+      "duration": 88,
       "fields": {
         "type": "Opening",
         "song": "HOWLING",
         "artist": "abingdon boys school",
         "year": "2007"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.9
+      "loudness": 0.5
     },
     {
       "id": "893131d9-be7b-40b7-9aac-521fa3bcaff1",
@@ -15110,33 +15093,32 @@
       "id": "93efce3e-9aa6-4382-af95-532f418e82d1",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=AuwxFEXhALU",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ca57iJKfIvo",
       "answer": "Sword Art Online",
       "hint": "Prisonniers du jeu",
       "aliases": [
         "SAO"
       ],
-      "duration": 253,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "song": "Courage",
         "artist": "Haruka Tomatsu",
         "year": "2014"
       },
-      "still": true,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.6
+      "loudness": -4.4
     },
     {
       "id": "294a7058-6e69-4efa-a0aa-23f913ec98bc",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=7wkj5NCSzbU",
+      "mediaUrl": "https://www.youtube.com/watch?v=hbWgTrl1My8",
       "answer": "Nisekoi",
       "hint": "Fausse petite amie",
-      "duration": 272,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "song": "Click",
@@ -15146,7 +15128,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.8,
+      "loudness": -6,
       "still": true
     },
     {
@@ -15215,24 +15197,23 @@
       "id": "8be94855-d64a-4848-bada-20559490a2ed",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=L8m0NZyMXhA",
+      "mediaUrl": "https://www.youtube.com/watch?v=27asl-_EZbs",
       "answer": "Olive et Tom",
       "hint": "Football",
       "aliases": [
         "Captain Tsubasa"
       ],
-      "duration": 181,
+      "duration": 86,
       "fields": {
         "type": "Opening",
         "song": "Moete Hero",
         "artist": "Hiroyuki Okita",
         "year": "1983"
       },
-      "still": true,
       "tags": [
         "Années 80"
       ],
-      "loudness": 5.1
+      "loudness": -12
     },
     {
       "id": "c9f934bd-2471-4e8f-80ce-c5282dc837de",
@@ -15261,13 +15242,13 @@
       "id": "bb84abd6-7011-4495-9119-e0caac3765f3",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=BpAZbM6FYkE",
+      "mediaUrl": "https://www.youtube.com/watch?v=co7edYIEjys",
       "answer": "Kabaneri of the Iron Fortress",
       "hint": "Train blindé",
       "aliases": [
         "Koutetsujou no Kabaneri"
       ],
-      "duration": 294,
+      "duration": 91,
       "fields": {
         "type": "Opening",
         "song": "Kabaneri of the Iron Fortress",
@@ -15277,7 +15258,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.4
+      "loudness": -3.3
     },
     {
       "id": "31a5d32b-8934-4878-a92e-3d1e6e8fdecc",
@@ -15588,13 +15569,13 @@
       "id": "aa98f0b7-1c6a-49ae-a0e9-498ef67990d7",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=hoxUfOTE5II",
+      "mediaUrl": "https://www.youtube.com/watch?v=UgQeSizFJ3A",
       "answer": "Sword Art Online",
       "hint": "Prisonniers du jeu",
       "aliases": [
         "SAO"
       ],
-      "duration": 248,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "song": "IGNITE",
@@ -15604,7 +15585,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.2
+      "loudness": 1.7
     },
     {
       "id": "24574fff-379f-4db2-9362-a9139ab73cb2",
@@ -15786,10 +15767,10 @@
       "id": "80e1faaa-11d8-4463-a7be-b8f28e84224b",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=ZWre4Mde13I",
+      "mediaUrl": "https://www.youtube.com/watch?v=7X-QtQqbWR0",
       "answer": "Golden Time",
       "hint": "Amnésie à la fac",
-      "duration": 223,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "song": "Golden Time",
@@ -15799,7 +15780,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": -1.6
+      "loudness": -0.9
     },
     {
       "id": "ea728fed-35dd-444c-b302-b84cba602ae5",
@@ -16281,14 +16262,14 @@
       "id": "54472843-37ac-4401-9949-bf6669eb1d26",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=FdF124WwqZE",
+      "mediaUrl": "https://www.youtube.com/watch?v=Bm1n0zF0yEk",
       "answer": "Théo ou la Batterie de la victoire",
       "aliases": [
         "Touch",
         "Théo"
       ],
       "hint": "Baseball, jumeaux et voisine",
-      "duration": 193,
+      "duration": 88,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16296,11 +16277,10 @@
         "artist": "Yoshimi Iwasaki",
         "year": "1985"
       },
-      "still": true,
       "tags": [
         "Années 80"
       ],
-      "loudness": 2.6
+      "loudness": 0.7
     },
     {
       "id": "73a8ec68-1cca-4eb4-9c29-07a604896505",
@@ -16331,14 +16311,14 @@
       "id": "4844f39d-6967-44d4-a8e7-04dbdd6f33cf",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=pPZ8QRfzOko",
+      "mediaUrl": "https://www.youtube.com/watch?v=m0tGDSiYL4o",
       "answer": "Vision d'Escaflowne",
       "aliases": [
         "Escaflowne",
         "Tenkuu no Escaflowne"
       ],
       "hint": "Lycéenne, tarot et armure géante",
-      "duration": 215,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16346,11 +16326,10 @@
         "artist": "Maaya Sakamoto",
         "year": "1996"
       },
-      "still": true,
       "tags": [
         "Années 90"
       ],
-      "loudness": 4
+      "loudness": -2.6
     },
     {
       "id": "31ecbf0e-fb1e-4eab-b02d-7ccd58686d85",
@@ -16396,13 +16375,13 @@
       "id": "3eeed55b-e17e-495f-8409-a38cd1854c2a",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=mNAwUyjzYsM",
+      "mediaUrl": "https://www.youtube.com/watch?v=GepvEq1HGyU",
       "answer": "Blood+",
       "aliases": [
         "Blood Plus"
       ],
       "hint": "Saya et son sabre contre les chiroptères",
-      "duration": 272,
+      "duration": 94,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16410,23 +16389,22 @@
         "artist": "Hitomi Takahashi",
         "year": "2005"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 6.8
+      "loudness": -1.1
     },
     {
       "id": "07377391-81e4-4fac-8a4e-c0352d79e6e7",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=FtdidIC1t5w",
+      "mediaUrl": "https://www.youtube.com/watch?v=gfZh80kZm3g",
       "answer": "Nodame Cantabile",
       "aliases": [
         "Nodame"
       ],
       "hint": "Pianiste désordonnée au conservatoire",
-      "duration": 253,
+      "duration": 80,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16434,23 +16412,22 @@
         "artist": "SUEMITSU & THE SUEMITH",
         "year": "2007"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 8.6
+      "loudness": -4.4
     },
     {
       "id": "cd44c9a8-72e2-425e-99e0-399447943424",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=VyYC49rXiSw",
+      "mediaUrl": "https://www.youtube.com/watch?v=y-vmhUs-iNw",
       "answer": "Inazuma Eleven",
       "aliases": [
         "Inazuma 11"
       ],
       "hint": "Football et super-techniques",
-      "duration": 262,
+      "duration": 89,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16458,23 +16435,22 @@
         "artist": "T-Pistonz+KMC",
         "year": "2008"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 6.7
+      "loudness": 1.2
     },
     {
       "id": "4220045c-50ce-441d-afb4-200ac57d9072",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=TEzmU7YSXJs",
+      "mediaUrl": "https://www.youtube.com/watch?v=5M2duH2bz6A",
       "answer": "Eden of the East",
       "aliases": [
         "Higashi no Eden"
       ],
       "hint": "Un amnésique et un téléphone à dix milliards",
-      "duration": 299,
+      "duration": 81,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16485,7 +16461,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -5.5
+      "loudness": -1.6
     },
     {
       "id": "4c281fe3-e765-4004-a544-c21201c1242c",
@@ -16581,13 +16557,13 @@
       "id": "72c17dfb-5c4b-44e4-bf2a-8eed76268e75",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=txyKlKQtITk",
+      "mediaUrl": "https://www.youtube.com/watch?v=GPKqy_kWCAo",
       "answer": "Magi",
       "aliases": [
         "Magi: The Labyrinth of Magic"
       ],
       "hint": "Aladdin, Alibaba et des donjons",
-      "duration": 219,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16598,19 +16574,19 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 5.6
+      "loudness": -2.2
     },
     {
       "id": "218a03c6-cbb6-456e-a560-f49170560bed",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=JQsVsXfR3WQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=hJ94UdUQXCQ",
       "answer": "Space Brothers",
       "aliases": [
         "Uchuu Kyoudai"
       ],
       "hint": "Deux frères veulent aller sur la Lune",
-      "duration": 286,
+      "duration": 91,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16618,20 +16594,19 @@
         "artist": "Unicorn",
         "year": "2012"
       },
-      "still": true,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.3
+      "loudness": 2.8
     },
     {
       "id": "8d1a6a54-37f8-4a63-bf8c-196d52e93d10",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=d2Kj7YybM5o",
+      "mediaUrl": "https://www.youtube.com/watch?v=SXTLVPt2GD4",
       "answer": "Log Horizon",
       "hint": "Joueurs coincés dans leur jeu en ligne",
-      "duration": 265,
+      "duration": 117,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -16642,7 +16617,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 1.3
+      "loudness": 3.8,
+      "endTime": 90
     },
     {
       "id": "74b128ad-8ce7-4b06-8d5a-a6cb205da648",
@@ -17013,14 +16989,14 @@
       "id": "6827924a-89cc-41eb-88eb-3d655f519935",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=qufNCifidT8",
+      "mediaUrl": "https://www.youtube.com/watch?v=vHakD2ObkVE",
       "answer": "SK8 the Infinity",
       "aliases": [
         "SK8",
         "Skate the Infinity"
       ],
       "hint": "Courses de skate clandestines",
-      "duration": 174,
+      "duration": 86,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17031,7 +17007,7 @@
       "tags": [
         "Années 2020"
       ],
-      "loudness": 7.8
+      "loudness": -2.4
     },
     {
       "id": "89fbe113-0104-4c9d-bf3f-2b79509af83b",
@@ -17251,10 +17227,10 @@
       "id": "5112c9e2-9985-4928-895c-b9937fe565c3",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=MVTJKUwI76I",
+      "mediaUrl": "https://www.youtube.com/watch?v=orf03Nv8Bnc",
       "answer": "Love Hina",
       "hint": "Un étudiant gérant d'une pension de filles",
-      "duration": 193,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17262,11 +17238,10 @@
         "artist": "Megumi Hayashibara",
         "year": "2000"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.8
+      "loudness": -2.9
     },
     {
       "id": "0d1c0942-78ee-4a33-8113-7b134a66ad41",
@@ -17297,14 +17272,14 @@
       "id": "0c6a0744-e77b-4067-a58d-59d134dd4221",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=0-brcHX7sME",
+      "mediaUrl": "https://www.youtube.com/watch?v=BGqSVozMRI4",
       "answer": "xxxHOLiC",
       "aliases": [
         "xxxHolic",
         "Holic"
       ],
       "hint": "La boutique de Yûko exauce les vœux",
-      "duration": 283,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17314,7 +17289,8 @@
       },
       "tags": [
         "Années 2000"
-      ]
+      ],
+      "loudness": 6.8
     },
     {
       "id": "9523eb08-c99b-4b5e-a4f3-466338b02cb4",
@@ -17344,10 +17320,10 @@
       "id": "a9cb785b-0b8f-4fe2-b499-decc3295eb2b",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=RAxZogA4KCw",
+      "mediaUrl": "https://www.youtube.com/watch?v=OStwFOKfWOk",
       "answer": "Vampire Knight",
       "hint": "Une classe de jour, une classe de nuit",
-      "duration": 252,
+      "duration": 94,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17355,11 +17331,10 @@
         "artist": "ON/OFF",
         "year": "2008"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.7
+      "loudness": -4.5
     },
     {
       "id": "00b7609d-d666-4d7e-9932-744ab2bb9fba",
@@ -17459,13 +17434,13 @@
       "id": "986f2d6c-a948-4a8a-b160-1a0372a425a1",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=kboaffQRIic",
+      "mediaUrl": "https://www.youtube.com/watch?v=Px9FvddtgpM",
       "answer": "Ping Pong the Animation",
       "aliases": [
         "Ping Pong"
       ],
       "hint": "Smile et Peco",
-      "duration": 180,
+      "duration": 89,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17473,20 +17448,19 @@
         "artist": "Bakudan Johnny",
         "year": "2014"
       },
-      "still": true,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.9
+      "loudness": 4.5
     },
     {
       "id": "0b222671-285b-437f-8819-8963fdbcd53a",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=wol-XHb1VhM",
+      "mediaUrl": "https://www.youtube.com/watch?v=qnm-MC5YSzE",
       "answer": "Barakamon",
       "hint": "Un calligraphe exilé sur une île",
-      "duration": 279,
+      "duration": 91,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17497,19 +17471,19 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.8
+      "loudness": -8.1
     },
     {
       "id": "9348b71b-587c-463c-864c-6bddc1ee9956",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=dMGFcDByan4",
+      "mediaUrl": "https://www.youtube.com/watch?v=7BmxmRnKnZg",
       "answer": "Ajin",
       "aliases": [
         "Ajin: Demi-Human"
       ],
       "hint": "Des humains qui ne peuvent pas mourir",
-      "duration": 245,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17520,7 +17494,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 5.4
+      "loudness": -6.7
     },
     {
       "id": "454ead0d-7512-4432-8c67-04d4327c526b",
@@ -17572,13 +17546,13 @@
       "id": "e9de4f3c-561a-4003-8336-80dea6d4ece5",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=ZwfjS5CvedM",
+      "mediaUrl": "https://www.youtube.com/watch?v=JP9SQEbFAK0",
       "answer": "Aldnoah.Zero",
       "aliases": [
         "Aldnoah Zero"
       ],
       "hint": "La Terre contre l'empire de Mars",
-      "duration": 323,
+      "duration": 91,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17589,7 +17563,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 4.9
+      "loudness": 1.3
     },
     {
       "id": "ed55ee2c-ae54-4847-a428-39d213623629",
@@ -17785,10 +17759,10 @@
       "id": "736e55ab-ea14-4ff2-b5da-aae07c8266b8",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=5mhVBxfIuKw",
+      "mediaUrl": "https://www.youtube.com/watch?v=BkHZhFhxQUI",
       "answer": "Beelzebub",
       "hint": "Un voyou élève le fils du roi des démons",
-      "duration": 218,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17799,7 +17773,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": -5.9
+      "loudness": 1.4
     },
     {
       "id": "9966fc37-b5ea-4c63-aa88-5f6a08983f31",
@@ -17918,14 +17892,13 @@
       "id": "9aa94c89-f974-4dd0-bda4-73afb6cb6260",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Ztt4JKdbygw",
+      "mediaUrl": "https://www.youtube.com/watch?v=JCQ_Xjaz5ek",
       "answer": "Beyond the Boundary",
       "aliases": [
         "Kyoukai no Kanata"
       ],
       "hint": "Une chasseuse à lunettes manie son sang",
-      "still": true,
-      "duration": 291,
+      "duration": 91,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -17936,7 +17909,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.7
+      "loudness": 4.7
     },
     {
       "id": "97368adf-41f0-4ad2-9607-77c535105c04",
@@ -18049,14 +18022,14 @@
       "id": "7fb17267-ac8a-4b5d-b370-1f553cb710f4",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=cVKb_oerO7w",
+      "mediaUrl": "https://www.youtube.com/watch?v=hRxZ2qfF1Dg",
       "answer": "The Irregular at Magic High School",
       "aliases": [
         "Mahouka Koukou no Rettousei",
         "Mahouka"
       ],
       "hint": "Tatsuya et sa sœur Miyuki",
-      "duration": 254,
+      "duration": 98,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18067,21 +18040,20 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.6
+      "loudness": -8.5
     },
     {
       "id": "ebed95c2-4469-4bb0-813e-c24eec09f0e0",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=_NbjKXEbde4",
+      "mediaUrl": "https://www.youtube.com/watch?v=2yMiEznw3Uo",
       "answer": "Monthly Girls' Nozaki-kun",
       "aliases": [
         "Gekkan Shoujo Nozaki-kun",
         "Nozaki-kun"
       ],
       "hint": "Un lycéen dessine des mangas d'amour en secret",
-      "still": true,
-      "duration": 231,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18092,7 +18064,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.9
+      "loudness": -2.7
     },
     {
       "id": "06ac89c6-6c1a-4e47-b745-f262ae90cc4c",
@@ -18391,10 +18363,10 @@
       "id": "e189a73f-2463-4808-ad40-dbeee27e54e2",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=CNpdA16z1yU",
+      "mediaUrl": "https://www.youtube.com/watch?v=cXabZ_-QPb0",
       "answer": "Drifters",
       "hint": "Des guerriers de l'Histoire dans un autre monde",
-      "duration": 184,
+      "duration": 93,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18405,7 +18377,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.5
+      "loudness": -0.4
     },
     {
       "id": "14335ae9-506d-47e9-92c3-cdcd6145d487",
@@ -18434,13 +18406,13 @@
       "id": "822d623c-af2a-446e-998b-e2e96206c488",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=5DhE_5AWnQM",
+      "mediaUrl": "https://www.youtube.com/watch?v=0g-MG0JxxbE",
       "answer": "Scum's Wish",
       "aliases": [
         "Kuzu no Honkai"
       ],
       "hint": "Deux lycéens font semblant de s'aimer",
-      "duration": 223,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18451,7 +18423,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.5
+      "loudness": -1.8
     },
     {
       "id": "9fad1e87-e36e-4a95-bab1-7820873f5208",
@@ -18570,14 +18542,14 @@
       "id": "10d4016a-e6b2-4f5f-ad4c-d3851df0a76c",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=2ukU1meKcD0",
+      "mediaUrl": "https://www.youtube.com/watch?v=dQXCnF-RMhU",
       "answer": "After the Rain",
       "aliases": [
         "Koi wa Ameagari no You ni",
         "Après la pluie"
       ],
       "hint": "Une serveuse craque pour son patron",
-      "duration": 240,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18588,7 +18560,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.5
+      "loudness": -3.9
     },
     {
       "id": "4ea4f82b-4108-4756-9078-e9f53b44e6ba",
@@ -18641,14 +18613,13 @@
       "id": "e3dd0cfb-a0f3-4ea5-9886-786cd817c530",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=TxWJPjaXbLk",
+      "mediaUrl": "https://www.youtube.com/watch?v=0hgwUqC5_mM",
       "answer": "Bloom Into You",
       "aliases": [
         "Yagate Kimi ni Naru"
       ],
       "hint": "Yuu et la présidente du conseil des élèves",
-      "still": true,
-      "duration": 252,
+      "duration": 89,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18659,7 +18630,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.2
+      "loudness": -7.3
     },
     {
       "id": "47360535-9ca8-400b-a793-1da79d08cf85",
@@ -18798,14 +18769,13 @@
       "id": "544414f9-a4e6-4099-bb35-796ba21431d6",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=12sLLzvrkEQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=xkH8ti1gakE",
       "answer": "The Tatami Galaxy",
       "aliases": [
         "Yojouhan Shinwa Taikei"
       ],
       "hint": "Un étudiant de Kyoto recommence sa vie",
-      "still": true,
-      "duration": 297,
+      "duration": 93,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18816,16 +18786,16 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.3
+      "loudness": -6
     },
     {
       "id": "8f2d8489-c554-4dab-813e-7ff778b533ca",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=3s2I0Fdi_fI",
+      "mediaUrl": "https://www.youtube.com/watch?v=7quGQi_JMjE",
       "answer": "Arakawa Under the Bridge",
       "hint": "Un héritier vit au bord d'une rivière",
-      "duration": 198,
+      "duration": 88,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18836,7 +18806,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.1
+      "loudness": 0.8
     },
     {
       "id": "6d074f4a-1100-4d11-8f10-68bfd7514bc9",
@@ -18868,10 +18838,10 @@
       "id": "82436f5f-4fb6-40a8-8a0f-92fff6a51f1c",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=zEinLKXD9_w",
+      "mediaUrl": "https://www.youtube.com/watch?v=2TQNehDrQII",
       "answer": "Sket Dance",
       "hint": "Bossun, Himeko et Switch aident les élèves",
-      "duration": 253,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18882,7 +18852,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6
+      "loudness": 3.2
     },
     {
       "id": "c417d904-f30e-423f-bbc4-fdb3452b31a8",
@@ -18931,14 +18901,14 @@
       "id": "73f60a50-67c6-4d6f-a726-d0820bc49cf1",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=we1WnfLpY4I",
+      "mediaUrl": "https://www.youtube.com/watch?v=eVjN0En9cnQ",
       "answer": "My Little Monster",
       "aliases": [
         "Tonari no Kaibutsu-kun",
         "Le Garçon d'à côté"
       ],
       "hint": "Une élève studieuse et un voisin de classe bagarreur",
-      "duration": 311,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18949,20 +18919,20 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.1
+      "loudness": -8.1
     },
     {
       "id": "ceb6324d-f3ec-40a9-add0-291af6125bca",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=2tkuZtej4jI",
+      "mediaUrl": "https://www.youtube.com/watch?v=WpJ8oP0ZWoc",
       "answer": "Inu x Boku SS",
       "aliases": [
         "Inu x Boku",
         "Youko x Boku SS"
       ],
       "hint": "Une résidence et des gardes du corps démons",
-      "duration": 235,
+      "duration": 95,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -18973,7 +18943,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 5.5
+      "loudness": -5.7
     },
     {
       "id": "aeb8c95b-c558-4229-9f8a-de4a15f42135",
@@ -19025,14 +18995,13 @@
       "id": "5845de13-c5b1-4c29-b349-60431f892bed",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=NVI1NohUuAI",
+      "mediaUrl": "https://www.youtube.com/watch?v=rQjVvYj15zk",
       "answer": "WataMote",
       "aliases": [
         "Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!"
       ],
       "hint": "Tomoko, lycéenne solitaire et cernée",
-      "still": true,
-      "duration": 196,
+      "duration": 89,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -19043,21 +19012,20 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.8
+      "loudness": 6.9
     },
     {
       "id": "6111d525-5e58-4dab-b92d-1dd1c82aaf4a",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=YIPVQPa_rs4",
+      "mediaUrl": "https://www.youtube.com/watch?v=urJm4DX81uU",
       "answer": "Gargantia",
       "aliases": [
         "Gargantia on the Verdurous Planet",
         "Suisei no Gargantia"
       ],
       "hint": "Un pilote de robot recueilli par une flotte",
-      "still": true,
-      "duration": 223,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -19068,7 +19036,8 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.8
+      "loudness": 1.8,
+      "still": true
     },
     {
       "id": "08a52bbb-eaea-4d5e-a55e-3ce8c44b7402",
@@ -19097,13 +19066,13 @@
       "id": "bd3540b2-d133-4812-84ca-a1eff6860788",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=eaQpo6ogFlc",
+      "mediaUrl": "https://www.youtube.com/watch?v=OHceVvy7NKA",
       "answer": "Fate/Apocrypha",
       "aliases": [
         "Fate Apocrypha"
       ],
       "hint": "Deux camps et Jeanne d'Arc pour arbitre",
-      "duration": 283,
+      "duration": 95,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -19114,20 +19083,19 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8
+      "loudness": 1.1
     },
     {
       "id": "59633700-67f4-43c2-9f2c-f5fb390d3d5c",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=f1EtNsq9yfM",
+      "mediaUrl": "https://www.youtube.com/watch?v=6FVXKL2bokQ",
       "answer": "Karakuri Circus",
       "aliases": [
         "Le Cirque de Karakuri"
       ],
       "hint": "Des marionnettes et la maladie Zonapha",
-      "still": true,
-      "duration": 287,
+      "duration": 89,
       "fields": {
         "type": "Opening",
         "number": "1",
@@ -19138,7 +19106,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.6
+      "loudness": -8.9
     },
     {
       "id": "f8bbc8e5-a9f7-4d34-a699-9f266aadeb5e",
@@ -19381,10 +19349,10 @@
       "id": "4f3440a5-b15c-426f-9b11-d02a363773e1",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=RUZCdggY34c",
+      "mediaUrl": "https://www.youtube.com/watch?v=djxYqdaVjzs",
       "answer": "One Piece",
       "hint": "Pirates",
-      "duration": 284,
+      "duration": 111,
       "fields": {
         "type": "Opening",
         "number": "5",
@@ -19395,17 +19363,16 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": -5.7
+      "loudness": 5.5
     },
     {
       "id": "620ac937-fe27-4ec2-9631-7fea6e8cf95e",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=_ULPAtFBkxc",
+      "mediaUrl": "https://www.youtube.com/watch?v=B5ACbaeT5Xg",
       "answer": "One Piece",
       "hint": "Pirates",
-      "still": true,
-      "duration": 258,
+      "duration": 111,
       "fields": {
         "type": "Opening",
         "number": "6",
@@ -19416,7 +19383,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 6.8
+      "loudness": 4.9
     },
     {
       "id": "4eb52467-e2df-4b10-a7f5-1b5aabd92155",
@@ -19521,11 +19488,10 @@
       "id": "f7f0a70d-508b-48b7-8152-c29b61377a45",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=HxtMh-MpRog",
+      "mediaUrl": "https://www.youtube.com/watch?v=0GORLWL8rqU",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "still": true,
-      "duration": 212,
+      "duration": 119,
       "fields": {
         "type": "Opening",
         "number": "3",
@@ -19536,17 +19502,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 8.2
+      "loudness": 6.7
     },
     {
       "id": "74d801c8-5308-4fc1-a387-dc0f74421ba0",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=hqE2fOyHYl8",
+      "mediaUrl": "https://www.youtube.com/watch?v=FwHU32HL3SE",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "still": true,
-      "duration": 237,
+      "duration": 91,
       "fields": {
         "type": "Opening",
         "number": "6",
@@ -19557,16 +19522,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 7.6
+      "loudness": 2.5
     },
     {
       "id": "8375d51c-54ea-4f13-bab6-be42b96447a1",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=4H_9itcwwFM",
+      "mediaUrl": "https://www.youtube.com/watch?v=Ou503-6YhWc",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "duration": 293,
+      "duration": 93,
       "fields": {
         "type": "Opening",
         "number": "7",
@@ -19577,16 +19542,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 2.6
+      "loudness": -0.2
     },
     {
       "id": "c5f47bdf-c511-4d50-ad6f-f7cae13944c3",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=v5xs1xIk1i0",
+      "mediaUrl": "https://www.youtube.com/watch?v=dqnpiW730xc",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "duration": 218,
+      "duration": 92,
       "fields": {
         "type": "Opening",
         "number": "9",
@@ -19597,17 +19562,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 1.4
+      "loudness": 1
     },
     {
       "id": "22a88a7e-f79d-4103-a278-af031c093cef",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=nk_4c5SQ2KA",
+      "mediaUrl": "https://www.youtube.com/watch?v=qcJIOWl30rc",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "still": true,
-      "duration": 237,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "11",
@@ -19618,7 +19582,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 6.6
+      "loudness": -3.4,
+      "still": true
     },
     {
       "id": "6e65eee9-89c5-4a97-b015-ed558a96fd74",
@@ -19894,10 +19859,10 @@
       "id": "c2885687-83ce-4850-937d-73665e3e2317",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=eD23NXxmdN4",
+      "mediaUrl": "https://www.youtube.com/watch?v=Nx86JGhJ36A",
       "answer": "D.Gray-man",
       "hint": "Exorcistes et Akuma",
-      "duration": 244,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "2",
@@ -19908,7 +19873,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 4
+      "loudness": 4.7,
+      "still": true
     },
     {
       "id": "82b24c1e-cfb3-4e0d-a6dc-e4872f792698",
@@ -20097,13 +20063,13 @@
       "id": "758d6f04-085a-4bea-8b56-469ff36b5532",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=rh517TMtVbo",
+      "mediaUrl": "https://www.youtube.com/watch?v=lD-nLjQE9SU",
       "answer": "Seven Deadly Sins",
       "aliases": [
         "Nanatsu no Taizai"
       ],
       "hint": "Péchés capitaux",
-      "duration": 255,
+      "duration": 90,
       "fields": {
         "type": "Opening",
         "number": "2",
@@ -20114,7 +20080,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 3.3
+      "loudness": 0
     },
     {
       "id": "89b49ce0-bd6a-4cde-8c59-cb120eab9fa1",
@@ -20189,11 +20155,10 @@
       "id": "ccb3729f-ff35-4f0b-a79c-5d8a824ec997",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=muoWDA6zmsY",
+      "mediaUrl": "https://www.youtube.com/watch?v=BTevuW9xeuE",
       "answer": "Death Note",
       "hint": "Un cahier qui tue",
-      "still": true,
-      "duration": 250,
+      "duration": 93,
       "fields": {
         "type": "Opening",
         "number": "2",
@@ -20204,7 +20169,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 9.7
+      "loudness": 6
     },
     {
       "id": "6bf06d2d-de8b-4065-bac8-e6c4ddf3586f",
@@ -20327,11 +20292,10 @@
       "id": "fa62c504-1484-4d00-adce-e55f4efe3efe",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=ZW5KZV0ALIM",
+      "mediaUrl": "https://www.youtube.com/watch?v=3vxyVkBmD84",
       "answer": "Inuyasha",
       "hint": "Demi-démon",
-      "still": true,
-      "duration": 285,
+      "duration": 97,
       "fields": {
         "type": "Opening",
         "number": "2",
@@ -20342,16 +20306,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 9.1
+      "loudness": -4
     },
     {
       "id": "f57c2262-20c5-48a2-ba00-a354dee4d7a8",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=qjjy0w_m0DU",
+      "mediaUrl": "https://www.youtube.com/watch?v=TIxuuQSq06M",
       "answer": "Inuyasha",
       "hint": "Demi-démon",
-      "duration": 298,
+      "duration": 106,
       "fields": {
         "type": "Opening",
         "number": "4",
@@ -20362,17 +20326,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 4.5
+      "loudness": 0.6
     },
     {
       "id": "6bc35c70-30cc-43a2-ba80-111fac9712d4",
       "category": "animes-openings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Fdjzl8hJg_s",
+      "mediaUrl": "https://www.youtube.com/watch?v=TRTzRqOjTHQ",
       "answer": "Détective Conan",
       "hint": "Shinichi",
-      "still": true,
-      "duration": 336,
+      "duration": 111,
       "fields": {
         "type": "Opening",
         "number": "5",
@@ -20383,7 +20346,7 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 7.9
+      "loudness": -0.4
     },
     {
       "id": "de831278-a547-4662-a1e3-ed7c8e3a4c13",
@@ -21011,46 +20974,44 @@
       "id": "2226c9d8-1f9a-451e-9baf-941db913ac72",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=B6Oa_ejiRCw",
+      "mediaUrl": "https://www.youtube.com/watch?v=wmEGJgx4m38",
       "answer": "Toradora!",
       "hint": "Le tigre de poche",
-      "duration": 277,
-      "still": true,
+      "duration": 90,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 7.9,
       "fields": {
         "type": "Ending",
         "number": "2",
         "song": "Orange",
         "artist": "Rie Kugimiya × Eri Kitamura × Yui Horie",
         "year": "2008"
-      }
+      },
+      "loudness": -5.1
     },
     {
       "id": "39684bf0-bb82-470d-9898-9a424f7ead7a",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=8UJdn1k0JBg",
+      "mediaUrl": "https://www.youtube.com/watch?v=yQKoLo_pKuo",
       "answer": "Your Lie in April",
       "hint": "Piano et violon",
       "aliases": [
         "Shigatsu wa Kimi no Uso"
       ],
-      "duration": 283,
-      "still": true,
+      "duration": 92,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.1,
       "fields": {
         "type": "Ending",
         "number": "1",
         "song": "Kirameki",
         "artist": "wacci",
         "year": "2014"
-      }
+      },
+      "loudness": -2.8
     },
     {
       "id": "d4e9742a-b138-4a3d-a9d3-dd49c396ef12",
@@ -21183,22 +21144,21 @@
       "id": "abcffedd-3b54-4dc9-9885-40a482b5176c",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=8opU60Y3i2o",
+      "mediaUrl": "https://www.youtube.com/watch?v=1Zn10r6dxHQ",
       "answer": "Steins;Gate",
       "hint": "Micro-ondes temporel",
-      "duration": 303,
+      "duration": 90,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 8.2,
-      "still": true,
       "fields": {
         "type": "Ending",
         "number": "1",
         "song": "Tokitsukasadoru Juuni no Meiyaku",
         "artist": "Yui Sakakibara",
         "year": "2011"
-      }
+      },
+      "loudness": -0.1
     },
     {
       "id": "10663337-ade0-4ed2-9201-4d8890399c41",
@@ -21225,13 +21185,13 @@
       "id": "f8190884-ca33-43c0-82ea-ccf8894a6c50",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=mOgGGSMVvTA",
+      "mediaUrl": "https://www.youtube.com/watch?v=m8oqP3Y03RM",
       "answer": "Cardcaptor Sakura",
       "hint": "Cartes magiques",
       "aliases": [
         "Sakura chasseuse de cartes"
       ],
-      "duration": 257,
+      "duration": 75,
       "fields": {
         "type": "Ending",
         "song": "Groovy!",
@@ -21241,17 +21201,17 @@
       "tags": [
         "Années 90"
       ],
-      "loudness": 4.6,
+      "loudness": 3.4,
       "still": true
     },
     {
       "id": "d3a4e177-8ff2-470e-8e3c-0dad52c4f41a",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=qIoDWTF0qSo",
+      "mediaUrl": "https://www.youtube.com/watch?v=LUMvLOC4gkg",
       "answer": "Inuyasha",
       "hint": "Demi-démon",
-      "duration": 256,
+      "duration": 97,
       "fields": {
         "type": "Ending",
         "song": "Fukai Mori",
@@ -21261,27 +21221,27 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 3
+      "loudness": 5.3
     },
     {
       "id": "46800d54-a883-4457-94e1-7db077ca9d32",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=fXw-v4JS5q4",
+      "mediaUrl": "https://www.youtube.com/watch?v=N2XEN3P4WJQ",
       "answer": "Dragon Ball GT",
       "hint": "Boules de cristal noires",
-      "duration": 250,
+      "duration": 98,
       "tags": [
         "Années 90"
       ],
-      "loudness": 5.8,
       "fields": {
         "type": "Ending",
         "number": "1",
         "song": "Hitori Janai",
         "artist": "DEEN",
         "year": "1996"
-      }
+      },
+      "loudness": 6.8
     },
     {
       "id": "6b21381c-fd99-4d47-bb1c-689a7b88340f",
@@ -21307,31 +21267,30 @@
       "id": "4130844f-d2a6-4e52-8e09-2388a4a29bb6",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=NweUS90PRLQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=edGZgvjo_EU",
       "answer": "Clannad",
       "hint": "Famille dango",
-      "duration": 273,
+      "duration": 88,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 0.9,
-      "still": true,
       "fields": {
         "type": "Ending",
         "number": "1",
         "song": "Dango Daikazoku",
         "artist": "chata",
         "year": "2007"
-      }
+      },
+      "loudness": -2.2
     },
     {
       "id": "3aca650c-8b54-408c-b022-7a6e98733bfb",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=LuEOymnT8TU",
+      "mediaUrl": "https://www.youtube.com/watch?v=cOJeRx3GZKg",
       "answer": "Nana",
       "hint": "Deux filles du même prénom",
-      "duration": 328,
+      "duration": 85,
       "fields": {
         "type": "Ending",
         "song": "A Little Pain",
@@ -21341,7 +21300,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 6.1
+      "loudness": 1.9
     },
     {
       "id": "eb087485-37e8-48e5-95d8-9fb40067e205",
@@ -21435,25 +21394,24 @@
       "id": "a84df574-9132-4bd0-9dfd-d461b476fc2e",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=BnnbP7pCIvQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=d4oLHls8wSg",
       "answer": "Cyberpunk: Edgerunners",
       "hint": "Night City",
       "aliases": [
         "Cyberpunk"
       ],
-      "duration": 283,
-      "startTime": 5,
+      "duration": 91,
       "tags": [
         "Années 2020"
       ],
-      "loudness": 4.1,
       "fields": {
         "type": "Ending",
         "number": "1",
         "song": "Let You Down",
         "artist": "Dawid Podsiadło",
         "year": "2022"
-      }
+      },
+      "loudness": -3.5
     },
     {
       "id": "b1cb5d34-3f26-423a-8449-4094bda3096d",
@@ -21661,21 +21619,21 @@
       "id": "a6994e61-a13d-4399-9a70-686f8e5c115f",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=L-Bzhpm8h0o",
+      "mediaUrl": "https://www.youtube.com/watch?v=qgPbs9WqtwQ",
       "answer": "Banana Fish",
       "hint": "Gangs de New York",
-      "duration": 199,
+      "duration": 91,
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.4,
       "fields": {
         "type": "Ending",
         "number": "1",
         "song": "Prayer X",
         "artist": "King Gnu",
         "year": "2018"
-      }
+      },
+      "loudness": -11
     },
     {
       "id": "1e8abf70-807b-4d68-b75f-b0b3ce67f84f",
@@ -21860,33 +21818,32 @@
       "id": "8c299576-f521-4513-aa99-aedfd63893b4",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=7VAoZXwDSpw",
+      "mediaUrl": "https://www.youtube.com/watch?v=lPKNqnVwwxE",
       "answer": "Kill la Kill",
       "hint": "Uniformes",
-      "duration": 284,
+      "duration": 92,
       "tags": [
         "Années 2010"
       ],
-      "still": true,
       "fields": {
         "type": "Ending",
         "song": "Gomen ne, Iiko ja Irarenai",
         "artist": "Miku Sawai",
         "year": "2013"
       },
-      "loudness": 5.6
+      "loudness": -6.8
     },
     {
       "id": "2a08c844-2932-40dd-b92f-f0143f900b13",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=tgFS8YcK5XY",
+      "mediaUrl": "https://www.youtube.com/watch?v=2wtWcFRLVcI",
       "answer": "Blue Exorcist",
       "hint": "Fils de Satan exorciste",
       "aliases": [
         "Ao no Exorcist"
       ],
-      "duration": 203,
+      "duration": 89,
       "fields": {
         "type": "Ending",
         "song": "Take Off",
@@ -21896,8 +21853,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.6,
-      "still": true
+      "loudness": 3.3
     },
     {
       "id": "785ad00c-7a29-4c11-9309-6e49e56b2ea8",
@@ -22487,24 +22443,23 @@
       "id": "8a98e8b7-5d52-45c2-9ac6-7eab66b901cb",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=oaLO9BwX4RE",
+      "mediaUrl": "https://www.youtube.com/watch?v=LP5SzluDCFs",
       "answer": "Naruto Shippuden",
       "hint": "Ninja, la suite",
       "aliases": [
         "Naruto Shippuuden"
       ],
-      "duration": 223,
+      "duration": 90,
       "fields": {
         "type": "Ending",
         "song": "My Answer",
         "artist": "SEAMO",
         "year": "2009"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.9
+      "loudness": 1.1
     },
     {
       "id": "a44cf060-a63e-404f-b394-3aee06633d52",
@@ -23122,10 +23077,10 @@
       "id": "6d7db952-225e-43dd-9daa-83de2285f6b7",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=asM87MlnnVg",
+      "mediaUrl": "https://www.youtube.com/watch?v=Namf91Nx5NY",
       "answer": "Death Parade",
       "hint": "Bar de l'au-delà",
-      "duration": 168,
+      "duration": 86,
       "fields": {
         "type": "Ending",
         "song": "Last Theater",
@@ -23135,20 +23090,20 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 6.4
+      "loudness": 0
     },
     {
       "id": "7827c68f-3d95-42dc-bf3f-2b940e665373",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=LnMA-BrpDCg",
+      "mediaUrl": "https://www.youtube.com/watch?v=M1Fv2Jy19jE",
       "answer": "Fate/Zero",
       "hint": "Guerre du Graal",
       "aliases": [
         "Fate Zero",
         "Fate"
       ],
-      "duration": 314,
+      "duration": 89,
       "fields": {
         "type": "Ending",
         "song": "MEMORIA",
@@ -23158,7 +23113,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 2
+      "loudness": 5.3
     },
     {
       "id": "7d6a7c85-5e8e-4c8a-a581-1bcbda17c2cb",
@@ -23203,30 +23158,29 @@
       "id": "494cb8fc-8e50-4adb-8a8f-818a67c3e884",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=NBfpKsOwk1c",
+      "mediaUrl": "https://www.youtube.com/watch?v=RK1DaQu3R1U",
       "answer": "Inuyasha",
       "hint": "Demi-démon",
-      "duration": 323,
+      "duration": 97,
       "fields": {
         "type": "Ending",
         "song": "My Will",
         "artist": "Dream",
         "year": "2000"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.7
+      "loudness": 1.2
     },
     {
       "id": "a791ff7b-d70f-4079-9ca8-abae4af535d1",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=D3IDK_R1LTg",
+      "mediaUrl": "https://www.youtube.com/watch?v=tqYtU9HmQj4",
       "answer": "Inuyasha",
       "hint": "Demi-démon",
-      "duration": 278,
+      "duration": 97,
       "fields": {
         "type": "Ending",
         "song": "Every Heart",
@@ -23236,7 +23190,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 1.9
+      "loudness": -12
     },
     {
       "id": "ddf3ea7d-b2c3-41a1-8bf0-d1352cdb47b7",
@@ -23498,21 +23452,20 @@
       "id": "9bf343e8-491c-46d1-b4d7-8565bf427d3d",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=zK3YHKYM6PQ",
+      "mediaUrl": "https://www.youtube.com/watch?v=hUOsDhkf8F8",
       "answer": "K-On!",
       "hint": "Club de musique",
-      "duration": 227,
+      "duration": 90,
       "fields": {
         "type": "Ending",
         "song": "Listen!!",
         "artist": "Ho-kago Tea Time",
         "year": "2009"
       },
-      "still": true,
       "tags": [
         "Années 2000"
       ],
-      "loudness": 7.9
+      "loudness": 3.7
     },
     {
       "id": "cbd1960f-69f0-4c7d-a2c2-33ff31ae6038",
@@ -23541,10 +23494,10 @@
       "id": "215b755b-c8e5-44a0-aa04-acd6d3817608",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=xdY-nijUawg",
+      "mediaUrl": "https://www.youtube.com/watch?v=upHY2jGXCEY",
       "answer": "Darker than Black",
       "hint": "Contractants",
-      "duration": 268,
+      "duration": 92,
       "fields": {
         "type": "Ending",
         "song": "Tsukiakari",
@@ -23554,8 +23507,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.2,
-      "still": true
+      "loudness": -13.6
     },
     {
       "id": "81e1bcc5-d8ff-4de8-b360-1455eeb53296",
@@ -23584,13 +23536,13 @@
       "id": "26e5165c-ba26-49f0-a564-b780316323c8",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=gN24W_psMpE",
+      "mediaUrl": "https://www.youtube.com/watch?v=X21WORLKLrE",
       "answer": "Kabaneri of the Iron Fortress",
       "hint": "Train blindé",
       "aliases": [
         "Koutetsujou no Kabaneri"
       ],
-      "duration": 274,
+      "duration": 90,
       "fields": {
         "type": "Ending",
         "song": "ninelie",
@@ -23600,19 +23552,19 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 4.9
+      "loudness": -2.2
     },
     {
       "id": "0f07a983-558c-49a3-a5b2-0d9b20958c63",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=_8u_r7xIKz8",
+      "mediaUrl": "https://www.youtube.com/watch?v=kS1AhNk9Y74",
       "answer": "Seven Deadly Sins",
       "hint": "Péchés capitaux",
       "aliases": [
         "Nanatsu no Taizai"
       ],
-      "duration": 269,
+      "duration": 92,
       "fields": {
         "type": "Ending",
         "song": "7-Seven",
@@ -23622,7 +23574,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 5.9
+      "loudness": -1.9
     },
     {
       "id": "7de052b5-7392-4e54-8589-ef4e2e41d941",
@@ -23736,13 +23688,13 @@
       "id": "1ad8d4fd-0ea4-4094-802d-1266fb33355a",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=1OJRRUnY--A",
+      "mediaUrl": "https://www.youtube.com/watch?v=NgMAKuJIkmc",
       "answer": "Paradise Kiss",
       "aliases": [
         "ParaKiss"
       ],
       "hint": "Une lycéenne devient mannequin",
-      "duration": 216,
+      "duration": 90,
       "fields": {
         "type": "Ending",
         "number": "1",
@@ -23753,7 +23705,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 5.1
+      "loudness": -4.3
     },
     {
       "id": "fc339fce-16a8-4387-ad3b-4b2882e624e6",
@@ -24626,11 +24578,10 @@
       "id": "f6a2d48f-8eef-410f-bbe4-4cc437c86d79",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=OOzxSQv2MDc",
+      "mediaUrl": "https://www.youtube.com/watch?v=w6_5QaWhWdE",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "still": true,
-      "duration": 278,
+      "duration": 94,
       "fields": {
         "type": "Ending",
         "number": "5",
@@ -24641,16 +24592,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 8.6
+      "loudness": -4
     },
     {
       "id": "771ecd4e-774a-4c1e-a6a3-67cd7168bcc5",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=WLzJkfb-0ko",
+      "mediaUrl": "https://www.youtube.com/watch?v=o1sbinw0xJ8",
       "answer": "Fairy Tail",
       "hint": "Guilde de mages",
-      "duration": 280,
+      "duration": 96,
       "fields": {
         "type": "Ending",
         "number": "6",
@@ -24661,7 +24612,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": -6.6
+      "loudness": -0.7
     },
     {
       "id": "91eaa0ef-132d-421e-9268-50b5b5609d2a",
@@ -24751,10 +24702,10 @@
       "id": "82c5073a-2d6d-41e9-819e-cff4a401e3bd",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=cyq5bUXpnYI",
+      "mediaUrl": "https://www.youtube.com/watch?v=fhAKgOvIQsM",
       "answer": "Hunter x Hunter",
       "hint": "Chasseurs",
-      "duration": 305,
+      "duration": 86,
       "fields": {
         "type": "Ending",
         "number": "3",
@@ -24765,17 +24716,17 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.4
+      "loudness": 7.7,
+      "still": true
     },
     {
       "id": "86f09524-af5d-4be5-9a3a-247db3977891",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=YFyKUQVEmfg",
+      "mediaUrl": "https://www.youtube.com/watch?v=KTDm4PtsBes",
       "answer": "Hunter x Hunter",
       "hint": "Chasseurs",
-      "still": true,
-      "duration": 302,
+      "duration": 81,
       "fields": {
         "type": "Ending",
         "number": "4",
@@ -24786,16 +24737,16 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 7.1
+      "loudness": -6.6
     },
     {
       "id": "325ae98f-9e82-4d81-a154-bc058055bb30",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=eKoD2CRr_KA",
+      "mediaUrl": "https://www.youtube.com/watch?v=B9jxkGo-l2I",
       "answer": "Hunter x Hunter",
       "hint": "Chasseurs",
-      "duration": 346,
+      "duration": 80,
       "fields": {
         "type": "Ending",
         "number": "5",
@@ -24806,7 +24757,7 @@
       "tags": [
         "Années 2010"
       ],
-      "loudness": 4.1
+      "loudness": -5.1
     },
     {
       "id": "49b68043-e354-499f-834f-8b72486a95d1",
@@ -24872,11 +24823,10 @@
       "id": "1675eac9-bfed-4499-b0e7-d743d117d08a",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=OTnYN_xvCeo",
+      "mediaUrl": "https://www.youtube.com/watch?v=d0VBf7RiE5s",
       "answer": "D.Gray-man",
       "hint": "Exorcistes et Akuma",
-      "still": true,
-      "duration": 257,
+      "duration": 90,
       "fields": {
         "type": "Ending",
         "number": "1",
@@ -24887,17 +24837,16 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 6.3
+      "loudness": -2
     },
     {
       "id": "dc36b614-9ac7-4b7e-9658-ca687e14ac98",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=ySpmK3XWZPw",
+      "mediaUrl": "https://www.youtube.com/watch?v=3-McLUdhvK0",
       "answer": "D.Gray-man",
       "hint": "Exorcistes et Akuma",
-      "still": true,
-      "duration": 257,
+      "duration": 90,
       "fields": {
         "type": "Ending",
         "number": "6",
@@ -24908,7 +24857,8 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 6.3
+      "loudness": 5.5,
+      "still": true
     },
     {
       "id": "1ed0d142-7df1-48a4-8e2c-1d2e01043122",
@@ -24982,14 +24932,14 @@
       "id": "74ba8a12-9547-4aa2-8067-25b247f4e9fc",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=Ql0clwvCQ1c",
+      "mediaUrl": "https://www.youtube.com/watch?v=rUzKQ90Vg34",
       "answer": "Fullmetal Alchemist",
       "aliases": [
         "Hagane no Renkinjutsushi",
         "FMA"
       ],
       "hint": "Alchimie (2003)",
-      "duration": 254,
+      "duration": 88,
       "fields": {
         "type": "Ending",
         "number": "4",
@@ -25000,20 +24950,20 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 1.8
+      "loudness": -1.9
     },
     {
       "id": "0dd98fb7-b996-4aa8-81d4-c8810432f4bc",
       "category": "animes-endings",
       "type": "video",
-      "mediaUrl": "https://www.youtube.com/watch?v=38bhs0MnvxI",
+      "mediaUrl": "https://www.youtube.com/watch?v=Nroam3dBXS8",
       "answer": "Fullmetal Alchemist: Brotherhood",
       "aliases": [
         "Fullmetal Alchemist",
         "FMA"
       ],
       "hint": "Alchimie",
-      "duration": 248,
+      "duration": 93,
       "fields": {
         "type": "Ending",
         "number": "4",
@@ -25024,7 +24974,7 @@
       "tags": [
         "Années 2000"
       ],
-      "loudness": 4.2
+      "loudness": -0.2
     },
     {
       "id": "03a429b7-f338-47bb-beb1-ed994020e243",
@@ -25227,7 +25177,7 @@
       "duration": 256,
       "fields": {
         "type": "Ending",
-        "number": "4",
+        "number": "5",
         "song": "Shinjitsu no Uta",
         "artist": "Do As Infinity",
         "year": "2002"
