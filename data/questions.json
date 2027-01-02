@@ -9388,6 +9388,7 @@
       "endTime": 102,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "We Are!",
         "artist": "Hiroshi Kitadani",
         "year": "1999"
@@ -9426,6 +9427,7 @@
       "duration": 83,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "the WORLD",
         "artist": "NIGHTMARE",
         "year": "2006"
@@ -9765,6 +9767,7 @@
       "duration": 84,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "departure!",
         "artist": "Masatoshi Ono",
         "year": "2011"
@@ -9912,6 +9915,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Hacking to the Gate",
         "artist": "Kanako Itou",
         "year": "2011"
@@ -10336,6 +10340,7 @@
       "duration": 80,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Chozetsu Dynamic",
         "artist": "Kazuya Yoshii",
         "year": "2015"
@@ -10359,6 +10364,7 @@
       "endTime": 87,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Butter-Fly",
         "artist": "Kouji Wada",
         "year": "1999"
@@ -10381,6 +10387,7 @@
       "duration": 81,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Catch You Catch Me",
         "artist": "Megumi Hinata",
         "year": "1998"
@@ -10570,6 +10577,7 @@
       "duration": 97,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Change the World",
         "artist": "V6",
         "year": "2000"
@@ -10655,6 +10663,7 @@
       "duration": 97,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Rose",
         "artist": "Anna Tsuchiya",
         "year": "2006"
@@ -10697,6 +10706,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "abnormalize",
         "artist": "Ling tosite sigure",
         "year": "2012"
@@ -10964,6 +10974,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Sobakasu",
         "artist": "JUDY AND MARY",
         "year": "1996"
@@ -10983,6 +10994,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Around the World",
         "artist": "m.o.v.e",
         "year": "1998"
@@ -11069,6 +11081,7 @@
       "duration": 102,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Duvet",
         "artist": "Boa",
         "year": "1998"
@@ -11091,6 +11104,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Inner Universe",
         "artist": "Origa",
         "year": "2002"
@@ -11111,6 +11125,7 @@
       "endTime": 83,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Deep in Abyss",
         "artist": "Miyu Tomita",
         "year": "2017"
@@ -11151,6 +11166,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Wild Side",
         "artist": "ALI",
         "year": "2019"
@@ -11215,6 +11231,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Iro Kousui",
         "artist": "Yoh Kamiyama",
         "year": "2021"
@@ -11234,6 +11251,7 @@
       "duration": 89,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Trash Candy",
         "artist": "GRANRODEO",
         "year": "2016"
@@ -11254,6 +11272,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "My Soul, Your Beats!",
         "artist": "Lia",
         "year": "2010"
@@ -11314,6 +11333,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Motteke! Sailor Fuku",
         "artist": "Aya Hirano",
         "year": "2007"
@@ -11338,6 +11358,7 @@
       "still": true,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Sakura Kiss",
         "artist": "Chieko Kawabe",
         "year": "2006"
@@ -11434,6 +11455,7 @@
       "loudness": -1.6,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Song of the Dead",
         "artist": "KANA-BOON",
         "year": "2023"
@@ -11684,6 +11706,7 @@
       ],
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Renai Circulation",
         "artist": "Kana Hanazawa",
         "year": "2009"
@@ -11703,6 +11726,7 @@
       "duration": 98,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Deal with the Devil",
         "artist": "Tia",
         "year": "2017"
@@ -11992,6 +12016,7 @@
       "still": true,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Tell Me Why",
         "artist": "PENPALS",
         "year": "1997"
@@ -12034,6 +12059,7 @@
       "duration": 87,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Blue Bird",
         "artist": "Kobukuro",
         "year": "2010"
@@ -12127,6 +12153,7 @@
       "loudness": 3.6,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Dan Dan Kokoro Hikareteku",
         "artist": "FIELD OF VIEW",
         "year": "1996"
@@ -12187,6 +12214,7 @@
       "loudness": 4.1,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Fighting Spirits ~Song for Beyblade~",
         "artist": "System-B",
         "year": "2001"
@@ -12205,6 +12233,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Yuzurenai Negai",
         "artist": "Naomi Tamura",
         "year": "1994"
@@ -12249,6 +12278,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Boys & Girls",
         "artist": "LM.C",
         "year": "2007"
@@ -12293,6 +12323,7 @@
       "duration": 98,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Uragiri no Yuuyake",
         "artist": "THEATRE BROOK",
         "year": "2010"
@@ -12376,6 +12407,7 @@
       "duration": 110,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Again",
         "artist": "Beverly",
         "year": "2019"
@@ -12613,6 +12645,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Distance",
         "artist": "Long Shot Party",
         "year": "2007"
@@ -12848,6 +12881,7 @@
       "duration": 110,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Believe",
         "artist": "Folder5",
         "year": "2000"
@@ -12916,6 +12950,7 @@
       "duration": 110,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Hikari e",
         "artist": "The Babystars",
         "year": "2002"
@@ -12936,6 +12971,7 @@
       "duration": 110,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Bon Voyage!",
         "artist": "Bon-Bon Blanco",
         "year": "2003"
@@ -12956,6 +12992,7 @@
       "duration": 154,
       "fields": {
         "type": "Opening",
+        "number": "11",
         "song": "Share the World",
         "artist": "TVXQ",
         "year": "2009"
@@ -12976,6 +13013,7 @@
       "duration": 151,
       "fields": {
         "type": "Opening",
+        "number": "9",
         "song": "Jungle P",
         "artist": "5050",
         "year": "2007"
@@ -12996,6 +13034,7 @@
       "duration": 151,
       "fields": {
         "type": "Opening",
+        "number": "13",
         "song": "One Day",
         "artist": "The Rootless",
         "year": "2010"
@@ -13016,6 +13055,7 @@
       "duration": 151,
       "fields": {
         "type": "Opening",
+        "number": "17",
         "song": "Wake up!",
         "artist": "AAA",
         "year": "2014"
@@ -13036,6 +13076,7 @@
       "duration": 151,
       "fields": {
         "type": "Opening",
+        "number": "16",
         "song": "Hands Up!",
         "artist": "Kota Shinzato",
         "year": "2013"
@@ -13056,6 +13097,7 @@
       "duration": 150,
       "fields": {
         "type": "Opening",
+        "number": "18",
         "song": "Hard Knock Days",
         "artist": "Generations",
         "year": "2015"
@@ -13097,6 +13139,7 @@
       "duration": 120,
       "fields": {
         "type": "Opening",
+        "number": "23",
         "song": "Dreamin' On",
         "artist": "Da-iCE",
         "year": "2020"
@@ -13137,6 +13180,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "24",
         "song": "Paint",
         "artist": "I Don't Like Mondays",
         "year": "2022"
@@ -13156,6 +13200,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Jaka Jaan",
         "artist": "Zedd",
         "year": "2024"
@@ -13207,6 +13252,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Shinzou wo Sasageyo!",
         "artist": "Linked Horizon",
         "year": "2017"
@@ -13232,6 +13278,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "6",
         "song": "My War",
         "artist": "Shinsei Kamattechan",
         "year": "2020"
@@ -13256,6 +13303,7 @@
       "duration": 95,
       "fields": {
         "type": "Opening",
+        "number": "7",
         "song": "The Rumbling",
         "artist": "SiM",
         "year": "2022"
@@ -13279,6 +13327,7 @@
       "duration": 94,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Kizuna no Kiseki",
         "artist": "MAN WITH A MISSION × milet",
         "year": "2023"
@@ -13302,6 +13351,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "Mugen",
         "artist": "MY FIRST STORY × HYDE",
         "year": "2024"
@@ -13350,6 +13400,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "SPECIALZ",
         "artist": "King Gnu",
         "year": "2023"
@@ -13397,6 +13448,7 @@
       "duration": 95,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Odd Future",
         "artist": "UVERworld",
         "year": "2018"
@@ -13420,6 +13472,7 @@
       "duration": 95,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "Make my Story",
         "artist": "Lenny code fiction",
         "year": "2018"
@@ -13464,6 +13517,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Souvenir",
         "artist": "BUMP OF CHICKEN",
         "year": "2022"
@@ -13486,6 +13540,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Fatal",
         "artist": "GEMN",
         "year": "2024"
@@ -13508,6 +13563,7 @@
       "duration": 111,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Ready Steady Go",
         "artist": "L'Arc~en~Ciel",
         "year": "2004"
@@ -13531,6 +13587,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Hologram",
         "artist": "NICO Touches the Walls",
         "year": "2009"
@@ -13554,6 +13611,7 @@
       "duration": 91,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Period",
         "artist": "Chemistry",
         "year": "2010"
@@ -13657,6 +13715,7 @@
       "duration": 96,
       "fields": {
         "type": "Opening",
+        "number": "16",
         "song": "Scar",
         "artist": "Tatsuya Kitani",
         "year": "2022"
@@ -13700,6 +13759,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Imagination",
         "artist": "SPYAIR",
         "year": "2014"
@@ -13722,6 +13782,7 @@
       "duration": 94,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Ah Yeah!!",
         "artist": "Sukima Switch",
         "year": "2015"
@@ -13745,6 +13806,7 @@
       "duration": 95,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "Hikari Are",
         "artist": "BURNOUT SYNDROMES",
         "year": "2016"
@@ -13791,6 +13853,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Innocence",
         "artist": "Eir Aoi",
         "year": "2012"
@@ -13814,6 +13877,7 @@
       "duration": 117,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "ADAMAS",
         "artist": "LiSA",
         "year": "2018"
@@ -13834,6 +13898,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Munou",
         "artist": "österreich",
         "year": "2015"
@@ -13854,6 +13919,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Kaidoku Funou",
         "artist": "Jinn",
         "year": "2007"
@@ -13873,6 +13939,7 @@
       "duration": 105,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Asphyxia",
         "artist": "Cö shu Nie",
         "year": "2018"
@@ -13893,6 +13960,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "O2",
         "artist": "ORANGE RANGE",
         "year": "2008"
@@ -13978,6 +14046,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "ReawakeR",
         "artist": "LiSA × Felix of Stray Kids",
         "year": "2025"
@@ -14022,6 +14091,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Rakuen",
         "artist": "Fujifabric",
         "year": "2021"
@@ -14046,6 +14116,7 @@
       "duration": 94,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Love Dramatic",
         "artist": "Masayuki Suzuki",
         "year": "2019"
@@ -14066,6 +14137,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "White Noise",
         "artist": "Official HIGE DANDism",
         "year": "2023"
@@ -14089,6 +14161,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Bloody Stream",
         "artist": "Coda",
         "year": "2012"
@@ -14112,6 +14185,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Stand Proud",
         "artist": "Jin Hashimoto",
         "year": "2014"
@@ -14135,6 +14209,7 @@
       "duration": 84,
       "fields": {
         "type": "Opening",
+        "number": "7",
         "song": "Great Days",
         "artist": "Karen Aoki × Daisuke Hasegawa",
         "year": "2016"
@@ -14158,6 +14233,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "10",
         "song": "Stone Ocean",
         "artist": "ichigo",
         "year": "2021"
@@ -14177,6 +14253,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Kyouran Hey Kids!!",
         "artist": "THE ORAL CIGARETTES",
         "year": "2015"
@@ -14245,6 +14322,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Moon Pride",
         "artist": "Momoiro Clover Z",
         "year": "2014"
@@ -14269,6 +14347,7 @@
       "duration": 86,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Theme from Lupin III",
         "artist": "Yuji Ohno",
         "year": "2021"
@@ -14294,6 +14373,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "ideal white",
         "artist": "Mashiro Ayano",
         "year": "2014"
@@ -14316,6 +14396,7 @@
       "duration": 89,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Reason Living",
         "artist": "SCREEN mode",
         "year": "2016"
@@ -14339,6 +14420,7 @@
       "duration": 254,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Same Blue",
         "artist": "Official HIGE DANDism",
         "year": "2024"
@@ -14361,6 +14443,7 @@
       "duration": 103,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "On the Way",
         "artist": "Aina The End",
         "year": "2025"
@@ -14381,6 +14464,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "BOW AND ARROW",
         "artist": "Kenshi Yonezu",
         "year": "2025"
@@ -14403,6 +14487,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Sing My Pleasure",
         "artist": "Kairi Yagi",
         "year": "2021"
@@ -14426,6 +14511,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Gotoubun no Kimochi",
         "artist": "Nakano Family Sisters",
         "year": "2019"
@@ -14449,6 +14535,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Centimeter",
         "artist": "the peggies",
         "year": "2020"
@@ -14472,6 +14559,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Caste Room",
         "artist": "ZAQ",
         "year": "2017"
@@ -14495,6 +14583,7 @@
       "duration": 89,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Pink Blood",
         "artist": "Hikaru Utada",
         "year": "2021"
@@ -14517,6 +14606,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Monochrome no Kiss",
         "artist": "SID",
         "year": "2008"
@@ -14541,6 +14631,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Kamisama Hajimemashita",
         "artist": "Hanae",
         "year": "2012"
@@ -14560,6 +14651,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Winding Road",
         "artist": "MAN WITH A MISSION",
         "year": "2018"
@@ -14580,6 +14672,7 @@
       "duration": 97,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Rage On",
         "artist": "OLDCODEX",
         "year": "2013"
@@ -14601,6 +14694,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Shiny Ray",
         "artist": "YURiKA",
         "year": "2017"
@@ -14623,6 +14717,7 @@
       "duration": 105,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Shiny Days",
         "artist": "Asaka",
         "year": "2018"
@@ -14647,6 +14742,7 @@
       "duration": 117,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Kimi no Sei",
         "artist": "the peggies",
         "year": "2018"
@@ -14670,6 +14766,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Innocent Arrogance",
         "artist": "BiSH",
         "year": "2023"
@@ -14690,6 +14787,7 @@
       "duration": 97,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Soul Salvation",
         "artist": "Megumi Hayashibara",
         "year": "2021"
@@ -14714,6 +14812,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Shukufuku",
         "artist": "YOASOBI",
         "year": "2022"
@@ -14761,6 +14860,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "INVOKE",
         "artist": "T.M.Revolution",
         "year": "2002"
@@ -14783,6 +14883,7 @@
       "duration": 96,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Daybreak's Bell",
         "artist": "L'Arc~en~Ciel",
         "year": "2007"
@@ -14900,6 +15001,7 @@
       "duration": 99,
       "fields": {
         "type": "Opening",
+        "number": "19",
         "song": "Blood Circulator",
         "artist": "ASIAN KUNG-FU GENERATION",
         "year": "2016"
@@ -15024,6 +15126,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "24",
         "song": "DOWN BY LAW",
         "artist": "THE RAMPAGE from EXILE TRIBE",
         "year": "2019"
@@ -15048,6 +15151,7 @@
       "duration": 85,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Dragon Soul",
         "artist": "Takayoshi Tanimoto",
         "year": "2009"
@@ -15067,6 +15171,7 @@
       "duration": 98,
       "fields": {
         "type": "Opening",
+        "number": "16",
         "song": "Strike Back",
         "artist": "BACK-ON",
         "year": "2014"
@@ -15108,6 +15213,7 @@
       "duration": 88,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "HOWLING",
         "artist": "abingdon boys school",
         "year": "2007"
@@ -15130,6 +15236,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Out of Control",
         "artist": "Nothing's Carved in Stone",
         "year": "2013"
@@ -15152,6 +15259,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Courage",
         "artist": "Haruka Tomatsu",
         "year": "2014"
@@ -15171,6 +15279,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Click",
         "artist": "ClariS",
         "year": "2014"
@@ -15191,6 +15300,7 @@
       "duration": 112,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Kaibutsu",
         "artist": "YOASOBI",
         "year": "2021"
@@ -15211,6 +15321,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Bravely You",
         "artist": "Lia",
         "year": "2015"
@@ -15234,6 +15345,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Aoi Shiori",
         "artist": "Galileo Galilei",
         "year": "2011"
@@ -15257,6 +15369,7 @@
       "duration": 86,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Moete Hero",
         "artist": "Hiroyuki Okita",
         "year": "1983"
@@ -15279,6 +15392,7 @@
       "duration": 89,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "X.U.",
         "artist": "SawanoHiroyuki[nZk]:Gemie",
         "year": "2015"
@@ -15302,6 +15416,7 @@
       "duration": 91,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Kabaneri of the Iron Fortress",
         "artist": "EGOIST",
         "year": "2016"
@@ -15324,6 +15439,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "DREAM SOLISTER",
         "artist": "TRUE",
         "year": "2015"
@@ -15372,6 +15488,7 @@
       "duration": 119,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Cinderella",
         "artist": "Cidergirl",
         "year": "2021"
@@ -15392,6 +15509,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Watch Me!",
         "artist": "YOASOBI",
         "year": "2025"
@@ -15414,6 +15532,7 @@
       "duration": 96,
       "fields": {
         "type": "Opening",
+        "number": "8",
         "song": "No.1",
         "artist": "DISH//",
         "year": "2021"
@@ -15457,6 +15576,7 @@
       "duration": 111,
       "fields": {
         "type": "Opening",
+        "number": "6",
         "song": "Phoenix",
         "artist": "BURNOUT SYNDROMES",
         "year": "2020"
@@ -15503,6 +15623,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "Reweave",
         "artist": "Konomi Suzuki",
         "year": "2024"
@@ -15527,6 +15648,7 @@
       "duration": 77,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "Crazy Noisy Bizarre Town",
         "artist": "THE DU",
         "year": "2016"
@@ -15571,6 +15693,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Sono Chi no Kioku",
         "artist": "JO☆STARS",
         "year": "2015"
@@ -15635,6 +15758,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "IGNITE",
         "artist": "Eir Aoi",
         "year": "2014"
@@ -15658,6 +15782,7 @@
       "duration": 98,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Rewrite",
         "artist": "ASIAN KUNG-FU GENERATION",
         "year": "2004"
@@ -15722,6 +15847,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "GO CRY GO",
         "artist": "OxT",
         "year": "2018"
@@ -15745,6 +15871,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "GIRI GIRI",
         "artist": "Masayuki Suzuki × Suu",
         "year": "2022"
@@ -15792,6 +15919,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "HIGHEST",
         "artist": "OxT",
         "year": "2022"
@@ -15811,6 +15939,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "ODDTAXI",
         "artist": "Skirt × PUNPEE",
         "year": "2021"
@@ -15831,6 +15960,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Golden Time",
         "artist": "Yui Horie",
         "year": "2013"
@@ -15853,6 +15983,7 @@
       "duration": 105,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "The Girls Are Alright!",
         "artist": "saya",
         "year": "2018"
@@ -15873,6 +16004,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Kura Kura",
         "artist": "Ado",
         "year": "2023"
@@ -15893,6 +16025,7 @@
       "duration": 105,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "katharsis",
         "artist": "TK from Ling tosite sigure",
         "year": "2018"
@@ -15937,6 +16070,7 @@
       "duration": 100,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Realize",
         "artist": "Konomi Suzuki",
         "year": "2020"
@@ -15957,6 +16091,7 @@
       "duration": 104,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "VORACITY",
         "artist": "MYTH & ROID",
         "year": "2018"
@@ -15981,6 +16116,7 @@
       "duration": 95,
       "fields": {
         "type": "Opening",
+        "number": "7",
         "song": "Spiral",
         "artist": "LONGMAN",
         "year": "2023"
@@ -16029,6 +16165,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Fly High!!",
         "artist": "BURNOUT SYNDROMES",
         "year": "2016"
@@ -17251,6 +17388,7 @@
       "duration": 88,
       "fields": {
         "type": "Opening",
+        "number": "1",
         "song": "Mezase Pokémon Master -with my friends-",
         "artist": "Rica Matsumoto",
         "year": "2023"
@@ -19400,6 +19538,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "17",
         "song": "STARS",
         "artist": "w.o.d.",
         "year": "2023"
@@ -19522,6 +19661,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "25",
         "song": "Saikou Toutatsuten",
         "artist": "SEKAI NO OWARI",
         "year": "2023"
@@ -19541,6 +19681,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "26",
         "song": "UUUUUS!",
         "artist": "Hiroshi Kitadani",
         "year": "2024"
@@ -19724,6 +19865,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "9",
         "song": "Merry-Go-Round",
         "artist": "MAN WITH A MISSION",
         "year": "2021"
@@ -19746,6 +19888,7 @@
       "duration": 97,
       "fields": {
         "type": "Opening",
+        "number": "10",
         "song": "Hitamuki",
         "artist": "SUPER BEAVER",
         "year": "2022"
@@ -19768,6 +19911,7 @@
       "duration": 93,
       "fields": {
         "type": "Opening",
+        "number": "11",
         "song": "Bokura no",
         "artist": "Eve",
         "year": "2023"
@@ -19790,6 +19934,7 @@
       "duration": 94,
       "fields": {
         "type": "Opening",
+        "number": "12",
         "song": "TAGATAME",
         "artist": "TK from Ling tosite sigure",
         "year": "2024"
@@ -19812,6 +19957,7 @@
       "duration": 96,
       "fields": {
         "type": "Opening",
+        "number": "13",
         "song": "Curtain Call",
         "artist": "Yuuri",
         "year": "2024"
@@ -20024,6 +20170,7 @@
       "duration": 106,
       "fields": {
         "type": "Opening",
+        "number": "7",
         "song": "Toppakou",
         "artist": "SUPER BEAVER",
         "year": "2020"
@@ -20161,6 +20308,7 @@
       "duration": 92,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Howling",
         "artist": "FLOW × GRANRODEO",
         "year": "2018"
@@ -20208,6 +20356,7 @@
       "duration": 327,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Itteki no Eikyou",
         "artist": "UVERworld",
         "year": "2017"
@@ -20250,6 +20399,7 @@
       "duration": 91,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Zankyou Sanka",
         "artist": "Aimer",
         "year": "2021"
@@ -20273,6 +20423,7 @@
       "duration": 94,
       "fields": {
         "type": "Opening",
+        "number": "2",
         "song": "Akeboshi",
         "artist": "LiSA",
         "year": "2021"
@@ -20298,6 +20449,7 @@
       "duration": 104,
       "fields": {
         "type": "Opening",
+        "number": "4",
         "song": "Red Swan",
         "artist": "YOSHIKI × HYDE",
         "year": "2018"
@@ -20323,6 +20475,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "Shoukei to Shikabane no Michi",
         "artist": "Linked Horizon",
         "year": "2019"
@@ -20345,6 +20498,7 @@
       "duration": 90,
       "fields": {
         "type": "Opening",
+        "number": "3",
         "song": "Ao no Sumika",
         "artist": "Tatsuya Kitani",
         "year": "2023"
@@ -20450,6 +20604,7 @@
       "duration": 99,
       "fields": {
         "type": "Opening",
+        "number": "5",
         "song": "Punky Funky Love",
         "artist": "GRANRODEO",
         "year": "2015"
@@ -20515,6 +20670,7 @@
       "duration": 105,
       "fields": {
         "type": "Opening",
+        "number": "23",
         "song": "Power of the Dream",
         "artist": "lol",
         "year": "2018"
@@ -20554,6 +20710,7 @@
       "duration": 115,
       "fields": {
         "type": "Opening",
+        "number": "12",
         "song": "Kaze no Lalala",
         "artist": "Mai Kuraki",
         "year": "2003"
@@ -20573,6 +20730,7 @@
       "duration": 115,
       "fields": {
         "type": "Opening",
+        "number": "16",
         "song": "Growing of my heart",
         "artist": "Mai Kuraki",
         "year": "2005"
@@ -20659,6 +20817,7 @@
       "endTime": 62,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "memories",
         "artist": "Maki Otsuki",
         "year": "1999"
@@ -20706,6 +20865,7 @@
       ],
       "fields": {
         "type": "Ending",
+        "number": "7",
         "song": "Akuma no Ko",
         "artist": "Ai Higuchi",
         "year": "2022"
@@ -20747,6 +20907,7 @@
       "endTime": 82,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "from the edge",
         "artist": "FictionJunction LiSA",
         "year": "2019"
@@ -20850,6 +21011,7 @@
       "duration": 80,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Kesenai Tsumi",
         "artist": "Nana Kitade",
         "year": "2003"
@@ -20917,6 +21079,7 @@
       "endTime": 73,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Just Awake",
         "artist": "Fear, and Loathing in Las Vegas",
         "year": "2011"
@@ -21005,6 +21168,7 @@
       "duration": 108,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Brave Song",
         "artist": "Aoi Tada",
         "year": "2010"
@@ -21028,6 +21192,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Magia",
         "artist": "Kalafina",
         "year": "2011"
@@ -21198,6 +21363,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "overfly",
         "artist": "Luna Haruna",
         "year": "2012"
@@ -21261,6 +21427,7 @@
       "duration": 75,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Groovy!",
         "artist": "Kohmi Hirose",
         "year": "1998"
@@ -21281,6 +21448,7 @@
       "duration": 97,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Fukai Mori",
         "artist": "Do As Infinity",
         "year": "2001"
@@ -21321,6 +21489,7 @@
       "endTime": 82,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "LIFE",
         "artist": "Rude-α",
         "year": "2019"
@@ -21360,6 +21529,7 @@
       "duration": 85,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "A Little Pain",
         "artist": "Olivia",
         "year": "2006"
@@ -21673,6 +21843,7 @@
       "duration": 95,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "HEART OF SWORD",
         "artist": "T.M.Revolution",
         "year": "1996"
@@ -21894,6 +22065,7 @@
       ],
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Gomen ne, Iiko ja Irarenai",
         "artist": "Miku Sawai",
         "year": "2013"
@@ -21913,6 +22085,7 @@
       "duration": 89,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Take Off",
         "artist": "2PM",
         "year": "2011"
@@ -21961,6 +22134,7 @@
       "loudness": 3.4,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "EQUAL Romance",
         "artist": "CoCo",
         "year": "1989"
@@ -22111,6 +22285,7 @@
       "loudness": -5,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Le zoo",
         "artist": "YURiKA",
         "year": "2019"
@@ -22278,6 +22453,7 @@
       "endTime": 92,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "I wish",
         "artist": "AiM",
         "year": "1999"
@@ -22297,6 +22473,7 @@
       "duration": 91,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Be Your Girl",
         "artist": "Chieko Kawabe",
         "year": "2004"
@@ -22425,6 +22602,7 @@
       "duration": 99,
       "fields": {
         "type": "Ending",
+        "number": "5",
         "song": "Ima made Nando mo",
         "artist": "The Mass Missile",
         "year": "2004"
@@ -22519,6 +22697,7 @@
       "duration": 100,
       "fields": {
         "type": "Ending",
+        "number": "10",
         "song": "My Answer",
         "artist": "SEAMO",
         "year": "2009"
@@ -22610,6 +22789,7 @@
       "duration": 71,
       "fields": {
         "type": "Ending",
+        "number": "8",
         "song": "Shining Ray",
         "artist": "Janne Da Arc",
         "year": "2002"
@@ -22630,6 +22810,7 @@
       "duration": 70,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Run! Run! Run!",
         "artist": "Maki Otsuki",
         "year": "2000"
@@ -22671,6 +22852,7 @@
       "duration": 95,
       "fields": {
         "type": "Ending",
+        "number": "7",
         "song": "Hanabi",
         "artist": "Ikimono-gakari",
         "year": "2006"
@@ -22690,6 +22872,7 @@
       "duration": 71,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "Houkiboshi",
         "artist": "Younha",
         "year": "2005"
@@ -22714,6 +22897,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Great Escape",
         "artist": "cinema staff",
         "year": "2013"
@@ -22738,6 +22922,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "Yuugure no Tori",
         "artist": "Shinsei Kamattechan",
         "year": "2017"
@@ -22762,6 +22947,7 @@
       "duration": 91,
       "fields": {
         "type": "Ending",
+        "number": "8",
         "song": "Itterasshai",
         "artist": "Ai Higuchi",
         "year": "2023"
@@ -22784,6 +22970,7 @@
       "duration": 91,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Shirogane",
         "artist": "LiSA",
         "year": "2021"
@@ -22807,6 +22994,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "4",
         "song": "Koi Kogare",
         "artist": "milet",
         "year": "2023"
@@ -22855,6 +23043,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "Akari",
         "artist": "Soushi Sakiyama",
         "year": "2023"
@@ -22877,6 +23066,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "4",
         "song": "more than words",
         "artist": "Hitsujibungaku",
         "year": "2023"
@@ -22897,6 +23087,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "5",
         "song": "In the Back Room",
         "artist": "syudou",
         "year": "2022"
@@ -22916,6 +23107,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "8",
         "song": "first death",
         "artist": "TK from Ling tosite sigure",
         "year": "2022"
@@ -22935,6 +23127,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Comedy",
         "artist": "Gen Hoshino",
         "year": "2022"
@@ -22957,6 +23150,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "Datte Atashi no Hero",
         "artist": "LiSA",
         "year": "2017"
@@ -22980,6 +23174,7 @@
       "duration": 89,
       "fields": {
         "type": "Ending",
+        "number": "5",
         "song": "Long Hope Philia",
         "artist": "Masaki Suda",
         "year": "2018"
@@ -23000,6 +23195,7 @@
       "duration": 81,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Hunting for Your Dream",
         "artist": "Galneryus",
         "year": "2012"
@@ -23023,6 +23219,7 @@
       "duration": 91,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Yume Sekai",
         "artist": "Haruka Tomatsu",
         "year": "2012"
@@ -23048,6 +23245,7 @@
       "duration": 91,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Let It Out",
         "artist": "Miho Fukuhara",
         "year": "2009"
@@ -23095,6 +23293,7 @@
       "duration": 92,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Orange",
         "artist": "7!!",
         "year": "2015"
@@ -23118,6 +23317,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Karakara",
         "artist": "Kessoku Band",
         "year": "2022"
@@ -23137,6 +23337,7 @@
       "duration": 120,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "The Great Pretender",
         "artist": "Freddie Mercury",
         "year": "2020"
@@ -23157,6 +23358,7 @@
       "duration": 86,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Last Theater",
         "artist": "NoisyCell",
         "year": "2015"
@@ -23180,6 +23382,7 @@
       "duration": 89,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "MEMORIA",
         "artist": "Eir Aoi",
         "year": "2011"
@@ -23199,6 +23402,7 @@
       "duration": 89,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "L.L.L.",
         "artist": "MYTH & ROID",
         "year": "2015"
@@ -23219,6 +23423,7 @@
       "duration": 80,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Shine",
         "artist": "Mr. Big",
         "year": "2001"
@@ -23238,6 +23443,7 @@
       "duration": 97,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "My Will",
         "artist": "Dream",
         "year": "2000"
@@ -23257,6 +23463,7 @@
       "duration": 97,
       "fields": {
         "type": "Ending",
+        "number": "4",
         "song": "Every Heart",
         "artist": "BoA",
         "year": "2002"
@@ -23375,6 +23582,7 @@
       "duration": 89,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "Climber",
         "artist": "Galileo Galilei",
         "year": "2015"
@@ -23398,6 +23606,7 @@
       "duration": 102,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Doukashiteru",
         "artist": "WurtS",
         "year": "2025"
@@ -23422,6 +23631,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Ai wa Kusuri",
         "artist": "wacci",
         "year": "2024"
@@ -23444,6 +23654,7 @@
       "duration": 100,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "UN-APEX",
         "artist": "TK from Ling tosite sigure",
         "year": "2025"
@@ -23468,6 +23679,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Beautiful Colors",
         "artist": "OneRepublic",
         "year": "2025"
@@ -23491,6 +23703,7 @@
       "duration": 149,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Ride on Shooting Star",
         "artist": "the pillows",
         "year": "2000"
@@ -23515,6 +23728,7 @@
       "duration": 104,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Ishukan Communication",
         "artist": "Chorogonzu",
         "year": "2017"
@@ -23535,6 +23749,7 @@
       "duration": 91,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Listen!!",
         "artist": "Ho-kago Tea Time",
         "year": "2009"
@@ -23557,6 +23772,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "All Alone With You",
         "artist": "EGOIST",
         "year": "2013"
@@ -23577,6 +23793,7 @@
       "duration": 92,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "Tsukiakari",
         "artist": "Rie fu",
         "year": "2007"
@@ -23599,6 +23816,7 @@
       "duration": 89,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "scaPEGoat",
         "artist": "SawanoHiroyuki[nZk]:Yosh",
         "year": "2015"
@@ -23622,6 +23840,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "ninelie",
         "artist": "Aimer × chelly",
         "year": "2016"
@@ -23644,6 +23863,7 @@
       "duration": 92,
       "fields": {
         "type": "Ending",
+        "number": "1",
         "song": "7-Seven",
         "artist": "Flow × Granrodeo",
         "year": "2014"
@@ -23666,6 +23886,7 @@
       "duration": 96,
       "fields": {
         "type": "Ending",
+        "number": "7",
         "song": "Shout Baby",
         "artist": "Ryokuoushoku Shakai",
         "year": "2020"
@@ -23685,6 +23906,7 @@
       "duration": 71,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "Watashi ga Iru Yo",
         "artist": "TOMATO CUBE",
         "year": "2001"
@@ -24746,6 +24968,7 @@
       "duration": 99,
       "fields": {
         "type": "Ending",
+        "number": "6",
         "song": "Koukai no Uta",
         "artist": "Sayuri",
         "year": "2019"
@@ -24768,6 +24991,7 @@
       "duration": 95,
       "fields": {
         "type": "Ending",
+        "number": "4",
         "song": "Update",
         "artist": "miwa",
         "year": "2018"
@@ -24952,6 +25176,7 @@
       "duration": 91,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "LEO",
         "artist": "tacica",
         "year": "2014"
@@ -24975,6 +25200,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "5",
         "song": "Mashi Mashi",
         "artist": "NICO Touches the Walls",
         "year": "2016"
@@ -24998,6 +25224,7 @@
       "duration": 111,
       "fields": {
         "type": "Ending",
+        "number": "6",
         "song": "Kessen Spirit",
         "artist": "CHiCO with HoneyWorks",
         "year": "2020"
@@ -25148,6 +25375,7 @@
       "duration": 92,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "Asa ga Kuru",
         "artist": "Aimer",
         "year": "2021"
@@ -25198,6 +25426,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "6",
         "song": "Shougeki",
         "artist": "Yuko Ando",
         "year": "2021"
@@ -25217,6 +25446,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "2",
         "song": "Kisetsu wa Tsugitsugi Shindeiku",
         "artist": "amazarashi",
         "year": "2015"
@@ -25236,6 +25466,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "3",
         "song": "HALF",
         "artist": "Queen Bee",
         "year": "2018"
@@ -25446,6 +25677,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "31",
         "song": "Saihate",
         "artist": "SennaRin",
         "year": "2022"
@@ -25465,6 +25697,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "32",
         "song": "Endroll",
         "artist": "Yoh Kamiyama",
         "year": "2023"
@@ -25484,6 +25717,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "20",
         "song": "Dear Sunrise",
         "artist": "Maki Otsuki",
         "year": "2024"
@@ -25509,6 +25743,7 @@
       "duration": 90,
       "fields": {
         "type": "Ending",
+        "number": "4",
         "song": "Akatsuki no Requiem",
         "artist": "Linked Horizon",
         "year": "2018"
