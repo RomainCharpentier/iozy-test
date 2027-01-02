@@ -2,6 +2,7 @@
  * Configuration du serveur Express
  */
 
+import { readFileSync } from 'fs';
 import path from 'path';
 import express from 'express';
 import cors from 'cors';
@@ -267,6 +268,9 @@ export function createExpressApp({
   // avec le même préfixe (vite.config.ts, `base`).
   if (staticDir) {
     const mount = basePath || '/';
+    // Le commit dans la page : gardée par un navigateur après une mise en ligne, elle se sait en retard
+    const page = readFileSync(path.join(staticDir, 'index.html'), 'utf8')
+      .replace('</title>', `</title><meta name="iozytest-commit" content="${appVersion().commit ?? ''}">`);
     // `assets/` : une empreinte dans chaque nom, donc jamais modifié. Un nom disparu (onglet
     // ouvert avant une mise en ligne) est un 404, pas la page de l'app en guise de script.
     app.use(
@@ -284,13 +288,13 @@ export function createExpressApp({
         })
       );
     }
-    app.use(mount, express.static(staticDir));
+    app.use(mount, express.static(staticDir, { index: false }));
     app.use(mount, (req, res) => {
       // Une adresse d'API inconnue répond 404 en JSON, jamais la page de l'app
       if (req.path === '/api' || req.path.startsWith('/api/')) {
         return res.status(404).json({ error: 'Adresse d’API inconnue.' });
       }
-      res.sendFile(path.resolve(staticDir, 'index.html'));
+      res.set('Cache-Control', 'public, max-age=0').type('html').send(page);
     });
   }
 

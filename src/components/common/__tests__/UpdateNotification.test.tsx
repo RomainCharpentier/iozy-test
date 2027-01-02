@@ -66,6 +66,15 @@ describe('UpdateNotification', () => {
     expect(toastMock).not.toHaveBeenCalled()
   })
 
+  it('page sortie du cache après une mise en ligne : prévient dès le premier écran', async () => {
+    document.head.innerHTML = '<meta name="iozytest-commit" content="aaa">'
+    resetSiteVersionForTests()
+    document.head.innerHTML = ''
+    online('1.0.303', 'bbb')
+    await renderAt('/')
+    expect(toastMock).toHaveBeenCalledTimes(1)
+  })
+
   it('serveur injoignable : rien', async () => {
     online('1.0.302', 'aaa')
     await renderAt('/')

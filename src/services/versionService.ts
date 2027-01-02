@@ -1,12 +1,18 @@
 /**
- * La version de cette page : celle que le serveur annonçait quand elle s'est chargée. Un onglet
- * resté ouvert garde ce numéro après une mise en ligne : c'est à ça qu'on voit qu'il est en retard.
+ * La version de cette page : le commit que le serveur y a écrit, sinon (en dev) celui qu'il
+ * annonçait quand elle s'est chargée. Un onglet resté ouvert ou une page sortie du cache garde ce
+ * commit après une mise en ligne : c'est à ça qu'on voit qu'elle est en retard.
  */
 import { useSyncExternalStore } from 'react'
 import { versionApi } from '@/api'
 import type { SiteVersion } from '@/api'
 
-let page: SiteVersion | null = null
+const fromPage = (): SiteVersion | null => {
+  const commit = document.querySelector<HTMLMetaElement>('meta[name="iozytest-commit"]')?.content
+  return commit ? { version: null, commit } : null
+}
+
+let page = fromPage()
 const listeners = new Set<() => void>()
 
 /** Interroge le serveur ; vrai si une autre version que celle de cette page est en ligne. */
@@ -42,5 +48,5 @@ export function useSiteVersion(): SiteVersion | null {
 
 /** Pour les tests seulement. */
 export function resetSiteVersionForTests() {
-  page = null
+  page = fromPage()
 }

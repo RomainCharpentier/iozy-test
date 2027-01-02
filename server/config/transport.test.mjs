@@ -126,6 +126,10 @@ describe('Front servi sous /test', () => {
     assert.strictEqual(page.status, 200)
     assert.match(await page.text(), /<title>app<\/title>/)
 
+    const { commit } = await (await fetch(`${baseUrl}${basePath}/api/health`)).json()
+    const home = await (await fetch(`${baseUrl}${basePath}/`)).text()
+    assert.ok(home.includes(`<meta name="iozytest-commit" content="${commit}">`), 'la page porte son commit')
+
     const missing = await fetch(`${baseUrl}${basePath}/api/packs`)
     assert.strictEqual(missing.status, 404)
     assert.deepStrictEqual(await missing.json(), { error: 'Adresse d’API inconnue.' })
