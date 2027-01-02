@@ -59,7 +59,14 @@ const recap: GameRecap = {
   ],
 }
 
-function renderEnd({ selfId = 'me', isHost = false, games = 1, roomCode = 'ABC234' } = {}) {
+function renderEnd({
+  selfId = 'me',
+  isHost = false,
+  games = 1,
+  roomCode = 'ABC234',
+  flagged = [] as number[],
+  onFlag = undefined as ((index: number) => void) | undefined,
+} = {}) {
   const end: EndOfGameData = {
     recap,
     evening: {
@@ -78,6 +85,8 @@ function renderEnd({ selfId = 'me', isHost = false, games = 1, roomCode = 'ABC23
       totalQuestions={2}
       showTotal={false}
       selfId={selfId}
+      flagged={flagged}
+      onFlag={onFlag}
       isHost={isHost}
       shouldPlaySound={false}
       onRestart={() => {}}
@@ -131,16 +140,21 @@ describe('Écran de fin (phase 3)', () => {
     expect(screen.queryByTestId('replay')).toBeNull()
   })
 
-  it('le drapeau signale cet extrait, une seule fois', () => {
+  it('le drapeau d’un éditeur signale cet extrait, pas celui déjà signalé en partie', () => {
+    const onFlag = vi.fn()
+    renderEnd({ onFlag, flagged: [0] })
+    const [done, flag] = ['Fruits Basket', 'Naruto'].map((name) =>
+      screen.getByRole('button', { name: `Signaler ${name}` })
+    )
+    expect([done, flag].map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false'])
+    fireEvent.click(done)
+    fireEvent.click(flag)
+    expect(onFlag.mock.calls).toEqual([[1]])
+  })
+
+  it('un joueur n’a pas de drapeau', () => {
     renderEnd()
-    const flag = screen.getByRole('button', { name: 'Signaler Naruto' })
-    expect(flag.getAttribute('aria-pressed')).toBe('false')
-    fireEvent.click(flag)
-    fireEvent.click(flag)
-    expect(flag.getAttribute('aria-pressed')).toBe('true')
-    expect(emit.mock.calls).toEqual([
-      ['game:flag-extract', { roomCode: 'ABC234', questionIndex: 1 }],
-    ])
+    expect(screen.queryByRole('button', { name: /^Signaler/ })).toBeNull()
   })
 
   it('un raté montre la réponse écrite, sans rien à contester', () => {

@@ -37,9 +37,17 @@ export function reportMediaError(roomCode: string | null, questionIndex: number)
   getSocket()?.emit('game:media-error', { roomCode, questionIndex })
 }
 
-/** « Signaler » en fin de partie : l'extrait ira aux « Signalés » de la Bibliothèque */
-export function flagExtract(roomCode: string, questionIndex: number): void {
-  getSocket()?.emit('game:flag-extract', { roomCode, questionIndex })
+/**
+ * « Signaler » (éditeurs et admins) : l'extrait ira aux « Signalés » de la Bibliothèque, avec ce
+ * qui est faux (`answer`, `sound` ou un champ) et sa correction
+ */
+export function flagExtract(
+  roomCode: string,
+  questionIndex: number,
+  fault?: string,
+  value?: string
+): void {
+  getSocket()?.emit('game:flag-extract', { roomCode, questionIndex, fault, value })
 }
 
 /** Quitter le salon côté serveur, puis oublier la room (plus de room:rejoin automatique) */

@@ -37,6 +37,7 @@ export default function RecapList({
   replayingIndex,
   replayPlayer,
   onReplay,
+  flagged = [],
   onFlag,
 }: {
   recap: GameRecap
@@ -48,10 +49,11 @@ export default function RecapList({
   /** Le lecteur « Réécouter », déplié sous l'extrait en cours de réécoute */
   replayPlayer?: ReactNode
   onReplay: (round: RecapRound | null) => void
-  onFlag?: (round: RecapRound) => void
+  /** Les extraits déjà signalés, pendant la partie ou ici */
+  flagged?: number[]
+  onFlag?: (questionIndex: number) => void
 }) {
   const [onlyMissed, setOnlyMissed] = useState(false)
-  const [flagged, setFlagged] = useState<number[]>([])
   const speed = recap.mode === 'speed'
   const missedCount = recap.rounds.filter((r) => !r.found.includes(selfId)).length
   const rounds = onlyMissed ? recap.rounds.filter((r) => !r.found.includes(selfId)) : recap.rounds
@@ -203,9 +205,7 @@ export default function RecapList({
                           aria-label={`Signaler ${round.answer}`}
                           title={flagged.includes(round.index) ? 'Signalé' : 'Signaler'}
                           onClick={() => {
-                            if (flagged.includes(round.index)) return
-                            setFlagged([...flagged, round.index])
-                            onFlag(round)
+                            if (!flagged.includes(round.index)) onFlag(round.index)
                           }}
                         >
                           <Flag

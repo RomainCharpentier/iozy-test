@@ -71,10 +71,27 @@ const TABS = [
   ['details', 'Détails'],
 ] as const
 
-/** Où commencer : le champ demandé, un lien mort, puis ce qui manque */
+/** Le champ de la fiche que dit un signalement : le son, c'est sa vidéo */
+const faultKeys = (row: Row) =>
+  Object.keys(row.issue?.faults ?? {}).map((key) => (key === 'sound' ? 'video' : key))
+
+/** Les corrections écrites en partie, posées comme des suggestions ; null s'il n'y en a pas */
+function withFixes(draft: ExtractDraft, faults: Record<string, string> = {}): ExtractDraft | null {
+  const {
+    answer,
+    sound: _sound,
+    ...fields
+  } = Object.fromEntries(Object.entries(faults).filter(([, value]) => value))
+  if (!answer && Object.keys(fields).length === 0) return null
+  return { ...draft, answer: answer ?? draft.answer, fields: { ...draft.fields, ...fields } }
+}
+
+/** Où commencer : le champ demandé, un lien mort, ce qui est signalé, puis ce qui manque */
 const firstKey = (row: Row, list: ListId | null, asked?: Gap) =>
   asked ??
-  (row.issue?.status === 'dead' || (list === 'review' && !row.issue) ? 'video' : row.gaps[0])
+  (row.issue?.status === 'dead' || (list === 'review' && !row.issue)
+    ? 'video'
+    : (faultKeys(row)[0] ?? row.gaps[0]))
 const viewOf = (key?: string): { part: FormPart; key?: string } => ({
   part: key ? partOf(key) : 'answer',
   key,
@@ -183,7 +200,7 @@ export default function SoundSheet({
   const fieldsRef = useRef<HTMLDivElement>(null)
   const [draft, setDraft] = useState(() => unsaved.get(row.id) ?? base)
   /** La même, avec ce qui est suggéré et pas encore retenu */
-  const [filled, setFilled] = useState<ExtractDraft | null>(null)
+  const [filled, setFilled] = useState(() => withFixes(draft, row.issue?.faults))
   const [saved, setSaved] = useState(base)
   const [saving, setSaving] = useState(false)
   const [picking, setPicking] = useState(false)
@@ -335,6 +352,7 @@ export default function SoundSheet({
   const marks: Record<string, FieldMark> = {
     ...Object.fromEntries(row.gaps.map((key) => [key, 'gap' as const])),
     ...(isDead ? { video: 'gap' as const } : {}),
+    ...(swapped ? {} : Object.fromEntries(faultKeys(row).map((key) => [key, 'gap' as const]))),
     ...Object.fromEntries(suggested.map((key) => [key, 'new' as const])),
   }
   // Suggestions comprises : « C'est bon » les ajoute telles quelles

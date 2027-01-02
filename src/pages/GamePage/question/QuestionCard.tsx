@@ -9,6 +9,8 @@ import MediaPlayer from '@/components/media/MediaPlayer'
 import { RoundClockContext } from '@/components/media/RoundClock'
 import { isYouTubeUrl } from '@/utils/youtube'
 import AnswerInput, { guessStatus } from '@/pages/GamePage/question/AnswerInput'
+import { FixField, FlagButton } from '@/pages/GamePage/question/Flagging'
+import { useFlagging, type OnFlag } from '@/pages/GamePage/question/useFlagging'
 import ChoiceGrid from '@/pages/GamePage/question/ChoiceGrid'
 import choiceStyles from '@/pages/GamePage/question/ChoiceGrid.module.scss'
 import SkipVoteButton from '@/pages/GamePage/question/SkipVoteButton'
@@ -104,6 +106,8 @@ interface QuestionCardProps {
   overlay?: ReactNode
   /** Au bout de la ligne de réponse */
   aside?: ReactNode
+  /** Éditeurs et admins : signaler ce qui est faux, une fois la réponse montrée */
+  onFlag?: OnFlag
 }
 
 /** Réponse en cours du joueur local, rendue par le serveur (`game:my-answer`) */
@@ -159,7 +163,9 @@ export default function QuestionCard({
   interlude,
   overlay,
   aside,
+  onFlag,
 }: QuestionCardProps) {
+  const flagging = useFlagging(onFlag)
   const [categories, setCategories] = useState<CategoryInfo[]>(DEFAULT_CATEGORIES)
 
   useEffect(() => {
@@ -531,6 +537,11 @@ export default function QuestionCard({
         ]
       : undefined
   const showResult = isRevealPhase && !!revealedAnswer
+  // La télé montre tout : ici, l'avancée et la réponse. Le choix du thème garde sa scène
+  const controller = mediaOnScreen && !interlude
+
+  const canFlag = !!onFlag && showResult && !controller
+  const flagButton = canFlag && <FlagButton flagging={flagging} />
 
   const attempts = speedOn
     ? {
@@ -546,8 +557,6 @@ export default function QuestionCard({
 
   // « Quatre choix » : un seul essai, le premier titre choisi reste
   const choices = question.choices
-  // La télé montre tout : ici, l'avancée et la réponse. Le choix du thème garde sa scène
-  const controller = mediaOnScreen && !interlude
   const choiceLocked = speedOn ? mainLocked || attempts!.pending : trimmedAnswer !== ''
   const handlePick = (title: string) => {
     // En pause, le serveur ne reçoit rien : les touches ne choisissent pas sous le voile
@@ -564,7 +573,10 @@ export default function QuestionCard({
   }
 
   return (
-    <div className={`${gameStyles.questionCard} ${controller ? gameStyles.controllerCard : ''}`}>
+    <div
+      className={`${gameStyles.questionCard} ${controller ? gameStyles.controllerCard : ''}`}
+      onKeyDown={(e) => e.key === 'Escape' && flagging.cancel()}
+    >
       {controller ? (
         <div className={gameStyles.controllerBar}>{overlay}</div>
       ) : (
@@ -693,6 +705,7 @@ export default function QuestionCard({
                         out: me.lives === 0,
                       }
                 }
+                flagging={canFlag ? flagging : undefined}
                 secondsRemaining={timeRemaining}
                 durationSeconds={
                   serverRevealSeconds || question.timeLimit || TIMING.DEFAULT_TIME_LIMIT
@@ -718,16 +731,19 @@ export default function QuestionCard({
             status={choiceStatus()}
             skip={
               handleSkipVote && (
-                <SkipVoteButton
-                  className={choiceStyles.skip}
-                  onVote={handleSkipVote}
-                  skipVotes={skipVotes}
-                  players={players}
-                  isReveal={isRevealPhase}
-                  isGameEnded={isGameEnded}
-                  ready={isMediaReady && !waitingForGo}
-                  needed={skipNeeded}
-                />
+                <div className={choiceStyles.actions}>
+                  {onFlag && <FlagButton flagging={flagging} waiting={!canFlag} />}
+                  <SkipVoteButton
+                    className={choiceStyles.skip}
+                    onVote={handleSkipVote}
+                    skipVotes={skipVotes}
+                    players={players}
+                    isReveal={isRevealPhase}
+                    isGameEnded={isGameEnded}
+                    ready={isMediaReady && !waitingForGo}
+                    needed={skipNeeded}
+                  />
+                </div>
               )
             }
           />
@@ -747,6 +763,8 @@ export default function QuestionCard({
             attempts={attempts}
             worth={worth}
             skipNeeded={skipNeeded}
+            flag={flagButton}
+            fix={canFlag && flagging.fix && <FixField flagging={flagging} />}
             isReveal={isRevealPhase}
             isCorrect={isRevealPhase ? isCurrentPlayerCorrect : undefined}
             label={extraFields.length > 0 ? 'Titre' : undefined}

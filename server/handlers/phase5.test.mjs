@@ -17,7 +17,7 @@ import { createRoom, addPlayer, getRoomPreview } from '../domain/room.js';
 import { roomRepository } from '../infrastructure/roomRepository.js';
 import { runLinkChecks, startLinkChecks, linkCheckIntervalHours } from '../infrastructure/linkCheckRunner.js';
 
-const ENV_KEYS = ['QUESTIONS_FILE', 'TRASH_FILE', 'LINK_CHECKS_FILE'];
+const ENV_KEYS = ['QUESTIONS_FILE', 'TRASH_FILE', 'LINK_CHECKS_FILE', 'ACCOUNTS_FILE'];
 const savedEnv = Object.fromEntries(ENV_KEYS.map(key => [key, process.env[key]]));
 let dir;
 
@@ -44,6 +44,7 @@ before(async () => {
   process.env.QUESTIONS_FILE = path.join(dir, 'questions.json');
   process.env.TRASH_FILE = path.join(dir, 'trash.json');
   process.env.LINK_CHECKS_FILE = path.join(dir, 'link-checks.json');
+  process.env.ACCOUNTS_FILE = path.join(dir, 'accounts.json');
 });
 
 after(async () => {
@@ -374,21 +375,37 @@ describe('Tirage et signalements en partie (socket)', () => {
     assert.ok(guest._getEmitted().some(e => e.event === 'error' && e.data.code === 'INVALID_PAYLOAD'));
   });
 
-  test('game:flag-extract : un drapeau par joueur, sur un extrait joué ; corriger ou valider l’efface', async () => {
+  test('game:flag-extract : éditeurs et admins seulement, une fois chacun, sur un extrait révélé ; corriger ou valider l’efface', async () => {
     const io = createMockIO();
     const host = createMockSocket('socket-host');
     const guest = createMockSocket('socket-p1');
     const stranger = createMockSocket('socket-inconnu');
     for (const socket of [host, guest, stranger]) setupGameHandlers(socket, io);
-    const flag = (socket, questionIndex) => socket._trigger('game:flag-extract', { roomCode: ROOM, questionIndex });
+    await writeJson(process.env.ACCOUNTS_FILE, {
+      accounts: [{ id: 'a1', pseudo: 'Ed', role: 'editeur' }, { id: 'a2', pseudo: 'Chef', role: 'admin' }, { id: 'a3', pseudo: 'Joueur' }],
+      sessions: []
+    });
+    const flag = (socket, questionIndex, more) => socket._trigger('game:flag-extract', { roomCode: ROOM, questionIndex, ...more });
     const checks = () => readJson(process.env.LINK_CHECKS_FILE);
 
-    // Avant la fin de la partie, rien n'est encore joué
+    const room = roomRepository.get(ROOM);
+    const playerOf = socket => room.players.find(p => p.socketId === socket.id);
+    room.questions = [{ ...Q1, fields: { artist: 'KANA-BOON' } }, Q3, Q2];
+    playerOf(guest).accountId = 'a1';
+    playerOf(host).accountId = 'a2';
+    // Avant la révélation, rien ne se signale
     await flag(guest, 0);
-    roomRepository.get(ROOM).lastRecap = { rounds: [{ index: 0, questionId: 'q1' }, { index: 1, questionId: 'q3' }] };
+    room.roundHistory = [{ questionIndex: 0 }, { questionIndex: 1 }];
     await writeJson(process.env.LINK_CHECKS_FILE, { q3: { status: 'dead', checkedAt: 'x' } });
     await flag(stranger, 0);
+    await flag(guest, 2);
     await flag(guest, 5);
+    // Sans compte, ou un compte joueur : refusé
+    for (const accountId of [undefined, 'a3', 'inconnu']) {
+      playerOf(guest).accountId = accountId;
+      await flag(guest, 0);
+    }
+    playerOf(guest).accountId = 'a1';
     assert.deepStrictEqual(await checks(), { q3: { status: 'dead', checkedAt: 'x' } });
     await flag(guest, -1);
     assert.ok(guest._getEmitted().some(e => e.event === 'error' && e.data.code === 'INVALID_PAYLOAD'));
@@ -399,6 +416,20 @@ describe('Tirage et signalements en partie (socket)', () => {
     await flag(host, 1);
     assert.deepStrictEqual(await checks(), { q1: { status: 'ok', flags: 2 }, q3: { status: 'dead', checkedAt: 'x', flags: 1 } });
 
+    // Ce qui est faux, puis sa correction : le même drapeau
+    await flag(guest, 0, { fault: 'artist' });
+    await flag(guest, 0, { fault: 'artist', value: ' FLOW\n' });
+    await flag(host, 0, { fault: 'artist' });
+    await flag(host, 0, { fault: 'sound' });
+    assert.deepStrictEqual((await checks()).q1, { status: 'ok', flags: 2, faults: { artist: 'FLOW', sound: '' } });
+    // Un champ que l'extrait n'a pas, ou une valeur qui n'est pas un texte
+    for (const more of [{ fault: 'year' }, { fault: '__proto__' }, { fault: 'artist', value: 3 }]) {
+      const errors = () => host._getEmitted().filter(e => e.event === 'error').length;
+      const before = errors();
+      await flag(host, 0, more);
+      assert.strictEqual(errors(), before + 1);
+    }
+
     // Le contrôle de la nuit ne les efface pas
     await runLinkChecks({ fetchImpl: async () => ({ status: 200, text: async () => '' }), sleep: async () => {} });
     assert.strictEqual((await checks()).q1.flags, 2);
@@ -406,6 +437,7 @@ describe('Tirage et signalements en partie (socket)', () => {
     await withApps(async ({ editor }) => {
       const links = await (await editor('GET', '/api/links')).json();
       assert.deepStrictEqual(links.map(l => [l.key, l.status, l.flags]).sort(), [['q1', 'ok', 2], ['q3', 'ok', 1]]);
+      assert.deepStrictEqual(links.find(l => l.key === 'q1').faults, { artist: 'FLOW', sound: '' });
       // Toujours jouable
       assert.strictEqual((await (await editor('GET', '/api/bank/summary')).json()).total, 5);
       assert.strictEqual((await editor('PUT', '/api/questions/q1', { ...Q1, hint: 'Ninja' })).status, 200);

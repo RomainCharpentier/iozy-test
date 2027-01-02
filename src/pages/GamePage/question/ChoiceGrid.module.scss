@@ -107,6 +107,11 @@
   text-align: center;
 }
 
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
 .skip {
   /* « Passer » et « Suivant » : la même largeur, bordure comprise */
   min-width: 7.25rem;
@@ -157,6 +162,7 @@
   }
 
   .skip {
+    flex: 1;
     min-height: 2.75rem;
   }
 }

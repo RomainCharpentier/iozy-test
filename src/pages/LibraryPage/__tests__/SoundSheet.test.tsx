@@ -343,6 +343,22 @@ describe('Les listes à traiter', () => {
     await waitFor(() => expect(field('Réponse').value).toBe('Film a'))
     expect(clearLinkIssue.mock.calls).toEqual([['b']])
   })
+
+  it('la correction écrite en partie est déjà posée : « C’est bon » l’enregistre', async () => {
+    clearLinkIssue.mockResolvedValue(undefined)
+    const faults = { answer: 'Alien 2', sound: '' }
+    issues.mockResolvedValue({ a: { key: 'a', status: 'ok', flags: 1, faults } as LinkIssue })
+    await open([done('a'), done('b')])
+    fireEvent.click(rail(/^À vérifier/)!)
+    click(/^Écouter Film a/)
+    expect(
+      within(screen.getByTestId('sheet')).getByText('Signalé par 1 joueur · titre, son')
+    ).toBeTruthy()
+    expect(field('Réponse').value).toBe('Alien 2')
+    expect(written()).toHaveLength(0)
+    click('C’est bon')
+    await waitFor(() => expect(written().map(({ answer }) => answer)).toEqual(['Alien 2']))
+  })
 })
 
 describe('Plusieurs sons à la fois', () => {

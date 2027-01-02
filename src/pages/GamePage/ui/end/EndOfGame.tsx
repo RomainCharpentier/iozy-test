@@ -12,7 +12,6 @@ import { momentsOf, replayStartOf, type RecapRound } from '@/lib/game/recap'
 import type { EndOfGame as EndOfGameData } from '@/pages/GamePage/useEndOfGame'
 import TeamStandings from '@/pages/GamePage/ui/TeamStandings'
 import type { TeamStanding } from '@/lib/game/teams'
-import { flagExtract } from '@/lib/game/roomActions'
 
 type PodiumProps = ComponentProps<typeof Podium>
 
@@ -24,13 +23,16 @@ export default function EndOfGame({
   end,
   defaultTimeLimit,
   teamStandings,
+  flagged,
+  onFlag,
   ...podium
 }: PodiumProps & {
   end?: EndOfGameData
   defaultTimeLimit?: number
   teamStandings?: TeamStanding[]
+  flagged?: number[]
+  onFlag?: (questionIndex: number) => void
 }) {
-  const { roomCode } = podium
   const selfTeam = podium.players.find((p) => p.id === podium.selfId)?.team ?? null
   const recap = end?.recap ?? null
   const evening = end?.evening ?? null
@@ -102,7 +104,8 @@ export default function EndOfGame({
                 )
               }
               onReplay={setReplaying}
-              onFlag={roomCode ? (round) => flagExtract(roomCode, round.index) : undefined}
+              flagged={flagged}
+              onFlag={onFlag}
             />
           )
         }

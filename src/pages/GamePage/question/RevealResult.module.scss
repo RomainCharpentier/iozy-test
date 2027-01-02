@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as bp;
+
 @mixin read-only {
   position: absolute;
   width: 1px;
@@ -184,6 +186,87 @@
 
 .ko {
   color: var(--iozy-danger-text);
+}
+
+/* Un éditeur cherche ce qui est faux : tout ce qui se touche est en pointillés */
+.part {
+  padding: 0;
+  border: 0;
+  border-radius: 0.35em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  outline: 2px dashed color-mix(in srgb, var(--iozy-text) 60%, transparent);
+  outline-offset: 1px;
+
+  &:hover:not(:disabled) {
+    outline: 2px solid var(--iozy-danger);
+    background: color-mix(in srgb, var(--iozy-danger) 28%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--iozy-accent);
+  }
+}
+
+/* Au doigt, les lignes empilées s'écartent un peu */
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .result[data-pointing] .rows {
+    row-gap: 0.6rem;
+  }
+}
+
+.faulty {
+  color: var(--iozy-danger-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 0.1em;
+}
+
+/* Le son lui-même, au milieu de la vidéo */
+.sound {
+  position: absolute;
+  z-index: 4;
+  top: 36%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 9cqw, 4.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--iozy-surface) 88%, transparent);
+  color: var(--iozy-text);
+  transform: translate(-50%, -50%);
+
+  &:disabled {
+    outline: 0;
+    cursor: default;
+  }
+
+  &[data-faulty]::after {
+    content: '';
+    position: absolute;
+    width: 70%;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--iozy-danger);
+    transform: rotate(-45deg);
+  }
+
+  /* Petit cadre : entre l'avancée et la barre du salon, au-dessus du titre */
+  @media (max-width: #{bp.$bp-md - 1px}) {
+    top: 0.5rem;
+    left: 41%;
+    width: 2.75rem;
+    transform: translateX(-50%);
+
+    svg {
+      width: 1.25rem;
+    }
+  }
 }
 
 /* Le compte à rebours vers la question suivante : se vide en continu, au bas de l'image */

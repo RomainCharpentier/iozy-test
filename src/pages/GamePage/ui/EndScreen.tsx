@@ -27,6 +27,9 @@ interface EndScreenProps {
   /** Le chat replié : un bouton au bout des actions, une ligne au téléphone */
   chat?: ReactNode
   chatStrip?: ReactNode
+  /** Éditeurs et admins : les extraits déjà signalés, et en signaler un */
+  flagged?: number[]
+  onFlag?: (questionIndex: number) => void
 }
 
 /** Écran de fin : le podium, puis les extraits et ce qu'ils ont rapporté */
@@ -46,6 +49,8 @@ export default function EndScreen({
   roomCode,
   chat,
   chatStrip,
+  flagged,
+  onFlag,
 }: EndScreenProps) {
   return (
     <EndOfGame
@@ -65,6 +70,8 @@ export default function EndScreen({
       onSoundPlayed={onSoundPlayed}
       chat={chat}
       chatStrip={chatStrip}
+      flagged={flagged}
+      onFlag={onFlag}
     />
   )
 }

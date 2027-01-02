@@ -10,6 +10,8 @@ import { roomRepository } from '../infrastructure/roomRepository.js';
 import { broadcastRoomState, sendError } from './emit.js';
 import { loadQuestions } from '../infrastructure/questionRepository.js';
 import { buildPool, normalizeCategoryList, playableQuestions, questionKey } from '../domain/bank.js';
+import { findAccountById } from '../infrastructure/accountRepository.js';
+import { isEditor } from '../domain/account.js';
 import { loadDeadKeys, recordFlag, recordMediaReport } from '../infrastructure/linkCheckRepository.js';
 import { isSongWithArtist } from '../domain/artists.js';
 import { normalizeRules, isSpeedRound, submitGuess, guessStateOf, everyoneDone, CLASSIC_RULES } from '../domain/round.js';
@@ -855,22 +857,32 @@ export function setupGameHandlers(socket, io) {
     await recordMediaReport(key);
   }));
 
-  // Drapeau de la fin de partie : mauvaise version, mauvais départ, réponse fausse. Un par
-  // joueur et par extrait, seulement parmi ceux qui viennent d'être joués.
-  socket.on('game:flag-extract', withPayload(socket, 'game:flag-extract', async ({ roomCode, questionIndex }) => {
-    if (!isValidRoomCode(roomCode) || !Number.isInteger(questionIndex) || questionIndex < 0) {
+  // Drapeau d'un éditeur ou d'un admin, dès que la réponse est montrée et jusqu'à la partie
+  // suivante : ce qui est faux (`fault`) et sa correction (`value`), facultatifs. Compté une fois
+  // par joueur et par extrait.
+  socket.on('game:flag-extract', withPayload(socket, 'game:flag-extract', async ({ roomCode, questionIndex, fault, value }) => {
+    if (!isValidRoomCode(roomCode) || !Number.isInteger(questionIndex) || questionIndex < 0 ||
+      (value !== undefined && typeof value !== 'string')) {
       sendInvalidPayload(socket);
       return;
     }
     const room = roomRepository.get(roomCode);
     const player = room ? findPlayerBySocketId(room, socket.id) : null;
-    const key = room?.lastRecap?.rounds.find(round => round.index === questionIndex)?.questionId;
-    if (!player || !key) return;
+    const played = room?.roundHistory?.some(round => round.questionIndex === questionIndex);
+    const question = played ? room.questions?.[questionIndex] : null;
+    const key = questionKey(question);
+    if (!player?.accountId || !key) return;
+    if (fault !== undefined && !['answer', 'sound'].includes(fault) && !Object.hasOwn(cleanFields(question.fields), fault)) {
+      sendInvalidPayload(socket);
+      return;
+    }
+    if (!isEditor(await findAccountById(player.accountId))) return;
     room.flaggedExtracts ??= new Set();
     const flagId = `${key}|${player.id}`;
-    if (room.flaggedExtracts.has(flagId)) return;
+    const counted = !room.flaggedExtracts.has(flagId);
+    if (!counted && !fault) return;
     room.flaggedExtracts.add(flagId);
-    await recordFlag(key);
+    await recordFlag(key, { counted, fault, value: value?.replace(/\p{C}+/gu, ' ').trim().slice(0, LIMITS.ANSWER_MAX) });
   }));
 
   // Réaction en direct : la salle voit le personnage du joueur la jouer

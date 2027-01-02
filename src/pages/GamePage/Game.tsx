@@ -30,7 +30,9 @@ import PauseOverlay from '@/pages/GamePage/ui/PauseOverlay'
 import type { ReadyPlayers } from '@/pages/GamePage/question/readyStatus'
 import type { FieldVerdict, Question } from '@/types'
 import type { Player } from '@/lib/game/types'
+import { useAccount } from '@/lib/account/GameAccount'
 import {
+  flagExtract,
   leaveRoom as leaveRoomOnServer,
   reportMediaError,
   submitAnswer,
@@ -88,6 +90,16 @@ export default function Game({
   isSpeedRef.current = speed.isSpeed
   /** Ce que fera entendre la prochaine révélation, selon le verdict du serveur */
   const revealSoundRef = useRef<SoundName>('reveal')
+  // Signaler un extrait : éditeurs et admins (le serveur vérifie)
+  const isEditor = useAccount()?.editor === true
+  const [flagged, setFlagged] = useState<number[]>([])
+  const flag =
+    isEditor && roomCode
+      ? (index: number, fault?: string, value?: string) => {
+          flagExtract(roomCode, index, fault, value)
+          setFlagged((all) => (all.includes(index) ? all : [...all, index]))
+        }
+      : undefined
   // Fin de partie (phase 3) : récapitulatif et soirée
   const endOfGame = useEndOfGame({ enabled: true })
   // Phase 6 : écran du salon, pause, animateur
@@ -821,6 +833,7 @@ export default function Game({
       if (gameEndedRef.current || otherList) {
         resetGameStateRef.current()
         gameInstanceKeyRef.current += 1
+        setFlagged([])
       }
 
       if (serverQuestions?.length) {
@@ -1621,6 +1634,8 @@ export default function Game({
                 onChangeThemes={onBackToLobby}
                 onQuit={() => setShowQuitConfirm(true)}
                 onSoundPlayed={handleScoreSoundPlayed}
+                flagged={flagged}
+                onFlag={flag}
               />
             ) : themePick?.playerId === myId ? (
               <ThemePickChoice
@@ -1664,6 +1679,7 @@ export default function Game({
                 instanceKey={gameInstanceKeyRef.current}
                 currentQuestionIndex={currentQuestionIndex}
                 onMediaError={() => reportMediaError(roomCode ?? null, currentQuestionIndex)}
+                onFlag={flag && ((fault, value) => flag(currentQuestionIndex, fault, value))}
                 totalQuestions={totalQuestions}
                 themePick={themePick}
                 players={gamePlayers}

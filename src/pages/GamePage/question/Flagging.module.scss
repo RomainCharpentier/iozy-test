@@ -1,0 +1,90 @@
+@use '../../../styles/breakpoints' as bp;
+
+.flag {
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: stretch;
+  width: 2.75rem;
+  min-height: 2.5rem;
+  margin-block: 0.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.85rem;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--iozy-hover-surface);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset var(--focus-ring);
+  }
+
+  &[data-waiting] {
+    visibility: hidden;
+  }
+
+  &[data-flagged] {
+    color: var(--iozy-accent-text);
+  }
+
+  &[aria-expanded='true'] {
+    background: var(--iozy-text);
+    color: var(--iozy-bg);
+  }
+}
+
+.fix {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-left: 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+
+  s {
+    flex: none;
+    max-width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--iozy-danger-text);
+  }
+
+  svg {
+    flex: none;
+    color: var(--text-secondary);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid var(--iozy-line-strong);
+    border-radius: 0.7rem;
+    background: var(--iozy-bg);
+    color: var(--text-primary);
+    font: inherit;
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+  }
+}
+
+@media (max-width: #{bp.$bp-md - 1px}) {
+  .fix {
+    gap: 0.4rem;
+    padding-left: 0.85rem;
+    font-size: 1rem;
+  }
+}

@@ -275,6 +275,11 @@
   opacity: 0.4;
 }
 
+/* Les champs restent montés, avec leur texte : la correction prend seulement leur place */
+.answerActionsFixing :is(.inputWrapper, .extra) {
+  display: none;
+}
+
 .skipIcon {
   display: inline-flex;
   line-height: 1;
@@ -307,6 +312,10 @@
 
   .inputWithStatus {
     padding-right: 3rem;
+  }
+
+  .answerActionsFixing .skipBtn {
+    display: none;
   }
 }
 

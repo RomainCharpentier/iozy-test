@@ -44,6 +44,10 @@ interface AnswerInputProps {
   worth?: number
   /** Libellé du vote à la révélation quand la majorité suffit (A-05) */
   skipNeeded?: number
+  /** Avant « Suivant » : le drapeau d'un éditeur */
+  flag?: ReactNode
+  /** La correction d'un extrait signalé, à la place des champs */
+  fix?: ReactNode
 }
 
 type StatusTone = 'info' | 'pending' | 'miss' | 'found' | 'out' | 'saved'
@@ -124,6 +128,8 @@ export default function AnswerInput({
   attempts,
   worth,
   skipNeeded,
+  flag,
+  fix,
 }: AnswerInputProps) {
   const hintId = useId()
   // Jamais de suggestions pendant le reveal
@@ -178,7 +184,7 @@ export default function AnswerInput({
   return (
     <div className={styles.answerInputWrapper}>
       <motion.div
-        className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? `${styles.answerActionsMiss} ${styles.inputShake}` : ''}`}
+        className={`${styles.answerActions} ${extra ? styles.answerActionsMulti : ''} ${isReveal ? styles.answerActionsReveal : ''} ${isReveal && hasAnswer && isCorrect === true ? styles.answerActionsCorrect : ''} ${isReveal && hasAnswer && isCorrect === false ? styles.answerActionsIncorrect : ''} ${found ? styles.answerActionsFound : ''} ${out ? styles.answerActionsOut : ''} ${shaking ? `${styles.answerActionsMiss} ${styles.inputShake}` : ''} ${fix ? styles.answerActionsFixing : ''}`}
         {...revealAnimation}
       >
         <div className={styles.inputWrapper}>
@@ -249,6 +255,7 @@ export default function AnswerInput({
           )}
         </div>
         {extra}
+        {fix}
         {showPropose && (
           <button
             type="button"
@@ -267,6 +274,7 @@ export default function AnswerInput({
             <span className={styles.visuallyHidden}>ma réponse</span>
           </button>
         )}
+        {flag}
         {onSkipVote && (
           <SkipVoteButton
             onVote={() => {

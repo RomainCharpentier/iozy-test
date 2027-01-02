@@ -42,6 +42,7 @@ export function createLinkHandlers({ fetchImpl = globalThis.fetch } = {}) {
           checkedAt: entry.checkedAt ?? null,
           reports: entry.reports ?? 0,
           flags: entry.flags ?? 0,
+          ...(entry.faults ? { faults: entry.faults } : {}),
           question: { id: question.id ?? null, answer: question.answer, mediaUrl: question.mediaUrl, category: [...found.categories] }
         });
       }

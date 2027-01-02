@@ -4,6 +4,7 @@
  * l'import en lot (A-10).
  */
 import { linksApi, suggestApi, trashApi, type AnswerSuggestion, type LinkIssue } from '@/api'
+import { fieldLabel } from '@/lib/questionFields'
 import type { Question } from '@/types'
 
 /** L'identité d'un extrait : son id, sinon son lien (anciens extraits) */
@@ -27,6 +28,8 @@ export async function loadLinkIssues(): Promise<Record<string, LinkIssue>> {
   }
 }
 
+const FAULT_LABELS: Record<string, string> = { answer: 'titre', sound: 'son' }
+
 /** Ce que dit le badge d'un extrait, et ce qu'il faut faire */
 export function describeLinkIssue(issue: LinkIssue): { label: string; detail: string } {
   if (issue.status === 'dead') {
@@ -43,7 +46,11 @@ export function describeLinkIssue(issue: LinkIssue): { label: string; detail: st
     }
   }
   const flags = issue.flags ?? 1
-  return { label: 'Signalé', detail: `par ${flags} joueur${flags > 1 ? 's' : ''}` }
+  const by = `par ${flags} joueur${flags > 1 ? 's' : ''}`
+  const faults = Object.keys(issue.faults ?? {}).map(
+    (key) => FAULT_LABELS[key] ?? fieldLabel(key).toLowerCase()
+  )
+  return { label: 'Signalé', detail: [by, faults.join(', ')].filter(Boolean).join(' · ') }
 }
 
 /** L'éditeur garde l'extrait tel quel : il n'est plus à revoir */

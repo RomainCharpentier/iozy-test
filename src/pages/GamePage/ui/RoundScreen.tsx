@@ -2,6 +2,7 @@ import QuestionCard, {
   type FieldsReveal,
   type RestoredAnswer,
 } from '@/pages/GamePage/question/QuestionCard'
+import type { OnFlag } from '@/pages/GamePage/question/useFlagging'
 import RoundBadge from '@/pages/GamePage/ui/RoundBadge'
 import Seats from '@/pages/GamePage/ui/Seats'
 import ControllerPad from '@/pages/GamePage/ui/ControllerPad'
@@ -50,6 +51,7 @@ interface RoundScreenProps {
   onMediaReady?: () => void
   onMediaStart?: () => void
   onMediaError?: () => void
+  onFlag?: OnFlag
   speed?: SpeedRound
   /** Petit chat et séries */
   live?: LiveFeel
@@ -101,6 +103,7 @@ export default function RoundScreen({
   onMediaReady,
   onMediaStart,
   onMediaError,
+  onFlag,
   speed,
   live,
   chat,
@@ -136,6 +139,7 @@ export default function RoundScreen({
         onMediaReady={onMediaReady}
         onMediaStart={onMediaStart}
         onMediaError={onMediaError}
+        onFlag={onFlag}
         mediaOnScreen={mediaOnScreen}
         shouldPause={paused}
         waitingForGo={waitingForGo}

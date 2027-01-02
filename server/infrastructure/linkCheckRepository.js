@@ -1,7 +1,8 @@
 /**
  * Infrastructure - État des liens des extraits (A-08) :
- * `{ [clé]: { status: 'ok'|'dead'|'reported', checkedAt, reports?, flags? } }`,
- * `reports` : lecteurs en panne ; `flags` : drapeaux posés par des joueurs en fin de partie ;
+ * `{ [clé]: { status: 'ok'|'dead'|'reported', checkedAt, reports?, flags?, faults? } }`,
+ * `reports` : lecteurs en panne ; `flags` : drapeaux des éditeurs pendant ou après une partie ;
+ * `faults` : ce qu'ils ont barré (`answer`, `sound` ou un champ) et la correction écrite, ou '' ;
  * clé = id de la question (ou son mediaUrl pour une ancienne). Rien de personnel :
  * le nombre de signalements, pas qui les a faits.
  * Fichier : `LINK_CHECKS_FILE` (tests), sinon `data/link-checks.json`.
@@ -74,11 +75,16 @@ export function recordMediaReport(key, now = Date.now()) {
   });
 }
 
-/** Un joueur trouve l'extrait mauvais (version, départ, réponse) : +1, l'état du lien ne bouge pas. */
-export function recordFlag(key) {
+/**
+ * Un éditeur trouve l'extrait mauvais : +1 (`counted` faux : il l'a déjà signalé), l'état du lien ne
+ * bouge pas. `fault` : ce qui est faux ; une correction déjà écrite ne s'efface pas par un vide.
+ */
+export function recordFlag(key, { counted = true, fault, value = '' } = {}) {
   return withWriteLock(async () => {
     const checks = await loadLinkChecks();
-    checks[key] = { status: 'ok', ...checks[key], flags: (checks[key]?.flags ?? 0) + 1 };
+    const current = checks[key];
+    checks[key] = { status: 'ok', ...current, flags: Math.max(1, (current?.flags ?? 0) + (counted ? 1 : 0)) };
+    if (fault) checks[key].faults = { ...current?.faults, [fault]: value || current?.faults?.[fault] || '' };
     await writeJsonFile(getLinkChecksFile(), checks);
   });
 }
@@ -89,6 +95,7 @@ export function clearFlags(key) {
     const checks = await loadLinkChecks();
     if (!checks[key]?.flags) return;
     delete checks[key].flags;
+    delete checks[key].faults;
     await writeJsonFile(getLinkChecksFile(), checks);
   });
 }

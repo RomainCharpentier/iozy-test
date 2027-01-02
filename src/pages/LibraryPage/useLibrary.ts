@@ -219,7 +219,7 @@ export function useLibrary() {
       setIssues(({ [key]: issue, ...others }) =>
         !issue || issue.status === 'ok' || current.mediaUrl !== saved.mediaUrl
           ? others
-          : { ...others, [key]: { ...issue, flags: 0 } }
+          : { ...others, [key]: { ...issue, flags: 0, faults: undefined } }
       )
       return saved
     })
